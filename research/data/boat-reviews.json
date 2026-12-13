@@ -1,916 +1,753 @@
 {
   "c1200": {
     "status": "passed",
-    "reviewed": "a9047e46",
-    "run": "boats-c1200-a9047e46",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-c1200-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance reasons, checked against the sources they cite and against what is drawn, each type built under way and moored (speeds, crews and their places, oars, masts, bowsprits and sails); the berths and moored boats compared with origin/main and found unchanged, and the boats under way and their quotas checked against the record’s ranges and its under-way reason; every boat under way posed with src/boat-motion.js through a full period every quarter second and tested against the edition’s water, houses and dated buildings, the closed Arsenale and the depth of the working water over the flats, and against every still boat and every other boat under way over an hour of the shared clock; the seeded sample of 12 (scripts/boats.mjs --sample), 11 moored and 1 under way, and the 4 berths opened on the map and in the reader, in English and Italian; and the motion watched with hardware rendering in a rio, on a canal and straight down.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste dell’aspetto, verificati sulle fonti citate e su ciò che è disegnato, costruendo ogni tipo in navigazione e all’ormeggio (velocità, equipaggi e loro posizioni, remi, alberi, bompressi e vele); gli ormeggi singoli e le barche ormeggiate confrontati con origin/main e trovati invariati, e le barche in navigazione e le loro quote verificate sugli intervalli del record e sulla motivazione della navigazione; ogni barca in navigazione mossa con src/boat-motion.js lungo un intero periodo, ogni quarto di secondo, e verificata sull’acqua, sulle case e sugli edifici datati dell’edizione, sull’Arsenale chiuso e sulla profondità dell’acqua di lavoro sulle velme, e su ogni barca ferma e ogni altra barca in navigazione in un’ora dell’orologio comune; il campione estratto di 12 barche (scripts/boats.mjs --sample), 11 ormeggiate e 1 in navigazione, e i 4 ormeggi singoli aperti sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato con il rendering hardware in un rio, su un canale e dall’alto."
     },
     "sample": [
-      "c1200-m-ehvt22",
-      "c1200-w-o9a8cr",
-      "c1200-m-m909g1",
-      "c1200-m-a64gb7",
-      "c1200-m-lze45i",
-      "c1200-m-p23rfg",
-      "c1200-m-pc105g",
-      "c1200-m-o66vk2",
-      "c1200-m-loxgrw",
-      "c1200-m-dwbgsc",
-      "c1200-m-4yv1lv",
-      "c1200-m-pd4m7d"
+      "c1200-m-qi1sja",
+      "c1200-m-oy3w41",
+      "c1200-m-x0mvf1",
+      "c1200-m-guh8bo",
+      "c1200-m-0n931f",
+      "c1200-w-cztuc1",
+      "c1200-m-og9ufg",
+      "c1200-m-eqszvp",
+      "c1200-m-yngzz7",
+      "c1200-m-gwnq7a",
+      "c1200-m-bwx6zf",
+      "c1200-m-nla4l9"
     ],
     "berthsChecked": 4,
-    "failures": [
-      {
-        "feature": "nave",
-        "attribute": "footprint",
-        "finding": {
-          "en": "The 1268 ship dimensions cited from Jal (pp. 519–521) are those of the two ships the commune of Genoa contracted to build for Louis IX, not a Venetian contract.",
-          "it": "Le misure delle navi del 1268 citate da Jal (pp. 519–521) sono quelle delle due navi che il comune di Genova si impegnò a costruire per Luigi IX, non di un contratto veneziano."
-        },
-        "fix": {
-          "en": "The source, the reason and the note name the Genoese contract, a comparison for the Venetian round ship; the grade stays C.",
-          "it": "La fonte, la motivazione e la nota indicano il contratto genovese, termine di confronto per la nave tonda veneziana; il grado resta C."
-        },
-        "fixed": "c61c22fb"
-      },
-      {
-        "feature": "barca",
-        "attribute": "date",
-        "finding": {
-          "en": "The barca’s 6th–7th-century lagoon plank-boat date is cited to Medas 2017 and the Boccalama report, which do not state it.",
-          "it": "La datazione al VI–VII secolo della barca lagunare in tavole è attribuita a Medas 2017 e alla relazione di Boccalama, che non la riportano."
-        },
-        "fix": {
-          "en": "The date cites the Sant’Erasmo plank boat of Medas and Lezziero (2009).",
-          "it": "La data cita la barca in tavole di Sant’Erasmo di Medas e Lezziero (2009)."
-        },
-        "fixed": "c61c22fb"
-      },
-      {
-        "feature": "under-way rule",
-        "attribute": "position",
-        "finding": {
-          "en": "The under-way rule says galleys row from the Arsenale’s water gate, but the only galley under way lay 2.7 km west of it.",
-          "it": "La regola delle barche in navigazione dice che le galee vogano dalla porta d’acqua dell’Arsenale, ma l’unica galea in navigazione si trovava a 2,7 km a ovest."
-        },
-        "fix": {
-          "en": "Galleys are drawn only at their berths, and a keeled vessel under way keeps to the deep channels; the reason says so.",
-          "it": "Le galee sono disegnate solo agli ormeggi e un’imbarcazione con chiglia in navigazione resta nei canali profondi; la motivazione lo dice."
-        },
-        "fixed": "c61c22fb"
-      },
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
-        },
-        "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
-        },
-        "fixed": "7af0977d"
-      }
-    ],
+    "failures": [],
     "recheck": {
-      "reviewed": "7599a7ac",
+      "reviewed": "67b47ebf",
       "result": "passed",
       "note": {
-        "en": "Re-check of the fixed features by an independent agent at 7599a7ac: passed.",
-        "it": "Nuova verifica degli elementi corretti da parte di un agente indipendente a 7599a7ac: superata."
+        "en": "Confirmation of the final bake by an independent agent at 67b47ebf: passed. The berths, the moored boats and the 55 boats under way keep their places, 4 of them on new routes; every hull point of every boat under way, posed every half second through a full period, lies on water at least as deep as its drawn draught (0.20 m or more), and every boat under way, oars and all, posed every twentieth of a second, keeps off land, houses, the Rialto crossing and the closed Arsenale and meets no still boat and no other boat over an hour.",
+        "it": "Conferma del calcolo finale da parte di un agente indipendente a 67b47ebf: superata. Gli ormeggi singoli, le barche ormeggiate e le 55 barche in navigazione restano ai loro posti, 4 di esse su rotte nuove; ogni punto dello scafo di ogni barca in navigazione, mossa ogni mezzo secondo lungo un intero periodo, sta su acqua profonda almeno quanto il pescaggio con cui è disegnata (0,20 m o più), e ogni barca in navigazione, remi compresi, mossa ogni ventesimo di secondo, resta fuori da terra, case, passaggio di Rialto e Arsenale chiuso e in un’ora non tocca alcuna barca ferma né alcun’altra barca."
       }
     }
   },
   "c1346": {
     "status": "passed",
-    "reviewed": "a9047e46",
-    "run": "boats-c1346-a9047e46",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-c1346-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance reasons, checked against the sources they cite and against what is drawn, each type built under way and moored (speeds, crews and their places, oars, masts, the cog’s bowsprit and sails); the berths and moored boats compared with origin/main and found unchanged, and the boats under way, their quotas and the rii’s shortfall checked against the record’s ranges and its under-way reason; every boat under way posed with src/boat-motion.js through a full period every quarter second and tested against the edition’s water, houses and dated buildings and bridges, the closed Arsenale and the depth of the working water over the flats, and against every still boat and every other boat under way over an hour of the shared clock; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, and the 10 berths opened on the map and in the reader, in English and Italian; and the motion watched with hardware rendering on two rasconi, on a cargo boat among the flats and straight down.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste dell’aspetto, verificati sulle fonti citate e su ciò che è disegnato, costruendo ogni tipo in navigazione e all’ormeggio (velocità, equipaggi e loro posizioni, remi, alberi, bompresso e vele della cocca); gli ormeggi singoli e le barche ormeggiate confrontati con origin/main e trovati invariati, e le barche in navigazione, le loro quote e la mancanza nei rii verificate sugli intervalli del record e sulla motivazione della navigazione; ogni barca in navigazione mossa con src/boat-motion.js lungo un intero periodo, ogni quarto di secondo, e verificata sull’acqua, sulle case e sugli edifici e ponti datati dell’edizione, sull’Arsenale chiuso e sulla profondità dell’acqua di lavoro sulle velme, e su ogni barca ferma e ogni altra barca in navigazione in un’ora dell’orologio comune; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, e i 10 ormeggi singoli aperti sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato con il rendering hardware su due rascone, su una barca da carico fra le velme e dall’alto."
     },
     "sample": [
-      "c1346-m-bxb6pl",
-      "c1346-m-dohu22",
-      "c1346-m-t1t26i",
-      "c1346-m-67a7ps",
-      "c1346-m-qm1dp0",
-      "c1346-m-j46xfk",
-      "c1346-m-h79hke",
-      "c1346-m-0t7xzn",
-      "c1346-m-sgxi5u",
-      "c1346-m-tf6lpw",
-      "c1346-w-nz9xcb",
-      "c1346-m-czjy3w"
+      "c1346-m-9rsca5",
+      "c1346-m-a2c7l7",
+      "c1346-m-urtdvi",
+      "c1346-m-rdvhwv",
+      "c1346-m-s5dgcz",
+      "c1346-m-vqqs39",
+      "c1346-m-9eu9zd",
+      "c1346-m-1wb6ef",
+      "c1346-m-o5cbcy",
+      "c1346-m-vo8i9e",
+      "c1346-m-f2szzm",
+      "c1346-m-nu9ffx"
     ],
     "berthsChecked": 10,
     "failures": [
       {
-        "feature": "nave",
-        "attribute": "footprint",
-        "finding": {
-          "en": "The 1268 ship dimensions cited from Jal (pp. 519–521) are those of the two ships the commune of Genoa contracted to build for Louis IX, not a Venetian contract.",
-          "it": "Le misure delle navi del 1268 citate da Jal (pp. 519–521) sono quelle delle due navi che il comune di Genova si impegnò a costruire per Luigi IX, non di un contratto veneziano."
-        },
-        "fix": {
-          "en": "The source, the reason and the note name the Genoese contract, a comparison for the Venetian round ship; the grade stays C.",
-          "it": "La fonte, la motivazione e la nota indicano il contratto genovese, termine di confronto per la nave tonda veneziana; il grado resta C."
-        },
-        "fixed": "c61c22fb"
-      },
-      {
-        "feature": "barca",
-        "attribute": "date",
-        "finding": {
-          "en": "The barca’s 6th–7th-century lagoon plank-boat date is cited to Medas 2017 and the Boccalama report, which do not state it.",
-          "it": "La datazione al VI–VII secolo della barca lagunare in tavole è attribuita a Medas 2017 e alla relazione di Boccalama, che non la riportano."
-        },
-        "fix": {
-          "en": "The date cites the Sant’Erasmo plank boat of Medas and Lezziero (2009).",
-          "it": "La data cita la barca in tavole di Sant’Erasmo di Medas e Lezziero (2009)."
-        },
-        "fixed": "c61c22fb"
-      },
-      {
-        "feature": "c1346-w-3yc1df",
+        "feature": "routes",
         "attribute": "position",
         "finding": {
-          "en": "A light galley under way lay on the Giudecca shoals in 0.26 m of water at the working level, where it would be aground.",
-          "it": "Una galea sottile in navigazione stava sulle secche della Giudecca con 0,26 m d’acqua al livello di lavoro, dove sarebbe in secca."
+          "en": "Six boats under way move over the Rivoalto flats, which the edition models at 0.15 m of water at the working level (ground −0.71 m, water −0.56 m), less than their drawn draught: the rascona c1346-w-0hs3zs (0.21 m) over its whole 376 m route, and 5 of the 19 cargo boats (0.18 m), c1346-w-e36gp1, c1346-w-t6j9sw and c1346-w-vmcoz9 throughout, c1346-w-qm8zgs on the Grand Canal’s margins and c1346-w-zzycks for 48% and 23% of their periods. They would be aground; Penzo gives even an empty later rascona 0.35–0.38 m. Only keeled vessels are kept to the channels, and the under-way reason says only that barges are out on open water.",
+          "it": "Sei barche in navigazione passano sulle velme di Rivoalto, che l’edizione modella con 0,15 m d’acqua al livello di lavoro (fondo a −0,71 m, acqua a −0,56 m), meno del pescaggio con cui sono disegnate: la rascona c1346-w-0hs3zs (0,21 m) per tutta la sua rotta di 376 m, e 5 delle 19 barche da carico (0,18 m), c1346-w-e36gp1, c1346-w-t6j9sw e c1346-w-vmcoz9 per intero, c1346-w-qm8zgs sui margini del Canal Grande e c1346-w-zzycks per il 48% e il 23% del loro periodo. Sarebbero in secca; Penzo dà anche alla rascona più tarda scarica 0,35–0,38 m di pescaggio. Solo le imbarcazioni con chiglia sono tenute nei canali, e la motivazione della navigazione dice soltanto che le rascone sono in acque aperte."
         },
         "fix": {
-          "en": "A keeled vessel under way keeps to the deep channels; galleys are drawn only at their berths.",
-          "it": "Un’imbarcazione con chiglia in navigazione resta nei canali profondi; le galee sono disegnate solo agli ormeggi."
+          "en": "A boat under way keeps to water at least as deep as its drawn draught at the working level, as a keeled vessel keeps to the channels: the rascona and the cargo boat stay off the 0.15 m Rivoalto flats. Re-bake, and state in the under-way reason, in both languages, any class of water left short of its count.",
+          "it": "Una barca in navigazione resta in acque profonde almeno quanto il pescaggio con cui è disegnata, al livello di lavoro, come un’imbarcazione con chiglia resta nei canali: la rascona e la barca da carico stanno fuori dalle velme di Rivoalto da 0,15 m. Si ricalcoli e si dichiari nella motivazione della navigazione, in entrambe le lingue, ogni classe d’acqua che resti al di sotto del suo numero."
         },
-        "fixed": "c61c22fb"
-      },
-      {
-        "feature": "cocca",
-        "attribute": "height",
-        "finding": {
-          "en": "The cog’s high sides were credited to Villani, but Tucci takes them from the Hanseatic seals.",
-          "it": "Le fiancate alte della cocca erano attribuite a Villani, ma Tucci le ricava dai sigilli anseatici."
-        },
-        "fix": {
-          "en": "The reason gives the high sides to the Hanseatic seals and the high castles to Villani, as Tucci reports them.",
-          "it": "La motivazione attribuisce le fiancate alte ai sigilli anseatici e gli alti castelli a Villani, come li riporta Tucci."
-        },
-        "fixed": "c61c22fb"
-      },
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
-        },
-        "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
-        },
-        "fixed": "7af0977d"
+        "fixed": "a4995e19"
       }
     ],
     "recheck": {
-      "reviewed": "7599a7ac",
+      "reviewed": "67b47ebf",
       "result": "passed",
       "note": {
-        "en": "Re-check of the fixed features by an independent agent at 7599a7ac: passed.",
-        "it": "Nuova verifica degli elementi corretti da parte di un agente indipendente a 7599a7ac: superata."
+        "en": "Re-check of the fixed feature by an independent agent at b60d5cd2, and confirmation of the final bake at 67b47ebf: passed. Every hull point of every boat under way, posed every half second through a full period, lies on water at least as deep as its drawn draught: the cargo boats on 0.23 m or more, the rascone on 0.26 m or more, and only the small lagoon boats on the 0.15 m Rivoalto flats. The rii hold 2 of 5 cargo boats, 47 boats under way of 50, as the under-way reason states in both languages; the berths and moored boats are unchanged and the 107 boats under way keep their places, 10 of them on new routes in the final bake; and every boat under way, oars and all, posed every twentieth of a second, keeps off land, houses, the Rialto and Guglie bridges and the closed Arsenale and meets no still boat and no other boat over an hour.",
+        "it": "Nuova verifica dell’elemento corretto da parte di un agente indipendente a b60d5cd2, e conferma del calcolo finale a 67b47ebf: superata. Ogni punto dello scafo di ogni barca in navigazione, mossa ogni mezzo secondo lungo un intero periodo, sta su acqua profonda almeno quanto il pescaggio con cui è disegnata: le barche da carico su 0,23 m o più, le rascone su 0,26 m o più, e solo le barche lagunari sulle velme di Rivoalto da 0,15 m. I rii accolgono 2 barche da carico su 5, 47 barche in navigazione su 50, come dichiara la motivazione della navigazione in entrambe le lingue; gli ormeggi singoli e le barche ormeggiate sono invariati e le 107 barche in navigazione restano ai loro posti, 10 di esse su rotte nuove nel calcolo finale; e ogni barca in navigazione, remi compresi, mossa ogni ventesimo di secondo, resta fuori da terra, case, ponti di Rialto e delle Guglie e Arsenale chiuso e in un’ora non tocca alcuna barca ferma né alcun’altra barca."
       }
     }
   },
   "1500": {
     "status": "passed",
-    "reviewed": "a9047e46",
-    "run": "boats-1500-a9047e46",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-1500-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance reasons, checked against the sources they cite (Murray 1852, Capelli 1990, Penzo, Wikipedia, Michael of Rhodes, Il Gazzettino, and the de’ Barbari, Carpaccio and Bellini images) and against what is drawn under way and moored (speeds, crews and their places, caps, sails, bowsprit and jib, felze); the berths and moored boats compared with origin/main and found unchanged; the statistics checked against the record’s ranges and the stated shortfalls tested by placing the rii’s rowing boats alone; every boat under way posed with src/boat-motion.js every half second over an hour, its drawn plan, oars and all, tested against the edition’s water, bridges, piers, closed yard and every other boat; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, all 82 berths, and 9 boats under way on the map and in the reader, the sample, 7 berths and the 9 boats in English and Italian; and the motion watched with hardware rendering, from above and pitched.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste dell’aspetto, verificati sulle fonti citate (Murray 1852, Capelli 1990, Penzo, Wikipedia, Michele da Rodi, Il Gazzettino e le immagini di de’ Barbari, Carpaccio e Bellini) e su ciò che è disegnato in navigazione e all’ormeggio (velocità, equipaggi e loro posizioni, berretti, vele, bompresso e fiocco, felze); gli ormeggi singoli e le barche ormeggiate confrontati con origin/main e trovati invariati; le statistiche verificate sugli intervalli del record e le carenze dichiarate messe alla prova collocando da sole le barche a remi dei rii; ogni barca in navigazione mossa con src/boat-motion.js ogni mezzo secondo per un’ora, con la sua pianta disegnata, remi compresi, verificata sull’acqua, sui ponti, sui pontili, sul recinto chiuso dell’edizione e su ogni altra barca; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, tutti gli 82 ormeggi singoli e 9 barche in navigazione sulla mappa e nella scheda, il campione, 7 ormeggi e le 9 barche in inglese e in italiano; e il movimento osservato con il rendering hardware, dall’alto e in prospettiva."
     },
     "sample": [
-      "1500-m-xz9ajt",
-      "1500-m-efdev9",
-      "1500-m-0sogry",
-      "1500-m-if03vb",
-      "1500-m-995iai",
-      "1500-m-heavjd",
-      "1500-m-xbr33c",
-      "1500-w-itg3u9",
-      "1500-w-wlnn1z",
-      "1500-m-igjwi0",
-      "1500-m-46owb3",
-      "1500-m-50sjuy"
+      "1500-m-8kru02",
+      "1500-m-jme4y7",
+      "1500-m-3oy1jf",
+      "1500-m-nhbipy",
+      "1500-m-g8lidj",
+      "1500-m-sxytbz",
+      "1500-m-opp66b",
+      "1500-m-diag0h",
+      "1500-m-iptg91",
+      "1500-m-w60qe5",
+      "1500-m-27t1a7",
+      "1500-m-kr4ntt"
     ],
     "berthsChecked": 82,
     "failures": [
       {
-        "feature": "1500-arsenale-galley-1, 1500-arsenale-galley-2",
-        "attribute": "appearance",
-        "finding": {
-          "en": "The woodcut draws the two galleys in the Arsenale’s old basin without masts, but the atlas rigged them.",
-          "it": "La xilografia disegna senza alberi le due galee nella darsena vecchia dell’Arsenale, ma l’atlante le armava."
-        },
-        "fix": {
-          "en": "They are drawn as laid-up light galleys, without mast or yard.",
-          "it": "Sono disegnate come galee sottili in disarmo, senza albero né antenna."
-        },
-        "fixed": "7af0977d"
-      },
-      {
-        "feature": "1500-bacino-nave-1, 1500-dogana-nave-1, 1500-dogana-nave-3",
+        "feature": "nave-latina",
         "attribute": "position",
         "finding": {
-          "en": "The woodcut draws these three round ships with their bows to the east, but the atlas turned them west or south.",
-          "it": "La xilografia disegna queste tre navi tonde con la prua a est, ma l’atlante le orientava verso ovest o verso sud."
+          "en": "Two of the three lateen ships under way, 1500-w-6g3m3n and 1500-w-otqc2m, sail back and forth on the northern lagoon off Cannaregio (45.448–45.451 N, 12.315–12.328 E), 2.2–2.6 km from the Molo, on water where the woodcut draws no ship; only 1500-w-igsfhg, off Castello, sails where the motion reason places them, ‘working in or out of the basin’. On origin/main all three lay in the basin; the re-bake moved them, and neither the under-way reason nor the motion reason says so.",
+          "it": "Due delle tre navi latine in navigazione, 1500-w-6g3m3n e 1500-w-otqc2m, vanno avanti e indietro nella laguna nord davanti a Cannaregio (45,448–45,451 N, 12,315–12,328 E), a 2,2–2,6 km dal Molo, dove la xilografia non disegna alcuna nave; solo 1500-w-igsfhg, davanti a Castello, naviga dove la motivazione del movimento le colloca, «entrando o uscendo dal bacino». Su origin/main stavano tutte e tre nel bacino; il nuovo calcolo le ha spostate, e né la motivazione della navigazione né quella del movimento lo dicono."
         },
         "fix": {
-          "en": "Their headings are 85°, 85° and 70°, as the bowsprits, anchor cables and rudder show.",
-          "it": "Le loro prue sono a 85°, 85° e 70°, come mostrano bompressi, gomene e timone."
+          "en": "Keep the lateen ships under way on the basin of San Marco, the Giudecca canal and the water off Castello and the Arsenale, where the woodcut draws its ships, for example by giving the 1500 context a zone for keeled vessels under way, and re-bake with the berths and moored boats unchanged; or, if they stay in the northern lagoon, say in the motion and under-way reasons, in both languages, where two of the three sail and on what evidence.",
+          "it": "Si tengano le navi latine in navigazione nel bacino di San Marco, nel canale della Giudecca e nelle acque davanti a Castello e all’Arsenale, dove la xilografia disegna le navi, per esempio dando al contesto del 1500 una zona per gli scafi con chiglia in navigazione, e si rifaccia il calcolo lasciando invariati ormeggi singoli e barche ormeggiate; oppure, se restano nella laguna nord, le motivazioni del movimento e della navigazione dicano, in entrambe le lingue, dove ne navigano due su tre e su quale fonte."
         },
-        "fixed": "7af0977d"
-      },
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
-        },
-        "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
-        },
-        "fixed": "7af0977d"
-      },
-      {
-        "feature": "reader card",
-        "attribute": "appearance",
-        "finding": {
-          "en": "The Italian card read “Lunga circa … e larga …”, feminine even for masculine types such as the burchio.",
-          "it": "La scheda italiana diceva «Lunga circa … e larga …», al femminile anche per tipi maschili come il burchio."
-        },
-        "fix": {
-          "en": "The card gives “Lunghezza circa … m, larghezza … m”.",
-          "it": "La scheda indica «Lunghezza circa … m, larghezza … m»."
-        },
-        "fixed": "16ee6177"
+        "fixed": "a4995e19"
       }
     ],
     "recheck": {
-      "reviewed": "16ee6177",
+      "reviewed": "67b47ebf",
       "result": "passed",
       "note": {
-        "en": "The first re-check (7599a7ac) found the Italian card still gendered; fixed at 16ee6177, the second re-check passed it.",
-        "it": "La prima verifica (7599a7ac) ha trovato la scheda italiana ancora declinata al femminile; corretta a 16ee6177, la seconda verifica l’ha superata."
+        "en": "Re-check of the fixed feature by an independent agent at b60d5cd2 and again at the final bake, 67b47ebf: passed. The record keeps the lateen ships under way to a zone of the basin of San Marco, the Giudecca canal and the water off Castello and the Arsenale; the three sail off Castello, by San Giorgio and in the Giudecca canal, every part of each inside the zone over a full period, and the motion reason says so in both languages. The re-bakes that keep boats out of drawn buildings, tested against each boat’s whole drawn plan, replaced 7 moored rows in all, each of which met a drawn building, with others on water and clear of buildings and of every other boat, the berths and densities unchanged; no still boat’s whole plan meets a drawn building, and every boat under way, posed over an hour, keeps its hull and oars off land, out of buildings, from under bridges if masted, and clear of still boats and other boats. The shortfall sentences state the rii’s 23 of 48 gondolas and 29 of 32 rowing boats, 52 rather than 80, which placing the rowing boats alone confirms, and the canals’ 32 of 33 gondolas, 54 rather than 55, as the shipped statistics give, in both languages.",
+        "it": "Nuova verifica dell’elemento corretto da parte di un agente indipendente a b60d5cd2 e di nuovo sul calcolo finale, 67b47ebf: superata. Il record tiene le navi latine in navigazione in una zona che comprende il bacino di San Marco, il canale della Giudecca e le acque davanti a Castello e all’Arsenale; le tre navi navigano davanti a Castello, presso San Giorgio e nel canale della Giudecca, ogni loro parte dentro la zona per un intero periodo, e la motivazione del movimento lo dice in entrambe le lingue. I nuovi calcoli, che tengono le barche fuori dagli edifici disegnati verificando l’intera pianta disegnata di ogni barca, hanno sostituito in tutto 7 barche ormeggiate, ciascuna delle quali toccava un edificio disegnato, con altre sull’acqua, lontane dagli edifici e da ogni altra barca, con ormeggi singoli e densità invariati; la pianta intera di nessuna barca ferma tocca un edificio disegnato, e ogni barca in navigazione, mossa per un’ora, tiene scafo e remi fuori da terra e dagli edifici, lontano dai ponti se alberata e lontano dalle barche ferme e dalle altre barche. Le frasi sulle carenze indicano, in entrambe le lingue, nei rii 23 gondole su 48 e 29 barche a remi su 32, 52 anziché 80, come conferma la prova delle barche a remi collocate da sole, e nei canali 32 gondole su 33, 54 anziché 55, come danno le statistiche pubblicate."
       }
     }
   },
   "c1729": {
     "status": "passed",
-    "reviewed": "a9047e46",
-    "run": "boats-c1729-a9047e46",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-c1729-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance and height reasons, checked against the sources they cite (Wright, Keysler, Montesquieu, de Brosses and Murray in their Internet Archive texts, Capelli’s abstract, Camuffo, Penzo’s pages, and Canaletto’s Riva degli Schiavoni, Grand Canal from Palazzo Balbi, Rio dei Mendicanti and Ascension Day) and against what is drawn (speeds, crews and their places, caps and sashes, the ferro and the felze, sails, bowsprits and jibs); the berths and moored boats compared with origin/main and found unchanged, and the counts under way checked against the record’s mix and the under-way reason; every boat under way posed with src/boat-motion.js every quarter second over an hour and through a full period, and tested against the edition’s water, the moored and placed boats, the other boats under way and, for masted vessels, the bridges; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, the 15 berths and one boat under way of each of the 7 types on the map and in the reader, in English and Italian; and the motion watched with hardware rendering in the basin, on the Grand Canal at Rialto, in a Giudecca rio and off Castello, and from straight above.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste di aspetto e altezza, verificati sulle fonti citate (Wright, Keysler, Montesquieu, de Brosses e Murray nei testi di Internet Archive, il riassunto di Capelli, Camuffo, le pagine di Penzo e, di Canaletto, la Riva degli Schiavoni, il Canal Grande da palazzo Balbi, il rio dei Mendicanti e la Sensa) e su ciò che è disegnato (velocità, equipaggi e loro posizioni, berretti e fasce, ferro e felze, vele, bompressi e fiocchi); gli ormeggi singoli e le barche ormeggiate confrontati con origin/main e trovati invariati, e i numeri in navigazione verificati sulla composizione del record e sulla motivazione della navigazione; ogni barca in navigazione mossa con src/boat-motion.js ogni quarto di secondo per un’ora e lungo un intero periodo, e verificata sull’acqua dell’edizione, sulle barche ormeggiate e collocate singolarmente, sulle altre barche in navigazione e, per le imbarcazioni alberate, sui ponti; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, i 15 ormeggi singoli e una barca in navigazione per ciascuno dei 7 tipi sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato con il rendering hardware nel bacino, sul Canal Grande a Rialto, in un rio della Giudecca e davanti a Castello, e dall’alto in verticale."
     },
     "sample": [
-      "c1729-m-e018fe",
-      "c1729-m-h8zssd",
-      "c1729-m-6xz2u2",
-      "c1729-m-mttm9u",
-      "c1729-m-qcrciv",
-      "c1729-m-rilkgr",
-      "c1729-m-hwq0vp",
-      "c1729-m-ipgxcw",
-      "c1729-m-lht5n4",
-      "c1729-m-6rcowr",
-      "c1729-m-czqtlx",
-      "c1729-m-yjbx6c"
+      "c1729-m-gjubyk",
+      "c1729-m-a7ssxs",
+      "c1729-m-2r6x5u",
+      "c1729-m-yc9upv",
+      "c1729-m-hlqppw",
+      "c1729-m-7zw4dl",
+      "c1729-m-uh3zp4",
+      "c1729-m-dq18z5",
+      "c1729-m-94qvq9",
+      "c1729-m-1a1wrq",
+      "c1729-m-yssw49",
+      "c1729-m-mlyexd"
     ],
     "berthsChecked": 15,
-    "failures": [
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
-        },
-        "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
-        },
-        "fixed": "1b999fb4"
-      },
-      {
-        "feature": "c1729-galea-ca-di-dio",
-        "attribute": "position",
-        "finding": {
-          "en": "Canaletto paints the galley broadside, stern towards the Riva and bow out into the basin, not heading west.",
-          "it": "Canaletto dipinge la galea di fianco, con la poppa verso la Riva e la prua verso il bacino, non con la prua a ovest."
-        },
-        "fix": {
-          "en": "Its heading is 200°, stern to the Riva.",
-          "it": "La sua prua è a 200°, di poppa verso la Riva."
-        },
-        "fixed": "1b999fb4"
-      }
-    ],
+    "failures": [],
     "recheck": {
-      "reviewed": "16ee6177",
+      "reviewed": "67b47ebf",
       "result": "passed",
       "note": {
-        "en": "Re-check at 7599a7ac passed the fixes; the stale lines it found in the period note were corrected at 16ee6177 and confirmed by a second re-check.",
-        "it": "La nuova verifica a 7599a7ac ha superato le correzioni; le righe non aggiornate che ha trovato nella nota del periodo sono state corrette a 16ee6177 e confermate da una seconda verifica."
+        "en": "Re-checks by an independent agent of the re-bakes and the fixed nits at b60d5cd2 and finally 67b47ebf: passed. The five moored rows the two re-bakes replaced for touching drawn buildings, three and then two, gave way to rows that lie wholly on the water, in no drawn building and clear of every boat, as does every other placed boat; the berths and all other moored rows are unchanged. After both re-bakes the rii hold 29 of 56 gondolas without felze and 31 of 64 small rowing boats, 100 boats under way of 160, as the regenerated reason states in both languages, every other type in full. Every boat under way, posed every quarter second over an hour, stays on the water, out of every drawn building and clear of every other boat, with no masted vessel under a bridge. The forward gondolier’s ochre jacket, the tartana’s bare near yards, and the burchiello’s rowed 4 km/h beside the towed passage and Keysler’s Italian miles are stated as drawn, in English and Italian, and the boats changed at b60d5cd2 read right on the map and in the reader.",
+        "it": "Nuove verifiche da parte di un agente indipendente dei nuovi calcoli e dei rilievi minori corretti a b60d5cd2 e infine a 67b47ebf: superate. Le cinque barche ormeggiate che i due nuovi calcoli hanno sostituito perché toccavano edifici disegnati, tre e poi due, hanno lasciato il posto a barche che stanno interamente sull’acqua, in nessun edificio disegnato e lontane da ogni barca, come ogni altra barca collocata; gli ormeggi singoli e tutte le altre barche ormeggiate sono invariati. Dopo i due nuovi calcoli i rii accolgono 29 gondole senza felze su 56 e 31 barchette a remi su 64, 100 barche in navigazione su 160, come dichiara in entrambe le lingue la motivazione rigenerata, e ogni altro tipo per intero. Ogni barca in navigazione, mossa ogni quarto di secondo per un’ora, resta sull’acqua, fuori da ogni edificio disegnato e lontana da ogni altra barca, e nessuna imbarcazione alberata passa sotto un ponte. La giubba ocra del gondoliere di prua, i pennoni nudi dei bastimenti più vicini e i 4 km/h a remi del burchiello, accanto al viaggio rimorchiato e alle miglia italiane di Keysler, sono dichiarati come disegnati, in inglese e in italiano, e le barche cambiate a b60d5cd2 sono corrette sulla mappa e nella scheda."
       }
     }
   },
   "1846": {
     "status": "passed",
-    "reviewed": "a9047e46",
-    "run": "boats-1846-a9047e46",
-    "date": "2026-12-11",
+    "reviewed": "590413e3",
+    "run": "boats-1846-590413e3",
+    "date": "2026-12-12",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance, height and date reasons, checked against the sources they cite and against what is drawn (speeds, crews and their places, the ferro, the paddle boxes); the placements compared with origin/main and found unchanged apart from the new routes; the routes read against scripts/boats.mjs, every routed boat posed through a full period with src/boat-motion.js and tested against the edition’s water, bridges and boats, and every pair of boats under way posed over an hour of the shared clock; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, the 8 berths and 8 boats under way on the map and in the reader, in English and Italian; and the motion watched at Rialto, in the basin and on a bragozzo under sail.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste di aspetto, altezza e data, verificati sulle fonti citate e su ciò che è disegnato (velocità, equipaggi e loro posizioni, ferro, tamburi delle ruote); le collocazioni confrontate con origin/main e trovate invariate salvo le nuove rotte; le rotte lette sulle regole di scripts/boats.mjs, ogni barca con rotta mossa lungo un intero periodo con src/boat-motion.js e verificata sull’acqua, sui ponti e sulle barche dell’edizione, e ogni coppia di barche in navigazione mossa su un’ora dell’orologio comune; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, gli 8 ormeggi singoli e 8 barche in navigazione sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato a Rialto, nel bacino e su un bragozzo sotto vela."
     },
     "sample": [
-      "1846-m-wg5sn6",
-      "1846-m-53oa19",
-      "1846-m-bi1f05",
-      "1846-m-v2pxv9",
-      "1846-m-bbbzvv",
-      "1846-m-uus4ef",
-      "1846-m-pfmmup",
-      "1846-m-lkr7so",
-      "1846-m-g1x60g",
-      "1846-m-ha2xto",
-      "1846-m-ucvzb8",
-      "1846-m-3z36jk"
+      "1846-m-a5r21u",
+      "1846-m-xsbatu",
+      "1846-m-inp8ed",
+      "1846-m-u4jcd1",
+      "1846-m-ncnp3u",
+      "1846-m-7c6vfr",
+      "1846-m-l8a57i",
+      "1846-m-4wuj7p",
+      "1846-m-pzgn82",
+      "1846-m-tedpui",
+      "1846-m-5b2rdq",
+      "1846-m-86y7jx"
     ],
     "berthsChecked": 8,
     "failures": [
       {
-        "feature": "square-rigger",
-        "attribute": "date",
+        "feature": "routes",
+        "attribute": "motion",
         "finding": {
-          "en": "The square-rigger’s presence in 1846 rests only on Mecklenburg’s view of 1849, which the record treats as carried back for the coasters.",
-          "it": "La presenza del veliero a vele quadre nel 1846 si basa solo sulla veduta di Mecklenburg del 1849, che il record considera riportata indietro per i velieri da cabotaggio."
+          "en": "42 of the 100 boats under way in the rii have no route (stats.routes.rioStill 42): 23 of 38 gondolas, 11 of 19 gondolas with felze, 6 of 39 sandoli and 2 of 4 topi. They never move and their rowers stand frozen mid-rio, while the reader calls each one under way and shows its Motion grade with a speed. The record does not say so.",
+          "it": "42 delle 100 barche in navigazione nei rii non hanno rotta (stats.routes.rioStill 42): 23 gondole su 38, 11 gondole con felze su 19, 6 sandoli su 39 e 2 topi su 4. Non si muovono mai e i loro vogatori restano fermi a metà rio, mentre la scheda le dice in navigazione e ne mostra il grado di movimento con una velocità. Il record non lo dice."
         },
         "fix": {
-          "en": "Its date is C.",
-          "it": "La sua data è C."
+          "en": "Every boat under way moves: bake a route for each, or place the rio boats under way only where a route exists, until stats.routes.rioStill is 0. A boat left still is neither called under way nor shown with the motion grade.",
+          "it": "Ogni barca in navigazione si muove: si calcoli una rotta per ciascuna, oppure si collochino le barche in navigazione nei rii solo dove esiste una rotta, finché stats.routes.rioStill sia 0. Una barca che resta ferma non è detta in navigazione e non mostra il grado di movimento."
         },
-        "fixed": "808fd85c"
+        "fixed": "4714ddf2"
       },
       {
-        "feature": "moored and under-way rules",
+        "feature": "routes",
         "attribute": "position",
         "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
+          "en": "Boats under way pass through one another: the bake keeps routes clear only of moored and placed boats, and nothing at runtime keeps boats under way apart. Over an hour of the clock, 141 pairs of moving boats and 9 pairs of a moving and a still boat under way overlap, for about 12,960 overlap-seconds. 1846-w-t1opof and 1846-w-g6j369, which start about 24 m apart on the same Grand Canal route at Rialto, lie inside each other for over five minutes; the sandolo 1846-w-gybaf3 rows through the still gondola 1846-w-dx26o8 every 2.5 minutes.",
+          "it": "Le barche in navigazione si attraversano a vicenda: il calcolo tiene le rotte lontane solo dalle barche ormeggiate e collocate singolarmente, e in esecuzione nulla separa le barche in navigazione. In un’ora dell’orologio si sovrappongono 141 coppie di barche in moto e 9 coppie di una barca in moto e una ferma in navigazione, per circa 12.960 secondi di sovrapposizione. 1846-w-t1opof e 1846-w-g6j369, che partono a circa 24 m di distanza sulla stessa rotta del Canal Grande a Rialto, stanno l’una dentro l’altra per oltre cinque minuti; il sandolo 1846-w-gybaf3 attraversa la gondola ferma 1846-w-dx26o8 ogni due minuti e mezzo."
         },
         "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
+          "en": "No two boats under way overlap at any time: keep routes clear of the still boats under way and of each other, and add a test that poses every boat under way over an hour and finds no overlap.",
+          "it": "Due barche in navigazione non si sovrappongono mai: le rotte evitino le barche ferme in navigazione e le altre rotte, e si aggiunga un test che muova ogni barca in navigazione per un’ora senza trovare sovrapposizioni."
         },
-        "fixed": "7af0977d"
+        "fixed": "b9ee2e6c"
+      },
+      {
+        "feature": "gondola",
+        "attribute": "appearance",
+        "finding": {
+          "en": "The reason gives the gondolier a white shirt with a red cap and sash, as Mecklenburg paints him, and says no 1840s view shows the straw hat; the model draws him in off-white with a pale grey-beige brimmed hat and no sash, which reads as the straw hat.",
+          "it": "La motivazione dà al gondoliere camicia bianca, berretto e fascia rossi, come lo dipinge Mecklenburg, e dice che nessuna veduta degli anni Quaranta mostra il cappello di paglia; il modello lo disegna in bianco sporco con un cappello a tesa grigio-beige chiaro e senza fascia, che si legge come il cappello di paglia."
+        },
+        "fix": {
+          "en": "Draw the gondolier with a red brimless cap and a red sash at the waist, as Mecklenburg paints him; draw other crews’ caps only where the reasons name them, or state a source for the hat.",
+          "it": "Si disegni il gondoliere con un berretto rosso senza tesa e una fascia rossa in vita, come lo dipinge Mecklenburg; si disegnino i berretti degli altri equipaggi solo dove le motivazioni li nominano, o si indichi una fonte per il cappello."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "gondola-felze",
+        "attribute": "appearance",
+        "finding": {
+          "en": "The reason gives the two gondoliers white shirts with red caps and sashes, as for the open gondola; both are drawn with a pale grey-beige brimmed hat and no sash.",
+          "it": "La motivazione dà ai due gondolieri camicie bianche, berretti e fasce rossi, come per la gondola scoperta; entrambi sono disegnati con un cappello a tesa grigio-beige chiaro e senza fascia."
+        },
+        "fix": {
+          "en": "Draw both gondoliers with red brimless caps and red sashes, as for the open gondola.",
+          "it": "Si disegnino entrambi i gondolieri con berretti rossi senza tesa e fasce rosse, come per la gondola scoperta."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "gondola",
+        "attribute": "height",
+        "finding": {
+          "en": "The 0.9 m ferro stands on a stem head 1 m above the gunwale, so its top is about 2.2 m above the water, above the standing gondolier’s head. In Mecklenburg’s view of 1849, from which it is measured, its top is about 1.1–1.3 m above the water, near the gondolier’s knee, as the gap boats-1846-ferro-size records; the height reason does not say so.",
+          "it": "Il ferro di 0,9 m poggia su una cima di prua 1 m sopra il bordo, perciò la sua cima sta a circa 2,2 m sull’acqua, sopra la testa del gondoliere in piedi. Nella veduta di Mecklenburg del 1849, da cui è misurato, la cima sta a circa 1,1–1,3 m sull’acqua, all’altezza del ginocchio del gondoliere, come registra la lacuna boats-1846-ferro-size; la motivazione dell’altezza non lo dice."
+        },
+        "fix": {
+          "en": "Lower the stem head so the ferro’s top stands about 1.1–1.3 m above the water, as Mecklenburg paints it, or grade the height D with the conflict stated.",
+          "it": "Si abbassi la cima di prua perché la cima del ferro stia a circa 1,1–1,3 m sull’acqua, come la dipinge Mecklenburg, o si dia all’altezza il grado D dichiarando il contrasto."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "gondola-felze",
+        "attribute": "height",
+        "finding": {
+          "en": "As for the open gondola: the ferro’s top is drawn about 2.2 m above the water, where Mecklenburg shows about 1.1–1.3 m.",
+          "it": "Come per la gondola scoperta: la cima del ferro è disegnata a circa 2,2 m sull’acqua, dove Mecklenburg la mostra a circa 1,1–1,3 m."
+        },
+        "fix": {
+          "en": "Lower the stem head with the open gondola’s, so the ferro’s top stands about 1.1–1.3 m above the water, or grade the height D with the conflict stated.",
+          "it": "Si abbassi la cima di prua come per la gondola scoperta, perché la cima del ferro stia a circa 1,1–1,3 m sull’acqua, o si dia all’altezza il grado D dichiarando il contrasto."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "trabaccolo",
+        "attribute": "height",
+        "finding": {
+          "en": "The reason says the bowsprit is not drawn, but every trabaccolo now has a bowsprit about 5.6 m outboard, with a jib stowed along it at moorings and set under sail; the appearance reason names only lug sails.",
+          "it": "La motivazione dice che il bompresso non è disegnato, ma ogni trabaccolo ha ora un bompresso sporgente di circa 5,6 m, con un fiocco raccolto lungo di esso all’ormeggio e alzato sotto vela; la motivazione dell’aspetto nomina solo le vele al terzo."
+        },
+        "fix": {
+          "en": "State the bowsprit in the height reason, after Penzo’s ‘a due alberi e bompresso’, and the jib with a source, in both languages and in the c. 1863 and c. 1886 records; or stop drawing them.",
+          "it": "Si dichiari il bompresso nella motivazione dell’altezza, secondo il «a due alberi e bompresso» di Penzo, e il fiocco con una fonte, in entrambe le lingue e nei record del 1863 e del 1886 circa; oppure non li si disegni."
+        },
+        "fixed": "67cb0649"
+      },
+      {
+        "feature": "routes",
+        "attribute": "position",
+        "finding": {
+          "en": "Found at the re-check of b9ee2e6c: placing a boat under way only where it has its own corridor skewed the rii’s boats under way to 57 sandoli of 73 (78%), against the record’s 0.35, with 13 gondolas against 0.45, and left the canals one cargo boat of 40 against 0.15; the under-way reason did not say so.",
+          "it": "Rilevato alla verifica di b9ee2e6c: collocare una barca in navigazione solo dove ha un corridoio proprio ha sbilanciato le barche in navigazione nei rii a 57 sandoli su 73 (78%), contro lo 0,35 del record, con 13 gondole contro 0,45, e ha lasciato sui canali una barca da carico su 40 contro 0,15; la motivazione della navigazione non lo diceva."
+        },
+        "fix": {
+          "en": "Keep the record’s mix under way in the rii and on the canals, or state the drawn counts and mix, and why, in the under-way reason in both languages.",
+          "it": "Si mantenga la composizione del record per le barche in navigazione nei rii e sui canali, oppure si dichiarino nella motivazione della navigazione, in entrambe le lingue, i numeri e la composizione disegnati e il perché."
+        },
+        "fixed": "ae9542da"
+      },
+      {
+        "feature": "gondola, gondola-felze, sandolo",
+        "attribute": "appearance",
+        "finding": {
+          "en": "Found at the re-check of ae9542da, and present at the reviewed commit: in a straight-down view (pitch 0°) the open boats’ floors and lower hulls do not draw and the water shows through them; a sandolo under way appears as a rower standing on the water. From 10° of pitch the hulls draw whole.",
+          "it": "Rilevato alla verifica di ae9542da, e presente già al commit esaminato: nella vista verticale (inclinazione 0°) il pagliolo e la parte bassa dello scafo delle barche aperte non vengono disegnati e attraverso di essi si vede l’acqua; un sandolo in navigazione appare come un vogatore in piedi sull’acqua. Da 10° di inclinazione gli scafi sono disegnati per intero."
+        },
+        "fix": {
+          "en": "At every pitch, including 0°, each hull draws its floor, end decks and sides, and no water shows through a boat.",
+          "it": "A ogni inclinazione, 0° compreso, ogni scafo disegna il pagliolo, le coperte d’estremità e i fianchi, e attraverso una barca non si vede l’acqua."
+        },
+        "fixed": "3866333f"
       }
     ],
     "recheck": {
-      "reviewed": "7599a7ac",
+      "reviewed": "67b47ebf",
       "result": "passed",
       "note": {
-        "en": "Re-check of the fixed features by an independent agent at 7599a7ac: passed.",
-        "it": "Nuova verifica degli elementi corretti da parte di un agente indipendente a 7599a7ac: superata."
+        "en": "Re-check of the fixed features by an independent agent, at b9ee2e6c, ae9542da and finally 3866333f: passed. Every boat under way moves on its own water, with no hull or oar meeting land, a moored boat or another boat over an hour; each type meets its quota except the gondolas of the rii, as the record states; the gondoliers’ dress, the ferro and the trabaccolo’s bowsprit match their reasons; and the hulls draw whole at pitch 0. Re-checks by an independent agent of the re-bakes at b60d5cd2 and finally 67b47ebf: passed. The seven moored rows the two re-bakes replaced for touching drawn buildings, four and then three, among them the sampled 1846-m-5b2rdq, gave way to rows that lie wholly on the water, in no drawn building and clear of every boat, as does every other placed boat; the berths and all other moored rows are unchanged. Eleven boats under way in the rii changed at b60d5cd2 and seven routes moved at 67b47ebf; every type still meets its quota except the rii’s gondolas, 21 of 45, with 76 of 100 boats under way there, as the regenerated reason states. Every boat under way, posed every quarter second over an hour, stays on the water, out of every drawn building and clear of every other boat, with no masted vessel under a bridge. The sandolo’s motion reason takes its starboard oar from Penzo’s gondola page and its stroke as the principal of his three kinds of Venetian rowing, as those pages say, in English and Italian, and the boats changed at b60d5cd2 read right on the map and in the reader.",
+        "it": "Nuova verifica degli elementi corretti da parte di un agente indipendente, a b9ee2e6c, ae9542da e infine 3866333f: superata. Ogni barca in navigazione si muove su un’acqua propria, senza che scafo o remo tocchi terra, una barca ormeggiata o un’altra barca in un’ora; ogni tipo raggiunge la sua quota salvo le gondole dei rii, come dichiara il record; l’abito dei gondolieri, il ferro e il bompresso del trabaccolo corrispondono alle motivazioni; e gli scafi sono disegnati per intero a inclinazione 0. Nuove verifiche da parte di un agente indipendente dei nuovi calcoli a b60d5cd2 e infine a 67b47ebf: superate. Le sette barche ormeggiate che i due nuovi calcoli hanno sostituito perché toccavano edifici disegnati, quattro e poi tre, fra cui la 1846-m-5b2rdq del campione, hanno lasciato il posto a barche che stanno interamente sull’acqua, in nessun edificio disegnato e lontane da ogni barca, come ogni altra barca collocata; gli ormeggi singoli e tutte le altre barche ormeggiate sono invariati. A b60d5cd2 sono cambiate undici barche in navigazione nei rii e a 67b47ebf si sono spostate sette rotte; ogni tipo raggiunge ancora la sua quota salvo le gondole dei rii, 21 su 45, con 76 barche in navigazione nei rii su 100, come dichiara la motivazione rigenerata. Ogni barca in navigazione, mossa ogni quarto di secondo per un’ora, resta sull’acqua, fuori da ogni edificio disegnato e lontana da ogni altra barca, e nessuna imbarcazione alberata passa sotto un ponte. La motivazione del movimento del sandolo trae il remo a destra dalla pagina di Penzo sulla gondola e la voga dalla principale dei suoi tre tipi di voga alla veneta, come dicono quelle pagine, in inglese e in italiano, e le barche cambiate a b60d5cd2 sono corrette sulla mappa e nella scheda."
       }
     }
   },
   "c1863": {
     "status": "passed",
-    "reviewed": "a9047e46",
-    "run": "boats-c1863-a9047e46",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-c1863-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance, height and date reasons, checked against the sources they cite (Murray 1863, Penzo, Capelli 1990, the Naya, Ponti and Rijksmuseum photographs, the Lloyd advertisement of 1848, Sattler and Law) and against what each type draws under way and moored (speeds, crews and their places, sails, bowsprit and jib, the ferro, the felze, the paddle boxes, a symmetric hull); the berths and moored boats compared with origin/main and found unchanged; the counts under way and each type’s quota checked against the record and its under-way reason; every boat under way posed with src/boat-motion.js every half second for an hour and found clear of land, the walled Arsenale, moored boats and other boats, with no masted vessel over a bridge; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, and the 9 berths opened on the map and in the reader, in English and Italian; and the motion watched with hardware rendering at Rialto, in the basin and on open water, with a straight-down view of a rio.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste di aspetto, altezza e data, verificati sulle fonti citate (Murray 1863, Penzo, Capelli 1990, le fotografie di Naya, di Ponti e del Rijksmuseum, l’inserzione del Lloyd del 1848, Sattler e Law) e su ciò che ogni tipo disegna in navigazione e all’ormeggio (velocità, equipaggi e loro posizioni, vele, bompresso e fiocco, ferro, felze, tamburi delle ruote, scafo simmetrico); gli ormeggi singoli e le barche ormeggiate confrontati con origin/main e trovati invariati; i numeri in navigazione e la quota di ogni tipo verificati sul record e sulla motivazione della navigazione; ogni barca in navigazione mossa con src/boat-motion.js ogni mezzo secondo per un’ora e trovata lontana da terra, dalle acque cintate dell’Arsenale, dalle barche ormeggiate e dalle altre barche, senza alcuna imbarcazione con alberi sopra un ponte; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, e i 9 ormeggi singoli aperti sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato con il rendering hardware a Rialto, nel bacino e sull’acqua aperta, con una vista verticale di un rio."
     },
     "sample": [
-      "c1863-m-t24d0s",
-      "c1863-m-a0b79i",
-      "c1863-m-8owafl",
-      "c1863-m-wpvtsn",
-      "c1863-m-fxtkwr",
-      "c1863-m-m38ow3",
-      "c1863-m-6t6u2k",
-      "c1863-m-4rb696",
-      "c1863-m-ipgxcw",
-      "c1863-m-l0bfdc",
-      "c1863-m-hfb3yb",
-      "c1863-m-0j4npa"
+      "c1863-m-6v23b3",
+      "c1863-m-keo842",
+      "c1863-m-0b9515",
+      "c1863-m-beucm0",
+      "c1863-m-w0i2z7",
+      "c1863-m-28ig8c",
+      "c1863-m-mnfkdb",
+      "c1863-m-8xszys",
+      "c1863-m-arc7w5",
+      "c1863-m-m1atv6",
+      "c1863-m-xq9a8d",
+      "c1863-m-biqd88"
     ],
     "berthsChecked": 9,
-    "failures": [
-      {
-        "feature": "c1863-lloyd-steamer, paddle-steamer",
-        "attribute": "position, date",
-        "finding": {
-          "en": "In Murray’s guide of 1863 the moorings opposite the Riva belong to the Chioggia steamboat; for Trieste it gives only the sailings, and it does not say the steamers were paddle-driven.",
-          "it": "Nella guida Murray del 1863 l’ormeggio di fronte alla Riva è quello del battello per Chioggia; per Trieste la guida dà solo le partenze e non dice che i piroscafi fossero a ruote."
-        },
-        "fix": {
-          "en": "The moorings are carried forward from Murray 1852; the paddle steamer’s date is C on the 1863 sailings.",
-          "it": "L’ormeggio è riportato dalla guida Murray del 1852; la data del piroscafo a ruote è C sulle partenze del 1863."
-        },
-        "fixed": "808fd85c"
-      },
-      {
-        "feature": "paddle-steamer",
-        "attribute": "appearance",
-        "finding": {
-          "en": "Ponti’s photograph shows only the funnels of the Lido boats, not a Lloyd steamer’s hull and funnel.",
-          "it": "La fotografia di Ponti mostra solo i fumaioli dei battelli del Lido, non scafo e fumaiolo di un piroscafo del Lloyd."
-        },
-        "fix": {
-          "en": "Its colours are D, assumed.",
-          "it": "I suoi colori sono D, presunti."
-        },
-        "fixed": "808fd85c"
-      },
-      {
-        "feature": "square-rigger",
-        "attribute": "appearance",
-        "finding": {
-          "en": "Law’s view of the 1880s paints the ship with a pale lower hull, so it cannot be cited for a dark hull.",
-          "it": "La veduta di Law degli anni Ottanta dipinge la nave con opera viva chiara, quindi non può essere citata per uno scafo scuro."
-        },
-        "fix": {
-          "en": "The reason cites Mecklenburg’s view of 1849 only.",
-          "it": "La motivazione cita solo la veduta di Mecklenburg del 1849."
-        },
-        "fixed": "808fd85c"
-      },
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
-        },
-        "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
-        },
-        "fixed": "7af0977d"
-      }
-    ],
+    "failures": [],
     "recheck": {
-      "reviewed": "7599a7ac",
+      "reviewed": "67b47ebf",
       "result": "passed",
       "note": {
-        "en": "Re-check of the fixed features by an independent agent at 7599a7ac: passed.",
-        "it": "Nuova verifica degli elementi corretti da parte di un agente indipendente a 7599a7ac: superata."
+        "en": "Re-check by an independent agent of what the fix re-bakes and the nit fixes changed, at b60d5cd2 and finally 67b47ebf: passed. Five moored rows were replaced, four that lay in drawn buildings and a trabaccolo whose bowsprit met one, each by a place clear of every building; the berths and the sample are unchanged. Every boat under way, posed every half second for an hour, keeps its whole plan clear of land, drawn buildings, the walled Arsenale, moored boats and other boats, with no masted vessel over a bridge; the rii hold 76 boats under way, 21 of the 45 gondolas, as the record states. The revised motion, appearance and date reasons match Penzo and Murray’s pages 344 and 545 in both languages.",
+        "it": "Nuova verifica da parte di un agente indipendente di ciò che i nuovi calcoli e le correzioni minori hanno cambiato, a b60d5cd2 e infine a 67b47ebf: superata. Cinque barche ormeggiate sono state sostituite, quattro che stavano in edifici disegnati e un trabaccolo il cui bompresso ne toccava uno, ciascuna con un posto lontano da ogni edificio; ormeggi singoli e campione sono invariati. Ogni barca in navigazione, mossa ogni mezzo secondo per un’ora, tiene tutta la sua pianta lontana da terra, dagli edifici disegnati, dalle acque cintate dell’Arsenale, dalle barche ormeggiate e dalle altre barche, senza alcuna imbarcazione con alberi sopra un ponte; i rii accolgono 76 barche in navigazione, 21 gondole su 45, come dichiara il record. Le motivazioni riviste di movimento, aspetto e data corrispondono a Penzo e alle pagine 344 e 545 di Murray in entrambe le lingue."
       }
     }
   },
   "c1886": {
     "status": "passed",
-    "reviewed": "a9047e46",
-    "run": "boats-c1886-a9047e46",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-c1886-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance, height and date reasons, checked against the sources they cite (Baedeker 1886, Murray 1863, Penzo, Capelli 1990, the Naya and Rijksmuseum photographs, Sattler, Law, ANVO, the Lido consortium and Unioncamere) and against what each type draws under way and moored (speeds, crews and their places, sails, bowsprit and jib, the ferro, the felze, the vaporetto’s helm, a symmetric hull); the berths and moored boats compared with origin/main and found unchanged; the counts under way and each type’s quota checked against the record and its under-way reason, and each vaporetto’s place under way read against Baedeker’s line of 1886; every boat under way posed with src/boat-motion.js every half second for an hour and found clear of land, the walled Arsenale and its dry docks, moored boats and other boats, with no masted or funnelled vessel over a bridge; the seeded sample of 12 (scripts/boats.mjs --sample), 10 moored and 2 under way, and the 10 berths opened on the map and in the reader, in English and Italian; and the motion watched with hardware rendering on the Grand Canal, in the basin, on open water and at each vaporetto, with a straight-down view of a rio.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste di aspetto, altezza e data, verificati sulle fonti citate (Baedeker 1886, Murray 1863, Penzo, Capelli 1990, le fotografie di Naya e del Rijksmuseum, Sattler, Law, l’ANVO, il consorzio del Lido e Unioncamere) e su ciò che ogni tipo disegna in navigazione e all’ormeggio (velocità, equipaggi e loro posizioni, vele, bompresso e fiocco, ferro, felze, il timone del vaporetto, scafo simmetrico); gli ormeggi singoli e le barche ormeggiate confrontati con origin/main e trovati invariati; i numeri in navigazione e la quota di ogni tipo verificati sul record e sulla motivazione della navigazione, e il posto di ogni vaporetto in navigazione confrontato con la linea di Baedeker del 1886; ogni barca in navigazione mossa con src/boat-motion.js ogni mezzo secondo per un’ora e trovata lontana da terra, dalle acque cintate dell’Arsenale e dai suoi bacini di carenaggio, dalle barche ormeggiate e dalle altre barche, senza alcuna imbarcazione con alberi o fumaiolo sopra un ponte; il campione estratto di 12 barche (scripts/boats.mjs --sample), 10 ormeggiate e 2 in navigazione, e i 10 ormeggi singoli aperti sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato con il rendering hardware sul Canal Grande, nel bacino, sull’acqua aperta e presso ogni vaporetto, con una vista verticale di un rio."
     },
     "sample": [
-      "c1886-m-a6v81m",
-      "c1886-m-lxsvdo",
-      "c1886-m-rubm75",
-      "c1886-m-d04zrl",
-      "c1886-m-w6jlhe",
-      "c1886-m-gehawn",
-      "c1886-m-6aa5uj",
-      "c1886-m-yvtfnn",
-      "c1886-m-77ycf6",
-      "c1886-m-x553d2",
-      "c1886-m-qw4f7y",
-      "c1886-m-9xpr4j"
+      "c1886-m-tedpui",
+      "c1886-m-sziwxj",
+      "c1886-m-vhic4n",
+      "c1886-m-6rmp3x",
+      "c1886-m-oyg58a",
+      "c1886-m-iejkq8",
+      "c1886-w-vln0qg",
+      "c1886-m-sdapyo",
+      "c1886-m-7p69up",
+      "c1886-w-871lmx",
+      "c1886-m-6l0zok",
+      "c1886-m-95hbh4"
     ],
     "berthsChecked": 10,
     "failures": [
       {
-        "feature": "square-rigger",
-        "attribute": "appearance",
-        "finding": {
-          "en": "Law paints the Zattere ship with brown topsides over a pale grey-green lower hull, not the near-black hull drawn at grade B.",
-          "it": "Law dipinge la nave alle Zattere con opera morta bruna su opera viva grigio-verde chiaro, non con lo scafo quasi nero disegnato con grado B."
-        },
-        "fix": {
-          "en": "The hull takes Law’s brown topsides, graded C.",
-          "it": "Lo scafo prende il bruno dell’opera morta di Law, con grado C."
-        },
-        "fixed": "808fd85c"
-      },
-      {
-        "feature": "ironclad",
-        "attribute": "height",
-        "finding": {
-          "en": "The Morosini was fitting out until 21 August 1889 and no source dates her funnels or mast before then.",
-          "it": "La Morosini fu in allestimento fino al 21 agosto 1889 e nessuna fonte ne data i fumaioli o l’albero prima di allora."
-        },
-        "fix": {
-          "en": "She is drawn without funnels or mast.",
-          "it": "È disegnata senza fumaioli né albero."
-        },
-        "fixed": "808fd85c"
-      },
-      {
-        "feature": "moored and under-way rules",
+        "feature": "vaporetto",
         "attribute": "position",
         "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
+          "en": "Three of the five vaporetti under way ran where no steam omnibus ran: c1886-w-9yxlra in a channel at the western end of the Giudecca, c1886-w-dlqblj in the Canale di San Pietro beside San Pietro di Castello, and c1886-w-kyj4lx, the one on open water, heading west at the western end of the Giudecca canal off San Basilio. The under-way reason said the steam omnibuses run the Grand Canal, and Baedeker’s guide of 1886 (p. 233) gives their line as the Grand Canal from Santa Chiara and on east to the Giardini Pubblici; the bake spread them by share over every canal and all open water.",
+          "it": "Tre dei cinque vaporetti in navigazione percorrevano acque dove nessun vaporetto passava: c1886-w-9yxlra in un canale all’estremità occidentale della Giudecca, c1886-w-dlqblj nel canale di San Pietro accanto a San Pietro di Castello, e c1886-w-kyj4lx, quello sull’acqua aperta, diretto a ovest all’estremità occidentale del canale della Giudecca davanti a San Basilio. La motivazione della navigazione diceva che i vaporetti percorrono il Canal Grande, e la guida Baedeker del 1886 (p. 233) ne dà la linea lungo il Canal Grande da Santa Chiara e poi a est fino ai Giardini Pubblici; il calcolo li distribuiva per quota su tutti i canali e su tutta l’acqua aperta."
         },
         "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
+          "en": "Place the vaporetti under way only on their line, the Grand Canal from Santa Chiara to San Marco and the basin along the Riva to the Giardini Pubblici (Baedeker 1886, p. 233); re-bake c. 1886, and state in the under-way reason, in both languages, any shortfall of the line and that the vaporetti are drawn turning short of the Grand Canal’s bridges, under which ANVO has them pass with the upper mast struck.",
+          "it": "Si collochino i vaporetti in navigazione solo sulla loro linea, il Canal Grande da Santa Chiara a San Marco e il bacino lungo la Riva fino ai Giardini Pubblici (Baedeker 1886, p. 233); si ricalcoli il 1886 circa, e si dichiari nella motivazione della navigazione, in entrambe le lingue, l’eventuale mancanza della linea e che i vaporetti sono disegnati mentre invertono la rotta prima dei ponti del Canal Grande, sotto i quali, secondo l’ANVO, passavano abbattendo la parte superiore dell’albero."
         },
-        "fixed": "7af0977d"
-      },
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "Ordinary boats lay in the Arsenale’s dry docks north-east of the Porta Nuova, which the 1913 plan marks as Arsenale ground.",
-          "it": "Barche comuni stavano nei bacini di carenaggio dell’Arsenale a nord-est della Porta Nuova, che la pianta del 1913 indica come area dell’Arsenale."
-        },
-        "fix": {
-          "en": "The dry docks hold no ordinary boat; a test finds each dock on the edition’s water, closed at its mouth, and checks it is empty.",
-          "it": "I bacini di carenaggio non ospitano barche comuni; un test individua ogni bacino sull’acqua dell’edizione, chiuso alla bocca, e verifica che sia vuoto."
-        },
-        "fixed": "3c9d6f6f"
+        "fixed": "a4995e19"
       }
     ],
     "recheck": {
-      "reviewed": "3c9d6f6f",
+      "reviewed": "67b47ebf",
       "result": "passed",
       "note": {
-        "en": "Two re-checks by independent agents (7599a7ac, 16ee6177) passed every other fix. The last fault, a strip of the finger docks left open, was fixed at 3c9d6f6f and is verified by test/boats.test.js, which fails on the previous bake and passes on this one; the coordinator accepted that test in place of a third round.",
-        "it": "Due nuove verifiche da parte di agenti indipendenti (7599a7ac, 16ee6177) hanno superato tutte le altre correzioni. L’ultimo difetto, una striscia dei bacini a pettine rimasta aperta, è stato corretto a 3c9d6f6f ed è verificato da test/boats.test.js, che fallisce sulla versione precedente e passa su questa; il coordinatore ha accettato il test al posto di un terzo passaggio."
+        "en": "Re-check of the fixed feature, and of what the fix re-bakes and the nit fixes changed, by an independent agent at b60d5cd2 and finally 67b47ebf: passed. The five vaporetti run only inside the record’s two zones on Baedeker’s line, from Santa Chiara to the Scalzi, in the upper Grand Canal, by the Accademia and at the canal’s mouth, and none leaves them in an hour. Eight moored rows were replaced, six that lay in drawn buildings and two trabaccoli whose bowsprits met one, each by a place clear of every building; the berths and the sample are unchanged. Every boat under way keeps its whole plan clear of land, drawn buildings, the walled Arsenale, moored boats and other boats, with no masted or funnelled vessel over a bridge; the rii hold 79 boats under way, 24 of the 45 gondolas. The under-way, vaporetto and felze reasons match ANVO, Baedeker and the drawn counts in both languages, and say where the sources differ on 1881 and 1883.",
+        "it": "Nuova verifica dell’elemento corretto, e di ciò che i nuovi calcoli e le correzioni minori hanno cambiato, da parte di un agente indipendente a b60d5cd2 e infine a 67b47ebf: superata. I cinque vaporetti percorrono solo le due zone del record sulla linea di Baedeker, da Santa Chiara agli Scalzi, nel Canal Grande superiore, presso l’Accademia e alla foce del canale, e nessuno ne esce in un’ora. Otto barche ormeggiate sono state sostituite, sei che stavano in edifici disegnati e due trabaccoli il cui bompresso ne toccava uno, ciascuna con un posto lontano da ogni edificio; ormeggi singoli e campione sono invariati. Ogni barca in navigazione tiene tutta la sua pianta lontana da terra, dagli edifici disegnati, dalle acque cintate dell’Arsenale, dalle barche ormeggiate e dalle altre barche, senza alcuna imbarcazione con alberi o fumaiolo sopra un ponte; i rii accolgono 79 barche in navigazione, 24 gondole su 45. Le motivazioni della navigazione, del vaporetto e della gondola con felze corrispondono all’ANVO, a Baedeker e ai numeri disegnati in entrambe le lingue, e dicono dove le fonti discordano sul 1881 e sul 1883."
       }
     }
   },
   "1913": {
     "status": "passed",
-    "reviewed": "fb9e040f",
-    "run": "boats-1913-fb9e040f",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-1913-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised appearance, height and date reasons, checked against the sources they cite (Baedeker’s full text, Cherini’s PDF, Penzo’s pages, the Unioncamere register, Italian Wikipedia, and the Arras, Rudé květy and Maroniez images) and against what is drawn, each type built moored and under way with its sails set (speeds, crews and their places, the ferro, the asymmetry, the bowsprit, sails, caps and sashes); the berths and moored boats compared with origin/main and found unchanged, and the statistics read against the record’s ranges and its under-way reason; every routed boat posed through a full period with src/boat-motion.js, its hull and every part of it lower than 2.2 m read along the mesh’s edges against the edition’s water, bridges and still boats, and every pair of boats under way posed every half second over an hour; the seeded sample of 12 (scripts/boats.mjs --sample), 11 moored and one under way, and the 13 berths opened on the map and in the reader, the sample in English and Italian; and the motion watched with hardware rendering at Rialto, in the basin, on a trabaccolo’s turn off the Riva degli Schiavoni, and straight down at pitch 0.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste di aspetto, altezza e data, verificati sulle fonti citate (il testo integrale del Baedeker, il PDF di Cherini, le pagine di Penzo, il registro di Unioncamere, Wikipedia in italiano e le immagini di Arras, di Rudé květy e di Maroniez) e su ciò che è disegnato, costruendo ogni tipo all’ormeggio e in navigazione con le vele alzate (velocità, equipaggi e loro posizioni, ferro, asimmetria, bompresso, vele, berretti e fasce); gli ormeggi singoli e le barche ormeggiate confrontati con origin/main e trovati invariati, e le statistiche lette sugli intervalli del record e sulla sua motivazione della navigazione; ogni barca con rotta mossa lungo un intero periodo con src/boat-motion.js, con lo scafo e ogni sua parte più bassa di 2,2 m letti lungo i lati della mesh sull’acqua, sui ponti e sulle barche ferme dell’edizione, e ogni coppia di barche in navigazione mossa ogni mezzo secondo su un’ora; il campione estratto di 12 barche (scripts/boats.mjs --sample), 11 ormeggiate e una in navigazione, e i 13 ormeggi singoli aperti sulla mappa e nella scheda, il campione in inglese e in italiano; e il movimento osservato con il rendering hardware a Rialto, nel bacino, nella virata di un trabaccolo davanti alla Riva degli Schiavoni e dall’alto a inclinazione 0."
     },
     "sample": [
-      "1913-m-qamoxx",
-      "1913-m-yjql78",
-      "1913-m-87copn",
-      "1913-m-uiktcq",
-      "1913-m-2jxtcw",
-      "1913-m-buyxxh",
-      "1913-m-jfqga7",
-      "1913-m-0imro9",
-      "1913-m-8h6c59",
-      "1913-m-ojqcqg",
-      "1913-m-8ccmw8",
-      "1913-m-bqpkc5"
+      "1913-m-zkjx95",
+      "1913-m-d1pw9a",
+      "1913-m-436hpg",
+      "1913-m-95j0f0",
+      "1913-m-vzm46a",
+      "1913-m-hhp7ea",
+      "1913-m-tdoc33",
+      "1913-m-pyfjst",
+      "1913-w-mr3esa",
+      "1913-m-sy8uk3",
+      "1913-m-r0ei7s",
+      "1913-m-q600tr"
     ],
     "berthsChecked": 13,
     "failures": [
       {
-        "feature": "exclusions",
-        "attribute": "date",
-        "finding": {
-          "en": "The exclusion said motorboats are documented only from 1919, but Baedeker 1913 lists motor boats for hire.",
-          "it": "L’esclusione diceva che i motoscafi sono documentati solo dal 1919, ma il Baedeker del 1913 elenca motoscafi a noleggio."
-        },
-        "fix": {
-          "en": "The exclusion says no motor launch is drawn for want of a dated view or size.",
-          "it": "L’esclusione dice che nessun motoscafo è disegnato per mancanza di una veduta datata o di misure."
-        },
-        "fixed": "7599a7ac"
-      },
-      {
-        "feature": "under-way rule",
+        "feature": "routes",
         "attribute": "position",
         "finding": {
-          "en": "The reason misread the rio autochromes, and its count did not follow from them.",
-          "it": "La motivazione leggeva male le autocromie dei rii, e il suo conteggio non ne derivava."
+          "en": "At the eastern end of its route, off the Riva degli Schiavoni by the Vittorio Emanuele monument (12.3436, 45.4337), the trabaccolo 1913-w-7fj3dc turns with its stem at the quay and swings its bowsprit over the quay: for about 7 s of each 439 s period (clock 131.5–138 s) up to 2.1 m of the bowsprit lower than 2 m above the water, and all its 5.5 m beyond the stem, lie over land. The bake (underWayPlan in scripts/boats.mjs) and the hour test read a boat’s plan only at mesh vertices lower than 2 m; the bowsprit, rising from 0.84 m at its foot to 2.4 m at its tip, counts only at its foot, and both pass.",
+          "it": "All’estremità orientale della rotta, davanti alla Riva degli Schiavoni presso il monumento a Vittorio Emanuele (12,3436, 45,4337), il trabaccolo 1913-w-7fj3dc vira con la prua contro la riva e fa passare il bompresso sopra la banchina: per circa 7 s di ogni periodo di 439 s (orologio 131,5–138 s) fino a 2,1 m del bompresso più bassi di 2 m sull’acqua, e tutti i suoi 5,5 m oltre la ruota di prua, stanno sopra la terra. Il calcolo (underWayPlan in scripts/boats.mjs) e il test di un’ora leggono la pianta di una barca solo nei vertici della mesh più bassi di 2 m; il bompresso, che sale da 0,84 m al piede a 2,4 m in punta, conta solo al piede, e passano entrambi."
         },
         "fix": {
-          "en": "Two boats in about 320 m of rio give 60–150–250, as the reason now shows.",
-          "it": "Due barche in circa 320 m di rio danno 60–150–250, come ora mostra la motivazione."
+          "en": "No part of a boat under way lower than 2 m crosses land: read each part along its length, not only at its vertices (clip each triangle at 2 m, or sample its edges, in underWayPlan in scripts/boats.mjs and in the plan of test/boats.test.js), so the trabaccolo’s bowsprit counts out to where it reaches 2 m, about 4 m beyond the stem; re-bake 1913, changing only its boats under way, until the hour test passes. The trabaccoli under way of 1846, c. 1863 and c. 1886 share the form.",
+          "it": "Nessuna parte di una barca in navigazione più bassa di 2 m passa sopra la terra: si legga ogni parte per tutta la sua lunghezza e non solo nei vertici (tagliando ogni triangolo a 2 m, o campionandone i lati, in underWayPlan di scripts/boats.mjs e nella pianta di test/boats.test.js), così che il bompresso del trabaccolo conti fin dove raggiunge i 2 m, circa 4 m oltre la ruota di prua; si ricalcoli il 1913, cambiando solo le barche in navigazione, finché il test di un’ora passa. I trabaccoli in navigazione del 1846, del 1863 circa e del 1886 circa hanno la stessa forma."
         },
-        "fixed": "7599a7ac"
+        "fixed": "a4995e19"
       },
       {
-        "feature": "1913-arsenale-quarto",
-        "attribute": "position",
+        "feature": "gondola",
+        "attribute": "motion",
         "finding": {
-          "en": "The reason placed the Quarto along the north quay, but the hull lay mid-basin.",
-          "it": "La motivazione collocava il Quarto lungo la banchina nord, ma lo scafo stava a metà bacino."
+          "en": "The reason sets 4 km/h from Baedeker’s three quarters of an hour by gondola to the Lido, ‘a trip his tariff prices with one rower’, but Baedeker’s sentence (p. 410) reads ‘A gondola takes ¾ hr. (two gondoliers desirable at all times and necessary in wind)’: the time may be for two rowers, as the record’s gap boats-1913-speeds-and-crews says, and one would then be slower. The reader is not told.",
+          "it": "La motivazione fissa i 4 km/h sui tre quarti d’ora in gondola fino al Lido del Baedeker, «un tragitto che la sua tariffa prevede con un rematore», ma la frase stessa del Baedeker (p. 410) dice «A gondola takes ¾ hr. (two gondoliers desirable at all times and necessary in wind)»: il tempo può valere per due rematori, come dice la lacuna del record boats-1913-speeds-and-crews, e con un solo rematore la gondola sarebbe più lenta. Il lettore non ne è informato."
         },
         "fix": {
-          "en": "She lies off the north quay, clear of the landing.",
-          "it": "È ormeggiato davanti alla banchina nord, discosto dall’approdo."
+          "en": "State in both languages that Baedeker advises two gondoliers for the Lido at all times, so the three quarters of an hour may be for two and 4 km/h for one rower is an upper estimate; or cite a speed read for one rower.",
+          "it": "Si dica in entrambe le lingue che il Baedeker consiglia sempre due gondolieri per il Lido, perciò i tre quarti d’ora possono valere per due e i 4 km/h con un rematore sono una stima per eccesso; oppure si citi una velocità letta per un solo rematore."
         },
-        "fixed": "7599a7ac"
-      },
-      {
-        "feature": "1913-marittima-steamer",
-        "attribute": "position",
-        "finding": {
-          "en": "The reason placed the steamer along the eastern quay, but the hull lay about 50 m off it.",
-          "it": "La motivazione collocava il piroscafo lungo la banchina est, ma lo scafo stava a circa 50 m da essa."
-        },
-        "fix": {
-          "en": "It lies along the eastern quay.",
-          "it": "È ormeggiato lungo la banchina est."
-        },
-        "fixed": "7599a7ac"
-      },
-      {
-        "feature": "gondola, gondola-felze",
-        "attribute": "footprint",
-        "finding": {
-          "en": "Cherini’s table dates the two gondolas to the second half of the 19th and the first half of the 20th century, not the late 19th and early 20th.",
-          "it": "La tavola di Cherini data le due gondole alla seconda metà dell’Ottocento e alla prima metà del Novecento, non alla fine dell’Ottocento e al primo Novecento."
-        },
-        "fix": {
-          "en": "The reasons and the note give Cherini’s dating.",
-          "it": "Le motivazioni e la nota riportano la datazione di Cherini."
-        },
-        "fixed": "7599a7ac"
-      },
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "The mooring and under-way rules put ordinary boats inside the walled Arsenale, whose basins held only the state’s vessels.",
-          "it": "Le regole di ormeggio e di navigazione collocano barche comuni dentro l’Arsenale cintato, le cui darsene ospitavano solo le navi dello Stato."
-        },
-        "fix": {
-          "en": "From c. 1200 to 1913 the Arsenale’s walled water holds only the vessels placed one by one.",
-          "it": "Dal 1200 circa al 1913 le acque cintate dell’Arsenale ospitano solo le imbarcazioni collocate singolarmente."
-        },
-        "fixed": "7af0977d"
-      },
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "Ordinary boats lay in the Arsenale’s dry docks north-east of the Porta Nuova, which the 1913 plan marks as Arsenale ground.",
-          "it": "Barche comuni stavano nei bacini di carenaggio dell’Arsenale a nord-est della Porta Nuova, che la pianta del 1913 indica come area dell’Arsenale."
-        },
-        "fix": {
-          "en": "The dry docks hold no ordinary boat; a test finds each dock on the edition’s water, closed at its mouth, and checks it is empty.",
-          "it": "I bacini di carenaggio non ospitano barche comuni; un test individua ogni bacino sull’acqua dell’edizione, chiuso alla bocca, e verifica che sia vuoto."
-        },
-        "fixed": "3c9d6f6f"
-      },
-      {
-        "feature": "gondola, vaporetto",
-        "attribute": "date, footprint, height",
-        "finding": {
-          "en": "The gondola’s date still said “late 19th century”, and the vaporetto’s reasons still called INO “the restorers”.",
-          "it": "La data della gondola diceva ancora «fine dell’Ottocento», e le motivazioni del vaporetto chiamavano ancora INO «i restauratori»."
-        },
-        "fix": {
-          "en": "They follow Cherini’s half-century dating and credit INO, which converted no. 20.",
-          "it": "Seguono la datazione per mezzo secolo di Cherini e citano INO, che ha trasformato il n. 20."
-        },
-        "fixed": "16ee6177"
+        "fixed": "b60d5cd2"
       }
     ],
     "recheck": {
-      "reviewed": "3c9d6f6f",
+      "reviewed": "67b47ebf",
       "result": "passed",
       "note": {
-        "en": "Two re-checks by independent agents (7599a7ac, 16ee6177) passed every other fix. The last fault, a strip of the finger docks left open, was fixed at 3c9d6f6f and is verified by test/boats.test.js, which fails on the previous bake and passes on this one; the coordinator accepted that test in place of a third round.",
-        "it": "Due nuove verifiche da parte di agenti indipendenti (7599a7ac, 16ee6177) hanno superato tutte le altre correzioni. L’ultimo difetto, una striscia dei bacini a pettine rimasta aperta, è stato corretto a 3c9d6f6f ed è verificato da test/boats.test.js, che fallisce sulla versione precedente e passa su questa; il coordinatore ha accettato il test al posto di un terzo passaggio."
+        "en": "Re-checked by an independent agent at b60d5cd2 and again on the final bake at 67b47ebf: passed. The bake’s plan and the hour test cut every triangle at 2 m, so the trabaccolo’s bowsprit counts out to 13.59 m ahead. Posed every half second over a full period, with every part lower than 2 m read every 0.1 m along the mesh’s edges, none of the 198 boats under way touches land, a drawn building, a bridge (for those with masts or funnels), a moored boat or another boat under way over an hour; no pose’s whole drawn plan meets a building; and 1913-w-7fj3dc turns clear of the Riva, only its bowsprit’s tip, above 2 m, reaching the quay’s edge. The moored rows the building rule replaced, nine at a4995e19 and five at ef3327c4, lie on water, in no building and clear of other boats, and the berths are unchanged. The gondola’s motion reason states Baedeker’s advice of two gondoliers and Cherini’s 10–13 strokes a minute; the lower bow, stem head 0.90 m and ferro top 1.47 m, lies within the re-measured 0.85–1.0 m and 1.3–1.6 m and near this reviewer’s own estimate; the asymmetry is graded C; the rii’s 58 boats under way are stated as short of the record’s lowest 60; a gondola at 4 km/h takes about 12 strokes a minute; the nits are fixed, and both languages agree.",
+        "it": "Nuova verifica da parte di un agente indipendente a b60d5cd2 e di nuovo sul calcolo finale a 67b47ebf: superata. La pianta del calcolo e il test di un’ora tagliano ogni triangolo a 2 m, perciò il bompresso del trabaccolo conta fino a 13,59 m a proravia. Mosse ogni mezzo secondo lungo un intero periodo, con ogni parte più bassa di 2 m letta ogni 0,1 m lungo i lati della mesh, nessuna delle 198 barche in navigazione tocca terra, un edificio disegnato, un ponte (per quelle con alberi o fumaioli), una barca ormeggiata o un’altra barca in navigazione in un’ora; in nessuna posizione l’intera pianta disegnata tocca un edificio; e 1913-w-7fj3dc vira discosta dalla Riva, con la sola punta del bompresso, sopra i 2 m, che giunge al bordo della banchina. Le barche ormeggiate ricollocate dalla regola degli edifici, nove a a4995e19 e cinque a ef3327c4, stanno sull’acqua, in nessun edificio e lontane dalle altre barche, e gli ormeggi singoli sono invariati. La motivazione del movimento della gondola riporta il consiglio del Baedeker di due gondolieri e le 10–13 battute al minuto di Cherini; la prua più bassa, con la cima della ruota a 0,90 m e la cima del ferro a 1,47 m, sta entro gli 0,85–1,0 m e gli 1,3–1,6 m rimisurati e vicino alla stima di questo revisore; l’asimmetria ha il grado C; le 58 barche in navigazione nei rii sono dichiarate al di sotto della stima più bassa del record, 60; una gondola a 4 km/h fa circa 12 battute al minuto; le osservazioni minori sono corrette, e le due lingue concordano."
       }
     }
   },
   "1997": {
     "status": "passed",
-    "reviewed": "fb9e040f",
-    "run": "boats-1997-fb9e040f",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-1997-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised footprint, height and appearance reasons, checked against the sources they cite and against what is drawn, each type built under way and moored (speeds, crews and their places, caps and sashes, the ferro and its height, the asymmetry); the berths and moored rows compared with origin/main and found unchanged, and the counts under way with the record’s ranges and mix; every boat under way posed with src/boat-motion.js every half second over an hour against the edition’s water, piers, dry docks and every other boat, and over a full period against the buildings the edition draws; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, the 13 berths and 9 boats under way, every type, on the map and in the reader, in English and Italian; and the motion watched with hardware rendering on the Grand Canal at Rialto and off the Giudecca, and from straight down.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste di impronta, altezza e aspetto, verificati sulle fonti citate e su ciò che è disegnato, costruendo ogni tipo in navigazione e all’ormeggio (velocità, equipaggi e loro posizioni, berretti e fasce, il ferro e la sua altezza, l’asimmetria); gli ormeggi singoli e le file d’ormeggio confrontati con origin/main e trovati invariati, e le barche in navigazione con gli intervalli e la composizione del record; ogni barca in navigazione mossa con src/boat-motion.js ogni mezzo secondo per un’ora rispetto all’acqua, ai moli, ai bacini di carenaggio e a ogni altra barca dell’edizione, e per un intero periodo rispetto agli edifici che l’edizione disegna; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, i 13 ormeggi singoli e 9 barche in navigazione, di ogni tipo, sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato con il rendering hardware in Canal Grande a Rialto e al largo della Giudecca, e dalla vista verticale."
     },
     "sample": [
-      "1997-m-thfu6p",
-      "1997-m-2gh9bf",
-      "1997-m-k7ehmj",
-      "1997-m-wt8wuc",
-      "1997-m-goe1dc",
-      "1997-m-uecdst",
-      "1997-m-w3079q",
-      "1997-m-hokkt1",
-      "1997-m-5t42my",
-      "1997-w-tvrbr7",
-      "1997-m-gvydu0",
-      "1997-m-ad32yy"
+      "1997-m-8wpasn",
+      "1997-m-in4ukz",
+      "1997-m-y1m458",
+      "1997-m-ehi5mx",
+      "1997-m-cp9ddv",
+      "1997-m-5ubtwu",
+      "1997-m-mcrwgd",
+      "1997-m-gjlla7",
+      "1997-m-ta6xfq",
+      "1997-m-n0iexn",
+      "1997-m-613d3j",
+      "1997-m-dinawv"
     ],
     "berthsChecked": 13,
     "failures": [
       {
-        "feature": "motonave, naval-vessel",
-        "attribute": "appearance",
-        "finding": {
-          "en": "A vertical orthophoto shows the decks, not the hull sides, so their colours are inferred.",
-          "it": "Un’ortofoto verticale mostra i ponti, non le fiancate, perciò i loro colori sono dedotti."
-        },
-        "fix": {
-          "en": "Both appearances are C.",
-          "it": "Entrambi gli aspetti sono di grado C."
-        },
-        "fixed": "7599a7ac"
-      },
-      {
-        "feature": "moored and under-way rules",
+        "feature": "routes",
         "attribute": "position",
         "finding": {
-          "en": "Ordinary boats lay in the Arsenale’s dry docks north-east of the Porta Nuova, which the 1913 plan marks as Arsenale ground.",
-          "it": "Barche comuni stavano nei bacini di carenaggio dell’Arsenale a nord-est della Porta Nuova, che la pianta del 1913 indica come area dell’Arsenale."
+          "en": "Boats under way run through the ACTV landings: the bake reads the water under the landing stages’ shelters, which the edition draws as buildings over the water, as open and unblocked, and the hour test checks only the water polygons and the other boats. Over a period 13 of the 265 boats under way put part of their hull inside a shelter or another building: the gondola 1997-w-vwgj4k at Ferrovia, the water taxi 1997-w-tcdxqu at San Marcuola and the sandolo 1997-w-497g37 at Santa Maria del Giglio pass wholly through, and the topo 1997-w-du8m01 at San Zaccaria 97% through.",
+          "it": "Le barche in navigazione attraversano gli approdi dell’ACTV: il calcolo legge come acqua libera e non ostruita quella sotto le pensiline dei pontili, che l’edizione disegna come edifici sull’acqua, e il test di un’ora verifica solo i poligoni d’acqua e le altre barche. Nel corso di un periodo 13 delle 265 barche in navigazione portano parte dello scafo dentro una pensilina o un altro edificio: la gondola 1997-w-vwgj4k alla Ferrovia, il taxi acqueo 1997-w-tcdxqu a San Marcuola e il sandolo 1997-w-497g37 a Santa Maria del Giglio vi passano interamente, e il topo 1997-w-du8m01 a San Zaccaria per il 97%."
         },
         "fix": {
-          "en": "The dry docks hold no ordinary boat; a test finds each dock on the edition’s water, closed at its mouth, and checks it is empty.",
-          "it": "I bacini di carenaggio non ospitano barche comuni; un test individua ogni bacino sull’acqua dell’edizione, chiuso alla bocca, e verifica che sia vuoto."
+          "en": "Keep every route clear of the landing stages and of every building the edition draws over the water, as of the piers, and extend the hour test to pose every boat under way against them.",
+          "it": "Ogni rotta resti lontana dai pontili e da ogni edificio che l’edizione disegna sull’acqua, come dai moli, e il test di un’ora muova ogni barca in navigazione anche rispetto a essi."
         },
-        "fixed": "3c9d6f6f"
+        "fixed": "b0eb944f"
+      },
+      {
+        "feature": "gondola",
+        "attribute": "footprint",
+        "finding": {
+          "en": "The gondola is drawn with its port half 0.24 m wider than its starboard half and graded A, but no cited source gives that difference. The City’s page, the only one that measures the halves, gives 24 mm; Cherini’s 24 cm is a sideways set of the hull to starboard, and Penzo, also cited, measures that set as 20.36 cm between the midline of the bottom and the line joining the posts, which the reason does not mention.",
+          "it": "La gondola è disegnata con la metà sinistra più larga di 0,24 m della destra e con grado A, ma nessuna fonte citata dà questa differenza. La pagina del Comune, l’unica che misura le due metà, dà 24 mm; i 24 cm di Cherini sono uno stacco laterale dello scafo a dritta, e Penzo, anch’egli citato, misura quello scarto in 20,36 cm fra la mezzeria del fondo e la linea congiungente le aste, cosa che la motivazione non dice."
+        },
+        "fix": {
+          "en": "Draw the port half 0.024 m wider, as the City’s page gives, and say that the 20–24 cm set of the keel that Cherini and Penzo give is not drawn; or keep 0.24 m and grade the footprint C, stating that the drawn difference is inferred from a measure of the keel’s set. In both languages, in the record and the period note.",
+          "it": "Si disegni la metà sinistra più larga di 0,024 m, come dà la pagina del Comune, e si dica che lo scarto di 20–24 cm della chiglia dato da Cherini e Penzo non è disegnato; oppure si mantengano 0,24 m e si dia all’impronta il grado C, dichiarando che la differenza disegnata è dedotta da una misura dello scarto della chiglia. In entrambe le lingue, nel record e nella nota del periodo."
+        },
+        "fixed": "45093455"
+      },
+      {
+        "feature": "gondola, sandolo",
+        "attribute": "motion",
+        "finding": {
+          "en": "The motion reason takes the gondola’s 4 km/h from Cherini’s 10–13 strokes a minute of 5–6 m each, and the sandolo rows at the gondola’s pace, but the runtime rows every rower at 24–30 strokes a minute (rowingInfluence in src/boat-motion.js, 0.4–0.5 Hz), so each drawn stroke carries the boat about 2–3 m.",
+          "it": "La motivazione del movimento ricava i 4 km/h della gondola dalle 10–13 passate al minuto di 5–6 m ciascuna date da Cherini, e il sandolo voga al passo della gondola, ma il programma fa vogare ogni vogatore a 24–30 passate al minuto (rowingInfluence in src/boat-motion.js, 0,4–0,5 Hz), perciò ogni passata disegnata porta avanti la barca di circa 2–3 m."
+        },
+        "fix": {
+          "en": "Row the gondolier and the sandolo’s rower at 10–13 strokes a minute, as Cherini gives, or state the drawn rate and why in the motion reasons, in both languages.",
+          "it": "Si facciano vogare il gondoliere e il vogatore del sandolo a 10–13 passate al minuto, come dà Cherini, oppure si dichiarino nelle motivazioni del movimento, in entrambe le lingue, il ritmo disegnato e il perché."
+        },
+        "fixed": "4a6abf81"
+      },
+      {
+        "feature": "1997-san-zaccaria-motonave-2, moored rule",
+        "attribute": "position",
+        "finding": {
+          "en": "Present on origin/main as well: the berth 1997-san-zaccaria-motonave-2 lies under the San Zaccaria landing that the edition draws, so its hull is hidden and a click on it opens no card; nine moored boats also have their centres inside buildings the edition draws, among them 1997-m-1q8sbg and 1997-m-gvhcbl inside an Arsenale building (osm-20716090) and 1997-m-sj639r inside the building at 12.3418, 45.4274.",
+          "it": "Presente anche su origin/main: l’ormeggio 1997-san-zaccaria-motonave-2 sta sotto il pontile di San Zaccaria che l’edizione disegna, perciò lo scafo è nascosto e un clic su di esso non apre alcuna scheda; anche nove barche ormeggiate hanno il centro dentro edifici disegnati dall’edizione, fra cui 1997-m-1q8sbg e 1997-m-gvhcbl dentro un edificio dell’Arsenale (osm-20716090) e 1997-m-sj639r dentro l’edificio a 12,3418, 45,4274."
+        },
+        "fix": {
+          "en": "No boat lies under a building the edition draws: keep the moored rows clear of them, with a test that finds none, and lay the second motonave end-on clear of the landing as drawn, or redraw the landing’s 1997 outline, as the 1998 orthophoto shows.",
+          "it": "Nessuna barca stia sotto un edificio disegnato dall’edizione: le file d’ormeggio ne restino lontane, con un test che lo verifichi, e la seconda motonave si ormeggi di punta fuori dal pontile disegnato, oppure si ridisegni la sagoma del pontile del 1997, come mostra l’ortofoto del 1998."
+        },
+        "fixed": "9f9f5c45"
+      },
+      {
+        "feature": "1997-san-zaccaria-motonave-2",
+        "attribute": "position",
+        "finding": {
+          "en": "Found at the re-check of b60d5cd2: the second motonave is now drawn 24 m from the place measured on the 1998 orthophoto, west of the first instead of east of it, to clear the landing as drawn; its position is still graded A, its reason says it lies beside the first as measured, and the card says it was moved to lie wholly on the water.",
+          "it": "Rilevato alla verifica di b60d5cd2: la seconda motonave è ora disegnata a 24 m dal punto misurato sull’ortofoto del 1998, a ovest della prima anziché a est, per liberare il pontile come è disegnato; la sua posizione resta di grado A, la motivazione la dice misurata accanto alla prima e la scheda dice che è stata spostata per stare interamente sull’acqua."
+        },
+        "fix": {
+          "en": "Grade the position C and say that it is drawn 24 m west of its measured place because the landing drawn for 1997 covers that place; or redraw the 1997 landing as the 1998 orthophoto shows and return the ship to its measured place. In both languages.",
+          "it": "Si dia alla posizione il grado C e si dica che è disegnata 24 m a ovest del punto misurato perché il pontile disegnato per il 1997 copre quel punto; oppure si ridisegni il pontile del 1997 come mostra l’ortofoto del 1998 e si riporti la nave al punto misurato. In entrambe le lingue."
+        },
+        "fixed": "67b47ebf"
       }
     ],
     "recheck": {
-      "reviewed": "3c9d6f6f",
+      "reviewed": "9f9f5c45",
       "result": "passed",
       "note": {
-        "en": "Two re-checks by independent agents (7599a7ac, 16ee6177) passed every other fix. The last fault, a strip of the finger docks left open, was fixed at 3c9d6f6f and is verified by test/boats.test.js, which fails on the previous bake and passes on this one; the coordinator accepted that test in place of a third round.",
-        "it": "Due nuove verifiche da parte di agenti indipendenti (7599a7ac, 16ee6177) hanno superato tutte le altre correzioni. L’ultimo difetto, una striscia dei bacini a pettine rimasta aperta, è stato corretto a 3c9d6f6f ed è verificato da test/boats.test.js, che fallisce sulla versione precedente e passa su questa; il coordinatore ha accettato il test al posto di un terzo passaggio."
+        "en": "Re-checks of the fixed features by an independent agent at b60d5cd2, 67b47ebf and 9f9f5c45. The gondola’s footprint, graded C with the keel’s set and the City’s 24 mm stated; the rowing, which follows each boat’s drawn speed at 5.5 m a stroke, about 12 strokes a minute for a gondola, as watched on the map; the second San Zaccaria motonave, clear of the landing and graded C for its drawn place in both languages; and the routes: over an hour no hull or oar of a boat under way enters any building the edition draws, at any height. At 67b47ebf 1997-m-ywkok6 still lay with its centre under the raised canopy at Piazzale Roma (osm-18047380-4a72d56a6bd81c4a), hidden and unclickable, and 1997-m-5y13q6 and 1997-m-3qft2m lay partly under it and under osm-918676790-0e03a1ea3b4fc373. At 9f9f5c45 every moored boat and berth keeps its whole drawn plan clear of every building piece the edition draws, walls, roofs and ridges at any height; the three boats are replaced, the boats by the Piazzale Roma canopy show on the map and open their cards in English and Italian, and the moored densities stay in the record’s ranges: passed.",
+        "it": "Nuove verifiche degli elementi corretti da parte di un agente indipendente a b60d5cd2, 67b47ebf e 9f9f5c45. L’impronta della gondola, di grado C con lo stacco della chiglia e i 24 mm del Comune dichiarati; la voga, che segue la velocità disegnata di ogni barca a 5,5 m per passata, circa 12 passate al minuto per una gondola, come osservato sulla mappa; la seconda motonave di San Zaccaria, fuori dal pontile e con il grado C per la posizione disegnata, in entrambe le lingue; e le rotte: in un’ora nessuno scafo o remo di una barca in navigazione entra in un edificio disegnato dall’edizione, a qualsiasi altezza. A 67b47ebf 1997-m-ywkok6 aveva ancora il centro sotto la pensilina sollevata di Piazzale Roma (osm-18047380-4a72d56a6bd81c4a), nascosta e non cliccabile, e 1997-m-5y13q6 e 1997-m-3qft2m stavano in parte sotto di essa e sotto osm-918676790-0e03a1ea3b4fc373. A 9f9f5c45 ogni barca ormeggiata e ogni ormeggio singolo tiene l’intera pianta disegnata lontana da ogni parte di edificio disegnata dall’edizione, muri, tetti e colmi a qualsiasi altezza; le tre barche sono sostituite, quelle presso la pensilina di Piazzale Roma si vedono sulla mappa e aprono la loro scheda in inglese e in italiano, e le densità d’ormeggio restano negli intervalli del record: superata."
       }
     }
   },
   "today": {
     "status": "passed",
-    "reviewed": "fb9e040f",
-    "run": "boats-today-fb9e040f",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-today-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite, the mooring densities and counts under way against their reasoning and the shipped statistics, the berths against their sources and the edition’s water, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate, densità d’ormeggio e barche in navigazione sulle motivazioni e sulle statistiche pubblicate, gli ormeggi singoli sulle fonti e sull’acqua dell’edizione, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised footprint, height and appearance reasons, checked against the sources they cite and against what is drawn, each type built under way and moored (speeds, crews and their places, caps and sashes, the ferro and its height, the asymmetry); the berths and moored rows compared with origin/main and found unchanged, and the counts under way with the record’s ranges and mix and with the shortfall the under-way reason states; every boat under way posed with src/boat-motion.js every half second over an hour against the edition’s water, piers, dry docks and every other boat, and over a full period against the buildings the edition draws; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, the 10 berths and 8 boats under way, every type, on the map and in the reader, in English and Italian; and the motion watched with hardware rendering on the Grand Canal at Rialto and at the San Zaccaria landing, and from straight down.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste di impronta, altezza e aspetto, verificati sulle fonti citate e su ciò che è disegnato, costruendo ogni tipo in navigazione e all’ormeggio (velocità, equipaggi e loro posizioni, berretti e fasce, il ferro e la sua altezza, l’asimmetria); gli ormeggi singoli e le file d’ormeggio confrontati con origin/main e trovati invariati, e le barche in navigazione con gli intervalli e la composizione del record e con l’ammanco che dichiara la motivazione della navigazione; ogni barca in navigazione mossa con src/boat-motion.js ogni mezzo secondo per un’ora rispetto all’acqua, ai moli, ai bacini di carenaggio e a ogni altra barca dell’edizione, e per un intero periodo rispetto agli edifici che l’edizione disegna; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, i 10 ormeggi singoli e 8 barche in navigazione, di ogni tipo, sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato con il rendering hardware in Canal Grande a Rialto e al pontile di San Zaccaria, e dalla vista verticale."
     },
     "sample": [
-      "today-w-99oucc",
-      "today-m-ierywg",
-      "today-m-jc12jn",
-      "today-m-4493do",
-      "today-w-o3961d",
-      "today-m-8hnf6w",
-      "today-m-4mkpur",
-      "today-m-qhf8rw",
-      "today-m-l7m363",
-      "today-m-wtwhz3",
-      "today-m-t2blha",
-      "today-m-25c0pc"
+      "today-m-4ojiik",
+      "today-m-2keue9",
+      "today-m-mw6iwq",
+      "today-m-ee2hqd",
+      "today-m-qigzyi",
+      "today-m-d1q02g",
+      "today-m-lgzhoq",
+      "today-m-isfmpt",
+      "today-m-4625gd",
+      "today-m-yjft6d",
+      "today-m-ttyetg",
+      "today-m-90bzha"
     ],
     "berthsChecked": 10,
     "failures": [
       {
-        "feature": "topo",
-        "attribute": "date",
+        "feature": "routes",
+        "attribute": "position",
         "finding": {
-          "en": "The motor topo’s date was graded B on Penzo’s undated text alone.",
-          "it": "La data del mototopo era di grado B solo sul testo non datato di Penzo."
+          "en": "Boats under way run through the ACTV landings: the bake reads the water under the landing stages’ shelters, which the edition draws as buildings over the water, as open and unblocked, and the hour test checks only the water polygons and the other boats. Over a period 20 of the 286 boats under way put part of their hull inside a shelter or another building: the gondola today-w-x4nlc3 at Ferrovia, the topo today-w-eueksv at San Marcuola and the motorboat today-w-k6qn7k at San Zaccaria pass wholly through, the last watched on the map running beneath the landing; the motorboat today-w-ntmefx at Accademia and the vaporetto today-w-ecuj0q at Santa Maria del Giglio lie partly inside a shelter at their shipped places.",
+          "it": "Le barche in navigazione attraversano gli approdi dell’ACTV: il calcolo legge come acqua libera e non ostruita quella sotto le pensiline dei pontili, che l’edizione disegna come edifici sull’acqua, e il test di un’ora verifica solo i poligoni d’acqua e le altre barche. Nel corso di un periodo 20 delle 286 barche in navigazione portano parte dello scafo dentro una pensilina o un altro edificio: la gondola today-w-x4nlc3 alla Ferrovia, il topo today-w-eueksv a San Marcuola e la barca a motore today-w-k6qn7k a San Zaccaria vi passano interamente, e quest’ultima è stata osservata sulla mappa mentre passa sotto il pontile; la barca a motore today-w-ntmefx all’Accademia e il vaporetto today-w-ecuj0q a Santa Maria del Giglio stanno in parte dentro una pensilina già nel punto in cui sono collocati."
         },
         "fix": {
-          "en": "Its date is C.",
-          "it": "La sua data è C."
+          "en": "Keep every route clear of the landing stages and of every building the edition draws over the water, as of the piers, and extend the hour test to pose every boat under way against them.",
+          "it": "Ogni rotta resti lontana dai pontili e da ogni edificio che l’edizione disegna sull’acqua, come dai moli, e il test di un’ora muova ogni barca in navigazione anche rispetto a essi."
         },
-        "fixed": "7599a7ac"
+        "fixed": "b0eb944f"
+      },
+      {
+        "feature": "gondola",
+        "attribute": "footprint",
+        "finding": {
+          "en": "The gondola is drawn with its port half 0.24 m wider than its starboard half and graded A, but no cited source gives that difference. The City’s page, the only one that measures the halves, gives 24 mm; Cherini’s 24 cm is a sideways set of the hull to starboard, and Penzo, also cited, measures that set as 20.36 cm between the midline of the bottom and the line joining the posts, which the reason does not mention.",
+          "it": "La gondola è disegnata con la metà sinistra più larga di 0,24 m della destra e con grado A, ma nessuna fonte citata dà questa differenza. La pagina del Comune, l’unica che misura le due metà, dà 24 mm; i 24 cm di Cherini sono uno stacco laterale dello scafo a dritta, e Penzo, anch’egli citato, misura quello scarto in 20,36 cm fra la mezzeria del fondo e la linea congiungente le aste, cosa che la motivazione non dice."
+        },
+        "fix": {
+          "en": "Draw the port half 0.024 m wider, as the City’s page gives, and say that the 20–24 cm set of the keel that Cherini and Penzo give is not drawn; or keep 0.24 m and grade the footprint C, stating that the drawn difference is inferred from a measure of the keel’s set. In both languages, in the record and the period note.",
+          "it": "Si disegni la metà sinistra più larga di 0,024 m, come dà la pagina del Comune, e si dica che lo scarto di 20–24 cm della chiglia dato da Cherini e Penzo non è disegnato; oppure si mantengano 0,24 m e si dia all’impronta il grado C, dichiarando che la differenza disegnata è dedotta da una misura dello scarto della chiglia. In entrambe le lingue, nel record e nella nota del periodo."
+        },
+        "fixed": "45093455"
+      },
+      {
+        "feature": "gondola, sandolo",
+        "attribute": "motion",
+        "finding": {
+          "en": "The motion reason takes the gondola’s 4 km/h from Cherini’s 10–13 strokes a minute of 5–6 m each, and the sandolo rows at the gondola’s pace, but the runtime rows every rower at 24–30 strokes a minute (rowingInfluence in src/boat-motion.js, 0.4–0.5 Hz), so each drawn stroke carries the boat about 2–3 m.",
+          "it": "La motivazione del movimento ricava i 4 km/h della gondola dalle 10–13 passate al minuto di 5–6 m ciascuna date da Cherini, e il sandolo voga al passo della gondola, ma il programma fa vogare ogni vogatore a 24–30 passate al minuto (rowingInfluence in src/boat-motion.js, 0,4–0,5 Hz), perciò ogni passata disegnata porta avanti la barca di circa 2–3 m."
+        },
+        "fix": {
+          "en": "Row the gondolier and the sandolo’s rower at 10–13 strokes a minute, as Cherini gives, or state the drawn rate and why in the motion reasons, in both languages.",
+          "it": "Si facciano vogare il gondoliere e il vogatore del sandolo a 10–13 passate al minuto, come dà Cherini, oppure si dichiarino nelle motivazioni del movimento, in entrambe le lingue, il ritmo disegnato e il perché."
+        },
+        "fixed": "4a6abf81"
+      },
+      {
+        "feature": "topo, motor-launch, water-taxi",
+        "attribute": "motion",
+        "finding": {
+          "en": "The motion reasons put the 6 km/h between the City’s 5 km/h in the rii and 7 km/h on the Grand Canal and in the basin of San Marco, “where most of them are placed”, but only about 12 of the 63 motorboats, 18 of the 69 topi and 6 of the 59 water taxis under way run there; the rest run in the rii (16, 9 and 5), on the other canals (13, 27 and 22) and on open water beyond the basin.",
+          "it": "Le motivazioni del movimento collocano i 6 km/h fra i 5 km/h del Comune nei rii e i 7 km/h in Canal Grande e nel bacino di San Marco, «dove si trova la maggior parte di queste barche», ma vi navigano solo circa 12 delle 63 barche a motore, 18 dei 69 topi e 6 dei 59 taxi acquei in navigazione; le altre navigano nei rii (16, 9 e 5), sugli altri canali (13, 27 e 22) e sull’acqua aperta fuori dal bacino."
+        },
+        "fix": {
+          "en": "Say where they run, as the bake places them: most in the rii, on the other canals and on open water beyond the basin, a minority on the Grand Canal and in the basin; in both languages.",
+          "it": "Si dica dove navigano, come le colloca il calcolo: per lo più nei rii, sugli altri canali e sull’acqua aperta fuori dal bacino, una minoranza in Canal Grande e nel bacino; in entrambe le lingue."
+        },
+        "fixed": "45093455"
       },
       {
         "feature": "moored rule",
         "attribute": "position",
         "finding": {
-          "en": "The reason said the eight sample rii cover all seven areas, but none lies in San Polo.",
-          "it": "La motivazione diceva che gli otto rii campione coprono tutte le sette aree, ma nessuno è a San Polo."
+          "en": "Present on origin/main as well: the sampled boat today-m-mw6iwq lies inside an Arsenale building that the edition draws (osm-20716090), so it cannot be seen and a click opens no card; in all 10 moored boats have their centres inside buildings the edition draws, among them today-m-7d3a75 in the same building, today-m-lp1jm6 and today-m-ywkok6 in the buildings at Piazzale Roma (osm-18047380) and today-m-sj639r in the building at 12.3418, 45.4274.",
+          "it": "Presente anche su origin/main: la barca campione today-m-mw6iwq sta dentro un edificio dell’Arsenale disegnato dall’edizione (osm-20716090), perciò non si vede e un clic non apre alcuna scheda; in tutto 10 barche ormeggiate hanno il centro dentro edifici disegnati dall’edizione, fra cui today-m-7d3a75 nello stesso edificio, today-m-lp1jm6 e today-m-ywkok6 negli edifici di Piazzale Roma (osm-18047380) e today-m-sj639r nell’edificio a 12,3418, 45,4274."
         },
         "fix": {
-          "en": "The reason says six of the seven areas.",
-          "it": "La motivazione dice sei delle sette aree."
+          "en": "No moored boat lies under a building the edition draws: keep the moored rows clear of them, and add a test that finds none.",
+          "it": "Nessuna barca ormeggiata stia sotto un edificio disegnato dall’edizione: le file d’ormeggio ne restino lontane, e un test verifichi che non ce ne siano."
         },
-        "fixed": "7599a7ac"
-      },
-      {
-        "feature": "moored and under-way rules",
-        "attribute": "position",
-        "finding": {
-          "en": "Ordinary boats lay in the Arsenale’s dry docks north-east of the Porta Nuova, which the 1913 plan marks as Arsenale ground.",
-          "it": "Barche comuni stavano nei bacini di carenaggio dell’Arsenale a nord-est della Porta Nuova, che la pianta del 1913 indica come area dell’Arsenale."
-        },
-        "fix": {
-          "en": "The dry docks hold no ordinary boat; a test finds each dock on the edition’s water, closed at its mouth, and checks it is empty.",
-          "it": "I bacini di carenaggio non ospitano barche comuni; un test individua ogni bacino sull’acqua dell’edizione, chiuso alla bocca, e verifica che sia vuoto."
-        },
-        "fixed": "3c9d6f6f"
+        "fixed": "9f9f5c45"
       }
     ],
     "recheck": {
-      "reviewed": "3c9d6f6f",
+      "reviewed": "9f9f5c45",
       "result": "passed",
       "note": {
-        "en": "Two re-checks by independent agents (7599a7ac, 16ee6177) passed every other fix. The last fault, a strip of the finger docks left open, was fixed at 3c9d6f6f and is verified by test/boats.test.js, which fails on the previous bake and passes on this one; the coordinator accepted that test in place of a third round.",
-        "it": "Due nuove verifiche da parte di agenti indipendenti (7599a7ac, 16ee6177) hanno superato tutte le altre correzioni. L’ultimo difetto, una striscia dei bacini a pettine rimasta aperta, è stato corretto a 3c9d6f6f ed è verificato da test/boats.test.js, che fallisce sulla versione precedente e passa su questa; il coordinatore ha accettato il test al posto di un terzo passaggio."
+        "en": "Re-checks of the fixed features by an independent agent at b60d5cd2, 67b47ebf and 9f9f5c45. The gondola’s footprint, graded C; the rowing, which follows each boat’s drawn speed at 5.5 m a stroke, about 12 strokes a minute for a gondola, as watched on the map; the motor craft’s motion reasons, whose counts and waters match the map (motorboats 16, 13 and 30, topi 9, 40 and 20, water taxis 5, 39 and 30), and the canals’ shortfall, 152 boats of 200, in both languages; and the routes: over an hour no hull or oar of a boat under way enters any building the edition draws, at any height. At 67b47ebf today-m-ywkok6 still lay with its centre under the raised canopy at Piazzale Roma (osm-18047380-4a72d56a6bd81c4a), hidden and unclickable, and today-m-5y13q6 and today-m-ux8aip lay partly under it and under osm-918676790-0e03a1ea3b4fc373. At 9f9f5c45 every moored boat and berth keeps its whole drawn plan clear of every building piece the edition draws, walls, roofs and ridges at any height; the three boats are gone and one is added, the boats by the Piazzale Roma canopy show on the map and open their cards in English and Italian, and the canals’ moorings, 5.41 per 100 m of bank, stay inside the record’s 4–10.5: passed.",
+        "it": "Nuove verifiche degli elementi corretti da parte di un agente indipendente a b60d5cd2, 67b47ebf e 9f9f5c45. L’impronta della gondola, di grado C; la voga, che segue la velocità disegnata di ogni barca a 5,5 m per passata, circa 12 passate al minuto per una gondola, come osservato sulla mappa; le motivazioni del movimento delle barche a motore, i cui numeri e le cui acque corrispondono alla mappa (barche a motore 16, 13 e 30, topi 9, 40 e 20, taxi acquei 5, 39 e 30), e l’ammanco dei canali, 152 barche su 200, in entrambe le lingue; e le rotte: in un’ora nessuno scafo o remo di una barca in navigazione entra in un edificio disegnato dall’edizione, a qualsiasi altezza. A 67b47ebf today-m-ywkok6 aveva ancora il centro sotto la pensilina sollevata di Piazzale Roma (osm-18047380-4a72d56a6bd81c4a), nascosta e non cliccabile, e today-m-5y13q6 e today-m-ux8aip stavano in parte sotto di essa e sotto osm-918676790-0e03a1ea3b4fc373. A 9f9f5c45 ogni barca ormeggiata e ogni ormeggio singolo tiene l’intera pianta disegnata lontana da ogni parte di edificio disegnata dall’edizione, muri, tetti e colmi a qualsiasi altezza; le tre barche sono tolte e una è aggiunta, quelle presso la pensilina di Piazzale Roma si vedono sulla mappa e aprono la loro scheda in inglese e in italiano, e gli ormeggi dei canali, 5,41 ogni 100 m di riva, restano entro i 4–10,5 del record: superata."
       }
     }
   },
   "c1600": {
     "status": "passed",
-    "reviewed": "7eb2636d",
-    "run": "boats-c1600-7eb2636d",
-    "date": "2026-12-11",
+    "reviewed": "6c411e22",
+    "run": "boats-c1600-6c411e22",
+    "date": "2026-12-13",
     "reviewer": {
-      "en": "An independent review agent that neither researched nor placed this edition’s boats.",
-      "it": "Un agente di revisione indipendente, che non ha né ricercato né collocato le barche di questa edizione."
+      "en": "An independent review agent that neither researched, placed, modelled nor animated this edition’s boats.",
+      "it": "Un agente di revisione indipendente, che non ha né ricercato, né collocato, né modellato, né animato le barche di questa edizione."
     },
     "method": {
-      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons checked against the sources they cite (the gondola’s change of form in 1600–1700 and the black finish from the decrees of 1609 in the cited Italian Wikipedia revision), the mooring densities and counts under way against their date-weighted reasoning and the shipped statistics, the absence of berths, ships and galleys against gap c1600-boats-ships, every boat’s footprint against the edition’s painted water and the Arsenale yard, and a seeded sample of 12 moored boats and boats under way (scripts/boats.mjs --sample) on the map and in the reader, in English and Italian.",
-      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione verificati sulle fonti citate (il mutamento di forma della gondola nel 1600–1700 e il nero dei decreti del 1609 nella revisione citata di Wikipedia in italiano), densità d’ormeggio e barche in navigazione sulle motivazioni pesate per data e sulle statistiche pubblicate, l’assenza di ormeggi singoli, navi e galee sulla lacuna c1600-boats-ships, l’impronta di ogni barca sull’acqua dipinta dell’edizione e sul recinto dell’Arsenale, e un campione estratto di 12 barche ormeggiate o in navigazione (scripts/boats.mjs --sample) sulla mappa e nella scheda, in inglese e in italiano."
+      "en": "One pass at the reviewed commit: every vessel type’s grades and reasons, among them the new motion grades and the revised height and appearance reasons, checked against the sources they cite (Coryat 1611, Vecellio 1598, Franco c. 1610, Arzenti, Murray 1852, Capelli 1990, Penzo, Wikipedia, Il Gazzettino, Carpaccio and Bellini) and against what is drawn under way and moored (speeds, the two rowers and their places, caps, the ferro’s height above the water, the black felze, sails); the moored boats compared with origin/main and found unchanged, and the absence of berths confirmed; the statistics checked against the record’s ranges and the stated shortfall tested by placing the rii’s rowing boats alone; every boat under way posed with src/boat-motion.js every half second over an hour, its drawn plan, oars and all, tested against the edition’s water, bridges, closed yard and every other boat; the seeded sample of 12 (scripts/boats.mjs --sample), all moored, and 8 boats under way on the map and in the reader, in English and Italian; and the motion watched with hardware rendering, from above and pitched.",
+      "it": "Un solo passaggio sul commit esaminato: gradi e motivazioni di ogni tipo di imbarcazione, fra cui i nuovi gradi di movimento e le motivazioni riviste dell’altezza e dell’aspetto, verificati sulle fonti citate (Coryat 1611, Vecellio 1598, Franco 1610 circa, Arzenti, Murray 1852, Capelli 1990, Penzo, Wikipedia, Il Gazzettino, Carpaccio e Bellini) e su ciò che è disegnato in navigazione e all’ormeggio (velocità, i due vogatori e le loro posizioni, berretti, altezza del ferro sull’acqua, felze nero, vele); le barche ormeggiate confrontate con origin/main e trovate invariate, e confermata l’assenza di ormeggi singoli; le statistiche verificate sugli intervalli del record e la carenza dichiarata messa alla prova collocando da sole le barche a remi dei rii; ogni barca in navigazione mossa con src/boat-motion.js ogni mezzo secondo per un’ora, con la sua pianta disegnata, remi compresi, verificata sull’acqua, sui ponti, sul recinto chiuso dell’edizione e su ogni altra barca; il campione estratto di 12 barche (scripts/boats.mjs --sample), tutte ormeggiate, e 8 barche in navigazione sulla mappa e nella scheda, in inglese e in italiano; e il movimento osservato con il rendering hardware, dall’alto e in prospettiva."
     },
     "sample": [
-      "c1600-m-0ewv8z",
-      "c1600-m-g8r442",
-      "c1600-m-i2xe9e",
-      "c1600-m-wzmya4",
-      "c1600-w-ifw890",
-      "c1600-m-bj8wip",
-      "c1600-m-yvdqca",
-      "c1600-m-dob0l2",
-      "c1600-m-vfr3hc",
-      "c1600-m-egewdd",
-      "c1600-m-de6fnz",
-      "c1600-m-tkwd0q"
+      "c1600-m-vqobwr",
+      "c1600-m-18e0n6",
+      "c1600-m-bfh5wy",
+      "c1600-m-2xi03l",
+      "c1600-m-fwguu1",
+      "c1600-m-nokz3f",
+      "c1600-m-wqg6zd",
+      "c1600-m-2c23fw",
+      "c1600-m-744t9w",
+      "c1600-m-g821k0",
+      "c1600-m-52597i",
+      "c1600-m-7ui6t0"
     ],
     "berthsChecked": 0,
-    "failures": []
+    "failures": [
+      {
+        "feature": "routes",
+        "attribute": "position",
+        "finding": {
+          "en": "The under-way reason says ‘the rii hold only 35 of the 69 gondolas and 3 of the 46 rowing boats due’, but placed alone (placeBoats with the rio mix set to barca only) the rii hold 35 rowing boats under way: only 3 fit because the gondolas, placed first, take the stretches the rowing boats would use. The rii are therefore drawn with 35 gondolas and 3 rowing boats, about 92% gondolas against the record’s 0.6, and the reason gives the wrong cause.",
+          "it": "La motivazione della navigazione dice che «i rii accolgono solo 35 gondole su 69 e 3 barche a remi su 46», ma, collocate da sole (placeBoats con la composizione dei rii ridotta alla barca), i rii accolgono 35 barche a remi in navigazione: ne entrano solo 3 perché le gondole, collocate per prime, prendono i tratti che userebbero le barche a remi. I rii sono quindi disegnati con 35 gondole e 3 barche a remi, circa il 92% di gondole contro lo 0,6 del record, e la motivazione ne indica una causa sbagliata."
+        },
+        "fix": {
+          "en": "Keep the record’s mix in the rii, placing gondolas and rowing boats in turn in proportion to their quotas so that about two fifths of the boats under way in the rii are rowing boats, and re-bake with the moored boats unchanged; or state in the under-way reason, in both languages, that the gondolas, placed first, take the rowing boats’ stretches (alone, the rii hold 35), and give the drawn mix, 35 gondolas to 3 rowing boats.",
+          "it": "Si mantenga la composizione del record nei rii, collocando gondole e barche a remi a turno in proporzione alle loro quote, così che circa due quinti delle barche in navigazione nei rii siano barche a remi, e si rifaccia il calcolo lasciando invariate le barche ormeggiate; oppure si dichiari nella motivazione della navigazione, in entrambe le lingue, che le gondole, collocate per prime, prendono i tratti delle barche a remi (da sole, i rii ne accolgono 35), e si indichi la composizione disegnata, 35 gondole e 3 barche a remi."
+        },
+        "fixed": "bc0f5a19"
+      }
+    ],
+    "recheck": {
+      "reviewed": "67b47ebf",
+      "result": "passed",
+      "note": {
+        "en": "Re-check of the fixed feature by an independent agent at b60d5cd2 and again at the final bake, 67b47ebf: passed. The under-way reason says, in both languages, that the gondolas, placed first for their larger turning circle, take the stretches the rowing boats would use, so that 33 gondolas and 2 rowing boats, about 94% gondolas against the record’s 60%, are drawn under way in the rii; placed alone at the final bake the rii hold 32 rowing boats, which the reason gives as about thirty. The re-bakes replaced 7 moored rows in all, each of which met a drawn building, with others on water and clear of buildings and of every other boat, densities unchanged; no still boat’s whole plan meets a drawn building, and every boat under way, posed over an hour, keeps off land, buildings, still boats and other boats.",
+        "it": "Nuova verifica dell’elemento corretto da parte di un agente indipendente a b60d5cd2 e di nuovo sul calcolo finale, 67b47ebf: superata. La motivazione della navigazione dice, in entrambe le lingue, che le gondole, collocate per prime per il loro raggio di virata più ampio, occupano i tratti che userebbero le barche a remi, così che nei rii sono disegnate in navigazione 33 gondole e 2 barche a remi, circa il 94% di gondole contro il 60% del record; collocate da sole, nel calcolo finale i rii accolgono 32 barche a remi, che la motivazione indica come circa trenta. I nuovi calcoli hanno sostituito in tutto 7 barche ormeggiate, ciascuna delle quali toccava un edificio disegnato, con altre sull’acqua, lontane dagli edifici e da ogni altra barca, con densità invariate; la pianta intera di nessuna barca ferma tocca un edificio disegnato, e ogni barca in navigazione, mossa per un’ora, resta lontana da terra, edifici, barche ferme e altre barche."
+      }
+    }
   }
 }

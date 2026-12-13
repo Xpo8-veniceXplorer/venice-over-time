@@ -440,6 +440,9 @@ body:has(#reader:target) #app {
 .pin:focus-visible .pin-name {
   display: block;
 }
+.comparing .pin.selected:not(:hover, :focus-visible) .pin-name {
+  display: none;
+}
 #divider {
   position: absolute;
   top: 0;
@@ -517,6 +520,25 @@ body:has(#reader:target) #app {
 .map-tags #historic-tag {
   background: #f5ead0;
   color: #664c2c;
+}
+.comparing .map-tags {
+  justify-content: space-between;
+}
+.comparing .map-tags span:before {
+  background: none;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.comparing #today-tag:before {
+  order: 1;
+  transform: rotate(225deg);
+}
+.comparing #today-tag {
+  flex: none;
 }
 .card {
   position: absolute;
@@ -804,6 +826,10 @@ body:has(#reader:target) #app {
     width: 18px;
     margin-left: 6px;
   }
+  .comparing.detail-min #tools {
+    top: 84px;
+    right: 16px;
+  }
 }
 .story-card {
   border-radius: 12px;
@@ -1043,13 +1069,14 @@ body:has(#reader:target) #app {
 #tools .icon {
   width: 17px;
 }
-#tools #split-today {
+#tools #people-toggle {
   width: 38px;
   border-radius: 8px;
   background: white;
   box-shadow: var(--shadow);
 }
-#tools #split-today[aria-pressed='true'] {
+#split-today[aria-pressed='true'],
+#tools #people-toggle[aria-pressed='true'] {
   background: var(--brick);
   color: #fff;
 }
@@ -1079,6 +1106,27 @@ body:has(#reader:target) #app {
   font-size: 0.62rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+}
+#scene-loading {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dark);
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+/* Skip brief tile refreshes and leave failures to the retry message. */
+#geography[data-scene-loading][aria-busy="true"] ~ #map-status[hidden] + #scene-loading {
+  visibility: visible;
+  transition: visibility 0s 350ms;
 }
 #map-status {
   position: absolute;
@@ -1114,6 +1162,25 @@ body:has(#reader:target) #app {
 }
 .dock-heading > div {
   gap: 8px;
+}
+.dock-heading label {
+  margin-left: auto;
+}
+#split-today {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  border-radius: 8px;
+  padding: 0 12px;
+  min-height: 28px;
+  margin-block: -2px;
+  background: var(--rose);
+  color: var(--brick);
+  font-size: 0.78rem;
+}
+#split-today .icon {
+  width: 16px;
 }
 .dock h2 {
   font-size: 0.94rem;
@@ -1640,7 +1707,7 @@ dialog input {
     width: 40px;
     height: 40px;
   }
-  #tools #split-today {
+  #tools #people-toggle {
     width: 40px;
     height: 40px;
   }
@@ -1691,7 +1758,7 @@ dialog input {
     gap: 4px;
     margin: 0 3px 4px;
   }
-  /* The edition select names the strip here, so it gets the full row. */
+  /* The edition select names the strip here. */
   .dock h2 {
     position: absolute;
     width: 1px;
@@ -1704,7 +1771,14 @@ dialog input {
     width: 14px;
   }
   .dock-heading label {
+    margin-left: 0;
     font-size: 0;
+  }
+  #split-today {
+    min-height: 40px;
+    margin: 0 0 0 auto;
+    padding: 0 9px;
+    font-size: 0.72rem;
   }
   #date {
     padding-block: 1px;
@@ -1924,6 +1998,33 @@ dialog input {
 }
 #divider {
   z-index: 2;
+}
+/* Only the grip sits above pins and camera controls, so it can be grabbed again at either edge. */
+.reconstruction #divider {
+  z-index: auto;
+  transform: none;
+  margin-left: -11px;
+  background: linear-gradient(90deg, #14314f66, white 1px 4px, #14314f66) center / 5px 100% no-repeat;
+}
+.reconstruction #divider span {
+  z-index: 5;
+  top: 40%;
+  width: 48px;
+  height: 48px;
+  color: white;
+  background: var(--dark);
+  border: 3px solid white;
+  box-shadow: 0 2px 8px #14314f66;
+}
+.reconstruction #divider .icon {
+  width: 18px;
+}
+.reconstruction #divider i {
+  border-color: white;
+}
+.reconstruction #divider:focus-visible span {
+  outline: 3px solid #126baf;
+  outline-offset: 2px;
 }
 #sheet-slot {
   display: none;

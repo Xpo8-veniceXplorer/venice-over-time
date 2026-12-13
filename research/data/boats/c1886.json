@@ -115,8 +115,8 @@
     },
     "baedeker-1886": {
       "title": {
-        "en": "Baedeker, Italy: Northern Italy, 1886, pp. 233–234",
-        "it": "Baedeker, Italy: Northern Italy, 1886, pp. 233–234"
+        "en": "Baedeker, Italy: Northern Italy, 1886, pp. 232–234 and 283",
+        "it": "Baedeker, Italy: Northern Italy, 1886, pp. 232–234 e 283"
       },
       "url": "https://archive.org/details/italyfirstpartn00firgoog",
       "date": "1886"
@@ -192,6 +192,46 @@
       },
       "url": "https://www.unioncamere.gov.it/imprese-storiche/domenico-tramontin-figli-snc-di-elena-ed-elisabetta-tramontin",
       "date": "n.d."
+    },
+    "naya-gondola": {
+      "title": {
+        "en": "Carlo Naya, Venezia. Gondola, a gondola with felze by the railway bridge, photograph, c. 1865–1880 (no. 242 on Commons, no. 274 on the print)",
+        "it": "Carlo Naya, Venezia. Gondola, una gondola con felze presso il ponte ferroviario, fotografia, 1865–1880 circa (n. 242 su Commons, n. 274 sulla stampa)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._242_-_Venezia_-_Gondola_1880s.jpg",
+      "date": "c. 1865–1880"
+    },
+    "rijksmuseum-gondola-bridge": {
+      "title": {
+        "en": "Anonymous, two gondolas and the railway bridge between Venice and the mainland, albumen print, 1851–1900, Rijksmuseum RP-F-F17137",
+        "it": "Anonimo, due gondole e il ponte ferroviario fra Venezia e la terraferma, stampa all’albumina, 1851–1900, Rijksmuseum RP-F-F17137"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Zicht_op_twee_gondels_en_de_spoorlijn,_Veneti%C3%AB,_RP-F-F17137.jpg",
+      "date": "1851–1900"
+    },
+    "murray-1863": {
+      "title": {
+        "en": "Murray, Handbook for Travellers in Northern Italy, 1863, pp. 342, 344 and 397–398",
+        "it": "Murray, Handbook for Travellers in Northern Italy, 1863, pp. 342, 344 e 397–398"
+      },
+      "url": "https://archive.org/details/handbookfortrav24firgoog/page/397/mode/1up",
+      "date": "1863"
+    },
+    "penzo-voga": {
+      "title": {
+        "en": "Gilberto Penzo, “Venetian rowing”, veniceboats.com",
+        "it": "Gilberto Penzo, «Voga alla veneta», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-voga.htm",
+      "date": "n.d."
+    },
+    "capelli-1990": {
+      "title": {
+        "en": "Capelli and others, “Energy cost and efficiency of sculling a Venetian gondola”, European Journal of Applied Physiology 60 (1990)",
+        "it": "Capelli e altri, «Energy cost and efficiency of sculling a Venetian gondola», European Journal of Applied Physiology 60 (1990)"
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2347317/",
+      "date": "1990"
     }
   },
   "types": {
@@ -213,10 +253,23 @@
         "lengthM": 10.8,
         "beamM": 1.4,
         "freeboardM": 0.45,
-        "bowRiseM": 1.0,
+        "bowRiseM": 0.3,
         "sternRiseM": 0.8,
+        "bowIron": {
+          "heightM": 0.9
+        },
+        "speedKmh": 5.5,
+        "crew": [
+          {
+            "at": 0.1,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          }
+        ],
         "colours": {
-          "hull": "#141414"
+          "hull": "#141414",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -234,23 +287,30 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "0.45 m of freeboard, a little under Penzo’s side height of 50–52 cm for the empty hull. Bow and stern rise about 1 m and 0.8 m above the gunwale, as the pictures show them beside the gondolier.",
-            "it": "Bordo libero di 0,45 m, poco meno dei 50–52 cm di altezza di costruzione indicati da Penzo per lo scafo vuoto. Prua e poppa si alzano di circa 1 m e 0,8 m sopra il bordo, come le mostrano le immagini accanto al gondoliere."
+            "en": "0.45 m of freeboard, a little under Penzo’s side height of 50–52 cm for the empty hull. The stern rises 0.8 m above the gunwale, its tail to about 1.5 m above the water; the photographs read for the ferro show it a little higher, about 1.7 m. Measured against its gondolier and its hull, Naya’s photograph of a gondola with felze by the railway bridge, of about 1865–1880, shows the ferro’s top about 1.5–1.65 m above the water, the stem head behind it about 1 m up and the comb of teeth hanging down the stem’s face, about 0.5–1.05 m above the water; an anonymous photograph of the same scene, dated only 1851–1900, gives about 1.4–1.55 m for the top. No photograph of the 1880s read shows a gondola close enough to measure, so these are carried forward. The drawn ferro, whose teeth stand forward from its neck rather than down the stem, is 0.9 m tall on a bow rising 0.3 m, so that its top stands 1.5 m above the water and its teeth about 0.65–1.1 m; the drawn stem head is about 0.25 m lower than the photographed one. Baedeker’s guide of 1886 calls the ferro the highest part of the craft, the measure of whether it will pass under a bridge; the photographs show the stern rising a little higher.",
+            "it": "Bordo libero di 0,45 m, poco meno dei 50–52 cm di altezza di costruzione indicati da Penzo per lo scafo vuoto. La poppa si alza di 0,8 m sopra il bordo, con la coda a circa 1,5 m sull’acqua; le fotografie lette per il ferro la mostrano un po’ più alta, a circa 1,7 m. Misurata rispetto al gondoliere e allo scafo, la fotografia di Naya di una gondola con felze presso il ponte ferroviario, del 1865–1880 circa, mostra la cima del ferro a circa 1,5–1,65 m sull’acqua, la cima della prua dietro di esso a circa 1 m e il pettine dei denti che scende lungo la faccia della prua, a circa 0,5–1,05 m sull’acqua; una fotografia anonima dello stesso luogo, datata solo al 1851–1900, dà circa 1,4–1,55 m per la cima. Nessuna fotografia degli anni Ottanta fra quelle lette mostra una gondola abbastanza da vicino da misurarla, perciò queste misure sono riportate in avanti. Il ferro disegnato, i cui denti sporgono in avanti dal collo anziché scendere lungo la prua, è alto 0,9 m su una prua che si alza di 0,3 m, perciò la sua cima sta a 1,5 m sull’acqua e i denti a circa 0,65–1,1 m; la cima della prua disegnata è circa 0,25 m più bassa di quella fotografata. La guida Baedeker del 1886 chiama il ferro la parte più alta della barca, la misura per sapere se passerà sotto un ponte; le fotografie mostrano la poppa un po’ più alta."
           },
           "sourceIds": [
             "penzo-gondola",
-            "naya-grand-canal-252"
+            "naya-gondola",
+            "rijksmuseum-gondola-bridge",
+            "baedeker-1886"
           ]
         },
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Black, as Sattler paints the gondolas at the Molo in 1880–1890 and Law those at the Zattere in the 1880s.",
-            "it": "Nera, come Sattler dipinge le gondole al Molo nel 1880–1890 e Law quelle alle Zattere negli anni Ottanta."
+            "en": "Black, as Sattler paints the gondolas at the Molo in 1880–1890 and Law those at the Zattere in the 1880s; Baedeker’s guide of 1886 has them painted black by a law of the 15th century. Baedeker likens the “heavy indented iron prow” to a halberd; it is drawn with six teeth, as Naya’s photograph of about 1865–1880 shows it. The gondolier is drawn in a white shirt, bareheaded and without a sash: the gondoliers in the Naya studio’s photographs nos. 209, taken after 1881, and 252 wear white shirts, the second under a light brimmed hat, which is not drawn; the shirt’s colour is read from its tone. The hull is drawn symmetric: Domenico Tramontin’s yard opened in 1884, but no source read dates the asymmetric hull.",
+            "it": "Nera, come Sattler dipinge le gondole al Molo nel 1880–1890 e Law quelle alle Zattere negli anni Ottanta; la guida Baedeker del 1886 dice che sono dipinte di nero per una legge del Quattrocento. Baedeker paragona a un’alabarda la «pesante prua di ferro dentata»; è disegnata con sei denti, come la mostra la fotografia di Naya del 1865–1880 circa. Il gondoliere è disegnato in camicia bianca, a capo scoperto e senza fascia: i gondolieri delle fotografie n. 209 dello studio Naya, posteriore al 1881, e n. 252 portano camicie bianche, il secondo sotto un cappello chiaro a tesa, che non è disegnato; il colore della camicia si legge dal suo tono. Lo scafo è disegnato simmetrico: lo squero di Domenico Tramontin aprì nel 1884, ma nessuna fonte letta data lo scafo asimmetrico."
           },
           "sourceIds": [
             "sattler-riva",
-            "law-zattere"
+            "law-zattere",
+            "baedeker-1886",
+            "naya-gondola",
+            "naya-vaporetto-209",
+            "naya-grand-canal-252",
+            "unioncamere-tramontin"
           ]
         },
         "date": {
@@ -262,6 +322,20 @@
           "sourceIds": [
             "naya-vaporetto-209",
             "baedeker-1886"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One gondolier, standing on the stern deck and facing the bow, rows with a single oar on a forcola, the oar also steering: the principal of the three kinds of Venetian rowing that Penzo describes. The oar is drawn to starboard, as Penzo’s gondola page implies when it says the single oar would turn the boat to the left. Baedeker’s guide of 1886 says that one rower suffices for a gondola unless more speed than usual is wanted, and charges double for a second. Drawn at 5.5 km/h, as in 1846 and c. 1863. Baedeker gives a gondola half an hour to the Lido, about 3 km from the Ponte della Paglia, a passage for which he advises two rowers: about 6 km/h, which agrees within its rounding with the 6.4–8 km/h of the 4–5 hours that Murray’s guide of 1863 allows two rowers for the 20 English miles to Chioggia. Capelli and colleagues measured a gondola’s drag rising as the 2.2 power of its speed, so one rower gives about four fifths of two rowers’ speed, about 4.8–6.4 km/h.",
+            "it": "Un gondoliere, in piedi sulla coperta di poppa e rivolto verso la prua, voga con un solo remo sulla forcola, che fa anche da timone: il principale dei tre tipi di voga alla veneta che Penzo descrive. Il remo è disegnato a destra, come lascia intendere la pagina di Penzo sulla gondola quando dice che il remo unico la farebbe girare a sinistra. La guida Baedeker del 1886 dice che per una gondola basta un rematore, se non si desidera una velocità maggiore del solito, e fa pagare il doppio per un secondo. Disegnata a 5,5 km/h, come nel 1846 e nel 1863 circa. Baedeker dà a una gondola mezz’ora fino al Lido, a circa 3 km dal Ponte della Paglia, un tragitto per cui consiglia due rematori: circa 6 km/h, che concorda, entro l’arrotondamento, con i 6,4–8 km/h delle 4–5 ore che la guida Murray del 1863 concede a due rematori per le 20 miglia inglesi fino a Chioggia. Capelli e colleghi hanno misurato una resistenza della gondola che cresce con la potenza 2,2 della velocità, perciò un rematore dà circa quattro quinti della velocità di due, circa 4,8–6,4 km/h."
+          },
+          "sourceIds": [
+            "baedeker-1886",
+            "murray-1863",
+            "penzo-voga",
+            "penzo-gondola",
+            "capelli-1990"
           ]
         }
       }
@@ -284,17 +358,36 @@
         "lengthM": 10.8,
         "beamM": 1.4,
         "freeboardM": 0.45,
-        "bowRiseM": 1.0,
+        "bowRiseM": 0.3,
         "sternRiseM": 0.8,
+        "bowIron": {
+          "heightM": 0.9
+        },
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.1,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.76,
+            "side": -0.15,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#141414"
+          "hull": "#141414",
+          "crew": "#d8cfbc"
         },
         "deckhouses": [
           {
             "from": 0.4,
             "to": 0.64,
             "widthShare": 0.8,
-            "heightM": 1.05,
+            "heightM": 1.4,
             "colour": "#1b1b1b"
           }
         ]
@@ -315,24 +408,29 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Hull as the open gondola. The felze stands about 1.05 m above the gunwale, the height of a seated passenger, as the photographs show it beside the gondolier.",
-            "it": "Scafo come la gondola scoperta. Il felze si alza di circa 1,05 m sopra il bordo, l’altezza di un passeggero seduto, come lo mostrano le fotografie accanto al gondoliere."
+            "en": "Hull and ferro as the open gondola: the stern rises 0.8 m above the gunwale and the bow 0.3 m, under a ferro 0.9 m tall whose top stands 1.5 m above the water. The felze stands 1.4 m above the floor, its roof about 1.5 m above the water and 1.1 m above the gunwale, room for a seated passenger. Measured against the hull and the gondoliers, Naya’s photograph of a covered gondola by the railway bridge, of about 1865–1880, and the anonymous one of the same scene, dated 1851–1900, show its roof about 1.5–1.65 m above the water, level with the ferro’s top or a little above it; they are carried forward to c. 1886.",
+            "it": "Scafo e ferro come la gondola scoperta: la poppa si alza di 0,8 m sopra il bordo e la prua di 0,3 m, sotto un ferro alto 0,9 m la cui cima sta a 1,5 m sull’acqua. Il felze si alza di 1,4 m sopra il pagliolo, con il tetto a circa 1,5 m sull’acqua e 1,1 m sopra il bordo, lo spazio per un passeggero seduto. Misurato rispetto allo scafo e ai gondolieri, la fotografia di Naya di una gondola coperta presso il ponte ferroviario, del 1865–1880 circa, e quella anonima dello stesso luogo, datata al 1851–1900, ne mostrano il tetto a circa 1,5–1,65 m sull’acqua, all’altezza della cima del ferro o poco sopra; sono riportate in avanti al 1886 circa."
           },
           "sourceIds": [
             "penzo-gondola",
-            "naya-canonica"
+            "naya-canonica",
+            "naya-gondola",
+            "rijksmuseum-gondola-bridge"
           ]
         },
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Black, like the gondolas in Sattler’s and Law’s colour views of the 1880s. Neither shows a felze close enough to read its colour, which follows the black of 1849.",
-            "it": "Nera, come le gondole nelle vedute a colori di Sattler e di Law degli anni Ottanta. Nessuna delle due mostra un felze abbastanza da vicino da leggerne il colore, che segue il nero del 1849."
+            "en": "Black, like the gondolas in Sattler’s and Law’s colour views of the 1880s; Baedeker’s guide of 1886 gives the gondola a black cabin. Neither painting shows a felze close enough to read its colour, which follows the black of 1849. The ferro, the gondoliers’ dress and the symmetric hull are as for the open gondola: six teeth, as in Naya’s photograph; white shirts, bareheaded and without sashes, as the gondoliers in the Naya studio’s photographs wear white shirts under brimmed hats, which are not drawn.",
+            "it": "Nera, come le gondole nelle vedute a colori di Sattler e di Law degli anni Ottanta; la guida Baedeker del 1886 attribuisce alla gondola una cabina nera. Nessuno dei due dipinti mostra un felze abbastanza da vicino da leggerne il colore, che segue il nero del 1849. Il ferro, l’abito dei gondolieri e lo scafo simmetrico sono come nella gondola scoperta: sei denti, come nella fotografia di Naya; camicie bianche, a capo scoperto e senza fascia, come i gondolieri delle fotografie dello studio Naya portano camicie bianche sotto cappelli a tesa, che non sono disegnati."
           },
           "sourceIds": [
             "sattler-riva",
             "law-zattere",
-            "mecklenburg-1849"
+            "mecklenburg-1849",
+            "baedeker-1886",
+            "naya-gondola",
+            "naya-grand-canal-252"
           ]
         },
         "date": {
@@ -344,6 +442,20 @@
           "sourceIds": [
             "naya-canonica",
             "naya-grand-canal-252"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "Rowed by two, as Naya’s photograph of about 1865–1880 shows a covered gondola: one on the stern deck and one forward of the felze, both standing and facing the bow, on alternate sides as Penzo describes two or more rowers, the stern oar to starboard as for one rower and the bow oar to port. Baedeker’s guide of 1886 charges double for a second rower and advises two for longer passages such as the Lido. Drawn at 6 km/h, a little slower than in 1846 and c. 1863: Baedeker gives a gondola half an hour to the Lido, about 3 km from the Ponte della Paglia, a passage for which he advises two rowers, or about 6 km/h. The 4–5 hours that Murray’s guide of 1863 allows two rowers for the 32 km to Chioggia give 6.4–8 km/h; the felze makes it the heavier boat, so it takes Baedeker’s slower figure.",
+            "it": "Vogata da due, come la fotografia di Naya del 1865–1880 circa mostra una gondola coperta: uno sulla coperta di poppa e uno a proravia del felze, entrambi in piedi e rivolti verso la prua, su lati alterni come Penzo descrive i vogatori in due o più, il remo di poppa a destra come per un solo rematore e quello di prua a sinistra. La guida Baedeker del 1886 fa pagare il doppio per un secondo rematore e ne consiglia due per i tragitti più lunghi, come quello del Lido. Disegnata a 6 km/h, un po’ più lenta che nel 1846 e nel 1863 circa: Baedeker dà a una gondola mezz’ora fino al Lido, a circa 3 km dal Ponte della Paglia, un tragitto per cui consiglia due rematori, cioè circa 6 km/h. Le 4–5 ore che la guida Murray del 1863 concede a due rematori per i 32 km fino a Chioggia danno 6,4–8 km/h; il felze la rende la barca più pesante, perciò prende la cifra più lenta di Baedeker."
+          },
+          "sourceIds": [
+            "naya-gondola",
+            "penzo-voga",
+            "penzo-gondola",
+            "baedeker-1886",
+            "murray-1863"
           ]
         }
       }
@@ -368,8 +480,18 @@
         "freeboardM": 0.35,
         "bowRiseM": 0.25,
         "sternRiseM": 0.15,
+        "speedKmh": 5.5,
+        "crew": [
+          {
+            "at": 0.07,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          }
+        ],
         "colours": {
-          "hull": "#4f3526"
+          "hull": "#74524c",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -398,11 +520,12 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Red-brown timber, as Law paints the small boats at the Zattere in the 1880s.",
-            "it": "Legno bruno rossiccio, come Law dipinge le piccole barche alle Zattere negli anni Ottanta."
+            "en": "Red-brown timber, as Law paints the small boats at the Zattere in the 1880s: measured on the painting, the nearest of them runs from a dull red-brown in shadow to a lighter, warmer brown in sun, and it is drawn between the two, lighter and redder than the dark brown sandolo of 1846 and c. 1863. The boatman is drawn in a white shirt, bareheaded and without a sash: the two boatmen in a long working boat behind the gondola in Naya’s photograph of about 1865–1880 wear light shirts or jackets under dark brimmed hats, which are not drawn; the shirt’s colour is inferred from that tone.",
+            "it": "Legno bruno rossiccio, come Law dipinge le piccole barche alle Zattere negli anni Ottanta: misurata sul dipinto, la più vicina va da un bruno rossiccio spento in ombra a un bruno più chiaro e caldo al sole, ed è disegnata fra i due, più chiara e più rossa del sandolo bruno scuro del 1846 e del 1863 circa. Il barcaiolo è disegnato in camicia bianca, a capo scoperto e senza fascia: i due barcaioli di una lunga barca da lavoro dietro la gondola nella fotografia di Naya del 1865–1880 circa portano camicie o giacche chiare sotto cappelli scuri a tesa, che non sono disegnati; il colore della camicia è dedotto da quel tono."
           },
           "sourceIds": [
-            "law-zattere"
+            "law-zattere",
+            "naya-gondola"
           ]
         },
         "date": {
@@ -413,6 +536,20 @@
           },
           "sourceIds": [
             "law-zattere"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One rower standing on the stern deck, facing the bow, with his oar on a forcola: the single-oar stroke, in which the oar also steers, that Penzo puts first of the three kinds of Venetian rowing. The oar is drawn to starboard, as for the gondolier, whose side Penzo’s gondola page implies. Drawn at 5.5 km/h, as the gondola with one rower and as in 1846 and c. 1863: no speed of a sandolo was read, and the lighter, shorter hull is taken to go as fast.",
+            "it": "Un vogatore in piedi sulla coperta di poppa, rivolto verso la prua, con il remo sulla forcola: la voga a un solo remo, che fa anche da timone, che Penzo pone come principale dei tre tipi di voga alla veneta. Il remo è disegnato a destra, come per il gondoliere, il cui lato lascia intendere la pagina di Penzo sulla gondola. Disegnato a 5,5 km/h, come la gondola con un rematore e come nel 1846 e nel 1863 circa: non si è letta alcuna velocità del sandolo, e si assume che lo scafo più leggero e corto vada altrettanto veloce."
+          },
+          "sourceIds": [
+            "penzo-voga",
+            "penzo-gondola",
+            "penzo-sandoli",
+            "baedeker-1886",
+            "capelli-1990"
           ]
         }
       }
@@ -437,8 +574,24 @@
         "freeboardM": 0.6,
         "bowRiseM": 0.4,
         "sternRiseM": 0.2,
+        "speedKmh": 3.5,
+        "crew": [
+          {
+            "at": 0.06,
+            "side": 0.2,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.82,
+            "side": -0.2,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#44322a"
+          "hull": "#44322a",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -466,11 +619,12 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Brown timber, as the beamy cargo boats moored at the Zattere in Law’s view of the 1880s.",
-            "it": "Legno bruno, come le larghe barche da carico ormeggiate alle Zattere nella veduta di Law degli anni Ottanta."
+            "en": "Brown timber, as the beamy cargo boats moored at the Zattere in Law’s view of the 1880s. The boatmen are drawn in white shirts, bareheaded and without sashes: the two boatmen in a long working boat behind the gondola in Naya’s photograph of about 1865–1880 wear light shirts or jackets under dark brimmed hats, which are not drawn; the shirts’ colour is inferred from that tone.",
+            "it": "Legno bruno, come le larghe barche da carico ormeggiate alle Zattere nella veduta di Law degli anni Ottanta. I barcaioli sono disegnati in camicia bianca, a capo scoperto e senza fascia: i due barcaioli di una lunga barca da lavoro dietro la gondola nella fotografia di Naya del 1865–1880 circa portano camicie o giacche chiare sotto cappelli scuri a tesa, che non sono disegnati; il colore delle camicie è dedotto da quel tono."
           },
           "sourceIds": [
-            "law-zattere"
+            "law-zattere",
+            "naya-gondola"
           ]
         },
         "date": {
@@ -481,6 +635,18 @@
           },
           "sourceIds": [
             "law-zattere",
+            "penzo-cargo-fishing"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two standing rowers, one on the stern deck and one forward, on alternate sides as Penzo describes two or more rowers, the stern oar to starboard as in the gondola; no source read gives the topo’s crew in the city. Drawn at 3.5 km/h, slower than the gondola for a beamy, loaded hull, as in 1846 and c. 1863; no speed was read. It is rowed on open water too, as its mast is not drawn.",
+            "it": "Vogato da due vogatori in piedi, uno sulla coperta di poppa e uno a prua, su lati alterni come Penzo descrive i vogatori in due o più, il remo di poppa a destra come nella gondola; nessuna fonte letta indica l’equipaggio del topo in città. Disegnato a 3,5 km/h, più lento della gondola per uno scafo largo e carico, come nel 1846 e nel 1863 circa; non si è letta alcuna velocità. È vogato anche sull’acqua aperta, poiché l’albero non è disegnato."
+          },
+          "sourceIds": [
+            "penzo-voga",
+            "penzo-gondola",
             "penzo-cargo-fishing"
           ]
         }
@@ -506,8 +672,24 @@
         "freeboardM": 0.7,
         "bowRiseM": 0.5,
         "sternRiseM": 0.3,
+        "speedKmh": 2.5,
+        "crew": [
+          {
+            "at": 0.06,
+            "side": 0.2,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.92,
+            "side": -0.2,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#3a2d24"
+          "hull": "#3a2d24",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -534,12 +716,13 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark tarred timber, like the working boats in Mecklenburg’s view of 1849 and Law’s of the 1880s; no colour view read shows a peata on its own.",
-            "it": "Legno scuro catramato, come le barche da lavoro nella veduta di Mecklenburg del 1849 e in quella di Law degli anni Ottanta; nessuna veduta a colori letta mostra una peata da sola."
+            "en": "Dark tarred timber, like the working boats in Mecklenburg’s view of 1849 and Law’s of the 1880s; no colour view read shows a peata on its own. The boatmen are drawn in white shirts, bareheaded and without sashes: the two boatmen in a long working boat behind the gondola in Naya’s photograph of about 1865–1880 wear light shirts or jackets under dark brimmed hats, which are not drawn; the shirts’ colour is inferred from that tone.",
+            "it": "Legno scuro catramato, come le barche da lavoro nella veduta di Mecklenburg del 1849 e in quella di Law degli anni Ottanta; nessuna veduta a colori letta mostra una peata da sola. I barcaioli sono disegnati in camicia bianca, a capo scoperto e senza fascia: i due barcaioli di una lunga barca da lavoro dietro la gondola nella fotografia di Naya del 1865–1880 circa portano camicie o giacche chiare sotto cappelli scuri a tesa, che non sono disegnati; il colore delle camicie è dedotto da quel tono."
           },
           "sourceIds": [
             "mecklenburg-1849",
-            "law-zattere"
+            "law-zattere",
+            "naya-gondola"
           ]
         },
         "date": {
@@ -550,6 +733,17 @@
           },
           "sourceIds": [
             "penzo-cargo-fishing"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two, as Penzo says the peata generally was: one standing on each end deck, the stern rower’s oar to starboard and the bow rower’s to port. Drawn at 2.5 km/h, a slow walk, for a barge carrying up to 40 tonnes, as in 1846 and c. 1863; no speed was read.",
+            "it": "Vogata da due, come Penzo dice che la peata era condotta in genere: uno in piedi su ciascuna coperta d’estremità, il remo del poppiere a destra e quello del prodiere a sinistra. Disegnata a 2,5 km/h, un passo lento, per una barca che porta fino a 40 tonnellate, come nel 1846 e nel 1863 circa; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing",
+            "penzo-voga"
           ]
         }
       }
@@ -588,9 +782,34 @@
             "yardM": 5.5
           }
         ],
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.04,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.2,
+            "side": 0.4,
+            "pose": "sit"
+          },
+          {
+            "at": 0.3,
+            "side": -0.4,
+            "pose": "stand"
+          },
+          {
+            "at": 0.55,
+            "side": 0.4,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2b2520",
-          "rig": "#9a6a3a"
+          "rig": "#5b4631",
+          "crew": "#a8352a",
+          "sail": "#9a6a3a"
         }
       },
       "grades": {
@@ -620,8 +839,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Dark hull and ochre sails, as Sattler paints the coasters at the Riva in 1880–1890 and Law at the Zattere in the 1880s. The sails are drawn furled.",
-            "it": "Scafo scuro e vele color ocra, come Sattler dipinge i velieri alla Riva nel 1880–1890 e Law alle Zattere negli anni Ottanta. Le vele sono disegnate raccolte."
+            "en": "Dark hull and ochre-brown lug sails on timber spars, as Sattler paints the coasters at the Riva in 1880–1890 and Law at the Zattere in the 1880s; the sails are set under way on open water and furled otherwise. The crew is drawn in red shirts, bareheaded and without sashes, as Sattler paints two men aboard a coaster at the Riva in red shirts and dark trousers; their heads are too small in the painting to tell whether they wear caps.",
+            "it": "Scafo scuro e vele al terzo color ocra bruno su pennoni di legno, come Sattler dipinge i velieri alla Riva nel 1880–1890 e Law alle Zattere negli anni Ottanta; le vele sono alzate in navigazione sull’acqua aperta e raccolte negli altri casi. L’equipaggio è disegnato in camicia rossa, a capo scoperto e senza fascia, come Sattler dipinge due uomini a bordo di un veliero alla Riva in camicia rossa e calzoni scuri; le loro teste sono troppo piccole nel dipinto per dire se portino berretti."
           },
           "sourceIds": [
             "sattler-riva",
@@ -637,6 +856,17 @@
           "sourceIds": [
             "sattler-riva",
             "naya-riva-1875"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and three hands, as in 1846 and c. 1863. No dated crew list was read; Sattler paints two men aboard a moored coaster at the Riva. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e tre marinai, come nel 1846 e nel 1863 circa. Non si è letto alcun ruolo d’equipaggio datato; Sattler dipinge due uomini a bordo di un veliero ormeggiato alla Riva. Disegnato a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "sattler-riva",
+            "penzo-cargo-fishing"
           ]
         }
       }
@@ -675,9 +905,39 @@
             "yardM": 8.5
           }
         ],
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.03,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.18,
+            "side": -0.45,
+            "pose": "sit"
+          },
+          {
+            "at": 0.28,
+            "side": 0.4,
+            "pose": "stand"
+          },
+          {
+            "at": 0.56,
+            "side": -0.45,
+            "pose": "stand"
+          },
+          {
+            "at": 0.72,
+            "side": 0.4,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2a2420",
-          "rig": "#9a6a3a"
+          "rig": "#5b4631",
+          "crew": "#a8352a",
+          "sail": "#9a6a3a"
         }
       },
       "grades": {
@@ -694,8 +954,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Two masts with lug sails, as Penzo describes; the mainmast is drawn 15 m above the water and the foremast 12.5 m, against the three-storey Riva houses in the dated pictures. The bowsprit is not drawn.",
-            "it": "Due alberi con vele al terzo, come li descrive Penzo; l’albero maestro è disegnato a 15 m sull’acqua e il trinchetto a 12,5 m, rispetto alle case di tre piani della Riva nelle immagini datate. Il bompresso non è disegnato."
+            "en": "Two masts with lug sails, as Penzo describes; the mainmast is drawn 15 m above the water and the foremast 12.5 m, against the three-storey Riva houses in the dated pictures. Penzo gives it a bowsprit too: it is drawn running about 5.6 m out beyond the stem, with a stay to the foremast and no jib, as Penzo names only the lug sails.",
+            "it": "Due alberi con vele al terzo, come li descrive Penzo; l’albero maestro è disegnato a 15 m sull’acqua e il trinchetto a 12,5 m, rispetto alle case di tre piani della Riva nelle immagini datate. Penzo gli attribuisce anche il bompresso: è disegnato sporgente di circa 5,6 m oltre la prua, con uno strallo al trinchetto e senza fiocco, poiché Penzo nomina solo le vele al terzo."
           },
           "sourceIds": [
             "penzo-cargo-fishing",
@@ -705,8 +965,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Dark hull and ochre sails, as Sattler paints the coasters at the Riva in 1880–1890 and Law at the Zattere in the 1880s. The sails are drawn furled.",
-            "it": "Scafo scuro e vele color ocra, come Sattler dipinge i velieri alla Riva nel 1880–1890 e Law alle Zattere negli anni Ottanta. Le vele sono disegnate raccolte."
+            "en": "Dark hull and ochre-brown lug sails on timber spars, as Sattler paints the coasters at the Riva in 1880–1890 and Law at the Zattere in the 1880s; the sails are set under way on open water and furled otherwise. The crew is drawn in red shirts, bareheaded and without sashes, as Sattler paints two men aboard a coaster at the Riva in red shirts and dark trousers; their heads are too small in the painting to tell whether they wear caps.",
+            "it": "Scafo scuro e vele al terzo color ocra bruno su pennoni di legno, come Sattler dipinge i velieri alla Riva nel 1880–1890 e Law alle Zattere negli anni Ottanta; le vele sono alzate in navigazione sull’acqua aperta e raccolte negli altri casi. L’equipaggio è disegnato in camicia rossa, a capo scoperto e senza fascia, come Sattler dipinge due uomini a bordo di un veliero alla Riva in camicia rossa e calzoni scuri; le loro teste sono troppo piccole nel dipinto per dire se portino berretti."
           },
           "sourceIds": [
             "sattler-riva",
@@ -722,6 +982,17 @@
           "sourceIds": [
             "sattler-riva",
             "naya-riva-1875"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and four hands for the larger coaster, as in 1846 and c. 1863. No dated crew list was read; Sattler paints two men aboard a moored coaster at the Riva. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e quattro marinai per il veliero più grande, come nel 1846 e nel 1863 circa. Non si è letto alcun ruolo d’equipaggio datato; Sattler dipinge due uomini a bordo di un veliero ormeggiato alla Riva. Disegnato a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "sattler-riva",
+            "penzo-cargo-fishing"
           ]
         }
       }
@@ -768,7 +1039,8 @@
         ],
         "colours": {
           "hull": "#5b4636",
-          "rig": "#6e5b44"
+          "rig": "#6e5b44",
+          "sail": "#cbbd9a"
         }
       },
       "grades": {
@@ -786,8 +1058,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Masts of 24–28 m above the water, in proportion to the hull as Law and Mecklenburg paint them; sails furled on their yards.",
-            "it": "Alberi di 24–28 m sull’acqua, in proporzione allo scafo come li dipingono Law e Mecklenburg; vele raccolte sui pennoni."
+            "en": "Masts of 24–28 m above the water, in proportion to the hull as Law and Mecklenburg paint them; sails furled on their yards, and a bowsprit with its jib stowed along it, drawn from the type.",
+            "it": "Alberi di 24–28 m sull’acqua, in proporzione allo scafo come li dipingono Law e Mecklenburg; vele raccolte sui pennoni, e un bompresso con il fiocco serrato lungo di esso, disegnati secondo il tipo."
           },
           "sourceIds": [
             "law-zattere",
@@ -944,9 +1216,23 @@
             "colour": "#1e1e1e"
           }
         ],
+        "speedKmh": 12,
+        "crew": [
+          {
+            "at": 0.03,
+            "side": -0.35,
+            "pose": "helm"
+          },
+          {
+            "at": 0.03,
+            "side": 0.45,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2b2b2b",
-          "rig": "#3a3a3a"
+          "rig": "#3a3a3a",
+          "crew": "#38332e"
         }
       },
       "grades": {
@@ -963,8 +1249,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "A single deck under an awning on light posts, with railings and a funnel amidships, as in the Naya studio’s photograph no. 209; the folding mast follows ANVO.",
-            "it": "Un solo ponte sotto una tenda su esili montanti, con parapetti e fumaiolo a centro barca, come nella fotografia n. 209 dello studio Naya; l’albero abbattibile segue l’ANVO."
+            "en": "A single deck under an awning on light posts, with railings and a funnel amidships, as in the Naya studio’s photograph no. 209; the folding mast follows ANVO. The awning, its posts and the railings are drawn as one closed deckhouse 2.3 m high over almost the whole deck, with a band of windows along its sides and a door in each end, leaving only a short open deck at the stern.",
+            "it": "Un solo ponte sotto una tenda su esili montanti, con parapetti e fumaiolo a centro barca, come nella fotografia n. 209 dello studio Naya; l’albero abbattibile segue l’ANVO. La tenda, i suoi montanti e i parapetti sono disegnati come un’unica tuga chiusa alta 2,3 m su quasi tutto il ponte, con una fascia di finestre lungo i fianchi e una porta a ciascuna estremità, che lascia scoperto solo un breve tratto di ponte a poppa."
           },
           "sourceIds": [
             "naya-vaporetto-209",
@@ -974,8 +1260,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark hull, light bulwark and a pale awning, read as tones on photograph no. 209; no colour view of a vaporetto of the 1880s was read.",
-            "it": "Scafo scuro, murata chiara e tenda pallida, letti come toni nella fotografia n. 209; non si è letta alcuna veduta a colori di un vaporetto degli anni Ottanta."
+            "en": "Dark hull, light bulwark and a pale awning, read as tones on photograph no. 209; no colour view of a vaporetto of the 1880s was read. The two men at the stern are drawn in dark clothes, as they read in the photograph, and bareheaded; one of them there wears a cap, which is not drawn as its colour cannot be read.",
+            "it": "Scafo scuro, murata chiara e tenda pallida, letti come toni nella fotografia n. 209; non si è letta alcuna veduta a colori di un vaporetto degli anni Ottanta. I due uomini a poppa sono disegnati in abiti scuri, come appaiono nella fotografia, e a capo scoperto; uno di loro vi porta un berretto, che non è disegnato perché il suo colore non si legge."
           },
           "sourceIds": [
             "naya-vaporetto-209"
@@ -984,12 +1270,25 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "ACTV dates the first steam omnibus, the Regina Margherita, to 1881; the Lido consortium’s history has it reaching Venice on 11 June 1881, with eight more boats the next year. Baedeker’s guide of 1886 lists the stations along the Grand Canal.",
-            "it": "L’ACTV data il primo vaporetto, il Regina Margherita, al 1881; la storia del consorzio del Lido lo fa arrivare a Venezia l’11 giugno 1881, con altri otto battelli l’anno seguente. La guida Baedeker del 1886 elenca le fermate lungo il Canal Grande."
+            "en": "ACTV dates the first steam omnibus, the Regina Margherita, to 1881, and the Lido consortium’s history has it reaching Venice on 11 June 1881, with eight more boats the next year. ANVO calls her run of autumn 1881 a trial, after which a Paris company took the Grand Canal concession and had eight boats built at Rouen; Baedeker’s guide of 1886 dates the service of small steamboats from 1883 and lists its stations. The sources differ on when the regular service began, ANVO giving 1881 and Baedeker only “since 1883”; either way the vaporetti ran by c. 1886.",
+            "it": "L’ACTV data il primo vaporetto, il Regina Margherita, al 1881, e la storia del consorzio del Lido lo fa arrivare a Venezia l’11 giugno 1881, con altri otto battelli l’anno seguente. L’ANVO chiama un esperimento la sua corsa dell’autunno 1881, dopo la quale una società parigina ottenne la concessione del Canal Grande e fece costruire otto battelli a Rouen; la guida Baedeker del 1886 data dal 1883 il servizio dei piccoli battelli a vapore e ne elenca le fermate. Le fonti non concordano sull’inizio del servizio regolare, che l’ANVO pone nel 1881 e Baedeker indica solo «dal 1883»; in entrambi i casi i vaporetti erano in servizio nel 1886 circa."
           },
           "sourceIds": [
             "actv-history",
             "visitlido-vaporetto",
+            "anvo-regina-margherita",
+            "baedeker-1886"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "A helmsman at a wheel on the open stern deck, with a man standing beside him at the rail: the Naya studio’s photograph no. 209 shows two men standing at the stern behind the rail. ANVO writes that the vaporetti were steered from a bridge in the middle of the hull, slightly forward, raised over the boiler room on the oldest models, but does not date that arrangement to the boats of 1881–1883; the helm is drawn at the stern because the photograph shows men there and the awning, drawn as a closed deckhouse over the rest of the deck, would hide a helmsman amidships. For the same reason the passengers the photograph shows seated under the awning are not drawn. The vaporetti are drawn only on their line, which Baedeker’s guide of 1886 (p. 233) gives from Santa Chiara down the Grand Canal and east along the Riva to the Giardini Pubblici, and they turn short of the Grand Canal’s bridges, under which ANVO has the Regina Margherita pass with the upper part of her two-part mast struck. Drawn at 12 km/h. No speed of the vaporetti was read: Baedeker gives only that they start every 12 minutes, and has the small Lido steamer cover the 3 km from the Ponte della Paglia in 12 minutes, about 14–15 km/h; the vaporetto is drawn a little slower, in the traffic of the canal.",
+            "it": "Un timoniere a una ruota sulla coperta scoperta di poppa, con un uomo in piedi accanto a lui al parapetto: la fotografia n. 209 dello studio Naya mostra due uomini in piedi a poppa dietro il parapetto. L’ANVO scrive che i vaporetti si governavano da una plancia nel corpo centrale, in posizione lievemente appruata, rialzata sopra il locale delle caldaie nei modelli più antichi, ma non data questa sistemazione ai battelli del 1881–1883; il timone è disegnato a poppa perché la fotografia vi mostra degli uomini e perché la tenda, disegnata come una tuga chiusa sul resto del ponte, nasconderebbe un timoniere a centro barca. Per la stessa ragione non sono disegnati i passeggeri che la fotografia mostra seduti sotto la tenda. I vaporetti sono disegnati solo sulla loro linea, che la guida Baedeker del 1886 (p. 233) dà da Santa Chiara lungo il Canal Grande e poi a est lungo la Riva fino ai Giardini Pubblici, e girano prima dei ponti del Canal Grande, sotto i quali l’ANVO fa passare il Regina Margherita abbattendo la parte superiore del suo albero in due pezzi. Disegnato a 12 km/h. Non si è letta alcuna velocità dei vaporetti: Baedeker dice solo che partono ogni 12 minuti, e fa coprire al piccolo piroscafo del Lido i 3 km dal Ponte della Paglia in 12 minuti, circa 14–15 km/h; il vaporetto è disegnato un po’ più lento, nel traffico del canale."
+          },
+          "sourceIds": [
+            "naya-vaporetto-209",
+            "anvo-regina-margherita",
             "baedeker-1886"
           ]
         }
@@ -1272,16 +1571,313 @@
         "vaporetto": 0.05
       }
     },
+    "zones": [
+      {
+        "types": [
+          "vaporetto"
+        ],
+        "name": {
+          "en": "The Grand Canal from Santa Chiara to San Marco",
+          "it": "Il Canal Grande da Santa Chiara a San Marco"
+        },
+        "area": [
+          [
+            12.319543,
+            45.439416
+          ],
+          [
+            12.32003,
+            45.439834
+          ],
+          [
+            12.321761,
+            45.441311
+          ],
+          [
+            12.323481,
+            45.44214
+          ],
+          [
+            12.325309,
+            45.442734
+          ],
+          [
+            12.3273,
+            45.443032
+          ],
+          [
+            12.329187,
+            45.442931
+          ],
+          [
+            12.331325,
+            45.442428
+          ],
+          [
+            12.333203,
+            45.441507
+          ],
+          [
+            12.334952,
+            45.440689
+          ],
+          [
+            12.33674,
+            45.439353
+          ],
+          [
+            12.336037,
+            45.437901
+          ],
+          [
+            12.335178,
+            45.436684
+          ],
+          [
+            12.332999,
+            45.435872
+          ],
+          [
+            12.330945,
+            45.435331
+          ],
+          [
+            12.329358,
+            45.434853
+          ],
+          [
+            12.328312,
+            45.434488
+          ],
+          [
+            12.328118,
+            45.433908
+          ],
+          [
+            12.328379,
+            45.433144
+          ],
+          [
+            12.329175,
+            45.432312
+          ],
+          [
+            12.330401,
+            45.431877
+          ],
+          [
+            12.332502,
+            45.431896
+          ],
+          [
+            12.334318,
+            45.432037
+          ],
+          [
+            12.336228,
+            45.432148
+          ],
+          [
+            12.338425,
+            45.432277
+          ],
+          [
+            12.338575,
+            45.431023
+          ],
+          [
+            12.336378,
+            45.430894
+          ],
+          [
+            12.33449,
+            45.430783
+          ],
+          [
+            12.332594,
+            45.430638
+          ],
+          [
+            12.330041,
+            45.430643
+          ],
+          [
+            12.327997,
+            45.431362
+          ],
+          [
+            12.326749,
+            45.432618
+          ],
+          [
+            12.326324,
+            45.433932
+          ],
+          [
+            12.326922,
+            45.435284
+          ],
+          [
+            12.328568,
+            45.435983
+          ],
+          [
+            12.330279,
+            45.436501
+          ],
+          [
+            12.332273,
+            45.437024
+          ],
+          [
+            12.333946,
+            45.4376
+          ],
+          [
+            12.334403,
+            45.438421
+          ],
+          [
+            12.335016,
+            45.439007
+          ],
+          [
+            12.333822,
+            45.439711
+          ],
+          [
+            12.332189,
+            45.440469
+          ],
+          [
+            12.330507,
+            45.441308
+          ],
+          [
+            12.328809,
+            45.441701
+          ],
+          [
+            12.327434,
+            45.441776
+          ],
+          [
+            12.325879,
+            45.44154
+          ],
+          [
+            12.324367,
+            45.441046
+          ],
+          [
+            12.323005,
+            45.440403
+          ],
+          [
+            12.321418,
+            45.439036
+          ],
+          [
+            12.320931,
+            45.438619
+          ],
+          [
+            12.319543,
+            45.439416
+          ]
+        ]
+      },
+      {
+        "types": [
+          "vaporetto"
+        ],
+        "name": {
+          "en": "Along the Riva from San Marco to the Giardini Pubblici",
+          "it": "Lungo la Riva da San Marco ai Giardini Pubblici"
+        },
+        "area": [
+          [
+            12.336983,
+            45.43242
+          ],
+          [
+            12.339582,
+            45.433221
+          ],
+          [
+            12.342853,
+            45.433822
+          ],
+          [
+            12.346306,
+            45.43373
+          ],
+          [
+            12.349642,
+            45.432672
+          ],
+          [
+            12.352594,
+            45.431216
+          ],
+          [
+            12.355238,
+            45.430574
+          ],
+          [
+            12.3575,
+            45.43059
+          ],
+          [
+            12.3575,
+            45.428791
+          ],
+          [
+            12.354762,
+            45.428807
+          ],
+          [
+            12.351406,
+            45.429622
+          ],
+          [
+            12.348358,
+            45.431116
+          ],
+          [
+            12.345694,
+            45.431983
+          ],
+          [
+            12.343147,
+            45.432035
+          ],
+          [
+            12.340418,
+            45.43152
+          ],
+          [
+            12.338017,
+            45.430774
+          ],
+          [
+            12.336983,
+            45.43242
+          ]
+        ]
+      }
+    ],
     "grade": "D",
     "reason": {
-      "en": "No count survives, and the photographs need exposures long enough that boats in motion barely register. The paintings show 3–6 boats under way in a view of the basin or the Grand Canal; scaled to about 4 km of canal and the open water before the city, that gives about 40 on the canals and 30 on open water. In the rii, about one boat for every 400 m. From 1881 the steam omnibuses run the Grand Canal: nine boats by 1882, about five of them under way at once.",
-      "it": "Non si conserva alcun conteggio, e le fotografie richiedono pose così lunghe che le barche in movimento quasi non si vedono. I dipinti mostrano 3–6 barche in navigazione in una veduta del bacino o del Canal Grande; riportato a circa 4 km di canale e all’acqua aperta davanti alla città, ciò dà circa 40 barche sui canali e 30 sull’acqua aperta. Nei rii, circa una barca ogni 400 m. Dal 1881 i vaporetti percorrono il Canal Grande: nove battelli entro il 1882, circa cinque dei quali in navigazione allo stesso tempo."
+      "en": "No count survives, and the photographs need exposures long enough that boats in motion barely register. The paintings show 3–6 boats under way in a view of the basin or the Grand Canal; scaled to about 4 km of canal and the open water before the city, that gives about 40 on the canals and 30 on open water. In the rii, about one boat for every 400 m. The first steam omnibus ran on the Grand Canal in 1881 and nine were there by 1882; Baedeker’s guide of 1886 (p. 233) gives the service “since 1883”, where ANVO dates the regular line from 1881, and runs it from Santa Chiara down the Grand Canal and east along the Riva to the Giardini Pubblici. About five run at once, drawn only on that line. Drawn moving, each boat needs a stretch of water to itself, wide enough for its hull and any oars as it comes and goes, and room to turn at each end: the rii hold only 24 of the 45 gondolas due, so 79 boats are drawn under way there rather than 100, every other type in full.",
+      "it": "Non si conserva alcun conteggio, e le fotografie richiedono pose così lunghe che le barche in movimento quasi non si vedono. I dipinti mostrano 3–6 barche in navigazione in una veduta del bacino o del Canal Grande; riportato a circa 4 km di canale e all’acqua aperta davanti alla città, ciò dà circa 40 barche sui canali e 30 sull’acqua aperta. Nei rii, circa una barca ogni 400 m. Il primo vaporetto percorse il Canal Grande nel 1881 e nel 1882 ve n’erano nove; la guida Baedeker del 1886 (p. 233) indica il servizio «dal 1883», mentre l’ANVO data la linea regolare dal 1881, e lo fa correre da Santa Chiara lungo il Canal Grande e poi a est lungo la Riva fino ai Giardini Pubblici. Circa cinque navigano allo stesso tempo, disegnati solo su quella linea. Disegnata in movimento, ogni barca ha bisogno di un tratto d’acqua tutto per sé, largo abbastanza per lo scafo ed eventuali remi mentre va e torna, e dello spazio per girare a ciascuna estremità: i rii accolgono solo 24 gondole su 45, perciò vi sono disegnate 79 barche in navigazione anziché 100, e ogni altro tipo per intero."
     },
     "sourceIds": [
       "sattler-riva",
       "naya-grand-canal-252",
       "naya-vaporetto-209",
-      "visitlido-vaporetto"
+      "visitlido-vaporetto",
+      "baedeker-1886"
     ]
   },
   "berths": [

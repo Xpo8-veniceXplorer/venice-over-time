@@ -103,7 +103,29 @@ test('the Molino Stucky stands in 1997 on its held envelope, with the orthophoto
   for (const [locale, pattern] of [['en', /both show the mill/], ['it', /mostrano entrambe il mulino/]]) {
     assert.match(featureCard('1997', 'ordinary-building', locale, mill.p), pattern)
   }
-  for (const edition of [5, 7]) assert.equal(drawn('osm-20804210-f6726d0537930a01', edition)[0].p.height, 11)
+  assert.equal(drawn('osm-20804210-f6726d0537930a01', 5)[0].p.height, 11)
+})
+
+test('Today’s Molino Stucky keeps its outer wall and separates the four groups of surveyed eaves', () => {
+  const id = 'osm-20804210-f6726d0537930a01'
+  const seen = new Set()
+  for (const [point, height, count] of [
+    [[12.31946, 45.42728], 7.81, 7], [[12.318805, 45.42811], 25.79, 3],
+    [[12.31942, 45.42823], 21.93, 3], [[12.31984, 45.42787], 30.02, 5],
+  ]) {
+    assert.equal(wallsAt(point, 6)[0].p.building_id, id)
+    const walls = wallsAt(point, 7)
+    assert.equal(walls.length, 1)
+    const { p } = walls[0]
+    assert.ok(p.building_id.startsWith(id))
+    assert.deepEqual([p.height, p.height_grade, p.footprint_grade, p.facade_type], [height, 'C', 'C', 'none'])
+    const ids = p.height_source_id.split(',')
+    assert.equal(ids.length, count)
+    for (const key of ids) seen.add(key)
+    assert.match(record(p).note.en, /Molino Stucky/)
+    assert.match(record(p).note.it, /Molino Stucky/)
+  }
+  assert.equal(seen.size, 18)
 })
 
 test('each landmark clearance holds every vertex of the models its editions draw', () => {
@@ -166,8 +188,7 @@ function distance(point, a, b) {
 
 test('no wall stands inside a bell-tower volume in 1997 and Today', () => {
   for (const [gid, towerEras] of Object.entries(towers.volumes)) {
-    // Today's roof beside tower parcel 14856 keeps its overlap: src/rialto-coppi-faces.json keys its triangles.
-    for (const era of towerEras.filter(era => era === '1997' || (era === 'today' && gid !== '14856'))) {
+    for (const era of towerEras.filter(era => era === '1997' || era === 'today')) {
       const edition = eras.indexOf(era)
       const [tower] = drawn(`campanile-epfl1808-${gid}`, edition)
       const ring = tower.polygons[0][0]

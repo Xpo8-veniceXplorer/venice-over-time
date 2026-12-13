@@ -120,6 +120,54 @@
       },
       "url": "https://www.conoscerevenezia.it/?p=22584",
       "date": "web page"
+    },
+    "carpaccio-rialto": {
+      "title": {
+        "en": "Vittore Carpaccio, Miracle of the Relic of the Cross at the Ponte di Rialto, Gallerie dell’Accademia (Commons file)",
+        "it": "Vittore Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto, Gallerie dell’Accademia (file di Commons)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Miracle_of_the_Holy_Cross_at_Rialto_by_Vittore_Carpaccio.jpg",
+      "date": "c. 1494–1496"
+    },
+    "penzo-voga": {
+      "title": {
+        "en": "Gilberto Penzo, “Venetian rowing”, veniceboats.com",
+        "it": "Gilberto Penzo, «Voga alla veneta», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-voga.htm",
+      "date": "n.d."
+    },
+    "murray-1852": {
+      "title": {
+        "en": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349",
+        "it": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349"
+      },
+      "url": "https://archive.org/details/handbookfortrav18firgoog",
+      "date": "1852"
+    },
+    "capelli-1990": {
+      "title": {
+        "en": "Capelli and others, “Energy cost and efficiency of sculling a Venetian gondola”, European Journal of Applied Physiology 60 (1990)",
+        "it": "Capelli e altri, «Energy cost and efficiency of sculling a Venetian gondola», European Journal of Applied Physiology 60 (1990)"
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2347317/",
+      "date": "1990"
+    },
+    "pala-feriale-1345": {
+      "title": {
+        "en": "Paolo Veneziano and his sons, Pala feriale of San Marco: the ship carrying St Mark’s body in the storm (Commons file)",
+        "it": "Paolo Veneziano e i figli, Pala feriale di San Marco: la nave con il corpo di san Marco nella tempesta (file di Commons)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Paolo_Veneziano_-_A_Scene_from_the_Life_of_St_Mark_-_WGA16999.jpg",
+      "date": "1345"
+    },
+    "penzo-fluviali": {
+      "title": {
+        "en": "Gilberto Penzo, “River boats”, veniceboats.com",
+        "it": "Gilberto Penzo, «Barche fluviali», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-fluviali.htm",
+      "date": "n.d."
     }
   },
   "types": {
@@ -140,8 +188,13 @@
         "freeboardM": 0.4,
         "bowRiseM": 0.2,
         "sternRiseM": 0.2,
+        "speedKmh": 5,
+        "crew": [
+          { "at": 0.07, "side": 0.15, "pose": "oar", "oarSide": -1 }
+        ],
         "colours": {
-          "hull": "#6b5843"
+          "hull": "#6b5843",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -164,10 +217,10 @@
         "appearance": {
           "grade": "D",
           "reason": {
-            "en": "Bare timber is the material. No dated source gives the colour of a Venetian boat before the late 15th century, so the tone is a placeholder.",
-            "it": "Il materiale è il legno nudo. Nessuna fonte datata dà il colore di una barca veneziana prima della fine del Quattrocento, perciò la tinta è provvisoria."
+            "en": "Bare timber is the material. No dated source gives the colour of a Venetian lagoon boat before the late 15th century, so the tone is a placeholder. The rower is drawn bareheaded and dressed in white, as most of the seamen whom Paolo Veneziano paints aboard a ship in the Pala feriale of 1345; no picture of the time read shows a lagoon boatman. Three of the seven seamen wear white coifs, which are not drawn, and one a red tunic.",
+            "it": "Il materiale è il legno nudo. Nessuna fonte datata dà il colore di una barca lagunare veneziana prima della fine del Quattrocento, perciò la tinta è provvisoria. Il vogatore è disegnato a capo scoperto e vestito di bianco, come la maggior parte dei marinai che Paolo Veneziano dipinge a bordo di una nave nella Pala feriale del 1345; nessuna immagine dell’epoca letta mostra un barcaiolo della laguna. Tre dei sette marinai portano cuffie bianche, che non sono disegnate, e uno una tunica rossa."
           },
-          "sourceIds": ["medas-2017"]
+          "sourceIds": ["medas-2017", "pala-feriale-1345"]
         },
         "date": {
           "grade": "C",
@@ -176,6 +229,14 @@
             "it": "Una barca in tavole a fondo piatto del VI–VII secolo è stata trovata nel canale Passaora a Sant’Erasmo, e a San Marco in Boccalama furono riutilizzati, all’inizio del Trecento, legni di una barca a fondo piatto."
           },
           "sourceIds": ["medas-lezziero-2009", "boccalama-inaq-2003"]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "One rower standing on the stern deck and facing the bow, with a single oar on a forcola to starboard: the stroke that Penzo describes as the lagoon’s principal one. No picture of c. 1346 read shows a Venetian boat being rowed. The earliest dated view read that does, Carpaccio’s canvas of the Rialto of c. 1494–1496, paints its boatmen standing and facing the bow, each at a single oar on a forcola, and the stroke and the forcola are carried back a century and a half; Medas finds that boats on the rivers, canals and lagoons went chiefly by oar. Drawn at 5 km/h. In 1852 Murray allows 4–5 hours with two rowers for a gondola’s 20 miles to Chioggia, about 6.4–8 km/h; with the drag that Capelli and colleagues measured rising as the 2.2 power of the speed, one rower makes about four fifths of that, 5.2–6.4 km/h, and the plain plank boat is drawn just under it. No medieval speed was read.",
+            "it": "Un vogatore in piedi sulla coperta di poppa, rivolto verso la prua, con un solo remo sulla forcola a destra: la voga che Penzo descrive come la principale della laguna. Nessuna immagine del 1346 circa letta mostra una barca veneziana a remi. La più antica veduta datata letta che lo fa, la tela di Carpaccio con Rialto del 1494–1496 circa, dipinge i barcaioli in piedi e rivolti verso la prua, ciascuno con un solo remo sulla forcola, e la voga e la forcola sono riportate indietro di un secolo e mezzo; secondo Medas su fiumi, canali e lagune si navigava soprattutto a remi. Disegnata a 5 km/h. Nel 1852 la guida Murray calcola 4–5 ore con due rematori per le 20 miglia della gondola fino a Chioggia, circa 6,4–8 km/h; con la resistenza misurata da Capelli e colleghi, che cresce con la potenza 2,2 della velocità, un solo rematore ne fa circa quattro quinti, 5,2–6,4 km/h, e la semplice barca in tavole è disegnata appena al di sotto. Non si è letta alcuna velocità medievale."
+          },
+          "sourceIds": ["penzo-voga", "carpaccio-rialto", "medas-2017", "murray-1852", "capelli-1990"]
         }
       }
     },
@@ -196,8 +257,14 @@
         "freeboardM": 0.6,
         "bowRiseM": 0.4,
         "sternRiseM": 0.4,
+        "speedKmh": 3,
+        "crew": [
+          { "at": 0.07, "side": 0.2, "pose": "oar", "oarSide": -1 },
+          { "at": 0.86, "side": -0.2, "pose": "oar", "oarSide": 1 }
+        ],
         "colours": {
-          "hull": "#5f4c39"
+          "hull": "#5f4c39",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -220,10 +287,10 @@
         "appearance": {
           "grade": "D",
           "reason": {
-            "en": "Timber is the material; no dated colour source exists, so the tone is a placeholder.",
-            "it": "Il materiale è il legno; non esiste una fonte datata per il colore, perciò la tinta è provvisoria."
+            "en": "Timber is the material; no dated colour source for a lagoon boat was read, so the tone is a placeholder. The rowers are drawn bareheaded and dressed in white, as most of the seamen whom Paolo Veneziano paints aboard a ship in the Pala feriale of 1345.",
+            "it": "Il materiale è il legno; non si è letta alcuna fonte datata per il colore di una barca lagunare, perciò la tinta è provvisoria. I vogatori sono disegnati a capo scoperto e vestiti di bianco, come la maggior parte dei marinai che Paolo Veneziano dipinge a bordo di una nave nella Pala feriale del 1345."
           },
-          "sourceIds": ["medas-2017"]
+          "sourceIds": ["medas-2017", "pala-feriale-1345"]
         },
         "date": {
           "grade": "C",
@@ -232,6 +299,14 @@
             "it": "Le barche da carico fluviali e lagunari a fondo piatto vanno dalla barca di 20 m del V secolo di Santa Maria in Padovetere alle rascone medievali. Dorigo descrive rive a gradini per caricare e scaricare le «navi» sotto le case sul Canale."
           },
           "sourceIds": ["medas-2017", "dorigo-edifici"]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two standing rowers, one on the stern deck with his oar to starboard and one forward with his to port, as Penzo describes rowers on alternate sides; the stroke is carried back from Carpaccio’s boatmen of c. 1494–1496, as for the small boat, and Medas finds that boats on the rivers, canals and lagoons went chiefly by oar. Poling, which the type’s description allows, is not drawn. No crew of the period was read. Drawn at 3 km/h, a little over half the small boat’s speed, for a beamier, laden hull; no speed was read.",
+            "it": "Vogata da due vogatori in piedi, uno sulla coperta di poppa con il remo a destra e uno a prua con il remo a sinistra, come Penzo descrive i vogatori su lati alterni; la voga è riportata indietro dai barcaioli di Carpaccio del 1494–1496 circa, come per la barca piccola, e secondo Medas su fiumi, canali e lagune si navigava soprattutto a remi. La spinta con la pertica, che la descrizione del tipo ammette, non è disegnata. Non si è letto alcun equipaggio dell’epoca. Disegnata a 3 km/h, poco più della metà della velocità della barca piccola, per uno scafo più largo e carico; non si è letta alcuna velocità."
+          },
+          "sourceIds": ["penzo-voga", "carpaccio-rialto", "medas-2017"]
         }
       }
     },
@@ -255,9 +330,18 @@
         "masts": [
           { "at": 0.72, "heightM": 11, "rig": "pole" }
         ],
+        "speedKmh": 2,
+        "crew": [
+          { "at": 0.03, "side": 0, "pose": "sit" },
+          { "at": 0.14, "side": -0.8, "pose": "oar", "oarSide": -1 },
+          { "at": 0.14, "side": 0.8, "pose": "oar", "oarSide": 1 },
+          { "at": 0.76, "side": -0.8, "pose": "oar", "oarSide": -1 },
+          { "at": 0.76, "side": 0.8, "pose": "oar", "oarSide": 1 }
+        ],
         "colours": {
           "hull": "#5a4735",
-          "rig": "#4a3c2e"
+          "rig": "#4a3c2e",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -280,10 +364,10 @@
         "appearance": {
           "grade": "D",
           "reason": {
-            "en": "Timber is the material and the mast step lies well forward of amidships; no dated colour source exists.",
-            "it": "Il materiale è il legno e la scassa dell’albero è molto a proravia del mezzo; non esiste una fonte datata per il colore."
+            "en": "Timber is the material and the mast step lies well forward of amidships; no dated colour source for a river barge was read. The mast is drawn bare, without a yard or sail, and the two quarter-rudders are not drawn. The crew are drawn bareheaded and dressed in white, as most of the seamen whom Paolo Veneziano paints aboard a ship in the Pala feriale of 1345.",
+            "it": "Il materiale è il legno e la scassa dell’albero è molto a proravia del mezzo; non si è letta alcuna fonte datata per il colore di una barca fluviale. L’albero è disegnato nudo, senza antenna né vela, e i due timoni laterali non sono disegnati. L’equipaggio è disegnato a capo scoperto e vestito di bianco, come la maggior parte dei marinai che Paolo Veneziano dipinge a bordo di una nave nella Pala feriale del 1345."
           },
-          "sourceIds": ["boccalama-inaq-2003"]
+          "sourceIds": ["boccalama-inaq-2003", "pala-feriale-1345"]
         },
         "date": {
           "grade": "A",
@@ -292,6 +376,14 @@
             "it": "Le datazioni al radiocarbonio e dendrocronologiche collocano gli scafi di Boccalama all’inizio del Trecento."
           },
           "sourceIds": ["boccalama-inaq-2003"]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by four standing rowers, one to each side aft and one to each side forward of the mast, as Penzo describes Venetian rowers on alternate sides, and steered from the stern by a seated helmsman, as Penzo describes the barcaro of the later rascona sitting on its stern to work the two side rudders with long sticks; the Boccalama report gives the type two quarter-rudders. Medas has the Roman river barges, whose heirs were the medieval rascone, driven by oars or towed from the bank and setting a sail only on occasion, and navigation in the lagoons going chiefly by oar, so on open water it is rowed and its mast stands bare; Penzo’s later rascone were towed by horses or set two sails in a fair wind. No medieval crew was read, and the rudders and the helmsman’s sticks are not drawn. Drawn at 2 km/h, a slow walk, for a barge of this size; no speed was read.",
+            "it": "Vogata da quattro vogatori in piedi, uno per lato a poppa e uno per lato a proravia dell’albero, come Penzo descrive i vogatori su lati alterni, e governata da poppa da un timoniere seduto, come Penzo descrive il barcaro della rascona più tarda, assiso sull’estremità poppiera a manovrare con due lunghe aste i due timoni laterali; la relazione di Boccalama attribuisce al tipo due timoni laterali. Secondo Medas le grandi barche fluviali romane, di cui le rascone medievali furono eredi, erano spinte a remi o trainate dalla riva e solo all’occasione alzavano la vela, e nelle lagune si navigava soprattutto a remi, perciò sull’acqua aperta la rascona è vogata e il suo albero resta nudo; le rascone più tarde di Penzo erano trainate da cavalli o, con vento favorevole, alzavano due vele. Non si è letto alcun equipaggio medievale, e i timoni e le aste del timoniere non sono disegnati. Disegnata a 2 km/h, un passo lento, per una barca di queste dimensioni; non si è letta alcuna velocità."
+          },
+          "sourceIds": ["penzo-fluviali", "boccalama-inaq-2003", "medas-2017", "penzo-voga"]
         }
       }
     },
@@ -469,10 +561,10 @@
         "appearance": {
           "grade": "D",
           "reason": {
-            "en": "The 1255 statutes name a bow mast and a middle mast with their yards, and the Genoese contract of 1268 gives two side rudders and sails of 66 and 58 cubits, drawn as the yards’ length. The colour has no dated source.",
-            "it": "Gli statuti del 1255 nominano un albero di prua e uno di mezzo con le loro antenne, e il contratto genovese del 1268 indica due timoni laterali e vele di 66 e 58 cubiti, disegnate come lunghezza delle antenne. Il colore non ha fonti datate."
+            "en": "The 1255 statutes name a bow mast and a middle mast with their yards, and the Genoese contract of 1268 gives two side rudders, which are not drawn, and sails of 66 and 58 cubits, drawn as the yards’ length. Paolo Veneziano’s Pala feriale of 1345 paints a two-masted lateen ship with a near-black hull under a light timber rail and white sails marked with black crosses, but its storm on a gold ground is no colour record of an ordinary ship, so the drawn dark timber stays a placeholder.",
+            "it": "Gli statuti del 1255 nominano un albero di prua e uno di mezzo con le loro antenne, e il contratto genovese del 1268 indica due timoni laterali, che non sono disegnati, e vele di 66 e 58 cubiti, disegnate come lunghezza delle antenne. La Pala feriale di Paolo Veneziano del 1345 dipinge una nave a due alberi latini con lo scafo quasi nero sotto una falchetta di legno chiaro e le vele bianche segnate da croci nere, ma la sua tempesta su fondo oro non documenta il colore di una nave qualsiasi, perciò il legno scuro disegnato resta provvisorio."
           },
-          "sourceIds": ["zeno-statutes-1255", "jal-1841"]
+          "sourceIds": ["zeno-statutes-1255", "jal-1841", "pala-feriale-1345"]
         },
         "date": {
           "grade": "C",
@@ -531,8 +623,8 @@
         "appearance": {
           "grade": "D",
           "reason": {
-            "en": "A single square sail and a stern rudder are the type’s marks; the only Mediterranean picture is of the 15th century, and no dated colour source exists.",
-            "it": "Una sola vela quadra e il timone di poppa sono i segni del tipo; l’unica immagine mediterranea è del Quattrocento, e non esiste una fonte datata per il colore."
+            "en": "A single square sail and a stern rudder are the type’s marks; the rudder is not drawn, and the short bowsprit drawn over the stem, with a stay to the masthead and no jib, is inferred. The only Mediterranean picture is of the 15th century, and no dated colour source exists.",
+            "it": "Una sola vela quadra e il timone di poppa sono i segni del tipo; il timone non è disegnato, e il corto bompresso disegnato sopra la ruota di prua, con uno strallo alla testa d’albero e senza fiocco, è dedotto. L’unica immagine mediterranea è del Quattrocento, e non esiste una fonte datata per il colore."
           },
           "sourceIds": ["tucci-2001"]
         },
@@ -582,8 +674,8 @@
     },
     "grade": "D",
     "reason": {
-      "en": "No count survives. About 110 boats, about 3% of those drawn at their moorings, are drawn under way, most in the rii; a few barges are out on open water. Galleys are drawn only at their berths: one under way would keep to the deep channels, and no source says where one rowed.",
-      "it": "Non si conserva alcun conteggio. Circa 110 barche, circa il 3% di quelle disegnate all’ormeggio, sono disegnate in navigazione, per lo più nei rii; poche rascone sono in acque aperte. Le galee sono disegnate solo agli ormeggi: in navigazione resterebbero nei canali profondi, e nessuna fonte dice dove vogassero."
+      "en": "No count survives. About 110 boats, about 3% of those drawn at their moorings, are drawn under way, the largest share in the rii; on open water 6 cargo boats and 3 rascone go among the small boats. Galleys are drawn only at their berths: one under way would keep to the deep channels, and no source says where one rowed. Boats under way keep off flats shallower than their draught, taken as 0.3 of the freeboard: only the small lagoon boats cross the shallowest flats about Rivoalto, 0.15 m deep at the working level, while the cargo boats and the rascone keep to the channels, the canals and the flats 0.23 m deep or more. Drawn moving, each boat needs a stretch of water to itself, wide enough for its hull and any oars as it comes and goes, and room to turn at each end: the rii hold only 2 of the 5 flat-bottomed cargo boats due, so 47 boats are drawn under way there rather than 50, every other type in full.",
+      "it": "Non si conserva alcun conteggio. Circa 110 barche, circa il 3% di quelle disegnate all’ormeggio, sono disegnate in navigazione, la parte maggiore nei rii; sulle acque aperte 6 barche da carico e 3 rascone navigano fra le barche piccole. Le galee sono disegnate solo agli ormeggi: in navigazione resterebbero nei canali profondi, e nessuna fonte dice dove vogassero. Le barche in navigazione evitano le velme meno profonde del loro pescaggio, preso pari a 0,3 del bordo libero: solo le barche lagunari attraversano le velme più basse intorno a Rivoalto, profonde 0,15 m al livello di lavoro, mentre le barche da carico e le rascone restano nei canali lagunari, nei canali della città e sulle velme profonde 0,23 m o più. Disegnata in movimento, ogni barca ha bisogno di un tratto d’acqua tutto per sé, largo abbastanza per lo scafo ed eventuali remi mentre va e torna, e dello spazio per girare a ciascuna estremità: i rii accolgono solo 2 barche da carico a fondo piatto su 5, perciò vi sono disegnate 47 barche in navigazione anziché 50, e ogni altro tipo per intero."
     },
     "sourceIds": ["dorigo-edifici"]
   },

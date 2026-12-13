@@ -134,9 +134,20 @@ test('only 1500 draws the recorded bridges, and its filter keeps exactly them', 
     assert.ok(others.length > 0, bridge.id)
     for (const { feature } of others) assert.equal(accepts(feature), false, `${feature.id} near ${bridge.id}`)
   }
-  // Today keeps the stepped stone bridges it drew before.
+})
+
+test('Today leaves the Ponte dei Sospiri and both Arsenale gate bridges to their landmark models', () => {
   const today = /** @type {any} */ (cityStyle('today').layers.find(({ id }) => id === 'city-present-bridges'))
-  assert.deepEqual(today.filter, ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]]])
+  const filter = featureFilter(today.filter)
+  const accepts = feature => filter.filter({ zoom: 16 }, { type: 3, id: feature.id, properties: feature.properties, geometry: [] })
+  for (const id of [1388032252, 5558388762, 5558394832]) {
+    const parts = basemapParts(id, [12.346, 45.434])
+    assert.ok(parts.length, `missing outline ${id}`)
+    for (const { feature } of parts) assert.equal(accepts(feature), false, `duplicate crossing ${id}`)
+  }
+  assert.ok(accepts(basemapParts(5561190222, [12.33472, 45.442844])[0].feature), 'Ponte Chiodo')
+  assert.ok(accepts({ properties: { class: 'pier' } }), 'a pier without a feature id')
+  assert.equal(accepts({ properties: { class: 'path' } }), false)
 })
 
 /** Points, lines and rings of a GeoJSON geometry. */

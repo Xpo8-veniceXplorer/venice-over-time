@@ -5,6 +5,7 @@ import { ordinaryEarlyRoof } from './early-appearance.js'
 import { drawsEarlyBlocks } from './early-block-groups.js'
 import { earlyBlockRoofs } from './early-block-roofs.js'
 import { attachBoats, hasBoats } from './boats.js'
+import { attachPeople } from './people.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { arsenaleMeshIds, earlyArsenaleLandmarks } from './early-arsenale.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
@@ -217,10 +218,17 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     // scenarios leave them out; c. 700 and c. 840 draw theirs with the roofs.
     const removeBoats = hasBoats(eraId) && !relief && water === 'working'
       ? attachBoats(map, scene, eraId, origin, scale, { grade, waterZ: 0 }) : undefined
+    // The people at work stand on the working water's ground, on the relief where it is drawn; the low and high water
+    // scenarios leave them out, and the settlement's people go with its houses.
+    const removePeople = water === 'working' ? attachPeople(map, scene, eraId, origin, scale, {
+      grade, ground: relief ? lngLat => reliefHeight(eraId, water, lngLat, sites) : undefined,
+      settlement: drawsEarlyBlocks(eraId, settlement),
+    }) : undefined
     // The medieval city's trodden ground at its true size (src/period-ground.js).
     const removeGround = grade ? undefined : attachPeriodGround(map, eraId, origin, scale)
     return () => {
       removeGround?.()
+      removePeople?.()
       removeBoats?.()
       removeShadows?.()
       removeRoofs?.()

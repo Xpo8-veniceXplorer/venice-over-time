@@ -4,7 +4,8 @@ const params = (page) => new URL(page.url()).searchParams
 
 for (const [view, pitch] of [['3d', '0.0'], ['flat', '35.0']]) {
   test(`returns to ${view} at ${pitch}° from a reopened Today comparison`, async ({ page }) => {
-    const camera = `12.41870,45.49621,13.25,${pitch},15.0`
+    // Just north of the island model, the card opens the separate Today map.
+    const camera = `12.41870,45.50621,13.25,${pitch},15.0`
     await page.goto(`/?era=c840&view=${view}&place=early-torcello&cam=${camera}`)
     await page.locator('#story [data-compare-today]').click()
     expect(Object.fromEntries(params(page))).toMatchObject({

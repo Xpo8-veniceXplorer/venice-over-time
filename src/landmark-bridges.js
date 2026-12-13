@@ -1,3 +1,4 @@
+import { quayDepth } from './ground-relief.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
 function rail(g, half, width, segments, deck, { tone = 'wood', height = 1.2, cross = false } = {}) {
@@ -94,11 +95,11 @@ export function stoneRialto(overview = false, today = false) {
   const width = 23.75
   const street = 6.45
   const depth = 5.01
-  // Tav. IV, with heights above Temanza's mean water, provisionally the atlas
-  // zero. The intrados is a segment of Rondelet's 38.44 m circle with its crown
-  // 7.5 m up. The deck's crown is 1.7 m above it.
+  // Tav. IV measures from mean water. In Today use the same waterline as the
+  // boats and quay walls. The historical models retain their original datum.
+  const level = today ? -quayDepth : 0
   const radius = 19.22
-  const crown = 7.5
+  const crown = level + 7.5
   const centre = crown - radius
   const arc = angle => [radius * Math.cos(angle), centre + radius * Math.sin(angle)]
   // The abutment faces stand 27.6 m apart at the water. The right face splays
@@ -111,7 +112,7 @@ export function stoneRialto(overview = false, today = false) {
   const top = crown + 1.7
   // Tav. IV: the balustrade falls 0.26 m per metre from the end piers and
   // rounds over the crown within 4.8 m of the centre, so 21.24 m out the lane
-  // is 4.9 m below its level at the crown and 3.87 m up at the end piers.
+  // is 4.9 m below its level at the crown and 3.87 m above the water at the end piers.
   const fall = 0.26
   const rounding = 4.8
   const deck = x => top - fall * (Math.abs(x) < rounding ? x * x / (2 * rounding) : Math.abs(x) - rounding / 2)
@@ -121,8 +122,10 @@ export function stoneRialto(overview = false, today = false) {
     // photographed pavement in the stone support, including its downhill lip.
     return [x, deck(x) - (today ? 0.22 : 0)]
   })
-  g.profile([[-half, -0.35], [-water, -0.35], [-water, 0], ...intrados, [water, 0], [water, -0.35], [half, -0.35], ...upper], 0, width)
-  treads(g, half, width - 0.5, 28, deck, 'trim', today ? 'tread' : 'trim', today ? 0.44 : 0.19)
+  const base = level - 0.35
+  g.profile([[-half, base], [-water, base], [-water, level], ...intrados, [water, level], [water, base], [half, base], ...upper], 0, width)
+  // Tav. III draws about 52 treads on each half of a side lane.
+  treads(g, half, width - 0.5, today ? 52 : 28, deck, 'trim', today ? 'tread' : 'trim', today ? 0.44 : 0.19)
 
   // Tav. III, fig. 1: beyond the end piers a landing crosses the bridge, 26.2 m
   // out at San Polo and 26.5 m at San Marco. At San Marco, Today's buildings
@@ -143,9 +146,8 @@ export function stoneRialto(overview = false, today = false) {
   parapet(reach.sanMarco - 0.25, reach.sanMarco, 2.7, width / 2)
   parapet(reach.sanMarco - 0.25, reach.sanMarco, -width / 2, -2.15)
   // Flights descend from the landings to the quay with Tav. IV's risers of
-  // about 0.13 m and Tav. III's treads of about 0.32 m. The scene's quay is
-  // the atlas zero, 1.57 m below the plate's fondamenta (I), so each flight
-  // has 30 risers where the plate draws about 15.
+  // about 0.13 m and Tav. III's treads of about 0.32 m. Today the landing
+  // stands 1.87 m above the quay, giving 14 risers instead of 30.
   const risers = Math.round(landing / 0.13)
   const rise = landing / risers
   const flight = (start, sign, middle, breadth, across = false) => {
@@ -201,7 +203,12 @@ export function stoneRialto(overview = false, today = false) {
       for (let i = 0; i < 6; i++) {
         const x = (ends[i] + ends[i + 1]) / 2
         const z = deck(x) - 0.26
-        g.gable(x, y, eaves[i], bay, depth + 0.25, 0.95)
+        if (today) {
+          // The 2024 Fondaco view shows stepped slopes with the ridge along the row.
+          const overhang = (depth + 0.25) / 2
+          g.profile([[y - overhang, eaves[i]], [y + overhang, eaves[i]], [y, eaves[i] + 0.95]],
+            -x, bay, 'roof', 'roof', Math.PI / 2)
+        } else g.gable(x, y, eaves[i], bay, depth + 0.25, 0.95)
         g.archedPanel(x, y - row * (depth / 2 + 0.025), z + 0.32, 1.42, 2.56)
         g.archedPanel(x, y + row * (depth / 2 + 0.025), z + 1.25, 0.94, 1.5)
       }

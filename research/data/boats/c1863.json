@@ -59,8 +59,8 @@
     },
     "murray-1863": {
       "title": {
-        "en": "Murray, Handbook for Travellers in Northern Italy, 1863, pp. 397–398",
-        "it": "Murray, Handbook for Travellers in Northern Italy, 1863, pp. 397–398"
+        "en": "Murray, Handbook for Travellers in Northern Italy, 1863, pp. 342, 344 and 397–398",
+        "it": "Murray, Handbook for Travellers in Northern Italy, 1863, pp. 342, 344 e 397–398"
       },
       "url": "https://archive.org/details/handbookfortrav24firgoog/page/397/mode/1up",
       "date": "1863"
@@ -144,6 +144,54 @@
       },
       "url": "https://archive.org/details/handbookfortrav18firgoog",
       "date": "1852"
+    },
+    "naya-gondola": {
+      "title": {
+        "en": "Carlo Naya, Venezia. Gondola, a gondola with felze by the railway bridge, photograph, c. 1865–1880 (no. 242 on Commons, no. 274 on the print)",
+        "it": "Carlo Naya, Venezia. Gondola, una gondola con felze presso il ponte ferroviario, fotografia, 1865–1880 circa (n. 242 su Commons, n. 274 sulla stampa)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._242_-_Venezia_-_Gondola_1880s.jpg",
+      "date": "c. 1865–1880"
+    },
+    "rijksmuseum-gondola-bridge": {
+      "title": {
+        "en": "Anonymous, two gondolas and the railway bridge between Venice and the mainland, albumen print, 1851–1900, Rijksmuseum RP-F-F17137",
+        "it": "Anonimo, due gondole e il ponte ferroviario fra Venezia e la terraferma, stampa all’albumina, 1851–1900, Rijksmuseum RP-F-F17137"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Zicht_op_twee_gondels_en_de_spoorlijn,_Veneti%C3%AB,_RP-F-F17137.jpg",
+      "date": "1851–1900"
+    },
+    "ponti-gondola-1867": {
+      "title": {
+        "en": "Carlo Ponti, Venetian gondola, hand-tinted photograph dated 1867 on the back",
+        "it": "Carlo Ponti, Gondola veneziana, fotografia colorita a mano, datata 1867 sul retro"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Ponti,_Carlo_(ca._1823-1893)_-_Venetian_gondola_(1867)_1.jpg",
+      "date": "1867"
+    },
+    "penzo-voga": {
+      "title": {
+        "en": "Gilberto Penzo, “Venetian rowing”, veniceboats.com",
+        "it": "Gilberto Penzo, «Voga alla veneta», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-voga.htm",
+      "date": "n.d."
+    },
+    "capelli-1990": {
+      "title": {
+        "en": "Capelli and others, “Energy cost and efficiency of sculling a Venetian gondola”, European Journal of Applied Physiology 60 (1990)",
+        "it": "Capelli e altri, «Energy cost and efficiency of sculling a Venetian gondola», European Journal of Applied Physiology 60 (1990)"
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2347317/",
+      "date": "1990"
+    },
+    "lloyd-advert-1848": {
+      "title": {
+        "en": "Austrian Lloyd, sailings from Trieste for February to April 1848, advertisement in the Illustrirte Zeitung",
+        "it": "Lloyd austriaco, partenze da Trieste per febbraio–aprile 1848, inserzione nella Illustrirte Zeitung"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%96sterr._Lloyd_Dampfschiffahrt_Februar_1848.jpg",
+      "date": "1848"
     }
   },
   "types": {
@@ -165,10 +213,23 @@
         "lengthM": 10.8,
         "beamM": 1.4,
         "freeboardM": 0.45,
-        "bowRiseM": 1.0,
+        "bowRiseM": 0.3,
         "sternRiseM": 0.8,
+        "bowIron": {
+          "heightM": 0.9
+        },
+        "speedKmh": 5.5,
+        "crew": [
+          {
+            "at": 0.1,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          }
+        ],
         "colours": {
-          "hull": "#141414"
+          "hull": "#141414",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -186,24 +247,27 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "0.45 m of freeboard, a little under Penzo’s side height of 50–52 cm for the empty hull. Bow and stern rise about 1 m and 0.8 m above the gunwale, as the pictures show them beside the gondolier.",
-            "it": "Bordo libero di 0,45 m, poco meno dei 50–52 cm di altezza di costruzione indicati da Penzo per lo scafo vuoto. Prua e poppa si alzano di circa 1 m e 0,8 m sopra il bordo, come le mostrano le immagini accanto al gondoliere."
+            "en": "0.45 m of freeboard, a little under Penzo’s side height of 50–52 cm for the empty hull. The stern rises 0.8 m above the gunwale, its tail to about 1.5 m above the water; the photographs read for the ferro show it a little higher, about 1.7 m. Measured against its gondolier and its hull, Naya’s photograph of a gondola with felze by the railway bridge, of about 1865–1880, shows the ferro’s top about 1.5–1.65 m above the water, the stem head behind it about 1 m up and the comb of teeth hanging down the stem’s face, about 0.5–1.05 m above the water; an anonymous photograph of the same scene, dated only 1851–1900, gives about 1.4–1.55 m for the top. The drawn ferro, whose teeth stand forward from its neck rather than down the stem, is 0.9 m tall on a bow rising 0.3 m, so that its top stands 1.5 m above the water and its teeth about 0.65–1.1 m; the drawn stem head is about 0.25 m lower than the photographed one.",
+            "it": "Bordo libero di 0,45 m, poco meno dei 50–52 cm di altezza di costruzione indicati da Penzo per lo scafo vuoto. La poppa si alza di 0,8 m sopra il bordo, con la coda a circa 1,5 m sull’acqua; le fotografie lette per il ferro la mostrano un po’ più alta, a circa 1,7 m. Misurata rispetto al gondoliere e allo scafo, la fotografia di Naya di una gondola con felze presso il ponte ferroviario, del 1865–1880 circa, mostra la cima del ferro a circa 1,5–1,65 m sull’acqua, la cima della prua dietro di esso a circa 1 m e il pettine dei denti che scende lungo la faccia della prua, a circa 0,5–1,05 m sull’acqua; una fotografia anonima dello stesso luogo, datata solo al 1851–1900, dà circa 1,4–1,55 m per la cima. Il ferro disegnato, i cui denti sporgono in avanti dal collo anziché scendere lungo la prua, è alto 0,9 m su una prua che si alza di 0,3 m, perciò la sua cima sta a 1,5 m sull’acqua e i denti a circa 0,65–1,1 m; la cima della prua disegnata è circa 0,25 m più bassa di quella fotografata."
           },
           "sourceIds": [
             "penzo-gondola",
-            "naya-grand-canal-252"
+            "naya-gondola",
+            "rijksmuseum-gondola-bridge"
           ]
         },
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Black, as the colour views of 1849 and of the 1880s paint it. No colour view of the 1860s was read; the photographs of the decade give only a dark tone.",
-            "it": "Nera, come la dipingono le vedute a colori del 1849 e degli anni Ottanta. Non si è letta alcuna veduta a colori degli anni Sessanta; le fotografie del decennio danno solo un tono scuro."
+            "en": "Black, as the colour views of 1849 and of the 1880s paint it. No colour view of the 1860s was read; the photographs of the decade give only a dark tone. The ferro is drawn with six teeth, as Naya’s photograph of about 1865–1880 shows it. The gondolier is drawn in a white shirt, bareheaded and without a sash: Ponti’s hand-tinted photograph of 1867 and Naya’s show gondoliers in light shirts, one under a dark waistcoat, with dark brimmed hats, which are not drawn, and none with a sash. The hull is drawn symmetric: no source read dates the asymmetric hull as early as the 1860s.",
+            "it": "Nera, come la dipingono le vedute a colori del 1849 e degli anni Ottanta. Non si è letta alcuna veduta a colori degli anni Sessanta; le fotografie del decennio danno solo un tono scuro. Il ferro è disegnato con sei denti, come lo mostra la fotografia di Naya del 1865–1880 circa. Il gondoliere è disegnato in camicia bianca, a capo scoperto e senza fascia: la fotografia di Ponti del 1867, colorita a mano, e quella di Naya mostrano gondolieri in camicia chiara, uno sotto un gilet scuro, con cappelli scuri a tesa, che non sono disegnati, e nessuno con la fascia. Lo scafo è disegnato simmetrico: nessuna fonte letta data lo scafo asimmetrico già agli anni Sessanta."
           },
           "sourceIds": [
             "mecklenburg-1849",
             "sattler-riva",
-            "ponti-pieta"
+            "ponti-pieta",
+            "naya-gondola",
+            "ponti-gondola-1867"
           ]
         },
         "date": {
@@ -215,6 +279,19 @@
           "sourceIds": [
             "ponti-pieta",
             "naya-grand-canal-252"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One gondolier, standing on the stern deck and facing the bow, rows with a single oar on a forcola, the oar also steering: the principal of the three kinds of Venetian rowing that Penzo describes. The oar is drawn to starboard, as Penzo’s gondola page implies when it says the single oar would turn the boat to the left. Murray’s tariff of 1863 prices a gondola with one boatman, and twice as much with two rowers. Drawn at 5.5 km/h, as in 1846: Murray’s guide of 1863 repeats that even with two rowers a gondola needs 4–5 hours for the passage to Chioggia, which it gives as about 20 miles. Its miles are English ones, as it gives the railway bridge’s 3936 yards as “2 m. and 416 yds”: about 32 km by the lagoon’s channels, so about 6.4–8 km/h. Capelli and colleagues measured a gondola’s drag rising as the 2.2 power of its speed, so one rower’s half of the power gives about four fifths of that speed, 5.2–6.4 km/h.",
+            "it": "Un gondoliere, in piedi sulla coperta di poppa e rivolto verso la prua, voga con un solo remo sulla forcola, che fa anche da timone: il principale dei tre tipi di voga alla veneta che Penzo descrive. Il remo è disegnato a destra, come lascia intendere la pagina di Penzo sulla gondola quando dice che il remo unico la farebbe girare a sinistra. La tariffa della guida Murray del 1863 noleggia una gondola con un barcaiolo, e al doppio con due rematori. Disegnata a 5,5 km/h, come nel 1846: la guida Murray del 1863 ripete che anche con due rematori una gondola richiede 4–5 ore per il tragitto fino a Chioggia, che dà in circa 20 miglia. Sono miglia inglesi, poiché dà le 3936 iarde del ponte ferroviario in «2 m. and 416 yds»: circa 32 km per i canali della laguna, cioè circa 6,4–8 km/h. Capelli e colleghi hanno misurato una resistenza della gondola che cresce con la potenza 2,2 della velocità, perciò la metà della forza, quella di un solo rematore, dà circa quattro quinti di quella velocità, 5,2–6,4 km/h."
+          },
+          "sourceIds": [
+            "murray-1863",
+            "penzo-voga",
+            "penzo-gondola",
+            "capelli-1990"
           ]
         }
       }
@@ -237,17 +314,36 @@
         "lengthM": 10.8,
         "beamM": 1.4,
         "freeboardM": 0.45,
-        "bowRiseM": 1.0,
+        "bowRiseM": 0.3,
         "sternRiseM": 0.8,
+        "bowIron": {
+          "heightM": 0.9
+        },
+        "speedKmh": 6.5,
+        "crew": [
+          {
+            "at": 0.1,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.76,
+            "side": -0.15,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#141414"
+          "hull": "#141414",
+          "crew": "#d8cfbc"
         },
         "deckhouses": [
           {
             "from": 0.4,
             "to": 0.64,
             "widthShare": 0.8,
-            "heightM": 1.05,
+            "heightM": 1.4,
             "colour": "#1b1b1b"
           }
         ]
@@ -268,23 +364,27 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Hull as the open gondola. The felze stands about 1.05 m above the gunwale, the height of a seated passenger, as the photographs show it beside the gondolier.",
-            "it": "Scafo come la gondola scoperta. Il felze si alza di circa 1,05 m sopra il bordo, l’altezza di un passeggero seduto, come lo mostrano le fotografie accanto al gondoliere."
+            "en": "Hull and ferro as the open gondola: the stern rises 0.8 m above the gunwale and the bow 0.3 m, under a ferro 0.9 m tall whose top stands 1.5 m above the water. The felze stands 1.4 m above the floor, its roof about 1.5 m above the water and 1.1 m above the gunwale, room for a seated passenger. Measured against the hull and the gondoliers, Naya’s photograph of a covered gondola by the railway bridge, of about 1865–1880, and the anonymous one of the same scene, dated 1851–1900, show its roof about 1.5–1.65 m above the water, level with the ferro’s top or a little above it.",
+            "it": "Scafo e ferro come la gondola scoperta: la poppa si alza di 0,8 m sopra il bordo e la prua di 0,3 m, sotto un ferro alto 0,9 m la cui cima sta a 1,5 m sull’acqua. Il felze si alza di 1,4 m sopra il pagliolo, con il tetto a circa 1,5 m sull’acqua e 1,1 m sopra il bordo, lo spazio per un passeggero seduto. Misurato rispetto allo scafo e ai gondolieri, la fotografia di Naya di una gondola coperta presso il ponte ferroviario, del 1865–1880 circa, e quella anonima dello stesso luogo, datata al 1851–1900, ne mostrano il tetto a circa 1,5–1,65 m sull’acqua, all’altezza della cima del ferro o poco sopra."
           },
           "sourceIds": [
             "penzo-gondola",
-            "naya-canonica"
+            "naya-canonica",
+            "naya-gondola",
+            "rijksmuseum-gondola-bridge"
           ]
         },
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Black hull and felze, as in Mecklenburg’s colour view of 1849. No colour view of the 1860s was read; the photographs give only a dark tone.",
-            "it": "Scafo e felze neri, come nella veduta a colori di Mecklenburg del 1849. Non si è letta alcuna veduta a colori degli anni Sessanta; le fotografie danno solo un tono scuro."
+            "en": "Black hull and felze, as in Mecklenburg’s colour view of 1849. No colour view of the 1860s was read; the photographs give only a dark tone. The ferro, the gondoliers’ dress and the symmetric hull are as for the open gondola: six teeth, as in Naya’s photograph; white shirts, bareheaded and without sashes, as Ponti’s hand-tinted photograph of 1867 shows the two gondoliers of a covered gondola in light clothes under dark brimmed hats, which are not drawn.",
+            "it": "Scafo e felze neri, come nella veduta a colori di Mecklenburg del 1849. Non si è letta alcuna veduta a colori degli anni Sessanta; le fotografie danno solo un tono scuro. Il ferro, l’abito dei gondolieri e lo scafo simmetrico sono come nella gondola scoperta: sei denti, come nella fotografia di Naya; camicie bianche, a capo scoperto e senza fascia, come la fotografia di Ponti del 1867, colorita a mano, mostra i due gondolieri di una gondola coperta in abiti chiari sotto cappelli scuri a tesa, che non sono disegnati."
           },
           "sourceIds": [
             "mecklenburg-1849",
-            "naya-canonica"
+            "naya-canonica",
+            "naya-gondola",
+            "ponti-gondola-1867"
           ]
         },
         "date": {
@@ -296,6 +396,20 @@
           "sourceIds": [
             "naya-canonica",
             "naya-grand-canal-252"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "Rowed by two, as Ponti’s photograph of 1867 and Naya’s of about 1865–1880 show covered gondolas: one on the stern deck and one forward of the felze, both standing and facing the bow, on alternate sides as Penzo describes two or more rowers, the stern oar to starboard as for one rower and the bow oar to port. Murray’s guide of 1863 makes a gondola of two oars obligatory to the steamers. Drawn at 6.5 km/h, as in 1846: at the slow end of the 6.4–8 km/h of the 4–5 hours that Murray’s guide of 1863 still allows two rowers for the passage to Chioggia, about 20 English miles or 32 km by the lagoon’s channels; the felze makes it the heavier boat. Route 70 of the same guide (p. 545) gives about 6 hours to Chioggia in a six-oared boat, a larger boat than any drawn here, so its time is not used.",
+            "it": "Vogata da due, come la fotografia di Ponti del 1867 e quella di Naya del 1865–1880 circa mostrano le gondole coperte: uno sulla coperta di poppa e uno a proravia del felze, entrambi in piedi e rivolti verso la prua, su lati alterni come Penzo descrive i vogatori in due o più, il remo di poppa a destra come per un solo rematore e quello di prua a sinistra. La guida Murray del 1863 rende obbligatoria una gondola a due remi per raggiungere i piroscafi. Disegnata a 6,5 km/h, come nel 1846: al limite lento dei 6,4–8 km/h delle 4–5 ore che la guida Murray del 1863 concede ancora a due rematori per il tragitto fino a Chioggia, circa 20 miglia inglesi o 32 km per i canali della laguna; il felze la rende la barca più pesante. La Route 70 della stessa guida (p. 545) dà circa 6 ore fino a Chioggia in una barca a sei remi, più grande di ogni barca qui disegnata, perciò il suo tempo non è usato."
+          },
+          "sourceIds": [
+            "ponti-gondola-1867",
+            "naya-gondola",
+            "penzo-voga",
+            "penzo-gondola",
+            "murray-1863"
           ]
         }
       }
@@ -320,8 +434,18 @@
         "freeboardM": 0.35,
         "bowRiseM": 0.25,
         "sternRiseM": 0.15,
+        "speedKmh": 5.5,
+        "crew": [
+          {
+            "at": 0.07,
+            "side": 0.15,
+            "pose": "oar",
+            "oarSide": -1
+          }
+        ],
         "colours": {
-          "hull": "#4f3526"
+          "hull": "#4f3526",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -350,13 +474,14 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark brown, between Mecklenburg’s colours of 1849 and Law’s of the 1880s; the photographs of the 1860s give only a dark tone.",
-            "it": "Bruno scuro, fra i colori di Mecklenburg del 1849 e quelli di Law degli anni Ottanta; le fotografie degli anni Sessanta danno solo un tono scuro."
+            "en": "Dark brown, between Mecklenburg’s colours of 1849 and Law’s of the 1880s; the photographs of the 1860s give only a dark tone. The boatman is drawn in a white shirt, bareheaded and without a sash: the two boatmen in a long working boat behind the gondola in Naya’s photograph of about 1865–1880 wear light shirts or jackets under dark brimmed hats, which are not drawn; the white follows the boatmen of Mecklenburg’s view of 1849.",
+            "it": "Bruno scuro, fra i colori di Mecklenburg del 1849 e quelli di Law degli anni Ottanta; le fotografie degli anni Sessanta danno solo un tono scuro. Il barcaiolo è disegnato in camicia bianca, a capo scoperto e senza fascia: i due barcaioli di una lunga barca da lavoro dietro la gondola nella fotografia di Naya del 1865–1880 circa portano camicie o giacche chiare sotto cappelli scuri a tesa, che non sono disegnati; il bianco segue i barcaioli della veduta di Mecklenburg del 1849."
           },
           "sourceIds": [
             "mecklenburg-1849",
             "law-zattere",
-            "naya-ognissanti"
+            "naya-ognissanti",
+            "naya-gondola"
           ]
         },
         "date": {
@@ -368,6 +493,20 @@
           "sourceIds": [
             "naya-canonica",
             "naya-ognissanti"
+          ]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One rower standing on the stern deck, facing the bow, with his oar on a forcola: the single-oar stroke, in which the oar also steers, that Penzo puts first of the three kinds of Venetian rowing. The oar is drawn to starboard, as for the gondolier, whose side Penzo’s gondola page implies. Drawn at 5.5 km/h, as the gondola with one rower and as in 1846: no speed of a sandolo was read, and the lighter, shorter hull is taken to go as fast.",
+            "it": "Un vogatore in piedi sulla coperta di poppa, rivolto verso la prua, con il remo sulla forcola: la voga a un solo remo, che fa anche da timone, che Penzo pone come principale dei tre tipi di voga alla veneta. Il remo è disegnato a destra, come per il gondoliere, il cui lato lascia intendere la pagina di Penzo sulla gondola. Disegnato a 5,5 km/h, come la gondola con un rematore e come nel 1846: non si è letta alcuna velocità del sandolo, e si assume che lo scafo più leggero e corto vada altrettanto veloce."
+          },
+          "sourceIds": [
+            "penzo-voga",
+            "penzo-gondola",
+            "penzo-sandoli",
+            "murray-1863",
+            "capelli-1990"
           ]
         }
       }
@@ -392,8 +531,24 @@
         "freeboardM": 0.6,
         "bowRiseM": 0.4,
         "sternRiseM": 0.2,
+        "speedKmh": 3.5,
+        "crew": [
+          {
+            "at": 0.06,
+            "side": 0.2,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.82,
+            "side": -0.2,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#44322a"
+          "hull": "#44322a",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -421,12 +576,13 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark brown, between the colour views of 1849 and of the 1880s; the photographs of the 1860s give only a dark tone.",
-            "it": "Bruno scuro, fra le vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo un tono scuro."
+            "en": "Dark brown, between the colour views of 1849 and of the 1880s; the photographs of the 1860s give only a dark tone. The boatmen are drawn in white shirts, bareheaded and without sashes: the two boatmen in a long working boat behind the gondola in Naya’s photograph of about 1865–1880 wear light shirts or jackets under dark brimmed hats, which are not drawn; the white follows the boatmen of Mecklenburg’s view of 1849.",
+            "it": "Bruno scuro, fra le vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo un tono scuro. I barcaioli sono disegnati in camicia bianca, a capo scoperto e senza fascia: i due barcaioli di una lunga barca da lavoro dietro la gondola nella fotografia di Naya del 1865–1880 circa portano camicie o giacche chiare sotto cappelli scuri a tesa, che non sono disegnati; il bianco segue i barcaioli della veduta di Mecklenburg del 1849."
           },
           "sourceIds": [
             "mecklenburg-1849",
-            "law-zattere"
+            "law-zattere",
+            "naya-gondola"
           ]
         },
         "date": {
@@ -437,6 +593,18 @@
           },
           "sourceIds": [
             "naya-ognissanti",
+            "penzo-cargo-fishing"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two standing rowers, one on the stern deck and one forward, on alternate sides as Penzo describes two or more rowers, the stern oar to starboard as in the gondola; no source read gives the topo’s crew in the city. Drawn at 3.5 km/h, slower than the gondola for a beamy, loaded hull, as in 1846; no speed was read. It is rowed on open water too, as its mast is not drawn.",
+            "it": "Vogato da due vogatori in piedi, uno sulla coperta di poppa e uno a prua, su lati alterni come Penzo descrive i vogatori in due o più, il remo di poppa a destra come nella gondola; nessuna fonte letta indica l’equipaggio del topo in città. Disegnato a 3,5 km/h, più lento della gondola per uno scafo largo e carico, come nel 1846; non si è letta alcuna velocità. È vogato anche sull’acqua aperta, poiché l’albero non è disegnato."
+          },
+          "sourceIds": [
+            "penzo-voga",
+            "penzo-gondola",
             "penzo-cargo-fishing"
           ]
         }
@@ -462,8 +630,24 @@
         "freeboardM": 0.7,
         "bowRiseM": 0.5,
         "sternRiseM": 0.3,
+        "speedKmh": 2.5,
+        "crew": [
+          {
+            "at": 0.06,
+            "side": 0.2,
+            "pose": "oar",
+            "oarSide": -1
+          },
+          {
+            "at": 0.92,
+            "side": -0.2,
+            "pose": "oar",
+            "oarSide": 1
+          }
+        ],
         "colours": {
-          "hull": "#3a2d24"
+          "hull": "#3a2d24",
+          "crew": "#d8cfbc"
         }
       },
       "grades": {
@@ -490,12 +674,13 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark tarred timber, like the working boats in Mecklenburg’s view of 1849 and Law’s of the 1880s; no colour view read shows a peata on its own.",
-            "it": "Legno scuro catramato, come le barche da lavoro nella veduta di Mecklenburg del 1849 e in quella di Law degli anni Ottanta; nessuna veduta a colori letta mostra una peata da sola."
+            "en": "Dark tarred timber, like the working boats in Mecklenburg’s view of 1849 and Law’s of the 1880s; no colour view read shows a peata on its own. The boatmen are drawn in white shirts, bareheaded and without sashes: the two boatmen in a long working boat behind the gondola in Naya’s photograph of about 1865–1880 wear light shirts or jackets under dark brimmed hats, which are not drawn; the white follows the boatmen of Mecklenburg’s view of 1849.",
+            "it": "Legno scuro catramato, come le barche da lavoro nella veduta di Mecklenburg del 1849 e in quella di Law degli anni Ottanta; nessuna veduta a colori letta mostra una peata da sola. I barcaioli sono disegnati in camicia bianca, a capo scoperto e senza fascia: i due barcaioli di una lunga barca da lavoro dietro la gondola nella fotografia di Naya del 1865–1880 circa portano camicie o giacche chiare sotto cappelli scuri a tesa, che non sono disegnati; il bianco segue i barcaioli della veduta di Mecklenburg del 1849."
           },
           "sourceIds": [
             "mecklenburg-1849",
-            "law-zattere"
+            "law-zattere",
+            "naya-gondola"
           ]
         },
         "date": {
@@ -506,6 +691,17 @@
           },
           "sourceIds": [
             "penzo-cargo-fishing"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by two, as Penzo says the peata generally was: one standing on each end deck, the stern rower’s oar to starboard and the bow rower’s to port. Drawn at 2.5 km/h, a slow walk, for a barge carrying up to 40 tonnes, as in 1846; no speed was read.",
+            "it": "Vogata da due, come Penzo dice che la peata era condotta in genere: uno in piedi su ciascuna coperta d’estremità, il remo del poppiere a destra e quello del prodiere a sinistra. Disegnata a 2,5 km/h, un passo lento, per una barca che porta fino a 40 tonnellate, come nel 1846; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "penzo-cargo-fishing",
+            "penzo-voga"
           ]
         }
       }
@@ -544,9 +740,34 @@
             "yardM": 5.5
           }
         ],
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.04,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.2,
+            "side": 0.4,
+            "pose": "sit"
+          },
+          {
+            "at": 0.3,
+            "side": -0.4,
+            "pose": "stand"
+          },
+          {
+            "at": 0.55,
+            "side": 0.4,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2b2520",
-          "rig": "#9a6a3a"
+          "rig": "#5b4631",
+          "crew": "#d8cfbc",
+          "sail": "#9a6a3a"
         }
       },
       "grades": {
@@ -576,8 +797,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark hull and ochre sails, as in the colour views of 1849 and of the 1880s; the photographs of the 1860s give only tone. The sails are drawn furled.",
-            "it": "Scafo scuro e vele color ocra, come nelle vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo il tono. Le vele sono disegnate raccolte."
+            "en": "Dark hull and ochre-brown lug sails on timber spars, as in the colour views of 1849 and of the 1880s; the photographs of the 1860s give only tone. The sails are set under way on open water and furled otherwise. The crew is drawn in white shirts, bareheaded and without sashes: no view of the 1860s read shows the coasters’ hands closely, so the white shirts of Mecklenburg’s view of 1849 are carried forward, without its red caps.",
+            "it": "Scafo scuro e vele al terzo color ocra bruno su pennoni di legno, come nelle vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo il tono. Le vele sono alzate in navigazione sull’acqua aperta e raccolte negli altri casi. L’equipaggio è disegnato in camicia bianca, a capo scoperto e senza fascia: nessuna veduta degli anni Sessanta fra quelle lette mostra da vicino i marinai dei velieri, perciò le camicie bianche della veduta di Mecklenburg del 1849 sono riportate in avanti, senza i suoi berretti rossi."
           },
           "sourceIds": [
             "mecklenburg-1849",
@@ -593,6 +814,18 @@
           },
           "sourceIds": [
             "ponti-pieta"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and three hands, as in 1846. No dated crew list was read; Mecklenburg paints two or three men aboard a moored coaster in 1849, and the photographs of the 1860s show the coasters’ crews too small to count. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e tre marinai, come nel 1846. Non si è letto alcun ruolo d’equipaggio datato; Mecklenburg dipinge due o tre uomini a bordo di un veliero ormeggiato nel 1849, e le fotografie degli anni Sessanta mostrano gli equipaggi dei velieri troppo piccoli per contarli. Disegnato a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "ponti-pieta",
+            "penzo-cargo-fishing"
           ]
         }
       }
@@ -631,9 +864,39 @@
             "yardM": 8.5
           }
         ],
+        "speedKmh": 6,
+        "crew": [
+          {
+            "at": 0.03,
+            "side": 0,
+            "pose": "helm"
+          },
+          {
+            "at": 0.18,
+            "side": -0.45,
+            "pose": "sit"
+          },
+          {
+            "at": 0.28,
+            "side": 0.4,
+            "pose": "stand"
+          },
+          {
+            "at": 0.56,
+            "side": -0.45,
+            "pose": "stand"
+          },
+          {
+            "at": 0.72,
+            "side": 0.4,
+            "pose": "stand"
+          }
+        ],
         "colours": {
           "hull": "#2a2420",
-          "rig": "#9a6a3a"
+          "rig": "#5b4631",
+          "crew": "#d8cfbc",
+          "sail": "#9a6a3a"
         }
       },
       "grades": {
@@ -650,8 +913,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Two masts with lug sails, as Penzo describes; the mainmast is drawn 15 m above the water and the foremast 12.5 m, against the three-storey Riva houses in the dated pictures. The bowsprit is not drawn.",
-            "it": "Due alberi con vele al terzo, come li descrive Penzo; l’albero maestro è disegnato a 15 m sull’acqua e il trinchetto a 12,5 m, rispetto alle case di tre piani della Riva nelle immagini datate. Il bompresso non è disegnato."
+            "en": "Two masts with lug sails, as Penzo describes; the mainmast is drawn 15 m above the water and the foremast 12.5 m, against the three-storey Riva houses in the dated pictures. Penzo gives it a bowsprit too: it is drawn running about 5.6 m out beyond the stem, with a stay to the foremast and no jib, as Penzo names only the lug sails.",
+            "it": "Due alberi con vele al terzo, come li descrive Penzo; l’albero maestro è disegnato a 15 m sull’acqua e il trinchetto a 12,5 m, rispetto alle case di tre piani della Riva nelle immagini datate. Penzo gli attribuisce anche il bompresso: è disegnato sporgente di circa 5,6 m oltre la prua, con uno strallo al trinchetto e senza fiocco, poiché Penzo nomina solo le vele al terzo."
           },
           "sourceIds": [
             "penzo-cargo-fishing",
@@ -661,8 +924,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Dark hull and ochre sails, as in the colour views of 1849 and of the 1880s; the photographs of the 1860s give only tone. The sails are drawn furled.",
-            "it": "Scafo scuro e vele color ocra, come nelle vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo il tono. Le vele sono disegnate raccolte."
+            "en": "Dark hull and ochre-brown lug sails on timber spars, as in the colour views of 1849 and of the 1880s; the photographs of the 1860s give only tone. The sails are set under way on open water and furled otherwise. The crew is drawn in white shirts, bareheaded and without sashes: no view of the 1860s read shows the coasters’ hands closely, so the white shirts of Mecklenburg’s view of 1849 are carried forward, without its red caps.",
+            "it": "Scafo scuro e vele al terzo color ocra bruno su pennoni di legno, come nelle vedute a colori del 1849 e degli anni Ottanta; le fotografie degli anni Sessanta danno solo il tono. Le vele sono alzate in navigazione sull’acqua aperta e raccolte negli altri casi. L’equipaggio è disegnato in camicia bianca, a capo scoperto e senza fascia: nessuna veduta degli anni Sessanta fra quelle lette mostra da vicino i marinai dei velieri, perciò le camicie bianche della veduta di Mecklenburg del 1849 sono riportate in avanti, senza i suoi berretti rossi."
           },
           "sourceIds": [
             "mecklenburg-1849",
@@ -678,6 +941,18 @@
           },
           "sourceIds": [
             "ponti-pieta"
+          ]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and four hands for the larger coaster, as in 1846. No dated crew list was read; Mecklenburg paints two or three men aboard a moored coaster in 1849, and the photographs of the 1860s show the coasters’ crews too small to count. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e quattro marinai per il veliero più grande, come nel 1846. Non si è letto alcun ruolo d’equipaggio datato; Mecklenburg dipinge due o tre uomini a bordo di un veliero ormeggiato nel 1849, e le fotografie degli anni Sessanta mostrano gli equipaggi dei velieri troppo piccoli per contarli. Disegnato a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": [
+            "mecklenburg-1849",
+            "ponti-pieta",
+            "penzo-cargo-fishing"
           ]
         }
       }
@@ -724,7 +999,8 @@
         ],
         "colours": {
           "hull": "#1f1d1b",
-          "rig": "#6e5b44"
+          "rig": "#6e5b44",
+          "sail": "#cbbd9a"
         }
       },
       "grades": {
@@ -742,8 +1018,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Masts of 24–28 m above the water, in proportion to the hull as Law and Mecklenburg paint them; sails furled on their yards.",
-            "it": "Alberi di 24–28 m sull’acqua, in proporzione allo scafo come li dipingono Law e Mecklenburg; vele raccolte sui pennoni."
+            "en": "Masts of 24–28 m above the water, in proportion to the hull as Law and Mecklenburg paint them; sails furled on their yards, and a bowsprit with its jib stowed along it, drawn from the type.",
+            "it": "Alberi di 24–28 m sull’acqua, in proporzione allo scafo come li dipingono Law e Mecklenburg; vele raccolte sui pennoni, e un bompresso con il fiocco serrato lungo di esso, disegnati secondo il tipo."
           },
           "sourceIds": [
             "law-zattere",
@@ -795,13 +1071,6 @@
         "sternRiseM": 0.3,
         "deckhouses": [
           {
-            "from": 0.44,
-            "to": 0.56,
-            "widthShare": 1,
-            "heightM": 3.2,
-            "colour": "#262626"
-          },
-          {
             "from": 0.1,
             "to": 0.32,
             "widthShare": 0.7,
@@ -829,6 +1098,11 @@
             "colour": "#1a1a1a"
           }
         ],
+        "paddleBoxes": {
+          "at": 0.55,
+          "radiusM": 3.2,
+          "widthM": 2.2
+        },
         "colours": {
           "hull": "#1c1c1c",
           "rig": "#4a3f35"
@@ -848,11 +1122,12 @@
         "height": {
           "grade": "D",
           "reason": {
-            "en": "Freeboard, paddle boxes, funnel and masts are drawn from the type; no view read shows a Lloyd steamer of these years close enough to measure.",
-            "it": "Bordo libero, tamburi delle ruote, fumaiolo e alberi sono disegnati secondo il tipo; nessuna veduta letta mostra un piroscafo del Lloyd di questi anni abbastanza da vicino da misurarlo."
+            "en": "Freeboard, funnel and masts are drawn from the type. The paddle boxes stand amidships, a little forward of the single funnel, as the Lloyd’s advertisement of February 1848 draws its steamers; the Venezia, whose length is drawn, served from 1848 to 1873, so the advertisement is carried forward to c. 1863 as in 1846. The boxes’ size, 6.4 m across and 2.2 m out from each side, is assumed. No view read shows a Lloyd steamer of these years close enough to measure.",
+            "it": "Bordo libero, fumaiolo e alberi sono disegnati secondo il tipo. I tamburi delle ruote stanno a centro nave, poco a proravia dell’unico fumaiolo, come l’inserzione del Lloyd del febbraio 1848 disegna i suoi piroscafi; il Venezia, di cui è disegnata la lunghezza, fu in servizio dal 1848 al 1873, perciò l’inserzione è riportata al 1863 circa come nel 1846. La misura dei tamburi, 6,4 m di diametro e 2,2 m di sporgenza per lato, è ipotizzata. Nessuna veduta letta mostra un piroscafo del Lloyd di questi anni abbastanza da vicino da misurarlo."
           },
           "sourceIds": [
-            "lloyd-venezia-forum"
+            "lloyd-venezia-forum",
+            "lloyd-advert-1848"
           ]
         },
         "appearance": {
@@ -868,11 +1143,12 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "Murray’s guide of 1863 still lists Lloyd sailings to Trieste on Tuesday, Thursday and Saturday at midnight, but does not say the steamers were paddle-driven; the type is carried forward from the 1840s.",
-            "it": "La guida Murray del 1863 elenca ancora le partenze del Lloyd per Trieste il martedì, il giovedì e il sabato a mezzanotte, ma non dice che i piroscafi fossero a ruote; il tipo è riportato dagli anni Quaranta."
+            "en": "Murray’s guide of 1863 (p. 344) lists “Steamers to Trieste on Tues., Thurs., and Sat., at midnight”, whose hours are checked at the office in the Piazzetta, but names no company and does not say the steamers were paddle-driven. The Lloyd’s line, which its advertisement of February 1848 gives four times a week each way, and the paddle type are carried forward from the 1840s; the Lloyd’s Venezia, whose size is drawn, served until 1873.",
+            "it": "La guida Murray del 1863 (p. 344) indica «Steamers to Trieste on Tues., Thurs., and Sat., at midnight», con orari da verificare all’ufficio della Piazzetta, ma non nomina alcuna compagnia e non dice che i piroscafi fossero a ruote. La linea del Lloyd, che la sua inserzione del febbraio 1848 indica quattro volte la settimana in ciascun senso, e il tipo a ruote sono riportati dagli anni Quaranta; il Venezia del Lloyd, di cui è disegnata la misura, fu in servizio fino al 1873."
           },
           "sourceIds": [
             "murray-1863",
+            "lloyd-advert-1848",
             "lloyd-venezia-forum"
           ]
         }
@@ -1064,8 +1340,8 @@
     },
     "grade": "D",
     "reason": {
-      "en": "No count survives, and the photographs need exposures long enough that boats in motion barely register. The paintings show 3–6 boats under way in a view of the basin or the Grand Canal; scaled to about 4 km of canal and the open water before the city, that gives about 40 on the canals and 30 on open water. In the rii, about one boat for every 400 m.",
-      "it": "Non si conserva alcun conteggio, e le fotografie richiedono pose così lunghe che le barche in movimento quasi non si vedono. I dipinti mostrano 3–6 barche in navigazione in una veduta del bacino o del Canal Grande; riportato a circa 4 km di canale e all’acqua aperta davanti alla città, ciò dà circa 40 barche sui canali e 30 sull’acqua aperta. Nei rii, circa una barca ogni 400 m."
+      "en": "No count survives, and the photographs need exposures long enough that boats in motion barely register. The paintings show 3–6 boats under way in a view of the basin or the Grand Canal; scaled to about 4 km of canal and the open water before the city, that gives about 40 on the canals and 30 on open water. In the rii, about one boat for every 400 m. Drawn moving, each boat needs a stretch of water to itself, wide enough for its hull and any oars as it comes and goes, and room to turn at each end: the rii hold only 21 of the 45 gondolas due, so 76 boats are drawn under way there rather than 100, every other type in full.",
+      "it": "Non si conserva alcun conteggio, e le fotografie richiedono pose così lunghe che le barche in movimento quasi non si vedono. I dipinti mostrano 3–6 barche in navigazione in una veduta del bacino o del Canal Grande; riportato a circa 4 km di canale e all’acqua aperta davanti alla città, ciò dà circa 40 barche sui canali e 30 sull’acqua aperta. Nei rii, circa una barca ogni 400 m. Disegnata in movimento, ogni barca ha bisogno di un tratto d’acqua tutto per sé, largo abbastanza per lo scafo ed eventuali remi mentre va e torna, e dello spazio per girare a ciascuna estremità: i rii accolgono solo 21 gondole su 45, perciò vi sono disegnate 76 barche in navigazione anziché 100, e ogni altro tipo per intero."
     },
     "sourceIds": [
       "mecklenburg-1849",

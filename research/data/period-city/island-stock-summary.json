@@ -3,8 +3,8 @@
     "burano-torcello": {
       "byGrade": {
         "appearance": {
-          "C": 577,
-          "D": 202
+          "C": 118,
+          "D": 661
         },
         "date": {
           "C": 779
@@ -50,8 +50,8 @@
     "lido": {
       "byGrade": {
         "appearance": {
-          "C": 3466,
-          "D": 836
+          "C": 944,
+          "D": 3358
         },
         "date": {
           "C": 4302
@@ -60,8 +60,8 @@
           "B": 4302
         },
         "height": {
-          "C": 3774,
-          "D": 528
+          "C": 3775,
+          "D": 527
         },
         "position": {
           "C": 4302
@@ -71,11 +71,12 @@
         }
       },
       "byHeightMethod": {
+        "dated-height": 4,
         "island-type-median": 1323,
-        "lidar-2008": 2391,
+        "lidar-2008": 2389,
         "osm-height": 39,
-        "osm-levels": 21,
-        "storey-rule": 528
+        "osm-levels": 20,
+        "storey-rule": 527
       },
       "bySource": {
         "ctrn": 3822,
@@ -98,36 +99,36 @@
     "minor-islands": {
       "byGrade": {
         "appearance": {
-          "C": 141,
-          "D": 35
+          "C": 28,
+          "D": 147
         },
         "date": {
-          "C": 176
+          "C": 175
         },
         "footprint": {
-          "B": 176
+          "B": 175
         },
         "height": {
           "C": 18,
-          "D": 158
+          "D": 157
         },
         "position": {
-          "C": 176
+          "C": 175
         },
         "roof": {
-          "C": 176
+          "C": 175
         }
       },
       "byHeightMethod": {
         "lagoon-type-median": 37,
         "lidar-2008": 18,
-        "storey-rule": 121
+        "storey-rule": 120
       },
       "bySource": {
-        "ctrn": 149,
+        "ctrn": 148,
         "osm": 27
       },
-      "drawnWalls": 176,
+      "drawnWalls": 175,
       "lidarAgainstOsmHeight": {
         "count": 0,
         "medianDifferenceM": null
@@ -144,8 +145,8 @@
     "murano": {
       "byGrade": {
         "appearance": {
-          "C": 1101,
-          "D": 144
+          "C": 301,
+          "D": 944
         },
         "date": {
           "C": 1245
@@ -154,8 +155,8 @@
           "B": 1245
         },
         "height": {
-          "C": 14,
-          "D": 1231
+          "C": 15,
+          "D": 1230
         },
         "position": {
           "C": 1245
@@ -165,9 +166,10 @@
         }
       },
       "byHeightMethod": {
+        "dated-height": 1,
         "lagoon-type-median": 379,
         "osm-levels": 14,
-        "storey-rule": 852
+        "storey-rule": 851
       },
       "bySource": {
         "ctrn": 1191,
@@ -190,8 +192,8 @@
     "sant-erasmo": {
       "byGrade": {
         "appearance": {
-          "C": 673,
-          "D": 310
+          "C": 299,
+          "D": 684
         },
         "date": {
           "C": 983

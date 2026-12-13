@@ -54,9 +54,9 @@ test('app mounts period materials across the timeline and retains evidence, pick
     await waitFor(() => app.maps.at(-1)?.styleLoads > styleLoads)
     const map = app.maps.at(-1)
     const layer = map.getLayer('period-scene')
-    // From c. 700 the scene carries the roofs of the conjectural houses.
+    // Every edition carries a scene: from 421 its people at work, from c. 700 the roofs of the conjectural houses.
     const ids = [...map.layers.keys()]
-    assert.deepEqual(ids.filter(id => !id.startsWith('period-ground')), era === '421' ? [] : ['period-scene'], era)
+    assert.deepEqual(ids.filter(id => !id.startsWith('period-ground')), ['period-scene'], era)
     // The city editions lay their true-size ground under the scene (src/period-ground.js); the lagoon editions keep their own.
     const city = !map.style.sources['early-sites'] && era !== '421'
     assert.equal(ids[0] === 'period-ground', city, era)
@@ -78,6 +78,9 @@ test('app mounts period materials across the timeline and retains evidence, pick
     if (!map.style.sources['early-sites']) assert.equal(map.style.light.color, '#ffffff', era)
     let previousMaterial
     switch (era) {
+      case '421':
+        // 421 has no landmark of its own: its scene holds only the people at work, which arrive with their file.
+        continue
       case 'c540': {
         const foundation = appearanceFor(era, 'altinum-episcopal-church').foundation
         assert.equal(foundation.grade, 'A')

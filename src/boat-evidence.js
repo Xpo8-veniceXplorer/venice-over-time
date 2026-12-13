@@ -6,6 +6,7 @@ const bi = (en, it) => ({ en, it })
 const labels = {
   position: bi('Position', 'Posizione'), footprint: bi('Footprint', 'Impronta'), height: bi('Height', 'Altezza'),
   roof: bi('Roof', 'Copertura'), appearance: bi('Appearance', 'Aspetto'), date: bi('Date', 'Data'),
+  motion: bi('Motion', 'Movimento'),
 }
 const waters = { rio: bi('a rio', 'un rio'), canal: bi('a canal', 'un canale'), open: bi('open water', 'acque aperte') }
 const noRoof = bi('A boat has no roof; any cabin is graded with its height and appearance.',
@@ -41,6 +42,8 @@ export function boatEvidence(record, placement) {
     position: { grade: rule.grade, reason: rule.reason, sourceIds: rule.sourceIds },
     ...Object.fromEntries(['footprint', 'height', 'appearance', 'date'].map(key => [key, type.grades[key]])),
   }
+  // A boat under way moves at its type's speed with its crew aboard, graded together as its motion.
+  if (placement.rule === 'under-way' && type.grades.motion) attributes.motion = type.grades.motion
   const sourceIds = [...new Set(Object.values(attributes).flatMap(({ sourceIds }) => sourceIds))]
   /** @type {{title: {en: string, it: string}, url: string}[]} */
   const sources = sourceIds.map(id => record.sources[id])
@@ -68,8 +71,8 @@ export function boatCard(eraId, properties, locale) {
       `All’ormeggio lungo la riva di ${waters[boat.water].it}, alla densità dell’edizione per queste acque.`)
       : bi(`Under way on ${waters[boat.water].en}.`, `In navigazione su ${waters[boat.water].it}.`)
   const nudge = boat.nudgedM ? (locale === 'it'
-    ? ` Spostamento di ${boat.nudgedM} m dal punto registrato, per stare interamente sull’acqua.`
-    : ` Moved ${boat.nudgedM} m from its recorded place to lie wholly on the water.`) : ''
+    ? ` Spostamento di ${boat.nudgedM} m dal punto registrato, al posto più vicino libero sull’acqua.`
+    : ` Moved ${boat.nudgedM} m from its recorded place to the nearest place clear on the water.`) : ''
   /** @type {[string, {grade: string, reason: {en: string, it: string}}][]} */
   const rows = [...Object.entries(boat.attributes).slice(0, 3), ['roof', { grade: 'N', reason: noRoof }],
     ...Object.entries(boat.attributes).slice(3)]

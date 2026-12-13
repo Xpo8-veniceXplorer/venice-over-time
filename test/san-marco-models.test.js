@@ -57,9 +57,16 @@ test('the palace’s arcade and loggia are open and its upper wall is solid on b
 test('the Ponte dei Sospiri crosses the Rio di Palazzo from c. 1729 and the canal front waits for its rebuilding', () => {
   const across = model => hit(model, [80.5, 10, 9], [0, 1, 0])
   for (const era of ['1500', 'c1600']) assert.equal(across(palace(era)), undefined, era)
-  for (const era of ['c1729', 'today']) {
+  for (const era of ['c1729', '1997']) {
     const bridge = across(palace(era))
     assert.ok(bridge && bridge.point.y > 21 && bridge.point.y < 23, era)
+  }
+  // The mapped passage (OpenFreeMap feature 1388032252) runs from y = 39.65 to 43.5–44 m in the palace frame.
+  for (const overview of [true, false]) {
+    const model = palace('today', overview)
+    assert.ok(Math.abs(across(model).point.y - 39.65) < 0.2, 'southern face of the passage')
+    assert.ok(Math.abs(hit(model, [80.5, 60, 9], [0, -1, 0]).point.y - 43.8) < 0.2, 'northern face')
+    assert.equal(hit(model, [80.5, 10, 4], [0, 1, 0]), undefined, 'open canal underneath')
   }
   // The canal front's windows are drawn once its rebuilding was done.
   const windows = model => model.children.find(({ material }) => material.name === 'landmark-ink')

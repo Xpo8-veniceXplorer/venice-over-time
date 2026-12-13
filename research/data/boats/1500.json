@@ -130,6 +130,54 @@
     "it": "OpenStreetMap, via 173629659 v23, Darsena Grande"
    },
    "url": "https://www.openstreetmap.org/way/173629659/history/23"
+  },
+  "bellini-san-lorenzo": {
+   "title": {
+    "en": "Gentile Bellini, Miracle of the Relic of the Cross at the Bridge of San Lorenzo, 1500, Gallerie dell’Accademia (Commons file)",
+    "it": "Gentile Bellini, Miracolo della reliquia della Croce al ponte di San Lorenzo, 1500, Gallerie dell’Accademia (file di Commons)"
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Miracolo_della_reliquia_della_Croce_al_ponte_di_San_Lorenzo_-_Gentile_Bellini_-_cat.568.jpg",
+   "date": "1500"
+  },
+  "penzo-voga": {
+   "title": {
+    "en": "Gilberto Penzo, “Venetian rowing”, veniceboats.com",
+    "it": "Gilberto Penzo, «Voga alla veneta», veniceboats.com"
+   },
+   "url": "https://www.veniceboats.com/it-flotta-barche-voga.htm",
+   "date": "n.d."
+  },
+  "murray-1852": {
+   "title": {
+    "en": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349",
+    "it": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349"
+   },
+   "url": "https://archive.org/details/handbookfortrav18firgoog",
+   "date": "1852"
+  },
+  "capelli-1990": {
+   "title": {
+    "en": "Capelli and others, “Energy cost and efficiency of sculling a Venetian gondola”, European Journal of Applied Physiology 60 (1990)",
+    "it": "Capelli e altri, «Energy cost and efficiency of sculling a Venetian gondola», European Journal of Applied Physiology 60 (1990)"
+   },
+   "url": "https://pubmed.ncbi.nlm.nih.gov/2347317/",
+   "date": "1990"
+  },
+  "penzo-fluviali": {
+   "title": {
+    "en": "Gilberto Penzo, “River boats”, veniceboats.com",
+    "it": "Gilberto Penzo, «Barche fluviali», veniceboats.com"
+   },
+   "url": "https://www.veniceboats.com/it-flotta-barche-fluviali.htm",
+   "date": "n.d."
+  },
+  "gazzettino-ferri-2021": {
+   "title": {
+    "en": "Alessandro Marzo Magno, “Venezia, le leggende dei ferri”, Il Gazzettino, 16 May 2021",
+    "it": "Alessandro Marzo Magno, «Venezia, le leggende dei ferri», Il Gazzettino, 16 maggio 2021"
+   },
+   "url": "https://www.ilgazzettino.it/nordest/venezia/gondole_leggende_ferri_denti_gondole-5963180.html",
+   "date": "2021"
   }
  },
  "types": {
@@ -162,8 +210,19 @@
       "colour": "#45382e"
      }
     ],
+    "speedKmh": 5.5,
+    "crew": [
+     {
+      "at": 0.1,
+      "side": 0.15,
+      "pose": "oar",
+      "oarSide": -1
+     }
+    ],
     "colours": {
-     "hull": "#272525"
+     "hull": "#272525",
+     "crew": "#668b92",
+     "cap": "#944a30"
     }
    },
    "grades": {
@@ -190,15 +249,17 @@
      ]
     },
     "appearance": {
-     "grade": "B",
+     "grade": "C",
      "reason": {
-      "en": "Carpaccio’s Rialto canvas shows dark pitched hulls and the felze as an arched frame under a dark cover; the colours are the mean of the two reproductions sampled, which differ in tone. The woodcut shows the same form.",
-      "it": "La tela di Carpaccio a Rialto mostra scafi scuri impeciati e il felze come un’armatura ad archi sotto una copertura scura; i colori sono la media delle due riproduzioni campionate, che differiscono nel tono. La xilografia mostra la stessa forma."
+      "en": "Carpaccio’s Rialto canvas of about 1494–1496 shows dark pitched hulls and the felze as an arched frame under a dark cover, its sides open; the colours are the mean of the two reproductions sampled, which differ in tone. The woodcut shows the same form, and Gentile Bellini’s canvas at the bridge of San Lorenzo of 1500 the same dark hulls. The felze is drawn as a closed cabin of cloth with small windows each side and a door forward, the later form, so the appearance is C. No ferro is drawn: Carpaccio paints only a small pale cap at the tip of some bows, the simple metal covering that Marzo Magno, writing in Il Gazzettino, sees on Carpaccio’s and Bellini’s gondolas, and that is not drawn either. The gondolier is drawn in a blue-grey doublet, the mean of the doublets Carpaccio paints on two gondoliers and Bellini on one, and in the red cap Carpaccio’s gondoliers wear; Bellini’s wear black caps. Both paint the hose red or another colour, drawn here as a darker shade of the doublet. No sash is drawn, as neither shows one.",
+      "it": "La tela di Carpaccio a Rialto, del 1494–1496 circa, mostra scafi scuri impeciati e il felze come un’armatura ad archi sotto una copertura scura, con i fianchi aperti; i colori sono la media delle due riproduzioni campionate, che differiscono nel tono. La xilografia mostra la stessa forma, e la tela di Gentile Bellini al ponte di San Lorenzo, del 1500, gli stessi scafi scuri. Il felze è disegnato come una cabina chiusa di panno, con piccole finestre per lato e una porta a prua, la forma più tarda, perciò l’aspetto è C. Non è disegnato alcun ferro: Carpaccio dipinge solo una piccola copertura chiara in punta ad alcune prue, la semplice copertura metallica che Marzo Magno, scrivendo sul Gazzettino, vede nelle gondole di Carpaccio e di Bellini, e neppure questa è disegnata. Il gondoliere è disegnato con un farsetto azzurro grigio, la media dei farsetti che Carpaccio dipinge su due gondolieri e Bellini su uno, e con il berretto rosso dei gondolieri di Carpaccio; quelli di Bellini portano berretti neri. Entrambi dipingono le calze rosse o d’altro colore, qui disegnate in una tinta più scura del farsetto. Non è disegnata alcuna fascia, poiché nessuno dei due ne mostra."
      },
      "sourceIds": [
       "carpaccio-rialto",
       "carpaccio-rialto-yorck",
-      "debarbari"
+      "debarbari",
+      "bellini-san-lorenzo",
+      "gazzettino-ferri-2021"
      ]
     },
     "date": {
@@ -211,6 +272,21 @@
       "wiki-gondola",
       "carpaccio-rialto",
       "debarbari"
+     ]
+    },
+    "motion": {
+     "grade": "C",
+     "reason": {
+      "en": "One gondolier, standing on the stern deck and facing the bow, rows with a single oar, as Carpaccio paints the covered gondolas at Rialto about 1494–1496 and Gentile Bellini those at San Lorenzo in 1500, where carved forcole stand on the gunwale; the woodcut draws most boats under way with one oarsman at the stern. Bellini also paints a gondola rowed by two. The oar is drawn to starboard, the side of today’s single oar; the paintings’ foreshortening does not settle it. Drawn at 5.5 km/h: no speed of about 1500 was read. Murray allows 4–5 hours with two rowers for the 20 English miles, about 32 km, from Venice to Chioggia in 1852, about 6.4–8 km/h, and Capelli and colleagues measured a gondola’s drag rising as the 2.21 power of its speed, so one rower gives about four fifths of that, 5.2–6.4 km/h. The stroke is taken not to have changed, and the shorter, wider hull of 1500 to go as fast.",
+      "it": "Un gondoliere, in piedi sulla coperta di poppa e rivolto verso la prua, voga con un solo remo, come Carpaccio dipinge le gondole coperte a Rialto intorno al 1494–1496 e Gentile Bellini quelle a San Lorenzo nel 1500, dove forcole intagliate stanno sul bordo; la xilografia disegna la maggior parte delle barche in navigazione con un solo vogatore a poppa. Bellini dipinge anche una gondola vogata da due. Il remo è disegnato a destra, il lato dell’unico remo odierno; lo scorcio dei dipinti non lo chiarisce. Disegnata a 5,5 km/h: non si è letta alcuna velocità intorno al 1500. Murray calcola 4–5 ore con due rematori per le 20 miglia inglesi, circa 32 km, da Venezia a Chioggia nel 1852, cioè circa 6,4–8 km/h, e Capelli e colleghi hanno misurato una resistenza della gondola che cresce con la potenza 2,21 della velocità, perciò un solo rematore dà circa quattro quinti di quella velocità, 5,2–6,4 km/h. Si assume che la voga non sia cambiata e che lo scafo più corto e largo del 1500 vada altrettanto veloce."
+     },
+     "sourceIds": [
+      "carpaccio-rialto",
+      "bellini-san-lorenzo",
+      "debarbari",
+      "penzo-voga",
+      "murray-1852",
+      "capelli-1990"
      ]
     }
    }
@@ -235,8 +311,24 @@
     "freeboardM": 0.4,
     "bowRiseM": 0.2,
     "sternRiseM": 0.15,
+    "speedKmh": 6,
+    "crew": [
+     {
+      "at": 0.06,
+      "side": 0.2,
+      "pose": "oar",
+      "oarSide": -1
+     },
+     {
+      "at": 0.82,
+      "side": -0.2,
+      "pose": "oar",
+      "oarSide": 1
+     }
+    ],
     "colours": {
-     "hull": "#272525"
+     "hull": "#272525",
+     "crew": "#668b92"
     }
    },
    "grades": {
@@ -265,8 +357,8 @@
     "appearance": {
      "grade": "C",
      "reason": {
-      "en": "The plain open form is the woodcut’s. Carpaccio paints the boats round Rialto dark with pitch, but which of them are working boats is not certain, so the colour is inferred from the gondolas.",
-      "it": "La forma semplice e aperta è quella della xilografia. Carpaccio dipinge scure di pece le barche intorno a Rialto, ma non è certo quali siano barche da lavoro, perciò il colore è dedotto dalle gondole."
+      "en": "The plain open form is the woodcut’s. Carpaccio paints the boats round Rialto dark with pitch, but which of them are working boats is not certain, so the colour is inferred from the gondolas. Under way its two rowers are drawn in the blue-grey doublet of the gondoliers, bareheaded: no painting read tells the working boatmen apart from them.",
+      "it": "La forma semplice e aperta è quella della xilografia. Carpaccio dipinge scure di pece le barche intorno a Rialto, ma non è certo quali siano barche da lavoro, perciò il colore è dedotto dalle gondole. In navigazione i due vogatori sono disegnati con il farsetto azzurro grigio dei gondolieri, a capo scoperto: nessun dipinto letto distingue da loro i barcaioli da lavoro."
      },
      "sourceIds": [
       "debarbari",
@@ -282,6 +374,18 @@
      "sourceIds": [
       "debarbari",
       "carpaccio-rialto"
+     ]
+    },
+    "motion": {
+     "grade": "C",
+     "reason": {
+      "en": "Rowed by two, standing and facing the bow, one on the stern deck with his oar to starboard and one forward with his to port, as Penzo describes rowers on alternate sides: the woodcut draws the working boats in the basin rowed standing by two to five, and the smaller boats on the Grand Canal by one or two. Drawn at 6 km/h. No speed of about 1500 was read: two rowers drive a gondola at about 6.4–8 km/h by Murray’s passage to Chioggia of 1852, and the barca, though lighter, often worked laden, so it is drawn a little below that.",
+      "it": "Vogata da due, in piedi e rivolti verso la prua, uno sulla coperta di poppa con il remo a destra e uno a prua con il remo a sinistra, come Penzo descrive i vogatori su lati alterni: la xilografia disegna le barche da lavoro del bacino vogate in piedi da due a cinque uomini, e le barche più piccole sul Canal Grande da uno o due. Disegnata a 6 km/h. Non si è letta alcuna velocità intorno al 1500: due rematori spingono una gondola a circa 6,4–8 km/h secondo il tragitto fino a Chioggia della guida Murray del 1852, e la barca, benché più leggera, lavorava spesso carica, perciò è disegnata un poco al di sotto."
+     },
+     "sourceIds": [
+      "debarbari",
+      "penzo-voga",
+      "murray-1852"
      ]
     }
    }
@@ -323,9 +427,31 @@
       "yardM": 7
      }
     ],
+    "speedKmh": 3,
+    "crew": [
+     {
+      "at": 0.03,
+      "side": 0,
+      "pose": "helm"
+     },
+     {
+      "at": 0.72,
+      "side": -0.3,
+      "pose": "oar",
+      "oarSide": -1
+     },
+     {
+      "at": 0.8,
+      "side": 0.3,
+      "pose": "oar",
+      "oarSide": 1
+     }
+    ],
     "colours": {
      "hull": "#272525",
-     "rig": "#957373"
+     "rig": "#957373",
+     "crew": "#668b92",
+     "sail": "#e2b4a3"
     }
    },
    "grades": {
@@ -354,13 +480,14 @@
     "appearance": {
      "grade": "C",
      "reason": {
-      "en": "The woodcut draws cargo boats with a cabin aft and one mast at the Molo and at Rialto; Wikipedia’s later burchio has two masts with lug sails. No painting of 1500 gives their colour, so the hull takes the gondolas’ pitch.",
-      "it": "La xilografia disegna al Molo e a Rialto barche da carico con una cabina a poppa e un albero; il burchio più tardo descritto da Wikipedia ha due alberi con vele al terzo. Nessun dipinto del 1500 ne dà il colore, perciò lo scafo prende la pece delle gondole."
+      "en": "The woodcut draws cargo boats with a cabin aft and one mast at the Molo and at Rialto; Wikipedia’s later burchio has two masts with lug sails. No painting of 1500 gives their colour, so the hull takes the gondolas’ pitch. Under way on open water its lug sail is set between the yard and a boom; moored or in a canal it is furled on its yard. The sail takes the colour sampled from the set mainsail of a round ship in Carpaccio’s Saint Ursula canvas of 1495, as no painting read shows a cargo boat’s sail. Its crew are drawn in the blue-grey doublet of the gondoliers, bareheaded, as no source read shows them. Its cabin is drawn with a band of glazed windows along each side and a door at each end, which no source shows.",
+      "it": "La xilografia disegna al Molo e a Rialto barche da carico con una cabina a poppa e un albero; il burchio più tardo descritto da Wikipedia ha due alberi con vele al terzo. Nessun dipinto del 1500 ne dà il colore, perciò lo scafo prende la pece delle gondole. In navigazione sull’acqua aperta la vela al terzo è spiegata fra l’antenna e un boma; ormeggiato o in un canale è raccolta sull’antenna. La vela prende il colore campionato dalla vela maestra spiegata di una nave tonda nella tela di sant’Orsola di Carpaccio del 1495, poiché nessun dipinto letto mostra la vela di una barca da carico. L’equipaggio è disegnato con il farsetto azzurro grigio dei gondolieri, a capo scoperto, poiché nessuna fonte letta lo mostra. La cabina è disegnata con una fascia di finestre a vetri lungo ciascun fianco e una porta a ciascuna estremità, che nessuna fonte mostra."
      },
      "sourceIds": [
       "debarbari",
       "wiki-burchio",
-      "carpaccio-rialto"
+      "carpaccio-rialto",
+      "carpaccio-ursula"
      ]
     },
     "date": {
@@ -371,6 +498,18 @@
      },
      "sourceIds": [
       "debarbari"
+     ]
+    },
+    "motion": {
+     "grade": "D",
+     "reason": {
+      "en": "Rowed by two standing rowers forward of the cabin, on alternate sides, with a helmsman at the tiller on the stern deck; on open water it also sets its sail. Wikipedia says the burchio was driven by sail, by oars or by heavy poles and steered by a tiller at the middle of the stern, and Penzo gives it oars and lug sails; no crew of a burchio of 1500 was read. Drawn at 3 km/h, a slow walk for a laden barge of 20 m. Penzo quotes Goldoni’s poem of 1760, in which the passenger burchiello on the Brenta, towed by horses, makes a mile every twenty minutes, about 5 km/h in Venetian miles of about 1.7 km; that is a towed river passage two and a half centuries later, and no speed of a burchio rowed or sailed about 1500 was read.",
+      "it": "Vogato da due vogatori in piedi a proravia della cabina, su lati alterni, con un timoniere alla barra sulla coperta di poppa; sull’acqua aperta alza anche la vela. Wikipedia dice che il burchio era spinto a vela, a remi o con grosse pertiche e governato da un timone a barra al centro della poppa, e Penzo gli dà remi e vele al terzo; non si è letto alcun equipaggio di un burchio del 1500. Disegnato a 3 km/h, il passo lento di una chiatta carica di 20 m. Penzo cita il poemetto di Goldoni del 1760, in cui il burchiello da passeggeri sul Brenta, trainato da cavalli, avanza di un miglio ogni venti minuti, circa 5 km/h in miglia venete di circa 1,7 km; è un tragitto fluviale a traino di due secoli e mezzo dopo, e non si è letta alcuna velocità di un burchio vogato o a vela intorno al 1500."
+     },
+     "sourceIds": [
+      "wiki-burchio",
+      "penzo-fluviali",
+      "penzo-voga"
      ]
     }
    }
@@ -418,9 +557,44 @@
       "yardM": 15
      }
     ],
+    "speedKmh": 6,
+    "crew": [
+     {
+      "at": 0.2,
+      "side": 0,
+      "pose": "helm"
+     },
+     {
+      "at": 0.4,
+      "side": 0.45,
+      "pose": "stand"
+     },
+     {
+      "at": 0.5,
+      "side": -0.45,
+      "pose": "stand"
+     },
+     {
+      "at": 0.6,
+      "side": 0.4,
+      "pose": "sit"
+     },
+     {
+      "at": 0.82,
+      "side": -0.4,
+      "pose": "stand"
+     },
+     {
+      "at": 0.9,
+      "side": 0.3,
+      "pose": "stand"
+     }
+    ],
     "colours": {
      "hull": "#654e55",
-     "rig": "#957373"
+     "rig": "#957373",
+     "crew": "#668b92",
+     "sail": "#e2b4a3"
     }
    },
    "grades": {
@@ -448,12 +622,13 @@
     "appearance": {
      "grade": "C",
      "reason": {
-      "en": "The woodcut draws many two-masted lateen ships at the Molo and along the Riva. Their colours are taken from the round ships in Carpaccio’s Saint Ursula canvas of 1495, a related type.",
-      "it": "La xilografia disegna molte navi latine a due alberi al Molo e lungo la Riva. I colori sono presi dalle navi tonde della tela di sant’Orsola di Carpaccio del 1495, un tipo affine."
+      "en": "The woodcut draws many two-masted lateen ships at the Molo and along the Riva. Their colours are taken from the round ships in Carpaccio’s Saint Ursula canvas of 1495, a related type. Its sails take the colour sampled from the set mainsail of a round ship in the same canvas. Under way on open water both lateen sails are set; moored or at a berth they are furled along their yards. No bowsprit is drawn. Its crew are drawn in the blue-grey doublet of Carpaccio’s gondoliers, bareheaded, as no source read shows a ship’s crew of 1500 in colour.",
+      "it": "La xilografia disegna molte navi latine a due alberi al Molo e lungo la Riva. I colori sono presi dalle navi tonde della tela di sant’Orsola di Carpaccio del 1495, un tipo affine. Le vele prendono il colore campionato dalla vela maestra spiegata di una nave tonda nella stessa tela. In navigazione sull’acqua aperta entrambe le vele latine sono spiegate; ormeggiata, lungo la riva o al suo posto d’ormeggio, sono raccolte lungo le antenne. Non è disegnato alcun bompresso. L’equipaggio è disegnato con il farsetto azzurro grigio dei gondolieri di Carpaccio, a capo scoperto, poiché nessuna fonte letta mostra a colori l’equipaggio di una nave del 1500."
      },
      "sourceIds": [
       "debarbari",
-      "carpaccio-ursula"
+      "carpaccio-ursula",
+      "carpaccio-rialto"
      ]
     },
     "date": {
@@ -464,6 +639,18 @@
      },
      "sourceIds": [
       "michael-sailing",
+      "debarbari"
+     ]
+    },
+    "motion": {
+     "grade": "D",
+     "reason": {
+      "en": "Under sail on open water, with a helmsman at the tiller of the stern rudder that Michael of Rhodes describes, drawn just forward of the sterncastle, and five hands on deck: a token of a larger crew, as the Museo Galileo’s commentary on Michael’s book notes that the lateen rig, its long yards shifted round the mast, required a great deal of manpower. No crew list was read. The lateen ships under way are kept to the basin of San Marco, the Giudecca canal and the water off Castello and the Arsenale, where the woodcut draws its ships. Drawn at 6 km/h, about 3 knots, working in or out of the basin; no speed was read.",
+      "it": "A vela sull’acqua aperta, con un timoniere alla barra del timone di poppa descritto da Michele da Rodi, disegnato appena a proravia del castello di poppa, e cinque marinai in coperta: un segno di un equipaggio più numeroso, poiché il commento del Museo Galileo al libro di Michele nota che la vela latina, con le lunghe antenne da spostare attorno all’albero, richiedeva moltissima manodopera. Non si è letto alcun ruolo d’equipaggio. Le navi latine in navigazione restano nel bacino di San Marco, nel canale della Giudecca e nelle acque di Castello e dell’Arsenale, dove la xilografia disegna le sue navi. Disegnata a 6 km/h, circa 3 nodi, entrando o uscendo dal bacino; non si è letta alcuna velocità."
+     },
+     "sourceIds": [
+      "michael-sailing",
+      "michael-sails",
       "debarbari"
      ]
     }
@@ -556,8 +743,8 @@
     "appearance": {
      "grade": "B",
      "reason": {
-      "en": "Carpaccio’s Saint Ursula canvas of 1495 paints three-masted round ships with dark brown hulls and paler castles, sampled for the colours; the woodcut draws the same form in the basin.",
-      "it": "La tela di sant’Orsola di Carpaccio del 1495 dipinge navi tonde a tre alberi con scafi bruno scuro e castelli più chiari, campionati per i colori; la xilografia disegna la stessa forma nel bacino."
+      "en": "Carpaccio’s Saint Ursula canvas of 1495 paints three-masted round ships with dark brown hulls and paler castles, sampled for the colours; the woodcut draws the same form in the basin. A bowsprit is drawn over the stem, as the woodcut draws on the round ships in the basin, without a jib. Every round ship lies at a berth, its sails furled.",
+      "it": "La tela di sant’Orsola di Carpaccio del 1495 dipinge navi tonde a tre alberi con scafi bruno scuro e castelli più chiari, campionati per i colori; la xilografia disegna la stessa forma nel bacino. Sul dritto di prua è disegnato un bompresso, come la xilografia lo disegna sulle navi tonde del bacino, senza fiocco. Ogni nave tonda è all’ormeggio, con le vele raccolte."
      },
      "sourceIds": [
       "carpaccio-ursula",
@@ -1012,10 +1199,95 @@
     "nave-latina": 0.05
    }
   },
+  "zones": [
+   {
+    "types": [
+     "nave-latina"
+    ],
+    "name": {
+     "en": "The basin of San Marco, the Giudecca canal and the water off Castello and the Arsenale",
+     "it": "Il bacino di San Marco, il canale della Giudecca e le acque di Castello e dell’Arsenale"
+    },
+    "area": [
+     [
+      12.3175,
+      45.4318
+     ],
+     [
+      12.325,
+      45.4302
+     ],
+     [
+      12.33,
+      45.43
+     ],
+     [
+      12.335,
+      45.43
+     ],
+     [
+      12.3372,
+      45.4303
+     ],
+     [
+      12.3372,
+      45.4335
+     ],
+     [
+      12.342,
+      45.4343
+     ],
+     [
+      12.348,
+      45.4348
+     ],
+     [
+      12.353,
+      45.434
+     ],
+     [
+      12.356,
+      45.4345
+     ],
+     [
+      12.357,
+      45.438
+     ],
+     [
+      12.36,
+      45.44
+     ],
+     [
+      12.366,
+      45.44
+     ],
+     [
+      12.366,
+      45.4205
+     ],
+     [
+      12.347,
+      45.4235
+     ],
+     [
+      12.343,
+      45.4268
+     ],
+     [
+      12.3175,
+      45.4268
+     ],
+     [
+      12.3175,
+      45.4318
+     ]
+    ]
+   }
+  ],
   "grade": "C",
   "reason": {
-   "en": "Counted on the woodcut: about 55 boats under way on the Grand Canal and about 70 on the open water round the city. The print hides most rii, so their count takes a fifth of the Grand Canal’s rate, about 80 boats on some 40 km of rio. Each boat is placed by rule, not where the print draws it.",
-   "it": "Contate sulla xilografia: circa 55 barche in navigazione sul Canal Grande e circa 70 nelle acque aperte intorno alla città. La stampa nasconde gran parte dei rii, perciò il loro numero usa un quinto della frequenza del Canal Grande, circa 80 barche su circa 40 km di rii. Ogni barca è collocata dalla regola, non dove la stampa la disegna."
+   "en": "Counted on the woodcut: about 55 boats under way on the Grand Canal and about 70 on the open water round the city. The print hides most rii, so their count takes a fifth of the Grand Canal’s rate, about 80 boats on some 40 km of rio. Each boat is placed by rule, not where the print draws it. Drawn moving, each boat needs a stretch of water to itself, wide enough for its hull and any oars as it comes and goes, and room to turn at each end: the rii hold only 23 of the 48 gondolas and 29 of the 32 rowing boats due, so 52 boats are drawn under way there rather than 80. The canals hold only 32 of the 33 gondolas due, so 54 boats are drawn under way there rather than 55, every other type in full.",
+   "it": "Contate sulla xilografia: circa 55 barche in navigazione sul Canal Grande e circa 70 nelle acque aperte intorno alla città. La stampa nasconde gran parte dei rii, perciò il loro numero usa un quinto della frequenza del Canal Grande, circa 80 barche su circa 40 km di rii. Ogni barca è collocata dalla regola, non dove la stampa la disegna. Disegnata in movimento, ogni barca ha bisogno di un tratto d’acqua tutto per sé, largo abbastanza per lo scafo ed eventuali remi mentre va e torna, e dello spazio per girare a ciascuna estremità: i rii accolgono solo 23 gondole su 48 e 29 barche a remi su 32, perciò vi sono disegnate 52 barche in navigazione anziché 80. I canali accolgono solo 32 gondole su 33, perciò vi sono disegnate 54 barche in navigazione anziché 55, e ogni altro tipo per intero."
   },
   "sourceIds": [
    "debarbari"
@@ -2603,8 +2875,8 @@
   },
   {
    "reason": {
-    "en": "The sailing boats and rowed boats the woodcut draws far out on the lagoon, beyond the reach of the under-way rule, are not drawn; the boats under sail are drawn with their sails furled like the rest.",
-    "it": "Le barche a vela e a remi che la xilografia disegna lontano nella laguna, oltre la portata della regola della navigazione, non sono disegnate; le barche a vela sono disegnate con le vele raccolte come le altre."
+    "en": "The sailing boats and rowed boats the woodcut draws far out on the lagoon, beyond the reach of the under-way rule, are not drawn; the boats under way nearer the city that carry sails set them on open water.",
+    "it": "Le barche a vela e a remi che la xilografia disegna lontano nella laguna, oltre la portata della regola della navigazione, non sono disegnate; le barche in navigazione più vicine alla città che portano vele le spiegano sull’acqua aperta."
    }
   }
  ]

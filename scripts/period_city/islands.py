@@ -210,12 +210,18 @@ def validate(data, area, scope):
         if not isinstance(rule, dict) or rule.get('rule') not in HEIGHT_RULES or set(rule) - {'rule', 'storeyCap'} or \
                 isinstance(cap, bool) or not isinstance(cap, int) or cap < 1:
             problems.append(f'{where}: height needs a rule of {sorted(HEIGHT_RULES)} and an optional whole storeyCap')
-        # A building's own height: finite metres, its grade, its reasoning and the entry's sources that give it.
+        # A building's own height: finite metres, its grade, its reasoning and the entry's sources that give it. A source
+        # that describes the building, such as a catalogue record, may also give it its own appearance grade and reasoning.
         heights = entry.get('heights', {})
         listed = entry.get('sources')
         entry_sources = {source.get('id') for source in listed if isinstance(source, dict)} if isinstance(listed, list) else set()
         if not isinstance(heights, dict) or not all(
-                isinstance(value, dict) and set(value) == {'metres', 'grade', 'note', 'sources'} and
+                isinstance(value, dict) and set(value) - {'appearance', 'rule'} == {'metres', 'grade', 'note', 'sources'} and
+                ('rule' not in value or value['rule'] == 'storey-rule' and value['grade'] == 'D') and
+                ('appearance' not in value or isinstance(value['appearance'], dict) and
+                 set(value['appearance']) == {'grade', 'note'} and value['appearance']['grade'] in GRADES and
+                 isinstance(value['appearance']['note'], dict) and text(value['appearance']['note'].get('en')) and
+                 text(value['appearance']['note'].get('it'))) and
                 isinstance(value['metres'], (int, float)) and not isinstance(value['metres'], bool) and
                 math.isfinite(value['metres']) and value['metres'] > 0 and value['grade'] in GRADES and
                 isinstance(value['note'], dict) and text(value['note'].get('en')) and text(value['note'].get('it')) and
@@ -223,7 +229,7 @@ def validate(data, area, scope):
                 all(isinstance(item, str) for item in value['sources']) and set(value['sources']) <= entry_sources
                 for value in heights.values()):
             problems.append(f'{where}: heights must map building IDs to finite metres, a grade, a bilingual note and the '
-                            f'entry sources that give them')
+                            f'entry sources that give them, with an optional appearance grade and bilingual note')
         elif unknown := sorted(set(heights) - scope['stock']):
             problems.append(f'{where}: heights names IDs outside the {area} stock: {", ".join(unknown[:5])}')
         surfaces = entry.get('surfaces', [])
@@ -395,6 +401,10 @@ HEIGHT_NOTES = {
     'lagoon-type-median': (
         'No measurement or tag gives this building a height, and its island area has too few LiDAR measurements of its type, so it takes the median LiDAR eaves of its type across the islands, graded D.',
         'Nessuna misura o attributo dà un’altezza a questo edificio e la sua area ha troppo poche misure LiDAR del suo tipo, perciò riceve la mediana delle gronde LiDAR del tipo in tutte le isole, con grado D.'),
+    # A named building whose height a dated or printed source gives (scripts/island-stock.py, HEIGHTS), with its own note.
+    'dated-height': (
+        'The island stock gives this building a height of its own, graded {grade}, from the sources cited, in place of the 2008 LiDAR proxy, an OpenStreetMap tag or the storey rule. {note}',
+        'Lo stock delle isole dà a questo edificio un’altezza propria, con grado {grade}, dalle fonti citate, al posto dell’indicatore LiDAR del 2008, di un attributo OpenStreetMap o della regola dei piani. {note}'),
 }
 OUTLINE_NOTES = {
     'ctrn': (
@@ -412,14 +422,22 @@ OUTLINE_NOTES = {
 }
 ROOF_NOTE = ('The roof is generated from the outline and the façade from the building type that OpenStreetMap gives the outline, or from its size.',
              'Il tetto è generato dalla sagoma e la facciata dal tipo edilizio che OpenStreetMap attribuisce alla sagoma, o dalla sua dimensione.')
+# The appearance of a wall whose type comes from an outline tagged building=roof (scripts/island-stock.py, open_roof).
+OPEN_ROOF_NOTE = (' That outline is tagged as a roof on open sides (building=roof), such as a waterbus-stop shelter, but the island stock draws every outline with closed walls, so the façade is a placeholder, graded D.',
+                  ' Quella sagoma è indicata come copertura su lati aperti (building=roof), per esempio la pensilina di un imbarcadero, ma lo stock delle isole disegna ogni sagoma con muri chiusi, perciò la facciata è un segnaposto, con grado D.')
 
+MODEL_REMNANT_NOTE = (' That outline is the church that a detailed site’s model draws, so the part left beside the model’s plan, such as a portico or an annex, takes no type from it: its closed walls are a placeholder, graded D.',
+                      ' Quella sagoma è la chiesa che il modello di un sito di dettaglio disegna, perciò la parte rimasta accanto alla pianta del modello, come un portico o un annesso, non ne prende il tipo: i suoi muri chiusi sono un segnaposto, con grado D.')
 
-def today_record(evidence, props):
+def today_record(evidence, props, prefix):
     """The evidence key of a Today island wall: the height reasoning, with the outline reasoning per attribute."""
     method = props['method']
     en, it = HEIGHT_NOTES[method]
-    values = dict(cells=props.get('lidarCells', 0), storey=f'{LEVEL_HEIGHT:g}', storeys=round(props['height'] / STOREY))
-    note = {'en': en.format(**values), 'it': it.format(**{**values, 'storey': values['storey'].replace('.', ',')})}
+    values = dict(cells=props.get('lidarCells', 0), storey=f'{LEVEL_HEIGHT:g}', storeys=round(props['height'] / STOREY),
+                  grade=props['grades']['height'])
+    own = props.get('heightNote', {})
+    note = {'en': en.format(**values, note=own.get('en')),
+            'it': it.format(**{**values, 'storey': values['storey'].replace('.', ',')}, note=own.get('it'))}
     if props['source'] == 'ctrn':
         state = 'matched' if 'osm' in props else 'alone'
         outline = {language: OUTLINE_NOTES['ctrn'][i].format(updated=props.get('updated') or '2010') + OUTLINE_NOTES[state][i]
@@ -428,20 +446,32 @@ def today_record(evidence, props):
     else:
         outline = {'en': OUTLINE_NOTES['osm'][0], 'it': OUTLINE_NOTES['osm'][1]}
         footprint_sources = ['osm-islands-2026-12-11']
-    height_sources = {'lidar-2008': ['mase-lidar-2008'], 'island-type-median': ['mase-lidar-2008'],
-                      'lagoon-type-median': ['mase-lidar-2008'], 'storey-rule': ['trincanato-venezia-minore-1948'],
-                      'osm-height': ['osm-islands-2026-12-11'], 'osm-levels': ['osm-islands-2026-12-11']}[method]
     for identifier, (title, url) in SOURCES.items():
         evidence.cite(identifier, title, url)
+    if method == 'dated-height':
+        for source in props['heightSources']:
+            evidence.cite(source['id'], source['title'], source['url'])
+        height_sources = [source['id'] for source in props['heightSources']]
+    else:
+        height_sources = {'lidar-2008': ['mase-lidar-2008'], 'island-type-median': ['mase-lidar-2008'],
+                          'lagoon-type-median': ['mase-lidar-2008'], 'storey-rule': ['trincanato-venezia-minore-1948'],
+                          'osm-height': ['osm-islands-2026-12-11'], 'osm-levels': ['osm-islands-2026-12-11']}[method]
     roof = {'en': ROOF_NOTE[0], 'it': ROOF_NOTE[1]}
+    appearance = {'en': ROOF_NOTE[0] + OPEN_ROOF_NOTE[0], 'it': ROOF_NOTE[1] + OPEN_ROOF_NOTE[1]} if props.get('openRoof') else roof
+    if props.get('modelRemnant'):
+        appearance = {'en': ROOF_NOTE[0] + MODEL_REMNANT_NOTE[0], 'it': ROOF_NOTE[1] + MODEL_REMNANT_NOTE[1]}
     sources = {attribute: footprint_sources for attribute in ('position', 'footprint', 'date')}
     sources.update(height=height_sources, roof=['osm-islands-2026-12-11'], appearance=['osm-islands-2026-12-11'])
-    return evidence.key('i', 'city-today', note, sources,
+    if 'apex' in props:
+        roof = appearance = props['heightNote']
+        sources.update(roof=height_sources, appearance=height_sources)
+    # The card is headed by the record's kind, so a named building with its own dated height is not called ordinary.
+    return evidence.key(prefix, 'island-height' if method == 'dated-height' else 'city-today', note, sources,
                         {attribute: outline for attribute in ('position', 'footprint', 'date')} |
-                        {'roof': roof, 'appearance': roof})
+                        {'roof': roof, 'appearance': appearance})
 
 
-def dated_record(evidence, entry, rule, own=None):
+def dated_record(evidence, entry, rule, own, prefix):
     """The evidence key of an island wall that an area's dated input places in an earlier edition. `own` is the wall's
     own height from the entry's `heights`, whose note and sources replace the height rule's."""
     for source in entry['sources']:
@@ -450,7 +480,14 @@ def dated_record(evidence, entry, rule, own=None):
     if own is not None:
         # The card is headed by the record's kind, so a wall with its own dated height is not called a storey-rule house.
         sources = {attribute: ids for attribute in ATTRIBUTES} | {'height': own['sources']}
-        return evidence.key('i', 'island-height', entry['note'], sources, {'height': own['note']})
+        notes = {'height': own['note']}
+        if 'appearance' in own:
+            sources, notes = sources | {'appearance': own['sources']}, notes | {'appearance': own['appearance']['note']}
+        # Some retained heights are estimates even when the dated source locates the footprint.
+        if own.get('rule') == 'storey-rule':
+            sources['height'] = [ROW_SOURCE]
+            return evidence.key(prefix, 'typology', entry['note'], sources, notes)
+        return evidence.key(prefix, 'island-height', entry['note'], sources, notes)
     if rule.get('rule', 'storey-rule') == 'storey-rule':
         cap = f' capped at {rule["storeyCap"]} storeys' if 'storeyCap' in rule else ''
         cap_it = f' con un massimo di {rule["storeyCap"]} piani' if 'storeyCap' in rule else ''
@@ -636,6 +673,8 @@ def stock(building, evidence, masks, inputs, record):
         entries = inputs[area]['editions']
         footprint = make_valid(project(shape(item['geometry'])))
         anchor = footprint.representative_point()
+        # Keep records of towers with a separate cap from renumbering the evidence keys of every later island wall.
+        prefix = 'u' if 'apex' in props else 'i'
         for edition in standing_slots(entries, props['id'], anchor):
             part = footprint.difference(masks[edition]) if masks[edition].intersects(footprint) else footprint
             # A detailed site's model draws its own building, so the island walls end where its plan begins.
@@ -645,9 +684,11 @@ def stock(building, evidence, masks, inputs, record):
             era = ERA[edition]
             if era == 'today':
                 grades = props['grades']
-                key = today_record(evidence, props)
+                key = today_record(evidence, props, prefix)
                 height = props['height']
                 changes = dict(height_source='period-city-today', height_method=props['method'])
+                if 'apex' in props:
+                    changes.update(flat_cap=True, taper_rise=props['apex'] - height)
                 record[area]['todayWalls'] += 1
             else:
                 entry = entries[era]
@@ -658,7 +699,9 @@ def stock(building, evidence, masks, inputs, record):
                 own = entry.get('heights', {}).get(props['id'])
                 if own is not None:
                     height, grades = own['metres'], dict(grades, height=own['grade'])
-                key = dated_record(evidence, entry, rule, own)
+                    if 'appearance' in own:
+                        grades['appearance'] = own['appearance']['grade']
+                key = dated_record(evidence, entry, rule, own, prefix)
                 changes = dict(height_source='period-city-typology', height_method='island-dated-input')
                 record[area]['datedWalls'][era] = record[area]['datedWalls'].get(era, 0) + 1
             for polygon in getattr(part, 'geoms', [part]):

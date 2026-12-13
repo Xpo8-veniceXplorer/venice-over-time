@@ -3,8 +3,9 @@
 The pinned OpenFreeMap z14 layer that the city bake reads merges terraced houses into block multipolygons, and on
 Burano it holds 228 such parts for 1,060 house numbers. The island stock therefore takes its footprints from the
 Regione Veneto building layer (CTRN, 2010 update), a measured survey, and adds the OpenStreetMap outlines that the
-survey misses. Heights come from the 2008 MASE LiDAR where a cell covers the building, then from OpenStreetMap height
-and storey tags, then from typology rules graded D. Run with --fetch to refresh the two footprint sources into .cache/.
+survey misses. A building with a dated or printed height takes it first (HEIGHTS). Other heights come from the 2008 MASE
+LiDAR where a cell covers the building, then from OpenStreetMap height and storey tags, then from typology rules graded D.
+Run with --fetch to refresh the two footprint sources into .cache/.
 
     uv run --python 3.13 --with 'shapely==2.2.0' --with rasterio python scripts/island-stock.py --fetch --lidar DIR
 """
@@ -53,6 +54,52 @@ PUBLIC = {'hotel', 'commercial', 'retail', 'school', 'university', 'college', 'k
 # Façade types of src/facade-types.js.
 FACADES = {'tower': 'none', 'church': 'none', 'small': 'pavilion', 'industrial': 'industrial', 'public': 'institutional',
            'house': 'casa'}
+# The sources of the heights below, with the titles and links of the Lido's dated input (research/data/islands/lido.json).
+HEIGHT_SOURCES = {
+    'levi-1890-murano': ('Levi, I campanili di Venezia (1890), §151, pp. 95–96, tav. VII O', 'https://archive.org/details/icampanilidivene00levi'),
+    'levi-1890': ('Levi, I campanili di Venezia (1890), §§100–101, pp. 72–73', 'https://archive.org/details/icampanilidivene00levi'),
+    'nicoletto-2024': ('Nicoletto, L’albergo tra Ottocento e Novecento (Ca’ Foscari, 2024)',
+                       'https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf'),
+    'baedeker-1913-hotels': ('Baedeker, Northern Italy (1913), p. 341', 'https://archive.org/details/northernitalyi00karl/page/341/mode/1up'),
+    'osm-islands-2026-12-11': ('OpenStreetMap building outlines, 11 December 2026', 'https://www.openstreetmap.org/copyright'),
+}
+# Survey outlines on which no roofed building stands Today, by stock ID, with the evidence. The 2010 survey records them,
+# but the orthophotos show open ground or trees there, so the build draws no wall (research/notes/city/islands-bake.md).
+ABSENT = {
+    'island-ctrn-b8d364fe-5910-45b4-b2e5-1f34d7c00a7c': 'The Ottagono Alberoni rampart: tree canopy on the orthophoto of '
+    '1994, a roofless pale band running past the outline on those of 2000 and 2006, no clear roof on that of 2012 and bare '
+    'ground on that of 2024 (minor-islands-1997-independent.json).',
+}
+# Survey footprints that took their type from the outline of a church a detailed site's model draws, by stock ID, with
+# what is left of them. The model draws the church, so the part beside its plan is another building, such as a portico or
+# an annex, and takes no type from that outline: appearance D (research/notes/city/islands-bake.md).
+MODEL_REMNANTS = {
+    'island-ctrn-e55fecc1-d72b-4b70-b856-4efb5776c127': 'Torcello cathedral: its portico and annexes, beside the cathedral '
+    'and Santa Fosca models (burano-torcello-today-independent.json).',
+    'island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec': 'Santi Maria e Donato, Murano: the part of a footprint typed by the '
+    'church outline that is left beside the church model.',
+}
+# Buildings whose height a dated or printed source gives, or lets be reasoned by type, by stock ID: the height the Lido's
+# dated input gives each from 1913 or c. 1729 to 1997, in place of a LiDAR proxy that reads a low part, a storey count
+# that conflicts with a dated description, or the storey rule (research/notes/city/islands-bake.md). It comes before
+# every measured or typological height, and the wall carries its grade, note and sources.
+HEIGHTS = {
+    'island-ctrn-b9479446-ec5f-45cc-94c5-f9c72fff1f30': dict(metres=32, apex=46, grade='C', sources=['levi-1890-murano'], note=dict(
+        en='Levi (1890, §151) gives the bell tower of San Pietro Martire on Murano an overall height of about 46 m. In plate VII O the square belfry ends about seven tenths of the way up. The model ends the shaft at roughly 32 m and tapers the remaining 14 m to suggest the smaller upper stage and curved cap. The proportions and their survival today are inferred.',
+        it='Levi (1890, §151) indica per il campanile di San Pietro Martire a Murano un’altezza complessiva di circa 46 m. Nella tavola VII O la cella quadrata termina a circa sette decimi dell’altezza. Il modello ferma la canna a circa 32 m e rastrema gli ultimi 14 m per suggerire il corpo superiore più stretto e la copertura curva. Le proporzioni e la loro permanenza fino a oggi sono dedotte.')),
+    'island-ctrn-c44d9675-c3ae-474c-b8fb-2f3f8648a818': dict(metres=18.6, grade='C', sources=['baedeker-1913-hotels', 'nicoletto-2024'], note=dict(
+        en='The Excelsior Palace, built in 1907–1908 to Giovanni Sardi’s design. No source read counts its storeys, so its height is reasoned by type, as in 1913 and 1997: five storeys at the city’s calibrated 3.71 m, like the Hungaria of 1907 and the wings of the Des Bains. The survey outline joins the hotel’s guest range and its lower public rooms, so one height stands for both, and the view-tower is not drawn. The 2008 LiDAR eaves proxy, 6.54 m, reads a courtyard or a low part of the outline.',
+        it='L’Excelsior Palace, costruito nel 1907–1908 su progetto di Giovanni Sardi. Nessuna fonte letta ne conta i piani, perciò l’altezza è dedotta dal tipo, come nel 1913 e nel 1997: cinque piani da 3,71 m, l’altezza di piano tarata per la città, come l’Hungaria del 1907 e le ali del Des Bains. La sagoma di rilievo unisce il corpo delle camere e le sale comuni più basse, perciò una sola altezza vale per entrambi, e la torre panoramica non è disegnata. L’indicatore LiDAR di gronda del 2008, 6,54 m, legge una corte o una parte bassa della sagoma.')),
+    'island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345': dict(metres=18.6, grade='C', sources=['nicoletto-2024', 'osm-islands-2026-12-11'], note=dict(
+        en='Giovanni Sicher gave the Grand Hotel des Bains its present form in 1924–1926 after the damage of 1916, and Nicoletto describes that form as a central block of six storeys with wings of five. The wings’ five storeys at the city’s calibrated 3.71 m give 18.6 m, as in 1997; the 2008 LiDAR eaves proxy, 6.91 m, reads a low part of the outline. OpenStreetMap tags the outline as a ruin (building=ruins) and gives no height, and no source read records a loss of height since 1997, so the 18.6 m of 1997 stands.',
+        it='Giovanni Sicher diede al Grand Hotel des Bains la forma attuale nel 1924–1926 dopo i danni del 1916, e Nicoletto descrive quella forma come un corpo centrale di sei piani con ali di cinque. I cinque piani delle ali da 3,71 m, l’altezza di piano tarata per la città, danno 18,6 m, come nel 1997; l’indicatore LiDAR di gronda del 2008, 6,91 m, legge una parte bassa della sagoma. OpenStreetMap indica la sagoma come rudere (building=ruins) senza un’altezza, e nessuna fonte letta registra una perdita di altezza dal 1997, perciò restano i 18,6 m del 1997.')),
+    'island-ctrn-8d90cdac-66cf-41e8-9529-b75a78ca3f83': dict(metres=20, grade='C', sources=['nicoletto-2024', 'osm-islands-2026-12-11'], note=dict(
+        en='The Ausonia & Hungaria, opened in 1907. The Gazzettino of 19 March 1906, reported by Nicoletto, describes 130 rooms on five floors, and the Comune objected to the hotel’s height of about 20 m; no source read records a change since, so that height stands, as in 1913 and 1997. OpenStreetMap counts four storeys today, 14.84 m at 3.71 m, an alternative reading that conflicts with the five floors of 1906; the dated description is preferred.',
+        it='L’Ausonia & Hungaria, aperto nel 1907. Il Gazzettino del 19 marzo 1906, riportato da Nicoletto, descrive 130 camere su cinque piani, e il Comune si oppose all’altezza dell’albergo, circa 20 m; nessuna fonte letta registra un cambiamento successivo, perciò quell’altezza resta, come nel 1913 e nel 1997. OpenStreetMap conta oggi quattro piani, 14,84 m a 3,71 m, una lettura alternativa in contrasto con i cinque piani del 1906; si preferisce la descrizione datata.')),
+    'island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f': dict(metres=19, grade='C', sources=['levi-1890'], note=dict(
+        en='Levi (1890, p. 72) gives Malamocco’s bell tower a height of 19 m and dates it to the seventeenth century, built to replace an older one and thought to be by Tirali. No source read records a change since, so it stands Today at that printed height, as in every edition from c. 1729 to 1997.',
+        it='Levi (1890, p. 72) dà al campanile di Malamocco un’altezza di 19 m e lo data al Seicento, eretto in sostituzione di uno più antico e creduto di Tirali. Nessuna fonte letta registra un cambiamento successivo, perciò oggi sorge con quell’altezza stampata, come in ogni edizione dal 1729 circa al 1997.')),
+}
 
 
 def request_json(url, data=None):
@@ -241,12 +288,27 @@ def lidar_eaves(geometry, cells):
     return dict(height=round(float(np.percentile(heights, 20)), 2), cells=len(heights), lidarCells=names)
 
 
-def kind_of(row):
+def typing_tags(row):
+    """The tags of the OpenStreetMap outline that types the footprint: its matching outline's where they give a type,
+    else its containing outline's."""
     tags = (row['match'] or {}).get('tags', {}) if row['iou'] is None or (row['iou'] or 0) >= MATCH else {}
-    kind = osm_class(tags) or osm_class((row['container'] or {}).get('tags', {}))
-    if kind:
-        return kind
-    return 'small' if row['geometry'].area <= 30 else 'house'
+    return tags if osm_class(tags) else (row['container'] or {}).get('tags', {})
+
+
+def mapped_kind(row):
+    """The type that OpenStreetMap gives the footprint through its matching or containing outline, or None."""
+    return osm_class(typing_tags(row))
+
+
+def open_roof(row):
+    """Whether the outline that types the footprint is a roof on open sides (building=roof), such as a waterbus-stop
+    shelter. The stock draws it with closed walls, which contradict that type."""
+    tags = typing_tags(row)
+    return 'roof' in (tags.get('building'), tags.get('building:part'))
+
+
+def kind_of(row):
+    return mapped_kind(row) or ('small' if row['geometry'].area <= 30 else 'house')
 
 
 def storey_rule(area):
@@ -255,6 +317,7 @@ def storey_rule(area):
 
 def build(areas, osm, ctrn, cells):
     stock, survey, mapped = footprints(areas, osm, ctrn)
+    stock = [row for row in stock if base_id(row) not in ABSENT]
     # The taller outline wins an overlap, as in the city bake, so heights come first.
     for row in stock:
         row['kind'] = kind_of(row)
@@ -264,7 +327,10 @@ def build(areas, osm, ctrn, cells):
         levels = tagged(tags.get('building:levels'), 1, 30)
         # A proxy under LIDAR_FLOOR of the tagged storeys reads a courtyard or a low roof part, as on the large hotels.
         storeys = levels * LEVEL_HEIGHT if levels else None
-        if lidar and lidar['height'] >= 2 and not (storeys and lidar['height'] < LIDAR_FLOOR * storeys):
+        dated = HEIGHTS.get(base_id(row))
+        if dated:
+            row.update(height=dated['metres'], method='dated-height', dated=dated)
+        elif lidar and lidar['height'] >= 2 and not (storeys and lidar['height'] < LIDAR_FLOOR * storeys):
             row.update(height=lidar['height'], method='lidar-2008', lidar=lidar)
         elif height_tag:
             row.update(height=round(height_tag, 2), method='osm-height')
@@ -316,9 +382,16 @@ def base_id(row):
 def grades(row):
     """Per-attribute grades of a Today island building (research/notes/city/islands-bake.md#grades). They follow the
     city's own Today outlines: a mapped or surveyed outline is footprint B, its position and its presence Today C. Neither
-    the 2010 survey nor the extract date of an OpenStreetMap outline says when the building was last seen."""
-    height = 'C' if row['method'] in ('lidar-2008', 'osm-height', 'osm-levels', 'island-type-median') else 'D'
-    appearance = 'C' if row['container'] or (row['match'] and row['source'] == 'osm') else 'D'
+    the 2010 survey nor the extract date of an OpenStreetMap outline says when the building was last seen. Appearance is C
+    where OpenStreetMap types the building and D where the type comes from the footprint's size, as an outline tagged only
+    building=yes does, where the type is a roof on open sides, which the closed walls contradict, or where a site model
+    draws the church whose outline gave the type. A dated height
+    takes its own grade."""
+    if row['method'] == 'dated-height':
+        height = row['dated']['grade']
+    else:
+        height = 'C' if row['method'] in ('lidar-2008', 'osm-height', 'osm-levels', 'island-type-median') else 'D'
+    appearance = 'C' if mapped_kind(row) and not open_roof(row) and base_id(row) not in MODEL_REMNANTS else 'D'
     return dict(position='C', footprint='B', height=height, roof='C', appearance=appearance, date='C')
 
 
@@ -334,6 +407,15 @@ def feature(row, part, identifier):
         properties.update(osm=row['match']['ref'], osmVersion=row['match']['version'])
     if row['method'] == 'lidar-2008':
         properties.update(lidarCells=row['lidar']['cells'], lidarTiles=row['lidar']['lidarCells'])
+    if row['method'] == 'dated-height':
+        if 'apex' in row['dated']:
+            properties['apex'] = row['dated']['apex']
+        properties.update(heightNote=row['dated']['note'], heightSources=[
+            dict(id=source, title=HEIGHT_SOURCES[source][0], url=HEIGHT_SOURCES[source][1]) for source in row['dated']['sources']])
+    if open_roof(row):
+        properties['openRoof'] = True
+    if base_id(row) in MODEL_REMNANTS:
+        properties['modelRemnant'] = True
     return dict(type='Feature', properties=properties, geometry=mapping(geometry))
 
 

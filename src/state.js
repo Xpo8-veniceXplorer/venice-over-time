@@ -20,6 +20,8 @@ export const alternativeReading = (eraId, state) => (eraId === 'c540' ? state.ho
 // The conjectural houses of c. 700, c. 840, c. 1000, c. 1100 and c. 1120 are drawn unless a link switches them off.
 export const settlementEditions = ['c700', 'c840', 'c1000', 'c1100', 'c1120']
 export const hiddenSettlement = 'hidden'
+// The people at work are drawn in every 3D scene unless a link switches them off.
+export const hiddenPeople = 'hidden'
 
 const earlyPlaceIds = new Set(earlyPlaces.map(({ id }) => id))
 const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -31,6 +33,7 @@ export const defaultCamera = {
   bearing: -60,
 }
 export const homePlace = 'ponte-di-rialto'
+export const defaultSurveySplit = 52
 // Opening views look north-east up the Grand Canal to the Rialto. Before the first
 // crossing a wider frame follows the tidal channel past Rivoalto. From c. 1200 the
 // crossing sits on the lower third with the bend towards the Fondaco beyond it.
@@ -127,7 +130,7 @@ export function readState(search, eras, places) {
     ? ponteScuole.buildingId : requestedBuilding
   const trace = params.get('trace') || ''
   const requestedSplit = Number(params.get('split') || NaN)
-  const split = Number.isFinite(requestedSplit) ? requestedSplit : 52
+  const split = Number.isFinite(requestedSplit) ? requestedSplit : defaultSurveySplit
   const water = earlyOptions ? waterLevels.find((level) => level === params.get('water')) : undefined
   const reading = earlyOptions ? churchReadings.find((reading) => reading === params.get('reading')) : undefined
   return {
@@ -149,6 +152,7 @@ export function readState(search, eras, places) {
       ? torcelloHouseReading : '',
     settlement: settlementEditions.includes(comparing ? compareFrom : era.id) && params.get('settlement') === hiddenSettlement
       ? hiddenSettlement : '',
+    people: params.get('people') !== hiddenPeople,
     inspection,
     trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
     building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
@@ -200,6 +204,8 @@ export function stateURL(state, href) {
   if (settlementEditions.includes(comparing ? state.compareFrom : state.era) && state.settlement === hiddenSettlement)
     url.searchParams.set('settlement', hiddenSettlement)
   else url.searchParams.delete('settlement')
+  if (state.people === false) url.searchParams.set('people', hiddenPeople)
+  else url.searchParams.delete('people')
   const northernFrame = hasNorthernLagoonFrame(state.era, state.place, state.frame)
   if (northernFrame) url.searchParams.set('frame', northernLagoonFrame)
   else url.searchParams.delete('frame')

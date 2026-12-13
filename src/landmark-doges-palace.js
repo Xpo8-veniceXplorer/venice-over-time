@@ -228,8 +228,10 @@ function portaDellaCarta(g, steps) {
 }
 
 /** The Ponte dei Sospiri, an enclosed bridge from the canal wing to the New Prisons across the Rio di Palazzo. */
-function bridgeOfSighs(g, steps) {
-  const y = 24.5
+function bridgeOfSighs(g, steps, today) {
+  // OpenFreeMap 1388032252 is centred at (80.44, 41.71) in this frame. The squared ends
+  // reach into the two façades, which stand at x ≈ 76.1 and 85.4 m along the passage.
+  const y = today ? 41.7 : 24.5
   const west = 75.5
   const east = 85.5
   const span = east - west
@@ -268,6 +270,6 @@ export function dogesPalace(year, overview = false) {
   // In 1500 the canal wing was a building site after the 1483 fire. Its finished mass stands in, without the front.
   if (year > 1510) canalFront(g, overview)
   portaDellaCarta(g, steps)
-  if (year >= 1603) bridgeOfSighs(g, steps)
+  if (year >= 1603) bridgeOfSighs(g, steps, year === 2026)
   return g.finish(year >= 1603 ? 'Doge’s Palace with the Ponte dei Sospiri' : 'Doge’s Palace')
 }

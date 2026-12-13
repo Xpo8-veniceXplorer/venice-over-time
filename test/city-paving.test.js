@@ -15,6 +15,8 @@ import { earlyStyle } from '../src/early-style.js'
 import { cityPavingFor, cityPavingId, cityPavingImage, cityPavingLayerId } from '../src/city-paving.js'
 import { evidenceEditionIds, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { escape } from '../src/template.js'
+import { editionSlot } from '../src/evidence-editions.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { waterLevels } from '../src/state.js'
 
@@ -133,7 +135,7 @@ test('the shared paving stays inside the 1500, 1846 and Today outlines and clear
     assert.ok(!reference.geometry.coordinates.some(ring => ringsCross(interior, ring)), id)
     if (id === 'san-marco-piazza-1846') assert.ok(!covers(outside1846, reference.geometry))
   }
-  for (const era of pavingEras) assert.deepEqual(cityStyle(era).sources[cityPavingLayerId].data.geometry, geometry, era)
+  for (const era of pavingEras.filter(id => id !== 'today')) assert.deepEqual(cityStyle(era).sources[cityPavingLayerId].data.geometry, geometry, era)
   assert.ok(covers(square, geometry))
   assert.ok(!covers(outside1846, geometry))
   assert.ok([molo, basin, royalGardens].every(point => !covers(point, geometry)))
@@ -157,12 +159,43 @@ test('the shared paving stays inside the 1500, 1846 and Today outlines and clear
   }
 })
 
+test('Today has two patterned zones inside the modern square with a clear centre', () => {
+  const style = cityStyle('today')
+  const surface = style.sources[cityPavingLayerId].data.geometry
+  const outline = sanMarco.features.find(feature => feature.properties.id === 'san-marco-piazza-today').geometry
+  const ring = surface.coordinates[0]
+  assert.ok(ring.every(point => covers(point, outline)))
+  assert.ok(!outline.coordinates.some(boundary => ringsCross(ring, boundary)))
+  for (const point of ring) {
+    assert.equal(tileFeaturesAt('modern', 'water', 14, point).length, 0)
+    const today = editionSlot('today')
+    assert.ok(!tileFeaturesAt('city/tiles', 'buildings', 16, point).some(({ properties: p }) =>
+      p.tier === 'wall' && p.first <= today && today <= p.last))
+  }
+  const bandsId = cityPavingLayerId + '-bands'
+  const layer = style.layers.find(layer => layer.id === bandsId)
+  assert.equal(style.layers.indexOf(layer), style.layers.findIndex(layer => layer.id === patternId) + 1)
+  const lines = style.sources[layer.source].data.geometry.coordinates
+  assert.ok(lines.length > 4)
+  // The first two points are the north edge, the next two the south edge.
+  const side = ([x, y]) => (x - ring[0][0]) * (ring[1][1] - ring[0][1]) - (y - ring[0][1]) * (ring[1][0] - ring[0][0])
+  const centre = (side(ring[2]) + side(ring[3])) / 4
+  for (const line of lines) {
+    assert.ok(line.every(point => covers(point, surface)))
+    assert.ok(line.every(point => side(point) < centre) || line.every(point => side(point) > centre))
+  }
+  assert.ok(lines.some(line => side(line[0]) < centre) && lines.some(line => side(line[0]) > centre))
+  assert.ok(!cityStyle('today', { grade: 'appearance' }).sources[bandsId])
+  for (const era of evidenceEditionIds.filter(era => era !== 'today')) assert.ok(!cityStyle(era).sources[bandsId])
+})
+
 test('the existing feature inspector shows the selected material, appearance grade and sources in both languages', () => {
   for (const era of pavingEras) {
     const { id } = cityStyle(era).sources[cityPavingLayerId].data.properties
     const evidence = featureEvidence(era, id)
     assert.equal(evidence.attributes.appearance, cityPavingFor(era).appearance)
-    assert.ok(evidence.attributes.position.sourceIds.includes('1846'))
+    const positionSource = era === 'today' ? 'piazza-agea-2012' : '1846'
+    assert.ok(evidence.attributes.position.sourceIds.includes(positionSource))
     assert.equal(evidence.attributes.footprint.grade, 'C')
     assert.equal(evidence.attributes.roof.grade, 'N')
     for (const locale of ['en', 'it']) {
@@ -171,10 +204,11 @@ test('the existing feature inspector shows the selected material, appearance gra
       assert.match(card, material[locale])
       const grade = era === '1500' ? { en: /B · Depicted/, it: /B · Raffigurato/ } : { en: /C · Inferred/, it: /C · Inferito/ }
       assert.match(card, grade[locale])
-      assert.match(card, locale === 'en' ? /1846 tracing/ : /tracciato del 1846/)
-      assert.ok(card.includes(`href="${evidenceSources['1846'].url}"`))
+      if (era === 'today') assert.match(card, locale === 'en' ? /central strip/ : /fascia centrale/)
+      else assert.match(card, locale === 'en' ? /1846 tracing/ : /tracciato del 1846/)
+      assert.ok(card.includes(`href="${escape(evidenceSources[positionSource].url)}"`))
       for (const source of evidence.attributes.appearance.sourceIds) {
-        assert.ok(card.includes(`href="${evidenceSources[source].url}"`), source)
+        assert.ok(card.includes(`href="${escape(evidenceSources[source].url)}"`), source)
       }
     }
   }

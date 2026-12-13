@@ -190,6 +190,68 @@
         "it": "Classe di vascelli San Lorenzo Zustinian (Wikipedia in inglese)"
       },
       "url": "https://en.wikipedia.org/wiki/San_Lorenzo_Zustinian-class_ship_of_the_line"
+    },
+    "wright-1730": {
+      "title": {
+        "en": "Edward Wright, Some Observations Made in Travelling through France, Italy, &c. in the Years 1720, 1721 and 1722, vol. 1 (London, 1730), pp. 43–45 and 86",
+        "it": "Edward Wright, Some Observations Made in Travelling through France, Italy, &c. in the Years 1720, 1721 and 1722, vol. 1 (Londra, 1730), pp. 43–45 e 86"
+      },
+      "url": "https://archive.org/details/someobservations01wrig",
+      "date": "1720–22"
+    },
+    "keysler-1730": {
+      "title": {
+        "en": "Johann Georg Keysler, Travels through Germany, Bohemia, Hungary, Switzerland, Italy and Lorrain, 3rd ed., vol. 4 (London, 1760), letter dated Venice, May 1730, pp. 1–7",
+        "it": "Johann Georg Keysler, Travels through Germany, Bohemia, Hungary, Switzerland, Italy and Lorrain, 3ª ed., vol. 4 (Londra, 1760), lettera datata Venezia, maggio 1730, pp. 1–7"
+      },
+      "url": "https://archive.org/details/india.history.resource.71944",
+      "date": "1730"
+    },
+    "montesquieu-1728": {
+      "title": {
+        "en": "Montesquieu, Voyages, vol. 1 (Bordeaux, 1894), p. 78: from Venice to Padua, 14 September 1728",
+        "it": "Montesquieu, Voyages, vol. 1 (Bordeaux, 1894), p. 78: da Venezia a Padova, 14 settembre 1728"
+      },
+      "url": "https://archive.org/details/voyagesdemontesq01mont",
+      "date": "1728"
+    },
+    "debrosses-1739": {
+      "title": {
+        "en": "Charles de Brosses, L’Italie il y a cent ans, ou Lettres écrites d’Italie à quelques amis en 1739 et 1740, vol. 1 (Paris, 1836), pp. 105–109",
+        "it": "Charles de Brosses, L’Italie il y a cent ans, ou Lettres écrites d’Italie à quelques amis en 1739 et 1740, vol. 1 (Parigi, 1836), pp. 105–109"
+      },
+      "url": "https://archive.org/details/leprsidentdebro00brosgoog",
+      "date": "1739"
+    },
+    "itwiki-venetian-units": {
+      "title": {
+        "en": "Old units of measurement of the province of Venice (Italian Wikipedia)",
+        "it": "Antiche unità di misura della provincia di Venezia (Wikipedia in italiano)"
+      },
+      "url": "https://it.wikipedia.org/wiki/Antiche_unit%C3%A0_di_misura_della_provincia_di_Venezia"
+    },
+    "penzo-voga": {
+      "title": {
+        "en": "Gilberto Penzo, “Venetian rowing”, veniceboats.com",
+        "it": "Gilberto Penzo, «Voga alla veneta», veniceboats.com"
+      },
+      "url": "https://www.veniceboats.com/it-flotta-barche-voga.htm"
+    },
+    "murray-1852": {
+      "title": {
+        "en": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349",
+        "it": "Murray, Handbook for Travellers in Northern Italy, 1852, p. 349"
+      },
+      "url": "https://archive.org/details/handbookfortrav18firgoog",
+      "date": "1852"
+    },
+    "capelli-1990": {
+      "title": {
+        "en": "Capelli and others, “Energy cost and efficiency of sculling a Venetian gondola”, European Journal of Applied Physiology 60 (1990)",
+        "it": "Capelli e altri, «Energy cost and efficiency of sculling a Venetian gondola», European Journal of Applied Physiology 60 (1990)"
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2347317/",
+      "date": "1990"
     }
   },
   "types": {
@@ -210,10 +272,16 @@
         "freeboardM": 0.25,
         "bowRiseM": 0.75,
         "sternRiseM": 0.6,
+        "bowIron": { "heightM": 1.25 },
         "deckhouses": [
-          { "from": 0.36, "to": 0.6, "widthShare": 0.8, "heightM": 1.05, "colour": "#161413" }
+          { "from": 0.36, "to": 0.6, "widthShare": 0.8, "heightM": 1.45, "colour": "#161413" }
         ],
-        "colours": { "hull": "#1c1a18" }
+        "speedKmh": 6.5,
+        "crew": [
+          { "at": 0.12, "side": 0.15, "pose": "oar", "oarSide": -1 },
+          { "at": 0.68, "side": -0.15, "pose": "oar", "oarSide": 1 }
+        ],
+        "colours": { "hull": "#1c1a18", "crew": "#d8cfbc", "cap": "#a8352a", "sash": "#a8352a" }
       },
       "grades": {
         "footprint": {
@@ -227,18 +295,18 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Camuffo measures a hull depth of 60 ± 6 cm in Canaletto and takes the draught as three fifths of the depth, which leaves about 0.25 m above the water. The raised ends and the felze, about 1 m high, are scaled from Canaletto’s views.",
-            "it": "Camuffo misura in Canaletto un’altezza di scafo di 60 ± 6 cm e calcola il pescaggio in tre quinti dell’altezza: restano circa 0,25 m sopra l’acqua. Le estremità rialzate e il felze, alto circa 1 m, sono proporzionati sulle vedute di Canaletto."
+            "en": "Camuffo measures a hull depth of 60 ± 6 cm in Canaletto and takes the draught as three fifths of the depth, which leaves about 0.25 m above the water. Canaletto paints a covered gondola side on off the Riva; measured against its two gondoliers and its length, the felze stands about 1.2–1.3 m above the gunwale, its roof about 1.55–1.65 m above the water, and the ferro’s top stands about 2–2.1 m above the water, its teeth from about 0.65 to 1.5 m. Wright, in Venice in 1720–22, gives the iron plate as raised about five feet, about 1.5 m, close to the painted iron’s 1.4 m from its lowest tooth to its top. The felze is drawn 1.45 m above the floor, its roof 1.5 m above the water: too low to stand upright under, as Keysler found in 1730. The bow rises 0.75 m above the gunwale and the stern about 0.6 m. The ferro is drawn 1.25 m tall from its foot set into the stem, so that its top stands 2 m above the water and its teeth about 0.9–1.5 m; the painted iron reaches a little further down the stem.",
+            "it": "Camuffo misura in Canaletto un’altezza di scafo di 60 ± 6 cm e calcola il pescaggio in tre quinti dell’altezza: restano circa 0,25 m sopra l’acqua. Canaletto dipinge di fianco una gondola coperta davanti alla Riva; misurati rispetto ai suoi due gondolieri e alla sua lunghezza, il felze si alza di circa 1,2–1,3 m sopra il bordo, con il tetto a circa 1,55–1,65 m sull’acqua, e la cima del ferro sta a circa 2–2,1 m sull’acqua, con i denti da circa 0,65 a 1,5 m. Wright, a Venezia nel 1720–22, dice la piastra di ferro alta circa cinque piedi, circa 1,5 m, vicino agli 1,4 m del ferro dipinto dal dente più basso alla cima. Il felze è disegnato alto 1,45 m sopra il pagliolo, con il tetto a 1,5 m sull’acqua: troppo basso per starvi in piedi, come notò Keysler nel 1730. La prua si alza di 0,75 m sopra il bordo e la poppa di circa 0,6 m. Il ferro è disegnato alto 1,25 m dal piede incastrato nella prua, perciò la sua cima sta a 2 m sull’acqua e i suoi denti a circa 0,9–1,5 m; il ferro dipinto scende un po’ più in basso lungo la prua."
           },
-          "sourceIds": ["camuffo-2023", "canaletto-stonemason"]
+          "sourceIds": ["camuffo-2023", "canaletto-riva-khm", "wright-1730", "keysler-1730"]
         },
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Canaletto paints the hull and the felze black in The Stonemason’s Yard and on the Rio dei Mendicanti. Camuffo describes the 18th-century felze as a wooden frame covered in black wool, with side windows and curtains.",
-            "it": "Canaletto dipinge nero lo scafo e il felze nel Cantiere dei tagliapietra e nel Rio dei Mendicanti. Camuffo descrive il felze settecentesco come un telaio di legno rivestito di lana nera, con finestrini laterali e tendine."
+            "en": "Canaletto paints the hull and the felze black in The Stonemason’s Yard and on the Rio dei Mendicanti. Camuffo describes the 18th-century felze as a wooden frame covered in black wool, with side windows and curtains. The ferro is drawn light, with six broad teeth along its fore edge under a curved head, as Canaletto paints it off the Riva and on the Rio dei Mendicanti: Wright likens it to a swan’s neck with broad teeth and an axe’s head at the top, and de Brosses in 1739 to a crane’s neck with six broad iron teeth. The two gondoliers are drawn in light shirts with red caps and red sashes at the waist, as Canaletto paints the stern rower of a covered gondola off the Riva; the forward rower there wears the same red cap and sash with an ochre jacket and baggy breeches, which are not drawn. Wright notes that the gondoliers wear only caps over short hair.",
+            "it": "Canaletto dipinge nero lo scafo e il felze nel Cantiere dei tagliapietra e nel Rio dei Mendicanti. Camuffo descrive il felze settecentesco come un telaio di legno rivestito di lana nera, con finestrini laterali e tendine. Il ferro è disegnato chiaro, con sei larghi denti sul bordo anteriore sotto una testa ricurva, come Canaletto lo dipinge davanti alla Riva e nel rio dei Mendicanti: Wright lo paragona a un collo di cigno con larghi denti e una testa d’ascia in cima, e de Brosses nel 1739 a un collo di gru con sei larghi denti di ferro. I due gondolieri sono disegnati in camicia chiara, con berretto rosso e fascia rossa in vita, come Canaletto dipinge il vogatore di poppa di una gondola coperta davanti alla Riva; il vogatore di prua porta lo stesso berretto e la stessa fascia rossi con una giubba ocra e brache larghe, che non sono disegnate. Wright osserva che i gondolieri portano solo un berretto sui capelli corti."
           },
-          "sourceIds": ["canaletto-stonemason", "canaletto-mendicanti", "camuffo-2023"]
+          "sourceIds": ["canaletto-stonemason", "canaletto-mendicanti", "camuffo-2023", "canaletto-riva-khm", "wright-1730", "debrosses-1739"]
         },
         "date": {
           "grade": "B",
@@ -247,6 +315,14 @@
             "it": "Camuffo data questo tipo barocco dalle misure di Carli Rubbi del 1709 alle gondole di Tiepolo del 1765. Le vedute di Canaletto degli anni Venti lo mostrano."
           },
           "sourceIds": ["camuffo-2023", "canaletto-balbi"]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "Rowed by two gondoliers standing and facing the bow, one on the stern deck with his oar to starboard and one forward of the felze with his to port, as Canaletto paints a covered gondola off the Riva (c. 1724–30) and as Wright (1720–22) and de Brosses (1739) describe the gondola, one rower forward and one aft; Keysler (1730) too writes of its forward rower. Camuffo writes that the nobility went with the cabin and two rowers to show their rank, though one was enough, and Canaletto also paints covered gondolas rowed by one. No timing of a gondola of the 1720s was read. Drawn at 6.5 km/h, at the slow end of the 6.4–8 km/h of the 4–5 hours that Murray allows a gondola with two rowers for the 20 miles to Chioggia in 1852, about 32 km by the lagoon’s channels.",
+            "it": "Vogata da due gondolieri in piedi e rivolti verso la prua, uno sulla coperta di poppa con il remo a destra e uno a proravia del felze con il remo a sinistra, come Canaletto dipinge una gondola coperta davanti alla Riva (1724–30 circa) e come Wright (1720–22) e de Brosses (1739) descrivono la gondola, un rematore a prua e uno a poppa; anche Keysler (1730) parla del suo rematore di prua. Camuffo scrive che i nobili andavano con la cabina e due rematori per mostrare il proprio rango, benché ne bastasse uno, e Canaletto dipinge anche gondole coperte vogate da uno solo. Non si è letta alcuna misura dei tempi di una gondola degli anni Venti. Disegnata a 6,5 km/h, al limite lento dei 6,4–8 km/h delle 4–5 ore che la guida Murray calcola nel 1852 per una gondola con due rematori fino a Chioggia, 20 miglia, circa 32 km per i canali della laguna."
+          },
+          "sourceIds": ["canaletto-riva-khm", "wright-1730", "keysler-1730", "debrosses-1739", "camuffo-2023", "murray-1852", "penzo-voga"]
         }
       }
     },
@@ -267,7 +343,12 @@
         "freeboardM": 0.25,
         "bowRiseM": 0.75,
         "sternRiseM": 0.6,
-        "colours": { "hull": "#1c1a18" }
+        "bowIron": { "heightM": 1.25 },
+        "speedKmh": 5.5,
+        "crew": [
+          { "at": 0.12, "side": 0.15, "pose": "oar", "oarSide": -1 }
+        ],
+        "colours": { "hull": "#1c1a18", "crew": "#d8cfbc", "cap": "#a8352a" }
       },
       "grades": {
         "footprint": {
@@ -281,18 +362,18 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Camuffo measures a hull depth of 60 ± 6 cm in Canaletto and takes the draught as three fifths of the depth, which leaves about 0.25 m above the water. The raised ends are scaled from Canaletto’s views.",
-            "it": "Camuffo misura in Canaletto un’altezza di scafo di 60 ± 6 cm e calcola il pescaggio in tre quinti dell’altezza: restano circa 0,25 m sopra l’acqua. Le estremità rialzate sono proporzionate sulle vedute di Canaletto."
+            "en": "Camuffo measures a hull depth of 60 ± 6 cm in Canaletto and takes the draught as three fifths of the depth, which leaves about 0.25 m above the water. The bow rises 0.75 m above the gunwale and the stern about 0.6 m. The ferro is drawn as on the covered gondola, 1.25 m tall from its foot set into the stem, so that its top stands 2 m above the water and its teeth about 0.9–1.5 m: in Canaletto’s side view of a gondola off the Riva, measured against its gondoliers, its top stands about 2–2.1 m above the water and its teeth about 0.65–1.5 m, and Wright, in Venice in 1720–22, gives the iron plate as raised about five feet, about 1.5 m.",
+            "it": "Camuffo misura in Canaletto un’altezza di scafo di 60 ± 6 cm e calcola il pescaggio in tre quinti dell’altezza: restano circa 0,25 m sopra l’acqua. La prua si alza di 0,75 m sopra il bordo e la poppa di circa 0,6 m. Il ferro è disegnato come nella gondola coperta, alto 1,25 m dal piede incastrato nella prua, perciò la sua cima sta a 2 m sull’acqua e i suoi denti a circa 0,9–1,5 m: nella veduta di fianco di una gondola davanti alla Riva di Canaletto, misurata rispetto ai gondolieri, la sua cima sta a circa 2–2,1 m sull’acqua e i denti a circa 0,65–1,5 m, e Wright, a Venezia nel 1720–22, dice la piastra di ferro alta circa cinque piedi, circa 1,5 m."
           },
-          "sourceIds": ["camuffo-2023", "canaletto-balbi"]
+          "sourceIds": ["camuffo-2023", "canaletto-riva-khm", "wright-1730"]
         },
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Canaletto paints black gondolas without a felze beside those with one, on the Grand Canal and the Rio dei Mendicanti (1721–24).",
-            "it": "Canaletto dipinge gondole nere senza felze accanto a quelle che lo hanno, sul Canal Grande e sul rio dei Mendicanti (1721–24)."
+            "en": "Canaletto paints black gondolas without a felze beside those with one, on the Grand Canal and the Rio dei Mendicanti (1721–24). The ferro is drawn light, with six broad teeth under a curved head, as on the covered gondola. The gondolier is drawn in a white shirt and a red cap, without a sash, as Canaletto paints a gondolier rowing off the Riva; Wright notes that the gondoliers wear only caps over short hair. On the Grand Canal Canaletto also paints them in red or yellow jackets, which are not drawn.",
+            "it": "Canaletto dipinge gondole nere senza felze accanto a quelle che lo hanno, sul Canal Grande e sul rio dei Mendicanti (1721–24). Il ferro è disegnato chiaro, con sei larghi denti sotto una testa ricurva, come nella gondola coperta. Il gondoliere è disegnato in camicia bianca e berretto rosso, senza fascia, come Canaletto dipinge un gondoliere che voga davanti alla Riva; Wright osserva che i gondolieri portano solo un berretto sui capelli corti. Sul Canal Grande Canaletto li dipinge anche in giubba rossa o gialla, che non è disegnata."
           },
-          "sourceIds": ["canaletto-balbi", "canaletto-mendicanti"]
+          "sourceIds": ["canaletto-balbi", "canaletto-mendicanti", "canaletto-riva-khm", "debrosses-1739", "wright-1730"]
         },
         "date": {
           "grade": "B",
@@ -301,6 +382,14 @@
             "it": "Camuffo data questo tipo barocco dalle misure di Carli Rubbi del 1709 alle gondole di Tiepolo del 1765. Le vedute di Canaletto degli anni Venti lo mostrano."
           },
           "sourceIds": ["camuffo-2023", "canaletto-balbi"]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One gondolier, standing on the stern deck and facing the bow, rows with a single oar to starboard, as Canaletto paints the open gondolas under way on the Grand Canal (1721–24) and as Camuffo describes the rower on his little raised platform with his oar on the right; Wright writes in 1720–22 that the hackney gondolas have only one. Drawn at 5.5 km/h. Camuffo puts a gondola’s usual speed at a walking pace, and no timing of a gondola of the 1720s was read. Murray allows a gondola with two rowers 4–5 hours for the 20 miles to Chioggia in 1852, about 32 km by the lagoon’s channels, so about 6.4–8 km/h; Capelli and colleagues measured a gondola’s drag rising as the 2.2 power of its speed, so one rower’s half of the power gives about four fifths of that speed, 5.2–6.4 km/h.",
+            "it": "Un gondoliere, in piedi sulla coperta di poppa e rivolto verso la prua, voga con un solo remo a destra, come Canaletto dipinge le gondole scoperte in navigazione sul Canal Grande (1721–24) e come Camuffo descrive il vogatore sulla piccola pedana rialzata con il remo a destra; Wright scrive nel 1720–22 che le gondole a nolo ne hanno uno solo. Disegnata a 5,5 km/h. Camuffo pone la velocità consueta di una gondola al passo d’uomo, e non si è letta alcuna misura dei tempi di una gondola degli anni Venti. La guida Murray calcola nel 1852 4–5 ore per una gondola con due rematori fino a Chioggia, 20 miglia, circa 32 km per i canali della laguna, cioè circa 6,4–8 km/h; Capelli e colleghi hanno misurato una resistenza della gondola che cresce con la potenza 2,2 della velocità, perciò la metà della forza, quella di un solo rematore, dà circa quattro quinti di quella velocità, 5,2–6,4 km/h."
+          },
+          "sourceIds": ["canaletto-balbi", "camuffo-2023", "wright-1730", "murray-1852", "capelli-1990"]
         }
       }
     },
@@ -319,7 +408,11 @@
         "lengthM": 7.5,
         "beamM": 1.4,
         "freeboardM": 0.25,
-        "colours": { "hull": "#2e2925" }
+        "speedKmh": 5.5,
+        "crew": [
+          { "at": 0.07, "side": 0.15, "pose": "oar", "oarSide": -1 }
+        ],
+        "colours": { "hull": "#2e2925", "crew": "#5c4433", "cap": "#a8352a" }
       },
       "grades": {
         "footprint": {
@@ -341,8 +434,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Canaletto paints the small open boats on the Rio dei Mendicanti and at the Riva degli Schiavoni in dark pitched brown.",
-            "it": "Canaletto dipinge di un bruno scuro, di pece, le barchette aperte del rio dei Mendicanti e della Riva degli Schiavoni."
+            "en": "Canaletto paints the small open boats on the Rio dei Mendicanti and at the Riva degli Schiavoni in dark pitched brown. The boatman is drawn in a brown jacket and a red cap, without a sash, as Canaletto paints the man rowing a laden working boat off the Riva; his red breeches are not drawn.",
+            "it": "Canaletto dipinge di un bruno scuro, di pece, le barchette aperte del rio dei Mendicanti e della Riva degli Schiavoni. Il barcaiolo è disegnato in giubba bruna e berretto rosso, senza fascia, come Canaletto dipinge l’uomo che voga una barca da lavoro carica davanti alla Riva; le sue brache rosse non sono disegnate."
           },
           "sourceIds": ["canaletto-mendicanti", "canaletto-riva-khm"]
         },
@@ -353,6 +446,14 @@
             "it": "L’acquaforte della Dogana di Carlevarijs (1703) e le vedute di Canaletto degli anni Venti e Trenta mostrano barchette a remi aperte di questo tipo."
           },
           "sourceIds": ["carlevarijs-dogana", "canaletto-mendicanti", "canaletto-bucintoro-rc"]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "One rower standing on the stern deck, facing the bow, with his oar to starboard: the single-oared stroke that Penzo describes as the lagoon’s principal one, as Canaletto paints a laden working boat rowed by one man off the Riva (c. 1724–30). Drawn at 5.5 km/h, as the gondola with one rower: no speed of a small boat was read, and the lighter, shorter hull is taken to go as fast.",
+            "it": "Un vogatore in piedi sulla coperta di poppa, rivolto verso la prua, con il remo a destra: la voga a un solo remo che Penzo descrive come la principale della laguna, come Canaletto dipinge una barca da lavoro carica vogata da un solo uomo davanti alla Riva (1724–30 circa). Disegnata a 5,5 km/h, come la gondola con un rematore: non si è letta alcuna velocità di una barchetta, e si assume che lo scafo più leggero e corto vada altrettanto veloce."
+          },
+          "sourceIds": ["penzo-voga", "canaletto-riva-khm", "murray-1852", "capelli-1990"]
         }
       }
     },
@@ -377,7 +478,12 @@
         "masts": [
           { "at": 0.78, "heightM": 12, "rig": "lug", "yardM": 8 }
         ],
-        "colours": { "hull": "#2a241e", "rig": "#4a3a2a" }
+        "speedKmh": 3,
+        "crew": [
+          { "at": 0.05, "side": 0.2, "pose": "oar", "oarSide": -1 },
+          { "at": 0.86, "side": 0.3, "pose": "stand" }
+        ],
+        "colours": { "hull": "#2a241e", "rig": "#4a3a2a", "sail": "#cdbf9c", "crew": "#9a3a2a", "cap": "#c9a23a" }
       },
       "grades": {
         "footprint": {
@@ -399,8 +505,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Canaletto paints the barges below the Rialto with dark hulls, one mast with its sail furled, and cargoes of hay under matting.",
-            "it": "Canaletto dipinge i burchi sotto Rialto con lo scafo scuro, un albero con la vela serrata e carichi di fieno coperti di stuoie."
+            "en": "Canaletto paints the barges below the Rialto with dark hulls, one mast and cargoes of hay under matting; the one under way in the foreground has its pale buff sail, streaked with brown, hanging loose from its yard. The sail is drawn that colour, furled when the barge is moored or in the canals and set under way on open water. The two men aboard are drawn in red jackets and yellow caps, without sashes, as Canaletto paints the man rowing at its stern; the man forward wears a dark cap, which is not drawn.",
+            "it": "Canaletto dipinge i burchi sotto Rialto con lo scafo scuro, un albero e carichi di fieno coperti di stuoie; quello in navigazione in primo piano ha la vela color camoscio chiaro, striata di bruno, che pende sciolta dal pennone. La vela è disegnata di quel colore, serrata quando il burchio è ormeggiato o nei canali e alzata in navigazione sull’acqua aperta. I due uomini a bordo sono disegnati in giubba rossa e berretto giallo, senza fascia, come Canaletto dipinge l’uomo che voga a poppa; l’uomo a prua porta un berretto scuro, che non è disegnato."
           },
           "sourceIds": ["canaletto-balbi"]
         },
@@ -411,6 +517,14 @@
             "it": "La veduta del Canal Grande di Canaletto del 1721–24 li mostra, e Penzo pubblica un burchio a vela nel bacino di San Marco nel 1902."
           },
           "sourceIds": ["canaletto-balbi", "penzo-fluviali"]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "One man rows standing at the stern with his oar to starboard and one stands forward by the mast, as Canaletto paints a laden burchio under way in the foreground of his Grand Canal from Palazzo Balbi (1721–24). The stern oar also steers, as Penzo describes the single oar, and stays in the water under sail on open water. Drawn at 3 km/h, a slow walk for a laden barge of 20 m under one oar; no speed was read.",
+            "it": "Un uomo voga in piedi a poppa con il remo a destra e uno sta a prua presso l’albero, come Canaletto dipinge un burchio carico in navigazione in primo piano nel suo Canal Grande da palazzo Balbi (1721–24). Il remo di poppa fa anche da timone, come Penzo descrive il remo singolo, e resta in acqua anche a vela sull’acqua aperta. Disegnato a 3 km/h, un passo lento per una barca carica di 20 m mossa da un solo remo; non si è letta alcuna velocità."
+          },
+          "sourceIds": ["canaletto-balbi", "penzo-voga"]
         }
       }
     },
@@ -434,7 +548,18 @@
         "deckhouses": [
           { "from": 0.35, "to": 0.68, "widthShare": 0.8, "heightM": 1.4, "colour": "#d06a2c" }
         ],
-        "colours": { "hull": "#2a1d18" }
+        "speedKmh": 7,
+        "crew": [
+          { "at": 0.08, "side": 0.15, "pose": "oar", "oarSide": -1 },
+          { "at": 0.15, "side": -0.15, "pose": "oar", "oarSide": 1 },
+          { "at": 0.22, "side": 0.15, "pose": "oar", "oarSide": -1 },
+          { "at": 0.29, "side": -0.15, "pose": "oar", "oarSide": 1 },
+          { "at": 0.73, "side": 0.15, "pose": "oar", "oarSide": -1 },
+          { "at": 0.79, "side": -0.15, "pose": "oar", "oarSide": 1 },
+          { "at": 0.85, "side": 0.15, "pose": "oar", "oarSide": -1 },
+          { "at": 0.91, "side": -0.15, "pose": "oar", "oarSide": 1 }
+        ],
+        "colours": { "hull": "#2a1d18", "crew": "#c6a24e", "cap": "#a8352a", "sash": "#a8352a" }
       },
       "grades": {
         "footprint": {
@@ -448,18 +573,18 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The Savoy peota is 0.96 m deep, so about 0.5 m stands above the water with its crew aboard. The cabin, about 1.4 m high, is scaled from Canaletto’s view.",
-            "it": "La peota Savoia è alta 0,96 m: con l’equipaggio a bordo ne restano circa 0,5 m sopra l’acqua. La cabina, alta circa 1,4 m, è proporzionata sulla veduta di Canaletto."
+            "en": "The Savoy peota is 0.96 m deep, so about 0.5 m stands above the water with its crew aboard. The cabin is drawn 1.4 m above the floor, its roof about 1.55 m above the water, scaled from Canaletto’s view.",
+            "it": "La peota Savoia è alta 0,96 m: con l’equipaggio a bordo ne restano circa 0,5 m sopra l’acqua. La cabina è disegnata alta 1,4 m sopra il pagliolo, con il tetto a circa 1,55 m sull’acqua, proporzionata sulla veduta di Canaletto."
           },
           "sourceIds": ["penzo-parade", "canaletto-bucintoro-rc"]
         },
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Canaletto paints a peota beside the Bucintoro with a dark hull and an orange-red cloth over its cabin (c. 1733–34).",
-            "it": "Canaletto dipinge una peota accanto al Bucintoro con lo scafo scuro e un panno rosso aranciato sulla cabina (1733–34 circa)."
+            "en": "Canaletto paints a peota beside the Bucintoro with a dark hull and an orange-red cloth over its cabin (c. 1733–34). Penzo writes that a peota’s crew was dressed to match its hull and cabin, as richly as the owners’ rank allowed. The rowers are drawn as one of the two Canaletto paints standing beside the cabin: a yellow jacket, a red cap and a red sash. The other wears a white shirt, a dark waistcoat and a dark cap, which are not drawn.",
+            "it": "Canaletto dipinge una peota accanto al Bucintoro con lo scafo scuro e un panno rosso aranciato sulla cabina (1733–34 circa). Penzo scrive che l’equipaggio di una peota era vestito in tema con lo scafo e la cabina, con più o meno sfarzo secondo il ceto dei proprietari. I vogatori sono disegnati come uno dei due che Canaletto dipinge in piedi accanto alla cabina: giubba gialla, berretto rosso e fascia rossa. L’altro porta camicia bianca, panciotto scuro e berretto scuro, che non sono disegnati."
           },
-          "sourceIds": ["canaletto-bucintoro-rc"]
+          "sourceIds": ["canaletto-bucintoro-rc", "penzo-parade"]
         },
         "date": {
           "grade": "B",
@@ -468,6 +593,14 @@
             "it": "La regata di Carlevarijs del 1711 è affollata di peote, e la peota Savoia fu costruita nel 1730."
           },
           "sourceIds": ["carlevarijs-regatta", "penzo-parade"]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Rowed by eight, as the Savoy peota of 1730 was (Penzo), standing and facing the bow in the Venetian way, four aft of the cabin and four forward of it on alternate sides, as Penzo describes rowers on alternate sides and as Canaletto paints the peota’s rowers standing beside its cabin (c. 1733–34). Drawn at 7 km/h, a little faster than the gondola with two rowers: four times the rowers drive a hull of about three times its plan area, and with the drag rising as the 2.2 power of the speed (Capelli and colleagues) that gives about 7% more speed than the gondola’s 6.5 km/h. No speed of a peota was read.",
+            "it": "Vogata da otto, come la peota Savoia del 1730 (Penzo), in piedi e rivolti verso la prua alla veneta, quattro a poppavia della cabina e quattro a proravia, su lati alterni, come Penzo descrive i vogatori su lati alterni e come Canaletto dipinge i vogatori della peota in piedi accanto alla cabina (1733–34 circa). Disegnata a 7 km/h, poco più veloce della gondola a due rematori: quattro volte i rematori muovono uno scafo di circa tre volte la sua superficie in pianta, e con una resistenza che cresce con la potenza 2,2 della velocità (Capelli e colleghi) ciò dà circa il 7% di velocità in più dei 6,5 km/h della gondola. Non si è letta alcuna velocità di una peota."
+          },
+          "sourceIds": ["penzo-parade", "penzo-voga", "canaletto-bucintoro-rc", "capelli-1990", "murray-1852"]
         }
       }
     },
@@ -489,7 +622,12 @@
         "deckhouses": [
           { "from": 0.2, "to": 0.8, "widthShare": 0.85, "heightM": 1.8, "colour": "#5a3a2a" }
         ],
-        "colours": { "hull": "#2a2420" }
+        "speedKmh": 4,
+        "crew": [
+          { "at": 0.06, "side": 0.2, "pose": "oar", "oarSide": -1 },
+          { "at": 0.9, "side": -0.2, "pose": "oar", "oarSide": 1 }
+        ],
+        "colours": { "hull": "#2a2420", "crew": "#d8cfbc" }
       },
       "grades": {
         "footprint": {
@@ -503,16 +641,16 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "Sanfermo gives a side 1.12 m high, a draught of 0.29–0.8 m and a cabin 2.5 m high. The hull shows about 0.6 m and the cabin rises about 1.8 m above it.",
-            "it": "Sanfermo indica una fiancata alta 1,12 m, un pescaggio di 0,29–0,8 m e una cabina alta 2,5 m. Lo scafo emerge di circa 0,6 m e la cabina si alza di circa 1,8 m sopra di esso."
+            "en": "Sanfermo gives a side 1.12 m high, a draught of 0.29–0.8 m and a cabin 2.5 m high. The hull shows about 0.6 m, and the cabin is drawn 1.8 m above the floor, its roof about 2 m above the water.",
+            "it": "Sanfermo indica una fiancata alta 1,12 m, un pescaggio di 0,29–0,8 m e una cabina alta 2,5 m. Lo scafo emerge di circa 0,6 m, e la cabina è disegnata alta 1,8 m sopra il pagliolo, con il tetto a circa 2 m sull’acqua."
           },
           "sourceIds": ["penzo-fluviali"]
         },
         "appearance": {
           "grade": "D",
           "reason": {
-            "en": "No colour source of a burchiello was read. Goldoni (1760) calls it adorned with mirrors, carvings and paintings; the dark hull and brown cabin are placeholders.",
-            "it": "Non è stata letta alcuna fonte a colori del burchiello. Goldoni (1760) lo dice ornato di specchi, intagli e pitture; lo scafo scuro e la cabina bruna sono provvisori."
+            "en": "No colour source of a burchiello was read. Goldoni (1760) calls it adorned with mirrors, carvings and paintings; the dark hull and brown cabin are placeholders. Its two boatmen are drawn bareheaded in white shirts, as no source read shows their dress.",
+            "it": "Non è stata letta alcuna fonte a colori del burchiello. Goldoni (1760) lo dice ornato di specchi, intagli e pitture; lo scafo scuro e la cabina bruna sono provvisori. I suoi due barcaioli sono disegnati a capo scoperto e in camicia bianca, poiché nessuna fonte letta ne mostra l’abito."
           },
           "sourceIds": ["penzo-fluviali"]
         },
@@ -523,6 +661,14 @@
             "it": "Coronelli lo incise nel 1711 e Lovisa lo disegnò nel 1717; Goldoni ne scrisse nel 1760 e Sanfermo lo descrisse nel 1821 (tutti da Penzo)."
           },
           "sourceIds": ["penzo-fluviali"]
+        },
+        "motion": {
+          "grade": "C",
+          "reason": {
+            "en": "Two boatmen row it standing, one on the stern deck with his oar to starboard and one on the foredeck with his to port: Penzo writes that in the lagoon the burchiello was moved by the oars of its two boatmen, helped by tows and a small sail. The tow is not drawn: Wright (1720–22) saw it hauled from Fusina to Venice by another boat, the remulcio, with four or six rowers, and Keysler (1730) saw the large barques on the lagoon towed by a small boat and shoved along with long poles. Drawn at 4 km/h under its own two oars: they drive a hull of about four and a half times the plan area of the gondola with two rowers, and with the drag rising as the 2.2 power of the speed (Capelli and colleagues) that gives about 4 km/h against the gondola’s 6.5. The whole passage from Padua went faster, drawn by one horse down the Brenta and towed across the lagoon: 25 miles in eight hours for Montesquieu (1728) and Keysler (1730), and a mile every twenty minutes for Goldoni (1760). Keysler calls them Italian miles; they are taken here, like the others, as Venetian miles of a thousand paces of five feet, about 1.74 km, which gives 5.2–5.4 km/h.",
+            "it": "Due barcaioli lo vogano in piedi, uno sulla coperta di poppa con il remo a destra e uno sulla coperta di prua con il remo a sinistra: Penzo scrive che in laguna il burchiello era mosso dai remi dei due barcari, aiutati da rimorchi e da una piccola vela. Il rimorchio non è disegnato: Wright (1720–22) lo vide tirato da Fusina a Venezia da un’altra barca, il remulcio, con quattro o sei rematori, e Keysler (1730) vide le grandi barche in laguna rimorchiate da una barchetta e spinte con lunghe pertiche. Disegnato a 4 km/h con i suoi due soli remi: muovono uno scafo di circa quattro volte e mezzo la superficie in pianta della gondola a due rematori, e con una resistenza che cresce con la potenza 2,2 della velocità (Capelli e colleghi) ciò dà circa 4 km/h contro i 6,5 della gondola. L’intero viaggio da Padova era più veloce, trainato da un solo cavallo lungo il Brenta e rimorchiato attraverso la laguna: 25 miglia in otto ore per Montesquieu (1728) e Keysler (1730), e un miglio ogni venti minuti per Goldoni (1760). Keysler le dice miglia italiane; qui sono prese, come le altre, per miglia venete di mille passi da cinque piedi, circa 1,74 km, il che dà 5,2–5,4 km/h."
+          },
+          "sourceIds": ["penzo-fluviali", "wright-1730", "keysler-1730", "montesquieu-1728", "itwiki-venetian-units", "capelli-1990", "murray-1852"]
         }
       }
     },
@@ -545,7 +691,14 @@
           { "at": 0.55, "heightM": 16, "rig": "lateen", "yardM": 19 },
           { "at": 0.12, "heightM": 9, "rig": "lateen", "yardM": 9 }
         ],
-        "colours": { "hull": "#24211d", "rig": "#5b4630" }
+        "speedKmh": 6,
+        "crew": [
+          { "at": 0.03, "side": 0, "pose": "helm" },
+          { "at": 0.24, "side": -0.4, "pose": "sit" },
+          { "at": 0.4, "side": 0.4, "pose": "stand" },
+          { "at": 0.72, "side": -0.4, "pose": "stand" }
+        ],
+        "colours": { "hull": "#24211d", "rig": "#5b4630", "sail": "#d3c7a6", "crew": "#d8cfbc" }
       },
       "grades": {
         "footprint": {
@@ -567,8 +720,8 @@
         "appearance": {
           "grade": "B",
           "reason": {
-            "en": "Canaletto paints the lateen-rigged coasters at the Riva with black pitched hulls, brown spars and pale sails furled on their yards. That they are tartane is inferred.",
-            "it": "Canaletto dipinge i bastimenti a vela latina alla Riva con lo scafo nero di pece, l’alberatura bruna e le vele chiare serrate sui pennoni. Che siano tartane è dedotto."
+            "en": "Canaletto paints the lateen-rigged coasters at the Riva with black pitched hulls and brown spars, the two nearest with bare yards; pale buff sails hang from the yards of vessels further off, and a pale sail is set further along the Riva. The sails are drawn that colour, furled when the coaster is moored or at anchor and set under way on open water. The crew is drawn in white shirts, bareheaded: the men aboard the coasters are too small to read, and Canaletto paints the boatmen at the Riva in white shirts. That they are tartane is inferred.",
+            "it": "Canaletto dipinge i bastimenti a vela latina alla Riva con lo scafo nero di pece e l’alberatura bruna, i due più vicini con i pennoni nudi; vele color camoscio chiaro pendono dai pennoni dei bastimenti più lontani, e una vela chiara è alzata più avanti lungo la Riva. Le vele sono disegnate di quel colore, serrate quando il bastimento è ormeggiato o alla fonda e alzate in navigazione sull’acqua aperta. L’equipaggio è disegnato in camicia bianca, a capo scoperto: gli uomini a bordo dei bastimenti sono troppo piccoli per distinguerli, e Canaletto dipinge in camicia bianca i barcaioli della Riva. Che siano tartane è dedotto."
           },
           "sourceIds": ["canaletto-riva-khm"]
         },
@@ -579,6 +732,14 @@
             "it": "Veneziamuseo data il passaggio dei mercanti alle tartane alla fine della guerra, intorno al 1719. Canaletto (1724–30) e Ughi (1729) mostrano bastimenti a vela latina e a un albero nel bacino e nel canale della Giudecca."
           },
           "sourceIds": ["veneziamuseo-fregate", "canaletto-riva-khm", "ughi-giudecca-detail"]
+        },
+        "motion": {
+          "grade": "D",
+          "reason": {
+            "en": "Under sail on open water, with a helmsman at the tiller and three hands. No dated crew list was read, and Canaletto’s coasters at the Riva are moored, with a man or two aboard. Drawn at 6 km/h, about 3 knots in the light airs of the basin; no speed was read.",
+            "it": "Sotto vela sull’acqua aperta, con un timoniere alla barra e tre marinai. Non si è letto alcun ruolo d’equipaggio datato, e i bastimenti di Canaletto alla Riva sono ormeggiati, con uno o due uomini a bordo. Disegnata a 6 km/h, circa 3 nodi nelle brezze leggere del bacino; non si è letta alcuna velocità."
+          },
+          "sourceIds": ["canaletto-riva-khm", "penzo-carico"]
         }
       }
     },
@@ -620,8 +781,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The freeboard of 2.5 m and masts of 18–28 m are scaled from the three-masted ships Canaletto paints at anchor in the basin (1724–30).",
-            "it": "Il bordo libero di 2,5 m e gli alberi di 18–28 m sono proporzionati sulle navi a tre alberi che Canaletto dipinge alla fonda nel bacino (1724–30)."
+            "en": "The freeboard of 2.5 m and masts of 18–28 m are scaled from the three-masted ships Canaletto paints at anchor in the basin (1724–30). It is drawn with a bowsprit, as Canaletto paints the ship at anchor off the Riva, and a jib stowed along it.",
+            "it": "Il bordo libero di 2,5 m e gli alberi di 18–28 m sono proporzionati sulle navi a tre alberi che Canaletto dipinge alla fonda nel bacino (1724–30). È disegnata con il bompresso, come Canaletto dipinge la nave alla fonda davanti alla Riva, e un fiocco serrato lungo di esso."
           },
           "sourceIds": ["canaletto-riva-khm"]
         },
@@ -680,10 +841,10 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The class drew 5.73 m (Veneziamuseo). The freeboard of 4.5 m and masts up to 42 m are scaled; Veneziamuseo notes that Venetian masts were taller than French and English ones of the time.",
-            "it": "La classe pescava 5,73 m (Veneziamuseo). Il bordo libero di 4,5 m e gli alberi fino a 42 m sono stimati in proporzione; Veneziamuseo osserva che gli alberi veneziani erano più alti di quelli francesi e inglesi del tempo."
+            "en": "The class drew 5.73 m (Veneziamuseo). The freeboard of 4.5 m and masts up to 42 m are scaled; Veneziamuseo notes that Venetian masts were taller than French and English ones of the time. Like the merchant ship, it is drawn with a bowsprit and a jib stowed along it, as Canaletto paints the ship at anchor off the Riva.",
+            "it": "La classe pescava 5,73 m (Veneziamuseo). Il bordo libero di 4,5 m e gli alberi fino a 42 m sono stimati in proporzione; Veneziamuseo osserva che gli alberi veneziani erano più alti di quelli francesi e inglesi del tempo. Come la nave mercantile, è disegnata con il bompresso e un fiocco serrato lungo di esso, come Canaletto dipinge la nave alla fonda davanti alla Riva."
           },
-          "sourceIds": ["veneziamuseo-fregate", "canaletto-arsenale"]
+          "sourceIds": ["veneziamuseo-fregate", "canaletto-arsenale", "canaletto-riva-khm"]
         },
         "appearance": {
           "grade": "C",
@@ -854,8 +1015,8 @@
     },
     "grade": "C",
     "reason": {
-      "en": "Canaletto paints about 4 boats under way on 175 m of the Rio dei Mendicanti, 7 on a kilometre of the Grand Canal and 5–8 in each view of the basin. His views pick busy places, so the counts are scaled down: one in ten of the boats moored in the rios, 40 on the 6 km of canal and 60 on open water.",
-      "it": "Canaletto dipinge circa 4 barche in movimento su 175 m del rio dei Mendicanti, 7 su un chilometro di Canal Grande e 5–8 in ogni veduta del bacino. Le sue vedute scelgono luoghi animati, perciò i numeri sono ridotti: una barca su dieci di quelle ormeggiate nei rii, 40 sui 6 km di canale e 60 sull’acqua aperta."
+      "en": "Canaletto paints about 4 boats under way on 175 m of the Rio dei Mendicanti, 7 on a kilometre of the Grand Canal and 5–8 in each view of the basin. His views pick busy places, so the counts are scaled down: one in ten of the boats moored in the rios, 40 on the 6 km of canal and 60 on open water. Drawn moving, each boat needs a stretch of water to itself, wide enough for its hull and any oars as it comes and goes, and room to turn at each end: the rios hold only 29 of the 56 gondolas without felze and 31 of the 64 small rowing boats due, so 100 boats are drawn under way there rather than 160, every other type in full.",
+      "it": "Canaletto dipinge circa 4 barche in movimento su 175 m del rio dei Mendicanti, 7 su un chilometro di Canal Grande e 5–8 in ogni veduta del bacino. Le sue vedute scelgono luoghi animati, perciò i numeri sono ridotti: una barca su dieci di quelle ormeggiate nei rii, 40 sui 6 km di canale e 60 sull’acqua aperta. Disegnata in movimento, ogni barca ha bisogno di un tratto d’acqua tutto per sé, largo abbastanza per lo scafo ed eventuali remi mentre va e torna, e dello spazio per girare a ciascuna estremità: i rii accolgono solo 29 gondole senza felze su 56 e 31 barchette a remi su 64, perciò vi sono disegnate 100 barche in navigazione anziché 160, e ogni altro tipo per intero."
     },
     "sourceIds": ["canaletto-mendicanti", "canaletto-balbi", "canaletto-riva-khm", "canaletto-bacino-cardiff"]
   },

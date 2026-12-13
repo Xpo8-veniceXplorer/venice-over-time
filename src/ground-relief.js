@@ -3,8 +3,9 @@ import {
   MeshLambertMaterial, NotEqualStencilFunc, ReplaceStencilOp, ShapeUtils, Vector2,
 } from 'three'
 import { bridgeDeckZoom } from './city-ground.js'
-import { cityBounds, insideBounds, insideModel } from './lagoon-coverage.js'
+import { cityBounds, clipShore, insideBounds, insideModel } from './lagoon-coverage.js'
 import { shadowStep } from './key-light.js'
+import { todayBridgeForm } from './today-bridges.js'
 
 // Shadows lie just above the map's ground fills.
 const shadowLift = 0.03
@@ -193,9 +194,12 @@ export function attachQuayWalls(map, scene, origin, scale) {
   const active = (/** @type {number} */ zoom) => zoom >= 15.5
   /** @param {import('maplibre-gl').GeoJSONFeature[]} features @param {(line: number[][]) => void} draw */
   const eachShore = (features, draw) => {
+    // The shoreline tiles fill the model's bounding box, including stretches of marsh
+    // outside the individual islands. The flat context cannot hide a 3D quay there.
     for (const { geometry } of features) {
-      if (geometry.type === 'LineString') draw(geometry.coordinates)
-      if (geometry.type === 'MultiLineString') geometry.coordinates.forEach(draw)
+      const lines = geometry.type === 'LineString' ? [geometry.coordinates]
+        : geometry.type === 'MultiLineString' ? geometry.coordinates : []
+      for (const line of lines) for (const run of clipShore(line)) draw(run)
     }
   }
   const removeWalls = attachTiles(map, scene, origin, scale, {
@@ -331,14 +335,15 @@ function stoneSteps(length, rise) {
  * @param {number[]} positions
  * @param {number[]} colours
  * @param {'flat' | 'ramped' | 'arched'} [timber]
- * @param {{paths?: number[][][], shores?: number[][][], parapets?: string, iron?: boolean, stone?: boolean}} [options] `paths`: the map's footpaths
+ * @param {{paths?: number[][][], shores?: number[][][], parapets?: string, iron?: boolean, stone?: boolean, treArchi?: boolean}} [options] `paths`: the map's footpaths
  *   over bridges, and `shores`: the shore lines, with the water on their right, both as lines in metres.
  *   `parapets`: `walls` or `rails` along the sides of a rising deck, and none otherwise.
  *   `iron`: a stepped deck with its sides, arch and parapets in iron. With a flat or ramped `timber` profile, an iron or `stone`
  *   bridge lies as a smooth deck instead: an iron one with iron sides on posts, a stone one a slab without posts.
+ *   `treArchi`: two piers, a wider central opening and brick parapets with stone coping.
  * @returns {number} The length spanned.
  */
-export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [], parapets, iron = false, stone = false } = {}) {
+export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [], parapets, iron = false, stone = false, treArchi = false } = {}) {
   const rings = parts.map(ring => ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
     ? ring.slice(0, -1) : ring).filter(ring => ring.length >= 3)
   const points = rings.flat()
@@ -407,7 +412,19 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
       bank = undefined
     }
   }
-  const cuts = water.flatMap(([from, to]) => Array.from({ length: archSegments + 1 }, (_, k) => from + (to - from) * k / archSegments))
+  // The Ponte dei Tre Archi has a larger middle arch flanked by two smaller ones. The banks come
+  // from the shore tiles. The span proportions and pier widths between them are illustrative.
+  /** @type {number[][]} */
+  const piers = []
+  const openings = treArchi ? water.flatMap(([from, to]) => {
+    const side = (to - from) * 0.22
+    const pier = (to - from) * 0.07
+    const left = from + side
+    const right = to - side
+    piers.push([left, left + pier], [right - pier, right])
+    return [[from, left], [left + pier, right - pier], [right, to]]
+  }) : water
+  const cuts = openings.flatMap(([from, to]) => Array.from({ length: archSegments + 1 }, (_, k) => from + (to - from) * k / archSegments))
   const planks = Math.max(4, Math.round(length / bridgeTread))
   const slices = (smooth ? Array.from({ length: planks }, (_, i) => ({ from: length * i / planks, to: length * (i + 1) / planks, z: 0, colour: stone ? deckColour : timberDeckColour }))
     : stepped ? stoneSteps(length, rise) : [{ from: 0, to: length, z: flatDeck, colour: deckColour }])
@@ -429,7 +446,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     return z0 + (z1 - z0) * (s - s0) / (s1 - s0)
   }
   // A stone deck stands on arches and a timber one on posts.
-  const arches = smooth ? [] : water.map(([from, to]) => ({ from, to, crown: under((from + to) / 2) - crownDepth }))
+  const arches = smooth ? [] : openings.map(([from, to]) => ({ from, to, crown: under((from + to) / 2) - crownDepth }))
   /** The underside of an arch, half an ellipse from its springing on each shore. */
   const intrados = (arch, /** @type {number} */ s) => Math.min(under(s) - deckDepth,
     springing + (arch.crown - springing) * Math.sqrt(Math.max(0, 1 - (2 * (s - arch.from) / (arch.to - arch.from) - 1) ** 2)))
@@ -479,6 +496,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     }
     if (!stepped) return
     const arch = arches.find(({ from: bank, to: other }) => bank < (from + to) / 2 && (from + to) / 2 < other)
+    const pier = piers.find(([left, right]) => left < (from + to) / 2 && (from + to) / 2 < right)
     // The underside of the arch below the tread.
     for (const [a, b, c] of arch ? triangles : []) {
       for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], intrados(arch, along(piece[index])))
@@ -488,9 +506,11 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
       const a = piece[i]
       const b = piece[(i + 1) % piece.length]
       const on = (/** @type {number} */ cut) => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6
+      // Close each pier across the width of the deck below the springing of the adjoining arch.
+      if (pier && pier.some(on)) quad(a, b, -quayDepth, springing, brickColour)
       if (!on(from) && !on(to)) {
         if (!continues(ring, a, b)) {
-          side(a, b, z, arch)
+          side(a, b, z, arch, pier)
           parapet(ring, a, b, z, z, from, to)
         }
       // The riser to the next tread stands on the shared cut, and the first and last rise from the street.
@@ -503,10 +523,10 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
    * The side of a tread below an outer edge. Without a shore it is a fascia. Otherwise it is brick under a
    * stone string course, down to the street, or over the water down to the arch and its stone ring.
    */
-  function side(a, b, z, arch) {
+  function side(a, b, z, arch, pier) {
     if (!arches.length) return quad(a, b, z, Math.max(0, z - fasciaDepth), iron ? ironColour : fasciaColour)
     const [atA, atB] = [a, b].map(point => {
-      const bottom = arch ? intrados(arch, along(point)) : 0
+      const bottom = arch ? intrados(arch, along(point)) : pier ? -quayDepth : 0
       const top = Math.max(bottom, z - course)
       return [bottom, arch ? Math.min(top, bottom + archRing) : bottom, top, z]
     })
@@ -541,7 +561,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     const span = Math.hypot(b[0] - a[0], b[1] - a[1])
     if (!stepped || !span || !['walls', 'rails'].includes(parapets) || Math.abs(along(b) - along(a)) < span * Math.SQRT1_2) return
     const [ta, tb] = [a, b].map(point => (smooth ? surface(point) : under(along(point))) + parapetHeight)
-    const colour = iron ? ironColour : smooth && !stone ? timberFasciaColour : fasciaColour
+    const colour = treArchi ? brickColour : iron ? ironColour : smooth && !stone ? timberFasciaColour : fasciaColour
     if (parapets === 'rails') {
       wall(a, b, ta - railDepth, ta, tb - railDepth, tb, colour)
       // A post at every multiple of the spacing along the axis, so the parts of the deck share them.
@@ -562,8 +582,13 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     const normal = [(a[1] - b[1]) / span * parapetDepth, (b[0] - a[0]) / span * parapetDepth]
     const inward = inside([(a[0] + b[0] + normal[0] * 0.2) / 2, (a[1] + b[1] + normal[1] * 0.2) / 2], ring) ? 1 : -1
     const [ia, ib] = [a, b].map(([x, y]) => [x + inward * normal[0], y + inward * normal[1]])
-    wall(a, b, za, ta, zb, tb, colour)
-    wall(ia, ib, za, ta, zb, tb, colour)
+    const cap = treArchi ? 0.12 : 0
+    wall(a, b, za, ta - cap, zb, tb - cap, colour)
+    wall(ia, ib, za, ta - cap, zb, tb - cap, colour)
+    if (cap) {
+      wall(a, b, ta - cap, ta, tb - cap, tb, stepColour)
+      wall(ia, ib, ta - cap, ta, tb - cap, tb, stepColour)
+    }
     positions.push(a[0], a[1], ta, b[0], b[1], tb, ib[0], ib[1], tb, a[0], a[1], ta, ib[0], ib[1], tb, ia[0], ia[1], ta)
     for (let vertex = 0; vertex < 6; vertex++) colours.push(...stepColour)
   }
@@ -671,12 +696,10 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms,
         const nearby = (/** @type {{local: number[][], bounds: number[]}[]} */ found) => found
           .filter(({ bounds: [w, s, e, n] }) => w <= maxX + 0.5 && e >= minX - 0.5 && s <= maxY + 0.5 && n >= minY - 0.5)
           .map(({ local }) => local)
-        // Today's bridges have stone parapets. A 1500 bridge has the parapets the woodcut shows, or none where they are
-        // unclear, and a later one those its record gives.
         // A stone or iron bridge recorded flat or ramped lies as a smooth deck at that profile, like a timber one.
         bridgeDeck(local, positions, colours, form && ((form.material !== 'stone' && form.material !== 'iron') || form.profile !== 'arched') ? form.profile : undefined,
-          { paths: nearby(paths), shores: nearby(shores), parapets: form ? form.parapets : 'walls', iron: form?.material === 'iron',
-            stone: form?.material === 'stone' })
+          { paths: nearby(paths), shores: nearby(shores), ...(form ? { parapets: form.parapets, iron: form.material === 'iron',
+            stone: form.material === 'stone' } : todayBridgeForm(key)) })
       }
     },
   })

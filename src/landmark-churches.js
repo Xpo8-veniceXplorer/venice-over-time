@@ -47,7 +47,7 @@ function cross(g, x, y, z, height) {
   g.box(x, y, z + height * 0.64, height * 0.64, 0.2, 0.2, 'ink')
 }
 
-function saluteDrum1913(g, radius, base, height) {
+function saluteWindowedDrum(g, radius, base, height) {
   const halfBay = Math.PI / 16
   const halfBayWidth = radius * Math.sin(halfBay)
   const halfWidth = 1.2
@@ -96,7 +96,7 @@ export function salute(overview = false, depictedSurfaces = false, drumOpenings 
   g.round(0, 12, 1.9, 20.45, 20.45, 19.6, 'stone', 8, Math.PI / 8)
   g.round(0, 12, 21.5, 19.35, 18.3, 1.8, 'trim', 8, Math.PI / 8)
   const drumRadius = 13
-  if (drumOpenings) saluteDrum1913(g, drumRadius, 23.3, 9.25)
+  if (drumOpenings) saluteWindowedDrum(g, drumRadius, 23.3, 9.25)
   else g.round(0, 12, 23.3, drumRadius, drumRadius, 9.25, surfaceTone('stone', 'principal-drum-wall'), 32)
   g.round(0, 12, 32.55, 13.45, 13.45, 0.8)
   // Diedo, Tav. 214. From the outer springing to D is 71 Venetian feet.
@@ -120,7 +120,7 @@ export function salute(overview = false, depictedSurfaces = false, drumOpenings 
       g.beam([d0 * cos, 12 + d0 * sin, z0], [d1 * cos, 12 + d1 * sin, z1], 1.55, 1.55, 'trim')
     }
     finial(g, cos * 18.45, 12 + sin * 18.45, 22, 1.18)
-    // Keep the paired trim on the buttress piers beside the 1913 openings.
+    // Keep the paired trim on the buttress piers beside the drum openings.
     const trimOffset = drumOpenings ? 0.075 : 0.16
     for (const offset of [-trimOffset, trimOffset]) {
       const angle = theta + offset

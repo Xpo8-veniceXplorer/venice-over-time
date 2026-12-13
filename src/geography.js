@@ -170,6 +170,9 @@ export function mountMap(
     maxPitch: 60,
     renderWorldCopies: false,
     attributionControl: false,
+    // Labels appear at once. Their 0.3 s fade would keep the map drawing every frame while the boats move
+    // (src/boats.js), twice as often as the boats need.
+    fadeDuration: 0,
     dragRotate: true,
     pitchWithRotate: true,
     locale: locale === 'it' ? { 'Map.Title': 'Mappa di Venezia' } : {},
@@ -199,6 +202,8 @@ export function mountMap(
   }
   if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   else host.removeAttribute('aria-busy')
+  // aria-busy also covers camera motion. Only announce a new scene while its tiles and roofs load.
+  if (city) host.setAttribute('data-scene-loading', '')
   primary.on('movestart', () => {
     if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   })
@@ -278,7 +283,9 @@ export function mountMap(
       const features = primary.queryRenderedFeatures(event.point, { layers })
       const locator = features.find(feature => feature.layer.id === 'early-site-locator')
       if (locator) return onInspect('early-site', { id: locator.properties.id })
-      // A boat checks for a nearer roof itself, so it goes first: a roof behind it cannot take the click.
+      // A person or a boat checks for a nearer roof itself, so they go first: a roof behind cannot take the click.
+      const person = periodLayer?.pickPerson(event.point, primary.getCanvas(), features)
+      if (person) return onInspect('city-person', person)
       const boat = periodLayer?.pickBoat(event.point, primary.getCanvas(), features)
       if (boat) return onInspect('city-boat', boat)
       const roof = periodLayer?.pickFaceRecord(event.point, primary.getCanvas(), features)
@@ -365,7 +372,8 @@ export function mountMap(
   })
   primary.on('idle', () => {
     if (sceneLoading || roofsBusy || blocksBusy || todayBusy || primaryContextLost || !(city || current.mode === 'early')) return
-    host.setAttribute('aria-busy', 'false')
+    host.removeAttribute('data-scene-loading')
+    if (host.getAttribute('aria-busy') !== 'false') host.setAttribute('aria-busy', 'false')
     if (styleStarted !== undefined && !baseFailed) {
       const ms = Math.round(performance.now() - styleStarted)
       if (firstLoadMs === undefined) firstLoadMs = ms
@@ -624,6 +632,7 @@ export function mountMap(
     today.fire = (event, properties) =>
       /** @type {any} */ (event)?.type === 'moveend' && /** @type {any} */ (event).following ? today : fire(event, properties)
     todayBusy = true
+    host.setAttribute('data-scene-loading', '')
     host.setAttribute('aria-busy', 'true')
     today.getCanvas().tabIndex = -1
     overlay.setAttribute('aria-hidden', 'true')
@@ -781,6 +790,7 @@ export function mountMap(
           roofsBusy = false
           retireBlocks()
           styleStarted = performance.now()
+          if (city) host.setAttribute('data-scene-loading', '')
           baseFailed = false
           if (city || early) host.setAttribute('aria-busy', 'true')
           else host.removeAttribute('aria-busy')
@@ -887,6 +897,7 @@ export function mountMap(
       retireBlocks()
       primary.remove()
       host.replaceChildren()
+      host.removeAttribute('data-scene-loading')
       host.removeAttribute('aria-busy')
     },
   }

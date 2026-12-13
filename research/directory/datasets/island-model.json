@@ -123,8 +123,8 @@
    "it": "L’edificato insulare di oggi"
   },
   "summary": {
-   "en": "Every Today building of the five island areas: its footprint from the Regione Veneto building survey (IODL 2.0) or an OpenStreetMap outline (ODbL), its area, eaves height and how it was found (2008 LiDAR, OpenStreetMap tags, storey rule or type median), its façade type and its six grades. Written by scripts/island-stock.py.",
-   "it": "Ogni edificio di oggi delle cinque aree insulari: l’impronta dal rilievo degli edifici della Regione Veneto (IODL 2.0) o da una sagoma OpenStreetMap (ODbL), l’area, l’altezza di gronda e il modo in cui è stata ricavata (LiDAR del 2008, attributi OpenStreetMap, regola dei piani o mediana del tipo), il tipo di facciata e i sei gradi. Scritto da scripts/island-stock.py."
+   "en": "Every Today building of the five island areas: its footprint from the Regione Veneto building survey (IODL 2.0) or an OpenStreetMap outline (ODbL), its area, eaves height and how it was found (2008 LiDAR, OpenStreetMap tags, storey rule or type median, or for four named Lido buildings a dated or printed source, with its note and sources), its façade type, whether its type is an open roof, and its six grades. Written by scripts/island-stock.py.",
+   "it": "Ogni edificio di oggi delle cinque aree insulari: l’impronta dal rilievo degli edifici della Regione Veneto (IODL 2.0) o da una sagoma OpenStreetMap (ODbL), l’area, l’altezza di gronda e il modo in cui è stata ricavata (LiDAR del 2008, attributi OpenStreetMap, regola dei piani o mediana del tipo, oppure per quattro edifici nominati del Lido una fonte datata o stampata, con la sua nota e le sue fonti), il tipo di facciata, se il tipo è una copertura aperta, e i sei gradi. Scritto da scripts/island-stock.py."
   },
   "editions": [
    "today"

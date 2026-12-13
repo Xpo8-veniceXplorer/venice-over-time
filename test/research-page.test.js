@@ -118,6 +118,9 @@ test('the built index links every source to the files that cite it and withholds
     }
   }
   const report = checkSampledEaves()
+  const mill = report.results.find(row => row.edition === 'today' && row.sampled === 'ctrn-2826165-9695d228bd0903e2')
+  assert.equal(mill.id, 'osm-20804210-f6726d0537930a01-east')
+  assert.deepEqual([mill.sourceId, mill.heightM, mill.eavesM, mill.differenceM], ['2826165', 30.02, 32.64, -2.62])
   assert.equal(index.sampledEaves.run, report.run)
   for (const [era, counts] of Object.entries(index.sampledEaves.editions)) {
     const drawn = report.results.filter(row => row.edition === era)
@@ -324,4 +327,30 @@ test('every note and data file in the index lists its areas and dates, so area p
   for (const entry of [...index.notes, ...index.datasets]) assert.ok(Array.isArray(entry.areas) && Array.isArray(entry.editions), entry.path)
   const [key] = index.areaEditions.map(item => item.key)
   assert.doesNotThrow(() => coveringFiles(index, key))
+})
+
+test('each timeline bar opens exactly its matching records, counting shared citations once', async () => {
+  const { catalogue, filterFiles } = await import('../src/research/model.js')
+  const index = { ...fixture, places: [], gaps: [
+    { id: 'a', text: {}, settle: {}, areaEditions: ['giudecca/1846', 'san-polo/1846', 'san-polo/1500'] },
+  ], sources: [...fixture.sources, {
+    ...fixture.sources[0], uses: [
+      { feature: 'bridge', editions: ['1846'], area: 'giudecca', findings: [] },
+      { feature: 'church', editions: ['1500'], area: 'san-polo', findings: [] },
+    ],
+  }] }
+  for (const [tab, filter] of Object.entries({ sources: filterSources, notes: filterFiles, questions: filterGaps })) {
+    for (const search of ['', '?district=giudecca', '?q=bridge', '?district=san-polo&q=bridge']) {
+      const route = { ...parseRoute(search), tab }
+      const { counts } = catalogue(index, route)
+      for (const { id: era } of index.editions) {
+        const selected = { ...route, era }
+        assert.equal(counts.get(era), filter(index, selected).length, tab + search + era)
+        assert.equal(catalogue(index, selected)[tab].length, counts.get(era))
+      }
+    }
+  }
+  const route = parseRoute('?tab=notes&type=dataset')
+  assert.equal(catalogue(index, route).notes.length, 1)
+  assert.equal(catalogue(index, route).counts.get('1846'), 0)
 })
