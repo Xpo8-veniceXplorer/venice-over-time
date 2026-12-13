@@ -6,7 +6,7 @@ import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 import { Matrix4, Raycaster, Scene, Vector3 } from 'three'
 import {
-  clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, peopleRecordPath, placePeople, shippedPeople,
+  clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, placePeople, readPeopleRecord as record, shippedPeople,
 } from '../scripts/people.mjs'
 import { toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
@@ -19,7 +19,6 @@ globalThis.location ??= new URL('https://example.org')
 
 const recorded = readdirSync(new URL('../research/data/people/', import.meta.url)).map(name => name.replace(/\.json$/, ''))
 const editions = peopleEditions.filter(id => recorded.includes(id))
-const record = id => JSON.parse(readFileSync(peopleRecordPath(id), 'utf8'))
 const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
 const bilingual = value => typeof value?.en === 'string' && value.en.length > 3 && typeof value?.it === 'string' && value.it.length > 3
 
