@@ -234,7 +234,7 @@ function split(triangles, step, settled = () => false) {
 // samples more closely.
 const groundStep = 1.5
 const footing = 0.5
-// A house on the bank of the exaggerated relief keeps at least this much wall above the highest ground under its roof.
+// A house on the sloping bank keeps at least this much wall above the highest ground under its roof.
 const eaveClearance = 0.3
 const fenceStep = 1
 // Hulls, their rim lines and the sides of landings, which run down the steepest part of the bank, sample it closer.
@@ -330,7 +330,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
   }
   /** Upright strips along a line from `bottom` to `top`, each a function of the ground under a point. */
   /** Feet along a run, with feet added between two wherever the ground between them leaves the line joining them by more
-   * than `tolerance`, so a sharp fold of the ×20 relief shows no sky under a wall and buries no fence. A wall's foot reaches
+   * than `tolerance`, so a sharp fold of the bank shows no sky under a wall and buries no fence. A wall's foot reaches
    * under the ground, so only a dip counts for it; a fence stands on the ground, so a rise counts too. On level ground and
    * even slopes the feet stay those of `along`. The ground is probed midway between two feet, or at each of `probes`, the
    * shares of the way between them, and feet come no closer than `shortest` metres.
@@ -425,8 +425,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
         : roofTriangles(rings, eaves, Number(properties.ridge), landmark ? Number(properties.pitch) : roofPitch[properties.roof],
           properties.roof_form === 'shed' ? Number(properties.shed) : 0)
     // A conjectural house stands level at the ground under its middle, as MapLibre stands a volume, raised only as far
-    // as keeps its eaves and overhang clear of the highest ground along its walls and under its roof. A house that
-    // stood on the highest ground would show a wall several times its height on the downhill side of a ×20 bank.
+    // as keeps its eaves and overhang clear of the highest ground along its walls and under its roof.
     const feet = properties.conjectural ? follow(along(rings[0], groundStep), footing / 2) : []
     let floor = 0
     if (feet.length) {
@@ -443,7 +442,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     if (!graded) ink.push(...lift(lines, floor))
     if (properties.conjectural && whole) {
       // The walls rise from the floor, or from the ground where it stands higher, to the level eaves. Below the floor a
-      // timber skirt reaches down the bank to the ground: a drawing device for the ×20 relief, not a claim about
+      // timber skirt reaches down the bank to the ground: a drawing device for sloping ground, not a claim about
       // foundations, so the house keeps its own height on the downhill side.
       add(unitWalls, tone + properties.wall, upright(feet, base => Math.max(base - foot, floor), () => floor + eaves), owner)
       add(unitWalls, tone + 'timber', upright(feet, base => base - foot, base => Math.max(base - foot, floor)), owner)

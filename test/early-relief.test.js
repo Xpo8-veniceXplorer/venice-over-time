@@ -23,10 +23,11 @@ function pixelPoint(z, x, y, column, row, size) {
 }
 const rialto = [12.3358, 45.4381]
 
-test('each cell before 900 stands at its exaggerated height above the water, and only land and marsh stand above it', () => {
+test('lagoon terrain and buildings share one vertical scale at every water level', () => {
+  assert.equal(reliefExaggeration, 1)
   for (const eraId of reliefEditions) {
     for (const water of scenarios) {
-      const heights = new Map(reliefCells(eraId, water).map(({ id, height }) => [id, height / reliefExaggeration]))
+      const heights = new Map(reliefCells(eraId, water).map(({ id, height }) => [id, height]))
       for (const { properties: { id, classification } } of earlyLandscape(eraId, water).features) {
         const height = heights.get(id)
         // The lagoon model's classes: land from 0.30 m above the water, marsh below that, flats and channels under it.
@@ -35,6 +36,13 @@ test('each cell before 900 stands at its exaggerated height above the water, and
         else assert.equal(height, 0, `${eraId} ${water} ${id}`)
       }
     }
+  }
+})
+
+test('the ducal centre rises 90 cm above working water in the terrain tiles', () => {
+  for (const era of ['c840', 'c1000', 'c1100']) {
+    const height = reliefHeight(era, 'working', [12.3397, 45.4345])
+    assert.ok(Math.abs(height - 0.9) < 0.001, `${era} San Marco stands ${height} m above water`)
   }
 })
 
@@ -174,10 +182,10 @@ test('a landmark stands on the relief at its anchor, and its group carries the g
   assert.equal(onRelief(inCanal, 'c700', 'working'), inCanal)
 })
 
-test('the edition notes before 900 say how far the relief is exaggerated, in both languages', async () => {
+test('the lagoon notes explain the vertical scale in both languages', async () => {
   const { earlyEditions } = await import('../src/early-editions.js')
   const { earlyEditionNotes } = await import('../src/early-reader.js')
-  for (const [locale, phrase] of [['en', `exaggerated ${reliefExaggeration} times`], ['it', `esagerate ${reliefExaggeration} volte`]]) {
+  for (const [locale, phrase] of [['en', 'same vertical scale'], ['it', 'stessa scala verticale']]) {
     for (const era of earlyEditions(/** @type {'en' | 'it'} */ (locale))) {
       const notes = earlyEditionNotes(era, locale)
       assert.equal(notes.includes(phrase), reliefEditions.includes(era.id), `${locale} ${era.id}`)
