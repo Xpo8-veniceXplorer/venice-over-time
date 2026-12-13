@@ -8,7 +8,9 @@ const types = {
 
 export const copy = {
   en: {
-    brand: 'Venice Over Time', research: 'Research', backToMap: 'Back to the map', directory: 'Research directory', mainNav: 'Main', breadcrumb: 'Breadcrumb', sections: 'Directory sections',
+    brand: 'Venice Over Time', research: 'Research', mapTab: 'Map', more: 'More', releaseStatus: 'Research preview', today: 'Today',
+    landmarkIndex: 'Read the landmark index', projectDocs: 'Project documents', projectDocsNote: 'Rights, plans and release status',
+    contribute: 'Contribute', contributingGuide: 'Contributing guide', githubNote: 'Source code, issues and changes', directory: 'Research directory', mainNav: 'Main', breadcrumb: 'Breadcrumb', sections: 'Directory sections',
     title: 'Venice through time',
     search: 'Search places, sources, notes…', try: 'Try',
     intro: 'Explore the evidence behind each reconstruction of Venice.',
@@ -94,7 +96,9 @@ export const copy = {
     },
   },
   it: {
-    brand: 'Venezia nel tempo', research: 'Ricerca', backToMap: 'Torna alla mappa', directory: 'Repertorio della ricerca', mainNav: 'Principale', breadcrumb: 'Percorso', sections: 'Sezioni del repertorio',
+    brand: 'Venezia nel tempo', research: 'Ricerca', mapTab: 'Mappa', more: 'Altro', releaseStatus: 'Anteprima di ricerca', today: 'Oggi',
+    landmarkIndex: 'Leggi l’indice dei luoghi', projectDocs: 'Documenti del progetto', projectDocsNote: 'Diritti, piani e stato del rilascio',
+    contribute: 'Contribuisci', contributingGuide: 'Guida per contribuire', githubNote: 'Codice sorgente, segnalazioni e modifiche', directory: 'Repertorio della ricerca', mainNav: 'Principale', breadcrumb: 'Percorso', sections: 'Sezioni del repertorio',
     title: 'Venezia nel tempo',
     search: 'Cerca luoghi, fonti, note…', try: 'Prova',
     intro: 'Esplora le prove alla base di ogni ricostruzione di Venezia.',

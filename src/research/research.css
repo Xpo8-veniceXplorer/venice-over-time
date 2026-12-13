@@ -34,35 +34,7 @@
   --serif: Charter, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15191c;
-    --water: #70c4b4;
-    --surface: #1d2024;
-    --surface-2: #25292e;
-    --ink: #ecebe7;
-    --ink-2: #b7bbc0;
-    --ink-3: #8a9096;
-    --line: #30353b;
-    --line-2: #3c4249;
-    --accent: #f0908f;
-    --accent-strong: #f6b3b2;
-    --accent-soft: #3b1d20;
-    --accent-ink: #1d0b0c;
-    --navy: #9cc3e6;
-    --parch: #3a3326;
-    --parch-2: #4a4130;
-    --parch-ink: #d9c39a;
-    --cleared: #7cc79a;     --cleared-soft: #1f3327;
-    --holder: #8ab8e6;      --holder-soft: #1d2b3a;
-    --own: #aea6e8;         --own-soft: #2a2740;
-    --unverified: #e0b25e;  --unverified-soft: #3a2f1b;
-    --restricted: #ec9a85;  --restricted-soft: #3d241e;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
-  }
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,39 +63,84 @@ p { margin: 0; }
 code, .mono { font-family: var(--mono); font-size: .86em; }
 
 /* ---------- Header ---------- */
+/* The map's header (.mast in src/style.css): the brand, the Map and Research tabs and the same buttons. */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 2px 10px 2px #00000014;
 }
 .site-header__inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 24px;
-  min-height: 72px;
+  padding: 0 clamp(16px, 2vw, 32px);
+  min-height: calc(31px + max(48px, 19px + 1.2 * clamp(1.2rem, 2vw, 1.8rem)));
   display: flex;
   align-items: center;
   gap: 16px;
 }
-.brand { display: flex; align-items: center; gap: 14px; min-width: 0; color: var(--ink); }
-.brand:hover { text-decoration: none; }
-.brand__logo { display: block; height: 40px; width: auto; flex: none; }
-.brand__divider { width: 1px; height: 32px; background: var(--line); flex: none; }
-.brand__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
-.brand__text b { font-size: 1.02rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand__text small { font-size: .78rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-header .icon { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; flex: none; }
+.brand__mark { display: flex; flex: none; }
+.brand__logo { display: block; height: 40px; width: auto; }
+.brand__divider { width: 1px; height: 40px; background: var(--line); flex: none; }
+.brand__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; color: var(--ink); }
+.brand__text b { font-size: clamp(1rem, 1.4vw, 1.2rem); font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.brand__text small { margin-top: 2px; font-size: .72rem; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+
+.sections { display: flex; align-self: stretch; gap: 4px; margin-left: 20px; flex: none; }
+.section-tab { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--ink); font-size: .9375rem; font-weight: 500; white-space: nowrap; }
+.section-tab:hover { text-decoration: none; }
+.section-tab .icon { width: 18px; height: 18px; color: #7b8597; }
+.section-tab:hover, .section-tab[aria-current="page"], .section-tab[aria-current="page"] .icon { color: var(--accent); }
+.section-tab[aria-current="page"] { font-weight: 700; }
+.section-tab[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
+
 .site-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
-.btn-map { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 8px; color: var(--ink); font-weight: 600; font-size: .88rem; background: var(--surface); }
-.btn-map:hover { background: var(--surface-2); text-decoration: none; }
-.btn-map svg { width: 16px; height: 16px; flex: none; }
-.lang { display: flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
-.lang a { padding: 8px 10px; font-size: .8rem; font-weight: 600; color: var(--ink-3); }
-.lang a[aria-current="true"] { background: var(--surface-2); color: var(--ink); }
-.lang a:hover { text-decoration: none; }
+.mast-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: .875rem; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.mast-btn:hover { text-decoration: none; filter: brightness(.95); }
+.mast-btn--contribute { border-color: var(--navy); border-radius: 4px; background: var(--navy); color: #fff; font-weight: 700; }
+.mast-btn--contribute .icon { display: none; }
+
+.more-menu { position: relative; }
+.more-menu summary { list-style: none; }
+.more-menu summary::-webkit-details-marker { display: none; }
+.more-menu summary .icon { width: 12px; transition: transform .15s; }
+.more-menu[open] summary { border-color: var(--accent); color: var(--accent); }
+.more-menu[open] summary .icon { transform: rotate(180deg); }
+.more-menu nav { position: absolute; top: calc(100% + 6px); right: 0; z-index: 8; display: grid; width: 280px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.more-menu nav a { display: grid; gap: 2px; padding: 8px 10px; border-radius: 6px; color: var(--ink); font-size: .84rem; }
+.more-menu nav a:hover, .more-menu nav a:focus-visible { background: var(--surface-2); text-decoration: none; }
+.more-menu nav b { font-weight: 650; }
+.more-menu nav small { color: var(--ink-3); font-size: .72rem; }
+
+/* Narrower headers lose the separate GitHub link, which the More menu repeats, then the logo's
+   wordmark, the tab icons and the Contribute label, as on the map. */
+@media (max-width: 1280px) {
+  .mast-btn--github { display: none; }
+}
+@media (max-width: 1040px) {
+  .brand__logo { height: 34px; }
+  .section-tab .icon, .more-menu summary .icon { display: none; }
+  .mast-btn--contribute { padding: 0 9px; }
+  .mast-btn--contribute .icon { display: block; }
+  .mast-btn--contribute span { display: none; }
+}
+@media (max-width: 760px) {
+  .brand__divider, .brand__text { display: none; }
+  .sections { margin-left: 0; gap: 0; }
+  .section-tab { padding: 0 8px; font-size: .875rem; }
+  .section-tab[aria-current="page"]::after { left: 4px; right: 4px; }
+  .site-actions { gap: 6px; }
+  .mast-btn { padding: 0 9px; font-size: .78rem; }
+  .mast-btn .icon { width: 16px; }
+  /* On a phone the menu spans the header instead of hanging off the button. */
+  .more-menu { position: static; }
+  .more-menu nav { left: 8px; right: 8px; width: auto; }
+}
+@media (max-width: 365px) {
+  .brand { display: none; }
+}
 
 /* ---------- Page ---------- */
 
@@ -449,14 +466,7 @@ code, .mono { font-family: var(--mono); font-size: .86em; }
 @media (max-width: 640px) {
   body { font-size: 14.5px; }
   .site-header__inner { padding: 10px 16px; gap: 10px; min-height: 60px; }
-  .brand { gap: 8px; flex: 1 1 0; }
-  .brand__text b { white-space: normal; font-size: .94rem; }
-  .brand__logo { max-width: 23vw; object-fit: contain; }
   .brand__logo { height: 30px; }
-  .brand__divider { display: none; }
-  .brand__text small { display: none; }
-  .btn-map span { display: none; }
-  .btn-map { padding: 0 10px; }
   .page { padding: 22px 16px 48px; }
   .panel__head, .panel__section { padding-left: 16px; padding-right: 16px; }
   .meta { grid-template-columns: 1fr; gap: 0; }
