@@ -192,18 +192,20 @@ export function movesUnderWay(record) {
  *   shores: number[][][], exact?: (x: number, y: number) => boolean, deep?: (x: number, y: number) => boolean,
  *   yard?: (x: number, y: number) => boolean, bridges?: (x: number, y: number) => boolean,
  *   depth?: (x: number, y: number) => number, soundings?: ReturnType<typeof depthIndex>,
- *   buildings?: ReturnType<typeof buildingIndex>}} context Local metres throughout. `deep` is the water a keeled vessel
- *   under way can cross, by default all of it; `depth` is the water's depth at the working level for the routes' search,
- *   by default enough for any boat, and `soundings` the same read exactly for each pose; `yard` is a closed yard that
- *   holds only the vessels placed one by one; `bridges` is the part of `blocked` that a boat with neither masts nor
- *   funnels passes under; `buildings` are the edition's buildings, which no boat meets, even by a bridge.
+ *   buildings?: ReturnType<typeof buildingIndex>, stillBuildings?: ReturnType<typeof buildingIndex>}} context Local
+ *   metres throughout. `deep` is the water a keeled vessel under way can cross, by default all of it; `depth` is the
+ *   water's depth at the working level for the routes' search, by default enough for any boat, and `soundings` the same
+ *   read exactly for each pose; `yard` is a closed yard that holds only the vessels placed one by one; `bridges` is the
+ *   part of `blocked` that a boat with neither masts nor funnels passes under; `buildings` are the edition's buildings,
+ *   which no boat meets, even by a bridge; `stillBuildings` every building piece at any height, which no moored boat or
+ *   berth meets, by default `buildings`.
  * @returns {{boats: {id: string, type: string, x: number, y: number, bearing: number, rule: string, water: string,
  *   area: string, nudgedM: number, length: number, beam: number}[], stats: Record<string, Record<string, number>>,
  *   routes: Record<string, number[][]>}} The routes as routeBoat gives them, by boat id.
  */
 export function placeBoats(record, context) {
   const { water, blocked, areaAt, nearestArea, shores, exact = water, deep = water, yard = () => false,
-    buildings = noBuildings } = context
+    buildings = noBuildings, stillBuildings = buildings } = context
   const fleet = new Fleet()
   const routed = movesUnderWay(record)
   const claims = new Claims()
@@ -212,12 +214,13 @@ export function placeBoats(record, context) {
   const zoneOf = typeZones(record)
   // The raster finds the banks and their widths; whether a hull lies on water is read from the water polygons
   // themselves, as the 1 m cells along a bank can fall either side of it. The boat as it is drawn, at any height, meets no
-  // building, read polygon by polygon.
+  // building, read polygon by polygon: one under way none it cannot pass, a still one none at all.
   const fits = boat => {
     const points = footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)
-    const whole = planAt([boat.x, boat.y], boat.bearing, drawnPlan(size(boat.type), boat.rule === 'under-way', Infinity))
-    return points.every(([x, y]) => !blocked(x, y)) && fleet.clear(boat) && !buildings.meets(whole) &&
-      points.every(([x, y]) => exact(x, y))
+    const underWay = boat.rule === 'under-way'
+    const whole = planAt([boat.x, boat.y], boat.bearing, drawnPlan(size(boat.type), underWay, Infinity))
+    return points.every(([x, y]) => !blocked(x, y)) && fleet.clear(boat) &&
+      !(underWay ? buildings : stillBuildings).meets(whole) && points.every(([x, y]) => exact(x, y))
   }
   // A boat is checked where it ships: at its rounded coordinate and whole-degree heading.
   const make = (id, type, x, y, bearing, rule, area, nudgedM = 0, water = '') => {
@@ -1445,10 +1448,12 @@ export function earlyEditionContext(id) {
  * water; and the landing stages' shelters, drawn as canopies 3–5 m up, under which float their pontoons (landingShelter).
  * The pieces raised above a quay that span a rio, such as rooms or bridges between its banks, are passed under. A
  * block-group edition's are its dated sites' buildings, among them the crossing on boats at Rialto. No boat may meet
- * one. @param {string} id
+ * one. A moored boat or berth never moves, so it keeps clear of every piece at any height (anyHeight), canopies and
+ * spans included, which would hide it from above.
+ * @param {string} id @param {{anyHeight?: boolean}} [options]
  * @returns {{rings: number[][][], box: number[]}[]}
  */
-export function drawnBuildings(id) {
+export function drawnBuildings(id, { anyHeight = false } = {}) {
   const buildings = []
   const add = rings => {
     const points = rings.flat()
@@ -1480,8 +1485,8 @@ export function drawnBuildings(id) {
       }
     }
   }
-  const water = waterTest(id)
-  for (const pieces of raised.values()) if (landingShelter(pieces, water)) pieces.forEach(add)
+  const water = anyHeight ? undefined : waterTest(id)
+  for (const pieces of raised.values()) if (anyHeight || landingShelter(pieces, water)) pieces.forEach(add)
   return buildings
 }
 
@@ -1653,6 +1658,7 @@ export function editionContext(id) {
     water: (x, y) => water.at(x, y) === 1,
     blocked: (x, y) => blocked.at(x, y) === 1,
     buildings: buildingIndex(drawnBuildings(id)),
+    stillBuildings: buildingIndex(drawnBuildings(id, { anyHeight: true })),
     bridges: (x, y) => bridges.at(x, y) === 1,
     yard: closedYard(id, bounds),
     areaAt, nearestArea,

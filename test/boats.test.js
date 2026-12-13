@@ -49,11 +49,13 @@ function drawnPlan(form, water, underWay = true, height = 2) {
 
 /**
  * An edition's buildings filed by 50 m cells, and whether a rectangle {x, y, heading, length, beam}, its heading
- * anticlockwise from east, meets one: a corner of either inside the other, or a side of each crossing. @param {string} id
+ * anticlockwise from east, meets one: a corner of either inside the other, or a side of each crossing. Those a boat
+ * under way may not pass, or with anyHeight every building piece at any height, which a still boat keeps clear of.
+ * @param {string} id @param {{anyHeight?: boolean}} [options]
  */
-function buildingsMet(id) {
+function buildingsMet(id, options) {
   const cells = new Map()
-  for (const building of drawnBuildings(id)) {
+  for (const building of drawnBuildings(id, options)) {
     const [x0, y0, x1, y1] = building.box
     for (let i = Math.floor(x0 / 50); i <= Math.floor(x1 / 50); i++) {
       for (let j = Math.floor(y0 / 50); j <= Math.floor(y1 / 50); j++) {
@@ -129,7 +131,9 @@ for (const id of editions) {
     const record = JSON.parse(readFileSync(boatRecordPath(id), 'utf8'))
     const { boats } = JSON.parse(readFileSync(boatOutputPath(id), 'utf8'))
     const water = waterTest(id)
-    const meetsBuilding = buildingsMet(id)
+    // A boat under way keeps out of what it cannot pass; a moored boat or berth, which never moves, out of every building
+    // piece at any height, canopies and spans included, which would hide it from above.
+    const [movingMeets, stillMeets] = [buildingsMet(id), buildingsMet(id, { anyHeight: true })]
     const plans = new Map()
     const ids = new Set()
     for (const row of boats) {
@@ -146,7 +150,8 @@ for (const id of editions) {
       if (!plans.has(key)) plans.set(key, drawnPlan(form, boat.water, underWay, Infinity))
       const [x, y] = toLocal(boat.coordinate)
       const lying = planAt({ x, y, heading: (90 - boat.bearing) * Math.PI / 180 }, plans.get(key))
-      assert.ok(!meetsBuilding(lying), `${boat.id} (${boat.type}) meets a building: re-run node scripts/boats.mjs ${id}`)
+      const meets = underWay ? movingMeets : stillMeets
+      assert.ok(!meets(lying), `${boat.id} (${boat.type}) meets a building: re-run node scripts/boats.mjs ${id}`)
     }
     for (const berth of record.berths ?? []) assert.ok(ids.has(berth.id), berth.id + ' is not shipped')
   })
