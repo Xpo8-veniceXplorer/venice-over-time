@@ -94,6 +94,7 @@ class TestMap {
   }
 
   triggerRepaint() {}
+  getPixelRatio() { return 1 }
   drawCamera() {
     const focus = MercatorCoordinate.fromLngLat(this.getCenter())
     const size = 512 * 2 ** this.getZoom()

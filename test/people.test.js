@@ -11,7 +11,7 @@ import {
 import { toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
 import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
-import { mountPeople, peopleMinZoom, walkingPose } from '../src/people.js'
+import { mountPeople, peopleDetailZoom, walkingPose } from '../src/people.js'
 import { hasPeople, peopleEditionIds, peopleShown, showPeople } from '../src/people-switch.js'
 import { readState, stateURL } from '../src/state.js'
 
@@ -234,7 +234,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   const scene = new Scene()
   const events = new Map()
   const map = {
-    getCenter: () => ({ lng, lat }), getZoom: () => 18, project: () => ({ x, y: 100 }),
+    getCenter: () => ({ lng, lat }), getZoom: () => 18, getPixelRatio: () => 1, project: () => ({ x, y: 100 }),
     getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
     on: (event, handler) => events.set(event, handler), off: event => events.delete(event),
     triggerRepaint: () => frames++,
@@ -308,37 +308,52 @@ test('every graded attribute but the roof names the sources its reasoning rests 
   }
 })
 
-test('the people show near the map centre once close, hide with the switch, and leave the scene when removed', () => {
-  const [id] = editions
-  const baked = shipped(id)
+test('people show at every zoom, with dots beyond the detailed figures and no duplicates', () => {
+  const baked = shipped('c540')
   const [first] = baked.people.map(personPlacement)
   const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
   const scale = origin.meterInMercatorCoordinateUnits()
-  const handlers = []
-  let zoom = 18
+  const handlers = new Map()
+  let zoom = 9
   const map = {
     getCenter: () => ({ lng: first.coordinate[0], lat: first.coordinate[1] }),
-    getZoom: () => zoom,
-    on: (_, handler) => handlers.push(handler),
-    off: () => handlers.splice(0),
+    getZoom: () => zoom, getPixelRatio: () => 2,
+    on: (event, handler) => handlers.set(event, handler),
+    off: event => handlers.delete(event),
     triggerRepaint: () => {},
   }
   const scene = new Scene()
-  const shown = () => scene.children.reduce((sum, mesh) => sum + /** @type {any} */ (mesh).count, 0)
   const remove = mountPeople(/** @type {any} */ (map), scene, baked, origin, scale, { settlement: true })
-  assert.equal(scene.children.length, new Set(baked.people.map(row => row[1])).size)
-  assert.ok(shown() > 0)
-  const mesh = scene.children.find(child => child.userData.people.length)
-  assert.equal(mesh.userData.people[0].attributes.roof.grade, 'N')
+  const dots = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
+  assert.ok(dots?.isPoints)
+  const figures = scene.children.filter(child => child !== dots)
+  const detailed = () => figures.reduce((sum, mesh) => sum + /** @type {any} */ (mesh).count, 0)
+  const total = () => detailed() + (dots.visible ? dots.geometry.drawRange.count : 0)
+  for (zoom = 9; zoom <= 18; zoom += 0.25) {
+    handlers.get('move')()
+    assert.equal(total(), baked.people.length, 'zoom ' + zoom)
+    assert.equal(detailed() > 0, zoom >= peopleDetailZoom)
+    assert.ok(dots.visible, 'other islands still have dots')
+  }
+  assert.equal(figures.find(child => child.userData.people.length).userData.people[0].attributes.roof.grade, 'N')
   showPeople(false)
   assert.equal(peopleShown(), false)
-  assert.equal(shown(), 0)
+  assert.equal(total(), 0)
+  zoom = 11
+  handlers.get('move')()
+  assert.equal(total(), 0)
   showPeople(true)
-  assert.ok(shown() > 0)
-  zoom = peopleMinZoom - 0.1
-  handlers.forEach(handler => handler())
-  assert.equal(shown(), 0)
+  assert.equal(total(), baked.people.length)
   remove()
+  assert.equal(scene.children.length, 0)
+
+  // Only the market remains when the conjectural settlement is hidden.
+  const settlement = shipped('c1100')
+  const clear = mountPeople(/** @type {any} */ (map), scene, settlement, origin, scale, { settlement: false, grade: 'position' })
+  const market = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
+  assert.equal(market.geometry.drawRange.count, settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed)
+  assert.ok(market.geometry.getAttribute('color').getX(0) > 0, 'inspection dots use grade colours')
+  clear()
   assert.equal(scene.children.length, 0)
 })
 

@@ -6,7 +6,7 @@ Crowd sizes illustrate a busy moment. They cannot be used to compare populations
 
 ## Scale
 
-At the map's closest zoom, 18, the map draws about 0.21 m per screen pixel at Venice's latitude, so a person of 1.65 m is about eight pixels tall. Faces and the cut of the clothes cannot be read. The pose and the load carry the work, as the small figures of a view do: a yoke and two buckets, a bale on the back, a block of stone, a basket of goods, a hand cart, a long-handled tool. People show from zoom 16.5, within 600 m of the map's centre.
+At the map's closest zoom, 18, the map draws about 0.21 m per screen pixel at Venice's latitude, so a person of 1.65 m is about eight pixels tall. Faces and the cut of the clothes cannot be read. The pose and the load carry the work, as the small figures of a view do: a yoke and two buckets, a bale on the back, a block of stone, a basket of goods, a hand cart, a long-handled tool. Black dots mark people across the 3D view at every distance. From zoom 17, figures replace the dots within 600 m of the map’s centre. The dots show the recorded position, while nearby figures walk or work there. Inspection colours both by the selected grade.
 
 ## Records
 
