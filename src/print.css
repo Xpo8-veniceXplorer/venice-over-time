@@ -146,6 +146,10 @@
 
 /* Each label is a small pill whose dot marks the traced feature; the dot's colour gives its kind. */
 .woodcut-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.woodcut-crossing {
+  position: absolute; inset: 0 auto auto 0; box-sizing: border-box; width: 6px; height: 6px;
+  border: 1.5px solid #fffdf8; border-radius: 50%; box-shadow: 0 0 0 1px #a84a30;
+}
 .woodcut-label {
   --dot: #7a5a2e;
   position: absolute; inset-block-start: 0; left: 0; display: flex; align-items: center; gap: 4px;
@@ -165,6 +169,9 @@
 .woodcut-label[data-type="bell-tower"]::before { width: 4px; height: 10px; border-radius: 1px; --dot: #9b3d24; }
 .woodcut-label.is-chosen { z-index: 1; background: #a84a30; color: #fff; box-shadow: 0 0 0 4px #a84a3033, 0 2px 6px #503a2e80; }
 .woodcut-label.is-chosen::before { background: #fff; box-shadow: none; }
+/* The five rings locate this label. A sixth dot would point at a roof. */
+.woodcut-label.is-chosen.has-crossings { padding-inline: 7px; }
+.woodcut-label.is-chosen.has-crossings::before { display: none; }
 /* A chosen name may wrap; its dot stays level with the first line, on the traced point. */
 .woodcut-label.is-chosen { height: auto; padding-block: 3px; line-height: 14px; white-space: normal; align-items: flex-start; }
 .woodcut-label.is-chosen::before { margin-block-start: 3.5px; }

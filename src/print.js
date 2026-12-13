@@ -1,6 +1,6 @@
 import OpenSeadragon from 'openseadragon'
 import woodcutControls from '../research/data/woodcut-controls.json' with { type: 'json' }
-import woodcutLabels from '../research/data/woodcut-labels.json' with { type: 'json' }
+import { campoBridges, printLabels } from './print-readings.js'
 import { modernStyle } from './modern.js'
 import { releasePath } from './release-path.js'
 import { icon } from './markup.js'
@@ -93,7 +93,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   const results = find.querySelector('ul')
   const live = find.querySelector('.woodcut-live')
   const closer = /** @type {HTMLElement} */ (find.querySelector('.woodcut-closer'))
-  const labels = woodcutLabels.labels.map(label => ({
+  const labels = printLabels.map(label => ({
     ...label, text: label.name[locale] ?? label.name.en, key: fold(label.name.en + ' ' + label.name.it),
     short: (label.name[locale] ?? label.name.en).replace(dedication, ''),
     tier: mainCanals.has(label.name.en) || label.vpc === '1217' ? 0 : tiers[label.type],
@@ -114,6 +114,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   // OpenSeadragon moves the view itself while it resizes; those moves do not count.
   let resizing = false
   const overlays = []
+  const crossings = []
   // The print fills the stage under the floating cards. Its whole-print view
   // fits the open window between them, which print.css lays out.
   function margins() {
@@ -138,7 +139,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   const lookup = () => overlays.find(item => item.id === selected.id)
 
   function report() {
-    const message = printFailed ? t.failed : points.some(point => point.id === selected.id) ? '' : t.unknown
+    const message = printFailed ? t.failed : chosenLabel?.note?.[locale] ?? (points.some(point => point.id === selected.id) ? '' : t.unknown)
     note.textContent = message
     note.hidden = !message
   }
@@ -213,20 +214,32 @@ export function mountPrint(container, {place, locale, onSelect}) {
       const { x, y } = viewer.viewport.pixelFromPoint(pin.location, true)
       return pin === lookup() ? [[x - 14, y - 14, x + 14, y + 14], [x - 80, y + 8, x + 80, y + 40]] : [[x - 12, y - 12, x + 12, y + 12]]
     })
+    // At three screen pixels per proof pixel even the closest rings stay separate.
+    const showCrossings = chosenLabel?.crossings && scale >= 3
+    for (const { element, location } of crossings) {
+      element.hidden = !showCrossings
+      if (!showCrossings) continue
+      const { x, y } = viewer.viewport.pixelFromPoint(location, true)
+      element.style.transform = `translate(${x - 3}px, ${y - 3}px)`
+      boxes.push([x - 8, y - 8, x + 8, y + 8])
+    }
     const placed = new Set()
     for (const label of chosenLabel && shown.includes(chosenLabel) ? [chosenLabel, ...shown] : shown) {
       if (placed.has(label)) continue
       const { x, y } = label.point
       if (label === chosenLabel) {
         // The full name flips to the left of its dot, or wraps, rather than run past the edge of the view.
-        const right = width - x + 8
-        const left = x + 8
+        // Leave the row of five marked arches visible beside its name.
+        const gap = showCrossings ? 24 : 0
+        const right = width - x + 8 - gap
+        const left = x + 8 - gap
         const flip = label.width > right && left > right
         label.element.classList.add('is-chosen')
+        label.element.classList.toggle('has-crossings', Boolean(showCrossings))
         label.element.classList.toggle('is-flipped', flip)
         label.element.style.maxWidth = label.width > Math.max(left, right) ? `${Math.floor(Math.max(left, right)) - 4}px` : ''
         const { offsetWidth: w, offsetHeight: h } = label.element
-        const start = flip ? x + 8 - w : x - 8
+        const start = flip ? x + 8 - w - gap : x - 8 + gap
         boxes.push([start - 2, y - 11, start + w + 2, y - 10 + h + 1])
         placed.add(label)
         label.element.style.transform = `translate(${Math.round(start)}px, ${Math.round(y - 10)}px)`
@@ -276,11 +289,12 @@ export function mountPrint(container, {place, locale, onSelect}) {
 
   function choose(label) {
     chosenLabel = label
+    report()
     query.value = label.text
     results.hidden = true
     query.focus()
     live.textContent = `${t.shown} ${label.text}`
-    const close = viewer.world.getItemAt(0).imageToViewportZoom(2.4 * proof.width / 8192)
+    const close = viewer.world.getItemAt(0).imageToViewportZoom((label.note ? 4.8 : 2.4) * proof.width / 8192)
     viewer.viewport.zoomTo(Math.min(viewer.viewport.getMaxZoom(), Math.max(viewer.viewport.getZoom(), close)), null, reduced)
     viewer.viewport.panTo(label.location, reduced)
     viewer.viewport.applyConstraints(reduced)
@@ -288,7 +302,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   }
 
   query.addEventListener('input', () => {
-    if (!query.value.trim() && chosenLabel) { chosenLabel = null; live.textContent = ''; layoutLabels() }
+    if (!query.value.trim() && chosenLabel) { chosenLabel = null; live.textContent = ''; report(); layoutLabels() }
     showResults()
   })
   query.addEventListener('keydown', event => {
@@ -336,6 +350,12 @@ export function mountPrint(container, {place, locale, onSelect}) {
     layer.setAttribute('aria-hidden', 'true')
     viewer.canvas.insertBefore(layer, /** @type {any} */ (viewer).overlaysContainer)
     for (const label of labels) label.location = image.imageToViewportCoordinates(label.at[0] * 8192, label.at[1] * 3943)
+    for (const [x, y] of campoBridges.crossings) {
+      const element = document.createElement('span')
+      element.className = 'woodcut-crossing'
+      layer.append(element)
+      crossings.push({ element, location: image.imageToViewportCoordinates(x * 8192, y * 3943) })
+    }
     query.disabled = namesButton.disabled = false
     for (const point of points) {
       const button = document.createElement('button')
@@ -444,6 +464,12 @@ export function mountPrint(container, {place, locale, onSelect}) {
   return {
     update(next) {
       if (next.id === selected.id) return
+      if (chosenLabel?.note) {
+        chosenLabel = null
+        query.value = ''
+        live.textContent = ''
+        layoutLabels()
+      }
       selected = next
       updateLocator()
       report()
