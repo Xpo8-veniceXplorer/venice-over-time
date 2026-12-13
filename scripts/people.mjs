@@ -24,8 +24,8 @@ export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886',
 // The block-group editions stand their people among the medieval blocks, on flat ground.
 export const blockEditions = ['c1200', 'c1346']
 // The lagoon editions stand theirs on the relief, at the working water.
-export const lagoonEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100']
-export const settlementEditions = ['c700', 'c840', 'c1000', 'c1100']
+export const lagoonEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120']
+export const settlementEditions = ['c700', 'c840', 'c1000', 'c1100', 'c1120']
 export const peopleEditions = [...lagoonEditions, ...blockEditions, ...cityEditions]
 const radians = Math.PI / 180
 // A person keeps this far from walls and the water's edge beyond the reach of their body and load, and this far from

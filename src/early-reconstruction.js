@@ -156,7 +156,9 @@ export function earlyOrdinaryRoofs(eraId, features, water = 'working') {
 
 export function earlySceneLandmarks(eraId, features, reading, arcades = '', water = 'working') {
   return [
-    ...earlyDucalLandmarks(eraId, reading),
+    // The c. 1120 reading without the west narthex leaves out its façade with its site.
+    ...earlyDucalLandmarks(eraId, reading).filter(({ id }) => eraId !== 'c1120' || id !== 'ducal-basilica-west' ||
+      features.some(({ properties }) => properties.id === id)),
     ...earlyAltinumLandmarks(features),
     ...earlySanNicoloLandmarks(features),
     ...earlyDorsoduroRoofs(features),

@@ -310,17 +310,23 @@ export function buildEditions() {
         .flatMap(({ id, geometry }) => localPolygons(geometry).map(([outer]) => ({ id, polygon: [outer] }))) : []),
     ]
     // A market row on a bank, such as the Gradenigo stalls of 1051 on the Grand Canal at c. 1120, claims its stalls and
-    // their frontage to the water before the houses are placed, so nothing stands between the row and the water.
+    // their frontage to the water before the houses are placed, so nothing stands between the row and the water. It
+    // starts at the mouth of the rio that bounds one end of its block (`bank.mouth`: the end along the block, -1 or 1,
+    // and the side across it the rio runs out to), where that end's line, carried on past the corner, meets the bank's
+    // water, and runs along the bank towards the block's other end.
     const bankRows = new Map(markets.filter(({ entry }) => entry.market.bank).map(({ nucleus, entry: { market } }) => {
       const block = rectOf(footprints.get(market.blockId))
       const [ux, uy] = block.u
       const across = [uy, -ux]
-      const offset = market.rowsM[0]
-      const along = -block.halfLength + market.edgeM + market.stall.widthM / 2
-      const start = [block.centre[0] + ux * along + across[0] * offset, block.centre[1] + uy * along + across[1] * offset]
+      const { end, side } = market.bank.mouth
+      const corner = [0, 1].map(axis => block.centre[axis] + block.u[axis] * end * block.halfLength + across[axis] * side * block.halfWidth)
+      const bankWater = region(polygonsOf(({ zone, classes }) => zone === market.bank.zone && water.includes(classes[1])))
+      let out = 0
+      while (out < 200 && !bankWater.contains([corner[0] + across[0] * side * out, corner[1] + across[1] * side * out])) out += 0.25
+      const start = [corner[0] + across[0] * side * out, corner[1] + across[1] * side * out]
       const row = placeBankStalls({
-        edition, nucleus: nucleus.id, start, along: block.u, land: region(land), highLand: region(highLand),
-        water: region(polygonsOf(({ zone, classes }) => zone === market.bank.zone && water.includes(classes[1]))),
+        edition, nucleus: nucleus.id, start, along: [-ux * end, -uy * end], land: region(land), highLand: region(highLand),
+        water: bankWater,
         exclusions: exclusions.filter(({ id }) => id !== market.blockId), siteMarginM: P.placement.siteMarginM,
         count: market.bank.stalls, setbackM: market.bank.setbackM, clearM: market.bank.clearM, groundCheckM: E.groundCheck?.spacingM,
         stall: { widthM: market.stall.widthM, depthM: market.stall.depthM, eavesM: market.stall.eavesM, wall: market.stall.wall,

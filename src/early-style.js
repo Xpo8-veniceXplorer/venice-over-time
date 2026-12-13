@@ -4,7 +4,7 @@ import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
 import { arsenaleMeshIds } from './early-arsenale-ids.js'
-import { roofMeshVolumes } from './early-roof-forms.js'
+import { roofMeshVolumes, towerMeshVolumes } from './early-roof-forms.js'
 import { castelloArsenaleBanks, earlySiteFeatures, santaCroceGround } from './early-sites.js'
 import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
 import { gradeColors } from './grade-colors.js'
@@ -96,7 +96,7 @@ const hasVolume = ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'ba
 
 /** The sites the period scene draws as meshes, which the map does not extrude. @param {string} eraId */
 export const earlyMeshSites = eraId => ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers, sanNicoloId,
-  ...arsenaleMeshIds, ...roofMeshVolumes, ...Object.keys(arcadeModelsFor(eraId))]
+  ...arsenaleMeshIds, ...roofMeshVolumes, ...towerMeshVolumes(eraId), ...Object.keys(arcadeModelsFor(eraId))]
 
 // These Rivoalto polygons mark the locations of trenches and documentary evidence.
 const markerIds = [

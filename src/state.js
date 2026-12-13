@@ -15,8 +15,18 @@ export const inscriptionReading = (value) => Object.hasOwn(torcelloInscription.r
 // The earlier reading of timber houses north of the Torcello basilica in c. 540. By default the scene follows
 // Calaon's reading of the same reused-brick remains as the warehouse.
 export const torcelloHouseReading = 'timber-houses'
+// c. 1120 has two contested readings, each with a parameter of its own: San Marco without its west narthex
+// (narthex=absent) and Santa Fosca at its traditional later date, which leaves it out (fosca=later). Each leaves out
+// one site. By default the scene draws both sites.
+export const c1120Readings = /** @type {const} */ ({
+  narthex: { value: 'absent', site: 'ducal-basilica-west' },
+  fosca: { value: 'later', site: 'torcello-santa-fosca' },
+})
 // The site packets take one alternative reading per edition: the Ca' Loredan arcades in c. 1200 or these houses in c. 540.
-export const alternativeReading = (eraId, state) => (eraId === 'c540' ? state.houses : state.arcades) ?? ''
+// For c. 1120 it lists the sites its chosen readings leave out, joined by commas.
+export const alternativeReading = (eraId, state) => eraId === 'c540' ? state.houses ?? ''
+  : eraId === 'c1120' ? Object.entries(c1120Readings).filter(([key]) => state[key]).map(([, { site }]) => site).join(',')
+    : state.arcades ?? ''
 // The conjectural houses of c. 700, c. 840, c. 1000, c. 1100 and c. 1120 are drawn unless a link switches them off.
 export const settlementEditions = ['c700', 'c840', 'c1000', 'c1100', 'c1120']
 export const hiddenSettlement = 'hidden'
@@ -150,6 +160,10 @@ export function readState(search, eras, places) {
       ? arcadeReading : '',
     houses: (era.id === 'c540' || (comparing && compareFrom === 'c540')) && params.get('houses') === torcelloHouseReading
       ? torcelloHouseReading : '',
+    narthex: (era.id === 'c1120' || (comparing && compareFrom === 'c1120')) && params.get('narthex') === c1120Readings.narthex.value
+      ? c1120Readings.narthex.value : '',
+    fosca: (era.id === 'c1120' || (comparing && compareFrom === 'c1120')) && params.get('fosca') === c1120Readings.fosca.value
+      ? c1120Readings.fosca.value : '',
     settlement: settlementEditions.includes(comparing ? compareFrom : era.id) && params.get('settlement') === hiddenSettlement
       ? hiddenSettlement : '',
     people: params.get('people') !== hiddenPeople,
@@ -201,6 +215,10 @@ export function stateURL(state, href) {
   if ((state.era === 'c540' || (comparing && state.compareFrom === 'c540')) && state.houses === torcelloHouseReading)
     url.searchParams.set('houses', torcelloHouseReading)
   else url.searchParams.delete('houses')
+  for (const [key, { value }] of Object.entries(c1120Readings)) {
+    if ((state.era === 'c1120' || (comparing && state.compareFrom === 'c1120')) && state[key] === value) url.searchParams.set(key, value)
+    else url.searchParams.delete(key)
+  }
   if (settlementEditions.includes(comparing ? state.compareFrom : state.era) && state.settlement === hiddenSettlement)
     url.searchParams.set('settlement', hiddenSettlement)
   else url.searchParams.delete('settlement')

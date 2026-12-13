@@ -145,6 +145,11 @@ test('10% of the houses have an upper floor and 5% at most are masonry, in the f
   assert.ok(!firstRow.has('murano'))
   assert.ok(masonryAt(before, 'murano') > 0)
   assert.equal(masonryAt(output, 'murano'), masonryAt(before, 'murano'))
+  // The reader records of the houses say so in both languages.
+  for (const id of ['murano', 'civitas-strip']) {
+    assert.match(output.profiles[id].reasoning.appearance.en, /first row on the bank[\s\S]*Murano is the exception: its houses stand in inland rows/, id)
+    assert.match(output.profiles[id].reasoning.appearance.it, /prima fila sulla riva[\s\S]*Fa eccezione Murano: le sue case sorgono in file interne/, id)
+  }
   for (const { properties: p } of masonry) {
     assert.ok(['reused-roman-brick', 'altinella-brick'].includes(p.wall), p.id)
     assert.ok(p.building === 'elite' && p.storeys === 2 && p.roof === 'shingle', p.id)
@@ -176,11 +181,37 @@ test('the market block keeps its one-storey stalls, and the Gradenigo front of 1
     assert.ok(Math.abs(p.width - spec.stallM.width) < 0.06 && Math.abs(p.length - spec.stallM.depth) < 0.06, p.id)
     assert.deepEqual([p.storeys, p.height, p.wall, p.roof, p.pitch], [2, spec.eavesM.withUpperFloor, spec.wall, spec.roof, spec.pitchDeg], p.id)
   }
-  // Ten stalls of 2.6 m side by side make 26 m of the deed's 78 feet, 27.1 m.
+  // Ten stalls of 2.6 m side by side in one straight row make 26 m of the deed's 78 feet, 27.1 m.
   const centres = front.map(stall => centroid(ringOf(stall)))
   const length = Math.max(...centres.flatMap(a => centres.map(b => distance(a, b)))) + spec.stallM.width
-  assert.ok(length <= spec.frontageM && length >= spec.stalls * spec.stallM.width - 0.5, `${length.toFixed(1)} m`)
-  // Each stall stands on land with its front to the Grand Canal: its middle half its depth and half a metre from the water.
+  assert.ok(length <= spec.frontageM && Math.abs(length - spec.stalls * spec.stallM.width) < 0.05, `${length.toFixed(2)} m`)
+  // Their footprints may touch but never intersect: each, drawn 2% of the way in from its outline, about 3 cm, meets no
+  // other, which the rounding of the output to 1e-7° cannot hide.
+  const inset = feature => {
+    const ring = ringOf(feature)
+    const middle = centroid(ring)
+    return ring.map(point => point.map((value, axis) => value + (middle[axis] - value) * 0.02))
+  }
+  for (const [i, stall] of front.entries()) {
+    for (const other of front.slice(i + 1)) assert.ok(!ringsMeet(inset(stall), inset(other)), `${stall.properties.id} meets ${other.properties.id}`)
+  }
+  for (const [i, centre] of centres.slice(1).entries()) assert.ok(Math.abs(distance(centre, centres[i]) - spec.stallM.width) < 0.02, `stall ${i + 2}`)
+  // The row starts against the rio of San Giovanni, where the deed of 1051 puts Pietro Gradenigo's three shares, 58½
+  // feet on the canal. The terrain draws no rio; the block is Dorigo's first market quadrangle, which the rio closes on
+  // its north-west side, so the first stall stands where that side, carried on past the block's corner, meets the bank,
+  // and the row runs away from it along the canal.
+  const blockRing = ringOf(sites.get('rialto-market-block')).slice(0, 4)
+  const sidesOf = blockRing.map((a, i) => [a, blockRing[(i + 1) % 4]])
+  const [w, n] = sidesOf.reduce((best, side) => {
+    const reach = ([a, b]) => (b[1] + a[1] - b[0] - a[0]) / 2
+    return reach(side) > reach(best) ? side : best
+  })
+  const fromRio = point => Math.abs((n[0] - w[0]) * (point[1] - w[1]) - (n[1] - w[1]) * (point[0] - w[0])) / distance(w, n)
+  assert.ok(fromRio(centres[0]) <= spec.stallM.width / 2 + 0.6, `first stall ${fromRio(centres[0]).toFixed(2)} m from the rio's line`)
+  assert.ok(distance(centres[0], n) < distance(centres[0], w), 'beyond the north corner, towards the canal')
+  assert.ok(fromRio(centres.at(-1)) > fromRio(centres[0]) + 20, 'the row runs away from the rio')
+  // Each stall stands on land with its front to the Grand Canal, its front between half a metre and a metre and a half
+  // from the water.
   const land = terrain.editions.c1120.features.filter(({ classes }) => classes[1] === 'land')
   const canal = terrain.editions.c1120.features.filter(({ zone }) => zone === 'rivoalto-channel')
   const wet = point => canal.some(({ geometry }) => inGeometry(point, geometry))
@@ -197,7 +228,7 @@ test('the market block keeps its one-storey stalls, and the Gradenigo front of 1
         }
       }
     }
-    assert.ok(Math.abs(toWater - (spec.stallM.depth / 2 + 0.5)) < 0.15, `${stall.properties.id} ${toWater.toFixed(2)} m from the canal`)
+    assert.ok(toWater >= spec.stallM.depth / 2 + 0.45 && toWater <= spec.stallM.depth / 2 + 1.5, `${stall.properties.id} ${toWater.toFixed(2)} m from the canal`)
     // Nothing else stands between the stall and the water, nor on the water for 6 m before it: no house, landing, plot,
     // boat or ship.
     const across = [-outward[1], outward[0]]
@@ -216,6 +247,11 @@ test('the market block keeps its one-storey stalls, and the Gradenigo front of 1
   for (const attribute of ['position', 'footprint', 'height', 'roof', 'appearance', 'colour']) assert.equal(grades[attribute], 'C', attribute)
   assert.equal(grades.date, 'B')
   assert.match(output.profiles['gradenigo-canal-front'].reasoning.date.en, /July 1051/)
+  // The position is C from the deed, with its reasoning in both languages, and nothing on the record says D.
+  const { reasoning, note } = output.profiles['gradenigo-canal-front']
+  assert.match(reasoning.position.en, /rio of San Giovanni Confessore[^.]*58½ feet[\s\S]*\(C\)\.$/)
+  assert.match(reasoning.position.it, /rio di San Giovanni Confessore[^.]*58½ piedi[\s\S]*\(C\)\.$/)
+  for (const locale of ['en', 'it']) assert.doesNotMatch(note[locale] + reasoning.position[locale], /\(D\)|\bD\)/, locale)
   // The market's stalls take their colour from their timber and shingle too, C; their rows and count are conjectural.
   assert.equal(output.profiles['rialto-market'].grades.colour, 'C')
 })

@@ -123,13 +123,15 @@ function propertiesForEra(properties, era) {
 export const torcelloHouses = 'torcello-north-timber-houses'
 
 // An omitted arcade reading includes all evidence records for the atlas inventories. The same argument
-// carries the edition's other alternative readings, such as the c. 540 Torcello houses.
+// carries the edition's other alternative readings, such as the c. 540 Torcello houses, and at c. 1120 the sites its
+// readings leave out (state.js, c1120Readings).
 // Only c. 840 offers the four San Marco plans. c. 1000 draws the one plan whose records list it, Dorigo's, whatever
 // reading the link carries, and its c. 1000 evidence clears the reading.
 function visible(properties, era, reading, arcades) {
   return (properties.eras.includes(era) || carried(era, properties.id)) &&
     (!properties.reading || era === 'c1000' || properties.reading === reading) &&
     (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
+    (era !== 'c1120' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
     (!properties.alternative || arcades === undefined || arcades === properties.alternative)
 }
 

@@ -602,11 +602,12 @@ export function heldGround({ land: landPolygons, nuclei, report }) {
 }
 
 /**
- * A market's row of stalls on the bank of a water: up to `count` stalls side by side along the bank nearest `start`,
- * running from there the way `along` points, each `setbackM` behind the bank with its front to the water, as the
- * Gradenigo stalls of 1051 stood on the Grand Canal. A stall stands only wholly on land and clear of the sites. The
- * result also gives the ground each stall claims, the stall and its frontage from the bank `clearM` out over the water,
- * which the houses, landings and boats keep off.
+ * A market's row of stalls on the bank of a water: up to `count` stalls side by side in one straight row along the bank
+ * from the point nearest `start`, running from there the way `along` points, with their fronts to the water, as the
+ * Gradenigo stalls of 1051 stood on the Grand Canal. The stalls share the direction of the bank between the row's ends,
+ * so neighbours touch and never overlap, and the row stands back so that no stall's front comes within `setbackM` of
+ * the bank. A stall stands only wholly on land and clear of the sites. The result also gives the ground each stall
+ * claims, the stall and its frontage out to `clearM` beyond the bank, which the houses, landings and boats keep off.
  * @param {{edition: string, nucleus: string, start: number[], along: number[], land: ReturnType<typeof region>,
  *   highLand: ReturnType<typeof region>, water: ReturnType<typeof region>, exclusions: {id: string, polygon: Polygon}[],
  *   siteMarginM: number, count: number, setbackM: number, clearM: number, groundCheckM?: number,
@@ -628,12 +629,23 @@ export function placeBankStalls({ edition, nucleus, start, along, land, highLand
     if (Math.hypot(b[0] - a[0], b[1] - a[1]) > stall.widthM + 0.5) break
     run.push(samples[i])
   }
+  // The row's direction, from its first bank point to its last, and the inland side of it.
+  const origin = run[0].point
+  const chord = run.length > 1 ? [run.at(-1).point[0] - origin[0], run.at(-1).point[1] - origin[1]] : along
+  const dir = [chord[0] / Math.hypot(...chord), chord[1] / Math.hypot(...chord)]
+  const meanInward = run.reduce(([x, y], { inward }) => [x + inward[0], y + inward[1]], [0, 0])
+  const sign = Math.sign(-dir[1] * meanInward[0] + dir[0] * meanInward[1]) || 1
+  const inward = [-dir[1] * sign, dir[0] * sign]
+  // How far inland of the line through the first bank point each bank point of the run lies.
+  const inland = run.map(({ point }) => (point[0] - origin[0]) * inward[0] + (point[1] - origin[1]) * inward[1])
+  const front = Math.max(...inland) + setbackM
+  const shore = Math.min(...inland)
+  const at = (alongM, inwardM) => [origin[0] + dir[0] * alongM + inward[0] * inwardM, origin[1] + dir[1] * alongM + inward[1] * inwardM]
   const stalls = []
   const claims = []
-  for (const { point, inward } of run) {
+  for (let k = 0; k < count; k++) {
     /** @type {Rect} */
-    const rect = { centre: [point[0] + inward[0] * (setbackM + stall.depthM / 2), point[1] + inward[1] * (setbackM + stall.depthM / 2)],
-      u: inward, halfLength: stall.depthM / 2, halfWidth: stall.widthM / 2 }
+    const rect = { centre: at(k * stall.widthM, front + stall.depthM / 2), u: inward, halfLength: stall.depthM / 2, halfWidth: stall.widthM / 2 }
     const quad = corners(rect)
     if (!land.containsQuad(quad) || !solid(land, rect, groundCheckM) || !clear(corners(rect, siteMarginM))) continue
     stalls.push({
@@ -642,9 +654,8 @@ export function placeBankStalls({ edition, nucleus, start, along, land, highLand
       marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, groundCheckM), row: 0,
       slot: { point: rect.centre, inward, setback: setbackM, tier: 0 },
     })
-    const reach = (setbackM + stall.depthM + clearM) / 2
-    claims.push(corners({ centre: [point[0] + inward[0] * (setbackM + stall.depthM - reach), point[1] + inward[1] * (setbackM + stall.depthM - reach)],
-      u: inward, halfLength: reach, halfWidth: stall.widthM / 2 }))
+    const reach = (front + stall.depthM - shore + clearM) / 2
+    claims.push(corners({ centre: at(k * stall.widthM, front + stall.depthM - reach), u: inward, halfLength: reach, halfWidth: stall.widthM / 2 }))
   }
   const roofedM2 = stalls.reduce((sum, { rect }) => sum + 4 * rect.halfLength * rect.halfWidth, 0)
   return {

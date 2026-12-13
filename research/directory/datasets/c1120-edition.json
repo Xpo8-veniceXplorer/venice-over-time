@@ -69,8 +69,8 @@
       "it": "Insediamento congetturale intorno al 1120"
     },
     "summary": {
-      "en": "The conjectural houses, landings, boats, ships, fences, gardens and pens of c. 1120, the timber stalls of the Rialto market and the Gradenigo canal front, as scripts/early-settlement.mjs places them on the c. 1120 terrain: 2,329 households in 4,775 buildings, 2,049 of them in the Rialto archipelago, with a block-group record for each nucleus giving its households, extent, density and, for a new church hamlet, its free disc ground. Footprint, height and roof are D; the market's stalls keep their C size, height, roof and timber in conjectural rows, and the canal front, on the Grand Canal bank, keeps the C and B of its deed.",
-      "it": "Le case, gli approdi, le barche, le navi, le recinzioni, gli orti e i recinti congetturali del 1120 circa, le bancarelle lignee del mercato di Rialto e il fronte sul canale dei Gradenigo, come scripts/early-settlement.mjs li colloca sul terreno del 1120 circa: 2.329 nuclei familiari in 4.775 edifici, 2.049 nell’arcipelago di Rialto, con una scheda per ciascun nucleo che ne dà nuclei familiari, estensione, densità e, per un nuovo abitato attorno a una chiesa, il terreno libero del disco. Sagoma, altezza e tetto sono D; le bancarelle del mercato mantengono misura, altezza, copertura e legno di grado C in file congetturali, e il fronte sul canale, sulla riva del Canal Grande, mantiene i gradi C e B del suo atto."
+      "en": "The conjectural houses, landings, boats, ships, fences, gardens and pens of c. 1120, the timber stalls of the Rialto market and the Gradenigo canal front, as scripts/early-settlement.mjs places them on the c. 1120 terrain: 2,329 households in 4,774 buildings, 2,049 of them in the Rialto archipelago, with a block-group record for each nucleus giving its households, extent, density and, for a new church hamlet, its free disc ground. Footprint, height and roof are D; the market's stalls keep their C size, height, roof and timber in conjectural rows, and the canal front, on the Grand Canal bank, keeps the C and B of its deed.",
+      "it": "Le case, gli approdi, le barche, le navi, le recinzioni, gli orti e i recinti congetturali del 1120 circa, le bancarelle lignee del mercato di Rialto e il fronte sul canale dei Gradenigo, come scripts/early-settlement.mjs li colloca sul terreno del 1120 circa: 2.329 nuclei familiari in 4.774 edifici, 2.049 nell’arcipelago di Rialto, con una scheda per ciascun nucleo che ne dà nuclei familiari, estensione, densità e, per un nuovo abitato attorno a una chiesa, il terreno libero del disco. Sagoma, altezza e tetto sono D; le bancarelle del mercato mantengono misura, altezza, copertura e legno di grado C in file congetturali, e il fronte sul canale, sulla riva del Canal Grande, mantiene i gradi C e B del suo atto."
     },
     "editions": [
       "c1120"
@@ -114,5 +114,22 @@
       "ponte-di-rialto"
     ],
     "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/people/c1120.json",
+    "title": {
+      "en": "People at work in c. 1120",
+      "it": "Persone al lavoro nel 1120 circa"
+    },
+    "summary": {
+      "en": "The kinds of work the c. 1120 edition draws (gardener, herder, porter), each with its form, its dates and graded footprint, height, appearance and date, as at c. 1100; the 3 rules that place them in the gardens and pens of the conjectural settlement and at the Rialto market, behind the Gradenigo stalls on the Grand Canal, with the grade of the position each gives; and what the layer leaves out.",
+      "it": "I lavori che l’edizione del 1120 circa disegna (ortolano, pastore, facchino), ciascuno con la forma, le date e i gradi di impronta, altezza, aspetto e data, come nel 1100 circa; le 3 regole che li collocano negli orti e nei recinti dell’insediamento congetturale e al mercato di Rialto, dietro le botteghe dei Gradenigo sul Canal Grande, con il grado della posizione che ciascuna dà; e ciò che lo strato lascia fuori."
+    },
+    "editions": [
+      "c1120"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
   }
 ]

@@ -2,7 +2,6 @@ import maplibregl from 'maplibre-gl'
 import { Group } from 'three'
 import { lagoonModel as model } from './early-lagoon-model.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
-import { earlyRoofForm } from './early-roof-forms.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { earlyMeshSites } from './early-style.js'
 import { shadowStep } from './key-light.js'
@@ -24,8 +23,6 @@ export const revetmentSlope = 3 * bankSlope
 const tileSize = 512
 // A pixel of a zoom 14 tile covers about 3.4 m; MapLibre stretches it beyond.
 const maxzoom = 14
-// The coarsest zoom at which a tower's terrace levels the ground under it: a pixel of 13 m, against a shaft of about 8 m.
-const towerZoom = 12
 const protocol = 'early-relief'
 const circumference = 40075016.686
 const [west, south, east, north] = model.bounds
@@ -140,12 +137,7 @@ export function reliefTile(eraId, water, z, x, y, size = tileSize, readings = {}
   bankDown(heights, width, rise)
   // A scene model stands on the zoom 14 relief (reliefHeight), which alone levels the ground under it. At a coarser zoom
   // its footprint is a fraction of a pixel, and its terrace would raise the ground and the water around it.
-  // A tower's tall shadow reaches past its footprint's pixel at a coarser zoom, and levelling it would raise the water
-  // beside it; there its terrace levels the footprint alone, so the shaft and the roof model still stand at one height.
-  // Below towerZoom the tower is a fraction of a pixel, and its terrace, like a scene model's, would only raise the ground
-  // and the water around it.
-  const levels = terraces(eraId, water, readings).filter(({ model, tower }) => (!model || z >= maxzoom) && (!tower || z >= towerZoom))
-    .map(level => level.tower && z < maxzoom ? { ...level, shadows: [] } : level)
+  const levels = terraces(eraId, water, readings).filter(({ model }) => !model || z >= maxzoom)
   levelTerraces(heights, raised, levels, left, top, step, width, rise)
   const out = new Float32Array(size * size)
   for (let row = 0; row < size; row++) out.set(heights.subarray((row + margin) * width + margin, (row + margin) * width + margin + size), row * size)
@@ -210,10 +202,10 @@ function shore(raised, width, rise) {
 }
 
 /**
- * @typedef {{level: number, footprints: number[][][], shadows: number[][][], box: number[], model: boolean, tower: boolean}} Terrace
+ * @typedef {{level: number, footprints: number[][][], shadows: number[][][], box: number[], model: boolean}} Terrace
  * Footprints are the volumes' outer rings and shadows the ground each sweeps from an edge
  * (prismShadow), as closed rings in Mercator units; box is [left, top, right, bottom]. Model marks
- * a terrace only scene models stand on, and tower one that holds a tower under a pyramid or drum roof.
+ * a terrace only scene models stand on.
  */
 
 /**
@@ -349,7 +341,6 @@ export function terraces(eraId, water, readings = {}) {
     shadows: members.flatMap(({ sweeps }) => sweeps),
     box: [0, 1, 2, 3].map(i => (i < 2 ? Math.min : Math.max)(...members.map(({ box }) => box[i]))),
     model: members.every(({ model }) => model),
-    tower: members.some(({ tower }) => tower),
   }))
   terraceCache.set(key, result)
   return result
@@ -385,10 +376,7 @@ function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }
       const corners = [footprint, ...sweeps].flat()
       const box = [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...corners.map(point => point[axis])))
       const area = Math.abs(footprint.slice(1).reduce((sum, [bx, by], i) => sum + footprint[i][0] * by - bx * footprint[i][1], 0)) / 2
-      // A tower or centrally planned church under a pyramid or drum roof, such as the campanile and Santa Fosca at Torcello
-      // at c. 1120.
-      const tower = ['pyramid', 'drum'].includes(earlyRoofForm(eraId, properties.id)?.form ?? '')
-      return { footprint, sweeps, box, centroid, area, model: meshes.includes(properties.id), tower }
+      return { footprint, sweeps, box, centroid, area, model: meshes.includes(properties.id) }
     })
   })
 }

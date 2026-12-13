@@ -202,8 +202,8 @@
           "material": "C"
         },
         "reason": {
-          "en": "5% of the households (3–8%, the c. 1120 packet, as at c. 1100) have a masonry house: half the two-level houses, spread among them, drawn as Dorigo’s domus maiores at 8 × 15 m, two storeys with eaves at 5.5 m, with walls of reused Roman brick and of altinella brick in turn and a roof of shingle. Each stands in the first row on the bank, with the timber buildings of its plot behind it, as the deed of July 1115 at San Zulian describes a stone house with a stone upper building on the bank beside timber and stone buildings (placement C). Dorigo spreads the push to brick that the fires gave over 1106–1167 without a count, so the share is not raised (direction C, value D).",
-          "it": "Il 5% dei nuclei familiari (3–8%, il pacchetto del 1120 circa, come nel 1100) ha una casa in muratura: metà delle case su due livelli, distribuite tra loro, disegnate come le domus maiores di Dorigo di 8 × 15 m, a due piani con gronda a 5,5 m, con pareti alternativamente di laterizi romani di reimpiego e di altinelle e tetto di scandole. Ognuna sorge nella prima fila sulla riva, con gli edifici lignei del suo lotto dietro, come l’atto del luglio 1115 a San Zulian descrive una casa di pietra con un solaio di pietra sulla riva accanto a edifici di legno e di pietra (collocazione C). Dorigo distribuisce sul 1106–1167 la spinta al laterizio data dagli incendi senza un conteggio, perciò la quota non è aumentata (tendenza C, valore D)."
+          "en": "5% of the households (3–8%, the c. 1120 packet, as at c. 1100) have a masonry house: half the two-level houses, spread among them, drawn as Dorigo’s domus maiores at 8 × 15 m, two storeys with eaves at 5.5 m, with walls of reused Roman brick and of altinella brick in turn and a roof of shingle. Each stands in the first row on the bank, with the timber buildings of its plot behind it, as the deed of July 1115 at San Zulian describes a stone house with a stone upper building on the bank beside timber and stone buildings (placement C). Murano is the exception: its houses stand in inland rows, none in a first row on the bank, so its masonry houses stand among them in those rows, as at c. 1100. Dorigo spreads the push to brick that the fires gave over 1106–1167 without a count, so the share is not raised (direction C, value D).",
+          "it": "Il 5% dei nuclei familiari (3–8%, il pacchetto del 1120 circa, come nel 1100) ha una casa in muratura: metà delle case su due livelli, distribuite tra loro, disegnate come le domus maiores di Dorigo di 8 × 15 m, a due piani con gronda a 5,5 m, con pareti alternativamente di laterizi romani di reimpiego e di altinelle e tetto di scandole. Ognuna sorge nella prima fila sulla riva, con gli edifici lignei del suo lotto dietro, come l’atto del luglio 1115 a San Zulian descrive una casa di pietra con un solaio di pietra sulla riva accanto a edifici di legno e di pietra (collocazione C). Fa eccezione Murano: le sue case sorgono in file interne, nessuna in una prima fila sulla riva, perciò le sue case in muratura sorgono tra esse in quelle file, come nel 1100 circa. Dorigo distribuisce sul 1106–1167 la spinta al laterizio data dagli incendi senza un conteggio, perciò la quota non è aumentata (tendenza C, valore D)."
         },
         "sourceIds": [
           "early-1120",
@@ -1622,8 +1622,8 @@
           "state": "present",
           "massing": "default-on",
           "text": {
-            "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal north of the market block, carried from c. 1050, since no record dates their removal.",
-            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande a nord dell’isolato del mercato, riportate dal 1050 circa, poiché nessuna fonte ne data la scomparsa."
+            "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal at the north end of the market block, from the mouth of the rio of San Giovanni, carried from c. 1050, since no record dates their removal.",
+            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande all’estremità settentrionale dell’isolato del mercato, dalla foce del rio di San Giovanni, riportate dal 1050 circa, poiché nessuna fonte ne data la scomparsa."
           },
           "extentHa": {
             "value": 0.01,
@@ -1635,19 +1635,19 @@
           },
           "market": {
             "blockId": "rialto-market-block",
-            "rowsM": [
-              -33.5
-            ],
-            "edgeM": 3,
             "bank": {
               "stalls": 10,
               "zone": "rivoalto-channel",
               "setbackM": 0.5,
-              "clearM": 6
+              "clearM": 6,
+              "mouth": {
+                "end": -1,
+                "side": -1
+              }
             },
             "note": {
-              "en": "One row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, half a metre behind the modelled bank, from the point of the bank nearest the north-west end of the market block’s side on the canal, as research/data/early-1050.json defines the row (houses.parameters.c1050.marketCanalFront). Its stalls face the canal, and no house, landing or boat stands between them and the water. Its place along the bank is conjectural (D); the stalls keep the deed’s C.",
-              "it": "Una fila sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, mezzo metro dietro la riva del modello, dal punto della riva più vicino all’estremità nord-occidentale del lato dell’isolato del mercato sul canale, come research/data/early-1050.json definisce la fila (houses.parameters.c1050.marketCanalFront). Le sue botteghe guardano il canale, e nessuna casa, approdo o barca sta tra esse e l’acqua. La sua posizione lungo la riva è congetturale (D); le botteghe mantengono il grado C dell’atto."
+              "en": "One straight row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, its stalls side by side and facing the canal, each front at least half a metre behind the modelled bank, with no house, landing or boat between them and the water. The row starts at the mouth of the rio of San Giovanni Confessore, against which the deed puts Pietro Gradenigo’s three shares, and runs south-east along the bank: Pietro’s 58½ feet (20.3 m) on the canal, then Gradonico’s 19½ feet (position C).",
+              "it": "Una fila diritta sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, con le botteghe affiancate e rivolte al canale, ciascuna con il fronte almeno mezzo metro dietro la riva del modello, senza case, approdi o barche tra esse e l’acqua. La fila comincia alla foce del rio di San Giovanni Confessore, contro il quale l’atto pone le tre quote di Pietro Gradenigo, e corre verso sud-est lungo la riva: i 58½ piedi (20,3 m) di Pietro sul canale, poi i 19½ piedi di Gradonico (posizione C)."
             },
             "stall": {
               "widthM": 2.6,
@@ -1667,8 +1667,8 @@
               },
               "reason": {
                 "position": {
-                  "en": "The deed puts Pietro's shares against the rio of San Giovanni Confessore and the other end against the stalls of the Aurio heirs. Agazzi has the rio turn north to the Grand Canal, Dorigo has it bound the first market quadrangle; both readings, and the butchers' stalls, point to the north end of the block, towards the later Beccarie.",
-                  "it": "L’atto pone le quote di Pietro contro il rio di San Giovanni Confessore e l’altra estremità contro le botteghe degli eredi di Stefano Aurio. Per Agazzi il rio piegava a nord verso il Canal Grande, per Dorigo delimitava il primo quadrilatero del mercato; entrambe le letture, e le beccherie, indicano l’estremità settentrionale dell’isolato, verso le future Beccarie."
+                  "en": "The deed of 1051 puts Pietro Gradenigo’s three shares against the rio of San Giovanni Confessore, one end on the canal, with 58½ feet on the canal. Dorigo has the rio close his first market quadrangle, which the market block follows; Agazzi has it turn north to the Grand Canal, by the later Beccarie; either way it met the canal at the north end of the market ground. The terrain draws no rio, so the row starts on the modelled bank where the block’s north-west side, carried on past its north corner, meets the Grand Canal, the nearest point of the bank to the rio’s mouth in Dorigo’s reading (C).",
+                  "it": "L’atto del 1051 pone le tre quote di Pietro Gradenigo contro il rio di San Giovanni Confessore, con un’estremità sul canale e 58½ piedi sul canale. Per Dorigo il rio chiudeva il suo primo quadrilatero del mercato, che l’isolato segue; per Agazzi piegava a nord verso il Canal Grande, presso le future Beccarie; in entrambi i casi raggiungeva il canale all’estremità settentrionale dell’area del mercato. Il terreno non disegna il rio, perciò la fila comincia sulla riva del modello dove il lato nord-occidentale dell’isolato, prolungato oltre l’angolo settentrionale, incontra il Canal Grande, il punto della riva più vicino alla foce del rio nella lettura di Dorigo (C)."
                 },
                 "footprint": {
                   "en": "The deed gives 58½ + 19½ = 78 feet on the canal. In the Venetian foot of 0.3477 m that is 27.1 m, the unit in which c. 1100 draws Dorigo's statio of 7–8 by 10–12 feet as 2.6 × 3.85 m, so the front holds about ten stalls; in the Roman foot it is 23.1 m (Agazzi).",

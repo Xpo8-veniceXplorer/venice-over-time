@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import appearance from '../research/data/period-appearance.json' with { type: 'json' }
 import { outputPath } from '../scripts/early-settlement.mjs'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
@@ -12,13 +13,17 @@ import { earlyDucalLandmarks } from '../src/early-ducal.js'
 import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
+import { earlySceneLandmarks } from '../src/early-reconstruction.js'
+import { onRelief, reliefHeight, terraces } from '../src/early-relief.js'
 import { earlyEditionNotes, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { drawsEarlyRoof, earlyRoofForm } from '../src/early-roof-forms.js'
+import { earlyRoofLandmarks } from '../src/early-roof-meshes.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyMeshSites, earlyStyle } from '../src/early-style.js'
 import { landmarkMaterialId } from '../src/engraving.js'
 import { escape as h } from '../src/markup.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
-import { hiddenSettlement, lidoMainlandAreaEditions, readState, settlementEditions, stateURL } from '../src/state.js'
+import { alternativeReading, c1120Readings, hiddenSettlement, lidoMainlandAreaEditions, readState, settlementEditions, stateURL } from '../src/state.js'
 import { timelinePositions } from '../src/timeline.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
@@ -277,4 +282,110 @@ test('the rights checker gives the c. 1120 settlement export the row of the othe
   assert.equal(hits.length, 1)
   assert.match(rightsRows[hits[0]][0], /early-settlement-c1120-/)
   assert.deepEqual(rowsFor('assets/early-settlement-c1100-BFD4iS2P.geojson'), hits)
+})
+
+test('the two contested c. 1120 readings switch from the reader and restore from a shared link', () => {
+  for (const [locale, path] of [['en', '/'], ['it', '/it/']]) {
+    const eras = editions(locale)
+    const era = eras.find(({ id }) => id === 'c1120')
+    for (const [key, placeId, other] of [['narthex', 'basilica-di-san-marco', /Without the narthex|Senza nartece/],
+      ['fosca', 'early-torcello', /Traditional 12th-century date|Datazione tradizionale al XII secolo/]]) {
+      const { value, site } = c1120Readings[key]
+      const start = readState(`?era=c1120&place=${placeId}&view=3d&${key}=invalid`, eras, allPlaces)
+      assert.equal(start[key], '', `${key} invalid`)
+      const place = placeForEra(era, placeId, locale)
+      const story = state => earlyStory(era, place, nearestObservation(place, era.year), state, locale, path)
+      // The default reading draws the site; the switch names the other reading and each reading's sources.
+      assert.match(story(start), new RegExp(`<select id="c1120-${key}" data-c1120-${key}>`))
+      assert.ok(story(start).includes(`value="" selected>`))
+      assert.match(story(start), other)
+      assert.ok(story(start).includes(`data-review-feature="${site}"`))
+      const { sources } = earlySiteRecord(site, 'c1120')
+      const cited = key === 'narthex' ? ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'] : ['lorenzoni-1992', 'lorenzoni-2000-venezia']
+      for (const id of cited) assert.ok(story(start).includes(`href="${h(sources[id].url)}"`), `${key} cites ${id}`)
+      // The link carries the other reading, and opening it restores it.
+      const url = stateURL({ ...start, [key]: value }, 'https://example.org' + path)
+      assert.equal(url.searchParams.get(key), value)
+      const reopen = readState(url.search, eras, allPlaces)
+      assert.equal(reopen[key], value)
+      assert.ok(story(reopen).includes(`value="${value}" selected>`))
+      assert.ok(!story(reopen).includes(`data-review-feature="${site}"`))
+      assert.equal(alternativeReading('c1120', reopen), site)
+      // Another edition drops the parameter, and so does an edition opened with it.
+      assert.equal(stateURL({ ...reopen, era: 'c1100' }, url).searchParams.has(key), false)
+      assert.equal(readState(`?era=c1200&${key}=${value}`, eras, allPlaces)[key], '')
+      // Comparing c. 1120 with today keeps it.
+      const today = stateURL({ ...reopen, era: 'today', view: 'today', compareFrom: 'c1120', compareView: '3d' }, url)
+      assert.equal(readState(today.search, eras, allPlaces)[key], value)
+    }
+    // Both readings at once.
+    const both = readState('?era=c1120&view=3d&narthex=absent&fosca=later', eras, allPlaces)
+    assert.equal(alternativeReading('c1120', both), 'ducal-basilica-west,torcello-santa-fosca')
+    assert.equal(alternativeReading('c1120', readState('?era=c1120&view=3d', eras, allPlaces)), '')
+  }
+})
+
+test('each c. 1120 reading leaves its site out of the flat view, the 3D meshes and the relief', () => {
+  const ids = Object.values(c1120Readings).map(({ site }) => site)
+  for (const [alternative, absent] of [['', []], ['ducal-basilica-west', ['ducal-basilica-west']],
+    ['torcello-santa-fosca', ['torcello-santa-fosca']], ['ducal-basilica-west,torcello-santa-fosca', ids]]) {
+    const { features } = earlySiteFeatures('c1120', 'dorigo', alternative)
+    for (const id of ids) assert.equal(features.some(({ properties }) => properties.id === id), !absent.includes(id), `${alternative}: ${id}`)
+    for (const flat of [true, false]) {
+      const drawn = earlyStyle('c1120', { flat, arcades: alternative }).sources['early-sites'].data.features.map(({ properties }) => properties.id)
+      for (const id of ids) assert.equal(drawn.includes(id), !absent.includes(id), `${flat ? 'flat' : '3d'} ${alternative}: ${id}`)
+    }
+    // The narthex's façade and Santa Fosca's walls and roof go with their sites.
+    const meshes = earlySceneLandmarks('c1120', features, 'dorigo', alternative).map(({ id }) => id)
+    for (const id of ids) assert.equal(meshes.includes(id), !absent.includes(id), `meshes ${alternative}: ${id}`)
+    assert.ok(meshes.includes('ducal-basilica') && meshes.includes('torcello-campanile'))
+    // The relief levels no terrace for a site the reading leaves out.
+    const footprints = terraces('c1120', 'working', { reading: 'dorigo', arcades: alternative }).flatMap(({ footprints }) => footprints).length
+    assert.equal(footprints, terraces('c1120', 'working').flatMap(({ footprints }) => footprints).length - absent.length, alternative)
+  }
+  // The inventories and the other editions keep every record.
+  for (const id of ids) {
+    assert.ok(earlySiteFeatures('c1120').features.some(({ properties }) => properties.id === id))
+    assert.ok(earlySiteRecord(id, 'c1120'))
+  }
+  assert.deepEqual(earlySiteFeatures('c1200', 'dorigo', 'ducal-basilica-west,torcello-santa-fosca').features.map(({ properties }) => properties.id),
+    earlySiteFeatures('c1200', 'dorigo', '').features.map(({ properties }) => properties.id))
+})
+
+test('Torcello’s campanile and Santa Fosca stand whole on one ground at every zoom of the c. 1120 relief', () => {
+  for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
+    const style = earlyStyle('c1120', { water })
+    const volume = featureFilter(/** @type {any} */ (style.layers.find(({ id }) => id === 'early-site-volume')).filter)
+    const { features } = earlySiteFeatures('c1120', 'dorigo', '', { water })
+    const roofs = earlyRoofLandmarks('c1120', features)
+    for (const id of ['torcello-campanile', 'torcello-santa-fosca']) {
+      const { properties } = features.find(({ properties: p }) => p.id === id)
+      // The map extrudes no part of the tower, which MapLibre would stand on each zoom's relief.
+      assert.ok(!volume.filter({ zoom: 11 }, { type: 3, properties, geometry: [] }), `${water} ${id} extruded`)
+      // Its mesh draws the walls from the ground to the eaves and the roof above them, one model on one ground.
+      const roof = roofs.find(landmark => landmark.id === id)
+      assert.equal(roof.checkExtrusions, false)
+      const model = roof.build(false)
+      const parts = new Map(model.children.map(mesh => [mesh.material.name, mesh]))
+      for (const name of ['landmark-wall', 'landmark-roof']) assert.ok(parts.has(name), `${id} ${name}`)
+      const wall = parts.get('landmark-wall').geometry
+      wall.computeBoundingBox()
+      assert.ok(Math.abs(wall.boundingBox.min.z) < 1e-6 && wall.boundingBox.max.z >= properties.height - 1e-6, `${id} walls from the ground`)
+      const top = parts.get('landmark-roof').geometry
+      top.computeBoundingBox()
+      assert.ok(top.boundingBox.min.z >= properties.height - 1e-6, `${id} roof above the eaves`)
+      // On the relief, shaft and roof share the zoom 14 ground under the tower, whatever the zoom of the map.
+      const ground = reliefHeight('c1120', water, roof.coordinate)
+      const placed = onRelief(roof, 'c1120', water).build(false)
+      assert.equal(placed.userData.ground ?? 0, ground > 0 ? ground : 0, `${water} ${id}`)
+      // It stands as a scene model: only the zoom 14 relief levels the ground under it.
+      assert.ok(earlyMeshSites('c1120').includes(id))
+      for (const mesh of model.children) {
+        mesh.geometry.dispose()
+        mesh.material.dispose()
+      }
+    }
+  }
+  // c. 1200 has no relief, so its towers keep their extruded shafts under the roof.
+  assert.ok(!earlyMeshSites('c1200').includes('torcello-campanile'))
 })
