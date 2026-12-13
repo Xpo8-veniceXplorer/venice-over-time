@@ -110,7 +110,9 @@ test('the hull frame keeps its contract for every recorded vessel type', () => {
       // The floor or deck lies within the hull's height, and a gondola's port half is never the narrower.
       assert.ok(frame.deck(t) >= 0 && frame.deck(t) <= frame.gunwale(t), id + ': deck at ' + t)
       assert.ok(frame.half(t, -1) <= frame.half(t, 1) + 1e-9, id + ': port half at ' + t)
-      assert.ok(frame.half(t) >= 0 && frame.half(t) <= form.beamM / 2 + 1e-9, id + ': half-beam at ' + t)
+      // An asymmetric gondola's port half is wider by half its asymmetry, its starboard half narrower by as much.
+      const port = form.beamM / 2 + (form.asymmetryM ?? 0) / 2
+      assert.ok(frame.half(t) >= 0 && frame.half(t) <= port + 1e-9, id + ': half-beam at ' + t)
     }
   }
 })

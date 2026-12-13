@@ -120,12 +120,32 @@ test('each boat’s speed lies within a tenth of its type’s, the same every ti
   assert.notEqual(boatSpeed('1846-a', 3.6), boatSpeed('1846-b', 3.6))
 })
 
-test('the rowers swing between the two ends of a stroke about twice in five seconds', () => {
-  const values = Array.from({ length: 1000 }, (_, i) => rowingInfluence('1846-gondola-1', i * 0.01))
-  assert.ok(values.every(value => value >= 0 && value <= 1))
-  assert.ok(Math.max(...values) > 0.99 && Math.min(...values) < 0.01)
-  const strokes = values.filter((value, i) => i && values[i - 1] < 0.5 && value >= 0.5).length
-  assert.ok(strokes >= 4 && strokes <= 5)
+test('each stroke carries a rowed boat about 5.5 m, at 10 to 20 strokes a minute', () => {
+  const strokesIn = (/** @type {string} */ id, /** @type {number} */ speed) => {
+    const values = Array.from({ length: 6000 }, (_, i) => rowingInfluence(id, i * 0.01, speed))
+    assert.ok(values.every(value => value >= 0 && value <= 1))
+    assert.ok(Math.max(...values) > 0.99 && Math.min(...values) < 0.01)
+    return values.filter((value, i) => i && values[i - 1] < 0.5 && value >= 0.5).length
+  }
+  for (const id of ['1846-gondola-1', '1997-w-abc', 'today-w-xyz']) {
+    // A gondola at 4 km/h takes Cherini's 10–13 strokes a minute; one at 6.5 km/h about 20, each stroke still 5–6 m.
+    const cruising = strokesIn(id, 4 / 3.6)
+    assert.ok(cruising >= 10 && cruising <= 13, id + ': ' + cruising + ' strokes a minute at 4 km/h')
+    const fast = strokesIn(id, 6.5 / 3.6)
+    assert.ok(fast >= 18 && fast <= 21, id + ': ' + fast + ' strokes a minute at 6.5 km/h')
+    assert.ok(fast * 5 <= 6.5 / 3.6 * 60 && 6.5 / 3.6 * 60 <= fast * 6.2, id + ': each stroke about 5.5 m')
+    // A slow, heavy barge strokes no slower than 10 a minute, with shorter strokes; nothing strokes faster than 20.
+    assert.ok(strokesIn(id, 2 / 3.6) >= 9)
+    assert.ok(strokesIn(id, 8 / 3.6) <= 20)
+  }
+  // The bounds hold for every boat, its own small variation included.
+  for (let i = 0; i < 200; i++) {
+    for (const speed of [0.3, 3]) {
+      const values = Array.from({ length: 6000 }, (_, k) => rowingInfluence('w-' + i, k * 0.01, speed))
+      const strokes = values.filter((value, k) => k && values[k - 1] < 0.5 && value >= 0.5).length
+      assert.ok(strokes >= 9 && strokes <= 20, 'w-' + i + ' at ' + speed + ' m/s: ' + strokes)
+    }
+  }
 })
 
 test('boats rock least in a rio and most in open water, and long vessels least', () => {

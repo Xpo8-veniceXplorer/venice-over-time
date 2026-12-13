@@ -1,6 +1,6 @@
 # 1500 · Boats and ships
 
-The 1500 edition puts still boats and ships on its water: small boats moored along the banks and a few under way, placed by rule, and 82 larger vessels placed one by one where Jacopo de’ Barbari’s woodcut draws them, in the basin of San Marco, off the Riva degli Schiavoni and Castello, and in the Arsenale. This note gives the sources read, the vessel types and their sizes, how the densities were counted and how each berth was placed. The record is [`research/data/boats/1500.json`](../../data/boats/1500.json); the [method note](boats-method.md) explains how the placement script and the renderer use it.
+The 1500 edition puts boats and ships on its water: small boats moored along the banks and others under way, placed by rule, the boats under way rowed or sailed along their routes, and 82 larger vessels placed one by one where Jacopo de’ Barbari’s woodcut draws them, in the basin of San Marco, off the Riva degli Schiavoni and Castello, and in the Arsenale. This note gives the sources read, the vessel types and their sizes, their speeds and crews under way, how the densities were counted and how each berth was placed. The record is [`research/data/boats/1500.json`](../../data/boats/1500.json); the [method note](boats-method.md) explains how the placement script and the renderer use it.
 
 ## Sources read
 
@@ -17,6 +17,10 @@ The 1500 edition puts still boats and ships on its water: small boats moored alo
 | Italian Wikipedia, *Bucintoro*. [Revision 152308675](https://it.wikipedia.org/w/index.php?title=Bucintoro&oldid=152308675) | The Bucintoro was kept first in a basin of the Arsenale, as the woodcut shows, later in a covered shed; in 1492 the Senate found it too old to stay afloat much longer and repairs began. | The Bucintoro’s place in 1500. |
 | Italian Wikipedia, *Gondola*. [Revision 152935227](https://it.wikipedia.org/w/index.php?title=Gondola&oldid=152935227) | First named in a privilege of Doge Vitale Falier of 1094. Gentile Bellini’s painting of about 1500 shows gondolas shorter, wider and less slender than today’s, without asymmetry, their decks flat and very low; the black came from pitch; about 10,000 gondolas in 1580; today’s gondola 10.85 × 1.5 m. | The gondola’s size, date and count. |
 | Italian Wikipedia, *Burchio*. [Revision 149200177](https://it.wikipedia.org/w/index.php?title=Burchio&oldid=149200177) | A large flat-bottomed cargo boat of the lagoon, 20–35 m long, drawing up to 2 m, with a raised pointed bow, two masts with lug sails, also rowed or poled. | The cargo boat’s size. |
+| Gentile Bellini, *Miracle of the Relic of the Cross at the Bridge of San Lorenzo*, 1500, Gallerie dell’Accademia. [Commons file](https://commons.wikimedia.org/wiki/File:Accademia_-_Miracolo_della_reliquia_della_Croce_al_ponte_di_San_Lorenzo_-_Gentile_Bellini_-_cat.568.jpg) | Dark gondolas rowed standing by one or two gondoliers, with carved forcole on the gunwale; the gondoliers in doublets, coloured hose and black caps. | The gondola’s crew and the crews’ dress. |
+| Gilberto Penzo, Venetian rowing and river boats. [Voga alla veneta](https://www.veniceboats.com/it-flotta-barche-voga.htm) · [Barche fluviali](https://www.veniceboats.com/it-flotta-barche-fluviali.htm) | The rower stands facing forward with the oar in a forcola, two or more rowing on alternate sides; the burcio had oars and two lug sails. | The crews’ stance and oar sides; the burchio’s crew. |
+| Murray, *Handbook for Travellers in Northern Italy*, 1852, p. 349, and Capelli and others, *Energy cost and efficiency of sculling a Venetian gondola*, 1990. [Murray](https://archive.org/details/handbookfortrav18firgoog) · [Capelli](https://pubmed.ncbi.nlm.nih.gov/2347317/) | 4–5 hours with two rowers for the 20 miles from Venice to Chioggia; a gondola’s drag rising as the 2.21 power of its speed. | The rowed boats’ speeds, carried back. |
+| Alessandro Marzo Magno, *Venezia, le leggende dei ferri*, Il Gazzettino, 16 May 2021. [Article](https://www.ilgazzettino.it/nordest/venezia/gondole_leggende_ferri_denti_gondole-5963180.html) | Marzo Magno writes that Carpaccio’s and Bellini’s gondolas show a simple metal covering at the bow, and that the irons at bow and stern became matched between the 16th and 17th centuries; the smith Ermanno Ervas, whom he quotes, reads the ferro as a guard for the bow against the bank. | Why no ferro is drawn in 1500. |
 | OpenStreetMap ways 960676911 and 173629659 v23, read through the OpenStreetMap API on 11 December 2026. [Darsena Arsenale Vecchio](https://www.openstreetmap.org/way/960676911) · [Darsena Grande](https://www.openstreetmap.org/way/173629659/history/23) | The present outlines of the old basin and of the joined new basins. | The plan of the Arsenale’s basins. |
 
 Frederic C. Lane’s *Venetian Ships and Shipbuilders of the Renaissance* (1934) is only lendable online, and no open copy of the *Fabrica di galere* or of Renard Gluzman’s *Venetian Shipping* (2021) was found, so no dimension is taken from them.
@@ -40,7 +44,7 @@ The supported years run from the earliest dated evidence used to the latest: the
 
 ## Colour
 
-Colour comes only from the two Carpaccio canvases, sampled as mean RGB over patches of each reproduction.
+Colour comes only from dated paintings: the two Carpaccio canvases and, for the crews’ dress, Gentile Bellini’s canvas of 1500, sampled as mean RGB over patches of each reproduction.
 
 - **Gondolas and small boats.** The directory’s Commons file of the Rialto canvas (4,326 × 4,068 px) gives the hulls #1c2420 and #0d1d1b and the felze cover #282a1e. The Yorck Project reproduction (3,176 × 2,967 px) is warmer and lighter: hulls #352726 and #3b2a2b, felze #62473e. The two photographs differ in exposure and varnish, so the record takes the mean of the two: hull #272525, felze #45382e. Both agree that the hulls are almost black.
 - **Ships.** The Saint Ursula canvas (5,558 × 2,506 px) gives the round ship’s lower hull #654e55, its castle #b78170 and its mainmast #957373. The photograph has a slight rose cast. The lateen ships and galleys take the same colours as a related type, graded C.
@@ -70,6 +74,23 @@ Counted on the woodcut:
 - **Grand Canal.** About 8 on the reach above Rialto, 7 from Rialto to San Benedetto, 17 from Ca’ Foscari to the Carità and about 15 from the Carità to the mouth, with about 10 estimated on the upper reach towards Santa Lucia, where they were not counted one by one: about 55 (40–70). The canal class also holds the Cannaregio canal, where the print shows almost none.
 - **Open water.** About 74 small boats under way across the basin of San Marco, the Giudecca canal, the water off Castello and San Pietro and the lagoon edge north of the city, not counting the galleys and the boats far out on the lagoon: 70 (50–90).
 - **Rii.** Hidden in the print. The Grand Canal carries about 0.9 boats per 100 m of its length; at a fifth of that rate the rii, about 40 km long, carry about 80 (30–160).
+
+## Speeds and crews under way
+
+Each type in the under-way mixes has a working speed and a crew, graded together as its motion. Sampled colours are mean RGB over patches of the same reproductions as above.
+
+| Type | Speed | Crew | Motion | Basis |
+| --- | ---: | --- | --- | --- |
+| Gondola | 5.5 km/h | one gondolier standing on the stern deck, oar to starboard | C | Carpaccio’s Rialto canvas (c. 1494–1496) and Gentile Bellini’s *Miracle at the Bridge of San Lorenzo* (1500) paint covered gondolas rowed by one standing gondolier at the stern, Bellini’s with carved forcole on the gunwale; Bellini also paints one rowed by two. Murray’s 4–5 hours with two rowers for the 20 miles to Chioggia (1852) give 6.4–8 km/h; with Capelli’s drag rising as the 2.21 power of speed, one rower gives 5.2–6.4 km/h. |
+| Rowing boat (*barca*) | 6 km/h | two standing rowers, stern and bow, on alternate sides | C | The woodcut draws the working boats in the basin rowed standing by two to five and the smaller boats on the Grand Canal by one or two; a little below the two-rower gondola, as often laden. |
+| Cargo boat (*burchio*) | 3 km/h | a helmsman at the stern tiller and two standing rowers forward of the cabin | D | Wikipedia and Penzo give the burchio oars, poles and lug sails and a tiller at the stern; no crew of 1500 was read. Penzo quotes Goldoni’s burchiello of 1760, towed on the Brenta at a mile every twenty minutes, about 5 km/h, but no speed of a burchio rowed or sailed about 1500. |
+| Lateen ship (*nave latina*) | 6 km/h | a helmsman forward of the sterncastle and five hands | D | Michael of Rhodes gives the ship a stern rudder, and the Museo Galileo’s commentary notes that the lateen rig required a great deal of manpower; no crew list or speed was read. The lateen ships under way keep to the basin of San Marco, the Giudecca canal and the water off Castello and the Arsenale, where the woodcut draws its ships. |
+
+**Dress.** Carpaccio’s gondoliers at Rialto wear short doublets, most of them light blue (sampled #7a999b and #546a70), red hose and small red caps (#ba5d36 and #6e372a); Bellini’s at San Lorenzo wear doublets of teal blue (#649eaa) or dark cloth, coloured hose and black caps. The crews are drawn in the mean of the three blue doublets, #668b92, the renderer drawing the legs a darker shade of it; the gondoliers wear the mean of Carpaccio’s red caps, #944a30. No sash is drawn, as neither painter shows one. No painting read tells the working boatmen and sailors apart, so the other crews wear the same doublet, bareheaded.
+
+**Sails.** Under way on open water the burchio sets its lug sail and the lateen ship both lateen sails; moored, at a berth or in a canal they are furled. Both take #e2b4a3, the lit part of the set mainsail of the round ship in Carpaccio’s Saint Ursula canvas, read on the Commons file at 1,920 px, with its slight rose cast. No bowsprit is drawn on the lateen ship; the round ship, which is never under way, carries one, as the woodcut draws. The burchio’s cabin is drawn with a band of glazed windows along each side and a door at each end, which no source shows.
+
+**The gondola’s ends.** No ferro is drawn in 1500. Carpaccio paints only a small pale cap at the tip of some bows, and Bellini plain bows: Marzo Magno, writing in Il Gazzettino (2021), sees in both a simple metal covering like the s-ciopon’s, and dates matched irons at bow and stern only to between the 16th and 17th centuries. The renderer’s felze is a closed cloth cabin with small windows and a door, where both painters show a frame of hoops with open sides, so the gondola’s appearance is graded C. [Open questions](../../directory/gaps/boats-1500-1600-motion.json)
 
 ## Berths
 
@@ -181,4 +202,4 @@ A dry run of the placement script (`placeBoats` with the 1500 context, nothing w
 
 - The small craft rafted against the Molo and the Riva, and the ships of which only the masts show among the rows or behind the customs sheds, are left to the mooring rule.
 - The galley hulls drawn under the Arsenale’s covered slips and the ship on the stocks in its open yard stand on land.
-- The sailing and rowing boats far out on the lagoon lie beyond the under-way rule’s reach. Boats drawn under sail are drawn, like every boat here, with their sails furled.
+- The sailing and rowing boats far out on the lagoon lie beyond the under-way rule’s reach. The boats under way nearer the city that carry sails set them on open water.

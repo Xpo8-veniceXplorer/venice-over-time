@@ -22,24 +22,32 @@ The c. 1729 edition shows the water as Ughi's plan and Canaletto's early views h
 | Veneziamuseo, [Venetian frigates](https://www.veneziamuseo.it/arsenal/schede_arsenal/fregate.htm) | web | The navy's frigate classes in Venetian feet and metres; the merchants' turn to smaller ships after about 1719 | Frigate size; merchant ship size |
 | Arzanà, [Il Bucintoro](https://arzana.org/lo-statuto/il-bucintoro/) and [Italian Wikipedia](https://it.wikipedia.org/wiki/Bucintoro) | web | The last Bucintoro's size, crew, red velvet seats, inauguration in 1729 and destruction in 1798; where it was kept | Bucintoro |
 | [San Lorenzo Zustinian class](https://en.wikipedia.org/wiki/San_Lorenzo_Zustinian-class_ship_of_the_line), English Wikipedia, citing Ercole (2011) | web | Launch dates of the class; the last four stored 70% built under the Arsenale's roofs in the 1720s | Why no ship of the line is drawn |
+| Wright, *Some Observations* ([vol. 1](https://archive.org/details/someobservations01wrig)), pp. 43–45 and 86 | 1720–22, published 1730 | The burchiello drawn down the Brenta by one horse, then hauled from Fusina by a *remulcio* with four or six rowers; the gondola's iron plate "rais'd about five foot", like a swan's neck, with broad teeth and an axe's head; two gondoliers rowing standing, one forward on the right side and one aft, one only on hackney gondolas; gondoliers in caps | Gondola crews and ferro; the burchiello's tow |
+| Keysler, *Travels*, 3rd ed. ([vol. 4](https://archive.org/details/india.history.resource.71944)), pp. 1–7 | letter dated May 1730 | Padua to Venice by water, 25 Italian miles in about eight hours; barques towed on the lagoon by a small boat and shoved with poles; the gondola's awning too low to stand under; the first rower on the right | The burchiello's speed and tow; the felze |
+| Montesquieu, *Voyages* ([vol. 1](https://archive.org/details/voyagesdemontesq01mont)), p. 78 | 14 September 1728 | Venice to Padua by the Brenta: one horse draws a very large barge, 25 miles in eight hours | The burchiello's speed |
+| De Brosses, *L'Italie il y a cent ans* ([vol. 1](https://archive.org/details/leprsidentdebro00brosgoog)), pp. 105–109 | 1739 | The burchiello towed by horses; the gondola's great iron like a crane's neck with six broad teeth; two men rowing, one forward and one aft | Gondola crews and ferro |
+| Murray, *Handbook for Travellers in Northern Italy* ([1852](https://archive.org/details/handbookfortrav18firgoog)), p. 349 | 1852 | A gondola with two rowers takes 4–5 hours for the 20 miles to Chioggia | Gondola speeds, for want of a timing of the 1720s |
+| Capelli and others, ["Energy cost and efficiency of sculling a Venetian gondola"](https://pubmed.ncbi.nlm.nih.gov/2347317/) | 1990 | A gondola's drag rises as the 2.21 power of its speed | Scaling speeds by the number of rowers |
+| Penzo, ["Voga alla veneta"](https://www.veniceboats.com/it-flotta-barche-voga.htm) | web | The rower stands facing forward at a forcola; one oar that also steers; several rowers on alternate sides | Crews' stance and oar sides |
+| [Antiche unità di misura della provincia di Venezia](https://it.wikipedia.org/wiki/Antiche_unit%C3%A0_di_misura_della_provincia_di_Venezia), Italian Wikipedia | 1877 tables | The Venetian foot of 0.347735 m, five feet to the pace, a thousand paces to the mile | Miles to kilometres |
 
 ## Vessel types
 
 | Type | Length × beam | Freeboard | Footprint | Height | Appearance | Date |
 | --- | --- | --- | --- | --- | --- | --- |
-| Gondola with felze | 8.5 × 1.6 m | 0.25 m; felze 1.05 m | B | C | B | B |
-| Gondola without felze | 8.5 × 1.6 m | 0.25 m | B | C | B | B |
+| Gondola with felze | 8.5 × 1.6 m | 0.25 m; felze 1.45 m above the floor; ferro's top 2 m above the water | B | C | B | B |
+| Gondola without felze | 8.5 × 1.6 m | 0.25 m; ferro's top 2 m above the water | B | C | B | B |
 | Small rowing boat (sandolo or batela) | 7.5 × 1.4 m | 0.25 m | C | C | B | B |
 | Burchio, cargo barge | 20 × 4.5 m | 0.6 m; one lug mast 12 m | C | C | B | B |
-| Peota | 15.6 × 2.8 m | 0.5 m; cabin 1.4 m | A | C | B | B |
-| Burchiello | 16.4 × 3.68 m | 0.6 m; cabin 1.8 m | C | C | D | B |
+| Peota | 15.6 × 2.8 m | 0.5 m; cabin 1.4 m above the floor | A | C | B | B |
+| Burchiello | 16.4 × 3.68 m | 0.6 m; cabin 1.8 m above the floor | C | C | D | B |
 | Tartana | 19.25 × 4.52 m | 1.2 m; lateen masts 16 and 9 m | C | C | B | B |
 | Ship, three-masted merchantman | 28 × 8 m | 2.5 m; masts 18–28 m | C | C | B | B |
 | Navy frigate (fregata grossa) | 42 × 11.5 m | 4.5 m; masts 28–42 m | C | C | C | C |
 | Galley | 42.4 × 5 m | 0.9 m; lateen masts 20 and 13 m | C | C | B | B |
 | Bucintoro (not placed) | 34.8 × 7.3 m | 2.6 m; canopy 3.2 m | B | C | B | C |
 
-- **Gondola.** Camuffo measures the early 18th-century gondola from Carli Rubbi (1709), 24 by 5 Venetian feet (8.5 × 1.75 m), and from Canaletto's paintings, 8 ± 1 m by 1.5 ± 0.15 m with a hull depth of 60 ± 6 cm. He takes the draught as three fifths of the depth, which leaves about 0.25 m above the water. The bow and stern were by now different, with an iron at the bow and a curl at the stern, but the hull was still symmetrical in plan. Camuffo dates the built-in asymmetry to the 20th century, so the atlas draws no lean. The felze was a wooden frame covered in black wool, with side windows and curtains. The black of the hull goes back to the Senate's decree of 1562, which required the natural black of the pitch. The felze is drawn about 2 m long, a little aft of amidships, as Canaletto paints it. The raised ends are scaled by eye from his gondolas.
+- **Gondola.** Camuffo measures the early 18th-century gondola from Carli Rubbi (1709), 24 by 5 Venetian feet (8.5 × 1.75 m), and from Canaletto's paintings, 8 ± 1 m by 1.5 ± 0.15 m with a hull depth of 60 ± 6 cm. He takes the draught as three fifths of the depth, which leaves about 0.25 m above the water. The bow and stern were by now different, with an iron at the bow and a curl at the stern, but the hull was still symmetrical in plan. Camuffo dates the built-in asymmetry to the 20th century, so the atlas draws no lean. The felze was a wooden frame covered in black wool, with side windows and curtains. The black of the hull goes back to the Senate's decree of 1562, which required the natural black of the pitch. The felze is drawn about 2 m long, a little aft of amidships, as Canaletto paints it, and 1.45 m above the floor, its roof 1.5 m above the water. The bow rises 0.75 m above the gunwale and the stern about 0.6 m. The ferro is drawn 1.25 m tall, its top 2 m above the water (see [Speeds, crews and the ferro](#speeds-crews-and-the-ferro)).
 - **Small rowing boat.** Penzo gives 5–9 m for the sandolo family and surveyed widths of 1.15–1.84 m and depths of 0.30–0.44 m. Canaletto's small open boats on the Rio dei Mendicanti and at the Riva are a little shorter than his gondolas and dark brown. The type is named for both the sandolo and the batela because the views do not separate them.
 - **Burchio.** Penzo gives burchi up to 30 m with two lug masts, the larger forward, and shows one under sail in the basin in 1902. Canaletto's burchi on the Grand Canal carry one mast forward and stacks of hay under matting. The beam follows the proportion of the burchiello (16.4 × 3.68 m) and the barca da Padova (19.25 × 4.19 m), both from Sanfermo (1821) through Penzo.
 - **Peota.** The peota built on Burano in 1730 for Charles Emmanuel III of Savoy survives in Turin: 15.57 m long, 2.8 m wide and 0.96 m deep, rowed by eight. Its dimensions are a measurement of a boat of the edition's date, so the footprint is A. Penzo describes peote as the boats of the wealthy for lagoon outings, regattas and state occasions, so they are rare in the traffic.
@@ -67,6 +75,27 @@ The total, about 2,200 boats moored in the city, can be compared with the counts
 ## Boats under way
 
 Canaletto paints about 4 boats under way on 175 m of the Rio dei Mendicanti, 7 on about a kilometre of the Grand Canal, and 5–8 in each view of the basin. His views pick busy places, and a whole city at his density would have about 900 boats under way in the rios alone. The record scales the counts down: 160 in the rios (one in ten of those moored there; range 80–400), 40 on the 6 km of canal (range 20–60), and 60 on open water (range 30–170). Peote and burchielli are a twentieth of the open-water traffic.
+
+### Speeds, crews and the ferro
+
+Every type under way has a speed, so the boats under way move along routes. Each type's crew stands where the record places it: the rowers standing and facing the bow behind a forcola in the Venetian way, as Penzo describes it, and the sailing hands about the deck. Sails are furled in the canals and set under way on open water.
+
+| Type | Speed | Crew under way | Dress | Motion |
+| --- | --- | --- | --- | --- |
+| Gondola with felze | 6.5 km/h | Two rowers: one on the stern deck, oar to starboard; one forward of the felze, oar to port | Light shirts, red caps, red sashes (the forward man's ochre jacket is not drawn) | C |
+| Gondola without felze | 5.5 km/h | One rower on the stern deck, oar to starboard | White shirt, red cap | C |
+| Sandolo | 5.5 km/h | One rower on the stern deck, oar to starboard | Brown jacket, red cap | C |
+| Burchio | 3 km/h | One rower at the stern, oar to starboard; one man standing forward by the mast | Red jackets, yellow caps | D |
+| Peota | 7 km/h | Eight rowers, four aft and four forward of the cabin, on alternate sides | Yellow jackets, red caps, red sashes | D |
+| Burchiello | 4 km/h | Two rowers, on the stern deck and the foredeck, on opposite sides | White shirts, bareheaded | C |
+| Tartana | 6 km/h | A helmsman at the tiller and three hands | White shirts, bareheaded | D |
+
+- **Gondolas.** Wright (1720–22) and de Brosses (1739) describe two gondoliers rowing standing, one forward and one aft, and Wright says the hackney gondolas had only one. Canaletto paints a covered gondola off the Riva rowed by two, the stern rower's oar to starboard and the forward rower's to port, both with red caps and red sashes, the stern rower in a light shirt and the forward one in an ochre jacket and baggy breeches, which are not drawn, and an open gondola rowed by one in a white shirt and a red cap; on the Grand Canal he paints covered and open gondolas rowed by one, some in red or yellow jackets. Camuffo writes that the nobility kept two rowers in livery for show, though one was enough. The covered gondola is drawn with two rowers and the open one with one. No timing of a gondola of the 1720s was read: the two-oared speed takes the slow end of Murray's 6.4–8 km/h of 1852 (4–5 hours for the 20 miles, about 32 km, to Chioggia), and one rower gives about four fifths of it, as Capelli's drag measurement implies.
+- **The ferro.** Wright gives the gondola's iron plate as "rais'd about five foot", like a swan's neck with broad teeth along its fore edge and an axe's head at the top; de Brosses gives it six broad teeth. On Canaletto's side view of the covered gondola off the Riva, measured against its two gondoliers and its length (about 9 m in the painting, against Camuffo's 8 ± 1 m), the ferro's top stands about 2–2.1 m above the water and its teeth about 0.65–1.5 m, so about 1.4 m of iron shows from the lowest tooth to the top, close to Wright's five feet (1.5 m). The bow is drawn rising 0.75 m above the gunwale and the ferro 1.25 m tall from its foot set into the stem, its top 2 m above the water and its teeth about 0.9–1.5 m: the drawn iron has fixed proportions, and its teeth start a little higher than the painted ones. In the same view the felze's roof stands about 1.55–1.65 m above the water, so the felze is drawn 1.45 m above the floor, its roof 1.5 m above the water; until this revision it was drawn 1.05 m. Keysler found it too low to stand under in 1730. Canaletto's other gondolas, at an angle or further off, measure less exactly.
+- **Burchiello.** Montesquieu (1728) and Keysler (1730) both give 25 miles from Padua in eight hours, one horse drawing the boat along the Brenta, and Goldoni (1760) a mile every twenty minutes: 5.2–5.4 km/h for the whole passage, taking the miles as Venetian miles of about 1.74 km, though Keysler calls them Italian miles. That is the pace drawn by the horse and the tow. Under its own two oars, which is how it is drawn, the hull of about four and a half times the gondola's plan area is taken to make about 4 km/h, by the same drag scaling as the peota. On the lagoon Penzo has it moved by the oars of its two boatmen, helped by tows and a small sail; Wright saw it hauled from Fusina by a *remulcio* of four or six rowers, and Keysler saw barques towed by a small boat and poled. The two boatmen are drawn; the tow, the poles and the small sail are not.
+- **Burchio.** Canaletto's laden burchio under way in the foreground of the Grand Canal view from Palazzo Balbi has one man rowing at the stern in a red jacket and a yellow cap, one man forward in a red jacket, and its pale buff sail hanging loose from the yard. Its speed is a placeholder.
+- **Peota.** The Savoy peota of 1730 was rowed by eight (Penzo), and Canaletto paints the peota's rowers standing beside its cabin, one in a yellow jacket with a red cap and sash. The speed assumes four times the gondola's rowers for a hull of about three times its plan area.
+- **Tartana.** No dated crew list or speed was read; Canaletto's coasters at the Riva are moored. The two nearest lateen vessels in his view of the Riva have bare yards, and pale buff sails hang from the yards of vessels further off; the sails are drawn that colour.
 
 ## Berths
 
@@ -103,6 +132,8 @@ Fifteen vessels are placed one by one. All positions are grade C: Ughi's ships a
 - The KHM painting's viewpoint, at the eastern end of the Riva, is read from the painting and the museum's description. It was not checked against a plan of the frontage, so the galley's distance along the Riva is uncertain by about 100 m.
 - Sizes for the ship, tartana, burchio, burchiello and galley come from other dates or are inferred. The peota is the only type measured from a boat of the edition's date.
 - No source read gives the colours of the burchiello, or of a frigate's hull.
+- No timing of a gondola of the 1720s was read; the gondolas' speeds rest on Murray's figure of 1852. The burchio's, the peota's and the tartana's speeds are placeholders.
+- The ferro and the felze are measured on one close, side-on painting, against figures whose size Canaletto may have arranged.
 
 ## c. 1600
 
@@ -123,3 +154,8 @@ These are recorded in the [research directory](../../directory/gaps/boats-c1729.
 - Where the Casa del Bucintoro stood on Ughi's plan.
 - How many gondolas Venice had about 1729. Italian Wikipedia gives about 1,500 in the mid-18th century from the gondoliers' guild records; English Wikipedia gives 8,000–10,000 in the 17th and 18th centuries, next to a citation of a tourism study ([it](https://it.wikipedia.org/wiki/Gondola), [en](https://en.wikipedia.org/wiki/Gondola)).
 - Which navy ship lay afloat in the Arsenale about 1730, and in which basin.
+
+Two more, on the boats under way, are recorded in a [second file](../../directory/gaps/boats-1729-motion.json):
+
+- Dated timings for gondolas, peote and burchi of the period, and a crew roll of a tartana.
+- A measured ferro, bow or felze of the 1720s, to check the heights read from Canaletto.

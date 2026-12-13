@@ -486,11 +486,12 @@
         "motion": {
           "grade": "C",
           "reason": {
-            "en": "One rower standing on the stern deck, facing the bow, with his oar on a forcola to starboard: the single-oared stroke that Penzo describes as the lagoon’s principal one. Drawn at 5.5 km/h, as the gondola with one rower: no speed of a sandolo was read, and the lighter, shorter hull is taken to go as fast.",
-            "it": "Un vogatore in piedi sulla coperta di poppa, rivolto verso la prua, con il remo sulla forcola a destra: la voga a un solo remo che Penzo descrive come la principale della laguna. Disegnato a 5,5 km/h, come la gondola con un rematore: non si è letta alcuna velocità del sandolo, e si assume che lo scafo più leggero e corto vada altrettanto veloce."
+            "en": "One rower standing on the stern deck, facing the bow, with his oar on a forcola: the single-oared stroke, the principal of the three kinds of Venetian rowing that Penzo describes. The oar is drawn to starboard, as Penzo’s gondola page implies when it says the single oar would turn the boat to the left. Drawn at 5.5 km/h, as the gondola with one rower: no speed of a sandolo was read, and the lighter, shorter hull is taken to go as fast.",
+            "it": "Un vogatore in piedi sulla coperta di poppa, rivolto verso la prua, con il remo sulla forcola: la voga a un solo remo, la principale dei tre tipi di voga alla veneta che Penzo descrive. Il remo è disegnato a destra, come lascia intendere la pagina di Penzo sulla gondola quando dice che il remo unico la farebbe girare a sinistra. Disegnato a 5,5 km/h, come la gondola con un rematore: non si è letta alcuna velocità del sandolo, e si assume che lo scafo più leggero e corto vada altrettanto veloce."
           },
           "sourceIds": [
             "penzo-voga",
+            "penzo-gondola",
             "penzo-sandoli",
             "murray-1852",
             "capelli-1990"
@@ -1233,8 +1234,8 @@
     },
     "grade": "D",
     "reason": {
-      "en": "No count survives, and the photographs need exposures long enough that boats in motion barely register. The paintings show 3–6 boats under way in a view of the basin or the Grand Canal; scaled to about 4 km of canal and the open water before the city, that gives about 40 on the canals and 30 on open water. In the rii, about one boat for every 400 m. Drawn moving, each boat needs a stretch of water to itself, wide enough for its hull and its oar on either side as it comes and goes, and room to turn at each end: the rii hold only 21 of the 45 gondolas due, so 76 boats are drawn under way there rather than 100, every other type in full.",
-      "it": "Non si conserva alcun conteggio, e le fotografie richiedono pose così lunghe che le barche in movimento quasi non si vedono. I dipinti mostrano 3–6 barche in navigazione in una veduta del bacino o del Canal Grande; riportato a circa 4 km di canale e all’acqua aperta davanti alla città, ciò dà circa 40 barche sui canali e 30 sull’acqua aperta. Nei rii, circa una barca ogni 400 m. Disegnata in movimento, ogni barca ha bisogno di un tratto d’acqua tutto per sé, largo abbastanza per lo scafo e per il remo da una parte e dall’altra mentre va e torna, e dello spazio per girare a ciascuna estremità: i rii accolgono solo 21 delle 45 gondole previste, perciò vi sono disegnate 76 barche in navigazione anziché 100, e ogni altro tipo per intero."
+      "en": "No count survives, and the photographs need exposures long enough that boats in motion barely register. The paintings show 3–6 boats under way in a view of the basin or the Grand Canal; scaled to about 4 km of canal and the open water before the city, that gives about 40 on the canals and 30 on open water. In the rii, about one boat for every 400 m. Drawn moving, each boat needs a stretch of water to itself, wide enough for its hull and any oars as it comes and goes, and room to turn at each end: the rii hold only 21 of the 45 gondolas due, so 76 boats are drawn under way there rather than 100, every other type in full.",
+      "it": "Non si conserva alcun conteggio, e le fotografie richiedono pose così lunghe che le barche in movimento quasi non si vedono. I dipinti mostrano 3–6 barche in navigazione in una veduta del bacino o del Canal Grande; riportato a circa 4 km di canale e all’acqua aperta davanti alla città, ciò dà circa 40 barche sui canali e 30 sull’acqua aperta. Nei rii, circa una barca ogni 400 m. Disegnata in movimento, ogni barca ha bisogno di un tratto d’acqua tutto per sé, largo abbastanza per lo scafo ed eventuali remi mentre va e torna, e dello spazio per girare a ciascuna estremità: i rii accolgono solo 21 gondole su 45, perciò vi sono disegnate 76 barche in navigazione anziché 100, e ogni altro tipo per intero."
     },
     "sourceIds": [
       "mecklenburg-1849",

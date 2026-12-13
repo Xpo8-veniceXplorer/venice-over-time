@@ -1,0 +1,64 @@
+[
+ {
+  "id": "boats-1500-1600-speeds-and-crews",
+  "areaEditions": [
+   "cannaregio/1500",
+   "castello/1500",
+   "dorsoduro/1500",
+   "giudecca/1500",
+   "san-marco/1500",
+   "san-polo/1500",
+   "santa-croce/1500",
+   "cannaregio/c1600",
+   "castello/c1600",
+   "dorsoduro/c1600",
+   "giudecca/c1600",
+   "san-marco/c1600",
+   "san-polo/c1600",
+   "santa-croce/c1600"
+  ],
+  "status": "source",
+  "text": {
+   "en": "No speed of a boat of 1500 or 1600 was read. The gondolas’ and rowing boats’ speeds are carried back from Murray’s 4–5 hours with two rowers to Chioggia in 1852, scaled with a modern drag measurement; the burchio’s 3 km/h and the lateen ship’s 6 km/h are placeholders. No crew of a burchio or a lateen ship was read, and the rowing boats’, burchi’s and ships’ crews wear the gondoliers’ doublet for want of a source. The c. 1600 crews keep the colours painted about 1500, as no painting of about 1600 was read for them.",
+   "it": "Non si è letta alcuna velocità di una barca del 1500 o del 1600. Le velocità delle gondole e delle barche a remi sono riportate indietro dalle 4–5 ore con due rematori fino a Chioggia della guida Murray del 1852, scalate con una misura moderna della resistenza; i 3 km/h del burchio e i 6 km/h della nave latina sono valori provvisori. Non si è letto alcun equipaggio di un burchio o di una nave latina, e gli equipaggi delle barche a remi, dei burchi e delle navi portano il farsetto dei gondolieri in mancanza di una fonte. Gli equipaggi del 1600 circa mantengono i colori dipinti intorno al 1500, poiché non si è letto alcun dipinto del 1600 circa per loro."
+  },
+  "settle": {
+   "en": "A dated time for a rowed passage between named places in the 16th or early 17th century, such as a pilgrim’s or ambassador’s account of the passage from Fusina or Mestre; a crew roll of a burchio or a nave latina, such as those in the Venetian maritime statutes or Lane’s Venetian Ships and Shipbuilders of the Renaissance; and a colour painting of about 1600 showing gondoliers and boatmen, such as Fialetti’s view of 1611 at Eton College.",
+   "it": "Un tempo datato per un tragitto a remi fra luoghi nominati nel Cinquecento o nel primo Seicento, come il resoconto di un pellegrino o di un ambasciatore sul tragitto da Fusina o da Mestre; un ruolo d’equipaggio di un burchio o di una nave latina, come quelli negli statuti marittimi veneziani o in Venetian Ships and Shipbuilders of the Renaissance di Lane; e un dipinto a colori del 1600 circa che mostri gondolieri e barcaioli, come la veduta di Fialetti del 1611 all’Eton College."
+  },
+  "notes": [
+   "research/notes/city/boats-1500.md"
+  ]
+ },
+ {
+  "id": "boats-1500-1600-felze-and-ferro",
+  "areaEditions": [
+   "cannaregio/1500",
+   "castello/1500",
+   "dorsoduro/1500",
+   "giudecca/1500",
+   "san-marco/1500",
+   "san-polo/1500",
+   "santa-croce/1500",
+   "cannaregio/c1600",
+   "castello/c1600",
+   "dorsoduro/c1600",
+   "giudecca/c1600",
+   "san-marco/c1600",
+   "san-polo/c1600",
+   "santa-croce/c1600"
+  ],
+  "status": "source",
+  "text": {
+   "en": "The renderer draws one felze, a closed cloth cabin with small glazed windows and a door, and one ferro, the six-toothed bow iron of the 19th century. Carpaccio and Bellini paint the felze of about 1500 as a frame of hoops with open sides and the bow with only a small metal cap, which is not drawn. For the gondola of about 1600 Coryat describes at each end a tinned iron in the form of a dolphin’s tail with its fins, and Vecellio draws both ends curling up with a row of teeth; the renderer draws its six-toothed iron on the bow only, the shape of neither. The c. 1600 ferro is drawn with its top 1.5 m above the water, between Franco’s engraving of about 1610, about 1.2 m, and Vecellio’s woodcut of 1598, about 2 m; both are prints, and no iron of the period has been measured.",
+   "it": "Il motore di disegno traccia un solo felze, una cabina chiusa di panno con piccole finestre a vetri e una porta, e un solo ferro, il ferro di prua a sei denti dell’Ottocento. Carpaccio e Bellini dipingono il felze del 1500 circa come un’armatura di centine con i fianchi aperti e la prua con solo una piccola copertura di metallo, che non è disegnata. Per la gondola del 1600 circa Coryat descrive a ciascuna estremità un ferro stagnato in forma di coda di delfino con le pinne, e Vecellio disegna entrambe le estremità ricurve con una fila di denti; il motore di disegno traccia il suo ferro a sei denti solo sulla prua, che non ha la forma né dell’uno né dell’altro. Il ferro del 1600 circa è disegnato con la sommità a 1,5 m sull’acqua, fra l’incisione di Franco del 1610 circa, circa 1,2 m, e la xilografia di Vecellio del 1598, circa 2 m; sono entrambe stampe, e nessun ferro dell’epoca è stato misurato."
+  },
+  "settle": {
+   "en": "A painting or measured drawing of a gondola of about 1600 that shows its ends and iron against a standing figure, such as Fialetti’s view of 1611 at Eton College or a dated iron in a museum, and in the renderer an open-sided felze and a plain bow cap for 1500 and a stern iron for c. 1600.",
+   "it": "Un dipinto o un disegno misurato di una gondola del 1600 circa che ne mostri le estremità e il ferro accanto a una figura in piedi, come la veduta di Fialetti del 1611 all’Eton College o un ferro datato in un museo, e nel motore di disegno un felze con i fianchi aperti e una semplice copertura di prua per il 1500 e un ferro di poppa per il 1600 circa."
+  },
+  "notes": [
+   "research/notes/city/boats-1500.md"
+  ]
+ }
+]
