@@ -134,8 +134,17 @@ test('each stroke carries a rowed boat about 5.5 m, at 10 to 20 strokes a minute
     const fast = strokesIn(id, 6.5 / 3.6)
     assert.ok(fast >= 18 && fast <= 21, id + ': ' + fast + ' strokes a minute at 6.5 km/h')
     assert.ok(fast * 5 <= 6.5 / 3.6 * 60 && 6.5 / 3.6 * 60 <= fast * 6.2, id + ': each stroke about 5.5 m')
-    // A heavy barge never strokes slower than 10 a minute.
-    assert.ok(strokesIn(id, 2.5 / 3.6) >= 9)
+    // A slow, heavy barge strokes no slower than 10 a minute, with shorter strokes; nothing strokes faster than 20.
+    assert.ok(strokesIn(id, 2 / 3.6) >= 9)
+    assert.ok(strokesIn(id, 8 / 3.6) <= 20)
+  }
+  // The bounds hold for every boat, its own small variation included.
+  for (let i = 0; i < 200; i++) {
+    for (const speed of [0.3, 3]) {
+      const values = Array.from({ length: 6000 }, (_, k) => rowingInfluence('w-' + i, k * 0.01, speed))
+      const strokes = values.filter((value, k) => k && values[k - 1] < 0.5 && value >= 0.5).length
+      assert.ok(strokes >= 9 && strokes <= 20, 'w-' + i + ' at ' + speed + ' m/s: ' + strokes)
+    }
   }
 })
 
