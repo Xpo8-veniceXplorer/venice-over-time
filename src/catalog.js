@@ -313,6 +313,41 @@ export function nearestObservation(place, year) {
     Math.abs(item.year - year) < Math.abs(nearest.year - year) ? item : nearest,
   )
 }
+/**
+ * A place's dated entries with its history, in year order. A history entry marked `card` is the long account of the
+ * card entry in its year: it takes that entry's place, under the entry's title and with both sets of sources.
+ * @template {{year: number, citations?: object[]}} T
+ * @param {T[]} observations
+ * @param {any[]} [history]
+ * @returns {T[]}
+ */
+export function withHistory(observations, history = []) {
+  const accounts = new Map(history.filter(item => item.card).map(item => [item.year, item]))
+  return [
+    ...observations.map(item => {
+      const account = accounts.get(item.year)
+      if (!account) return item
+      const { text, grade, basis, pending, picture } = account
+      return Object.fromEntries(Object.entries({ ...item, text, grade, basis, pending, picture,
+        citations: [...(item.citations ?? []), ...(account.citations ?? [])] }).filter(([, value]) => value !== undefined))
+    }),
+    ...history.filter(item => !item.card),
+  ].sort((a, b) => a.year - b.year)
+}
+/** @type {[string, number][]} */
+const numerals = [['X', 10], ['IX', 9], ['V', 5], ['IV', 4], ['I', 1]]
+const roman = n => {
+  let text = ''
+  for (const [numeral, value] of numerals) for (; n >= value; n -= value) text += numeral
+  return text
+}
+/** The century of a year, as the card's list heads its entries: "12th century" or "XII secolo". Negative years are BC. */
+export function centuryLabel(year, locale) {
+  const n = Math.ceil(Math.abs(year) / 100)
+  if (locale === 'it') return `${roman(n)} secolo${year < 0 ? ' a.C.' : ''}`
+  const suffix = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'
+  return `${n}${suffix} century${year < 0 ? ' BC' : ''}`
+}
 export function normalized(text) {
   return text
     .normalize('NFD')
