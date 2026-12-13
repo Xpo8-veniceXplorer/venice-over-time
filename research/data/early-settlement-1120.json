@@ -18,16 +18,6 @@
       "url": "research/notes/early/early-1120.md",
       "access": "Repository note. The parishes and church discs of c. 1120, the households rule, the house shares and the Gradenigo canal front."
     },
-    "early-1050": {
-      "title": "c. 1050 · The Gradenigo market",
-      "url": "research/notes/early/early-1050.md",
-      "access": "Repository note. The Gradenigo canal front of July 1051, defined in research/data/early-1050.json."
-    },
-    "baracchi-1873": {
-      "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto 6 (1873), doc. II, pp. 317–319",
-      "url": "https://archive.org/details/ArchivioVeneto6",
-      "access": "Read by the c. 1050 research."
-    },
     "lagoon-c1120": {
       "title": "Rivoalto archipelago at c. 1120",
       "url": "research/data/early-lagoon/rivoalto-archipelago-c1120.json"
@@ -134,8 +124,8 @@
         ],
         "grade": "D",
         "reason": {
-          "en": "The estimate keeps the established groups of c. 1100, with one fewer household at Rialto Nova. Fourteen groups take 14 households per available hectare around church sites, including five reassessed after the fire of 1106. The total and range sum the Rialto groups. There is no contemporary census.",
-          "it": "La stima mantiene i gruppi consolidati del 1100 circa, con un nucleo familiare in meno a Rialto Nova. Quattordici gruppi ricevono 14 nuclei per ettaro disponibile attorno alle chiese, inclusi cinque rivalutati dopo l’incendio del 1106. Totale e intervallo sommano i gruppi di Rialto. Manca un censimento coevo."
+          "en": "The estimate keeps the established groups of c. 1100. Fourteen groups take 14 households per available hectare around church sites, including five reassessed after the fire of 1106. The total and range sum the Rialto groups. There is no contemporary census.",
+          "it": "La stima mantiene i gruppi consolidati del 1100 circa. Quattordici gruppi ricevono 14 nuclei per ettaro disponibile attorno alle chiese, inclusi cinque rivalutati dopo l’incendio del 1106. Totale e intervallo sommano i gruppi di Rialto. Manca un censimento coevo."
         },
         "sourceIds": [
           "early-1120",
@@ -367,40 +357,6 @@
             "en": "The deeds of 1051 and 1097 count shops, upper rooms and houses on the market ground, not their number or layout, so the layout of the rows and the count of stalls are conjectural (D). Each stall keeps the grades of its readings: the deeds’ size of a statio, one storey, timber walls and a shingle roof (C).",
             "it": "Gli atti del 1051 e del 1097 elencano botteghe, solai e case sull’area del mercato, non il loro numero né la disposizione, perciò la disposizione delle file e il numero delle bancarelle sono congetturali (D). Ogni bancarella mantiene i gradi delle sue letture: la misura di una statio data dagli atti, un piano, pareti di legno e tetto di scandole (C)."
           }
-        }
-      }
-    },
-    "rialto-nova": {
-      "c1120": {
-        "state": "present",
-        "text": {
-          "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum.",
-          "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande."
-        },
-        "massing": "default-on",
-        "households": {
-          "value": 55,
-          "range": [
-            40,
-            120
-          ],
-          "grade": "D",
-          "basis": {
-            "en": "The households of c. 1100 that the ground of the hamlet holds at no more than 20 per ha, the rule of c. 1100: 55 of 56. The Gradenigo canal front of 1051 takes the bank north of the market block with its frontage, so the hamlet holds a little less ground than at c. 1100. No record dates a loss of households.",
-            "it": "I nuclei familiari del 1100 circa che il terreno dell’abitato accoglie a non più di 20 per ha, la regola del 1100 circa: 55 su 56. Il fronte sul canale dei Gradenigo del 1051 occupa con il suo affaccio la riva a nord dell’isolato del mercato, perciò l’abitato ha un po’ meno terreno che intorno al 1100. Nessuna fonte data una perdita di nuclei familiari."
-          },
-          "sourceIds": [
-            "early-1120",
-            "early-1050"
-          ]
-        },
-        "extentHa": {
-          "value": 5.7,
-          "range": [
-            2,
-            8
-          ],
-          "grade": "D"
         }
       }
     }
@@ -1606,137 +1562,6 @@
             45.45816
           ],
           "sourceId": "early-medieval"
-        }
-      ]
-    },
-    {
-      "id": "gradenigo-canal-front",
-      "name": {
-        "en": "The Gradenigo canal front",
-        "it": "Il fronte sul canale dei Gradenigo"
-      },
-      "kind": "market",
-      "area": "rivoalto",
-      "editions": {
-        "c1120": {
-          "state": "present",
-          "massing": "default-on",
-          "text": {
-            "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal at the north end of the market block, from the mouth of the rio of San Giovanni, carried from c. 1050, since no record dates their removal.",
-            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande all’estremità settentrionale dell’isolato del mercato, dalla foce del rio di San Giovanni, riportate dal 1050 circa, poiché nessuna fonte ne data la scomparsa."
-          },
-          "extentHa": {
-            "value": 0.01,
-            "range": [
-              0.01,
-              0.01
-            ],
-            "grade": "C"
-          },
-          "market": {
-            "blockId": "rialto-market-block",
-            "bank": {
-              "stalls": 10,
-              "zone": "rivoalto-channel",
-              "setbackM": 0.5,
-              "clearM": 6,
-              "mouth": {
-                "end": -1,
-                "side": -1
-              }
-            },
-            "note": {
-              "en": "One straight row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, its stalls side by side and facing the canal, each front at least half a metre behind the modelled bank, with no house, landing or boat between them and the water. The row starts at the mouth of the rio of San Giovanni Confessore, against which the deed puts Pietro Gradenigo’s three shares, and runs south-east along the bank: Pietro’s 58½ feet (20.3 m) on the canal, then Gradonico’s 19½ feet (position C).",
-              "it": "Una fila diritta sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, con le botteghe affiancate e rivolte al canale, ciascuna con il fronte almeno mezzo metro dietro la riva del modello, senza case, approdi o barche tra esse e l’acqua. La fila comincia alla foce del rio di San Giovanni Confessore, contro il quale l’atto pone le tre quote di Pietro Gradenigo, e corre verso sud-est lungo la riva: i 58½ piedi (20,3 m) di Pietro sul canale, poi i 19½ piedi di Gradonico (posizione C)."
-            },
-            "stall": {
-              "widthM": 2.6,
-              "depthM": 3.85,
-              "eavesM": 5.2,
-              "storeys": 2,
-              "wall": "timber",
-              "roof": "shingle",
-              "pitchDeg": 40,
-              "grades": {
-                "footprint": "C",
-                "height": "C",
-                "roof": "C",
-                "appearance": "C",
-                "date": "B",
-                "colour": "C"
-              },
-              "reason": {
-                "position": {
-                  "en": "The deed of 1051 puts Pietro Gradenigo’s three shares against the rio of San Giovanni Confessore, one end on the canal, with 58½ feet on the canal. Dorigo has the rio close his first market quadrangle, which the market block follows; Agazzi has it turn north to the Grand Canal, by the later Beccarie; either way it met the canal at the north end of the market ground. The terrain draws no rio, so the row starts on the modelled bank where the block’s north-west side, carried on past its north corner, meets the Grand Canal, the nearest point of the bank to the rio’s mouth in Dorigo’s reading (C).",
-                  "it": "L’atto del 1051 pone le tre quote di Pietro Gradenigo contro il rio di San Giovanni Confessore, con un’estremità sul canale e 58½ piedi sul canale. Per Dorigo il rio chiudeva il suo primo quadrilatero del mercato, che l’isolato segue; per Agazzi piegava a nord verso il Canal Grande, presso le future Beccarie; in entrambi i casi raggiungeva il canale all’estremità settentrionale dell’area del mercato. Il terreno non disegna il rio, perciò la fila comincia sulla riva del modello dove il lato nord-occidentale dell’isolato, prolungato oltre l’angolo settentrionale, incontra il Canal Grande, il punto della riva più vicino alla foce del rio nella lettura di Dorigo (C)."
-                },
-                "footprint": {
-                  "en": "The deed gives 58½ + 19½ = 78 feet on the canal. In the Venetian foot of 0.3477 m that is 27.1 m, the unit in which c. 1100 draws Dorigo's statio of 7–8 by 10–12 feet as 2.6 × 3.85 m, so the front holds about ten stalls; in the Roman foot it is 23.1 m (Agazzi).",
-                  "it": "L’atto dà 58½ + 19½ = 78 piedi sul canale. Nel piede veneto di 0,3477 m sono 27,1 m, l’unità in cui il 1100 circa disegna la statio di 7–8 per 10–12 piedi di Dorigo come 2,6 × 3,85 m, perciò il fronte accoglie circa dieci botteghe; nel piede romano sono 23,1 m (Agazzi)."
-                },
-                "height": {
-                  "en": "A ground storey with eaves at 2.6 m, as the c. 1100 stalls, and one timber upper floor, the deed's solarii (Agazzi: multi-storey buildings), of the same height, by the type.",
-                  "it": "Un piano terra con gronda a 2,6 m, come le bancarelle del 1100 circa, e un piano superiore ligneo, i solarii dell’atto (Agazzi: edifici a più piani), della stessa altezza, per tipo."
-                },
-                "roof": {
-                  "en": "Shingle, from the deeds' coverings of timber buildings, at 40° as on the c. 1100 stalls.",
-                  "it": "Scandole, dalle coperture degli edifici lignei negli atti, a 40° come sulle bancarelle del 1100 circa."
-                },
-                "appearance": {
-                  "en": "Timber stalls and a timber upper floor, the deed’s stationes and solarii, under shingle (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
-                  "it": "Botteghe e piano superiore di legno, le stationes e i solarii dell’atto, sotto le scandole (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
-                },
-                "date": {
-                  "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114, read in Baracchi’s transcription) records these stalls with upper floors on the canal (date B). No record dates their removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls, so the front is carried to c. 1120.",
-                  "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114, letta nella trascrizione di Baracchi) registra queste botteghe con piani superiori sul canale (data B). Nessuna fonte ne data la scomparsa, e Dorigo legge il dono Aurio del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo, perciò il fronte è riportato al 1120 circa."
-                }
-              },
-              "sourceIds": [
-                "baracchi-1873",
-                "dorigo-1995",
-                "agazzi-2023",
-                "early-1050"
-              ]
-            }
-          }
-        }
-      },
-      "coordinate": [
-        12.334988,
-        45.438595
-      ],
-      "coordinateMethod": "Centre of the market block rialto-market-block in research/data/early-c1100-sites.json, as the c. 1050 packet locates the front.",
-      "coordinateSourceId": "early-1050",
-      "radiusM": 60,
-      "firstSecureDate": {
-        "earliest": 1051,
-        "latest": 1051,
-        "text": {
-          "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114), read in Baracchi’s transcription.",
-          "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114), letta nella trascrizione di Baracchi."
-        }
-      },
-      "sourceIds": [
-        "baracchi-1873",
-        "dorigo-1995",
-        "agazzi-2023",
-        "early-1050"
-      ],
-      "grades": {
-        "position": "C",
-        "date": "B"
-      },
-      "anchors": [
-        {
-          "name": {
-            "en": "the market block at San Giovanni Elemosinario",
-            "it": "l’isolato del mercato a San Giovanni Elemosinario"
-          },
-          "coordinate": [
-            12.334988,
-            45.438595
-          ],
-          "sourceId": "early-1050"
         }
       ]
     }

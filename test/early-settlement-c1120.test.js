@@ -71,9 +71,6 @@ test('the Rialto archipelago draws every household of its nuclei at c. 1120, fro
 
 test('the c. 1120 groups replace the five pre-fire estimates once and keep the other c. 1100 households', () => {
   const was = new Map(groupsOf(before).map(properties => [properties.setting, properties]))
-  // The Gradenigo front takes the bank north of the market block with its frontage, so Rialto Nova, at c. 1100's 20
-  // households per ha at most, holds one household fewer.
-  const fewer = { 'rialto-nova': 1 }
   for (const [id, old] of was) {
     const now = group(id)
     assert.ok(now, id)
@@ -82,8 +79,8 @@ test('the c. 1120 groups replace the five pre-fire estimates once and keep the o
       assert.equal(now.households, Math.round(now.disc_ground_ha * 14), id)
       continue
     }
-    assert.equal(now.households_target, old.households_target - (fewer[id] ?? 0), id)
-    assert.equal(now.households, old.households - (fewer[id] ?? 0), id)
+    assert.equal(now.households_target, old.households_target, id)
+    assert.equal(now.households, old.households, id)
   }
   assert.ok(group('rialto-nova').density_per_ha <= 20)
   // The civitas and the church hamlets keep their densities: 25–40 and 8–20 households per ha.
@@ -177,7 +174,9 @@ test('the market block keeps its one-storey stalls, and the Gradenigo front of 1
   const spec = H.marketCanalFront
   assert.equal(front.length, spec.stalls)
   // The rows of c. 1100 stand as they stood.
-  const stalls1100 = of(before, 'roof-unit').filter(({ properties }) => properties.building === 'stall')
+  const stalls1100 = of(before, 'roof-unit').filter(({ properties }) => properties.setting === 'rialto-market')
+  const front1100 = of(before, 'roof-unit').filter(({ properties }) => properties.setting === 'gradenigo-canal-front')
+  assert.deepEqual(front.map(stall => stall.geometry), front1100.map(stall => stall.geometry))
   assert.deepEqual(rows1100.map(({ geometry }) => geometry.coordinates), stalls1100.map(({ geometry }) => geometry.coordinates))
   for (const stall of rows1100) assert.equal(stall.properties.storeys, 1, stall.properties.id)
   for (const stall of front) {

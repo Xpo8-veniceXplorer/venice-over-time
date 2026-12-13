@@ -52,7 +52,7 @@ The packet gives densities and no count, and no population is known for c. 1100.
 | Santa Maria Formosa | 100 (100) | 5.6 ha | 18.0 |
 | Sant’Antonin and San Martino | 80 (80) | 5.7 ha | 14.0 |
 | Eastern Dorsoduro | 80 (80) | 5.7 ha | 14.0 |
-| Rialto Nova and San Silvestro | 56 (80) | 2.8 ha | 20.0 |
+| Rialto Nova and San Silvestro | 55 (80) | 2.79 ha | 19.7 |
 | The upper bend | 100 (100) | 5.6 ha | 17.7 |
 | Luprio, San Giacomo dall’Orio and San Boldo | 80 (80) | 6.2 ha | 13.0 |
 | San Zan Degolà | 46 (55) | 2.4 ha | 19.6 |
@@ -64,7 +64,7 @@ The packet gives densities and no count, and no population is known for c. 1100.
 | San Trovaso | 25 (—) | 1.78 ha | 14.0 |
 | San Vidal | 4 (—) | 0.32 ha | 12.6 |
 
-The Rialto archipelago draws 1,917 households, against 1,805 at c. 1000. The five inferred groups account for 80 households on 5.73 ha. Every count, extent and density is D. Rialto Nova loses ground to the market block and the San Silvestro vineyard, as the 1051 division puts shops and houses on the market ground.
+The Rialto archipelago draws 1,916 households, against 1,805 at c. 1000. The five inferred groups account for 80 households on 5.73 ha. Every count, extent and density is D. Rialto Nova loses ground to the market block and the San Silvestro vineyard, as the 1051 division puts shops and houses on the market ground.
 
 ## Houses
 
@@ -77,6 +77,8 @@ The Rialto archipelago draws 1,917 households, against 1,805 at c. 1000. The fiv
 ## The Rialto market
 
 The market block of 300 × 240 Roman feet, about 89 × 71 m (Dorigo), stands at San Giovanni Elemosinario as a site record of open ground (`rialto-market-block`): position C, footprint C, date B from the Gradenigo division of 1051 and the Aurio gift of 1097. It is centred between San Giovanni Elemosinario and San Giacomo di Rialto, a metre off so that both churches stand inside it, its length along their 1808 church parcels; the deeds give neither its corners nor its bearing. The 1051 division lists empty plots and a garden on the market ground and no paving, so the block is drawn as the unpaved, settled ground of the edition (appearance C). Inside it, 124 timber stalls of 2.6 × 3.85 m (a *statio* measured 7–8 by 10–12 feet) stand in four rows, one along each long side and two back to back down the middle, with open market ground between: footprint, one storey (eaves at 2.6 m) and timber C from Dorigo, a shingle roof C from the deeds’ coverings for timber buildings, the layout of the rows and the pitch illustrative. No house stands in the block.
+
+The [Gradenigo division of July 1051](early-1050.md) separately describes shops on the Grand Canal with upper floors. Dorigo relates the donation of 1097 to this frontage. The model shows ten two-storey timber shops here by c. 1100 and retains them in c. 1120. Ten is an estimate from the deed’s frontage and the width of a shop. The reconstructed bank and position of the junction with the rio di San Giovanni are inferred. The frontage leaves 2.79 ha at Rialto Nova, room for 55 households at the model limit of 20 per hectare.
 
 ## Open ground and the edge of the town
 

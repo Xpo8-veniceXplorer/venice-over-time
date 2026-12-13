@@ -5,8 +5,8 @@
   "generator": "scripts/early-settlement.mjs",
   "inputs": {
     "research/data/early-settlement.json": "d4b9a04f1006de027edb48734f2714f1588e7507d9f9b44df22a11753217ebcd",
-    "research/data/early-settlement-1100.json": "bb04c2b1bd8f9294f0da897a138f4d5130612177d3a61d5af0f332649d99e66b",
-    "research/data/early-settlement-1120.json": "deca06260fa15c4e59137402034e660e3dbafe213c7e46ede6b9541dcded5e38",
+    "research/data/early-settlement-1100.json": "49159c2b277002e15e6944db4f7c3d2296ce8c4f37b772d2496dd06a6a0dff57",
+    "research/data/early-settlement-1120.json": "57bc90d29ba3a2664d136ce5162fb393ac0a0e218ed7881b7327f6b8788f0e62",
     "research/data/early-lagoon/geometry-c1120.json": "78942ca88d4f8bd688b4e776b90f36bee84d8b8b8461879fa5265c04a59281db",
     "research/data/early-lagoon/rivoalto-archipelago-c1120.json": "9ec670e82c7cd627d722adb36d698a7e456b767692815d5717ad554dee4a8647",
     "earlySites": "f96d550c9630865f20a1e960c49764ad32d4cd8464678dae20eb115db3d0b9a2"
@@ -1854,8 +1854,8 @@
         "it": "Rialto Nova e San Silvestro"
       },
       "note": {
-        "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum. The households of c. 1100 that the ground of the hamlet holds at no more than 20 per ha, the rule of c. 1100: 55 of 56. The Gradenigo canal front of 1051 takes the bank north of the market block with its frontage, so the hamlet holds a little less ground than at c. 1100. No record dates a loss of households.",
-        "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande. I nuclei familiari del 1100 circa che il terreno dell’abitato accoglie a non più di 20 per ha, la regola del 1100 circa: 55 su 56. Il fronte sul canale dei Gradenigo del 1051 occupa con il suo affaccio la riva a nord dell’isolato del mercato, perciò l’abitato ha un po’ meno terreno che intorno al 1100. Nessuna fonte data una perdita di nuclei familiari."
+        "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum. The bank reserved for the Gradenigo shops of 1051 leaves space for 55 of the 80 households drawn around 1000, at the model limit of 20 per hectare. The change in density is an assumption.",
+        "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande. La riva riservata alle botteghe dei Gradenigo del 1051 lascia spazio a 55 degli 80 nuclei familiari disegnati intorno al 1000, al limite di 20 per ettaro del modello. La variazione della densità è ipotetica."
       },
       "grades": {
         "position": "C",
@@ -1962,11 +1962,10 @@
           "pre1000-churches"
         ],
         "count": [
-          "early-1120",
-          "early-1050",
-          "synthesis-pre1000",
-          "pre1000-houses",
           "early-1000-1100",
+          "synthesis-pre1000",
+          "early-1050",
+          "pre1000-houses",
           "settlement-note"
         ],
         "landing": [
@@ -3064,6 +3063,97 @@
           "dorigo-1995",
           "agazzi-2023",
           "early-1000-1100",
+          "settlement-note"
+        ]
+      }
+    },
+    "gradenigo-canal-front": {
+      "label": {
+        "en": "The Gradenigo canal front",
+        "it": "Il fronte sul canale dei Gradenigo"
+      },
+      "note": {
+        "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal at the north end of the market block, from the mouth of the rio of San Giovanni, carried from c. 1050, since no record dates their removal. One straight row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, its stalls side by side and facing the canal, each front at least half a metre behind the modelled bank, with no house, landing or boat between them and the water. The row starts at the mouth of the rio of San Giovanni Confessore, against which the deed puts Pietro Gradenigo’s three shares, and runs south-east along the bank: Pietro’s 58½ feet (20.3 m) on the canal, then Gradonico’s 19½ feet (position C).",
+        "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande all’estremità settentrionale dell’isolato del mercato, dalla foce del rio di San Giovanni, riportate dal 1050 circa, poiché nessuna fonte ne data la scomparsa. Una fila diritta sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, con le botteghe affiancate e rivolte al canale, ciascuna con il fronte almeno mezzo metro dietro la riva del modello, senza case, approdi o barche tra esse e l’acqua. La fila comincia alla foce del rio di San Giovanni Confessore, contro il quale l’atto pone le tre quote di Pietro Gradenigo, e corre verso sud-est lungo la riva: i 58½ piedi (20,3 m) di Pietro sul canale, poi i 19½ piedi di Gradonico (posizione C)."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B",
+        "colour": "C",
+        "material": "C"
+      },
+      "reasoning": {
+        "position": {
+          "en": "The deed of 1051 puts Pietro Gradenigo’s three shares against the rio of San Giovanni Confessore, one end on the canal, with 58½ feet on the canal. Dorigo has the rio close his first market quadrangle, which the market block follows; Agazzi has it turn north to the Grand Canal, by the later Beccarie; either way it met the canal at the north end of the market ground. The terrain draws no rio, so the row starts on the modelled bank where the block’s north-west side, carried on past its north corner, meets the Grand Canal, the nearest point of the bank to the rio’s mouth in Dorigo’s reading (C).",
+          "it": "L’atto del 1051 pone le tre quote di Pietro Gradenigo contro il rio di San Giovanni Confessore, con un’estremità sul canale e 58½ piedi sul canale. Per Dorigo il rio chiudeva il suo primo quadrilatero del mercato, che l’isolato segue; per Agazzi piegava a nord verso il Canal Grande, presso le future Beccarie; in entrambi i casi raggiungeva il canale all’estremità settentrionale dell’area del mercato. Il terreno non disegna il rio, perciò la fila comincia sulla riva del modello dove il lato nord-occidentale dell’isolato, prolungato oltre l’angolo settentrionale, incontra il Canal Grande, il punto della riva più vicino alla foce del rio nella lettura di Dorigo (C)."
+        },
+        "footprint": {
+          "en": "The deed gives 58½ + 19½ = 78 feet on the canal. In the Venetian foot of 0.3477 m that is 27.1 m, the unit in which c. 1100 draws Dorigo's statio of 7–8 by 10–12 feet as 2.6 × 3.85 m, so the front holds about ten stalls; in the Roman foot it is 23.1 m (Agazzi).",
+          "it": "L’atto dà 58½ + 19½ = 78 piedi sul canale. Nel piede veneto di 0,3477 m sono 27,1 m, l’unità in cui il 1100 circa disegna la statio di 7–8 per 10–12 piedi di Dorigo come 2,6 × 3,85 m, perciò il fronte accoglie circa dieci botteghe; nel piede romano sono 23,1 m (Agazzi)."
+        },
+        "height": {
+          "en": "A ground storey with eaves at 2.6 m, as the c. 1100 stalls, and one timber upper floor, the deed's solarii (Agazzi: multi-storey buildings), of the same height, by the type.",
+          "it": "Un piano terra con gronda a 2,6 m, come le bancarelle del 1100 circa, e un piano superiore ligneo, i solarii dell’atto (Agazzi: edifici a più piani), della stessa altezza, per tipo."
+        },
+        "roof": {
+          "en": "Shingle, from the deeds' coverings of timber buildings, at 40° as on the c. 1100 stalls.",
+          "it": "Scandole, dalle coperture degli edifici lignei negli atti, a 40° come sulle bancarelle del 1100 circa."
+        },
+        "appearance": {
+          "en": "Timber stalls and a timber upper floor, the deed’s stationes and solarii, under shingle (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
+          "it": "Botteghe e piano superiore di legno, le stationes e i solarii dell’atto, sotto le scandole (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
+        },
+        "date": {
+          "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114, read in Baracchi’s transcription) records these stalls with upper floors on the canal (date B). No record dates their removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls, so the model includes this frontage at both c. 1100 and c. 1120.",
+          "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114, letta nella trascrizione di Baracchi) registra queste botteghe con piani superiori sul canale (data B). Nessuna fonte ne data la scomparsa, e Dorigo legge il dono Aurio del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo, perciò il modello include questo fronte sia nel 1100 sia nel 1120 circa."
+        }
+      },
+      "sources": {
+        "position": [
+          "baracchi-1873",
+          "dorigo-1995",
+          "agazzi-2023",
+          "early-1050"
+        ],
+        "footprint": [
+          "baracchi-1873",
+          "dorigo-1995",
+          "agazzi-2023",
+          "early-1050"
+        ],
+        "height": [
+          "baracchi-1873",
+          "dorigo-1995",
+          "agazzi-2023",
+          "early-1050"
+        ],
+        "roof": [
+          "baracchi-1873",
+          "dorigo-1995",
+          "agazzi-2023",
+          "early-1050"
+        ],
+        "appearance": [
+          "baracchi-1873",
+          "dorigo-1995",
+          "agazzi-2023",
+          "early-1050"
+        ],
+        "date": [
+          "baracchi-1873",
+          "dorigo-1995",
+          "agazzi-2023",
+          "early-1050"
+        ],
+        "count": [
+          "baracchi-1873",
+          "dorigo-1995",
+          "agazzi-2023",
+          "early-1050",
           "settlement-note"
         ]
       }
@@ -4826,97 +4916,6 @@
         ]
       }
     },
-    "gradenigo-canal-front": {
-      "label": {
-        "en": "The Gradenigo canal front",
-        "it": "Il fronte sul canale dei Gradenigo"
-      },
-      "note": {
-        "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal at the north end of the market block, from the mouth of the rio of San Giovanni, carried from c. 1050, since no record dates their removal. One straight row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, its stalls side by side and facing the canal, each front at least half a metre behind the modelled bank, with no house, landing or boat between them and the water. The row starts at the mouth of the rio of San Giovanni Confessore, against which the deed puts Pietro Gradenigo’s three shares, and runs south-east along the bank: Pietro’s 58½ feet (20.3 m) on the canal, then Gradonico’s 19½ feet (position C).",
-        "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande all’estremità settentrionale dell’isolato del mercato, dalla foce del rio di San Giovanni, riportate dal 1050 circa, poiché nessuna fonte ne data la scomparsa. Una fila diritta sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, con le botteghe affiancate e rivolte al canale, ciascuna con il fronte almeno mezzo metro dietro la riva del modello, senza case, approdi o barche tra esse e l’acqua. La fila comincia alla foce del rio di San Giovanni Confessore, contro il quale l’atto pone le tre quote di Pietro Gradenigo, e corre verso sud-est lungo la riva: i 58½ piedi (20,3 m) di Pietro sul canale, poi i 19½ piedi di Gradonico (posizione C)."
-      },
-      "grades": {
-        "position": "C",
-        "footprint": "C",
-        "height": "C",
-        "roof": "C",
-        "appearance": "C",
-        "date": "B",
-        "colour": "C",
-        "material": "C"
-      },
-      "reasoning": {
-        "position": {
-          "en": "The deed of 1051 puts Pietro Gradenigo’s three shares against the rio of San Giovanni Confessore, one end on the canal, with 58½ feet on the canal. Dorigo has the rio close his first market quadrangle, which the market block follows; Agazzi has it turn north to the Grand Canal, by the later Beccarie; either way it met the canal at the north end of the market ground. The terrain draws no rio, so the row starts on the modelled bank where the block’s north-west side, carried on past its north corner, meets the Grand Canal, the nearest point of the bank to the rio’s mouth in Dorigo’s reading (C).",
-          "it": "L’atto del 1051 pone le tre quote di Pietro Gradenigo contro il rio di San Giovanni Confessore, con un’estremità sul canale e 58½ piedi sul canale. Per Dorigo il rio chiudeva il suo primo quadrilatero del mercato, che l’isolato segue; per Agazzi piegava a nord verso il Canal Grande, presso le future Beccarie; in entrambi i casi raggiungeva il canale all’estremità settentrionale dell’area del mercato. Il terreno non disegna il rio, perciò la fila comincia sulla riva del modello dove il lato nord-occidentale dell’isolato, prolungato oltre l’angolo settentrionale, incontra il Canal Grande, il punto della riva più vicino alla foce del rio nella lettura di Dorigo (C)."
-        },
-        "footprint": {
-          "en": "The deed gives 58½ + 19½ = 78 feet on the canal. In the Venetian foot of 0.3477 m that is 27.1 m, the unit in which c. 1100 draws Dorigo's statio of 7–8 by 10–12 feet as 2.6 × 3.85 m, so the front holds about ten stalls; in the Roman foot it is 23.1 m (Agazzi).",
-          "it": "L’atto dà 58½ + 19½ = 78 piedi sul canale. Nel piede veneto di 0,3477 m sono 27,1 m, l’unità in cui il 1100 circa disegna la statio di 7–8 per 10–12 piedi di Dorigo come 2,6 × 3,85 m, perciò il fronte accoglie circa dieci botteghe; nel piede romano sono 23,1 m (Agazzi)."
-        },
-        "height": {
-          "en": "A ground storey with eaves at 2.6 m, as the c. 1100 stalls, and one timber upper floor, the deed's solarii (Agazzi: multi-storey buildings), of the same height, by the type.",
-          "it": "Un piano terra con gronda a 2,6 m, come le bancarelle del 1100 circa, e un piano superiore ligneo, i solarii dell’atto (Agazzi: edifici a più piani), della stessa altezza, per tipo."
-        },
-        "roof": {
-          "en": "Shingle, from the deeds' coverings of timber buildings, at 40° as on the c. 1100 stalls.",
-          "it": "Scandole, dalle coperture degli edifici lignei negli atti, a 40° come sulle bancarelle del 1100 circa."
-        },
-        "appearance": {
-          "en": "Timber stalls and a timber upper floor, the deed’s stationes and solarii, under shingle (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
-          "it": "Botteghe e piano superiore di legno, le stationes e i solarii dell’atto, sotto le scandole (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
-        },
-        "date": {
-          "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114, read in Baracchi’s transcription) records these stalls with upper floors on the canal (date B). No record dates their removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls, so the front is carried to c. 1120.",
-          "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114, letta nella trascrizione di Baracchi) registra queste botteghe con piani superiori sul canale (data B). Nessuna fonte ne data la scomparsa, e Dorigo legge il dono Aurio del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo, perciò il fronte è riportato al 1120 circa."
-        }
-      },
-      "sources": {
-        "position": [
-          "baracchi-1873",
-          "dorigo-1995",
-          "agazzi-2023",
-          "early-1050"
-        ],
-        "footprint": [
-          "baracchi-1873",
-          "dorigo-1995",
-          "agazzi-2023",
-          "early-1050"
-        ],
-        "height": [
-          "baracchi-1873",
-          "dorigo-1995",
-          "agazzi-2023",
-          "early-1050"
-        ],
-        "roof": [
-          "baracchi-1873",
-          "dorigo-1995",
-          "agazzi-2023",
-          "early-1050"
-        ],
-        "appearance": [
-          "baracchi-1873",
-          "dorigo-1995",
-          "agazzi-2023",
-          "early-1050"
-        ],
-        "date": [
-          "baracchi-1873",
-          "dorigo-1995",
-          "agazzi-2023",
-          "early-1050"
-        ],
-        "count": [
-          "baracchi-1873",
-          "dorigo-1995",
-          "agazzi-2023",
-          "early-1050",
-          "settlement-note"
-        ]
-      }
-    },
     "priuli-manfrin": {
       "label": {
         "en": "The Cannaregio canal bank at Palazzo Priuli Manfrin",
@@ -5586,6 +5585,7 @@
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.32697,45.438]},"properties":{"id":"c1120-settlement-san-stin","kind":"block-group","setting":"san-stin","area":"rivoalto","conjectural":true,"households":10,"households_target":10,"households_range":[6,14],"huts":0,"buildings":20,"buildings_target":20,"landings":10,"extent_ha":0.7,"extent_target_ha":0.7,"extent_range_ha":[0.6,8],"density_per_ha":14.3,"roofed_share_pct":10.5,"reach_m":220,"facing_marsh":0,"inland":0,"marsh_at_high":0,"boats":7,"boats_target":7,"ships":0,"ships_target":0,"under_way":1,"fences":1,"fences_target":1,"gardens":10,"gardens_target":10,"vineyards":0,"vineyards_target":0,"pens":1,"pens_target":1}},
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.33239,45.43566]},"properties":{"id":"c1120-settlement-san-benetto","kind":"block-group","setting":"san-benetto","area":"rivoalto","conjectural":true,"households":30,"households_target":30,"households_range":[18,44],"huts":0,"buildings":60,"buildings_target":60,"landings":20,"extent_ha":2.2,"extent_target_ha":2.2,"extent_range_ha":[1.8,8],"density_per_ha":13.6,"roofed_share_pct":9.2,"reach_m":220,"facing_marsh":0,"inland":10,"marsh_at_high":0,"boats":20,"boats_target":20,"ships":0,"ships_target":0,"under_way":0,"fences":1,"fences_target":2,"gardens":28,"gardens_target":30,"vineyards":0,"vineyards_target":0,"pens":4,"pens_target":4}},
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.334988,45.438595]},"properties":{"id":"c1120-settlement-rialto-market","kind":"block-group","setting":"rialto-market","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":0,"buildings":124,"buildings_target":124,"landings":0,"extent_ha":0.63,"extent_target_ha":0.63,"extent_range_ha":[0.63,0.63],"density_per_ha":0,"roofed_share_pct":19.6,"reach_m":44,"facing_marsh":0,"inland":0,"marsh_at_high":0,"stalls":124,"stalls_target":124,"boats":0,"boats_target":0,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":0,"gardens_target":0,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.334988,45.438595]},"properties":{"id":"c1120-settlement-gradenigo-canal-front","kind":"block-group","setting":"gradenigo-canal-front","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":0,"buildings":10,"buildings_target":10,"landings":0,"extent_ha":0.01,"extent_target_ha":0.01,"extent_range_ha":[0.01,0.01],"density_per_ha":0,"roofed_share_pct":100,"reach_m":26,"facing_marsh":0,"inland":0,"marsh_at_high":0,"stalls":10,"stalls_target":10,"on_bank":true,"boats":0,"boats_target":0,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":0,"gardens_target":0,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.331971,45.434087]},"properties":{"id":"c1120-settlement-sant-angelo","kind":"block-group","setting":"sant-angelo","area":"rivoalto","conjectural":true,"households":14,"households_target":14,"households_range":[8,20],"huts":0,"buildings":28,"buildings_target":28,"landings":14,"extent_ha":1,"extent_target_ha":1,"extent_range_ha":[0.7,8],"density_per_ha":14,"roofed_share_pct":9.5,"reach_m":80,"facing_marsh":0,"inland":0,"marsh_at_high":0,"disc_ground_ha":1,"boats":9,"boats_target":9,"ships":0,"ships_target":0,"under_way":0,"fences":1,"fences_target":1,"gardens":14,"gardens_target":14,"vineyards":0,"vineyards_target":0,"pens":2,"pens_target":2}},
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.331547,45.433131]},"properties":{"id":"c1120-settlement-san-maurizio","kind":"block-group","setting":"san-maurizio","area":"rivoalto","conjectural":true,"households":2,"households_target":2,"households_range":[1,2],"huts":0,"buildings":2,"buildings_target":4,"landings":2,"extent_ha":0.12,"extent_target_ha":0.12,"extent_range_ha":[0.08,8],"density_per_ha":16.7,"roofed_share_pct":7.1,"reach_m":80,"facing_marsh":0,"inland":0,"marsh_at_high":0,"disc_ground_ha":0.12,"boats":1,"boats_target":1,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":1,"gardens_target":2,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.329485,45.432417]},"properties":{"id":"c1120-settlement-san-vidal","kind":"block-group","setting":"san-vidal","area":"rivoalto","conjectural":true,"households":19,"households_target":19,"households_range":[11,27],"huts":0,"buildings":38,"buildings_target":38,"landings":17,"extent_ha":1.33,"extent_target_ha":1.33,"extent_range_ha":[0.93,8],"density_per_ha":14.3,"roofed_share_pct":9.6,"reach_m":80,"facing_marsh":0,"inland":2,"marsh_at_high":0,"disc_ground_ha":1.33,"boats":13,"boats_target":13,"ships":0,"ships_target":0,"under_way":0,"fences":1,"fences_target":1,"gardens":19,"gardens_target":19,"vineyards":0,"vineyards_target":0,"pens":2,"pens_target":2}},
@@ -5600,7 +5600,6 @@
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.320575,45.438834]},"properties":{"id":"c1120-settlement-santa-croce-di-luprio","kind":"block-group","setting":"santa-croce-di-luprio","area":"rivoalto","conjectural":true,"households":16,"households_target":16,"households_range":[9,23],"huts":0,"buildings":31,"buildings_target":32,"landings":15,"extent_ha":1.14,"extent_target_ha":1.14,"extent_range_ha":[0.8,8],"density_per_ha":14.1,"roofed_share_pct":9.3,"reach_m":80,"facing_marsh":0,"inland":1,"marsh_at_high":0,"disc_ground_ha":1.14,"boats":11,"boats_target":11,"ships":0,"ships_target":0,"under_way":2,"fences":1,"fences_target":1,"gardens":13,"gardens_target":16,"vineyards":0,"vineyards_target":0,"pens":2,"pens_target":2}},
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.32776,45.43594]},"properties":{"id":"c1120-settlement-san-toma","kind":"block-group","setting":"san-toma","area":"rivoalto","conjectural":true,"households":8,"households_target":8,"households_range":[4,11],"huts":0,"buildings":12,"buildings_target":16,"landings":3,"extent_ha":0.54,"extent_target_ha":0.54,"extent_range_ha":[0.38,8],"density_per_ha":14.8,"roofed_share_pct":7.6,"reach_m":80,"facing_marsh":0,"inland":1,"marsh_at_high":0,"disc_ground_ha":0.54,"boats":4,"boats_target":5,"ships":0,"ships_target":0,"under_way":2,"fences":0,"fences_target":1,"gardens":8,"gardens_target":8,"vineyards":0,"vineyards_target":0,"pens":1,"pens_target":1}},
     {"type":"Feature","geometry":{"type":"Point","coordinates":[12.35511,45.45816]},"properties":{"id":"c1120-settlement-murano-san-salvatore","kind":"block-group","setting":"murano-san-salvatore","area":"northern-lagoon","conjectural":true,"households":3,"households_target":3,"households_range":[2,4],"huts":0,"buildings":6,"buildings_target":6,"landings":0,"extent_ha":0.21,"extent_target_ha":0.21,"extent_range_ha":[0.15,8],"density_per_ha":14.4,"roofed_share_pct":9.3,"reach_m":80,"facing_marsh":0,"inland":6,"marsh_at_high":6,"disc_ground_ha":0.21,"boats":0,"boats_target":2,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":3,"gardens_target":3,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
-    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.334988,45.438595]},"properties":{"id":"c1120-settlement-gradenigo-canal-front","kind":"block-group","setting":"gradenigo-canal-front","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":0,"buildings":10,"buildings_target":10,"landings":0,"extent_ha":0.01,"extent_target_ha":0.01,"extent_range_ha":[0.01,0.01],"density_per_ha":0,"roofed_share_pct":100,"reach_m":26,"facing_marsh":0,"inland":0,"marsh_at_high":0,"stalls":10,"stalls_target":10,"on_bank":true,"boats":0,"boats_target":0,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":0,"gardens_target":0,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3363846,45.4327783],[12.3363171,45.4329046],[12.3362211,45.4328794],[12.3362886,45.4327531],[12.3363846,45.4327783]]]},"properties":{"id":"c1120-civitas-strip-elite-001","kind":"roof-unit","block_id":"c1120-settlement-civitas-strip","setting":"civitas-strip","building":"elite","household":1,"wall":"reused-roman-brick","roof":"shingle","pitch":40,"overhang":0.4,"storeys":2,"height":5.5,"ridge":159.4,"width":8,"length":15,"row":1,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3363921,45.432886],[12.3363651,45.4329365],[12.3363231,45.4329254],[12.3363501,45.4328749],[12.3363921,45.432886]]]},"properties":{"id":"c1120-civitas-strip-shed-001","kind":"roof-unit","block_id":"c1120-settlement-civitas-strip","setting":"civitas-strip","building":"shed","household":1,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":159.4,"width":3.5,"length":6,"row":2,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3365346,45.4328178],[12.3364986,45.4328852],[12.3364386,45.4328694],[12.3364746,45.432802],[12.3365346,45.4328178]]]},"properties":{"id":"c1120-civitas-strip-house-001","kind":"roof-unit","block_id":"c1120-settlement-civitas-strip","setting":"civitas-strip","building":"house","household":2,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":3,"ridge":159.4,"width":5,"length":8,"row":1,"conjectural":true}},

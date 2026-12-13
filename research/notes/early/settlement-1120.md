@@ -24,9 +24,9 @@ Positions are C where a text, parish or church places the ground; outlines, area
 
 ## Households
 
-The model draws 2,049 households in the Rialto archipelago, against 1,917 at c. 1100. Across the lagoon it draws 2,329, against 2,194. These are conjectural counts (D). The fire accounts give no population figures.
+The model draws 2,049 households in the Rialto archipelago, against 1,916 at c. 1100. Across the lagoon it draws 2,329, against 2,193. These are conjectural counts (D). The fire accounts give no population figures.
 
-The established groups retain their households except at Rialto Nova, where the market frontage takes the site of one house. The model then assigns 14 households per available hectare around the following 14 churches. Five groups replace provisional estimates for c. 1100 at San Barnaba, San Basilio, Angelo Raffaele, San Trovaso and San Vidal. The dated church plans take the place of the open cores reserved in the earlier model. No house is counted in both groups at the same date.
+The established groups retain their households, including 55 at Rialto Nova beside the shops on the canal. The model then assigns 14 households per available hectare around the following 14 churches. Five groups replace provisional estimates for c. 1100 at San Barnaba, San Basilio, Angelo Raffaele, San Trovaso and San Vidal. The dated church plans take the place of the open cores reserved in the earlier model. No house is counted in both groups at the same date.
 
 | Hamlet | Households | Free disc ground | Record |
 | --- | ---: | ---: | --- |
@@ -51,7 +51,7 @@ San Provolo, San Basso, San Marcuola and San Lio get no hamlet: San Zaccaria, th
 
 - **Type, upper floors and roofs** as at c. 1100: houses of 4.5–5 × 8–10 m with eaves at 2.6–3.0 m; 10% of the households in a two-level house with eaves at 5.5 m; reed thatch at 50° and shingle at 40°, no curved clay tile.
 - **Masonry.** 5% of the households (3–8%) have a masonry house, a domus maior of 8 × 15 m with walls of reused Roman brick and altinella brick in turn. At c. 1120 each stands in the first row on the bank, its timber buildings behind it on the plot, as the deed of July 1115 at San Zulian describes a stone house with a stone upper building on the bank beside timber and stone buildings (placement C). A nucleus with no first-row slot, Murano, whose houses stand in inland rows, places its masonry houses by the rule of c. 1100, in any of its slots: five, as at c. 1100. Where a nucleus's first row has no slot left for a domus maior, as in the civitas, the household has a timber two-level house and the next two-level house is masonry instead, so the drawn share is 4.7%.
-- **Drawn.** 2,329 houses, of which 10.1% have an upper floor and 110 (4.7%) are masonry, 105 of them in the first row and Murano's five in its inland rows; 4,666 buildings in all, against 4,386 at c. 1100, and 1,347 landings.
+- **Drawn.** 2,329 houses, of which 10.1% have an upper floor and 110 (4.7%) are masonry, 105 of them in the first row and Murano's five in its inland rows; 4,666 buildings in all, against 4,395 at c. 1100, and 1,347 landings.
 
 ## The Rialto market and the Gradenigo canal front
 
@@ -109,7 +109,6 @@ No burned-area outline, ruin or rebuilt form, and no burned San Pietro di Castel
 - **New hamlets only on free ground.** The packet’s rule, read with “Each c. 1100 nucleus keeps its households”, gives the new hamlets only the disc land no older nucleus holds, so four new churches get none, and the archipelago draws 2,049 households rather than the larger figure the full discs would give.
 - **The canal front** is 26 m, ten stalls of 2.6 m, not the 27 m the packet rounds the deed’s 78 feet to.
 - **The canal front stands on the bank.** The c. 1050 packet runs the row along the block’s side nearer the canal (`marketCanalFront`), which the model draws 27–36 m from the Grand Canal, with the bank in between. The deed puts the stalls on the canal, so the row stands on the modelled bank, from the mouth of the rio of San Giovanni, where the deed puts Pietro Gradenigo’s shares. The terrain draws no rio, so the mouth is the point of the bank where the line of the block’s north-west side meets the canal, as Dorigo’s reading of the rio closing his quadrangle puts it; Agazzi’s reading would put it further north-west, towards the later Beccarie. The market’s rows keep all their stalls.
-- **Rialto Nova holds 55 households, not 56.** The front and the 6 m of water it claims take the bank north of the market block, so the hamlet’s ground, at c. 1100’s 20 households per ha at most, holds one household fewer, and the archipelago draws 2,049.
 - **The northern nuclei move.** Torcello, Murano and Ammiana keep their households, but not their buildings’ places of c. 1100. The generator draws each house’s size from its id, which names the edition, so every edition lays its nuclei out afresh; at Torcello the campanile and Santa Fosca, and at Murano the churches of San Cipriano and San Salvatore, are also new sites the houses keep off, and Torcello’s masonry houses move to its first row. 92 of Torcello’s 320 buildings, 90 of Murano’s 210 and 11 of Ammiana’s 24 stand where c. 1100 draws them.
 - **Generic church grades at Murano.** The packet grades the footprints of San Cipriano and San Salvatore di Murano D; the scene grades them C, as c. 1100 grades every generic church, from the measured churches of Equilo that give the 13 × 18 m volume. The packet makes Santa Maria di Murano’s status at c. 1120 probable (date C); the scene keeps the date B of the charter of February 999, as c. 1100 does, and its record cites Rando for the papal privilege of 1106.
 
