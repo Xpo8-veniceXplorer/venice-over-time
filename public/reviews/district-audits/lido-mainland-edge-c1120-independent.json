@@ -1,0 +1,252 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1120",
+  "key": "lido-mainland-edge/c1120",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1120 edition (GPT Sol)",
+  "date": "2026-12-13",
+  "note": {
+    "en": "The present-day Malamocco pin and its localized Vianelli credit are correct. Sant’Ilario cites Lorenzoni and Corner. San Nicolò’s flat silhouette is clear and its 3D ground shadow remains visible. Both c. 1120 Fusina cards link directly to Pastorello’s p. 227 beside Bondesan and Furlanetto. The archive transcription confirms the 1110 battle on the Brenta near Sant’Ilario. The c. 1100 outputs are unchanged.",
+    "it": "Il segnaposto di Malamocco attuale e il riferimento a Vianelli in italiano sono corretti. Sant’Ilario cita Lorenzoni e Corner. A San Nicolò la sagoma in piano è nitida e l’ombra sul terreno resta visibile in 3D. Entrambe le schede di Fusina del 1120 circa rimandano direttamente a p. 227 dell’edizione Pastorello, accanto al riferimento a Bondesan e Furlanetto. La trascrizione dell’archivio conferma la battaglia del 1110 sul Brenta presso Sant’Ilario. I dati prodotti per il 1100 circa sono invariati."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1120-independent.json",
+  "reviewedHead": "a8b9e98442c9b3fb783a33611d20614a1bf2135b",
+  "reviewRounds": 2,
+  "method": {
+    "en": "One independent pass against base 18549ab71 and the merged c. 1120 packet. Checked the six site attributes, dated anchors, bilingual reader and source links against the packet, the c. 1120 method note, the existing coverage ownership and the checked-in survey readings. Resolved roof units to areas through their settlement block-group setting. Inspected the local Vite release build through the repository’s Playwright at fixed cameras. External source sites were checked through the repository’s readings.",
+    "it": "Un’unica revisione indipendente rispetto alla base 18549ab71 e al fascicolo approvato del 1120 circa. I sei attributi del sito, gli eventi datati, il lettore bilingue e i collegamenti alle fonti sono stati verificati sul fascicolo, sulla nota di metodo del 1120 circa, sulle attribuzioni delle aree e sulle letture dei rilievi presenti nel repository. Le unità con tetto sono state attribuite alle aree tramite il gruppo insediativo corrispondente. La build di produzione locale di Vite è stata esaminata con Playwright del repository a inquadrature fisse. Per le fonti esterne si sono usate le letture raccolte nel repository."
+  },
+  "sample": {
+    "run": "c1120-54e1cc4a143bcd56db58a7cb523dc76a642d8948",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds.",
+    "population": 0,
+    "requested": 12,
+    "ordinary": [],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 0,
+    "failedAttributes": 0,
+    "failureRate": null,
+    "notes": [
+      "All 4,767 generated roof units resolve to a settlement block group. The 35 Rivoalto groups and four northern lagoon groups account for the entire inventory. The Lido and mainland edge draws no ordinary buildings."
+    ]
+  },
+  "originalFailures": [
+    {
+      "id": "early-malamocco",
+      "attributes": [
+        "position",
+        "reader label",
+        "Italian citation label"
+      ],
+      "finding": "The selectable pin is at the modern village (12.3383 E, 45.3717 N), but the map calls it “Old Metamauco lost to the sea” in the active language. The note clarifies the position only after selection. The Italian card also displays the English Vianelli credit. The decree dates the cathedral’s loss and the transfer of the see without locating the old town.",
+      "evidence": [
+        "src/early-editions.js:316",
+        "src/catalog.js:252",
+        "src/early-reader.js:361",
+        "research/notes/early/early-1120.md#malamocco",
+        "research/directory/sources/c1120-research.json"
+      ],
+      "correction": "Label the pin as present-day Malamocco in both languages. Retain the unlocated Old Metamauco text and Vianelli citation in its story, localize the citation credit, and keep both settlements free of site and house geometry.",
+      "status": "resolved",
+      "recheck": "At the present-day coordinates, the selected pin reads “Present-day Malamocco” or “Malamocco attuale”. Both stories retain the unlocated Old Metamauco, the transfer of the see and the localized Vianelli credit linked to the decree. The c. 1120 view still shows open land at the pin."
+    },
+    {
+      "id": "early-fusina",
+      "attributes": [
+        "date",
+        "reader sources",
+        "Italian citation label"
+      ],
+      "finding": "Both c. 1120 cards describe the 1110 battle and the post-1143 Brenta mouth. The observation links Calaon for the Fusina piles and the edition’s fire annals, with no link for either additional date. The Italian card displays Calaon’s English credit.",
+      "evidence": [
+        "src/early-editions.js:332",
+        "src/early-reader.js:361",
+        "research/notes/early/early-1120.md#written-anchors",
+        "research/notes/early/medieval.md:27",
+        "research/notes/early/pre1000/southern-lagoon.md:103"
+      ],
+      "correction": "Keep Calaon for the piles. Link Dandolo p. 227 for the battle and Bondesan and Furlanetto §13 or CARG sheets 148–149 for the diversion. Use the localized citation labels.",
+      "status": "resolved",
+      "recheck": "The English and Italian Fusina cards link directly to p. 227 of Pastorello’s Dandolo beside Bondesan and Furlanetto. The passage on p. 227 describes the 1110 battle on the Brenta near Sant’Ilario."
+    },
+    {
+      "id": "early-sant-ilario",
+      "attributes": [
+        "date",
+        "reader sources"
+      ],
+      "finding": "The c. 1120 card cites Corner for the 1109 grant to the nuns. It repeats the distinct claim that Sant’Ilario and San Benedetto are named from 883 and still recorded in the twelfth century, but drops the Lorenzoni link that the c. 1100 observation uses for that claim.",
+      "evidence": [
+        "src/early-editions.js:348",
+        "src/early-editions.js:351",
+        "research/notes/early/early-1120.md#written-anchors"
+      ],
+      "correction": "Keep Corner for the grant and include the existing Lorenzoni citation for the two churches in both reader languages.",
+      "status": "resolved",
+      "recheck": "Both place cards and the static reader link the localized Lorenzoni credit for the two churches and Corner for the 1109 grant. The place remains an edge locator."
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "attributes": [
+        "appearance",
+        "flat rendering"
+      ],
+      "finding": "In the fixed flat working-water view, dark radial streaks cross the roof and extend outside the apse outline. The same artifact appears at c. 1100 and c. 1200. The 3D c. 1120 nave, aisles and apses remain legible on dry ground at both water levels.",
+      "evidence": [
+        "src/early-style.js",
+        "src/early-reconstruction.js",
+        "src/early-san-nicolo.js"
+      ],
+      "correction": "Render a clean roof or footprint in the flat view and verify the silhouette at the same camera. The surveyed 3D geometry and grade-C covering can be retained.",
+      "status": "resolved",
+      "recheck": "At the fixed San Nicolò camera the flat apse outline is clean in c. 1100, c. 1120 and c. 1200. In all three editions the 3D nave, aisles and apses are legible and the mesh casts a ground shadow. The shared contact-shadow filter excludes San Nicolò in c. 1346 too."
+    }
+  ],
+  "observations": [
+    "The coverage assigns one detailed site and twelve working-water landscape features to the Lido and mainland edge. Four landscape features covering about 160.4 km² change class across the low and high water scenarios. The sea-level fit for 1120 gives −0.91, −0.65 and −0.40 m for low, working and high water respectively.",
+    "The San Nicolò footprint is identical to c. 1100. The shore is land in every scenario. The 51 distinct outline vertices and the mesh anchor share the same rendered relief height at each level, 34.2 m at low, 29 m at working and 24 m at high. The support patch and the disputed 1100 tower are absent in c. 1120.",
+    "The Malamocco inlet is terrain. There is no geometry for Old Metamauco, no village or houses at New Malamocco and no Brenta mouth at Fusina. The bilingual Malamocco story records the cathedral under the sea by April 1110 and the see’s move to Chioggia, with Vianelli’s transcription of the decree linked. The Sant’Ilario locator remains at the western edge.",
+    "The existing coverage assigns San Servolo to Castello within Rivoalto. The carried church has the February 1109 gift to Abbess Vita and the nuns of Santi Basso e Leone in both languages, with date C through Corner. The island has no houses. The c. 1120 edge inventory has no event IDs, so dated claims were checked in the packet and reader stories.",
+    "The area and edition notes provide parallel English and Italian accounts. The scoped exclusions hold: the San Nicolò tower, curved roof tiles, Old Metamauco geometry, New Malamocco houses and a Brenta mouth at Fusina are absent. Round one found the same flat-view artifact across the adjacent editions."
+  ],
+  "siteChecks": [
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "grades": "C C C C C C",
+      "evidence": "Position C fits the surviving south arcade to two mapped monastery wall control points, with the west-wing holdout agreeing to about 2 m at the published figure’s resolution. Footprint C combines the excavated south and central apse remains with an inferred north apse, about 21 × 14 m without the atrium. Height C follows the surveyed nave and aisle beam seats (about 9 and 6.77 m) and the approximately 11 m ridge. Roof C follows the stepped section and uses reused Roman flanged tiles inferred from Altinum, with pitch and apse coverings identified as illustrative. Appearance C extrapolates the Roman brick above the surviving arcade with inferred exterior colour. Date C uses Bernardello and Merlo and Lorenzoni for the 1053–1063 Benedictine foundation. The published c. 1120 feature card gives these grades and the roof material evidence. Round one found the flat-view artifact described under originalFailures."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 through the repository’s Playwright on the local Vite release build",
+    "cameras": [
+      "San Nicolò at 12.38166,45.42793,18.00,0.0,0.0 in flat and 12.38166,45.42793,18.00,45.0,320.0 in 3D",
+      "Malamocco pin at 12.33830,45.37170,15.00,0.0,0.0",
+      "Fusina and Sant’Ilario cards at 12.29300,45.41800,13.75,0.0,0.0"
+    ],
+    "modes": [
+      "flat working water",
+      "3D working water"
+    ],
+    "captures": 16,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "failedRequests": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "The six fixed-camera San Nicolò views cover flat and 3D at c. 1100, c. 1120 and c. 1200. The c. 1100 and c. 1120 crops have identical hashes in each mode.",
+      "The other ten captures show the Malamocco pin and story, and the Fusina and Sant’Ilario stories and expanded sources in English and Italian. The same citation titles and targets appear in the static reader.",
+      "All 241 c. 1120 people resolve to settlement plots in Rivoalto, Torcello or Murano, or to the Rialto market block. The figure closest to the Malamocco pin is about 6.4 km away. There are no figures in the reviewed area."
+    ]
+  },
+  "regression": {
+    "stackBase": "8d2d4c866",
+    "result": "Eight tracked c. 1100 research or generated files, including terrain, the Rivoalto archipelago, site and settlement data and people, are byte-identical to merged main. The c. 1100 entry in the sea-level ledger is identical. The shared San Nicolò shadow fix and Italian source credit are intentional display changes in the c. 1100 edition. The production build and all 56 focused tests passed."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1120.md",
+    "research/data/early-1120.json",
+    "research/notes/early/settlement-1120.md",
+    "research/notes/early/san-nicolo.md",
+    "research/notes/early/medieval.md",
+    "research/notes/early/pre1000/southern-lagoon.md",
+    "research/notes/registers/lido-mainland-edge.md",
+    "research/directory/sources/c1120-research.json",
+    "research/directory/sources/c1120-edition.json",
+    "research/data/early-c1120-sites.json",
+    "research/data/early-settlement-1120.json",
+    "research/data/early-settlement-c1120.geojson",
+    "research/data/early-lagoon/geometry-c1120.json",
+    "research/data/early-lagoon/sea-levels.json",
+    "research/data/period-appearance.json",
+    "scripts/early-coverage.mjs",
+    "src/early-editions.js",
+    "src/early-reader.js",
+    "src/early-san-nicolo.js",
+    "src/early-relief.js",
+    "public/reviews/district-audits/lido-mainland-edge-c1100-independent.json"
+  ],
+  "failures": [],
+  "rechecks": [
+    {
+      "run": "c1120-recheck-ad16b4d47c6109959b86e4192b2466afb1063682",
+      "date": "2026-12-13",
+      "reviewer": "Independent re-check of the c. 1120 edition (GPT Sol)",
+      "reviewedHead": "ad16b4d47c6109959b86e4192b2466afb1063682",
+      "status": "corrections-required",
+      "note": {
+        "en": "The present-day Malamocco pin and its localized Vianelli credit are correct. Sant’Ilario cites Lorenzoni and Corner. San Nicolò’s flat silhouette is clear and its 3D ground shadow remains visible. Fusina now cites the sources for both dates, but the Dandolo link still opens the volume without identifying page 227 for the 1110 battle.",
+        "it": "Il segnaposto di Malamocco attuale e il riferimento a Vianelli in italiano sono corretti. Sant’Ilario cita Lorenzoni e Corner. A San Nicolò la sagoma in piano è nitida e l’ombra sul terreno resta visibile in 3D. Fusina ora cita le fonti per entrambe le date, ma il collegamento a Dandolo apre ancora il volume senza indicare la pagina 227 per la battaglia del 1110."
+      },
+      "original": {
+        "status": "corrections-required",
+        "reviewer": "Independent review of the c. 1120 edition (GPT Sol)",
+        "date": "2026-12-12",
+        "reviewedHead": "54e1cc4a143bcd56db58a7cb523dc76a642d8948",
+        "note": {
+          "en": "San Nicolò’s six grades and the dry shore support the 3D reconstruction. The flat view has a rendering artifact at the basilica. The modern Malamocco pin carries the name of the unlocated old town, and the Fusina and Sant’Ilario cards need source links for dated claims.",
+          "it": "I sei gradi di San Nicolò e la riva emersa sostengono la ricostruzione 3D. In piano compare un difetto grafico attorno alla basilica. Il segnaposto della Malamocco attuale porta il nome dell’antico abitato non localizzato e nelle schede di Fusina e Sant’Ilario mancano collegamenti alle fonti di alcune notizie datate."
+        },
+        "visual": {
+          "browser": "Headless Chromium 159.0.8154.6 through the repository’s Playwright on the local Vite release build",
+          "cameras": [
+            "San Nicolò close-up at 12.38166,45.42793,18.00,45.0,320.0",
+            "Malamocco stretch at 12.35100,45.38300,12.55,25.0,0.0",
+            "Fusina boundary at 12.29300,45.41800,13.75,22.0,0.0"
+          ],
+          "modes": [
+            "3D working water",
+            "3D high water",
+            "flat working water"
+          ],
+          "captures": 12,
+          "consoleErrors": 0,
+          "externalRequests": 0,
+          "screenshots": "System temporary directory",
+          "findings": [
+            "Nine primary captures show San Nicolò and Malamocco at all three requested c. 1120 settings, the Fusina boundary at working water, and San Nicolò at c. 1100 and c. 1200 in 3D at working water. Three diagnostic captures show flat c. 1100 and c. 1200 and the active Malamocco marker with controls visible.",
+            "The c. 1120 basilica sits directly on the dry shore in 3D and matches the c. 1100 silhouette. The c. 1200 view shows the same basilica beside its schematic precinct. Flat c. 1120 shows radial dark streaks across and beyond the apses, also visible at c. 1100 and c. 1200.",
+            "The c. 1120 Malamocco stretch remains bare in all three modes. With controls visible, the selected pin at the modern village explicitly names Old Metamauco. The Fusina boundary shows tidal channels with no dated Brenta mouth.",
+            "The production build succeeded. The 12 captures recorded zero console errors, page errors, HTTP errors, failed requests or external requests."
+          ]
+        },
+        "regression": {
+          "stackBase": "18549ab71",
+          "result": "The git diff against the base was empty for the c. 1100 site packet, settlement inputs and generated GeoJSON, lagoon geometry and Rivoalto archipelago output. The shared sea-level ledger equals the base after removing the new c. 1120 entries. All 34 focused edition, site and terrain checks passed."
+        }
+      },
+      "method": {
+        "en": "Rechecked the four round-one failures on the local production build at fixed cameras and verified the citation links and text in English and Italian against the checked-in readings. Resolved the people’s anchors to settlement settings and compared the c. 1100 data with merged main.",
+        "it": "Ricontrollati i quattro rilievi del primo turno sulla build di produzione locale a inquadrature fisse. Verificati il testo e i collegamenti alle fonti in inglese e italiano sulla documentazione del repository. Ricondotte le figure ai rispettivi insediamenti e confrontati i dati del 1100 circa con il commit di main integrato."
+      },
+      "confirmation": {
+        "reviewedHead": "a8b9e98442c9b3fb783a33611d20614a1bf2135b",
+        "status": "passed",
+        "note": {
+          "en": "Both c. 1120 Fusina cards link directly to Pastorello’s p. 227 beside Bondesan and Furlanetto. The archive transcription confirms the 1110 battle on the Brenta near Sant’Ilario. The c. 1100 outputs are unchanged.",
+          "it": "Entrambe le schede di Fusina del 1120 circa rimandano direttamente a p. 227 dell’edizione Pastorello, accanto al riferimento a Bondesan e Furlanetto. La trascrizione dell’archivio conferma la battaglia del 1110 sul Brenta presso Sant’Ilario. I dati prodotti per il 1100 circa sono invariati."
+        }
+      }
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review of the c. 1120 edition (GPT Sol)",
+    "date": "2026-12-13",
+    "note": {
+      "en": "The present-day Malamocco pin and its localized Vianelli credit are correct. Sant’Ilario cites Lorenzoni and Corner. San Nicolò’s flat silhouette is clear and its 3D ground shadow remains visible. Both c. 1120 Fusina cards link directly to Pastorello’s p. 227 beside Bondesan and Furlanetto. The archive transcription confirms the 1110 battle on the Brenta near Sant’Ilario. The c. 1100 outputs are unchanged.",
+      "it": "Il segnaposto di Malamocco attuale e il riferimento a Vianelli in italiano sono corretti. Sant’Ilario cita Lorenzoni e Corner. A San Nicolò la sagoma in piano è nitida e l’ombra sul terreno resta visibile in 3D. Entrambe le schede di Fusina del 1120 circa rimandano direttamente a p. 227 dell’edizione Pastorello, accanto al riferimento a Bondesan e Furlanetto. La trascrizione dell’archivio conferma la battaglia del 1110 sul Brenta presso Sant’Ilario. I dati prodotti per il 1100 circa sono invariati."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1120-independent.json"
+  }
+}
