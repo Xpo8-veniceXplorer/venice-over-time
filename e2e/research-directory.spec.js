@@ -87,7 +87,7 @@ test('a phone can follow a source into a long note and jump to its citations', a
   await expect(page.locator('.toc a').first()).toBeVisible()
   await page.locator('a[href="#cited"]').click()
   await expect(page.locator('#cited a').first()).toBeInViewport()
-  await page.locator('.lang [lang="en"]').click()
+  await page.locator('#lang').click()
   await expect(page).toHaveURL(/#cited$/)
   await expect(page.locator('#cited a').first()).toBeInViewport()
   expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320)
