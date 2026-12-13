@@ -721,9 +721,370 @@
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn on the minor islands in 1500. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, Isola Nuova delle Tresse, a twentieth-century fill, and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², around the monastery, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents, since no source dates the shores of their later fills. Every other island keeps today’s shoreline as a placeholder, and Santa Cristina’s modern swimming pool is ground.",
-        "it": "Nel 1500 nelle isole minori non è disegnato alcun edificio ordinario. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, l’Isola Nuova delle Tresse, una colmata novecentesca, e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², attorno al monastero, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente solo sul suolo dei loro conventi, poiché nessuna fonte data le rive delle colmate successive. Le altre isole conservano il contorno attuale come segnaposto, e la piscina moderna di Santa Cristina è terreno."
-      }
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, Isola Nuova delle Tresse, a twentieth-century fill, and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², around the monastery, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents, since no source dates the shores of their later fills. Every other island keeps today’s shoreline as a placeholder, and Santa Cristina’s modern swimming pool is ground.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, l’Isola Nuova delle Tresse, una colmata novecentesca, e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², attorno al monastero, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente solo sul suolo dei loro conventi, poiché nessuna fonte data le rive delle colmate successive. Le altre isole conservano il contorno attuale come segnaposto, e la piscina moderna di Santa Cristina è terreno."
+      },
+      "blockGroups": [
+        {
+          "id": "secondo-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3075467,45.4509316],[12.3075006,45.4508677],[12.3070102,45.4510432],[12.3070563,45.451108],[12.3075467,45.4509316]]],[[[12.3071536,45.4510828],[12.3070627,45.4511161],[12.3071665,45.4512601],[12.3072586,45.4512277],[12.3071536,45.4510828]]],[[[12.3076633,45.4510927],[12.3071729,45.4512682],[12.307219,45.4513321],[12.3077093,45.4511566],[12.3076633,45.4510927]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-274",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 274",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-secondo-plate-xviii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Secondo, plate XVIII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.22"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-490",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 490",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Secondo. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Secondo. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "grazia-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3393624,45.4189019],[12.3395134,45.4188335],[12.3394571,45.4187732],[12.3393073,45.4188416],[12.3393624,45.4189019]]],[[[12.3398233,45.419153],[12.3399091,45.4191143],[12.3395544,45.4187291],[12.3394686,45.4187687],[12.3398233,45.419153]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-544",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 544",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n625/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-della-madonna-delle-grazie-plate-ix-of-the-isolario-veneto-copper-plate",
+              "title": "Isola della Madonna delle Grazie, plate IX of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.13"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-492",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 492",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/492/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "La Grazia. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "La Grazia. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "spirito-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3340333,45.400288],[12.3340627,45.4002187],[12.3335365,45.4001053],[12.333507,45.4001746],[12.3340333,45.400288]]],[[[12.333548,45.4003249],[12.3336005,45.4002043],[12.3335032,45.4001827],[12.3334507,45.4003033],[12.333548,45.4003249]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-493",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 493",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n566/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-santo-spirito-plate-xx-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di Santo Spirito, plate XX of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.24"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-488",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 488",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Santo Spirito. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "Santo Spirito. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "alga-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.2925647,45.4245572],[12.2925109,45.4244959],[12.2920653,45.4246922],[12.2921204,45.4247525],[12.2925647,45.4245572]]],[[[12.2922138,45.4247228],[12.2921268,45.4247606],[12.2922279,45.4248749],[12.292315,45.4248371],[12.2922138,45.4247228]]],[[[12.2926799,45.4246868],[12.2922356,45.424883],[12.2922894,45.4249433],[12.292735,45.424748],[12.2926799,45.4246868]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-500",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 500",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n573/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-giorgio-in-alga-plate-viii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Giorgio in Alga, plate VIII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.12"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-491",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 491",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Giorgio in Alga. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Giorgio in Alga. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "clemente-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.336306,45.4116868],[12.3363444,45.4116202],[12.3357631,45.4114545],[12.3357247,45.4115212],[12.336306,45.4116868]]],[[[12.3358143,45.4115572],[12.3357196,45.4115302],[12.3356184,45.4117048],[12.3357132,45.4117318],[12.3358143,45.4115572]]],[[[12.3361959,45.4118785],[12.3356146,45.4117138],[12.3355762,45.4117804],[12.3361575,45.4119451],[12.3361959,45.4118785]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-485",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 485",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-clemente-plate-iii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Clemente, plate III of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.7"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-489",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 489",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Clemente. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Clemente. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "servolo-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3559129,45.419775],[12.3560563,45.4196364],[12.3559731,45.4195941],[12.3558297,45.4197318],[12.3559129,45.419775]]],[[[12.3565378,45.4197822],[12.356041,45.4195284],[12.3559808,45.4195869],[12.3564776,45.4198407],[12.3565378,45.4197822]]],[[[12.3563201,45.4199937],[12.355822,45.4197399],[12.3557618,45.4197975],[12.3562599,45.4200513],[12.3563201,45.4199937]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-495",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 495",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/495/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-servolo-plate-xix-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Servolo, plate XIX of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.23"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-496",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 496",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Servolo. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Servolo. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "giacomo-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3796287,45.4694347],[12.3796005,45.4693654],[12.3790832,45.4694689],[12.3791114,45.4695383],[12.3796287,45.4694347]]],[[[12.3792138,45.4695275],[12.3791152,45.4695473],[12.3791677,45.4696769],[12.3792663,45.4696571],[12.3792138,45.4695275]]],[[[12.3796889,45.4695815],[12.3791716,45.4696859],[12.3791997,45.4697552],[12.379717,45.4696508],[12.3796889,45.4695815]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "burano-torcello-il-fiore-di-venezia-vol-i-pp-132-133-the-small-islands",
+              "title": "Il fiore di Venezia, vol. I, pp. 132–133 (the small islands)",
+              "url": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up"
+            },
+            {
+              "id": "burano-torcello-san-giacomo-in-paludo",
+              "title": "San Giacomo in Paludo",
+              "url": "https://it.wikipedia.org/wiki/San_Giacomo_in_Paludo"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Giacomo in Paludo. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Giacomo in Paludo. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "refuge",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.360886,45.4123654],[12.3612638,45.4124779],[12.3613137,45.4123951],[12.360936,45.4122826],[12.360886,45.4123654]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-497",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 497",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n570/mode/1up"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-496",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 496",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+            },
+            {
+              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
+              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
+              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The medieval hospital island still sheltered the poor after the lepers left. A modest range indicates this use. Its form and survival are uncertain.",
+            "it": "Dopo la partenza dei lebbrosi l’isola dell’ospedale medievale ospitava ancora poveri. Un modesto corpo di fabbrica suggerisce questo uso. Forma e durata sono incerte."
+          },
+          "whole": true
+        },
+        {
+          "id": "priorado",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "C",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The prior’s house was built between 1423 and 1478 in the southwest. The thesis gives approximately 39 by 12 m and two floors. Its alignment and later persistence are estimates.",
+            "it": "Il priorado fu costruito fra il 1423 e il 1478 a sud-ovest. La tesi indica circa 39 per 12 m e due piani. Orientamento e permanenza nel tempo sono stime."
+          },
+          "whole": true
+        }
+      ]
     },
     "c1729": {
       "surfaces": [
@@ -1392,9 +1753,437 @@
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their footprints are held and nothing is drawn. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents. Sacca Sessola, the Tresse fill and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon; other shorelines are today’s as a placeholder, and Santa Cristina’s modern swimming pool is ground.",
-        "it": "Non è disegnato alcun edificio ordinario. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte restano sospese e non si disegna nulla. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente sono disegnate solo sul suolo dei loro conventi. Sacca Sessola, la colmata delle Tresse e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna; gli altri contorni sono quelli attuali come segnaposto, e la piscina moderna di Santa Cristina è terreno."
-      }
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their exact footprints remain unknown. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area, its position and outline inferred from that area (C), and San Servolo and San Clemente only on the ground of their convents. Sacca Sessola, the Tresse fill and the nineteenth-century battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera are lagoon; other shorelines are today’s as a placeholder, and Santa Cristina’s modern swimming pool is ground.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte esatte restano ignote. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815, con posizione e contorno dedotti da quell’area (C), e San Servolo e San Clemente sono disegnate solo sul suolo dei loro conventi. Sacca Sessola, la colmata delle Tresse e le isole-batteria ottocentesche di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera sono laguna; gli altri contorni sono quelli attuali come segnaposto, e la piscina moderna di Santa Cristina è terreno."
+      },
+      "blockGroups": [
+        {
+          "id": "secondo-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3075467,45.4509316],[12.3075006,45.4508677],[12.3070102,45.4510432],[12.3070563,45.451108],[12.3075467,45.4509316]]],[[[12.3071536,45.4510828],[12.3070627,45.4511161],[12.3071665,45.4512601],[12.3072586,45.4512277],[12.3071536,45.4510828]]],[[[12.3076633,45.4510927],[12.3071729,45.4512682],[12.307219,45.4513321],[12.3077093,45.4511566],[12.3076633,45.4510927]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-274",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 274",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-secondo-plate-xviii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Secondo, plate XVIII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.22"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-490",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 490",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Secondo. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Secondo. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "grazia-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3393624,45.4189019],[12.3395134,45.4188335],[12.3394571,45.4187732],[12.3393073,45.4188416],[12.3393624,45.4189019]]],[[[12.3398233,45.419153],[12.3399091,45.4191143],[12.3395544,45.4187291],[12.3394686,45.4187687],[12.3398233,45.419153]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-544",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 544",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n625/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-della-madonna-delle-grazie-plate-ix-of-the-isolario-veneto-copper-plate",
+              "title": "Isola della Madonna delle Grazie, plate IX of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.13"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-492",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 492",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/492/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "La Grazia. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "La Grazia. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "spirito-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3340333,45.400288],[12.3340627,45.4002187],[12.3335365,45.4001053],[12.333507,45.4001746],[12.3340333,45.400288]]],[[[12.333548,45.4003249],[12.3336005,45.4002043],[12.3335032,45.4001827],[12.3334507,45.4003033],[12.333548,45.4003249]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-493",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 493",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n566/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-santo-spirito-plate-xx-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di Santo Spirito, plate XX of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.24"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-488",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 488",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Santo Spirito. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "Santo Spirito. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "alga-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.2925647,45.4245572],[12.2925109,45.4244959],[12.2920653,45.4246922],[12.2921204,45.4247525],[12.2925647,45.4245572]]],[[[12.2922138,45.4247228],[12.2921268,45.4247606],[12.2922279,45.4248749],[12.292315,45.4248371],[12.2922138,45.4247228]]],[[[12.2926799,45.4246868],[12.2922356,45.424883],[12.2922894,45.4249433],[12.292735,45.424748],[12.2926799,45.4246868]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-500",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 500",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n573/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-giorgio-in-alga-plate-viii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Giorgio in Alga, plate VIII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.12"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-491",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 491",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Giorgio in Alga. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Giorgio in Alga. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "clemente-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.336306,45.4116868],[12.3363444,45.4116202],[12.3357631,45.4114545],[12.3357247,45.4115212],[12.336306,45.4116868]]],[[[12.3358143,45.4115572],[12.3357196,45.4115302],[12.3356184,45.4117048],[12.3357132,45.4117318],[12.3358143,45.4115572]]],[[[12.3361959,45.4118785],[12.3356146,45.4117138],[12.3355762,45.4117804],[12.3361575,45.4119451],[12.3361959,45.4118785]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-485",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 485",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-clemente-plate-iii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Clemente, plate III of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.7"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-489",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 489",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Clemente. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Clemente. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "servolo-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3559129,45.419775],[12.3560563,45.4196364],[12.3559731,45.4195941],[12.3558297,45.4197318],[12.3559129,45.419775]]],[[[12.3565378,45.4197822],[12.356041,45.4195284],[12.3559808,45.4195869],[12.3564776,45.4198407],[12.3565378,45.4197822]]],[[[12.3563201,45.4199937],[12.355822,45.4197399],[12.3557618,45.4197975],[12.3562599,45.4200513],[12.3563201,45.4199937]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-495",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 495",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/495/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-servolo-plate-xix-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Servolo, plate XIX of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.23"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-496",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 496",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Servolo. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Servolo. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "giacomo-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3796287,45.4694347],[12.3796005,45.4693654],[12.3790832,45.4694689],[12.3791114,45.4695383],[12.3796287,45.4694347]]],[[[12.3792138,45.4695275],[12.3791152,45.4695473],[12.3791677,45.4696769],[12.3792663,45.4696571],[12.3792138,45.4695275]]],[[[12.3796889,45.4695815],[12.3791716,45.4696859],[12.3791997,45.4697552],[12.379717,45.4696508],[12.3796889,45.4695815]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "burano-torcello-il-fiore-di-venezia-vol-i-pp-132-133-the-small-islands",
+              "title": "Il fiore di Venezia, vol. I, pp. 132–133 (the small islands)",
+              "url": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up"
+            },
+            {
+              "id": "burano-torcello-san-giacomo-in-paludo",
+              "title": "San Giacomo in Paludo",
+              "url": "https://it.wikipedia.org/wiki/San_Giacomo_in_Paludo"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Giacomo in Paludo. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Giacomo in Paludo. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "mekhitar",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
+            },
+            {
+              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
+              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
+              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+            },
+            {
+              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
+              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
+            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
+          },
+          "whole": true
+        },
+        {
+          "id": "priorado",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "C",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The prior’s house was built between 1423 and 1478 in the southwest. The thesis gives approximately 39 by 12 m and two floors. Its alignment and later persistence are estimates.",
+            "it": "Il priorado fu costruito fra il 1423 e il 1478 a sud-ovest. La tesi indica circa 39 per 12 m e due piani. Orientamento e permanenza nel tempo sono stime."
+          },
+          "whole": true
+        },
+        {
+          "id": "tezon",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3592369,45.4066805],[12.3605928,45.4062754],[12.3605224,45.4061602],[12.3591677,45.4065644],[12.3592369,45.4066805]]]]},
+          "storeys": 1,
+          "type": "none",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A long low warehouse suggests the Tezon Vecchio of 1565. The thesis gives approximately 115 by 14 m. Its placement here is illustrative.",
+            "it": "Un lungo edificio basso suggerisce il Tezon Vecchio del 1565. La tesi indica circa 115 per 14 m. La posizione è indicativa."
+          },
+          "whole": true
+        },
+        {
+          "id": "poveglia-house",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3313009,45.3813834],[12.3315262,45.3814482],[12.3315787,45.3813564],[12.3313534,45.3812916],[12.3313009,45.3813834]]]]},
+          "storeys": 3,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "C",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-isola-di-poveglia-plate-xvi-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di Poveglia, plate XVI of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.20"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Visentini’s view of 1735–38 shows a three-storey house near San Vitale. Its plan and precise location are unknown.",
+            "it": "La veduta di Visentini del 1735–38 mostra una casa di tre piani presso San Vitale. Pianta e posizione esatta sono ignote."
+          },
+          "whole": true
+        }
+      ]
     },
     "1846": {
       "surfaces": [
@@ -1892,9 +2681,273 @@
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², its position and outline inferred from that area (C); San Servolo, doubled to the south in 1822–1824, at twice the ground of its convent; San Clemente on the ground of its church and convent. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera keep today’s ground as a placeholder, held: the free-port boundary of 1829, quoted in Venezia e le sue lagune (1847), already passes the destroyed batteries of Campalto and at the meeting of the Tresse canals, but no source dates the other four, or any of the six outlines, before the Genio civile names them in 1873–77.",
-        "it": "Non è disegnato alcun edificio ordinario. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², con posizione e contorno dedotti da quell’area (C); San Servolo, raddoppiata verso sud nel 1822–1824, il doppio del suolo del convento; San Clemente il suolo della chiesa e del convento. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera conservano il suolo attuale come segnaposto, in sospeso: il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), passa già per le batterie distrutte di Campalto e dell’incontro dei canali delle Tresse, ma nessuna fonte data le altre quattro, né alcuna delle sei sagome, prima che il Genio civile le nomini nel 1873–77."
-      }
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², its position and outline inferred from that area (C); San Servolo, doubled to the south in 1822–1824, at twice the ground of its convent; San Clemente on the ground of its church and convent. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands of Ex Poveglia, Campalto, Tessera, the Trezze, Fisolo and Carbonera keep today’s ground as a placeholder, held: the free-port boundary of 1829, quoted in Venezia e le sue lagune (1847), already passes the destroyed batteries of Campalto and at the meeting of the Tresse canals, but no source dates the other four, or any of the six outlines, before the Genio civile names them in 1873–77.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², con posizione e contorno dedotti da quell’area (C); San Servolo, raddoppiata verso sud nel 1822–1824, il doppio del suolo del convento; San Clemente il suolo della chiesa e del convento. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria di Ex Poveglia, Campalto, Tessera, Trezze, Fisolo e Carbonera conservano il suolo attuale come segnaposto, in sospeso: il confine del porto franco del 1829, riportato in Venezia e le sue lagune (1847), passa già per le batterie distrutte di Campalto e dell’incontro dei canali delle Tresse, ma nessuna fonte data le altre quattro, né alcuna delle sei sagome, prima che il Genio civile le nomini nel 1873–77."
+      },
+      "blockGroups": [
+        {
+          "id": "clemente-community",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.336306,45.4116868],[12.3363444,45.4116202],[12.3357631,45.4114545],[12.3357247,45.4115212],[12.336306,45.4116868]]],[[[12.3358143,45.4115572],[12.3357196,45.4115302],[12.3356184,45.4117048],[12.3357132,45.4117318],[12.3358143,45.4115572]]],[[[12.3361959,45.4118785],[12.3356146,45.4117138],[12.3355762,45.4117804],[12.3361575,45.4119451],[12.3361959,45.4118785]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-notizie-storiche-delle-chiese-e-monasteri-di-venezia-e-di-torcello-p-485",
+              "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 485",
+              "url": "https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-clemente-plate-iii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Clemente, plate III of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.7"
+            },
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-489",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 489",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "San Clemente. The records attest a religious community on the island. Simple wings suggest the occupied precinct. Neither the exact plan, the size of the community nor continuity of the individual buildings can be established.",
+            "it": "San Clemente. Le fonti attestano una comunità religiosa sull’isola. Semplici ali suggeriscono il complesso occupato. Non si conoscono la pianta esatta, il numero dei religiosi e la continuità dei singoli edifici."
+          },
+          "whole": true
+        },
+        {
+          "id": "mekhitar",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
+            },
+            {
+              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
+              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
+              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+            },
+            {
+              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
+              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
+            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
+          },
+          "whole": true
+        },
+        {
+          "id": "priorado",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "C",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The prior’s house was built between 1423 and 1478 in the southwest. The thesis gives approximately 39 by 12 m and two floors. Its alignment and later persistence are estimates.",
+            "it": "Il priorado fu costruito fra il 1423 e il 1478 a sud-ovest. La tesi indica circa 39 per 12 m e due piani. Orientamento e permanenza nel tempo sono stime."
+          },
+          "whole": true
+        },
+        {
+          "id": "tezon",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3592369,45.4066805],[12.3605928,45.4062754],[12.3605224,45.4061602],[12.3591677,45.4065644],[12.3592369,45.4066805]]]]},
+          "storeys": 1,
+          "type": "none",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A long low warehouse suggests the Tezon Vecchio of 1565. The thesis gives approximately 115 by 14 m. Its placement here is illustrative.",
+            "it": "Un lungo edificio basso suggerisce il Tezon Vecchio del 1565. La tesi indica circa 115 per 14 m. La posizione è indicativa."
+          },
+          "whole": true
+        },
+        {
+          "id": "poveglia-quarantine",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3313444,45.3815473],[12.3314225,45.3814545],[12.3308963,45.3812322],[12.3308169,45.3813249],[12.3313444,45.3815473]]],[[[12.3311485,45.3816742],[12.330644,45.3814608],[12.3305711,45.3815455],[12.3310755,45.3817588],[12.3311485,45.3816742]]],[[[12.3312971,45.3816985],[12.3311127,45.3819145],[12.3312228,45.3819613],[12.3314072,45.3817453],[12.3312971,45.3816985]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-487",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 487",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up"
+            },
+            {
+              "id": "minor-islands-isole-minori-della-laguna-veneta-archived-index",
+              "title": "Isole minori della laguna veneta (archived index)",
+              "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The 1847 guide records the quarantine station after the transfer to the health authority in 1782. Ranges illustrate the precinct. The plans and dates of individual buildings are unknown.",
+            "it": "La guida del 1847 documenta il lazzaretto dopo il passaggio alla Sanità nel 1782. Alcune ali illustrano il complesso. Piante e date dei singoli edifici sono ignote."
+          },
+          "whole": true
+        },
+        {
+          "id": "servolo-hospital",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3566517,45.4197372],[12.356,45.4194509],[12.3559257,45.4195356],[12.3565775,45.4198218],[12.3566517,45.4197372]]],[[[12.3560384,45.4195959],[12.3559193,45.4195428],[12.3557695,45.4197111],[12.3558886,45.4197633],[12.3560384,45.4195959]]],[[[12.3565698,45.419829],[12.3564507,45.4197768],[12.3563022,45.4199442],[12.3564213,45.4199973],[12.3565698,45.419829]]],[[[12.3564149,45.4200045],[12.3557631,45.4197183],[12.3556876,45.4198029],[12.3563393,45.4200882],[12.3564149,45.4200045]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-496",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 496",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-servolo",
+              "title": "Isola di San Servolo",
+              "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+            },
+            {
+              "id": "minor-islands-scan-to-bim-per-l-analisi-del-patrimonio-architettonico-paesaggistico-dell-isola-di-santo-spirito-a-venezia",
+              "title": "Scan-to-BIM per l’analisi del patrimonio architettonico-paesaggistico dell’isola di Santo Spirito a Venezia",
+              "url": "https://flore.unifi.it/handle/2158/1436100"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The hospital expanded in stages from the eighteenth century. This court evokes the older nucleus. It excludes the later infirmary and makes no claim about each wing before or after the demolitions of 1903–05.",
+            "it": "L’ospedale si ampliò per fasi dal Settecento. La corte evoca il nucleo antico. Esclude l’infermeria successiva e lascia incerta la forma delle ali prima e dopo le demolizioni del 1903–05."
+          },
+          "whole": true
+        },
+        {
+          "id": "cristina-estate",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4533982,45.5085338],[12.4534405,45.508468],[12.453242,45.5084059],[12.4531997,45.5084716],[12.4533982,45.5085338]]],[[[12.453959,45.508568],[12.4538758,45.5086994],[12.4539808,45.5087327],[12.454064,45.5086004],[12.453959,45.508568]]],[[[12.4534187,45.5087903],[12.4534789,45.5088272],[12.4536889,45.5088929],[12.4537516,45.5087948],[12.4534712,45.5087066],[12.4534187,45.5087903]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "burano-torcello-santa-cristina-isola",
+              "title": "Santa Cristina (isola)",
+              "url": "https://it.wikipedia.org/wiki/Santa_Cristina_(isola)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A reported late eighteenth-century plan shows a farm estate with a house and outbuildings. These examples suggest continued cultivation before abandonment around 1930. Their arrangement and survival are uncertain.",
+            "it": "Una pianta di fine Settecento citata nelle fonti mostra una tenuta con casa e annessi. Gli esempi suggeriscono la coltivazione prima dell’abbandono verso il 1930. Disposizione e permanenza sono incerte."
+          },
+          "whole": true
+        }
+      ]
     },
     "c1863": {
       "surfaces": [
@@ -2387,9 +3440,232 @@
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held, so the island keeps its 1846 ground, and San Clemente keeps the ground of its church and convent until the enlargement reported in 1875. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands keep today’s ground as a placeholder, held, as in 1846.",
-        "it": "Non è disegnato alcun edificio ordinario. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese, perciò l’isola conserva il suolo del 1846, e San Clemente conserva il suolo della chiesa e del convento fino all’ampliamento riferito nel 1875. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria conservano il suolo attuale come segnaposto, in sospeso, come nel 1846."
-      }
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held, so the island keeps its 1846 ground, and San Clemente keeps the ground of its church and convent until the enlargement reported in 1875. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon, and Santa Cristina’s modern swimming pool is ground. The battery islands keep today’s ground as a placeholder, held, as in 1846.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese, perciò l’isola conserva il suolo del 1846, e San Clemente conserva il suolo della chiesa e del convento fino all’ampliamento riferito nel 1875. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna, e la piscina moderna di Santa Cristina è terreno. Le isole-batteria conservano il suolo attuale come segnaposto, in sospeso, come nel 1846."
+      },
+      "blockGroups": [
+        {
+          "id": "mekhitar",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
+            },
+            {
+              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
+              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
+              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+            },
+            {
+              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
+              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
+            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
+          },
+          "whole": true
+        },
+        {
+          "id": "priorado",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "C",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The prior’s house was built between 1423 and 1478 in the southwest. The thesis gives approximately 39 by 12 m and two floors. Its alignment and later persistence are estimates.",
+            "it": "Il priorado fu costruito fra il 1423 e il 1478 a sud-ovest. La tesi indica circa 39 per 12 m e due piani. Orientamento e permanenza nel tempo sono stime."
+          },
+          "whole": true
+        },
+        {
+          "id": "tezon",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3592369,45.4066805],[12.3605928,45.4062754],[12.3605224,45.4061602],[12.3591677,45.4065644],[12.3592369,45.4066805]]]]},
+          "storeys": 1,
+          "type": "none",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A long low warehouse suggests the Tezon Vecchio of 1565. The thesis gives approximately 115 by 14 m. Its placement here is illustrative.",
+            "it": "Un lungo edificio basso suggerisce il Tezon Vecchio del 1565. La tesi indica circa 115 per 14 m. La posizione è indicativa."
+          },
+          "whole": true
+        },
+        {
+          "id": "poveglia-quarantine",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3313444,45.3815473],[12.3314225,45.3814545],[12.3308963,45.3812322],[12.3308169,45.3813249],[12.3313444,45.3815473]]],[[[12.3311485,45.3816742],[12.330644,45.3814608],[12.3305711,45.3815455],[12.3310755,45.3817588],[12.3311485,45.3816742]]],[[[12.3312971,45.3816985],[12.3311127,45.3819145],[12.3312228,45.3819613],[12.3314072,45.3817453],[12.3312971,45.3816985]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-487",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 487",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up"
+            },
+            {
+              "id": "minor-islands-isole-minori-della-laguna-veneta-archived-index",
+              "title": "Isole minori della laguna veneta (archived index)",
+              "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The 1847 guide records the quarantine station after the transfer to the health authority in 1782. Ranges illustrate the precinct. The plans and dates of individual buildings are unknown.",
+            "it": "La guida del 1847 documenta il lazzaretto dopo il passaggio alla Sanità nel 1782. Alcune ali illustrano il complesso. Piante e date dei singoli edifici sono ignote."
+          },
+          "whole": true
+        },
+        {
+          "id": "servolo-hospital",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3566517,45.4197372],[12.356,45.4194509],[12.3559257,45.4195356],[12.3565775,45.4198218],[12.3566517,45.4197372]]],[[[12.3560384,45.4195959],[12.3559193,45.4195428],[12.3557695,45.4197111],[12.3558886,45.4197633],[12.3560384,45.4195959]]],[[[12.3565698,45.419829],[12.3564507,45.4197768],[12.3563022,45.4199442],[12.3564213,45.4199973],[12.3565698,45.419829]]],[[[12.3564149,45.4200045],[12.3557631,45.4197183],[12.3556876,45.4198029],[12.3563393,45.4200882],[12.3564149,45.4200045]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-496",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 496",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-servolo",
+              "title": "Isola di San Servolo",
+              "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+            },
+            {
+              "id": "minor-islands-scan-to-bim-per-l-analisi-del-patrimonio-architettonico-paesaggistico-dell-isola-di-santo-spirito-a-venezia",
+              "title": "Scan-to-BIM per l’analisi del patrimonio architettonico-paesaggistico dell’isola di Santo Spirito a Venezia",
+              "url": "https://flore.unifi.it/handle/2158/1436100"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The hospital expanded in stages from the eighteenth century. This court evokes the older nucleus. It excludes the later infirmary and makes no claim about each wing before or after the demolitions of 1903–05.",
+            "it": "L’ospedale si ampliò per fasi dal Settecento. La corte evoca il nucleo antico. Esclude l’infermeria successiva e lascia incerta la forma delle ali prima e dopo le demolizioni del 1903–05."
+          },
+          "whole": true
+        },
+        {
+          "id": "cristina-estate",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4533982,45.5085338],[12.4534405,45.508468],[12.453242,45.5084059],[12.4531997,45.5084716],[12.4533982,45.5085338]]],[[[12.453959,45.508568],[12.4538758,45.5086994],[12.4539808,45.5087327],[12.454064,45.5086004],[12.453959,45.508568]]],[[[12.4534187,45.5087903],[12.4534789,45.5088272],[12.4536889,45.5088929],[12.4537516,45.5087948],[12.4534712,45.5087066],[12.4534187,45.5087903]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "burano-torcello-santa-cristina-isola",
+              "title": "Santa Cristina (isola)",
+              "url": "https://it.wikipedia.org/wiki/Santa_Cristina_(isola)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A reported late eighteenth-century plan shows a farm estate with a house and outbuildings. These examples suggest continued cultivation before abandonment around 1930. Their arrangement and survival are uncertain.",
+            "it": "Una pianta di fine Settecento citata nelle fonti mostra una tenuta con casa e annessi. Gli esempi suggeriscono la coltivazione prima dell’abbandono verso il 1930. Disposizione e permanenza sono incerte."
+          },
+          "whole": true
+        }
+      ]
     },
     "c1886": {
       "surfaces": [
@@ -2721,9 +3997,299 @@
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is held, as are its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, stands at today’s outline with its buildings held. San Servolo, at its final size after 1867, and the enlarged San Clemente stand at today’s outlines as placeholders. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon, and the modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground.",
-        "it": "Non è disegnato alcun edificio ordinario. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, non ha sagoma datata e resta sospeso, come la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, è al contorno attuale con gli edifici sospesi. San Servolo, alla misura finale dopo il 1867, e San Clemente ampliata hanno il contorno attuale come segnaposto. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna, e le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno."
-      }
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is shown schematically, while its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866 are held. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area (C). Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, has an illustrative depot on today’s ground. San Servolo, at its final size after 1867, and the enlarged San Clemente stand at today’s outlines as placeholders. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon, and the modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, è rappresentato schematicamente in assenza di sagome datate. Restano sospese la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815 (C). Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, ha un deposito indicativo sul suolo attuale. San Servolo, alla misura finale dopo il 1867, e San Clemente ampliata hanno il contorno attuale come segnaposto. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna, e le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno."
+      },
+      "blockGroups": [
+        {
+          "id": "mekhitar",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
+            },
+            {
+              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
+              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
+              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+            },
+            {
+              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
+              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
+            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
+          },
+          "whole": true
+        },
+        {
+          "id": "priorado",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "C",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The prior’s house was built between 1423 and 1478 in the southwest. The thesis gives approximately 39 by 12 m and two floors. Its alignment and later persistence are estimates.",
+            "it": "Il priorado fu costruito fra il 1423 e il 1478 a sud-ovest. La tesi indica circa 39 per 12 m e due piani. Orientamento e permanenza nel tempo sono stime."
+          },
+          "whole": true
+        },
+        {
+          "id": "tezon",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3592369,45.4066805],[12.3605928,45.4062754],[12.3605224,45.4061602],[12.3591677,45.4065644],[12.3592369,45.4066805]]]]},
+          "storeys": 1,
+          "type": "none",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A long low warehouse suggests the Tezon Vecchio of 1565. The thesis gives approximately 115 by 14 m. Its placement here is illustrative.",
+            "it": "Un lungo edificio basso suggerisce il Tezon Vecchio del 1565. La tesi indica circa 115 per 14 m. La posizione è indicativa."
+          },
+          "whole": true
+        },
+        {
+          "id": "poveglia-quarantine",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3313444,45.3815473],[12.3314225,45.3814545],[12.3308963,45.3812322],[12.3308169,45.3813249],[12.3313444,45.3815473]]],[[[12.3311485,45.3816742],[12.330644,45.3814608],[12.3305711,45.3815455],[12.3310755,45.3817588],[12.3311485,45.3816742]]],[[[12.3312971,45.3816985],[12.3311127,45.3819145],[12.3312228,45.3819613],[12.3314072,45.3817453],[12.3312971,45.3816985]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-487",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 487",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up"
+            },
+            {
+              "id": "minor-islands-isole-minori-della-laguna-veneta-archived-index",
+              "title": "Isole minori della laguna veneta (archived index)",
+              "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The 1847 guide records the quarantine station after the transfer to the health authority in 1782. Ranges illustrate the precinct. The plans and dates of individual buildings are unknown.",
+            "it": "La guida del 1847 documenta il lazzaretto dopo il passaggio alla Sanità nel 1782. Alcune ali illustrano il complesso. Piante e date dei singoli edifici sono ignote."
+          },
+          "whole": true
+        },
+        {
+          "id": "servolo-hospital",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3566517,45.4197372],[12.356,45.4194509],[12.3559257,45.4195356],[12.3565775,45.4198218],[12.3566517,45.4197372]]],[[[12.3560384,45.4195959],[12.3559193,45.4195428],[12.3557695,45.4197111],[12.3558886,45.4197633],[12.3560384,45.4195959]]],[[[12.3565698,45.419829],[12.3564507,45.4197768],[12.3563022,45.4199442],[12.3564213,45.4199973],[12.3565698,45.419829]]],[[[12.3564149,45.4200045],[12.3557631,45.4197183],[12.3556876,45.4198029],[12.3563393,45.4200882],[12.3564149,45.4200045]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-496",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 496",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-servolo",
+              "title": "Isola di San Servolo",
+              "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+            },
+            {
+              "id": "minor-islands-scan-to-bim-per-l-analisi-del-patrimonio-architettonico-paesaggistico-dell-isola-di-santo-spirito-a-venezia",
+              "title": "Scan-to-BIM per l’analisi del patrimonio architettonico-paesaggistico dell’isola di Santo Spirito a Venezia",
+              "url": "https://flore.unifi.it/handle/2158/1436100"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The hospital expanded in stages from the eighteenth century. This court evokes the older nucleus. It excludes the later infirmary and makes no claim about each wing before or after the demolitions of 1903–05.",
+            "it": "L’ospedale si ampliò per fasi dal Settecento. La corte evoca il nucleo antico. Esclude l’infermeria successiva e lascia incerta la forma delle ali prima e dopo le demolizioni del 1903–05."
+          },
+          "whole": true
+        },
+        {
+          "id": "clemente-hospital",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3363355,45.4108299],[12.3350896,45.4104761],[12.3350218,45.4105923],[12.3362689,45.4109469],[12.3363355,45.4108299]]],[[[12.3351831,45.4106481],[12.3350166,45.4106013],[12.3347964,45.4109847],[12.3349629,45.4110324],[12.3351831,45.4106481]]],[[[12.3362638,45.410955],[12.3360973,45.4109082],[12.3358771,45.4112916],[12.3360435,45.4113393],[12.3362638,45.410955]]],[[[12.3360384,45.4113474],[12.3347913,45.4109937],[12.3347247,45.4111098],[12.3359706,45.4114644],[12.3360384,45.4113474]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-ospedale-psichiatrico-provinciale-san-clemente-di-venezia-la-storia",
+              "title": "Ospedale psichiatrico provinciale San Clemente di Venezia: la storia",
+              "url": "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia"
+            },
+            {
+              "id": "minor-islands-visit-to-st-clement-s-asylum-venice",
+              "title": "Visit to St. Clement’s Asylum, Venice",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The asylum replaced the old convent from 1858 to 1873. The 1875 report describes a quadrilateral of corridors. The court follows that description at an illustrative scale.",
+            "it": "Il manicomio sostituì il vecchio convento fra il 1858 e il 1873. La relazione del 1875 descrive un quadrilatero di corridoi. La corte segue la descrizione in scala indicativa."
+          },
+          "whole": true
+        },
+        {
+          "id": "sessola-depot",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3208604,45.4054437],[12.3208924,45.4053384],[12.3204789,45.4052763],[12.3204469,45.4053816],[12.3208604,45.4054437]]],[[[12.3207452,45.4057264],[12.3207798,45.4056121],[12.3202548,45.4055338],[12.3202202,45.4056481],[12.3207452,45.4057264]]]]},
+          "storeys": 1,
+          "type": "none",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-corso-di-storia-della-sanit-2025-iii-lezione-sacca-sessola-e-le-isole-della-cura",
+              "title": "Corso di Storia della Sanità 2025, III lezione: Sacca Sessola e le isole della cura",
+              "url": "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A lecture notice dates the oil depot to 1875–92. Low sheds suggest that use. Number, location and form are conjectures. The disputed early hospital is omitted.",
+            "it": "L’annuncio di una conferenza data il deposito di petrolio al 1875–92. Capannoni bassi suggeriscono tale uso. Numero, posizione e forma sono ipotesi. Il primo ospedale, discusso, è omesso."
+          },
+          "whole": true
+        },
+        {
+          "id": "cristina-estate",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4533982,45.5085338],[12.4534405,45.508468],[12.453242,45.5084059],[12.4531997,45.5084716],[12.4533982,45.5085338]]],[[[12.453959,45.508568],[12.4538758,45.5086994],[12.4539808,45.5087327],[12.454064,45.5086004],[12.453959,45.508568]]],[[[12.4534187,45.5087903],[12.4534789,45.5088272],[12.4536889,45.5088929],[12.4537516,45.5087948],[12.4534712,45.5087066],[12.4534187,45.5087903]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "burano-torcello-santa-cristina-isola",
+              "title": "Santa Cristina (isola)",
+              "url": "https://it.wikipedia.org/wiki/Santa_Cristina_(isola)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A reported late eighteenth-century plan shows a farm estate with a house and outbuildings. These examples suggest continued cultivation before abandonment around 1930. Their arrangement and survival are uncertain.",
+            "it": "Una pianta di fine Settecento citata nelle fonti mostra una tenuta con casa e annessi. Gli esempi suggeriscono la coltivazione prima dell’abbandono verso il 1930. Disposizione e permanenza sono incerte."
+          },
+          "whole": true
+        }
+      ]
     },
     "1913": {
       "surfaces": [
@@ -3070,9 +4636,268 @@
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site, and the island stands at its 1912 area, 16,970 m², its position and outline inferred from that area (C). Poveglia’s bell tower is modelled. The churches of San Clemente and San Servolo stay held; San Servolo lost its infirmary and other wings in 1903–1905, and what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. No source gives how far the Tresse fill had been tipped by 1913, so it is lagoon. The modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground.",
-        "it": "Non è disegnato alcun edificio ordinario. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio, e l’isola ha l’area del 1912, 16.970 m², con posizione e contorno dedotti da quell’area (C). È modellato il campanile di Poveglia. Le chiese di San Clemente e San Servolo restano sospese; San Servolo perse l’infermeria e altre ali nel 1903–1905, e ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Nessuna fonte dice fin dove fosse colmata nel 1913 l’Isola Nuova delle Tresse, perciò è laguna. Le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno."
-      }
+        "en": "Simple ranges suggest documented communities and working sites. Their plans and positions are conjectural. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site, and the island stands at its 1912 area, 16,970 m², its position and outline inferred from that area (C). Poveglia’s bell tower is modelled. The churches of San Clemente and San Servolo stay held; San Servolo lost its infirmary and other wings in 1903–1905, and what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. No source gives how far the Tresse fill had been tipped by 1913, so it is lagoon. The modern swimming pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground.",
+        "it": "Semplici corpi di fabbrica suggeriscono le comunità e le attività documentate. Piante e posizioni sono ipotetiche. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio, e l’isola ha l’area del 1912, 16.970 m², con posizione e contorno dedotti da quell’area (C). È modellato il campanile di Poveglia. Le chiese di San Clemente e San Servolo restano sospese; San Servolo perse l’infermeria e altre ali nel 1903–1905, e ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Nessuna fonte dice fin dove fosse colmata nel 1913 l’Isola Nuova delle Tresse, perciò è laguna. Le piscine moderne di Santa Cristina, San Clemente e Sacca Sessola e il canale di Sacca Sessola sono terreno."
+      },
+      "blockGroups": [
+        {
+          "id": "mekhitar",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3615455,45.4123069],[12.3608886,45.4121566],[12.3608489,45.4122421],[12.3615058,45.4123924],[12.3615455,45.4123069]]],[[[12.3609667,45.4122781],[12.3608451,45.4122511],[12.360758,45.4124392],[12.3608796,45.4124671],[12.3609667,45.4122781]]],[[[12.3615019,45.4124005],[12.3613803,45.4123735],[12.3612932,45.4125617],[12.3614149,45.4125896],[12.3615019,45.4124005]]],[[[12.3613662,45.4126823],[12.3613726,45.4126814],[12.361411,45.4125977],[12.3607542,45.4124473],[12.3607145,45.4125329],[12.3613662,45.4126823]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-isola-di-san-lazzaro-plate-xi-of-the-isolario-veneto-copper-plate",
+              "title": "Isola di San Lazzaro, plate XI of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.15"
+            },
+            {
+              "id": "minor-islands-regeneration-issues-of-the-armenian-mekhitarist-congregation-monastic-complex-on-san-lazzaro-island",
+              "title": "Regeneration Issues of the Armenian Mekhitarist Congregation Monastic Complex on San Lazzaro Island",
+              "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+            },
+            {
+              "id": "minor-islands-convento-dei-padri-mechitaristi-di-san-lazzaro-scheda-crv-a-0001379",
+              "title": "Convento dei Padri Mechitaristi di San Lazzaro (scheda CRV-A_0001379)",
+              "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "Mekhitar’s community rebuilt from 1717. The ranges suggest the cloister visible in later sources, without reconstructing individual wings or later additions. The church and bell tower have separate dates.",
+            "it": "La comunità di Mechitar ricostruì dal 1717. Le ali suggeriscono il chiostro noto da fonti successive, senza ricostruire i singoli corpi o le aggiunte posteriori. Chiesa e campanile hanno date proprie."
+          },
+          "whole": true
+        },
+        {
+          "id": "priorado",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3589257,45.4060927],[12.359379,45.4059451],[12.3593137,45.405847],[12.3588617,45.4059955],[12.3589257,45.4060927]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "C",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The prior’s house was built between 1423 and 1478 in the southwest. The thesis gives approximately 39 by 12 m and two floors. Its alignment and later persistence are estimates.",
+            "it": "Il priorado fu costruito fra il 1423 e il 1478 a sud-ovest. La tesi indica circa 39 per 12 m e due piani. Orientamento e permanenza nel tempo sono stime."
+          },
+          "whole": true
+        },
+        {
+          "id": "tezon",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3592369,45.4066805],[12.3605928,45.4062754],[12.3605224,45.4061602],[12.3591677,45.4065644],[12.3592369,45.4066805]]]]},
+          "storeys": 1,
+          "type": "none",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-the-generalato-of-the-lazzaretto-vecchio-in-venice-methodologies-of-historic-research-and-damage-assessment-in-built-heritage",
+              "title": "The Generalato of the Lazzaretto Vecchio in Venice: Methodologies of Historic Research and Damage Assessment in Built Heritage",
+              "url": "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+            },
+            {
+              "id": "minor-islands-isola-del-lazzaretto-vecchio-plate-xii-of-the-isolario-veneto-copper-plate",
+              "title": "Isola del Lazzaretto Vecchio, plate XII of the Isolario Veneto (copper plate)",
+              "url": "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A long low warehouse suggests the Tezon Vecchio of 1565. The thesis gives approximately 115 by 14 m. Its placement here is illustrative.",
+            "it": "Un lungo edificio basso suggerisce il Tezon Vecchio del 1565. La tesi indica circa 115 per 14 m. La posizione è indicativa."
+          },
+          "whole": true
+        },
+        {
+          "id": "poveglia-quarantine",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3313444,45.3815473],[12.3314225,45.3814545],[12.3308963,45.3812322],[12.3308169,45.3813249],[12.3313444,45.3815473]]],[[[12.3311485,45.3816742],[12.330644,45.3814608],[12.3305711,45.3815455],[12.3310755,45.3817588],[12.3311485,45.3816742]]],[[[12.3312971,45.3816985],[12.3311127,45.3819145],[12.3312228,45.3819613],[12.3314072,45.3817453],[12.3312971,45.3816985]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-487",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 487",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up"
+            },
+            {
+              "id": "minor-islands-isole-minori-della-laguna-veneta-archived-index",
+              "title": "Isole minori della laguna veneta (archived index)",
+              "url": "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The 1847 guide records the quarantine station after the transfer to the health authority in 1782. Ranges illustrate the precinct. The plans and dates of individual buildings are unknown.",
+            "it": "La guida del 1847 documenta il lazzaretto dopo il passaggio alla Sanità nel 1782. Alcune ali illustrano il complesso. Piante e date dei singoli edifici sono ignote."
+          },
+          "whole": true
+        },
+        {
+          "id": "servolo-hospital",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3566517,45.4197372],[12.356,45.4194509],[12.3559257,45.4195356],[12.3565775,45.4198218],[12.3566517,45.4197372]]],[[[12.3560384,45.4195959],[12.3559193,45.4195428],[12.3557695,45.4197111],[12.3558886,45.4197633],[12.3560384,45.4195959]]],[[[12.3565698,45.419829],[12.3564507,45.4197768],[12.3563022,45.4199442],[12.3564213,45.4199973],[12.3565698,45.419829]]],[[[12.3564149,45.4200045],[12.3557631,45.4197183],[12.3556876,45.4198029],[12.3563393,45.4200882],[12.3564149,45.4200045]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-venezia-e-le-sue-lagune-vol-ii-part-ii-p-496",
+              "title": "Venezia e le sue lagune, vol. II, part II, p. 496",
+              "url": "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+            },
+            {
+              "id": "minor-islands-isola-di-san-servolo",
+              "title": "Isola di San Servolo",
+              "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+            },
+            {
+              "id": "minor-islands-scan-to-bim-per-l-analisi-del-patrimonio-architettonico-paesaggistico-dell-isola-di-santo-spirito-a-venezia",
+              "title": "Scan-to-BIM per l’analisi del patrimonio architettonico-paesaggistico dell’isola di Santo Spirito a Venezia",
+              "url": "https://flore.unifi.it/handle/2158/1436100"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The hospital expanded in stages from the eighteenth century. This court evokes the older nucleus. It excludes the later infirmary and makes no claim about each wing before or after the demolitions of 1903–05.",
+            "it": "L’ospedale si ampliò per fasi dal Settecento. La corte evoca il nucleo antico. Esclude l’infermeria successiva e lascia incerta la forma delle ali prima e dopo le demolizioni del 1903–05."
+          },
+          "whole": true
+        },
+        {
+          "id": "clemente-hospital",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.3363355,45.4108299],[12.3350896,45.4104761],[12.3350218,45.4105923],[12.3362689,45.4109469],[12.3363355,45.4108299]]],[[[12.3351831,45.4106481],[12.3350166,45.4106013],[12.3347964,45.4109847],[12.3349629,45.4110324],[12.3351831,45.4106481]]],[[[12.3362638,45.410955],[12.3360973,45.4109082],[12.3358771,45.4112916],[12.3360435,45.4113393],[12.3362638,45.410955]]],[[[12.3360384,45.4113474],[12.3347913,45.4109937],[12.3347247,45.4111098],[12.3359706,45.4114644],[12.3360384,45.4113474]]]]},
+          "storeys": 2,
+          "type": "institutional",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sources": [
+            {
+              "id": "minor-islands-ospedale-psichiatrico-provinciale-san-clemente-di-venezia-la-storia",
+              "title": "Ospedale psichiatrico provinciale San Clemente di Venezia: la storia",
+              "url": "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia"
+            },
+            {
+              "id": "minor-islands-visit-to-st-clement-s-asylum-venice",
+              "title": "Visit to St. Clement’s Asylum, Venice",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "The asylum replaced the old convent from 1858 to 1873. The 1875 report describes a quadrilateral of corridors. The court follows that description at an illustrative scale.",
+            "it": "Il manicomio sostituì il vecchio convento fra il 1858 e il 1873. La relazione del 1875 descrive un quadrilatero di corridoi. La corte segue la descrizione in scala indicativa."
+          },
+          "whole": true
+        },
+        {
+          "id": "cristina-estate",
+          "geometry": {"type":"MultiPolygon","coordinates":[[[[12.4533982,45.5085338],[12.4534405,45.508468],[12.453242,45.5084059],[12.4531997,45.5084716],[12.4533982,45.5085338]]],[[[12.453959,45.508568],[12.4538758,45.5086994],[12.4539808,45.5087327],[12.454064,45.5086004],[12.453959,45.508568]]],[[[12.4534187,45.5087903],[12.4534789,45.5088272],[12.4536889,45.5088929],[12.4537516,45.5087948],[12.4534712,45.5087066],[12.4534187,45.5087903]]]]},
+          "storeys": 2,
+          "type": "casa",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            {
+              "id": "burano-torcello-santa-cristina-isola",
+              "title": "Santa Cristina (isola)",
+              "url": "https://it.wikipedia.org/wiki/Santa_Cristina_(isola)"
+            },
+            {
+              "id": "osm-islands-2026-12-11",
+              "title": "OpenStreetMap building outlines, 11 December 2026",
+              "url": "https://www.openstreetmap.org/copyright"
+            }
+          ],
+          "note": {
+            "en": "A reported late eighteenth-century plan shows a farm estate with a house and outbuildings. These examples suggest continued cultivation before abandonment around 1930. Their arrangement and survival are uncertain.",
+            "it": "Una pianta di fine Settecento citata nelle fonti mostra una tenuta con casa e annessi. Gli esempi suggeriscono la coltivazione prima dell’abbandono verso il 1930. Disposizione e permanenza sono incerte."
+          },
+          "whole": true
+        }
+      ]
     },
     "1997": {
       "keep": [

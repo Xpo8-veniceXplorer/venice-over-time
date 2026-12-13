@@ -1,6 +1,6 @@
 # The island areas in the city bake
 
-From 1500 onward the 3D model holds the city rectangle and five island production areas: `murano`, `burano-torcello`, `sant-erasmo`, `lido` and `minor-islands` ([production areas](../../data/production-areas.geojson), [plan](../../../docs/islands-3d-plan.md)). Today draws every island building at the city's quality. Every earlier edition, 1997 included, draws an island building only where the area's dated input places it. Until the area builders write that input, the islands stand empty before Today, on today's ground and water.
+From 1500 onward the 3D model holds the city rectangle and five island production areas: `murano`, `burano-torcello`, `sant-erasmo`, `lido` and `minor-islands` ([production areas](../../data/production-areas.geojson), [plan](../../../docs/islands-3d-plan.md)). Today draws every island building at the city's quality. Every earlier edition, 1997 included, draws an island building only where the area's dated input places it.
 
 ## The model's extent
 
@@ -107,6 +107,16 @@ The city draws 1500 and c. 1729 as block-group roof units because no survey of t
 The walls take the city's block source, `period-city-blocks`, so the period façades and the roofscape treat them as the city's roof units, and a unit unchanged between consecutive editions is drawn once across them, as one wall with one roof mesh. Groups of one edition must not overlap, and a group follows the same rules of ground, sources and restricted links as the rest of the entry. The bake counts each edition's group walls in the `blockWalls` of the area's record.
 
 Typical grades for a group are position C, footprint C or D, height C or D, roof D, appearance C or D by type and date C. A group is not a building: where a dated source shows a building itself, keep its outline or give it a whole group of its own outline, and say so in the note.
+
+### Estimates where settlement is known but plots are not
+
+The dated inputs distinguish the evidence for a community from the evidence for its plan. Select a range to read its sources in the map. The new estimates use grade D for placement and individual footprints. Their number illustrates density and must not be read as a census. Present water, paths and registered ground constrain where examples can stand. Neither a modern building outline nor a restricted survey supplies their shape. Unlocated churches and named works retain their own locators or absences.
+
+- **Murano.** The [two views and the later plan](islands-murano.md) support houses along the canals. In 1500 the model uses the same 30 m bank strips as c. 1729 with lower illustrative rows. The interiors and later fills stay open.
+- **Burano and the northern lagoon.** The [register](../registers/islands-burano-torcello.md) records a populous parish and later describes dense housing. Short rows near San Martino use the canal edges within 145 m of the central reach, to a depth of 31 m. From 1846 the corresponding limits are 225 m and 73 m. The row depth is 9 m. Those distances are choices for illustrating the accounts. No historic plan fixes them. The present street and canal gaps and a margin inside the outer shore remain open. The Mazzorbo orchards have scattered houses. Torcello loses the religious groups after the suppressions. San Francesco del Deserto has no model of the convent during the military occupation.
+- **Sant’Erasmo and the Vignole.** The [catalogue descriptions and views](../registers/islands-sant-erasmo.md) inform the scattered farm types. The farms in 1500 are especially uncertain. The Certosa courts stand near the eastern waterfront until the removal of the monks, and the photograph published in 1910 informs the Vignole landing in 1913. The Tezon Grande keeps its own dated model.
+- **Minor islands.** [The dated groups](minor-islands-build.md) illustrate occupied sites with simple ranges. Courts suggest a community and long, low volumes a working enclosure. Their layouts, angles and sizes are illustrative except where a card gives dimensions. The Lido retains its dated village, resort and open beach.
+- **Around 1600.** The bake excludes the later Mazzorbo waterside row, Rosario houses, Boarie, Armenian cloister and Poveglia house from the c. 1729 groups. It retains the Punta Vela farm reported in 1552 and the Lazzaretto Vecchio warehouse of 1565.
 
 ## Rebuild
 

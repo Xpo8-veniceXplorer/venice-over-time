@@ -84,23 +84,33 @@ const walls = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).
   readdirSync(new URL(`../public/city/tiles/14/${x}/`, import.meta.url)).flatMap(file => tileFeatures(14, Number(x), Number(file.slice(0, -4)))))
   .map(feature => feature.properties).filter(props => props.tier === 'wall' && props.island_area === 'minor-islands')
 
-test('before Today the minor islands draw only the outlines their dated input keeps', () => {
+test('minor islands use illustrative ranges before 1997 and only dated outlines in 1997', () => {
   assert.ok(walls.length)
   for (const [index, era] of eras.slice(0, 7).entries()) {
     const active = walls.filter(({ first, last }) => first <= index && index <= last)
-    const standing = new Set(active.map(({ building_id }) => building_id))
+    const ranges = active.filter(wall => wall.building_id.startsWith('island-block-minor-islands-'))
+    assert.equal(ranges.length > 0, index < 6, era)
+    for (const wall of ranges) {
+      assert.ok(input[era].blockGroups.some(group => wall.building_id.startsWith('island-block-minor-islands-' + group.id)))
+      assert.equal(wall.footprint_grade, 'D')
+      assert.equal(wall.height_source, 'period-city-blocks')
+    }
+    const stock = active.filter(wall => !ranges.includes(wall))
+    const standing = new Set(stock.map(({ building_id }) => building_id))
     assert.deepEqual([...standing].filter(id => !(input[era].keep ?? []).includes(id)), [], era)
     // Each dated wall carries its entry’s grades, D for the height it takes from Today, unless the entry gives it its own
     // height, and with it, for San Lazzaro’s monastery in 1997, its own appearance.
-    for (const wall of active) {
+    for (const wall of stock) {
       const own = input[era].heights?.[wall.building_id]
       const grades = { ...input[era].grades, ...(own ? { height: own.grade } : {}), ...(own?.appearance ? { appearance: own.appearance.grade } : {}) }
       for (const attribute of evidenceAttributes) assert.equal(wall[`${attribute}_grade`], grades[attribute], `${era} ${wall.building_id}`)
     }
-    // Sacca Sessola (12.316–12.325° E, 45.403–45.408° N) has no building before 1997.
+    // On Sacca Sessola only the short-lived depot is shown before 1997.
     if (index < 6) {
-      assert.ok(!walls.some(({ first, last, building_lon, building_lat }) => first <= index && index <= last &&
-        building_lon > 12.316 && building_lon < 12.325 && building_lat > 45.403 && building_lat < 45.408), era)
+      const sessola = active.filter(({ building_lon, building_lat }) =>
+        building_lon > 12.316 && building_lon < 12.325 && building_lat > 45.403 && building_lat < 45.408)
+      assert.equal(sessola.length > 0, era === 'c1886', era)
+      assert.ok(sessola.every(wall => wall.building_id.startsWith('island-block-minor-islands-sessola-depot')))
     }
   }
   // The church's and the towers' survey footprints give way to their models: the nave piece stands in no edition.

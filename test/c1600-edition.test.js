@@ -211,12 +211,14 @@ test('the island areas are built back from c. 1729, with the changes after 1600 
   // Outside the reverted block group and kept outlines, the island walls of c. 1600 are those of c. 1729: Palazzo
   // Giustinian (1689), Santa Maria Elisabetta (parish of 1627) and Malamocco's bell tower (17th century) stand from c. 1729.
   const later = build.islands.events.lido['santa-maria-elisabetta-church'].keep.concat(build.islands.unlisted.lido['malamocco-bell-tower'].keep)
-  const giustinian = id => id.startsWith('island-block-murano-palazzo-giustinian') || later.includes(id)
+  const after1600 = ['murano-palazzo-giustinian', 'burano-torcello-rosario-houses', 'burano-torcello-mazzorbo-bank',
+    'sant-erasmo-boarie', 'minor-islands-mekhitar', 'minor-islands-poveglia-house']
+  const laterIsland = id => after1600.some(group => id.startsWith('island-block-' + group)) || later.includes(id)
   const island = at => new Set(walls.filter(p => String(p.building_id).startsWith('island-') && p.first <= at && at <= p.last)
     .map(p => p.building_id))
   const late = island(editionSlot('c1729'))
-  assert.ok([...late].some(giustinian))
-  assert.deepEqual([...island(slot)].sort(), [...late].filter(id => !giustinian(id)).sort())
+  for (const group of after1600) assert.ok([...late].some(id => id.startsWith('island-block-' + group)), group)
+  assert.deepEqual([...island(slot)].sort(), [...late].filter(id => !laterIsland(id)).sort())
   // So are their dated surfaces, in the bake and in the reader.
   const surfaces = at => revisions.filter(p => p.area && p.first <= at && at <= p.last).map(p => p.id).sort()
   assert.deepEqual(surfaces(slot), surfaces(editionSlot('c1729')))

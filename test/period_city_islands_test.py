@@ -48,14 +48,15 @@ class DatedInput(unittest.TestCase):
                                  [{key: value for key, value in item.items() if key != 'geometry'} for item in entry.get('surfaces', [])],
                                  f'{area}/{era}')
 
-    def test_burano_torcello_holds_ordinary_buildings_before_1997_and_dates_its_land(self):
-        # The register holds every ordinary building from 1500 to 1913: those editions keep named landmarks only.
+    def test_burano_torcello_estimates_ordinary_rows_before_1997_and_dates_its_land(self):
+        # Only named buildings keep surveyed outlines. The examples of ordinary fabric have conjectural plans.
         entries = islands.load_inputs()['burano-torcello']['editions']
         self.assertEqual(sorted(entries), sorted(islands.INPUT_EDITIONS))
         for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
             self.assertNotIn('builtExtent', entries[era], era)
-            # No open dated source bounds Burano's or Mazzorbo's fabric at block scale either (review round 1 of #429).
-            self.assertNotIn('blockGroups', entries[era], era)
+            groups = entries[era]['blockGroups']
+            self.assertTrue(all(group['grades']['footprint'] == 'D' for group in groups))
+            self.assertIn('parish-rows' if era in ('1500', 'c1729') else 'canal-rows', [g['id'] for g in groups])
             self.assertTrue(1 <= len(entries[era]['keep']) <= 4, era)
             # The canal dug through Santa Caterina's island in 1927 is land until then; in 1500 a locator marks San
             # Martino's undescribed church; the base map's pond on Torcello's baptistery site is ground before 1997.
@@ -136,27 +137,28 @@ class DatedInput(unittest.TestCase):
             stock = [item for item in json.load(source)['features'] if item['properties']['area'] == 'sant-erasmo']
         return islands.load_inputs()['sant-erasmo'], {item['properties']['id']: islands.project(shape(item['geometry'])) for item in stock}
 
-    def test_the_certosa_has_dated_ground_and_no_modern_outline_before_today(self):
-        # Before PR #392 the bake drew six modern outlines on the west of the Certosa from 1500 to 1913. The monastery's
-        # footprint is held and no present outline on the island has a dated match (research/notes/registers/islands-sant-erasmo.md).
+    def test_the_certosa_has_dated_ground_and_no_modern_outline_before_1997(self):
+        # Before PR #392 the bake drew six modern outlines on the west of the Certosa from 1500 to 1913. The cells at
+        # the east end are a conjectural group, separate from the stock selected on the orthophotos for 1997.
         data, outlines = self.sant_erasmo()
         certosa = islands.project(shape(next(item['geometry'] for item in json.loads((islands.DATA / 'production-areas.geojson').read_text())['features']
                                              if item['properties']['name'] == 'La Certosa')))
         on_certosa = [identifier for identifier, outline in outlines.items() if certosa.covers(outline.representative_point())]
         self.assertGreater(len(on_certosa), 40)
         for identifier in on_certosa:
-            self.assertEqual(islands.standing_slots(data['editions'], identifier, outlines[identifier].representative_point()),
-                             [SLOT['today']], identifier)
+            self.assertGreaterEqual(min(islands.standing_slots(data['editions'], identifier, outlines[identifier].representative_point())),
+                                    SLOT['1997'], identifier)
         for era in islands.INPUT_EDITIONS:
             ground = [islands.project(shape(item['geometry'])) for item in data['editions'][era]['surfaces'] if item['id'] == 'certosa-ground']
             self.assertTrue(len(ground) == 1 and ground[0].buffer(1).covers(certosa), era)
 
-    def test_sant_erasmo_draws_no_ordinary_building_and_its_sites_clear_their_stock(self):
-        # The register ties no farm, house or work to a present outline before Today, so every outline is held. The named
-        # structures and the fort are their own models from the editions their sources support.
+    def test_sant_erasmo_uses_only_photo_matches_in_1997_and_its_sites_clear_their_stock(self):
         data, outlines = self.sant_erasmo()
+        keep = set(data['editions']['1997']['keep'])
+        self.assertTrue(0 < len(keep) < len(outlines))
         for identifier, outline in outlines.items():
-            self.assertEqual(islands.standing_slots(data['editions'], identifier, outline.representative_point()), [SLOT['today']], identifier)
+            expected = [SLOT['1997'], SLOT['today']] if identifier in keep else [SLOT['today']]
+            self.assertEqual(islands.standing_slots(data['editions'], identifier, outline.representative_point()), expected, identifier)
         first = {'forte-sant-andrea': 'c1729', 'tezon-grande': 'c1729', 'torre-massimiliana': '1846', 'ridotto-nuovo-casemate': '1846',
                  'sant-erasmo-church': '1997'}
         for site, era in first.items():
@@ -552,13 +554,16 @@ class Murano(unittest.TestCase):
         # The bank frontage is part of the plan's blocks, but for the six-decimal rounding of both.
         self.assertTrue(banks.difference(plan).area < 0.001 * banks.area and banks.area < plan.area)
         self.assertNotIn('plan-blocks', self.groups('1500'))
-        self.assertNotIn('banks-blocks', self.groups('1500'))
+        woodcut = self.groups('1500')['banks-blocks']
+        self.assertEqual(woodcut['geometry'], self.groups('c1729')['banks-blocks']['geometry'])
+        self.assertEqual(woodcut['grades']['position'], 'D')
+        self.assertEqual(woodcut['storeys'], 2)
         for era in ('1846', 'c1863', 'c1886', '1913'):
             self.assertEqual(self.groups(era)['plan-blocks']['geometry'], self.groups('1846')['plan-blocks']['geometry'], era)
 
     def test_dated_buildings_stand_only_where_a_source_shows_them_and_san_pietro_is_rebuilding_in_1500(self):
         dated = {'san-pietro-martire', 'santa-maria-degli-angeli', 'palazzo-da-mula', 'palazzo-giustinian', 'santa-chiara'}
-        self.assertEqual(set(self.groups('1500')), {'palazzo-da-mula', 'santa-chiara'})
+        self.assertEqual(set(self.groups('1500')) - {'banks-blocks'}, {'palazzo-da-mula', 'santa-chiara'})
         for era in ('c1729', '1846', 'c1863', 'c1886', '1913'):
             self.assertEqual(set(self.groups(era)) - {'plan-blocks', 'banks-blocks'}, dated, era)
         locators = {item['id'] for item in self.entries['1500']['surfaces'] if item['kind'] == 'site-locator'}
@@ -687,7 +692,7 @@ class MinorIslands(unittest.TestCase):
                                   'c1886': 'bell-tower', '1913': 'bell-tower-and-church', '1997': 'bell-tower-and-church'})
         self.assertNotIn('island-ctrn-d5c5e3e2-60dc-47e6-b995-5ec251bbfd6e', self.input['1997']['keep'])
 
-    def test_no_ordinary_building_stands_before_1997(self):
+    def test_no_modern_outline_stands_before_1997(self):
         # The register admits the outlines of San Clemente's and San Servolo's churches from 1846 but holds their height,
         # roof and front, and a named church drawn by itself takes no D after 900, so both are held (review round 1, S1).
         # The bell towers of San Lazzaro and Poveglia are modelled by src/minor-islands-landmarks.js.

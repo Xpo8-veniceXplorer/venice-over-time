@@ -1,17 +1,17 @@
 # The minor islands from 1500 to 1997
 
-The `minor-islands` area's dated input, [`minor-islands.json`](../../data/islands/minor-islands.json), follows the area's [register](../registers/islands-minor.md) and its [event list](../../data/islands/minor-islands-events.json) edition by edition. Where the register holds a footprint, nothing is drawn. The schema and the bake are described in [The island areas in the city bake](islands-bake.md). Nothing read on the Austrian cadastre sheets enters the input.
+The `minor-islands` area's dated input, [`minor-islands.json`](../../data/islands/minor-islands.json), follows the area's [register](../registers/islands-minor.md) and its [event list](../../data/islands/minor-islands-events.json) edition by edition. Where the register holds a footprint, an ordinary group can still suggest a documented community. Its placement, plan and usually height are conjectural (D). The individual buildings remain unidentified. Names in the table refer to the use of a site. The schema and the bake are described in [The island areas in the city bake](islands-bake.md). Nothing read on the Austrian cadastre sheets enters the input.
 
 ## What each edition draws
 
 | Edition | Ordinary buildings | Modelled landmarks | Land and water |
 | --- | --- | --- | --- |
-| 1500 | None | None | Sacca Sessola, Isola Nuova delle Tresse and the six battery islands are lagoon; San Lazzaro at 7,900 m²; San Servolo and San Clemente on their convents’ ground; Santa Cristina’s pool is ground |
-| c. 1729 | None | Poveglia’s bell tower | As in 1500 |
-| 1846 | None | San Lazzaro’s bell tower, Poveglia’s bell tower | Sacca Sessola and the Tresse fill are lagoon; San Lazzaro at 13,700 m²; San Servolo doubled to the south; San Clemente on its convent’s ground; Santa Cristina’s pool is ground; the battery islands keep today’s ground, held |
-| c. 1863 | None | As in 1846 | Sacca Sessola is made ground at today’s outline; the Tresse fill is lagoon; San Lazzaro, San Servolo, San Clemente, Santa Cristina’s pool and the battery islands as in 1846 |
-| c. 1886 | None | As in 1846 | Sacca Sessola stands without buildings; the Tresse fill is lagoon; San Lazzaro at 13,700 m²; San Servolo and San Clemente at today’s outlines; the pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground |
-| 1913 | None | San Lazzaro’s bell tower and church, Poveglia’s bell tower | The Tresse fill is lagoon; San Lazzaro at 16,970 m²; the pools and channel as in c. 1886 |
+| 1500 | Convent ranges, refuge and prior’s house | None | Sacca Sessola, Isola Nuova delle Tresse and the six battery islands are lagoon; San Lazzaro at 7,900 m²; San Servolo and San Clemente on their convents’ ground; Santa Cristina’s pool is ground |
+| c. 1729 | Religious houses, quarantine ranges, a house at Poveglia | Poveglia’s bell tower | As in 1500 |
+| 1846 | Hospital, quarantine and farm groups, San Clemente and San Lazzaro | San Lazzaro’s bell tower, Poveglia’s bell tower | Sacca Sessola and the Tresse fill are lagoon; San Lazzaro at 13,700 m²; San Servolo doubled to the south; San Clemente on its convent’s ground; Santa Cristina’s pool is ground; the battery islands keep today’s ground, held |
+| c. 1863 | As in 1846, without the convent at San Clemente | As in 1846 | Sacca Sessola is made ground at today’s outline; the Tresse fill is lagoon; San Lazzaro, San Servolo, San Clemente, Santa Cristina’s pool and the battery islands as in 1846 |
+| c. 1886 | The San Clemente asylum and Sacca Sessola depot join the other groups | As in 1846 | Sacca Sessola has illustrative sheds; the Tresse fill is lagoon; San Lazzaro at 13,700 m²; San Servolo and San Clemente at today’s outlines; the pools of Santa Cristina, San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground |
+| 1913 | As in c. 1886, without the depot | San Lazzaro’s bell tower and church, Poveglia’s bell tower | The Tresse fill is lagoon; San Lazzaro at 16,970 m²; the pools and channel as in c. 1886 |
 | 1997 | 107 of today’s 176 outlines | San Lazzaro’s bell tower and church, Poveglia’s bell tower | Today’s outlines; the Tresse fill is land without buildings; the pools of San Clemente and Sacca Sessola and Sacca Sessola’s channel are ground |
 
 The register admits the outlines of San Clemente’s and San Servolo’s churches from 1846, but it holds their height, roof and front, and a named church drawn by itself may not carry a D after 900. Both are held until a dated source gives those attributes.

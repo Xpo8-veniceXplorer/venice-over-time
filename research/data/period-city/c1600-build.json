@@ -232,10 +232,13 @@
           }
         },
         "bt-mdm-rosario-1712": {
-          "treatment": "undrawn",
-          "reason": {
-            "en": "The church of 1712 is a label only: its site is not established, so neither input draws it.",
-            "it": "La chiesa del 1712 è solo un’etichetta: il suo sito non è accertato, perciò nessuno dei due dati la disegna."
+          "treatment": "revert",
+          "blockGroups": [
+            "rosario-houses"
+          ],
+          "note": {
+            "en": "The confraternity houses followed the rebuilding of 1712.",
+            "it": "Le case della confraternita seguirono la ricostruzione del 1712."
           }
         }
       },
@@ -273,22 +276,25 @@
         "san-clemente-1646-hermitage": {
           "treatment": "undrawn",
           "reason": {
-            "en": "A label only: the input draws no building on San Clemente in 1500 or c. 1729, and the island’s water and fills are the same in both.",
-            "it": "Solo un’etichetta: il dato non disegna alcun edificio a San Clemente nel 1500 né nel 1729 circa, e le acque e i riempimenti dell’isola sono gli stessi in entrambi."
+            "en": "The group represents the older religious precinct. No Camaldolese building is identified.",
+            "it": "Il gruppo rappresenta il complesso religioso precedente. Nessun edificio camaldolese è identificato."
           }
         },
         "san-giorgio-in-alga-1716-fire": {
           "treatment": "undrawn",
           "reason": {
-            "en": "A label only: the input draws no building on San Giorgio in Alga in 1500 or c. 1729.",
-            "it": "Solo un’etichetta: il dato non disegna alcun edificio a San Giorgio in Alga nel 1500 né nel 1729 circa."
+            "en": "The model indicates occupation of the precinct. It does not identify the buildings lost to the fire.",
+            "it": "Il modello suggerisce la presenza della comunità. Non identifica gli edifici perduti nell’incendio."
           }
         },
         "san-lazzaro-1717-mekhitar": {
-          "treatment": "undrawn",
-          "reason": {
-            "en": "The register holds San Lazzaro’s buildings in 1500 and c. 1729, and the island’s water and fills are the same in both, so c. 1600 holds them too.",
-            "it": "Il registro tiene in sospeso gli edifici di San Lazzaro nel 1500 e nel 1729 circa, e le acque e i riempimenti dell’isola sono gli stessi in entrambi, perciò anche il 1600 circa li tiene in sospeso."
+          "treatment": "revert",
+          "blockGroups": [
+            "mekhitar"
+          ],
+          "note": {
+            "en": "The Armenian cloister followed the grant of 1717. The earlier refuge is poorly documented.",
+            "it": "Il chiostro armeno è successivo alla concessione del 1717. Il ricovero precedente è poco documentato."
           }
         }
       },
@@ -356,6 +362,40 @@
           "note": {
             "en": "Visentini’s plate of 1735–1738 is the first view of Poveglia’s bell tower, and neither it nor the Ministry’s record gives its building date. The register holds it in 1500, and nothing supports carrying it back over 130 years, so c. 1600 holds it too.",
             "it": "La tavola di Visentini del 1735–1738 è la prima veduta del campanile di Poveglia, e né essa né la scheda del Ministero ne indicano la data di costruzione. Il registro lo tiene in sospeso nel 1500, e nulla giustifica il riporto di oltre 130 anni, perciò anche il 1600 circa lo tiene in sospeso."
+          }
+        },
+        "poveglia-house": {
+          "treatment": "revert",
+          "blockGroups": [
+            "poveglia-house"
+          ],
+          "note": {
+            "en": "The house is first visible in the view of 1735–38.",
+            "it": "La casa è visibile per la prima volta nella veduta del 1735–38."
+          }
+        }
+      },
+      "burano-torcello": {
+        "mazzorbo-bank": {
+          "treatment": "revert",
+          "blockGroups": [
+            "mazzorbo-bank"
+          ],
+          "note": {
+            "en": "The view of about 1779 cannot place this row in 1600.",
+            "it": "La veduta del 1779 circa non documenta la fila di case nel 1600."
+          }
+        }
+      },
+      "sant-erasmo": {
+        "boarie": {
+          "treatment": "revert",
+          "blockGroups": [
+            "boarie"
+          ],
+          "note": {
+            "en": "The regional records describe these groups on maps from the late seventeenth century.",
+            "it": "Le schede regionali descrivono questi gruppi in carte a partire dal tardo Seicento."
           }
         }
       }

@@ -98,6 +98,7 @@ SOURCES = {
              'https://commons.wikimedia.org/wiki/File:Pianta_di_Murano_sec._XIX.jpg'),
     'barbari': ('de-barbari-murano', 'Jacopo de’ Barbari, view of Venice (1497–1500), Murano section, Correr impression, photograph on Wikimedia Commons',
                 'https://commons.wikimedia.org/wiki/File:Jacopo_de%27_barbari,_veduta_di_venezia_a_volo_d%27uccello,_1497-1500,_xilografia_(museo_correr)_05_murano.jpg'),
+    'bordone': ('bordone-isolario-1528', 'Benedetto Bordone, Isolario (1528, 1534 printing), Murano woodcut and text, p. XXX verso', 'https://archive.org/details/ARes28207/page/n82/mode/1up'),
     'osm': ('osm-copyright', 'OpenStreetMap contributors, ODbL 1.0', OSM),
     'outlines': ('edifici-veneto-murano', *OUTLINES),
     'corner': ('corner-1758-murano', 'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), Murano',
@@ -151,6 +152,9 @@ REBUILDING = {
                                  'it': 'Santa Maria degli Angeli in ricostruzione: una lamina di fondazione in piombo è datata 1495 e la chiesa fu riconsacrata nel 1529 (Wikipedia). Nessuna fonte ne dà la forma nel 1500, perciò chiesa e monastero non sono disegnati.'},
 }
 BLOCK_TEXT = {
+    'woodcut': ({'en': 'De’ Barbari shows dense canal banks in 1500 and Bordone describes houses with gardens in 1528. Only the bank strips still marked built on the plan of about 1880 are used. The woodcut is unfitted, so the rows, their spacing and their heights are estimates.',
+                 'it': 'De’ Barbari mostra rive fitte di case nel 1500 e Bordone descrive case con orti nel 1528. Sono usate solo le fasce lungo i canali ancora edificate nella pianta del 1880 circa. La xilografia non è georeferenziata, quindi le file, gli intervalli e le altezze sono stime.'},
+                ('barbari', 'bordone', 'plan', 'osm')),
     'plan': ({'en': 'The built land of the undated plan of Murano at 1:5000, of about 1870–1890, within today’s blocks between streets and canals. The plan is fitted to the canals and standing churches with an affine transform over 11 control points; held out one at a time, they fall a median 20 m and at most 47 m from their place, which allows blocks, not single buildings. Its holder and print date are not known, so it is used at C; the houses’ storeys are a placeholder.',
               'it': 'Il costruito della pianta non datata di Murano in scala 1:5000, del 1870–1890 circa, entro gli isolati odierni fra calli e canali. La pianta è adattata ai canali e alle chiese esistenti con una trasformazione affine su 11 punti di controllo; esclusi uno alla volta, cadono in mediana a 20 m e al massimo a 47 m dalla loro posizione, il che consente isolati, non singoli edifici. Il detentore e la data di stampa non sono noti, perciò è usata con grado C; i piani delle case sono provvisori.'},
              ('plan', 'osm')),
@@ -372,12 +376,14 @@ def main():
             entry['height'] = {'rule': 'today'}
             continue
         groups = []
-        kind = {'1500': None, 'c1729': 'banks'}.get(era, 'plan')
-        if kind:
-            note, keys = BLOCK_TEXT[kind]
-            land = banks if kind == 'banks' else plan
-            groups.append({'id': f'{kind}-blocks', 'geometry': geojson(land), 'frontage': lines(frontage(land, blocks)), 'storeys': 3,
-                           'type': 'casa', 'grades': BLOCK_GRADES, 'sources': source_list(keys), 'note': note})
+        kind = {'1500': 'woodcut', 'c1729': 'banks'}.get(era, 'plan')
+        note, keys = BLOCK_TEXT[kind]
+        land = plan if kind == 'plan' else banks
+        groups.append({'id': 'plan-blocks' if kind == 'plan' else 'banks-blocks',
+                       'geometry': geojson(land), 'frontage': lines(frontage(land, blocks)),
+                       'storeys': 2 if era == '1500' else 3, 'type': 'casa',
+                       'grades': {**BLOCK_GRADES, 'position': 'D'} if era == '1500' else BLOCK_GRADES,
+                       'sources': source_list(keys), 'note': note})
         for name, (identifier, facade, storeys, eras, keys, note) in DATED.items():
             if era in eras:
                 groups.append({'id': name, 'geometry': geojson(outlines[identifier].intersection(inside)), 'storeys': storeys,
