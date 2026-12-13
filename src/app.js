@@ -486,7 +486,7 @@ async function renderMap() {
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
       const todaySplit = city && state.todaySplit && era.id !== 'today'
-      const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1200', 'c1346'].includes(era.id)
+      const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346'].includes(era.id)
       if (!geography || (early && !earlyRenderer) || ((legacyCity || todaySplit) && !reconstruction) ||
           (earlyDetails && !earlyReconstruction)) {
         if (city) host.setAttribute('data-scene-loading', '')

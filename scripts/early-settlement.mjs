@@ -25,12 +25,13 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const read = path => readFileSync(root + path, 'utf8')
 const settlementPath = 'research/data/early-settlement.json'
 const terrainPath = 'research/data/early-lagoon/geometry.json'
-export const editions = ['c700', 'c840', 'c1000', 'c1100', 'c1120']
+export const editions = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
 // An edition whose entries live in a file of their own, so that adding it leaves the packet, which the outputs of the
 // earlier editions hash, as it was. The file adds the edition's parameters, nucleus entries, nuclei, sources and
 // water-and-yards entries to the packet. A file that names an edition it inherits from (c. 1120 from c. 1100) is read
 // after that edition's own: the edition takes every entry of that edition it does not give itself.
-const editionPackets = { c1100: 'research/data/early-settlement-1100.json', c1120: 'research/data/early-settlement-1120.json' }
+const editionPackets = { c1100: 'research/data/early-settlement-1100.json', c1120: 'research/data/early-settlement-1120.json',
+  c1160: 'research/data/early-settlement-1160.json' }
 export const outputPath = (/** @type {string} */ edition) => `research/data/early-settlement-${edition}.geojson`
 const repoPage = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 const water = ['channel', 'mudflat']
@@ -76,6 +77,10 @@ function drawnNuclei(edition, data) {
     return { nucleus, entry, anchors: entry.anchors ?? nucleus.anchors }
   })
 }
+
+/** A nucleus's range of households: its packet's, or for a hamlet counted from its ground, 8–20 per ha of that ground. */
+const rangeOf = (entry, row) => entry.yields?.perHa ? [Math.round(row.discGroundHa * 8), Math.round(row.discGroundHa * 20)]
+  : entry.households?.range ?? [0, 0]
 
 /** How many of a nucleus's households have a two-level house: its own count, or the edition's share of them. */
 const eliteCount = (entry, E) => entry.elite ?? (E.elite?.sharePct ? Math.round((entry.households?.value ?? 0) * E.elite.sharePct.value / 100) : 0)
@@ -216,8 +221,11 @@ function editionData(data, own, edition) {
     // The edition's own house dimensions and storeys, where its packet gives them, replace the shared ones.
     parameters: { ...data.parameters, ...own.sharedParameters, ...own.parameters,
       ...(from && { [edition]: { ...data.parameters[from], ...own.parameters[edition] } }) },
+    // Each new nucleus remembers the edition that brought it, so that the hamlets of each edition that yield are placed in
+    // turn (placeYielding).
     nuclei: [...(from ? nuclei : data.nuclei).map(nucleus => own.nuclei[nucleus.id]
-      ? { ...nucleus, editions: { ...nucleus.editions, ...own.nuclei[nucleus.id] } } : nucleus), ...own.newNuclei],
+      ? { ...nucleus, editions: { ...nucleus.editions, ...own.nuclei[nucleus.id] } } : nucleus),
+    ...own.newNuclei.map(nucleus => ({ ...nucleus, introducedIn: edition }))],
     waterAndYards: { ...W, ...Object.fromEntries(Object.keys(W).map(key => [key, carry(W[key])])),
       ...Object.fromEntries(Object.entries(own.waterAndYards).map(([key, entries]) => [key, { ...carry(W[key]), ...entries }])) },
   }
@@ -353,6 +361,9 @@ export function buildEditions() {
       densityMaxPerHa: entry.densityMaxPerHa ?? E.densityPerHa.range[1],
       ...(entry.rows && { rows: plannedRows }),
       ...(entry.yields && { discM: entry.yields.discM }),
+      // A hamlet that counts its households from the free ground of its disc (c. 1160).
+      ...(entry.yields?.perHa && { perHa: entry.yields.perHa, eliteShare: (E.elite?.sharePct.value ?? 0) / 100,
+        masonryShare: (E.masonry?.sharePct.value ?? 0) / 100 }),
     })
     const rules = {
       frontageM: E.frontageM.value, setbacksM: P.rows.setbacksM, rowPenaltyM: P.placement.rowPenaltyM, gapM: P.placement.gapM,
@@ -368,19 +379,26 @@ export function buildEditions() {
     }
     // A hamlet that yields, such as a church hamlet new at c. 1120, takes only the ground the other nuclei leave: they
     // are placed first, as if it were not there, and it is placed after them on the ground they do not hold, clear of
-    // their buildings and landings.
+    // their buildings and landings. The hamlets that yield are placed edition by edition, in the order the editions
+    // inherit, each edition's after those of the editions before it, on the ground none of those holds: at c. 1160 the
+    // hamlets of c. 1120 claim their ground before the churches new at c. 1160 take theirs.
     const later = nuclei.filter(({ entry }) => entry.yields)
     const first = nuclei.filter(({ entry }) => !entry.yields).map(targetOf)
     const placement = placeSettlement({ edition, land, highLand, water: waterPolygons, exclusions, rules, nuclei: first })
-    if (later.length) {
+    const passes = editions.filter(at => later.some(({ nucleus }) => nucleus.introducedIn === at))
+    /** @type {((point: number[]) => boolean)[]} */
+    const holds = [heldGround({ land, nuclei: first, report: placement.report })]
+    for (const at of passes) {
+      const group = later.filter(({ nucleus }) => nucleus.introducedIn === at).map(targetOf)
       const standing = [...placement.buildings, ...placement.landings].map(({ id, quad }) => ({ id, polygon: [[...quad, quad[0]]] }))
+      const held = holds.length === 1 ? holds[0] : (/** @type {number[]} */ point) => holds.some(holdsPoint => holdsPoint(point))
       const after = placeSettlement({
-        edition, land, highLand, water: waterPolygons, exclusions: [...exclusions, ...standing], rules,
-        nuclei: later.map(targetOf), held: heldGround({ land, nuclei: first, report: placement.report }),
+        edition, land, highLand, water: waterPolygons, exclusions: [...exclusions, ...standing], rules, nuclei: group, held,
       })
       placement.buildings.push(...after.buildings)
       placement.landings.push(...after.landings)
       placement.report.push(...after.report)
+      holds.push(heldGround({ land, nuclei: group, report: after.report }))
     }
     // The stalls of a market, in rows inside its block, clear of the churches and every other site.
     for (const { nucleus, entry } of markets) {
@@ -446,9 +464,12 @@ export function buildEditions() {
         type: 'Feature', geometry: { type: 'Point', coordinates: anchors[0].coordinate },
         properties: {
           id: group(nucleus.id), kind: 'block-group', setting: nucleus.id, area: nucleus.area, conjectural: true,
-          households: row.households.placed, households_target: row.households.target, households_range: entry.households?.range ?? [0, 0],
+          households: row.households.placed, households_target: row.households.target, households_range: rangeOf(entry, row),
           huts: entry.huts ?? 0, buildings: row.buildings.placed, buildings_target: row.buildings.target, landings: row.landings,
-          extent_ha: row.extentHa, extent_target_ha: entry.extentHa.value, extent_range_ha: entry.extentHa.range,
+          ...(entry.yields?.perHa ? {
+            extent_ha: row.extentHa, extent_target_ha: Math.max(Math.round(row.discGroundHa * 10) / 10, 0.1),
+            extent_range_ha: [Math.ceil(row.households.target / 20 * 10) / 10, 8],
+          } : { extent_ha: row.extentHa, extent_target_ha: entry.extentHa.value, extent_range_ha: entry.extentHa.range }),
           density_per_ha: row.densityPerHa, roofed_share_pct: row.roofedSharePct, reach_m: row.reachM,
           facing_marsh: row.facingMarsh, inland: row.inland, marsh_at_high: row.marshAtHigh, ...(entry.rows && { planned_rows: true }),
           ...(entry.market && { stalls: row.buildings.placed, stalls_target: row.buildings.target }),
@@ -571,7 +592,11 @@ export function buildEditions() {
           rivoaltoHouseholds: {
             placed: rivoalto.reduce((sum, row) => sum + row.households.placed, 0),
             target: rivoalto.reduce((sum, row) => sum + row.households.target, 0),
-            workingValue: E.archipelagoHouseholds.value, range: E.archipelagoHouseholds.range,
+            // An edition whose hamlets count their households from their ground takes the working value from the nuclei.
+            ...(E.archipelagoHouseholds.fromNuclei ? {
+              workingValue: rivoalto.reduce((sum, row) => sum + row.households.target, 0),
+              range: [0, 1].map(i => rivoalto.reduce((sum, row) => sum + rangeOf(ordered.find(({ nucleus }) => nucleus.id === row.id).entry, row)[i], 0)),
+            } : { workingValue: E.archipelagoHouseholds.value, range: E.archipelagoHouseholds.range }),
           },
           waterAndYards: {
             ...Object.fromEntries(['boats', 'ships', 'fences', 'gardens', 'vineyards', 'pens'].map(key => [key, {

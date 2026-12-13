@@ -48,6 +48,8 @@ const sources = {
   annals1106: citation('Annales Venetici breves · The fires of 1106, p. 70', 'Annales Venetici breves · Gli incendi del 1106, p. 70', 'https://archive.org/details/gri_33125006186684/page/70/mode/1up'),
   dandolo: citation('Dandolo · Chronica per extensum descripta, ed. Pastorello', 'Dandolo · Chronica per extensum descripta, a cura di Pastorello', 'https://archive.org/details/rerumitalicarums121card'),
   annals1120: citation('Annales Venetici breves · The fire of 1120, p. 71', 'Annales Venetici breves · L’incendio del 1120, p. 71', 'https://archive.org/details/gri_33125006186684/page/71/mode/1up'),
+  ongania1151: citation('Ongania · The charter of January 1151 for the campanile, doc. 79, p. 9', 'Ongania · La quietanza del gennaio 1151 per il campanile, doc. 79, p. 9', 'https://archive.org/details/gri_33125014620641/page/n48/mode/1up'),
+  annals1149: citation('Annales Venetici breves · The fires of 1149 and 1167, p. 71', 'Annales Venetici breves · Gli incendi del 1149 e del 1167, p. 71', 'https://archive.org/details/gri_33125006186684/page/71/mode/1up'),
   dandolo1110: citation('Dandolo · Chronica, ed. Pastorello, p. 227 · The battle on the Brenta, 1110', 'Dandolo · Chronica, a cura di Pastorello, p. 227 · La battaglia sul Brenta, 1110', 'https://archive.org/details/rerumitalicarums121card/page/227/mode/1up'),
   corner: citation('Corner · Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758)', 'Corner · Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758)', 'https://archive.org/details/notiziestoriched00corn'),
   vianelli: citation('Vianelli · The decree of 1110 moving the see to Chioggia, p. 69', 'Vianelli · Il decreto del 1110 che trasferisce la sede a Chioggia, p. 69', 'https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n82/mode/1up'),
@@ -115,6 +117,15 @@ const editionData = [
     citations: [sources.annals1106, sources.dandolo, sources.dorigo, sources.lorenzoni],
   },
   {
+    id: 'c1160', year: 1160, label: bi('c. 1160', '1160 circa'),
+    title: bi('The Morosini campanile', 'Il campanile dei Morosini'), source: sources.ongania1151,
+    depiction: bi('Around 1160 the campanile of San Marco stands at its full height, finished under Doge Domenico Morosini but still without its bell chamber. The low brick basilica and the old ducal castle face a small square crossed by the Rio Batario. After the fires of 1106–1149 about fifty churches rise among timber houses, gardens and marsh, from Castello to the Mendicoli.',
+      'Intorno al 1160 il campanile di San Marco ha raggiunto la sua piena altezza, compiuto sotto il doge Domenico Morosini ma ancora privo della cella campanaria. La bassa basilica in laterizio e il vecchio castello ducale si affacciano su una piccola piazza attraversata dal rio Batario. Dopo gli incendi del 1106–1149 una cinquantina di chiese sorge tra case di legno, orti e paludi, da Castello ai Mendicoli.'),
+    accuracy: bi('No bridge crosses at Rialto; no picture or survey survives.',
+      'Nessun ponte attraversa a Rialto; non sopravvive alcuna immagine né rilievo.'),
+    citations: [sources.ongania1151, sources.annals1149, sources.dorigo, sources.lorenzoni],
+  },
+  {
     id: 'c1200', year: 1200, label: bi('c. 1200', '1200 circa'),
     title: bi('The Romanesque city', 'La città romanica'), source: sources.dorigo,
     depiction: bi('Deeds and surviving fabric help locate Ziani’s enlarged Piazza, the Rialto market and the settled waterfronts.',
@@ -131,9 +142,9 @@ const editionData = [
 ]
 
 export const earlyEditionIds = editionData.map(({ id }) => id)
-// In the 3D view the lagoon editions to c. 1120 stand on relief this many times taller than
+// In the 3D view the lagoon editions to c. 1160 stand on relief this many times taller than
 // the lagoon model's heights (early-relief.js).
-export const reliefEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120']
+export const reliefEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
 export const reliefExaggeration = 20
 
 /** @param {'en' | 'it'} locale */

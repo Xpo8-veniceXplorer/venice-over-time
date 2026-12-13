@@ -141,6 +141,53 @@ const earlyCityAnchors = {
       },
     }),
   },
+  c1160: {
+    'ponte-di-rialto': {
+      ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
+        text: {
+          en: 'Around 1160 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. By February 1156 the stalls had multiplied: San Matteo was founded then on a tiny free plot among them, and the market had spread towards the rivus Magadessus, so the scene draws San Matteo outside the block and says in words what it cannot count. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180.',
+          it: 'Intorno al 1160 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Entro il febbraio 1156 le bancarelle si erano moltiplicate: San Matteo fu fondata allora su una minuscola area libera fra di esse, e il mercato si era esteso verso il rivus Magadessus, perciò la scena disegna San Matteo fuori dall’isolato e dice a parole ciò che non può contare. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa.',
+        },
+        source: 'Wladimiro Dorigo · Medieval buildings',
+        sourceIt: 'Wladimiro Dorigo · Edifici medievali',
+        url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      }),
+      // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
+      coordinate: [12.334988, 45.438595],
+      coordinateSource: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      recordId: 'rialto-market-block',
+    },
+    'palazzo-ducale': anchor('Ducal castle', 'Castello ducale', 'structure', {
+      text: {
+        en: 'The old castle of the doges stands beside San Marco with its dock on the basin, as around 1120: part of it burned on 5 April 1106, and Henry V lodged in it in 1116. No record dates a rebuilding before Sebastiano Ziani’s palace of 1172–1178. Its plan and height remain uncertain, so it is drawn as plans on the ground.',
+        it: 'Il vecchio castello dei dogi sorge accanto a San Marco con la sua darsena sul bacino, come intorno al 1120: una parte bruciò il 5 aprile 1106, ed Enrico V vi alloggiò nel 1116. Nessuna fonte ne data una ricostruzione prima del palazzo di Sebastiano Ziani del 1172–1178. Pianta e altezza restano incerte, perciò è disegnato come piante a terra.',
+      },
+      source: 'MUVE · Palazzo Ducale, building and history',
+      sourceIt: 'MUVE · Palazzo Ducale, edificio e storia',
+      url: 'https://palazzoducale.visitmuve.it/en/building-and-history/',
+    }),
+    'basilica-di-san-marco': anchor('Contarini basilica of San Marco', 'Basilica contariniana di San Marco', 'structure', {
+      text: {
+        en: 'The Contarini church, dedicated on 8 October 1094 and repaired after the fire of April 1106, keeps its low brick domes and bare walls. A doge was buried in its atrium in 1102, so the default reading draws its bare brick west narthex; the reading without it can be chosen below. A 16th-century annal says marble slabs were finished in 1159, but the Procuratoria and Dorigo date the marble skin after 1204, so the walls stay bare brick.',
+        it: 'La chiesa contariniana, dedicata l’8 ottobre 1094 e riparata dopo l’incendio dell’aprile 1106, conserva le basse cupole in laterizio e i muri a vista. Un doge fu sepolto nel suo atrio nel 1102, perciò la lettura predefinita disegna il nartece occidentale in laterizio a vista; la lettura senza nartece si può scegliere qui sotto. Un annale del XVI secolo dice compiute nel 1159 le lastre di marmo, ma la Procuratoria e Dorigo datano il rivestimento marmoreo dopo il 1204, perciò i muri restano in laterizio.',
+      },
+      source: 'Ongania · Annali del Magno and Cronaca Agostini, docs 817–818, p. 210',
+      sourceIt: 'Ongania · Annali del Magno e Cronaca Agostini, docc. 817–818, p. 210',
+      url: 'https://archive.org/details/gri_33125014620641/page/n249/mode/1up',
+    }),
+    'campanile-di-san-marco': {
+      ...anchor('Campanile of San Marco', 'Campanile di San Marco', 'structure', {
+        text: {
+          en: 'The campanile stands at its full height, a bare brick shaft about 60 m high with a flat top: the Procuratoria dates its raising to 1148–1156 under Doge Domenico Morosini, and a charter of January 1151 quits the brothers Pietro and Giovanni Basilio of San Giovanni Grisostomo for finishing it “a vigintiduobus pontibus in alto … usque ad capellam”. The bell chamber and the gilded spire followed in 1156–1172, so neither is drawn.',
+          it: 'Il campanile ha raggiunto la sua piena altezza, una canna in laterizio a vista di circa 60 m con la sommità piana: la Procuratoria ne data il rialzo al 1148–1156 sotto il doge Domenico Morosini, e una quietanza del gennaio 1151 libera i fratelli Pietro e Giovanni Basilio di San Giovanni Grisostomo per averlo compiuto “a vigintiduobus pontibus in alto … usque ad capellam”. La cella campanaria e la cuspide dorata seguirono nel 1156–1172, perciò nessuna delle due è disegnata.',
+        },
+        source: 'Ongania · The charter of January 1151, doc. 79, p. 9',
+        sourceIt: 'Ongania · La quietanza del gennaio 1151, doc. 79, p. 9',
+        url: 'https://archive.org/details/gri_33125014620641/page/n48/mode/1up',
+      }),
+      recordId: 'ducal-campanile',
+    },
+  },
   c1200: {
     'ponte-di-rialto': anchor('Rialto crossing on boats', 'Passaggio di Rialto su barche', 'structure', {
       ...medievalBridge,

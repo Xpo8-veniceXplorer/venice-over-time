@@ -18,7 +18,7 @@ const terrain = reference('Ammerman et al. 2017 · Northern Rivoalto islands in 
 
 const before900 = ['421', 'c540', 'c700', 'c840']
 const before1100 = [...before900, 'c1000']
-const before1200 = [...before1100, 'c1100', 'c1120']
+const before1200 = [...before1100, 'c1100', 'c1120', 'c1160']
 // The atlas terrain classifies the San Stae point in the Northern Rivoalto islands.
 const earlyMarsh = ['421', 'c540']
 const earlyDryGround = ['c700', 'c840']

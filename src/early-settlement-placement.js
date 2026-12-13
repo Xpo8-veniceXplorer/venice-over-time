@@ -305,7 +305,8 @@ export function bankSamples(land, water, spacing) {
  *   their setbacks. Without a period, rows beyond the list go on at the step between its first two; with one, the list repeats.
  * @typedef {{id: string, anchors: number[][], households: number, huts: number, elite: number, large: number,
  *   extentHa: number, extentMaxHa: number, radiusM: number, densityMaxPerHa: number, rows?: RowScheme, masonry?: number,
- *   discM?: number}} NucleusTarget The ground within `discM` of the anchors that a nucleus holds is reported as its disc ground.
+ *   discM?: number, perHa?: number, eliteShare?: number, masonryShare?: number}} NucleusTarget The ground within `discM`
+ * of the anchors that a nucleus holds is reported as its disc ground; with `perHa` the nucleus takes its households from it.
  * @typedef {{frontageM: number, setbacksM: number[], rowPenaltyM: number, gapM: number, siteMarginM: number, groundCheckM?: number,
  *   buildingsPerHousehold: number, maxReachM: number, maxDepthM: number, sampleM: number, landing: {widthM: number, reachM: number},
  *   types: Record<string, BuildingType>, houseWidthsM: number[], houseLengthsM: number[], eavesM: number[],
@@ -435,6 +436,15 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
   /** @type {Map<string, number>} */
   const extentRadius = new Map()
   for (const nucleus of nuclei) {
+    // A hamlet counted from its ground, such as a church hamlet new at c. 1160, takes its households from the free ground
+    // of its disc at its density, and its two-level and masonry houses from the edition's shares of them.
+    if (nucleus.perHa) {
+      const ha = extentWithin(nucleus, nucleus.discM)
+      nucleus.households = Math.round(ha * nucleus.perHa)
+      nucleus.elite = Math.round(nucleus.households * nucleus.eliteShare)
+      nucleus.masonry = Math.round(nucleus.households * nucleus.masonryShare)
+      nucleus.extentHa = Math.max(Math.round(ha * 10) / 10, 0.1)
+    }
     const own = slots.get(nucleus.id)
       .map((slot, order) => ({ ...slot, order, score: slot.distance + rules.rowPenaltyM * slot.row }))
       .sort((a, b) => a.tier - b.tier || a.score - b.score || a.order - b.order)

@@ -25,6 +25,8 @@ ARCHIPELAGO_C1100 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1
 # What c. 1120 changes in c. 1100: made ground round the churches new at c. 1120, and the salt pans of 1106 in Castello in
 # place of those of the Luprio margin (archipelago_c1000.py).
 ARCHIPELAGO_C1120 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1120.json").read_text(encoding="utf-8"))
+# What c. 1160 adds to c. 1120: made ground round the churches new at c. 1160 (archipelago_c1000.py).
+ARCHIPELAGO_C1160 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1160.json").read_text(encoding="utf-8"))
 
 MEDIEVAL_PACKET = json.loads(
     (Path(__file__).resolve().parents[1] / "early-medieval.json").read_text(encoding="utf-8")
@@ -98,13 +100,13 @@ CAMPANILE_GROUND = patch((12.33905, 45.43404), 0.045, 1, 0)
 #   0.25 ha round the courtyard about 20 m west of the palace, its long axis along the later canal. It holds no house.
 PRIULI_MANFRIN_BANK = patch((12.32445, 45.4439), 0.25, 1.5, 135)
 
-# The editions an elevation tuple gives values for, in its order. c. 1000, c. 1100 and c. 1120 have no place in the
+# The editions an elevation tuple gives values for, in its order. c. 1000, c. 1100, c. 1120 and c. 1160 have no place in the
 # tuples: they stand on the pre-900 terrain and take c. 840's value. A landform drawn only from c. 1000 gives a dict instead.
 TUPLE_EDITIONS = ("421", "c540", "c700", "c840", "c1200", "c1346", "1500")
-ON_C840 = ("c1000", "c1100", "c1120")
+ON_C840 = ("c1000", "c1100", "c1120", "c1160")
 # c. 1100 stands on the c. 1000 ground and c. 1120 on the c. 1100 ground: a landform drawn at c. 1000 keeps its height
 # and outline in the editions after it unless its dict gives one of them its own, or None to leave it out.
-INHERITS = {"c1100": "c1000", "c1120": "c1100"}
+INHERITS = {"c1100": "c1000", "c1120": "c1100", "c1160": "c1120"}
 
 
 def edition_entry(entries, era):
@@ -258,7 +260,8 @@ LAND_FORMS = [
     # and at c. 1120 those round the churches new at c. 1120.
     ("rivoalto-made-ground", "Made ground of the Rivoalto islands", "Terreni di riporto delle isole di Rivoalto",
      "island-map gelichi-2015 bortoletto-2000 bortoletto-2001 crouzet-pavan-1995", {"c1000": .45},
-     {"c1000": ARCHIPELAGO_C1000["made"], "c1100": ARCHIPELAGO_C1100["made"], "c1120": ARCHIPELAGO_C1120["made"]}),
+     {"c1000": ARCHIPELAGO_C1000["made"], "c1100": ARCHIPELAGO_C1100["made"], "c1120": ARCHIPELAGO_C1120["made"],
+      "c1160": ARCHIPELAGO_C1160["made"]}),
     ("rivoalto-lakes", "Lakes and ponds of the Rivoalto islands", "Laghi e stagni delle isole di Rivoalto",
      "island-map bortoletto-2001 crouzet-pavan-1995 bazzani", {"c1000": -1.35}, ARCHIPELAGO_C1000["lakes"]),
     ("san-gregorio-marsh", "San Gregorio marsh", "Palude di San Gregorio",
@@ -485,25 +488,26 @@ CASTELLO_EAST_SECTOR = [
 # Before 900 these channels follow a dated outline rather than a centre line and width.
 CHANNEL_OUTLINES = {"rivoalto-channel": ARCHIPELAGO["grandCanal"]}
 # At c. 1000 the banks have advanced by fill (archipelago_c1000.py).
-CHANNEL_OUTLINES_C1000 = {"rivoalto-channel": ARCHIPELAGO_C1000["grandCanal"]}  # and at c. 1100 and c. 1120
+CHANNEL_OUTLINES_C1000 = {"rivoalto-channel": ARCHIPELAGO_C1000["grandCanal"]}  # and at c. 1100, c. 1120 and c. 1160
 
 # Widths are full widths in metres. River paths reflect approximate entry
 # directions rather than surveyed historical courses. At c. 1000 the Piave Vecchia still enters the lagoon:
-# nothing dates its exit before the right-bank walls of 1215. The Brenta reaches it only after the cut of 1143.
+# nothing dates its exit before the right-bank walls of 1215. The Brenta reaches it only after the cut of 1143, so
+# c. 1160 draws its course to the Sant'Ilario delta as c. 1200 does.
 CHANNELS = [
-    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels med-dorigo med-paolino", "421 c540 c700 c840 c1000 c1100 c1120",
+    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels med-dorigo med-paolino", "421 c540 c700 c840 c1000 c1100 c1120 c1160",
      115, [(12.307,45.443),(12.318,45.439),(12.328,45.44),(12.33594,45.43805),
            (12.331,45.435),(12.334,45.433),(12.344,45.43),(12.359,45.429)]),
-    ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1000 c1100 c1120 c1200 c1346",
+    ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1000 c1100 c1120 c1160 c1200 c1346",
      215, [(12.347,45.450),(12.346,45.443),(12.350,45.436),(12.359,45.43),(12.376,45.44)]),
-    ("piave-vecchia", "Piave Vecchia inflow", "Immissione della Piave Vecchia", "rivers north2017", "c540 c700 c840 c1000 c1100 c1120",
+    ("piave-vecchia", "Piave Vecchia inflow", "Immissione della Piave Vecchia", "rivers north2017", "c540 c700 c840 c1000 c1100 c1120 c1160",
      370, [(12.508,45.56),(12.504,45.545),(12.494,45.534),(12.489,45.515),(12.474,45.509),(12.463,45.507),(12.454,45.502)]),
-    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1000 c1100 c1120 c1200 c1346 1500",
+    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1000 c1100 c1120 c1160 c1200 c1346 1500",
      290, [(12.424,45.545),(12.418,45.531),(12.417,45.520),(12.423,45.512),(12.429,45.503),(12.436,45.491)]),
-    ("brenta-sant-ilario", "Brenta at Sant’Ilario and Fusina", "Brenta presso Sant’Ilario e Fusina", "works rivers", "c1200",
+    ("brenta-sant-ilario", "Brenta at Sant’Ilario and Fusina", "Brenta presso Sant’Ilario e Fusina", "works rivers", "c1160 c1200",
      420, [(12.24,45.435),(12.248,45.426),(12.254,45.417),(12.266,45.413),(12.28,45.418),(12.297,45.419)]),
     ("brenta-southern", "Redirected Brenta inflow", "Immissione del Brenta deviato", "works rivers", "c1346",
      400, [(12.24,45.434),(12.249,45.422),(12.25,45.409),(12.247,45.394),(12.253,45.38),(12.265,45.37)]),
-    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1000 c1100 c1120 c1200 c1346 1500",
+    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1000 c1100 c1120 c1160 c1200 c1346 1500",
      190, [(12.445,45.492),(12.44,45.487),(12.435,45.484),(12.424,45.482),(12.414,45.474)]),
 ]

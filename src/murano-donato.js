@@ -9,7 +9,7 @@ export const donatoBearing = 89.7
 export const naveWidth = 23
 export const naveLength = 37
 export const donatoBrickColour = '#a28761'
-export const donatoEras = ['c1200', 'c1346']
+export const donatoEras = ['c1160', 'c1200', 'c1346']
 
 export const donato1200Note = bi(
   'The Romanesque apse has seven lower blind niches and an open upper gallery. Position and date (C) carry the surviving apse back: the outline is registered on the standing church, and Dorigo assigns the apse arcading to the Romanesque rebuilding. Ruskin recorded yellow and red brick, marble shafts and the pattern of the lower inlaid band before the nineteenth-century works. The model simplifies the trim and uses approximate colours and heights. The nave and roof provide schematic context. The window arrangement, the original finish of the upper band, the medieval railing and the roof covering remain uncertain.',

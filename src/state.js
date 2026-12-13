@@ -28,7 +28,7 @@ export const alternativeReading = (eraId, state) => eraId === 'c540' ? state.hou
   : eraId === 'c1120' ? Object.entries(c1120Readings).filter(([key]) => state[key]).map(([, { site }]) => site).join(',')
     : state.arcades ?? ''
 // The conjectural houses of c. 700, c. 840, c. 1000, c. 1100 and c. 1120 are drawn unless a link switches them off.
-export const settlementEditions = ['c700', 'c840', 'c1000', 'c1100', 'c1120']
+export const settlementEditions = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
 export const hiddenSettlement = 'hidden'
 // The people at work are drawn in every 3D scene unless a link switches them off.
 export const hiddenPeople = 'hidden'
@@ -49,14 +49,14 @@ export const defaultSurveySplit = 52
 // crossing sits on the lower third with the bend towards the Fondaco beyond it.
 const lagoonOpening = { center: [12.33593, 45.43804], zoom: 14.6, pitch: 45, bearing: 45 }
 const cityOpening = { center: [12.3363, 45.43831], zoom: 17.75, pitch: 60, bearing: 45 }
-const lagoonOpeningEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120']
+const lagoonOpeningEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
 
 export function openingCamera(eraId) {
   const camera = lagoonOpeningEditions.includes(eraId) ? lagoonOpening : cityOpening
   return { ...camera, center: [...camera.center] }
 }
 export const lidoMainlandArea = 'lido-mainland-edge'
-export const lidoMainlandAreaEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120']
+export const lidoMainlandAreaEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
 export const lidoMainlandOverview = { center:[12.380, 45.410], zoom:12.35, pitch:0, bearing:0 }
 
 export const northernLagoonFrame = 'northern-lagoon'

@@ -41,6 +41,11 @@ c. 1100 and also the tidal flats inside the later town (laterTown), since nine o
 where the 1106 notices put houses beside them; they keep off the same ground and the 2002 survey's channels, and they
 fill nothing at Murano or San Servolo. The Luprio salt pans are gone, and one complex of 1106 lies between the rio
 dell'Arsenal and the canal of San Pietro. The c. 1000 and c. 1100 files are not changed.
+
+c. 1160 (builtGround.c1160 in research/data/early-1160.json) keeps the c. 1120 ground and writes
+rivoalto-archipelago-c1160.json: a disc round each of the 58 churches the packet selects, centred on the packet's
+locator. The 48 discs of c. 1120 add nothing new; the 10 new discs fill as the discs new at c. 1120 do, keeping off the
+same ground and the Castello salt pans of 1106. The c. 1000, c. 1100 and c. 1120 files are not changed.
 """
 
 import json
@@ -59,8 +64,10 @@ from archipelago import (
 OUTPUT = Path(__file__).with_name("rivoalto-archipelago-c1000.json")
 OUTPUT_C1100 = Path(__file__).with_name("rivoalto-archipelago-c1100.json")
 OUTPUT_C1120 = Path(__file__).with_name("rivoalto-archipelago-c1120.json")
+OUTPUT_C1160 = Path(__file__).with_name("rivoalto-archipelago-c1160.json")
 PACKET = DATA / "early-1000-1100.json"
 PACKET_C1120 = DATA / "early-1120.json"
+PACKET_C1160 = DATA / "early-1160.json"
 EDGES = DATA / "period-city" / "medieval-edges.json"
 # The churches the packet locates only by the 1808 parcel of the demolished church: the parcel's centroid in the EPFL
 # land register (commit 15dafe2), San Severo's way/4147 (parcel 3786) and San Boldo's way/16907 (parcel 10740).
@@ -289,6 +296,7 @@ def main():
     }, separators=(",", ":")) + "\n")
     made_c1100 = main_c1100(made, islands, firm, lakes, canal, gregorio)
     main_c1120(made_c1100, islands, firm, lakes, canal, gregorio, survey, c840["channels"])
+    main_c1160(islands, firm, lakes, canal, gregorio, survey, c840["channels"])
 
 
 def church_discs():
@@ -380,6 +388,51 @@ def main_c1120(made_c1100, islands, firm, lakes, canal, gregorio, survey, channe
         "churchDiscs": multipolygon(added),
         "made": multipolygon(made),
         "saltPans": {group: multipolygon(pans) for group, pans in salt.items()},
+    }, separators=(",", ":")) + "\n")
+
+
+def church_discs_c1160():
+    """The packet's c. 1160 church discs by selectedIds: (church, [lon, lat], radius in metres, where the centre comes
+    from, whether the disc is new at c. 1160)."""
+    packet = json.loads(PACKET_C1160.read_text(encoding="utf-8"))
+    rule = next(part for part in packet["builtGround"]["c1160"]["parts"] if part["id"] == "church-discs")
+    rows = {parish["id"]: parish for parish in packet["parishes"]}
+    return [(church, rows[church]["locator"]["coordinate"], rule["radiusM"], rows[church]["locator"]["method"],
+             church in rule["newAtC1160"]) for church in rule["selectedIds"]]
+
+
+def main_c1160(islands, firm, lakes, canal, gregorio, survey, channels):
+    """c. 1160: the ground of c. 1120, as rivoalto-archipelago-c1120.json holds it, and the 10 new church discs, which
+    fill as the discs new at c. 1120 do, clear of the Castello salt pans of 1106."""
+    c1120 = json.loads(OUTPUT_C1120.read_text(encoding="utf-8"))
+    made_c1120 = metres(shape(c1120["made"]))
+    pans = unary_union([metres(shape(geometry)) for geometry in c1120["saltPans"].values()])
+    discs = church_discs_c1160()
+    absent = unary_union([point(lonlat).buffer(radius, quad_segs=16) for name, lonlat, radius in NEVER if name in ABSENT_AT_BOTH])
+    new = unary_union([point(lonlat).buffer(radius, quad_segs=16) for _, lonlat, radius, _, fresh in discs if fresh])
+    luprio = unary_union([rectangle(*entry[1:]) for entry in SALT_PANS["rivoalto"] if entry[0] in REMOVED_C1120])
+    ground = unary_union([islands, later_town()])
+    fill = new.intersection(ground).difference(firm).difference(lakes).difference(canal).difference(gregorio)
+    fill = fill.difference(survey).difference(channels).difference(luprio).difference(absent).difference(pans)
+    # A new piece can wrap round the c. 1120 ground and keep a hole that touches its shell; closing the pieces by a
+    # centimetre lets them round to the output's micro-degrees.
+    added = unary_union([part for part in parts(fill.difference(made_c1120)) if part.area >= 1])
+    added = added.buffer(0.01, quad_segs=1).buffer(-0.01, quad_segs=1)
+    made = unary_union([made_c1120, added])
+    OUTPUT_C1160.write_text(json.dumps({
+        "method": {
+            "inputs": ["research/data/early-lagoon/rivoalto-archipelago-c1120.json (the ground of c. 1120, drawn again in memory)",
+                       "research/data/early-1160.json (builtGround.c1160: the selected church discs, the new discs and their "
+                       "locators)",
+                       "research/data/early-lagoon/rivoalto-archipelago.json laterTown (the later town, where the new discs "
+                       "also fill the tidal flats)",
+                       "research/data/early-lagoon/bathymetry-2002.json channels (kept out of the new discs)"],
+            "discs": [[church, list(centre), radius, where, fresh] for church, centre, radius, where, fresh in discs],
+            "absentAtBoth": ABSENT_AT_BOTH,
+        },
+        "neverAt1160": [[name, list(lonlat), radius] for name, lonlat, radius in NEVER if name in ABSENT_AT_BOTH],
+        "churchDiscs": multipolygon(added),
+        "made": multipolygon(made),
     }, separators=(",", ":")) + "\n")
 
 
