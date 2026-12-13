@@ -79,8 +79,12 @@ export const sanNicoloPacket = {
   sources: {
     'san-nicolo-survey': sanNicoloSurvey,
     'san-nicolo-history': {
-      title: 'Bernardello and Merlo, Nuovi metodi per l’analisi storica (2021), pp. 69–72',
+      title: 'Bernardello and Merlo, Nuovi metodi per l’analisi storica (2021), pp. 69–75',
       url: 'https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf',
+      note: {
+        en: 'South of the basilica’s apses stood the monastery’s east wing, probably housing the kitchens and refectory. Its medieval dimensions are uncertain, so the model omits it. The refectory extension began only in 1496.',
+        it: 'A sud delle absidi sorgeva l’ala orientale del monastero, probabile sede delle cucine e del refettorio. Le dimensioni medievali sono incerte, perciò il modello omette l’ala. L’ampliamento del refettorio iniziò solo nel 1496.',
+      },
       rights: 'Citation only. Text and images retain their original rights.',
     },
     'san-nicolo-registration': {

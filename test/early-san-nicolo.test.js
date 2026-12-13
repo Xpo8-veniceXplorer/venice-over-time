@@ -50,6 +50,14 @@ test('San Nicolò is a selectable basilica on its own ground in both medieval sc
   }
 })
 
+test('the c. 1120 card locates the probable kitchens and distinguishes the later extension', () => {
+  for (const [locale, location] of [['en', /South of the basilica.*east wing.*probably.*kitchens/], ['it', /A sud delle absidi.*ala orientale.*probabile.*cucine/]]) {
+    const card = earlyFeatureCard(sanNicoloId, 'c1120', undefined, locale)
+    assert.match(card, location)
+    assert.ok(card.includes('1496') && card.includes('Bernardello'))
+  }
+})
+
 test('the San Nicolò model matches the surviving arcade line and has three separate east apses', () => {
   for (const era of ['c1200', 'c1346']) {
     const { features } = earlySiteFeatures(era)
