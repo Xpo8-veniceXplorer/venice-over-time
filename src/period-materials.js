@@ -149,10 +149,13 @@ const donatoApse1160 = {
     it: 'I fusti e gli intarsi marmorei dell’abside conservata sono riportati alla chiesa del 1141. Il modello ne semplifica tinte e intagli.',
   } },
   roof: { value: 'roman-flanged-roof-tile', grade: 'C', sourceIds: ['murano-donato-ruskin', 'altinum-late-church'], note: {
-    en: 'The atlas dates the lagoon’s curved tiles from 1197, so the low roofs of 1141 are drawn in reused Roman flanged tiles, as at Torcello and San Nicolò at c. 1120.',
-    it: 'L’atlante data i coppi della laguna dal 1197, perciò i bassi tetti del 1141 sono resi con tegole romane ad alette di reimpiego, come a Torcello e a San Nicolò intorno al 1120.',
+    en: 'The atlas dates the lagoon’s curved tiles from 1197, so the low roofs of 1141, the apse cone, the nave gable and the aisle lean-tos, are drawn in reused Roman flanged tiles, as at Torcello and San Nicolò at c. 1120.',
+    it: 'L’atlante data i coppi della laguna dal 1197, perciò i bassi tetti del 1141, il cono dell’abside, il tetto a due falde della navata e gli spioventi delle navatelle, sono resi con tegole romane ad alette di reimpiego, come a Torcello e a San Nicolò intorno al 1120.',
   } },
-  facade: { value: 'none', grade: 'C', sourceIds: ['murano-donato-ruskin'] },
+  facade: { value: 'none', grade: 'C', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'Ruskin measured the apse and its arcades, which the model draws; the nave and aisles behind it are plain masses, since no record gives their doors and windows in 1141.',
+    it: 'Ruskin misurò l’abside e le sue arcate, che il modello disegna; navata e navatelle alle sue spalle sono masse lisce, perché nessuna fonte ne dà porte e finestre nel 1141.',
+  } },
 }
 
 /** @type {Partial<Appearance>} */

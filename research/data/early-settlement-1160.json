@@ -41,8 +41,8 @@
         "fromNuclei": true,
         "grade": "D",
         "reason": {
-          "en": "No population is known for c. 1160. The working value is the sum of the Rialto nuclei: every nucleus and hamlet of c. 1120 with its households, and the hamlets of the churches new at c. 1160 at 14 households per ha on the disc ground no older nucleus or hamlet holds; the range is the sum of their ranges. It follows from the ground, not from a record.",
-          "it": "Non si conosce alcuna popolazione per il 1160 circa. Il valore di lavoro è la somma dei nuclei di Rialto: ogni nucleo e abitato del 1120 circa con i suoi nuclei familiari, e gli abitati delle chiese nuove intorno al 1160 a 14 nuclei per ha sul terreno del disco che nessun nucleo o abitato più antico occupa; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
+          "en": "No population is known for c. 1160. The working value is the sum of the Rialto nuclei: every nucleus and hamlet of c. 1120 with its households, and the hamlets of the churches new at c. 1160 at 14 households per ha on the land of their discs that no c. 1120 disc covers; the range is the sum of their ranges. It follows from the ground, not from a record.",
+          "it": "Non si conosce alcuna popolazione per il 1160 circa. Il valore di lavoro è la somma dei nuclei di Rialto: ogni nucleo e abitato del 1120 circa con i suoi nuclei familiari, e gli abitati delle chiese nuove intorno al 1160 a 14 nuclei per ha sul terreno dei loro dischi che nessun disco del 1120 circa copre; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
         },
         "sourceIds": [
           "early-1160",
@@ -82,16 +82,444 @@
         ],
         "atBank": true
       },
+      "neverZones": [
+        {
+          "id": "priuli-manfrin",
+          "label": {
+            "en": "The Cannaregio canal bank at Palazzo Priuli Manfrin",
+            "it": "La riva del canale di Cannaregio a Palazzo Priuli Manfrin"
+          },
+          "polygon": [
+            [
+              12.325469,
+              45.4439
+            ],
+            [
+              12.3254624,
+              45.4439704
+            ],
+            [
+              12.3254428,
+              45.4440397
+            ],
+            [
+              12.3254105,
+              45.4441065
+            ],
+            [
+              12.325366,
+              45.4441698
+            ],
+            [
+              12.3253101,
+              45.4442285
+            ],
+            [
+              12.3252438,
+              45.4442815
+            ],
+            [
+              12.3251681,
+              45.4443281
+            ],
+            [
+              12.3250845,
+              45.4443673
+            ],
+            [
+              12.3249943,
+              45.4443985
+            ],
+            [
+              12.324899,
+              45.4444212
+            ],
+            [
+              12.3248004,
+              45.444435
+            ],
+            [
+              12.3247,
+              45.4444396
+            ],
+            [
+              12.3245996,
+              45.444435
+            ],
+            [
+              12.324501,
+              45.4444212
+            ],
+            [
+              12.3244057,
+              45.4443985
+            ],
+            [
+              12.3243155,
+              45.4443673
+            ],
+            [
+              12.3242319,
+              45.4443281
+            ],
+            [
+              12.3241562,
+              45.4442815
+            ],
+            [
+              12.3240899,
+              45.4442285
+            ],
+            [
+              12.324034,
+              45.4441698
+            ],
+            [
+              12.3239895,
+              45.4441065
+            ],
+            [
+              12.3239572,
+              45.4440397
+            ],
+            [
+              12.3239376,
+              45.4439704
+            ],
+            [
+              12.323931,
+              45.4439
+            ],
+            [
+              12.3239376,
+              45.4438296
+            ],
+            [
+              12.3239572,
+              45.4437603
+            ],
+            [
+              12.3239895,
+              45.4436935
+            ],
+            [
+              12.324034,
+              45.4436302
+            ],
+            [
+              12.3240899,
+              45.4435715
+            ],
+            [
+              12.3241562,
+              45.4435185
+            ],
+            [
+              12.3242319,
+              45.4434719
+            ],
+            [
+              12.3243155,
+              45.4434327
+            ],
+            [
+              12.3244057,
+              45.4434015
+            ],
+            [
+              12.324501,
+              45.4433788
+            ],
+            [
+              12.3245996,
+              45.443365
+            ],
+            [
+              12.3247,
+              45.4433604
+            ],
+            [
+              12.3248004,
+              45.443365
+            ],
+            [
+              12.324899,
+              45.4433788
+            ],
+            [
+              12.3249943,
+              45.4434015
+            ],
+            [
+              12.3250845,
+              45.4434327
+            ],
+            [
+              12.3251681,
+              45.4434719
+            ],
+            [
+              12.3252438,
+              45.4435185
+            ],
+            [
+              12.3253101,
+              45.4435715
+            ],
+            [
+              12.325366,
+              45.4436302
+            ],
+            [
+              12.3254105,
+              45.4436935
+            ],
+            [
+              12.3254428,
+              45.4437603
+            ],
+            [
+              12.3254624,
+              45.4438296
+            ],
+            [
+              12.325469,
+              45.4439
+            ]
+          ],
+          "grade": {
+            "presence": "A",
+            "outline": "D"
+          },
+          "reason": {
+            "en": "The excavated plot is pens and gardens at c. 1000, not houses: a reed surface of 893–1155 and a stake pen of 892–1152. The c. 1000 terrain draws a small bank there, which holds the gardens and pen of the bank yards and no house.",
+            "it": "Il lotto scavato è fatto di recinti e orti intorno al 1000, non di case: un piano di canne dell’893–1155 e un recinto di pali dell’892–1152. Il terreno del 1000 circa vi disegna una piccola riva, che accoglie gli orti e il recinto dei lotti senza case e nessuna casa."
+          },
+          "sourceIds": [
+            "pre1000-rialto-archaeology",
+            "rossi-2023"
+          ]
+        },
+        {
+          "id": "rialto-forum",
+          "label": {
+            "en": "The forum of 942–959",
+            "it": "Il foro del 942–959"
+          },
+          "polygon": [
+            [
+              12.337438,
+              45.4387952
+            ],
+            [
+              12.337438,
+              45.4392448
+            ],
+            [
+              12.3369254,
+              45.4392448
+            ],
+            [
+              12.3369254,
+              45.4387952
+            ],
+            [
+              12.337438,
+              45.4387952
+            ]
+          ],
+          "grade": {
+            "presence": "B",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "dorigo-1995",
+            "john-deacon"
+          ],
+          "reason": {
+            "en": "The forum stays open ground: no conjectural house stands on the 40 × 50 m drawn for it at c. 1000. Its extent is unknown, so at c. 1100 it is a locator and this zone, not a drawn ground, keeps the houses off (outline D).",
+            "it": "Il foro resta terreno aperto: nessuna casa congetturale sorge sui 40 × 50 m disegnati per esso intorno al 1000. La sua estensione è ignota, perciò intorno al 1100 è un indicatore e questa zona, non un terreno disegnato, tiene lontane le case (perimetro D)."
+          }
+        },
+        {
+          "id": "san-silvestro-vineyard",
+          "label": {
+            "en": "The San Silvestro vineyard",
+            "it": "La vigna di San Silvestro"
+          },
+          "polygon": [
+            [
+              12.3338354,
+              45.4379056
+            ],
+            [
+              12.334419,
+              45.4380914
+            ],
+            [
+              12.3346308,
+              45.4377638
+            ],
+            [
+              12.3340472,
+              45.437578
+            ],
+            [
+              12.3338354,
+              45.4379056
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "agazzi-2023",
+            "early-1000-1100"
+          ],
+          "reason": {
+            "en": "The vineyard, parcelled but unbuilt in 1098, stays open: no conjectural house stands on the 50 × 40 m nearest the church. Its place and size are unknown, so it is a locator and this zone keeps the houses off (outline D).",
+            "it": "La vigna, lottizzata ma non edificata nel 1098, resta aperta: nessuna casa congetturale sorge sui 50 × 40 m più vicini alla chiesa. Posizione e misura sono ignote, perciò è un indicatore e questa zona tiene lontane le case (perimetro D)."
+          }
+        },
+        {
+          "id": "san-giovanni-grisostomo-gap",
+          "label": {
+            "en": "Open ground east of the Rialto forum",
+            "it": "Terreno aperto a est del foro di Rialto"
+          },
+          "polygon": [
+            [
+              12.337438,
+              45.43835
+            ],
+            [
+              12.337438,
+              45.4401
+            ],
+            [
+              12.33768,
+              45.4401
+            ],
+            [
+              12.33768,
+              45.43835
+            ],
+            [
+              12.337438,
+              45.43835
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "early-1160",
+            "dorigo-1995"
+          ],
+          "reason": {
+            "en": "No continuous strip joins Rialto to San Marco: the Merceria became continuous only in the 13th century (Dorigo), so no chain of buildings each within 25 m of the next may join the civitas to Rialto (early-1160.md, Open ground). Where the houses of c. 1160 would close the gap, this zone keeps them off; its place follows the gap the houses of c. 1120 leave, and its outline is the model’s, not a record’s (outline D).",
+            "it": "Nessuna fascia continua unisce Rialto a San Marco: la Merceria divenne continua solo nel XIII secolo (Dorigo), quindi nessuna catena di edifici, ciascuno entro 25 m dal successivo, può unire la civitas a Rialto (early-1160.md, Terreno aperto). Dove le case del 1160 circa chiuderebbero il varco, questa zona le tiene lontane; la sua posizione segue il varco lasciato dalle case del 1120 circa, e il suo perimetro è del modello, non di una fonte (perimetro D)."
+          }
+        },
+        {
+          "id": "san-lio-gap",
+          "label": {
+            "en": "Open ground at San Lio",
+            "it": "Terreno aperto a San Lio"
+          },
+          "polygon": [
+            [
+              12.33852,
+              45.43735
+            ],
+            [
+              12.33852,
+              45.43752
+            ],
+            [
+              12.3389,
+              45.43752
+            ],
+            [
+              12.3389,
+              45.43735
+            ],
+            [
+              12.33852,
+              45.43735
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "early-1160",
+            "dorigo-1995"
+          ],
+          "reason": {
+            "en": "No continuous strip joins Rialto to San Marco: the Merceria became continuous only in the 13th century (Dorigo), so no chain of buildings each within 25 m of the next may join the civitas to Rialto (early-1160.md, Open ground). Where the houses of c. 1160 would close the gap, this zone keeps them off; its place follows the gap the houses of c. 1120 leave, and its outline is the model’s, not a record’s (outline D).",
+            "it": "Nessuna fascia continua unisce Rialto a San Marco: la Merceria divenne continua solo nel XIII secolo (Dorigo), quindi nessuna catena di edifici, ciascuno entro 25 m dal successivo, può unire la civitas a Rialto (early-1160.md, Terreno aperto). Dove le case del 1160 circa chiuderebbero il varco, questa zona le tiene lontane; la sua posizione segue il varco lasciato dalle case del 1120 circa, e il suo perimetro è del modello, non di una fonte (perimetro D)."
+          }
+        }
+      ],
+      "firmGround": {
+        "grade": "D",
+        "reason": {
+          "en": "The terrain of c. 1160 leaves slivers of marsh and flat, a few centimetres to a metre wide, between land cells, which the test at points a metre apart can miss. Every house and shed of c. 1160 also keeps its footprint off any cell edge with marsh or flat 2 cm to one side, so each stands wholly on firm ground at the working level.",
+          "it": "Il terreno del 1160 circa lascia sottili strisce di barena e di velma, larghe da pochi centimetri a un metro, fra le celle di terra, che la verifica in punti distanti un metro può non cogliere. Ogni casa e tettoia del 1160 circa tiene inoltre la sua impronta lontana da ogni bordo di cella con barena o velma a 2 cm da un lato, così che ciascuna sorga interamente su terreno solido al livello medio."
+        }
+      },
       "olderDiscs": {
         "file": "research/data/early-lagoon/rivoalto-archipelago-c1160.json",
         "reason": {
-          "en": "A hamlet new at c. 1160 takes the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, as the packet founds a new hamlet where a new disc meets no c. 1120 disc, and an extension disc adds the land beyond the disc it extends.",
-          "it": "Un abitato nuovo intorno al 1160 prende il terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, come il pacchetto fonda un nuovo abitato dove un nuovo disco non incontra alcun disco del 1120 circa, e un disco di estensione aggiunge il terreno oltre il disco che estende."
+          "en": "A hamlet new at c. 1160 takes the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, as the packet founds a new hamlet where a new disc meets no c. 1120 disc, and an extension disc adds the land beyond the disc it extends. Only those discs are left out: the ground the older nuclei hold beyond them, out to their extent, is not, so a new hamlet’s houses may stand inside an older nucleus’s extent, as all of San Daniele’s stand inside Olivolo’s.",
+          "it": "Un abitato nuovo intorno al 1160 prende il terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, come il pacchetto fonda un nuovo abitato dove un nuovo disco non incontra alcun disco del 1120 circa, e un disco di estensione aggiunge il terreno oltre il disco che estende. Sono esclusi solo quei dischi: il terreno che i nuclei più antichi occupano oltre di essi, fino alla loro estensione, non lo è, perciò le case di un abitato nuovo possono sorgere entro l’estensione di un nucleo più antico, come tutte quelle di San Daniele sorgono entro quella di Olivolo."
         }
       }
     }
   },
-  "nuclei": {},
+  "nuclei": {
+    "san-maurizio": {
+      "c1160": {
+        "state": "present",
+        "text": {
+          "en": "Houses round San Maurizio, whose church burned with the houses beside it in 1106.",
+          "it": "Case attorno a San Maurizio, la cui chiesa bruciò con le case vicine nel 1106."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 1,
+          "range": [
+            1,
+            2
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The model assigns 14 households per hectare to 0.08 ha of available ground within 80 m of the church. This gives one household, with a range of 1–2 at 8–20 per hectare. At c. 1160 it keeps that one household, as every hamlet of c. 1120 keeps its own. The nuclei placed before it lay out afresh, so its house stands further from the church and the drawn extent is 0.25 ha: 4 households per ha, below the packet’s 8–20.",
+            "it": "Il modello assegna 14 nuclei familiari per ettaro agli 0,08 ha disponibili entro 80 m dalla chiesa. Ne risulta un nucleo, con un intervallo di 1–2 alla densità di 8–20 per ettaro. Intorno al 1160 conserva quel nucleo, come ogni abitato del 1120 circa conserva i propri. I nuclei collocati prima di esso si dispongono di nuovo, perciò la sua casa sorge più lontano dalla chiesa e l’estensione disegnata è di 0,25 ha: 4 nuclei per ha, sotto gli 8–20 del pacchetto."
+          },
+          "sourceIds": [
+            "early-1120",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 0.08,
+          "range": [
+            0.06,
+            8
+          ],
+          "grade": "D"
+        },
+        "yields": {
+          "discM": 80
+        }
+      }
+    }
+  },
   "newNuclei": [
     {
       "id": "san-daniele",
@@ -112,8 +540,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1160, at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1160, alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "A church hamlet new at c. 1160, at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1160, alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",
@@ -193,8 +621,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "A church hamlet new at c. 1160, at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Un abitato attorno a una chiesa nuovo intorno al 1160, alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "A church hamlet new at c. 1160, at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1160, alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",
@@ -274,8 +702,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The disc of San Stae extends the hamlet of Santa Maria Mater Domini: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Il disco di San Stae estende l’abitato di Santa Maria Mater Domini: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "The disc of San Stae extends the hamlet of Santa Maria Mater Domini: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Stae estende l’abitato di Santa Maria Mater Domini: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",
@@ -355,8 +783,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The disc of San Giovanni Grisostomo extends the hamlet of Santi Apostoli: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Il disco di San Giovanni Grisostomo estende l’abitato di Santi Apostoli: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "The disc of San Giovanni Grisostomo extends the hamlet of Santi Apostoli: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Giovanni Grisostomo estende l’abitato di Santi Apostoli: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",
@@ -436,8 +864,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The disc of San Matteo extends the hamlet of San Giovanni Elemosinario: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Il disco di San Matteo estende l’abitato di San Giovanni Elemosinario: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "The disc of San Matteo extends the hamlet of San Giovanni Elemosinario: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Matteo estende l’abitato di San Giovanni Elemosinario: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",
@@ -517,8 +945,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The disc of San Luca extends the hamlet of San Paternian: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Il disco di San Luca estende l’abitato di San Paternian: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "The disc of San Luca extends the hamlet of San Paternian: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Luca estende l’abitato di San Paternian: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",
@@ -598,8 +1026,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The disc of Santa Maria in Broglio extends the hamlet of San Moisè: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Il disco di Santa Maria in Broglio estende l’abitato di San Moisè: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "The disc of Santa Maria in Broglio extends the hamlet of San Moisè: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di Santa Maria in Broglio estende l’abitato di San Moisè: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",
@@ -679,8 +1107,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The disc of Santi Filippo e Giacomo extends the hamlet of San Teodoro: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Il disco di Santi Filippo e Giacomo estende l’abitato di San Teodoro: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "The disc of Santi Filippo e Giacomo extends the hamlet of San Teodoro: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di Santi Filippo e Giacomo estende l’abitato di San Teodoro: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",
@@ -760,8 +1188,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The disc of San Martino di Murano extends the hamlet of Santa Maria di Murano: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that no older nucleus or hamlet holds, which the generator measures (disc_ground_ha).",
-              "it": "Il disco di San Martino di Murano estende l’abitato di Santa Maria di Murano: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessun nucleo o abitato più antico occupa, che il generatore misura (disc_ground_ha)."
+              "en": "The disc of San Martino di Murano extends the hamlet of Santa Maria di Murano: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Martino di Murano estende l’abitato di Santa Maria di Murano: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
             },
             "sourceIds": [
               "early-1160",

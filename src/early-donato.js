@@ -1,6 +1,7 @@
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, Vector2 } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { donatoAnchor, donatoBearing, donatoBrickColour, donatoId, donatoPlinth, naveLength, naveWidth } from './murano-donato.js'
+import appearance from '../research/data/period-appearance.json' with { type: 'json' }
 
 export const donatoFinishes = {
   'donato-brick': donatoBrickColour,
@@ -8,6 +9,8 @@ export const donatoFinishes = {
   'donato-red-brick': '#904e3c',
   'donato-marble': '#dacbb4',
   'donato-roof': '#857267',
+  // c. 1160 roofs the church of 1141 in reused Roman flanged tiles (period-materials.js).
+  'donato-flanged-roof': appearance.materials['roman-flanged-roof-tile'].baseColor,
 }
 const brick = 'donato-brick'
 const redBrick = 'donato-red-brick'
@@ -75,7 +78,7 @@ function apseBay(model, start, end, index) {
   }
 }
 
-function buildDonato(overview, nave) {
+function buildDonato(overview, nave, roof) {
   const model = new LandmarkGeometry(overview)
   // Ruskin's plan identifies a nave and aisles. Their exterior elevations are
   // schematic masses behind the documented eastern termination.
@@ -85,12 +88,12 @@ function buildDonato(overview, nave) {
   model.gable(0, centre, 11.1, 11, naveLength, 3, roof)
   model.profile([[-11.5, 6.6], [-5.5, 6.6], [-5.5, 8.25]], centre, naveLength, roof)
   model.profile([[5.5, 6.6], [11.5, 6.6], [5.5, 8.25]], centre, naveLength, roof)
-  donatoApse(model)
+  donatoApse(model, roof)
   return model.finish('Santi Maria e Donato', donatoFinishes)
 }
 
 /** The apse Ruskin measured, on its plinth at the canal end. The later editions draw it too (murano-donato-editions.js). */
-export function donatoApse(model) {
+export function donatoApse(model, roofTone = roof) {
   const inset = (ratio, setback) => donatoPlinth.map(([x, y]) => [x * ratio, y * ratio - setback])
   apseSolid(model, donatoPlinth, 0, 0.27)
   apseSolid(model, inset(0.96, 0.48), 0, galleryFloor)
@@ -103,7 +106,7 @@ export function donatoApse(model) {
   const cover = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(triangles, 3))
   cover.setAttribute('uv', new Float32BufferAttribute(new Float32Array(triangles.length / 3 * 2), 2))
   cover.computeVertexNormals()
-  model.add(cover, roof)
+  model.add(cover, roofTone)
 }
 
 /** @param {ReturnType<typeof import('./early-sites.js').earlySiteFeatures>['features']} features */
@@ -111,6 +114,7 @@ export function earlyDonatoLandmarks(eraId, features) {
   if (!features.some(({ properties }) => properties.id === donatoId)) return []
   return [{
     id: donatoId, coordinate: donatoAnchor, bearing: donatoBearing, pickable: true, checkExtrusions: true,
-    build: overview => buildDonato(overview, ['c1160', 'c1200'].includes(eraId) ? 'donato-nave' : brick),
+    build: overview => buildDonato(overview, ['c1160', 'c1200'].includes(eraId) ? 'donato-nave' : brick,
+      eraId === 'c1160' ? 'donato-flanged-roof' : roof),
   }]
 }

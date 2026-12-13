@@ -373,7 +373,14 @@ const terrain1160Notes = {
     en: 'In 1143 Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta, with a second branch south of Fusina (Bondesan and Furlanetto, §13; date C). The inflow follows the course the c. 1200 edition draws; its reach, width and banks are schematic (D).',
     it: 'Nel 1143 Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario, con un secondo ramo a sud di Fusina (Bondesan e Furlanetto, §13; data C). L’immissione segue il corso che disegna l’edizione del 1200 circa; tracciato, larghezza e sponde sono schematici (D).',
   },
+  'san-marco-campanile-ground': {
+    en: 'The small square in front of San Marco, round the campanile raised to its full height in 1148–1156. Lorenzoni has it close “all’incirca subito ad occidente del campanile”, and di Lenardo et al. (§3.1) have the Rio Batario cross it about 60 m from the basilica, so the model draws about 0.38 ha from the church front to the bank of the rio, round the tower’s base of 912, 12 m square (Procuratoria) (position and footprint C). It lies level with the ducal ground, at 0.9 m in the model: the basilica of 1094 and the tower’s foundations of 912 stand on that ground, and the square between them is taken at their level (height C). It is trodden earth: no source dates paving in the square before Ziani’s works of 1172–1178 (appearance C). Its exact banks and level are unknown.',
+    it: 'La piccola piazza davanti a San Marco, attorno al campanile portato alla piena altezza nel 1148–1156. Per Lorenzoni essa “si chiudeva all’incirca subito ad occidente del campanile”, e per di Lenardo et al. (§3.1) il rio Batario la attraversava a circa 60 m dalla basilica, perciò il modello disegna circa 0,38 ha dalla fronte della chiesa alla riva del rio, attorno al basamento della torre del 912, di 12 m di lato (Procuratoria) (posizione e impronta C). Sta alla quota del terreno ducale, 0,9 m nel modello: la basilica del 1094 e le fondazioni della torre del 912 poggiano su quel terreno, e la piazza fra di esse è presa alla loro quota (altezza C). È terra battuta: nessuna fonte data una pavimentazione della piazza prima dei lavori di Ziani del 1172–1178 (aspetto C). Rive e quota esatte restano ignote.',
+  },
 }
+// What c. 1160 grades and cites of its own (review R2): the square round the campanile, from the records its note gives.
+const terrain1160Grades = { 'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' } }
+const terrain1160Sources = { 'san-marco-campanile-ground': ['san-marco-phases'] }
 const terrain1000Grades = {
   'rivoalto-lakes': { position: 'D', date: 'D' },
   'rivoalto-salt-pans': { position: 'D' },
@@ -564,6 +571,7 @@ export function earlyLandscape(eraId, water = 'working') {
             : natural.has(eraId) && properties.zone === 'olivolo' ? [...properties.sourceIds, 'island-map']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
             : groundSources[reviewed] ? [...properties.sourceIds, ...groundSources[reviewed]]
+            : eraId === 'c1160' && terrain1160Sources[properties.zone] ? [...properties.sourceIds, ...terrain1160Sources[properties.zone]]
             : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
@@ -587,6 +595,7 @@ export function earlyLandscape(eraId, water = 'working') {
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
             ...(natural.has(eraId) ? bathymetryGrades[properties.zone] : {}),
             ...(after1000.has(eraId) ? terrain1000Grades[properties.zone] : {}),
+            ...(eraId === 'c1160' ? terrain1160Grades[properties.zone] : {}),
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),

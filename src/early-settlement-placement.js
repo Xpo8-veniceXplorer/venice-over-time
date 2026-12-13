@@ -200,6 +200,12 @@ export function region(polygons) {
       }
     }
   }
+  const sliverSide = (/** @type {number[]} */ a, /** @type {number[]} */ b) => {
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const [nx, ny] = [-(b[1] - a[1]) / length * 0.02, (b[0] - a[0]) / length * 0.02]
+    const middle = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+    return !contains([middle[0] + nx, middle[1] + ny]) || !contains([middle[0] - nx, middle[1] - ny])
+  }
   return {
     contains,
     /** Boundary edges in ring order, with the side of the set. */
@@ -225,10 +231,12 @@ export function region(polygons) {
       }
       return true
     },
-    /** Whether a whole quadrilateral lies inside the set. @param {number[][]} quad */
-    containsQuad(quad) {
+    /** Whether a whole quadrilateral lies inside the set. With `slivers`, an edge with the set on both sides 0.4 m out but
+     * not on both sides 2 cm out, the side of a sliver of marsh or flat between two cells, also counts as a boundary.
+     * @param {number[][]} quad @param {boolean} [slivers] */
+    containsQuad(quad, slivers = false) {
       if (!quad.every(contains)) return false
-      return !index.near(bounds(quad)).some(({ a, b, bank }) => bank && segmentMeetsQuad(a, b, quad))
+      return !index.near(bounds(quad)).some(({ a, b, bank }) => (bank || slivers && sliverSide(a, b)) && segmentMeetsQuad(a, b, quad))
     },
   }
 }
@@ -328,6 +336,7 @@ export function bankSamples(land, water, spacing) {
  *   discM?: number, perHa?: number, eliteShare?: number, masonryShare?: number}} NucleusTarget The ground within `discM`
  * of the anchors that a nucleus holds is reported as its disc ground; with `perHa` the nucleus takes its households from it.
  * @typedef {{frontageM: number, setbacksM: number[], rowPenaltyM: number, gapM: number, siteMarginM: number, groundCheckM?: number,
+ *   slivers?: boolean,
  *   buildingsPerHousehold: number, maxReachM: number, maxDepthM: number, sampleM: number, landing: {widthM: number, reachM: number},
  *   types: Record<string, BuildingType>, houseWidthsM: number[], houseLengthsM: number[], eavesM: number[],
  *   shingleShare: number, pitch: {thatch: number, shingle: number}, masonryWalls?: string[], masonryAtBank?: boolean}} PlacementRules
@@ -447,7 +456,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
   const free = rect => !placed.near(bounds(corners(rect, rules.gapM))).some(other => rectsMeet(rect, other, rules.gapM))
   const fits = (rect, needsLand = true) => {
     const quad = corners(rect)
-    return (!needsLand || land.containsQuad(quad)) && clearOf(corners(rect, rules.siteMarginM), rules.siteMarginM) &&
+    return (!needsLand || land.containsQuad(quad, rules.slivers)) && clearOf(corners(rect, rules.siteMarginM), rules.siteMarginM) &&
       free(rect) && (!needsLand || solid(land, rect, rules.groundCheckM))
   }
   const occupy = rect => placed.add(rect, bounds(corners(rect)))

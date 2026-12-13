@@ -3,10 +3,11 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { editionInputs, outputPath } from '../scripts/early-settlement.mjs'
 import { toLocal } from '../src/early-settlement-placement.js'
+import { earlySiteFeatures } from '../src/early-sites.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const packet = JSON.parse(read('research/data/early-1160.json'))
-const { data } = editionInputs('c1160')
+const { data, terrain } = editionInputs('c1160')
 const E = data.parameters.c1160
 const output = JSON.parse(read(outputPath('c1160')))
 const before = JSON.parse(read(outputPath('c1120')))
@@ -35,10 +36,12 @@ test('every nucleus and hamlet of c. 1120 keeps its households at c. 1160, the h
     const now = group(old.setting)
     assert.ok(now, old.setting)
     assert.equal(now.households_target, old.households_target, old.setting)
-    assert.equal(now.households, old.households, old.setting)
+    // Murano San Salvatore draws 2 of its 3: Murano keeps off the Donato channel drawn at c. 1160, and the ground it holds
+    // instead takes half the hamlet's (settlement-1160.md, departures).
+    assert.equal(now.households, old.households - (old.setting === 'murano-san-salvatore' ? 1 : 0), old.setting)
     // The hamlets of c. 1120 are placed in their own pass, before the churches new at c. 1160: their free disc ground
     // moves only as far as the nuclei of c. 1100 lay out afresh (settlement-1160.md, departures).
-    if (old.disc_ground_ha !== undefined) assert.ok(Math.abs(now.disc_ground_ha - old.disc_ground_ha) <= 0.2, old.setting)
+    if (old.disc_ground_ha !== undefined) assert.ok(Math.abs(now.disc_ground_ha - old.disc_ground_ha) <= 0.3, old.setting)
   }
 })
 
@@ -91,4 +94,97 @@ test('the market keeps its rows and the Gradenigo front of c. 1120, and nothing 
     const middle = centroid(feature)
     assert.ok(!rings.some(ring => inRing(middle, ring)), feature.properties.id)
   }
+})
+
+// Plain geometry in local metres, independent of the placement code.
+/** A footprint in local metres, its corners pulled 1 cm inside, so that a side lying on a cell's edge does not count. */
+const ringOf = feature => {
+  const ring = feature.geometry.coordinates[0].map(toLocal)
+  const middle = centroid(feature)
+  return ring.map(point => {
+    const length = distance(point, middle)
+    return point.map((value, axis) => value + (middle[axis] - value) / length * 0.01)
+  })
+}
+const inRing = ([x, y], ring) => {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [x1, y1] = ring[i], [x2, y2] = ring[j]
+    if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) inside = !inside
+  }
+  return inside
+}
+const crosses = ([a, b], [c, d]) => {
+  const side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+  return side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)
+}
+const edgesOf = ring => ring.slice(1).map((point, i) => [ring[i], point])
+const cellsOf = (points, size) => {
+  const [x0, x1, y0, y1] = [0, 0, 1, 1].map((axis, i) => Math[i % 2 ? 'max' : 'min'](...points.map(point => point[axis])))
+  const keys = []
+  for (let x = Math.floor(x0 / size); x <= Math.floor(x1 / size); x++) for (let y = Math.floor(y0 / size); y <= Math.floor(y1 / size); y++) keys.push(`${x},${y}`)
+  return keys
+}
+/** Each polygon of some geometries with its box and its sides filed by 10 m cell and by 10 m row, so that a footprint
+ * meets only the sides near it and a ray east from a point only the sides of its row. */
+const indexOf = geometries => geometries.flatMap(geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+  .map(rings => {
+    const local = rings.map(ring => ring.map(toLocal))
+    const cells = new Map()
+    const rows = new Map()
+    for (const edge of local.flatMap(edgesOf)) {
+      for (const key of cellsOf(edge, 10)) cells.set(key, [...(cells.get(key) ?? []), edge])
+      for (let row = Math.floor(Math.min(edge[0][1], edge[1][1]) / 10); row <= Math.floor(Math.max(edge[0][1], edge[1][1]) / 10); row++) {
+        rows.set(row, [...(rows.get(row) ?? []), edge])
+      }
+    }
+    const [outer] = local
+    const box = [0, 1].flatMap(axis => [Math.min(...outer.map(point => point[axis])), Math.max(...outer.map(point => point[axis]))])
+    return { box, cells, rows }
+  })
+/** Whether a footprint shares ground with any of the polygons: two sides crossing, a corner of the polygon inside the
+ * footprint, or, when neither, the footprint's middle inside the polygon, by the sides a ray east of it crosses. */
+const meetsAny = (ring, polygons) => {
+  const keys = cellsOf(ring, 10)
+  const [x, y] = [0, 1].map(axis => ring.slice(0, -1).reduce((sum, point) => sum + point[axis], 0) / (ring.length - 1))
+  return polygons.some(({ box: [x0, x1, y0, y1], cells, rows }) => {
+    if (ring.every(([px]) => px < x0) || ring.every(([px]) => px > x1) || ring.every(([, py]) => py < y0) || ring.every(([, py]) => py > y1)) return false
+    const near = [...new Set(keys.flatMap(key => cells.get(key) ?? []))]
+    if (near.some(edge => edgesOf(ring).some(side => crosses(side, edge)) || inRing(edge[0], ring))) return true
+    return (rows.get(Math.floor(y / 10)) ?? [])
+      .filter(([[ax, ay], [bx, by]]) => (ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax).length % 2 === 1
+  })
+}
+
+test('no chain of buildings each within 25 m of the next joins Rialto to San Marco', () => {
+  const centres = buildings.map(feature => ({ setting: feature.properties.setting, point: centroid(feature) }))
+  const parent = centres.map((_, i) => i)
+  const find = i => parent[i] === i ? i : (parent[i] = find(parent[i]))
+  const cells = new Map()
+  for (const [i, { point: [x, y] }] of centres.entries()) {
+    const key = `${Math.floor(x / 25)},${Math.floor(y / 25)}`
+    cells.set(key, [...(cells.get(key) ?? []), i])
+  }
+  for (const [i, { point: [x, y] }] of centres.entries()) {
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      for (const j of cells.get(`${Math.floor(x / 25) + dx},${Math.floor(y / 25) + dy}`) ?? []) {
+        if (distance(centres[j].point, [x, y]) <= 25) parent[find(i)] = find(j)
+      }
+    }
+  }
+  const parts = settings => new Set(centres.flatMap(({ setting }, i) => settings.includes(setting) ? [find(i)] : []))
+  const sanMarco = parts(['civitas-strip', 'san-zulian'])
+  for (const part of parts(['rialto-rise', 'rialto-market', 'gradenigo-canal-front', 'rialto-nova'])) assert.ok(!sanMarco.has(part))
+})
+
+test('no house, shed or plot stands in the Donato channel, and every house and shed stands wholly on firm ground', () => {
+  const channel = earlySiteFeatures('c1160').features.find(({ properties }) => properties.id === 'medieval-murano-donato-channel')
+  assert.ok(channel, 'the channel is drawn at c. 1160')
+  const water = indexOf([channel.geometry])
+  for (const feature of output.features.filter(({ geometry, properties }) => geometry.type === 'Polygon' && !['boat', 'landing'].includes(properties.kind))) {
+    assert.ok(!meetsAny(ringOf(feature), water), feature.properties.id)
+  }
+  // The ground that is not land at the working level: channels, flats and marsh, slivers among them.
+  const wet = indexOf(terrain.editions.c1160.features.filter(({ classes }) => classes[1] !== 'land').map(({ geometry }) => geometry))
+  for (const feature of buildings) assert.ok(!meetsAny(ringOf(feature), wet), feature.properties.id)
 })

@@ -37,9 +37,39 @@ test('the 58 discs of c. 1160 are the packet’s selectedIds, 80 m round each lo
     assert.equal(radius, 80, id)
     assert.equal(fresh, rule.newAtC1160.includes(id), id)
   }
-  // The made ground grows: every piece of c. 1120's is kept.
-  const made = cell => earlyLandscape(cell, 'working').features.filter(({ properties }) => properties.zone === 'rivoalto-made-ground')
-  assert.ok(made('c1160').length >= 1 && made('c1120').length >= 1)
+})
+
+test('the made ground of c. 1160 keeps every part of c. 1120’s and adds to it', () => {
+  // Plain geometry in local metres on a 5 m grid, independent of the terrain code.
+  const [lng0, lat0] = [12.335, 45.437]
+  const local = ([lng, lat]) => [(lng - lng0) * 111320 * Math.cos(lat0 * Math.PI / 180), (lat - lat0) * 110540]
+  const polygons = era => read(`early-lagoon/rivoalto-archipelago-${era}.json`).made.coordinates.map(rings => rings.map(ring => ring.map(local)))
+  const inRing = ([x, y], ring) => {
+    let inside = false
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [x1, y1] = ring[i], [x2, y2] = ring[j]
+      if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) inside = !inside
+    }
+    return inside
+  }
+  const within = (point, made) => made.some(([outer, ...holes]) => inRing(point, outer) && !holes.some(hole => inRing(point, hole)))
+  const area = made => made.reduce((sum, rings) => sum + rings.reduce((part, ring, i) =>
+    part + (i ? -1 : 1) * Math.abs(ring.slice(1).reduce((twice, [x, y], k) => twice + ring[k][0] * y - x * ring[k][1], 0)) / 2, 0), 0)
+  const [before, after] = [polygons('c1120'), polygons('c1160')]
+  let samples = 0
+  for (const [outer, ...holes] of before) {
+    const xs = outer.map(([x]) => x), ys = outer.map(([, y]) => y)
+    for (let x = Math.ceil(Math.min(...xs) / 5) * 5; x <= Math.max(...xs); x += 5) {
+      for (let y = Math.ceil(Math.min(...ys) / 5) * 5; y <= Math.max(...ys); y += 5) {
+        if (!inRing([x, y], outer) || holes.some(hole => inRing([x, y], hole))) continue
+        samples++
+        assert.ok(within([x, y], after), `${x.toFixed(0)}, ${y.toFixed(0)}`)
+      }
+    }
+  }
+  assert.ok(samples > 10000, `${samples} points`)
+  // About 6.6 ha more (early-landscape.js, terrain1160Notes).
+  assert.ok(area(after) - area(before) > 5e4, `${area(before)} → ${area(after)}`)
 })
 
 test('the Brenta enters the lagoon at Sant’Ilario at c. 1160, after the cut of 1143, and not at c. 1120', () => {

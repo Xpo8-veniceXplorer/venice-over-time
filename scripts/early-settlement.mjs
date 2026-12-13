@@ -54,7 +54,8 @@ function siteFootprints(edition, data) {
   const footprints = new Map()
   for (const reading of churchReadings) {
     for (const { geometry, properties } of earlySiteFeatures(edition, reading).features) {
-      if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') footprints.set(properties.id, geometry)
+      // A settled ground, such as the Murano bank carried back to c. 1160, keeps no house off.
+      if ((geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') && !properties.settled) footprints.set(properties.id, geometry)
     }
   }
   for (const nucleus of data.nuclei) {
@@ -375,6 +376,8 @@ export function buildEditions() {
       frontageM: E.frontageM.value, setbacksM: P.rows.setbacksM, rowPenaltyM: P.placement.rowPenaltyM, gapM: P.placement.gapM,
       siteMarginM: P.placement.siteMarginM, sampleM: P.placement.sampleM, maxReachM: P.placement.maxReachM, maxDepthM: P.placement.maxDepthM,
       ...(E.groundCheck && { groundCheckM: E.groundCheck.spacingM }),
+      // c. 1160 also keeps every building off the slivers of marsh and flat between two land cells.
+      ...(E.firmGround && { slivers: true }),
       buildingsPerHousehold: E.buildingsPerHousehold.value,
       landing: { widthM: P.landing.widthM.value, reachM: P.landing.reachM },
       types, houseWidthsM: P.houseFootprintM.drawnWidths, houseLengthsM: P.houseFootprintM.drawnLengths,

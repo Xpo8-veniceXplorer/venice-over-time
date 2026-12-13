@@ -7,10 +7,11 @@ import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { editionIds } from '../scripts/research-directory.mjs'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
+import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
 import { earlyStory } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
-import { terraces } from '../src/early-relief.js'
+import { reliefHeight, terraces } from '../src/early-relief.js'
 import { earlyRoofForm } from '../src/early-roof-forms.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyMeshSites, earlyStyle } from '../src/early-style.js'
@@ -94,7 +95,34 @@ test('each c. 1160 reading leaves out or draws its sites in both views, the mesh
     const meshes = earlySceneLandmarks('c1160', features, 'dorigo', alternative).map(({ id }) => id)
     for (const id of ids) assert.equal(meshes.includes(id), !absent.includes(id), `meshes ${alternative}: ${id}`)
     const footprints = terraces('c1160', 'working', { reading: 'dorigo', arcades: alternative }).flatMap(({ footprints }) => footprints).length
-    assert.equal(footprints, terraces('c1160', 'working').flatMap(({ footprints }) => footprints).length - absent.length, alternative)
+    // The filled rio adds one terrace of its own.
+    assert.equal(footprints, terraces('c1160', 'working').flatMap(({ footprints }) => footprints).length - absent.length + Number(drawn), alternative)
+  }
+})
+
+test('the filled Rio Batario stands at the ground beside it, and the default reading leaves it water', () => {
+  const alternative = alternativeReading('c1160', { batario: 'filled' })
+  const { geometry, properties } = /** @type {any} */ (earlySiteFeatures('c1160', 'dorigo', alternative).features
+    .find(({ properties }) => properties.id === 'c1160-rio-batario-filled'))
+  const [ring] = geometry.coordinates
+  const inside = (/** @type {number[]} */ [x, y]) => ring.slice(1).filter((/** @type {number[]} */ [bx, by], /** @type {number} */ i) => {
+    const [ax, ay] = ring[i]
+    return (ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)
+  }).length % 2 === 1
+  // The point the review measured, in the channel between the basilica and San Geminiano.
+  const point = [12.3386, 45.4345]
+  assert.ok(inside(point))
+  for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
+    const ground = reliefHeight('c1160', water, properties.raisesTo, { reading: 'dorigo', arcades: alternative })
+    assert.ok(ground > 0.5, `${water} ground ${ground}`)
+    assert.equal(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: '' }), 0, water)
+    assert.ok(Math.abs(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: alternative }) - ground) < 0.01, water)
+    // The square keeps its level and the palace dock beyond the rio's mouth stays water in both readings.
+    for (const [place, at] of [['square', [12.3393, 45.4344]], ['dock', sites.get('c1160-ducal-dock').geometry.coordinates]]) {
+      const levels = ['', alternative].map(arcades => reliefHeight('c1160', water, at, { reading: 'dorigo', arcades }))
+      assert.equal(levels[0], levels[1], `${water} ${place}`)
+      assert.equal(levels[0] > 0.5, place === 'square', `${water} ${place}`)
+    }
   }
 })
 
@@ -132,4 +160,37 @@ test('what must not appear at c. 1160', () => {
   }
   assert.equal(sites.get('santa-ternita-early-church').properties.kind, 'locator')
   assert.equal(sites.get('san-matteo-di-rialto-early-church').properties.kind, 'building')
+})
+
+test('the records the c. 1160 review corrected say what their sources support', () => {
+  const record = id => /** @type {any} */ (earlySiteRecord(id, 'c1160')).properties
+  // The Donato ground and canal and the two pievi are carried back from c. 1200; the baptistery label and the Torcello
+  // groups are left out (settlement-1160.md, departures).
+  for (const id of ['medieval-murano-donato-ground', 'medieval-murano-donato-channel']) assert.notEqual(sites.get(id)?.geometry.type, 'Point', id)
+  for (const id of ['medieval-burano-pievi', 'medieval-mazzorbo-pieve']) assert.equal(sites.get(id)?.properties.kind, 'locator', id)
+  assert.ok(!sites.has('medieval-torcello-groups') && ![...sites.keys()].some(id => /baptistery/.test(id)))
+  assert.ok(!record('torcello-santa-fosca').note.en.includes('switches to it. The roofs'))
+  assert.deepEqual(['san-salvador-early-church', 'san-toma-early-church'].map(id => record(id).grades.date), ['B', 'B'])
+  assert.ok(!/1109/.test(record('san-salvador-early-church').note.en) && /February 1109/.test(record('murano-san-salvatore-early-church').note.en))
+  const dock = record('c1160-ducal-dock')
+  assert.deepEqual([dock.kind, dock.grades.position, dock.grades.footprint, dock.grades.date], ['locator', 'C', 'N', 'C'])
+  const square = era => /** @type {any} */ (earlyLandscape(era).features.find(({ properties }) => properties.zone === 'san-marco-campanile-ground')).properties
+  assert.deepEqual(['footprint', 'height', 'appearance'].map(key => square('c1160').grades[key]), ['C', 'C', 'C'])
+  assert.deepEqual(['footprint', 'height', 'appearance'].map(key => square('c1120').grades[key]), ['D', 'D', 'D'])
+  for (const field of ['wall', 'trim', 'facade']) assert.ok(!appearanceFor('c1160', 'ducal-campanile')[field].sourceIds.includes('campanile-cap'), field)
+  const nicolo = /** @type {any} */ (earlySiteRecord('medieval-lido-san-nicolo-church', 'c1160'))
+  assert.match(nicolo.sources['translatio-nicolai-278'].url, /ldpd_10824499_000\/page\/n435/)
+  for (const locale of /** @type {const} */ (['en', 'it'])) {
+    assert.match(nicolo.properties.note[locale], /278–280/)
+    assert.match(record('medieval-brenta-north-course').note[locale], /1143–1146/)
+    const malamocco = nearestObservation(/** @type {any} */ (placeForEra('c1160', 'early-malamocco', locale)), 1160)
+    assert.match(malamocco.text[locale], locale === 'en' ? /^By April 1110 the cathedral/ : /^Entro l’aprile 1110 la cattedrale/)
+  }
+  // The church of 1141 is roofed in the colour of reused Roman flanged tiles.
+  const donato = /** @type {any} */ (earlySceneLandmarks('c1160', [...sites.values()]).find(({ id }) => id === 'medieval-murano-donato-apse'))
+  const model = donato.build(false)
+  const names = new Set(model.children.map(mesh => mesh.material.name))
+  assert.ok(names.has('landmark-donato-flanged-roof') && !names.has('landmark-donato-roof'))
+  const roof = model.children.find(mesh => mesh.material.name === 'landmark-donato-flanged-roof')
+  assert.equal('#' + roof.material.color.getHexString(), appearance.materials['roman-flanged-roof-tile'].baseColor)
 })

@@ -110,8 +110,11 @@ test('conjectural houses and landings keep 2 m clear of every detailed site and 
     const sites = new Map()
     for (const reading of churchReadings) {
       for (const { geometry, properties } of earlySiteFeatures(edition, reading).features) {
-        // A court inside a site, such as the castrum's, belongs to the site.
-        if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') sites.set(properties.id, local(geometry).map(([outer]) => [outer]))
+        // A court inside a site, such as the castrum's, belongs to the site. A settled ground, such as the Murano bank at
+        // c. 1160, is where the houses stand.
+        if ((geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') && !properties.settled) {
+          sites.set(properties.id, local(geometry).map(([outer]) => [outer]))
+        }
       }
     }
     for (const nucleus of inputs[edition].data.nuclei) {

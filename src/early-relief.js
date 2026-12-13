@@ -357,6 +357,14 @@ export function terraces(eraId, water, readings = {}) {
 function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }) {
   const meshes = earlyMeshSites(eraId)
   return earlySiteFeatures(eraId, reading, arcades).features.flatMap(({ geometry, properties }) => {
+    // Ground a reading fills, such as the Rio Batario filled in 1156 at c. 1160, is levelled to the ground at the point it
+    // names, without a shadow.
+    if (properties.raisesTo && geometry.type === 'Polygon') {
+      const [footprint] = geometry.coordinates.map(ring => ring.map(([lng, lat]) => [mercatorX(lng), mercatorY(lat)]))
+      const box = [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...footprint.map(point => point[axis])))
+      const area = Math.abs(footprint.slice(1).reduce((sum, [bx, by], i) => sum + footprint[i][0] * by - bx * footprint[i][1], 0)) / 2
+      return [{ footprint, sweeps: [], box, centroid: [mercatorX(properties.raisesTo[0]), mercatorY(properties.raisesTo[1])], area, model: false }]
+    }
     const top = Number(properties.height)
     if (!(top > (Number(properties.base) || 0))) return []
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []

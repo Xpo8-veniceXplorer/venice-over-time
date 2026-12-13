@@ -1017,6 +1017,13 @@
       },
       "scope": { "buildingId": "campanile-di-san-marco", "eraIds": ["1500"], "fields": ["roof"] }
     },
+    "campanile-shaft-1160": {
+      "kind": "study",
+      "title": { "en": "Procuratoria of Saint Mark, Campanile", "it": "Procuratoria di San Marco, Campanile" },
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "note": { "en": "The Procuratoria dates the raising of the brick shaft to 60 m to 1148–1156, under Doge Domenico Morosini, and gives 53.75 m for the present brick shaft, rebuilt as it was after the fall of 1902. The shaft of c. 1160 is drawn in that brick, without the later belfry.", "it": "La Procuratoria data al 1148–1156, sotto il doge Domenico Morosini, il rialzo della canna in laterizio a 60 m, e dà 53,75 m per l’attuale canna in laterizio, ricostruita com’era dopo il crollo del 1902. La canna del 1160 circa è resa in quel laterizio, senza la cella campanaria successiva." },
+      "scope": { "buildingId": "ducal-campanile", "eraIds": ["c1160"], "fields": ["wall", "trim", "facade"] }
+    },
     "campanile-cap": {
       "kind": "study",
       "title": { "en": "Procuratoria of Saint Mark, Campanile", "it": "Procuratoria di San Marco, Campanile" },
@@ -2643,9 +2650,9 @@
     "ducal-campanile": [
       {
         "eraIds": ["c1160"],
-        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["campanile-cap"], "note": { "en": "The shaft raised in 1148–1156 is brick, as the tower that stood until 1902 was; its bricks are drawn as the period’s altinella brick.", "it": "La canna alzata nel 1148–1156 è in laterizio, come la torre rimasta in piedi fino al 1902; i suoi mattoni sono resi come l’altinella dell’epoca." } },
-        "trim": { "value": "altinella-brick", "grade": "C", "sourceIds": ["campanile-cap"], "note": { "en": "The bare shaft has no belfry, cornice or stone trim at c. 1160, so its trim is the same brick.", "it": "La canna nuda non ha intorno al 1160 cella campanaria, cornice né cornici di pietra, perciò le cornici sono dello stesso laterizio." } },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["campanile-cap"] }
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["campanile-shaft-1160", "dorigo-buildings"], "note": { "en": "The shaft raised in 1148–1156 is brick, as the tower that stood until 1902 was; its bricks are drawn as the period’s altinella brick.", "it": "La canna alzata nel 1148–1156 è in laterizio, come la torre rimasta in piedi fino al 1902; i suoi mattoni sono resi come l’altinella dell’epoca." } },
+        "trim": { "value": "altinella-brick", "grade": "C", "sourceIds": ["campanile-shaft-1160"], "note": { "en": "The bare shaft has no belfry, cornice or stone trim at c. 1160, so its trim is the same brick.", "it": "La canna nuda non ha intorno al 1160 cella campanaria, cornice né cornici di pietra, perciò le cornici sono dello stesso laterizio." } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["campanile-shaft-1160"] }
       },
       {
         "eraIds": ["c1200"],

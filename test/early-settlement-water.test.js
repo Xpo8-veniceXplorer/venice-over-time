@@ -129,6 +129,8 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
     const sites = []
     for (const reading of churchReadings) {
       for (const { geometry, properties } of earlySiteFeatures(edition, reading).features) {
+        // A settled ground, such as the Murano bank at c. 1160, is where the houses and their yards stand.
+        if (properties.settled) continue
         if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') for (const [outer] of local(geometry)) sites.push([properties.id, outer])
       }
     }

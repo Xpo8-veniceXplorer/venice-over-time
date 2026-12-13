@@ -85,9 +85,24 @@
       "url": "https://doi.org/10.3390/heritage8020075",
       "rights": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Original schematic geometry informed by figure comparisons."
     },
+    "muve-palace": {
+      "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale, ‘Building and history’",
+      "url": "https://palazzoducale.visitmuve.it/en/building-and-history/",
+      "rights": "Citation only."
+    },
     "itwiki-piazza-san-marco": {
       "title": "Italian Wikipedia, ‘Piazza San Marco’",
       "url": "https://it.wikipedia.org/wiki/Piazza_San_Marco",
+      "rights": "Citation only."
+    },
+    "translatio-nicolai-278": {
+      "title": "Monachus anonymus Littorensis, translation of St Nicholas, chapters 44–45, pp. 278–280, with the editors’ note a on p. 280 (Recueil des historiens des croisades, Historiens occidentaux V, 1895)",
+      "url": "https://archive.org/details/ldpd_10824499_000/page/n435/mode/1up",
+      "rights": "Citation only."
+    },
+    "moine-corro-primon-2017": {
+      "title": "Moine, Corrò and Primon, Paesaggi artificiali a Venezia (2017), §9.2, pp. 208–211",
+      "url": "https://iris.unive.it/retrieve/e4239ddc-99b2-7180-e053-3705fe0a3322/mira-libro-cianografica-compressed.pdf",
       "rights": "Citation only."
     },
     "itwiki-duomo-murano": {
@@ -595,8 +610,8 @@
           "it": "San Luca · prima chiesa"
         },
         "note": {
-          "en": "Dandolo’s chronicle places the Dandolo houses “de sancto Luca” that Pietro Polani demolished in 1147 and Domenico Morosini rebuilt at public cost; the church burned in December 1167 (Annales Venetici breves, p. 71). Its first record is Dandolo’s, so its date is C (probable). The volume stands on the present church, which keeps its medieval site, on the axis of its 1808 parcel (AZ) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "La cronaca di Dandolo colloca le case dei Dandolo “de sancto Luca” che Pietro Polani demolì nel 1147 e Domenico Morosini ricostruì a spese pubbliche; la chiesa bruciò nel dicembre 1167 (Annales Venetici breves, p. 71). La sua prima attestazione è quella di Dandolo, perciò la data è C (probabile). Il volume sorge sulla chiesa attuale, che conserva il sito medievale, sull’asse della sua particella del 1808 (AZ) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "Dandolo’s chronicle places the Dandolo houses “de sancto Luca” that Pietro Polani demolished in 1147 and Domenico Morosini rebuilt at public cost; the church burned in December 1167 (Annales Venetici breves, p. 71). Its first record is Dandolo’s, so its date is C (probable). No domus maior is drawn for the Dandolo houses: the chronicle gives neither their place in the parish nor their size or fabric, Dorigo’s identification of them with Ca’ Farsetti is doubted, and the hamlet’s 6 households at the packet’s 7% give no masonry house. The volume stands on the present church, which keeps its medieval site, on the axis of its 1808 parcel (AZ) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La cronaca di Dandolo colloca le case dei Dandolo “de sancto Luca” che Pietro Polani demolì nel 1147 e Domenico Morosini ricostruì a spese pubbliche; la chiesa bruciò nel dicembre 1167 (Annales Venetici breves, p. 71). La sua prima attestazione è quella di Dandolo, perciò la data è C (probabile). Per le case dei Dandolo non è disegnata una domus maior: la cronaca non ne dà né il luogo nella parrocchia né le dimensioni o i materiali, l’identificazione di Dorigo con Ca’ Farsetti è dubbia, e i 6 nuclei familiari dell’abitato al 7% del pacchetto non danno alcuna casa in muratura. Il volume sorge sulla chiesa attuale, che conserva il sito medievale, sull’asse della sua particella del 1808 (AZ) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
         },
         "grades": {
           "position": "C",
@@ -681,60 +696,72 @@
         "coordinates": [
           [
             [
-              12.3384513,
-              45.4340101
+              12.338588,
+              45.4343937
             ],
             [
-              12.3385864,
-              45.4343247
+              12.33859,
+              45.43441
+            ],
+            [
+              12.3385886,
+              45.4344225
             ],
             [
               12.3385903,
               45.4344967
             ],
             [
-              12.3385313,
-              45.4346629
+              12.33858,
+              45.4345257
+            ],
+            [
+              12.33858,
+              45.434924
             ],
             [
               12.338581,
               45.4349294
             ],
             [
-              12.3391006,
-              45.4349676
+              12.33878,
+              45.434944
             ],
             [
-              12.3391978,
-              45.4348265
+              12.33878,
+              45.43433
             ],
             [
-              12.339248,
-              45.4347134
+              12.33882,
+              45.43413
             ],
             [
-              12.3391636,
-              45.4341905
+              12.33883,
+              45.4342
             ],
             [
-              12.3391508,
-              45.4339001
+              12.33888,
+              45.43405
             ],
             [
-              12.3389584,
-              45.4336332
+              12.33882,
+              45.43404
             ],
             [
-              12.3387072,
-              45.4334041
+              12.33866,
+              45.43383
             ],
             [
-              12.3384393,
-              45.4334279
+              12.3385812,
+              45.4343126
             ],
             [
-              12.3384513,
-              45.4340101
+              12.3385864,
+              45.4343247
+            ],
+            [
+              12.338588,
+              45.4343937
             ]
           ]
         ]
@@ -747,13 +774,17 @@
         "kind": "land",
         "height": 0,
         "alternative": "batario-filled-1156",
+        "raisesTo": [
+          12.3378,
+          45.4342
+        ],
         "label": {
           "en": "Rio Batario filled in 1156 (alternative reading)",
           "it": "Rio Batario interrato nel 1156 (lettura alternativa)"
         },
         "note": {
-          "en": "In the alternative reading the Rio Batario, which crossed the square about 60 m from the basilica, was filled in 1156 under Doge Vitale II Michiel, as Italian Wikipedia has it without a citation (date C). The default keeps it open until Sebastiano Ziani’s works of 1172–1178 (Associazione Piazza San Marco; di Lenardo et al., “probably buried in 1172”). The filled ground is the gap the terrain leaves for the rio between San Geminiano’s ground and the ducal ground (position and footprint C), drawn as the square’s unpaved ground (appearance C). Ground has no height or roof.",
-          "it": "Nella lettura alternativa il rio Batario, che attraversava la piazza a circa 60 m dalla basilica, fu interrato nel 1156 sotto il doge Vitale II Michiel, come dice Wikipedia in italiano senza citazione (data C). La lettura predefinita lo tiene aperto fino ai lavori di Sebastiano Ziani del 1172–1178 (Associazione Piazza San Marco; di Lenardo et al., «probably buried in 1172»). Il terreno interrato è lo spazio che il terreno lascia al rio fra il terreno di San Geminiano e quello ducale (posizione e impronta C), disegnato come il terreno non pavimentato della piazza (aspetto C). Un terreno non ha altezza né copertura."
+          "en": "In the alternative reading the Rio Batario, which crossed the square about 60 m from the basilica, was filled in 1156 under Doge Vitale II Michiel, as Italian Wikipedia has it without a citation (date C). The default keeps it open until Sebastiano Ziani’s works of 1172–1178 (Associazione Piazza San Marco; di Lenardo et al., “probably buried in 1172”). The filled ground is the water the terrain draws in the gap it leaves for the rio between San Geminiano’s ground and the ducal ground, about 1,770 m², up to the rio’s mouth; the basin and the palace dock beyond it stay open (position and footprint C). It is raised in the relief to the San Geminiano ground beside it and drawn as the square’s unpaved ground (appearance C). Ground has no height or roof.",
+          "it": "Nella lettura alternativa il rio Batario, che attraversava la piazza a circa 60 m dalla basilica, fu interrato nel 1156 sotto il doge Vitale II Michiel, come dice Wikipedia in italiano senza citazione (data C). La lettura predefinita lo tiene aperto fino ai lavori di Sebastiano Ziani del 1172–1178 (Associazione Piazza San Marco; di Lenardo et al., «probably buried in 1172»). Il terreno interrato è l’acqua che il terreno disegna nello spazio lasciato al rio fra il terreno di San Geminiano e quello ducale, circa 1.770 m², fino alla foce del rio; il bacino e la darsena del palazzo oltre di essa restano aperti (posizione e impronta C). È rialzato nel rilievo al terreno di San Geminiano accanto e disegnato come il terreno non pavimentato della piazza (aspetto C). Un terreno non ha altezza né copertura."
         },
         "grades": {
           "position": "C",
@@ -766,6 +797,46 @@
         "sourceIds": [
           "itwiki-piazza-san-marco",
           "associazione-piazza",
+          "di-lenardo-2025"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.33935,
+          45.43375
+        ]
+      },
+      "properties": {
+        "id": "c1160-ducal-dock",
+        "eras": [
+          "c1160"
+        ],
+        "kind": "locator",
+        "height": 0,
+        "label": {
+          "en": "Palace dock",
+          "it": "Darsena del palazzo"
+        },
+        "note": {
+          "en": "The dock before the ducal palace, which Ziani filled with the Rio Batario in 1172–1178 to enlarge the square (Associazione Piazza San Marco; MUVE); di Lenardo et al. (§3.1) treat the filled inner basin. At c. 1160 it is still open water: the inlet of the basin the terrain draws west of the ducal ground, beside the mouth of the rio. No record gives its outline or depth, so it is a locator in that inlet (position C), with no footprint, height or covering. When it was dug is unknown; that it stood open until its filling after the edition is inferred (date C).",
+          "it": "La darsena davanti al palazzo ducale, che Ziani interrò con il rio Batario nel 1172–1178 per ampliare la piazza (Associazione Piazza San Marco; MUVE); di Lenardo et al. (§3.1) trattano il bacino interno interrato. Intorno al 1160 è ancora acqua aperta: l’insenatura del bacino che il terreno disegna a ovest del terreno ducale, accanto alla foce del rio. Nessuna fonte ne dà il perimetro o la profondità, perciò è un indicatore in quell’insenatura (posizione C), senza impronta, altezza né copertura. Non si sa quando fu scavata; che restasse aperta fino all’interramento successivo all’edizione è dedotto (data C)."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        },
+        "sourceIds": [
+          "associazione-piazza",
+          "muve-palace",
           "di-lenardo-2025"
         ],
         "site": "ducal-centre"
@@ -791,7 +862,7 @@
     },
     "torcello-santa-fosca": {
       "note": {
-        "en": "The martyrium of Santa Fosca in the form of the c. 1200 edition: the standing outline carried back, a 22° gable over the Greek cross and a drum under a low cone (position, footprint, height and roof C). Lorenzoni puts it in the Orseolo works of the first half of the 11th century, before the Contarini San Marco (date C). 1120 reading at Torcello switches to it. The roofs are drawn in reused Roman flanged tiles instead of curved tiles, which the atlas dates from 1197 (appearance C). c. 1100 leaves it out; the same dating places it before 1100. At c. 1160 it stands as at c. 1120 (date C), on Lorenzoni’s proposal. The reading of c. 1100, the cathedral alone, is the alternative, which the c. 1160 reading at Torcello switches to.",
+        "en": "The martyrium of Santa Fosca in the form of the c. 1200 edition: the standing outline carried back, a 22° gable over the Greek cross and a drum under a low cone (position, footprint, height and roof C). Lorenzoni puts it in the Orseolo works of the first half of the 11th century, before the Contarini San Marco (date C). The roofs are drawn in reused Roman flanged tiles instead of curved tiles, which the atlas dates from 1197 (appearance C). c. 1100 leaves it out; the same dating places it before 1100. At c. 1160 it stands as at c. 1120 (date C), on Lorenzoni’s proposal. The reading of c. 1100, the cathedral alone, is the alternative, which the c. 1160 reading at Torcello switches to.",
         "it": "Il martyrium di Santa Fosca nella forma dell’edizione del 1200 circa: il perimetro attuale riportato, un tetto a due falde di 22° sulla croce greca e un tamburo sotto un basso cono (posizione, impronta, altezza e copertura C). Lorenzoni lo colloca nei lavori orseoliani della prima metà dell’XI secolo, prima del San Marco contariniano (data C). I tetti sono resi con tegole romane ad alette di reimpiego invece dei coppi, che l’atlante data dal 1197 (aspetto C). Il 1100 circa la tralascia; la stessa datazione la colloca prima del 1100. Intorno al 1160 è come intorno al 1120 (data C), sulla proposta di Lorenzoni. La lettura del 1100 circa, la sola cattedrale, è l’alternativa, che la lettura del 1160 circa a Torcello permette di scegliere."
       },
       "grades": {},
@@ -1207,10 +1278,12 @@
     },
     "san-salvador-early-church": {
       "note": {
-        "en": "In February 1109 Pietro Gradenigo “of the parish of San Salvatore” granted the empty plot on Murano where the monks of San Cipriano built their abbey (Corner’s summary of the grant; date C). The volume stands at the San Salvador parish core, on the axis of the church parcel the 1808 register draws there (H) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn. In March 1153 rights in gardens prevailed over rights in houses at San Salvador (CDV nr. 2153, read through Dorigo, n. 86; date B).",
-        "it": "Nel febbraio 1109 Pietro Gradenigo “della Parrocchia di San Salvatore” concesse il terreno vuoto a Murano dove i monaci di San Cipriano costruirono la loro abbazia (sunto di Corner della concessione; data C). Il volume sorge sul nucleo parrocchiale di San Salvador, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (H) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato. Nel marzo 1153 a San Salvador i diritti sugli orti prevalsero su quelli sulle case (CDV nr. 2153, letto tramite Dorigo, n. 86; data B)."
+        "en": "The volume stands at the San Salvador parish core, on the axis of the church parcel the 1808 register draws there (H) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn. In March 1153 rights in gardens prevailed over rights in houses at San Salvador (CDV nr. 2153, read through Dorigo, n. 86; date B).",
+        "it": "Il volume sorge sul nucleo parrocchiale di San Salvador, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (H) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato. Nel marzo 1153 a San Salvador i diritti sugli orti prevalsero su quelli sulle case (CDV nr. 2153, letto tramite Dorigo, n. 86; data B)."
       },
-      "grades": {},
+      "grades": {
+        "date": "B"
+      },
       "sourceIds": [
         "dorigo-1995-buildings"
       ]
@@ -1228,7 +1301,9 @@
         "en": "A division of land and a house at San Tomà in March 1121, with a well, an oven, a calle and a share in a piscina (Dorigo, from the Codice diplomatico veneziano, nr. 591), implies the church a little before, so it is probable at c. 1120 (date C). The volume stands at the San Tomà parish core, on the axis of the church parcel the 1808 register draws there (TK) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn. The division of March 1121 now falls before the edition, so the church is recorded by it (date B).",
         "it": "Una divisione di terreno e di una casa a San Tomà nel marzo 1121, con pozzo, forno, calle e una quota di una piscina (Dorigo, dal Codice diplomatico veneziano, nr. 591), implica la chiesa poco prima, perciò è probabile intorno al 1120 (data C). Il volume sorge sul nucleo parrocchiale di San Tomà, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (TK) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato. La divisione del marzo 1121 ricade ora prima dell’edizione, perciò la chiesa è attestata da essa (data B)."
       },
-      "grades": {},
+      "grades": {
+        "date": "B"
+      },
       "sourceIds": [
         "dorigo-1995-buildings"
       ]
@@ -1243,11 +1318,13 @@
     },
     "murano-san-salvatore-early-church": {
       "note": {
-        "en": "The judge Domenico Mauro built the church before a sentence of April 1068, known through Castagnetti’s summary (date C). The church no longer stands, but Rio Terà San Salvador keeps its name: the volume stands at the locator of the medieval packet on that street (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
-        "it": "Il giudice Domenico Mauro costruì la chiesa prima di una sentenza dell’aprile 1068, nota tramite il sunto di Castagnetti (data C). La chiesa non esiste più, ma il Rio Terà San Salvador ne conserva il nome: il volume sorge sul punto del pacchetto medievale su quella strada (posizione C), orientato est–ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato. Intorno al 1160 è disegnata come intorno al 1120: nessuna fonte del 1121–1160 letta la modifica."
+        "en": "The judge Domenico Mauro built the church before a sentence of April 1068, known through Castagnetti’s summary (date C). The church no longer stands, but Rio Terà San Salvador keeps its name: the volume stands at the locator of the medieval packet on that street (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn. In February 1109 Pietro Gradenigo “of the parish of San Salvatore” granted the empty plot on Murano where the monks of San Cipriano built their abbey (Corner’s summary of the grant; date C). The grant concerns Murano, so c. 1160 reads the parish as this church’s; c. 1100 and c. 1120 gave it to San Salvador at Rialto.",
+        "it": "Il giudice Domenico Mauro costruì la chiesa prima di una sentenza dell’aprile 1068, nota tramite il sunto di Castagnetti (data C). La chiesa non esiste più, ma il Rio Terà San Salvador ne conserva il nome: il volume sorge sul punto del pacchetto medievale su quella strada (posizione C), orientato est–ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato. Nel febbraio 1109 Pietro Gradenigo “della Parrocchia di San Salvatore” concesse il terreno vuoto a Murano dove i monaci di San Cipriano costruirono la loro abbazia (sunto di Corner della concessione; data C). La concessione riguarda Murano, perciò il 1160 circa legge la parrocchia come quella di questa chiesa; il 1100 e il 1120 circa la davano a San Salvador di Rialto."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "corner-1758"
+      ]
     },
     "rialto-mint": {
       "note": {
@@ -1259,11 +1336,13 @@
     },
     "medieval-lido-san-nicolo-church": {
       "note": {
-        "en": "The basilica of the Benedictine monastery Domenico Contarini founded on the Lido in 1053–1063, drawn as at c. 1100 (date C). The tower the Lido monk says was built for the relics in 1100 is doubted by his editors and has no position, so it is not drawn. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
-        "it": "La basilica del monastero benedettino che Domenico Contarini fondò al Lido nel 1053–1063, disegnata come intorno al 1100 (data C). La torre che il monaco del Lido dice costruita per le reliquie nel 1100 è messa in dubbio dai suoi editori e non ha posizione, perciò non è disegnata. Intorno al 1160 è disegnata come intorno al 1120: nessuna fonte del 1121–1160 letta la modifica."
+        "en": "The basilica of the Benedictine monastery Domenico Contarini founded on the Lido in 1053–1063, drawn as at c. 1100 (date C). The tower the Lido monk says was built for the relics in 1100 is doubted by his editors and has no position, so it is not drawn. The monk tells it in chapters 44–45 of his account of the translation, pp. 278–280: in December 1100 the relics came to a church too small for the crowd, and a “fortissima turris ac munitissima” was built for them while a larger church and defences were prepared; the editors doubt the tower in their note a on p. 280. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
+        "it": "La basilica del monastero benedettino che Domenico Contarini fondò al Lido nel 1053–1063, disegnata come intorno al 1100 (data C). La torre che il monaco del Lido dice costruita per le reliquie nel 1100 è messa in dubbio dai suoi editori e non ha posizione, perciò non è disegnata. Il monaco la narra nei capitoli 44–45 del suo racconto della traslazione, pp. 278–280: nel dicembre 1100 le reliquie giunsero in una chiesa troppo piccola per la folla, e per esse si costruì una “fortissima turris ac munitissima” mentre si preparavano una chiesa più grande e le difese; i curatori dubitano della torre nella nota a di p. 280. Intorno al 1160 è disegnata come intorno al 1120: nessuna fonte del 1121–1160 letta la modifica."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "translatio-nicolai-278"
+      ]
     },
     "ducal-campanile": {
       "height": 60,
@@ -1288,8 +1367,8 @@
     },
     "medieval-murano-donato-apse": {
       "note": {
-        "en": "Santi Maria e Donato rebuilt in the first half of the 12th century: its floor carries the inscription “Anno Domini millesimo C.X.L. primo mense septembri indictione V”, September 1141 (date B, read in transcription), and Dorigo dates the church with its free central apse to 1141. The scene draws the Romanesque apse of the c. 1200 edition, with its seven lower niches and open upper gallery, carried back from the standing church (position, footprint and height C). Its roof is the low cone the standing apse carries, carried back with it (roof C), in reused Roman flanged tiles, since the atlas dates the lagoon’s curved tiles from 1197. The church of 999 it replaced is no longer drawn.",
-        "it": "Santi Maria e Donato ricostruita nella prima metà del XII secolo: il pavimento reca l’iscrizione “Anno Domini millesimo C.X.L. primo mense septembri indictione V”, settembre 1141 (data B, letta in trascrizione), e Dorigo data al 1141 la chiesa con la sua abside centrale libera. La scena disegna l’abside romanica dell’edizione del 1200 circa, con le sette nicchie inferiori e la loggia superiore aperta, riportata indietro dalla chiesa conservata (posizione, impronta e altezza C). La copertura è il basso cono che porta l’abside conservata, riportato con essa (copertura C), in tegole romane ad alette di reimpiego, perché l’atlante data i coppi della laguna dal 1197. La chiesa del 999 che sostituì non è più disegnata."
+        "en": "Santi Maria e Donato rebuilt in the first half of the 12th century: its floor carries the inscription “Anno Domini millesimo C.X.L. primo mense septembri indictione V”, September 1141 (date B, read in transcription), and Dorigo dates the church with its free central apse to 1141. The scene draws the Romanesque apse of the c. 1200 edition, with its seven lower niches and open upper gallery, carried back from the standing church (position, footprint and height C). Its roof is the low cone the standing apse carries, carried back with it. Behind the apse the scene draws the 23 × 37 m body of the c. 1200 edition as a three-aisled basilica, from Ruskin’s plan, which identifies a nave and aisles: a gable over the nave and lean-tos over the aisles, the roofs of the standing church and of the lagoon’s three-aisled churches (roof C). All are in reused Roman flanged tiles, since the atlas dates the lagoon’s curved tiles from 1197. The walls of nave and aisles are plain masses: Ruskin measured the apse, and no record gives their doors and windows in 1141 (appearance C). The church of 999 it replaced is no longer drawn.",
+        "it": "Santi Maria e Donato ricostruita nella prima metà del XII secolo: il pavimento reca l’iscrizione “Anno Domini millesimo C.X.L. primo mense septembri indictione V”, settembre 1141 (data B, letta in trascrizione), e Dorigo data al 1141 la chiesa con la sua abside centrale libera. La scena disegna l’abside romanica dell’edizione del 1200 circa, con le sette nicchie inferiori e la loggia superiore aperta, riportata indietro dalla chiesa conservata (posizione, impronta e altezza C). La copertura è il basso cono che porta l’abside conservata, riportato con essa. Dietro l’abside la scena disegna il corpo di 23 × 37 m dell’edizione del 1200 circa come una basilica a tre navate, dalla pianta di Ruskin, che individua navata e navatelle: un tetto a due falde sulla navata e spioventi sulle navatelle, le coperture della chiesa conservata e delle chiese lagunari a tre navate (copertura C). Tutte sono in tegole romane ad alette di reimpiego, perché l’atlante data i coppi della laguna dal 1197. I muri di navata e navatelle sono masse lisce: Ruskin misurò l’abside, e nessuna fonte ne dà porte e finestre nel 1141 (aspetto C). La chiesa del 999 che sostituì non è più disegnata."
       },
       "grades": {
         "roof": "C",
@@ -1300,17 +1379,51 @@
         "dorigo-1995-buildings"
       ]
     },
+    "medieval-murano-donato-ground": {
+      "note": {
+        "en": "The ground of Santi Maria e Donato, the church of the charter of February 999 rebuilt with the floor of September 1141, carried back from the c. 1200 edition (position and footprint C, date C). Its outline is the c. 1200 record’s, and the houses of Murano stand on it.",
+        "it": "Il terreno dei Santi Maria e Donato, la chiesa della carta del febbraio 999 ricostruita con il pavimento del settembre 1141, riportato dall’edizione del 1200 circa (posizione e impronta C, data C). Il perimetro è quello della scheda del 1200 circa, e le case di Murano vi sorgono."
+      },
+      "grades": {},
+      "sourceIds": [],
+      "settled": true
+    },
+    "medieval-murano-donato-channel": {
+      "note": {
+        "en": "The canal beside Santi Maria e Donato, carried back from the c. 1200 edition with the church of 1141 (position and footprint C, date C). No house, landing or plot of Murano stands in it.",
+        "it": "Il canale accanto ai Santi Maria e Donato, riportato dall’edizione del 1200 circa con la chiesa del 1141 (posizione e impronta C, data C). Nessuna casa, approdo o orto di Murano vi sorge."
+      },
+      "grades": {},
+      "sourceIds": []
+    },
+    "medieval-burano-pievi": {
+      "note": {
+        "en": "The pievi of Burano, among those a papal privilege of 1064 lists for the diocese of Torcello and the privilege of 1106 repeats; in 1151 the pievani of Burano, Murano and Costanziaco sign a settlement (Rando; date C). A locator, carried back from the c. 1200 edition; their churches’ forms are unknown.",
+        "it": "Le pievi di Burano, tra quelle che un privilegio papale del 1064 elenca per la diocesi di Torcello e il privilegio del 1106 ripete; nel 1151 i pievani di Burano, Murano e Costanziaco firmano un accordo (Rando; data C). Un indicatore, riportato dall’edizione del 1200 circa; la forma delle loro chiese è ignota."
+      },
+      "grades": {},
+      "sourceIds": []
+    },
+    "medieval-mazzorbo-pieve": {
+      "note": {
+        "en": "The pievi of Mazzorbo, among those a papal privilege of 1064 lists for the diocese of Torcello and the privilege of 1106 repeats; in 1151 the pievani of Burano, Murano and Costanziaco sign a settlement (Rando; date C). A locator, carried back from the c. 1200 edition; their churches’ forms are unknown.",
+        "it": "Le pievi di Mazzorbo, tra quelle che un privilegio papale del 1064 elenca per la diocesi di Torcello e il privilegio del 1106 ripete; nel 1151 i pievani di Burano, Murano e Costanziaco firmano un accordo (Rando; data C). Un indicatore, riportato dall’edizione del 1200 circa; la forma delle loro chiese è ignota."
+      },
+      "grades": {},
+      "sourceIds": []
+    },
     "medieval-brenta-north-course": {
       "note": {
-        "en": "In 1143 Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta, with a second branch south of Fusina (Bondesan and Furlanetto, §13, citing Cessi, Fersuoch and Bortolami; date C). The ribbon is the course of the c. 1200 edition carried back to c. 1160 (position and footprint C); its reach, banks and depth are uncertain (depth D). Water has no roof.",
-        "it": "Nel 1143 Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario, con un secondo ramo a sud di Fusina (Bondesan e Furlanetto, §13, che citano Cessi, Fersuoch e Bortolami; data C). La fascia è il corso dell’edizione del 1200 circa riportato al 1160 circa (posizione e impronta C); tracciato, sponde e profondità restano incerti (profondità D). L’acqua non ha copertura."
+        "en": "Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta: Bondesan and Furlanetto (§13, citing Cessi, Fersuoch and Bortolami) date the cut to 1143, and Moine, Corrò and Primon (§9.2, pp. 208–211) give its first written mention as a document of 1143–1146 (date C). The ribbon is that course, the one the c. 1200 edition draws, carried back to c. 1160 (position and footprint C); its reach, banks and depth are uncertain (depth D). A second branch flowed out south of Fusina; it is not drawn, and the Fusina 1 pin, which marks an eighth-century timber structure, does not mark it. Water has no roof.",
+        "it": "Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario: Bondesan e Furlanetto (§13, che citano Cessi, Fersuoch e Bortolami) datano il taglio al 1143, e Moine, Corrò e Primon (§9.2, pp. 208–211) ne danno la prima menzione scritta in un documento del 1143–1146 (data C). La fascia è quel corso, quello che disegna l’edizione del 1200 circa, riportato al 1160 circa (posizione e impronta C); tracciato, sponde e profondità restano incerti (profondità D). Un secondo ramo sfociava a sud di Fusina; non è disegnato, e il segnaposto di Fusina 1, che indica una struttura lignea dell’VIII secolo, non lo indica. L’acqua non ha copertura."
       },
       "grades": {
         "roof": "N",
         "date": "C"
       },
       "sourceIds": [
-        "bondesan-furlanetto"
+        "bondesan-furlanetto",
+        "moine-corro-primon-2017"
       ]
     }
   }
