@@ -15,7 +15,7 @@ const { MercatorCoordinate } = maplibregl
 
 export { hasPeople, peopleEditionIds } from './people-switch.js'
 // Use a dot while a figure is too small to read, and beyond the radius of the detailed meshes.
-export const peopleDetailZoom = 17
+const peopleDetailZoom = 16.5
 export const peopleReach = 600
 
 /** @typedef {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'getPixelRatio' | 'on' | 'off' | 'triggerRepaint' | 'project' | 'getCanvas'>} PeopleMap */
@@ -126,7 +126,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     batches.push({ mesh, stroke, records, carrier, active: /** @type {number[]} */ ([]), visible: /** @type {typeof records} */ ([]) })
   }
 
-  /** Build a person's matrix and sample the walk only when first seen in detail.
+  /** Cache the placement and elevation samples for both representations on first use.
    * @param {(typeof batches)[number]['records'][number]} item */
   function matrixOf(item) {
     if (!item.matrix) {
@@ -151,27 +151,34 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   }
 
   let clock = 0
+  // The clock pauses during a zoom. Use the very same step for the last frame of a dot and the first of a mesh.
+  const timeOf = phase => clock * (0.8 + 0.3 * phase) + phase * 8
+  /** @param {(typeof batches)[number]['records'][number]} item */
+  function walkingStep(item) {
+    const { heights, placement: { walkM }, evidence: { form: { pose } } } = item
+    const { distance, turn, stride } = walkingPose(walkM, timeOf(item.phase), pose === 'cart')
+    step.makeRotationZ(turn + (pose === 'yoke' ? 0.12 * stride : 0)).setPosition(0, distance, 0).premultiply(matrixOf(item))
+    if (heights.length) {
+      const d = Math.abs(distance), j = Math.floor(d)
+      step.elements[14] = MathUtils.lerp(heights[j], heights[Math.ceil(d)], d - j)
+    }
+    return stride
+  }
+
   /** @param {(typeof batches)[number]} batch @param {number} i */
   function pose({ mesh, stroke, visible, carrier }, i) {
     const item = visible[i]
-    const { placement: { walkM }, phase, heights, evidence } = item
-    const time = clock * (0.8 + 0.3 * phase) + phase * 8
+    const { placement: { walkM }, phase, evidence } = item
     const kind = evidence.form.pose
     if (motionPreference.matches) {
       if (carrier) mesh.setMatrixAt(i, matrixOf(item))
       stroke.morphTargetInfluences[0] = 0
     } else if (walkM) {
-      const { distance, turn, stride } = walkingPose(walkM, time, kind === 'cart')
-      step.makeRotationZ(turn + (kind === 'yoke' ? 0.12 * stride : 0)).setPosition(0, distance, 0).premultiply(matrixOf(item))
-      if (heights.length) {
-        const d = Math.abs(distance), j = Math.floor(d)
-        step.elements[14] = MathUtils.lerp(heights[j], heights[Math.ceil(d)], d - j)
-      }
+      stroke.morphTargetInfluences[0] = walkingStep(item)
       mesh.setMatrixAt(i, step)
-      stroke.morphTargetInfluences[0] = stride
     } else {
       // Work in place. Carriers without a clear walk shift their weight under the load.
-      const beat = Math.sin(time * (kind === 'kneel' ? 4 : kind === 'hoe' ? 2.5 : 1.5))
+      const beat = Math.sin(timeOf(phase) * (kind === 'kneel' ? 4 : kind === 'hoe' ? 2.5 : 1.5))
       if (carrier) {
         mesh.setMatrixAt(i, step.makeRotationZ(beat * 0.16).premultiply(matrixOf(item)))
         stroke.morphTargetInfluences[0] = 0
@@ -293,7 +300,12 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
         if (near && (anchor.x - x) ** 2 + (anchor.y - y) ** 2 <= reach * reach) {
           shown.push(item)
         } else {
-          positions.setXYZ(count, (x - origin.x) / scale, (origin.y - y) / scale, z + 1.2)
+          if (item.placement.walkM && motionPreference && !motionPreference.matches) {
+            walkingStep(item)
+            positions.setXYZ(count, step.elements[12], step.elements[13], step.elements[14] + 1.2)
+          } else {
+            positions.setXYZ(count, (x - origin.x) / scale, (origin.y - y) / scale, z + 1.2)
+          }
           if (colour) colours.setXYZ(count, colour.r, colour.g, colour.b)
           count++
         }

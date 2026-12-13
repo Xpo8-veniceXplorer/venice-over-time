@@ -11,7 +11,7 @@ import {
 import { toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
 import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
-import { mountPeople, peopleDetailZoom, walkingPose } from '../src/people.js'
+import { mountPeople, walkingPose } from '../src/people.js'
 import { hasPeople, peopleEditionIds, peopleShown, showPeople } from '../src/people-switch.js'
 import { readState, stateURL } from '../src/state.js'
 
@@ -155,6 +155,14 @@ for (const id of editions) {
   })
 }
 
+test('the Royal Gardens are closed to public foot traffic in 1846', () => {
+  const { open } = groundContext('1846', record('1846'))
+  assert.equal(open(...toLocal([12.338833, 45.4330338]), 0.4), false)
+  const zecca = 'san-marco-ponte-de-la-zecca-o-de-la-pescaria'
+  assert.ok(!shipped('1846').people.some(row => row[6] === zecca))
+  assert.ok(shipped('c1863').people.some(row => row[6] === zecca))
+})
+
 test('the placement repeats exactly', () => {
   for (const id of editions.slice(0, 2)) {
     const data = record(id)
@@ -225,7 +233,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
     delete globalThis.document
   })
   t.mock.timers.enable({ apis: ['setTimeout'] })
-  let now = 0, frames = 0, readings = 0, x = 100
+  let now = 0, frames = 0, readings = 0, x = 100, zoom = 18
   t.mock.method(performance, 'now', () => now)
   const baked = shipped('421')
   const [row] = baked.people
@@ -234,7 +242,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   const scene = new Scene()
   const events = new Map()
   const map = {
-    getCenter: () => ({ lng, lat }), getZoom: () => 18, getPixelRatio: () => 1, project: () => ({ x, y: 100 }),
+    getCenter: () => ({ lng, lat }), getZoom: () => zoom, getPixelRatio: () => 1, project: () => ({ x, y: 100 }),
     getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
     on: (event, handler) => events.set(event, handler), off: event => events.delete(event),
     triggerRepaint: () => frames++,
@@ -266,6 +274,14 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   const shin = new Raycaster(new Vector3(2, 0.16, 0.13).applyMatrix4(matrix),
     new Vector3(-1, 0, 0).transformDirection(matrix))
   assert.equal(shin.intersectObject(mesh)[0]?.instanceId, 0)
+  zoom = 16.49
+  events.get('move')()
+  const dots = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
+  const point = new Vector3().fromBufferAttribute(dots.geometry.getAttribute('position'), 0)
+  assert.ok(point.setZ(moved.z).distanceTo(moved) < 0.001, 'the dot stays on the current step')
+  zoom = 16.5
+  events.get('move')()
+  assert.equal(mesh.userData.people[ray.intersectObject(mesh)[0].instanceId].id, row[0])
   events.get('idle')()
   for (let i = 0; i < 8; i++) {
     t.mock.timers.tick(100)
@@ -332,7 +348,7 @@ test('people show at every zoom, with dots beyond the detailed figures and no du
   for (zoom = 9; zoom <= 18; zoom += 0.25) {
     handlers.get('move')()
     assert.equal(total(), baked.people.length, 'zoom ' + zoom)
-    assert.equal(detailed() > 0, zoom >= peopleDetailZoom)
+    assert.equal(detailed() > 0, zoom >= 16.5)
     assert.ok(dots.visible, 'other islands still have dots')
   }
   assert.equal(figures.find(child => child.userData.people.length).userData.people[0].attributes.roof.grade, 'N')

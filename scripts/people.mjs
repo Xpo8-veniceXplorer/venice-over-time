@@ -17,6 +17,7 @@ import { exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
 import { bridges1500 } from '../src/bridges-1500.js'
 import { periodBridgeEditions } from '../src/bridges-period.js'
 import { campoFixtureForms, campoFixturesFor } from '../src/campo-fixture-evidence.js'
+import { cityGardenOutlines } from '../src/city-gardens.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
@@ -189,7 +190,9 @@ function sitesFor(id, rule) {
       : id === 'c1600' ? bridges1500.filter(b => b.features.some(key => periodBridgeEditions.c1729.forms.has(key)))
         : id === 'today' ? periodBridgeEditions['1997'].bridges.filter(b => !b.last && b.features.length)
           : periodBridgeEditions[id].bridges.filter(b => b.features.length)
-    return bridges.map(({ id, lonLat }) => ({ id, coordinate: lonLat }))
+    // The 1846 Royal Gardens include the waterfront avenue west of the Zecca until it opens in 1857.
+    return bridges.filter(bridge => id !== '1846' || bridge.id !== 'san-marco-ponte-de-la-zecca-o-de-la-pescaria')
+      .map(({ id, lonLat }) => ({ id, coordinate: lonLat }))
   }
   return rule.sites ?? []
 }
@@ -224,6 +227,7 @@ export function groundContext(id, record) {
     const index = cityWalls(id, points)
     walls.items = index.items
     walls.cells = index.cells
+    for (const outline of cityGardenOutlines(id)) walls.add([outline.map(toLocal)])
     segments = bridgeSegments(points)
   } else if (blockEditions.includes(id)) {
     water = waterTest(id)
