@@ -274,6 +274,8 @@ function renderStory() {
   const own = p && era.mode === 'early' ? allPlaces.find(place => place.id === p.id)?.observations ?? p.observations : p?.observations
   const timeline = p ? withHistory(own, placeHistories.get(p.id)) : []
   const closest = p && nearestObservation(era.mode === 'early' ? p : { observations: timeline }, era.year)
+  // The headline keeps a card entry's own short text; its long account opens in the list below.
+  const lead = p && (p.observations.find(item => item.year === closest.year) ?? closest)
   const title = state.terrainReference ? t.early.terrainReference : area?.name[locale] ?? p.name
   const context = state.terrainReference || area ? era.label : p.district
   $('peek').innerHTML =
@@ -329,13 +331,13 @@ function renderStory() {
     <p class="grade-legend">${gradeLegend(locale)}</p></section>` : ''
   // The dated observation and its first source lead, then the actions. Its further sources, and the reconstruction's
   // notes and alternative views, wait in Evidence and readings.
-  const [source, ...moreSources] = citations(closest)
+  const [source, ...moreSources] = citations(lead)
   const readings = (moreSources.length ? `<section class="model-note"><h3>${h(t.otherSources)}</h3><div>${moreSources.join('')}</div></section>` : '') +
     (model ? `${rialto}<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
       <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div></section>${camerlenghi}` : '')
   $('story').innerHTML =
-    header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${h(closest.dateLabel?.[locale] ?? closest.year)}</span>${exact ? t.evidence : t.nearest}</p>
-    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${source}</div></section>${formCard}
+    header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${h(lead.dateLabel?.[locale] ?? lead.year)}</span>${exact ? t.evidence : t.nearest}</p>
+    <h3>${h(lead.title[locale])}</h3><p>${h(lead.text[locale])}</p>${source}</div></section>${formCard}
     ${model ? `<div class="model-actions story-actions">${mouthView}${rialtoView ? `<button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>` : ''}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div>` : ''}
     ${readings ? `<details class="readings"><summary>${h(t.readings)}</summary>${readings}</details>` : ''}
     ${acrossTime(p, timeline, closest, opened)}

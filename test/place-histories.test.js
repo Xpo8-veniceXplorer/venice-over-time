@@ -22,6 +22,7 @@ const entry = (id, item) => {
 const bases = { A: 'primary-record', B: 'independent-sources', C: 'single-source' }
 const graded = (where, item) => {
   if (item.grade === undefined) return assert.equal(item.basis, undefined, where)
+  assert.ok(Object.hasOwn(bases, item.grade), `${where} grade`)
   assert.equal(item.basis, bases[item.grade], where)
   if (item.grade === 'C') bilingual(item.pending, `${where} pending`)
 }
@@ -74,8 +75,10 @@ test('a card entry’s long account takes its place in the list, under its title
     citations: [{ title: { en: 'X', it: 'X' }, url: 'https://x.example' }] }]
   const later = { year: 1588, title: { en: 'Stone', it: 'Pietra' }, text: { en: 'S.', it: 'S.' }, source: 'S', url: 'https://s.example' }
   const earlier = { year: 1180, title: { en: 'First', it: 'Primo' }, text: { en: 'F.', it: 'F.' }, source: 'F', url: 'https://f.example' }
+  // The account cannot replace the card entry's title or source, even when it carries its own.
   const account = { year: 1500, card: true, text: { en: 'Long.', it: 'Lungo.' }, grade: 'B', basis: 'independent-sources',
-    citations: [{ title: { en: 'Y', it: 'Y' }, url: 'https://y.example' }] }
+    citations: [{ title: { en: 'Y', it: 'Y' }, url: 'https://y.example' }],
+    title: { en: 'Other', it: 'Altro' }, source: 'Other', url: 'https://other.example', dateLabel: { en: 'c. 1500', it: '1500 circa' } }
   const list = withHistory(card, [earlier, account, later])
   assert.deepEqual(list.map(item => item.year), [1180, 1500, 1588])
   assert.deepEqual(list[1], { ...card[0], text: account.text, grade: 'B', basis: 'independent-sources',

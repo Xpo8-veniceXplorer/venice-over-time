@@ -327,9 +327,9 @@ export function withHistory(observations, history = []) {
     ...observations.map(item => {
       const account = accounts.get(item.year)
       if (!account) return item
-      const merged = { ...item, ...account, year: item.year, citations: [...(item.citations ?? []), ...(account.citations ?? [])] }
-      delete merged.card
-      return merged
+      const { text, grade, basis, pending, picture } = account
+      return Object.fromEntries(Object.entries({ ...item, text, grade, basis, pending, picture,
+        citations: [...(item.citations ?? []), ...(account.citations ?? [])] }).filter(([, value]) => value !== undefined))
     }),
     ...history.filter(item => !item.card),
   ].sort((a, b) => a.year - b.year)
