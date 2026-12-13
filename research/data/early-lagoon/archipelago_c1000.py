@@ -33,6 +33,8 @@ c. 1100, centred on the parish core of research/data/period-city/medieval-edges.
 disc fills only the marsh of the archipelago: it keeps off the firm ground, the lakes, the canal, the San Gregorio
 marsh and the places where the packet puts no house at either date (ABSENT_AT_BOTH), and it fills no open water, so
 a disc at San Giorgio, Murano or the Lido adds nothing. The c. 1000 file is not changed.
+The five additional neighbourhoods attested with houses in the April 1106 fire are a separate inference for c. 1100.
+Their locators lie on tidal flats. Limit their ground to the later town and keep the surveyed and modelled channels open.
 
 c. 1120 (builtGround.c1120 in research/data/early-1120.json) keeps the c. 1100 ground and writes
 rivoalto-archipelago-c1120.json: a disc round each of the 48 churches the packet selects (selectedIds), centred on the
@@ -48,7 +50,7 @@ import math
 import random
 from pathlib import Path
 
-from shapely.geometry import Point, Polygon, shape
+from shapely.geometry import LineString, Point, Polygon, shape
 from shapely.ops import unary_union
 
 from archipelago import (
@@ -287,7 +289,7 @@ def main():
         "millLakes": multipolygon(mill.simplify(SIMPLIFY_M)),
         "saltPans": {group: multipolygon(pans) for group, pans in salt.items()},
     }, separators=(",", ":")) + "\n")
-    made_c1100 = main_c1100(made, islands, firm, lakes, canal, gregorio)
+    made_c1100 = main_c1100(made, islands, firm, lakes, canal, gregorio, survey, c840["channels"], axis)
     main_c1120(made_c1100, islands, firm, lakes, canal, gregorio, survey, c840["channels"])
 
 
@@ -311,19 +313,32 @@ def church_discs():
     return discs
 
 
-def main_c1100(made, islands, firm, lakes, canal, gregorio):
+def main_c1100(made, islands, firm, lakes, canal, gregorio, survey, channels, axis):
     """c. 1100: the made ground of c. 1000 and the packet's church discs, filled where they meet the archipelago's marsh."""
     discs = church_discs()
     absent = unary_union([point(lonlat).buffer(radius, quad_segs=16) for name, lonlat, radius in NEVER if name in ABSENT_AT_BOTH])
     round_churches = unary_union([point(lonlat).buffer(radius, quad_segs=16) for _, lonlat, radius, _ in discs])
     fill = round_churches.intersection(islands).difference(firm).difference(lakes).difference(canal).difference(gregorio)
+    # The annals date the fire, not the founding of the neighbourhoods. Keep the inferred ground separate
+    # from the 26 church records. Use the same 80 m catchment and proxy for the banks as at c. 1120.
+    packet = json.loads(PACKET_C1120.read_text(encoding="utf-8"))
+    before_fire = {p["id"]: p["locator"]["coordinate"] for p in packet["parishes"]
+                   if p["id"] in {"san-barnaba", "san-basilio", "angelo-raffaele", "san-trovaso", "san-vidal"}}
+    # Use the c. 1000 bank model and the area of an 80 m disc. A search radius is not a shoreline.
+    neighbourhoods = unary_union([ellipse(random.Random(name), axis, (name, at, math.pi * 80**2 / 10_000, 1.5, None))
+                                 for name, at in before_fire.items()])
+    flats = neighbourhoods.intersection(later_town()).difference(survey).difference(channels)
+    fill = fill.union(flats.difference(firm).difference(lakes).difference(canal).difference(gregorio))
     # Every piece of the fill is kept, however small, so no sliver of marsh is left between it and the c. 1000 ground.
     added = unary_union([part for part in parts(fill.difference(absent).difference(made)) if part.area >= 1])
     OUTPUT_C1100.write_text(json.dumps({
         "method": {
             "inputs": ["research/data/early-lagoon/rivoalto-archipelago-c1000.json (the made ground, lakes and canal of c. 1000)",
                        "research/data/early-1000-1100.json (builtGround.c1100: the church discs and their statuses)",
-                       "research/data/period-city/medieval-edges.json (the parish cores)"],
+                       "research/data/period-city/medieval-edges.json (the parish cores)",
+                       "research/data/early-1120.json (April 1106 fire and later church locators)",
+                       "research/data/early-lagoon/bathymetry-2002.json (surveyed channels)"],
+            "preFireLocators": before_fire,
             "discs": [[church, list(centre), radius, where] for church, centre, radius, where in discs],
             "absentAtBoth": ABSENT_AT_BOTH,
         },
@@ -354,7 +369,13 @@ def main_c1120(made_c1100, islands, firm, lakes, canal, gregorio, survey, channe
     luprio = unary_union([rectangle(*entry[1:]) for entry in SALT_PANS["rivoalto"] if entry[0] in REMOVED_C1120])
     ground = unary_union([islands, later_town()])
     fill = new.intersection(ground).difference(firm).difference(lakes).difference(canal).difference(gregorio)
-    fill = fill.difference(survey).difference(channels).difference(luprio).difference(absent)
+    # Keep the Batario open until Ziani (1172–78). Follow the c. 1100 gap through its north bend.
+    # Reserve 16 m within the 8–20 m range for a secondary rio (land-and-water-use.md). The
+    # earlier banks still limit its width. Neither the course nor the width is measured.
+    course = [(12.3388, 45.4336), (12.33868, 45.43433), (12.33868, 45.4351),
+              (12.33882, 45.4353), (12.33903, 45.4355)]
+    batario = LineString([point(at) for at in course]).buffer(8, quad_segs=4)
+    fill = fill.difference(survey).difference(channels).difference(luprio).difference(absent).difference(batario)
     # Every piece is kept, however small, as at c. 1100.
     added = unary_union([part for part in parts(fill.difference(made_c1100)) if part.area >= 1])
     salt = {group: unary_union([rectangle(*entry[1:]) for entry in entries]) for group, entries in SALT_PANS_C1120.items()}

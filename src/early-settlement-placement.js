@@ -1,4 +1,4 @@
-// Placement of the conjectural houses of c. 700, c. 840, c. 1000 and c. 1100 on the firm ground of the lagoon model.
+// Placement of the conjectural houses from c. 700 to c. 1120 on the firm ground of the lagoon model.
 // scripts/early-settlement.mjs feeds it the terrain, the detailed sites and the working values of
 // research/data/early-settlement.json and writes research/data/early-settlement-<edition>.geojson.
 // The app reads only that output, never this module.
@@ -8,9 +8,8 @@
 // A nucleus takes the free slots nearest its anchors (churches or excavations) up to the edge of
 // its largest extent. Where the firm ground runs out it places fewer houses and reports the shortfall.
 // The civitas of c. 1000 stands in planned rows: a tighter frontage, two rows back to back, then a lane.
-// At c. 1100 a share of the two-level houses is masonry, and the Rialto market's stalls stand in rows in its block. At c. 1120
-// the masonry houses stand in the first row on the bank, and the Gradenigo canal front of 1051, a row of two-storey stalls,
-// stands on the Grand Canal bank facing the water.
+// From c. 1100 a share of the two-level houses is masonry. Timber stalls stand in rows in the Rialto market
+// and the two-storey Gradenigo shops of 1051 face the Grand Canal. At c. 1120 masonry houses take the first bank row.
 
 const earthRadius = 6371008.8
 const latitude0 = 45.437
@@ -195,10 +194,9 @@ export function region(polygons) {
         const middle = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
         const inLeft = contains([middle[0] + left[0] * 0.4, middle[1] + left[1] * 0.4])
         const inRight = contains([middle[0] - left[0] * 0.4, middle[1] - left[1] * 0.4])
-        if (inLeft === inRight) continue
-        const edge = { a, b, inward: inLeft ? left : [-left[0], -left[1]] }
-        edges.push(edge)
-        index.add(edge, bounds([a, b]))
+        // Bank samples skip internal edges and narrow slivers. A yard needs every edge.
+        index.add({ a, b, bank: inLeft !== inRight }, bounds([a, b]))
+        if (inLeft !== inRight) edges.push({ a, b, inward: inLeft ? left : [-left[0], -left[1]] })
       }
     }
   }
@@ -206,10 +204,31 @@ export function region(polygons) {
     contains,
     /** Boundary edges in ring order, with the side of the set. */
     edges,
+    // Between consecutive edge crossings the line is wholly inside or wholly outside. A shared
+    // edge between two land cells is safe, even when a strip of marsh a few cm wide would not be.
+    containsSegment(a, b) {
+      const dx = b[0] - a[0], dy = b[1] - a[1]
+      const cuts = [0, 1]
+      for (const { a: c, b: d } of index.near(bounds([a, b]))) {
+        const ex = d[0] - c[0], ey = d[1] - c[1]
+        const det = dx * ey - dy * ex
+        if (!det) continue
+        const x = c[0] - a[0], y = c[1] - a[1]
+        const t = (x * ey - y * ex) / det, u = (x * dy - y * dx) / det
+        if (t > 0 && t < 1 && u >= 0 && u <= 1) cuts.push(t)
+      }
+      cuts.sort((x, y) => x - y)
+      for (let i = 1; i < cuts.length; i++) {
+        if (cuts[i] === cuts[i - 1]) continue
+        const t = (cuts[i - 1] + cuts[i]) / 2
+        if (!contains([a[0] + t * dx, a[1] + t * dy])) return false
+      }
+      return true
+    },
     /** Whether a whole quadrilateral lies inside the set. @param {number[][]} quad */
     containsQuad(quad) {
       if (!quad.every(contains)) return false
-      return !index.near(bounds(quad)).some(({ a, b }) => segmentMeetsQuad(a, b, quad))
+      return !index.near(bounds(quad)).some(({ a, b, bank }) => bank && segmentMeetsQuad(a, b, quad))
     },
   }
 }
@@ -222,7 +241,8 @@ export function region(polygons) {
  */
 export function solid(area, rect, spacing) {
   if (!spacing) return true
-  const [a, b, , d] = corners(rect)
+  // Check the grid the exported footprint will have. Rounding can change the number of intervals along a side.
+  const [a, b, , d] = corners(rect).map(point => toLocal(toLngLat(point)))
   const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - a[0], d[1] - a[1]]
   const [m, n] = [u, v].map(side => Math.ceil(Math.hypot(side[0], side[1]) / spacing))
   for (let i = 0; i <= m; i++) {
@@ -510,7 +530,12 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
     const behind = house => [
       ...own.filter(slot => slot.sample === house.slot.sample && slot.row > house.row),
       ...own.filter(slot => slot.row > 0 && Math.hypot(slot.point[0] - house.slot.point[0], slot.point[1] - house.slot.point[1]) <= 25),
-    ]
+    ].filter(slot => {
+      // The bank samples may coincide even if the buildings lie far apart or across a channel.
+      const start = house.rect.centre, end = rectAt(slot, rules.types.shed).centre
+      const dx = end[0] - start[0], dy = end[1] - start[1]
+      return Math.hypot(dx, dy) <= 25 && dx * house.rect.u[0] + dy * house.rect.u[1] > 0 && land.containsSegment(start, end)
+    })
     let households = 0, extra = 0, wanted = 0, twoLevel = 0, masonry = 0, owed = 0
     const extraPerHousehold = rules.buildingsPerHousehold - 1
     // A nucleus holds no more households than its firm ground carries at its highest density.

@@ -209,13 +209,17 @@ function editionData(data, own, edition) {
   const carry = entries => from && entries && Object.hasOwn(entries, from) && !Object.hasOwn(entries, edition)
     ? { ...entries, [edition]: entries[from] } : entries
   const W = data.waterAndYards
-  const nuclei = data.nuclei.map(nucleus => ({ ...nucleus, editions: carry(nucleus.editions) }))
+  // The later packet replaces the five pre-fire estimates with its own counts and church records.
+  const nuclei = data.nuclei.filter(nucleus => !own.newNuclei.some(next => next.id === nucleus.id))
+    .map(nucleus => ({ ...nucleus, editions: carry(nucleus.editions) }))
   return {
     ...data,
     sources: { ...data.sources, ...own.sources },
     // The edition's own house dimensions and storeys, where its packet gives them, replace the shared ones.
     parameters: { ...data.parameters, ...own.sharedParameters, ...own.parameters,
-      ...(from && { [edition]: { ...data.parameters[from], ...own.parameters[edition] } }) },
+      ...(from && { [edition]: { ...data.parameters[from],
+        neverZones: data.parameters[from].neverZones.filter(zone => !zone.only || zone.only === edition),
+        ...own.parameters[edition] } }) },
     nuclei: [...(from ? nuclei : data.nuclei).map(nucleus => own.nuclei[nucleus.id]
       ? { ...nucleus, editions: { ...nucleus.editions, ...own.nuclei[nucleus.id] } } : nucleus), ...own.newNuclei],
     waterAndYards: { ...W, ...Object.fromEntries(Object.keys(W).map(key => [key, carry(W[key])])),
@@ -293,6 +297,8 @@ export function buildEditions() {
     const highLand = polygonsOf(({ classes, zone }) => classes[2] === 'land' || (classes[1] === 'land' && madeGround.has(zone)))
     const waterPolygons = polygonsOf(({ classes }) => water.includes(classes[1]))
     const excludedZones = new Set(nuclei.flatMap(({ nucleus }) => nucleus.excludeTerrainZones ?? []))
+    // Leave the pre-Ziani square clear of domestic buildings, plots and landings.
+    excludedZones.add('san-marco-campanile-ground')
     const footprints = siteFootprints(edition, data)
     // The discs where the lagoon model puts no house before 1000, read from the file that drew its made ground round them.
     const discsText = E.neverBefore1000 && read(E.neverBefore1000.file)
