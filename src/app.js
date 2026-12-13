@@ -5,7 +5,7 @@ import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, nearestObservation, normalized, withHistory } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, c1120Readings, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { hasPeople, showPeople } from './people-switch.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
@@ -134,9 +134,9 @@ try {
 // A link that sets a reading, sea level, terrain reference or hidden conjectural houses other than the default opens Evidence and readings,
 // on load and on Back or Forward. Early links always carry the sea level and reading, so their presence alone does not.
 // Opening or closing it holds across editions.
-const setsReading = ({ water, reading, inscription, arcades, houses, settlement, terrainReference }) =>
+const setsReading = ({ water, reading, inscription, arcades, houses, narthex, fosca, settlement, terrainReference }) =>
   water !== 'working' || reading !== defaultChurchReading || inscription !== inscriptionReading('') ||
-  Boolean(arcades || houses || settlement || terrainReference)
+  Boolean(arcades || houses || narthex || fosca || settlement || terrainReference)
 let readingsOpen = setsReading(state)
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
@@ -216,7 +216,7 @@ function placeList() {
       .join('') || '<p>' + t.empty + '</p>'
 }
 function citations(observation) {
-  const sources = [{ url: observation.url, title: observation.source },
+  const sources = [{ url: observation.url, title: locale === 'it' ? observation.sourceIt ?? observation.source : observation.source },
     ...(observation.citations ?? []).map(source => ({ url: source.url, title: source.title[locale] }))]
   return sources.map(({ url, title }) =>
     `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`)
@@ -486,7 +486,7 @@ async function renderMap() {
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
       const todaySplit = city && state.todaySplit && era.id !== 'today'
-      const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1200', 'c1346'].includes(era.id)
+      const earlyDetails = city && !state.terrainReference && ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1200', 'c1346'].includes(era.id)
       if (!geography || (early && !earlyRenderer) || ((legacyCity || todaySplit) && !reconstruction) ||
           (earlyDetails && !earlyReconstruction)) {
         if (city) host.setAttribute('data-scene-loading', '')
@@ -845,6 +845,8 @@ document.addEventListener('change', (event) => {
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
   else if (field.matches('[data-torcello-houses]')) state.houses = field.value === torcelloHouseReading ? torcelloHouseReading : ''
+  else if (field.matches('[data-c1120-narthex]')) state.narthex = field.value === c1120Readings.narthex.value ? field.value : ''
+  else if (field.matches('[data-c1120-fosca]')) state.fosca = field.value === c1120Readings.fosca.value ? field.value : ''
   else if (field.matches('[data-early-settlement]')) state.settlement = field.value === hiddenSettlement ? hiddenSettlement : ''
   else if (field.matches('[data-early-reading]')) state.reading = churchReadings.find(reading => reading === field.value) ?? state.reading
   else if (field.matches('[data-early-inscription]')) state.inscription = inscriptionReading(field.value)
@@ -1347,7 +1349,8 @@ window.addEventListener('popstate', () => {
     (state.era !== bovolo.edition || state.view !== '3d')
   const sampleOutOfView = infoControl.querySelector('[data-santa-croce-sample]') &&
     (previous.building !== state.building || previous.era !== state.era || previous.view !== state.view)
-  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.houses !== state.houses || bovoloOutOfView || sampleOutOfView ||
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.houses !== state.houses ||
+      previous.narthex !== state.narthex || previous.fosca !== state.fosca || bovoloOutOfView || sampleOutOfView ||
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
   restoreTrace()
   // A restored entry that sets a reading shows it, as the link does on load.

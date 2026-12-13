@@ -2,7 +2,9 @@ import maplibregl from 'maplibre-gl'
 
 export const sanNicoloId = 'medieval-lido-san-nicolo-church'
 export const sanNicoloGroundId = 'medieval-lido-san-nicolo-church-ground'
-export const sanNicoloEras = ['c1100', 'c1200', 'c1346']
+export const sanNicoloEras = ['c1100', 'c1120', 'c1200', 'c1346']
+// The editions whose Lido shore holds the whole basilica, so that no support patch is drawn.
+const shoreEras = ['c1100', 'c1120']
 // Centre of the west front, fitted to the surviving south arcade. Local +y runs toward the apses.
 export const sanNicoloFront = /** @type {[number, number]} */ ([12.381530, 45.427920])
 export const sanNicoloBearing = 86
@@ -54,12 +56,15 @@ const sanNicoloAppearance = {
 
 // The roof's covering in each edition. The beam seats of the survey support a higher central roof; its covering is inferred
 // from the lagoon's other churches of the date: reused Roman flanged tiles before the kilns of 1197, curved clay tiles after.
+/** @type {import('./period-materials.js').Appearance['roof']} */
+const flangedRoof = { value: 'roman-flanged-roof-tile', grade: 'C', sourceIds: ['san-nicolo-survey', 'altinum-late-church'], note: {
+  en: 'Beam seats support a higher central roof. The survey finds reused Roman brick above the arcade, and the atlas dates the curved tiles of the lagoon’s kilns from 1197, so the roof of 1053–1063 is drawn in reused Roman flanged tiles, as at Altinum’s late hall and Torcello at c. 1100. The pitch and the apse coverings are illustrative.',
+  it: 'Gli appoggi delle travi indicano una copertura centrale più alta. Il rilievo trova laterizi romani di reimpiego sopra l’arcata, e l’atlante data i coppi delle fornaci lagunari dal 1197, perciò il tetto del 1053–1063 è reso con tegole romane ad alette di reimpiego, come nell’aula tarda di Altino e a Torcello intorno al 1100. Pendenza e coperture delle absidi sono indicative.',
+} }
 /** @type {Record<string, import('./period-materials.js').Appearance['roof']>} */
 const sanNicoloRoofs = {
-  c1100: { value: 'roman-flanged-roof-tile', grade: 'C', sourceIds: ['san-nicolo-survey', 'altinum-late-church'], note: {
-    en: 'Beam seats support a higher central roof. The survey finds reused Roman brick above the arcade, and the atlas dates the curved tiles of the lagoon’s kilns from 1197, so the roof of 1053–1063 is drawn in reused Roman flanged tiles, as at Altinum’s late hall and Torcello at c. 1100. The pitch and the apse coverings are illustrative.',
-    it: 'Gli appoggi delle travi indicano una copertura centrale più alta. Il rilievo trova laterizi romani di reimpiego sopra l’arcata, e l’atlante data i coppi delle fornaci lagunari dal 1197, perciò il tetto del 1053–1063 è reso con tegole romane ad alette di reimpiego, come nell’aula tarda di Altino e a Torcello intorno al 1100. Pendenza e coperture delle absidi sono indicative.',
-  } },
+  c1100: flangedRoof,
+  c1120: flangedRoof,
   ...Object.fromEntries(['c1200', 'c1346'].map(eraId => [eraId, { value: 'clay-roof-tile', grade: 'C',
     sourceIds: ['san-nicolo-survey', 'torcello-cathedral-iccd'], note: {
       en: 'Beam seats support a higher central roof. From 1197 the lagoon’s kilns make curved clay tiles, which the surviving medieval churches of the lagoon carry, as the heritage catalogue records at Torcello, so the roof is drawn in them. The pitch and the apse coverings are illustrative.',
@@ -85,12 +90,12 @@ export const sanNicoloPacket = {
     },
   },
   features: [{
-    // The east end extends past the schematic precinct. Supply only the local building ground. At c. 1100 the terrain's
-    // San Nicolò shore holds the whole basilica, so the patch is drawn only with the precinct of c. 1200 and c. 1346.
+    // The east end extends past the schematic precinct. Supply only the local building ground. At c. 1100 and c. 1120 the
+    // terrain's San Nicolò shore holds the whole basilica, so the patch is drawn only with the precinct of c. 1200 and c. 1346.
     geometry: { type: 'Polygon', coordinates: [[[-9, -2], [9, -2], [9, 23], [-9, 23], [-9, -2]].map(mapPoint)] },
     properties: {
       id: sanNicoloGroundId,
-      eras: sanNicoloEras.filter(eraId => eraId !== 'c1100'),
+      eras: sanNicoloEras.filter(eraId => !shoreEras.includes(eraId)),
       site: 'medieval-lido-mainland',
       kind: 'land',
       height: 0,

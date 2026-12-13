@@ -1,0 +1,290 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1120",
+  "key": "northern-lagoon/c1120",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1120 edition (Claude Opus)",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Round 2 passes. Murano again draws five masonry houses among its 105 households, as at c. 1100: three in reused Roman brick and two in altinella brick. Having no first row on the bank, it places them in its inland rows, and the generated bilingual reasoning states this exception. The method note now says that the northern nuclei are laid out afresh, and its Departures give the footprints kept from c. 1100: 92 of 320 at Torcello, 90 of 210 at Murano and 11 of 24 at Ammiana, counts confirmed by script. Rando (1992) is registered and cited on Santa Maria di Murano. Santa Fosca’s later date is now a cited, bilingual switch at Torcello (fosca=later), which removes its footprint, mesh and terrace. The campanile and Santa Fosca stand whole on their ground at every zoom checked, and the people at work stand in open plots on dry ground. The c. 1100 outputs are unchanged.",
+    "it": "Il secondo turno supera la verifica. Murano disegna di nuovo cinque case in muratura tra i suoi 105 nuclei familiari, come intorno al 1100: tre in laterizi romani di reimpiego e due in altinelle. Non avendo una prima fila sulla riva, le colloca nelle sue file interne, e le motivazioni bilingui generate dichiarano questa eccezione. La nota di metodo ora dice che i nuclei settentrionali sono disposti di nuovo, e le sue Deviazioni indicano le impronte mantenute dal 1100 circa: 92 su 320 a Torcello, 90 su 210 a Murano e 11 su 24 ad Ammiana, conteggi confermati tramite script. Rando (1992) è registrato e citato per Santa Maria di Murano. La datazione più tarda di Santa Fosca è ora un comando bilingue con citazioni a Torcello (fosca=later), che toglie la sua impronta, il modello e la terrazza. Il campanile e Santa Fosca sorgono interi sul loro terreno a ogni zoom verificato, e le persone al lavoro stanno in spazi aperti su terreno asciutto. Gli esiti del 1100 circa sono invariati."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1120-independent.json",
+  "reviewedHead": "ad16b4d47c6109959b86e4192b2466afb1063682",
+  "reviewRounds": 2,
+  "method": {
+    "en": "One independent pass against the diff from origin/main at 18549ab71, the base of the c. 1120 edition. Checked the six attributes of each northern site against the merged c. 1120 packet, the build’s method note and the c. 1200 records it carries back, and checked the bilingual reader text, landmark history and source register. The area follows northern-lagoon-c1100-independent.json, covering the Torcello, Murano and Ammiana nuclei, the San Salvatore di Murano hamlet and the site records north of Rivoalto. Drew 12 ordinary buildings using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Compared the northern settlement and terrain outputs with c. 1100 using scripts. Verified a release build, served locally with vite preview, in headless Chromium through the repository’s Playwright. Linked source sites were not opened during this review.",
+    "it": "Un’unica revisione indipendente delle modifiche rispetto a origin/main in 18549ab71, la base dell’edizione del 1120 circa. Sono stati verificati i sei attributi di ciascun sito settentrionale sulla base del pacchetto del 1120 circa, della nota di metodo della costruzione e delle schede del 1200 circa che essa riporta indietro, insieme ai testi bilingui del lettore, alla storia dei monumenti e al registro delle fonti. L’area segue northern-lagoon-c1100-independent.json e comprende i nuclei di Torcello, Murano e Ammiana, il piccolo abitato di San Salvatore di Murano e le schede dei siti a nord di Rivoalto. Sono stati estratti 12 edifici ordinari, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. Gli elementi generati dell’abitato e del terreno settentrionali sono stati confrontati con il 1100 circa tramite script. Una versione compilata, servita in locale con vite preview, è stata verificata con Chromium senza interfaccia grafica tramite il Playwright del repository. Durante la revisione non sono stati aperti i siti esterni delle fonti."
+  },
+  "sample": {
+    "run": "c1120-54e1cc4a143bcd56db58a7cb523dc76a642d8948",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds, of the Torcello, Murano, Ammiana and San Salvatore di Murano nuclei.",
+    "population": 560,
+    "requested": 12,
+    "ordinary": [
+      "c1120-torcello-house-061",
+      "c1120-torcello-house-092",
+      "c1120-torcello-house-013",
+      "c1120-ammiana-shed-009",
+      "c1120-ammiana-shed-001",
+      "c1120-torcello-house-074",
+      "c1120-murano-house-036",
+      "c1120-torcello-shed-074",
+      "c1120-torcello-shed-001",
+      "c1120-torcello-shed-036",
+      "c1120-murano-house-029",
+      "c1120-murano-house-044"
+    ],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 72,
+    "failedAttributes": 0,
+    "failureRate": 0,
+    "notes": [
+      "The population is 320 roof units at Torcello, 210 at Murano, 24 at Ammiana and 6 at San Salvatore di Murano, 6 more than the 554 of c. 1100.",
+      "The eight sampled houses are one storey, 4.5–5 × 8–10 m, with eaves of 2.8–3.0 m, wattle-and-daub walls and reed thatch at 50°. They fall within the packet’s 4 × 6 to 5 × 10 m, 2.5–3.2 m and thatch at 50° (45–60°).",
+      "The four sampled sheds are 3.5 × 6 m timber sheds with eaves of 2.2 m, roofed in reed thatch at 50° or shingle at 40°. They match the T7 open work-shed analogue of 3 × 5 to 4 × 8 m cited in each profile.",
+      "Each unit carries position C, footprint D, height D, roof D, appearance D and date C, with material C and colour D. The nucleus is located by its record, and the slot within it is illustrative, as the profile reasoning states. No curved tile is drawn."
+    ]
+  },
+  "originalFailures": [
+    {
+      "id": "c1120-settlement-murano",
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "At c. 1100 Murano draws 5 masonry houses among its 105 households: 3 in reused Roman brick and 2 in altinella brick, in inland rows 27–35. At c. 1120 it draws none. The new masonry.atBank rule finds no first-row slot at Murano, so those households get timber two-level houses instead: 11 timber two-level houses and no masonry. The packet keeps the c. 1100 shares (masonry 3–8%, working 5%), and no record dates a loss of stone houses at Murano between 1100 and 1120. Murano’s profile reasoning in the c. 1120 output still says that 5% of the households have a masonry house. The method note says that Torcello, Murano and Ammiana are drawn as at c. 1100, yet 506 of the 554 northern roof units of c. 1100 have moved and Murano’s wall mix has changed. None of the 506 overlapped the new campanile or Santa Fosca, and the Departures list does not record the change.",
+      "evidence": [
+        "research/data/early-1120.json#houses.parameters.c1120.masonrySharePct",
+        "research/notes/early/early-1120.md#ordinary-houses",
+        "research/notes/early/settlement-1120.md#houses",
+        "research/data/early-settlement-1120.json",
+        "research/data/early-settlement-c1120.geojson",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "Keep Murano’s masonry at the c. 1100 share. Where no first-row slot exists, put the domus maior at the front of its row or keep its c. 1100 slot, and record that as a departure from the bank placement. Then correct the method note’s statement that the northern nuclei are drawn as at c. 1100: say that masonry houses move to the first row and the layout is regenerated.",
+      "status": "resolved",
+      "resolvedAt": "ad16b4d47c6109959b86e4192b2466afb1063682",
+      "resolution": "Murano draws 5 masonry houses among 105 households (3 reused Roman brick, 2 altinella brick; c1120-murano-elite-001, -004, -006, -008, -010 in inland rows 27, 32, 33, 32 and 36), the same count and mix as at c. 1100. A nucleus with no first-row slot takes any of its own slots (src/early-settlement-placement.js, masonry.atBank). Murano’s profile reasoning (profiles.murano.reasoning.appearance in the c. 1120 output) gives the inland exception in English and Italian. research/notes/early/settlement-1120.md#houses gives 110 masonry houses in the city (4.7%), Murano’s five in inland rows. Its Departures entry “The northern nuclei move” replaces the claim that the nuclei are drawn as at c. 1100 and gives 92/320, 90/210 and 11/24 footprints kept, which an exact ring comparison of the c. 1100 and c. 1120 outputs reproduces."
+    },
+    {
+      "id": "murano-santa-maria-early-church",
+      "attributes": [
+        "date"
+      ],
+      "finding": "The c. 1120 evidence note cites Rando for the papal privilege of 1106, which repeats the Murano pieve among the pievi of Torcello. No Rando source is registered in early-c1120-sites.json, and the record’s c. 1120 sourceIds list only john-deacon-1008, so the reader cannot follow the c. 1120 evidence for this record.",
+      "evidence": [
+        "research/data/early-c1120-sites.json#c1120SiteEvidence.murano-santa-maria-early-church",
+        "research/notes/early/early-1120.md#landmarks"
+      ],
+      "correction": "Add Rando, ‘Le strutture della chiesa locale’ (Storia di Venezia, Treccani), which the packet links, to the sources of early-c1120-sites.json and to this record’s sourceIds.",
+      "status": "resolved",
+      "resolvedAt": "ad16b4d47c6109959b86e4192b2466afb1063682",
+      "resolution": "rando-1992 (Rando, ‘Le strutture della Chiesa locale’, Storia di Venezia I, 1992, the Treccani URL the packet links in research/data/early-1120.json) is registered in the sources of research/data/early-c1120-sites.json and listed on c1120SiteEvidence.murano-santa-maria-early-church.sourceIds. earlySiteFeatures('c1120') carries it on the record’s sourceIds, and the link has research-directory entries."
+    }
+  ],
+  "observations": [
+    "Torcello keeps its 160 households, Murano its 105 and Ammiana its 12. The masonry houses stand in the first row at Torcello (8 of 160) and Ammiana (1 of 12), as the packet’s bank placement requires. The two-level share is 10% at Torcello and 10.5% at Murano.",
+    "Northern terrain is unchanged from c. 1100 apart from the 0.01 m rise of the 1120 water fit (low −0.91, working −0.65, high −0.40 m). Santa Maria, San Salvatore and San Cipriano stand on the Murano land cell, and the two new Murano discs fill no open water.",
+    "No roof unit lies within 150 m of San Cipriano. The three San Salvatore households hold 0.21 ha of free disc ground, and their units stand 71–82 m from the church, at the edge of its 80 m disc.",
+    "The packet grades San Cipriano’s and San Salvatore’s footprints D, and the build grades them C from the measured Equilo churches. Santa Maria di Murano’s date is B in the build and C in the packet. Both follow the generic-church convention of c. 1100 and the method note’s church table, but neither appears under Departures.",
+    "The packet asks for Santa Fosca’s later date, with the church absent, as a switchable alternative. The site note publishes it as the alternative reading, but the scene has no switch. No source read in the atlas supports the later date, so the alternative carries no citation. Record this under Departures or add the switch.",
+    "Italian site notes, landmark history, place and edition text follow the English. The Murano history says Santa Maria stands beside San Salvatore, though the two are about 190 m apart."
+  ],
+  "siteChecks": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "grades": "C C C C C C",
+      "evidence": "Drawn as at c. 1100: the outline carried back from the surviving church, a 14 m basilica with a nave gable over lean-to aisles and masonry walls. The roof is reused Roman flanged tile (C, by analogy with Altinum). The c. 1120 evidence sets date C (John the Deacon, 1008; Lorenzoni’s second phase), and no record of 1100–1120 changes the form."
+    },
+    {
+      "id": "torcello-campanile",
+      "grades": "C C C C C C",
+      "evidence": "The c. 1200 record carried back: the modern outline, a 55 m shaft and a four-sided pyramid at 22°. The regional record dates the whole tower to the 11th century after Lorenzetti (date C). Masonry walls are C. The roof is reused Roman flanged tile instead of the surviving curved tile, which the atlas dates from 1197. The pyramid renders on the relief and stands on the cathedral ground at working and high water."
+    },
+    {
+      "id": "torcello-santa-fosca",
+      "grades": "C C C C C C",
+      "evidence": "The c. 1200 record carried back: the standing outline under a 22° gable from 9 m eaves, with a drum under a cone. Lorenzoni places it in the Orseolo works of the first half of the 11th century (date C), and the traditional 12th-century date stays the alternative. The roof is reused Roman flanged tile. The drum renders on the relief and stands on the ground at working and high water."
+    },
+    {
+      "id": "murano-santa-maria-early-church",
+      "grades": "C C D D D B",
+      "evidence": "The generic church carried from c. 1100. The February 999 charter dates it, and the c. 1120 note adds the 1106 privilege (Rando, unregistered: see failures). San Donato’s relics (1125) and the 1141 floor are excluded. It is a generic church, not a detailed site, as at c. 1100."
+    },
+    {
+      "id": "san-cipriano-di-murano-early-church",
+      "grades": "C C D D D C",
+      "evidence": "A 13 × 18 m generic church, 7 m high, laid east–west and centred on Calle San Cipriano (12.3493 E, 45.45363 N), the locator the packet gives. It is dated 1109–1111 from Corner’s summary of the grants of 1108–1109 (corner-1758). No houses or monastery buildings are drawn."
+    },
+    {
+      "id": "murano-san-salvatore-early-church",
+      "grades": "C C D D D C",
+      "evidence": "A 13 × 18 m generic church, 7 m high, centred on the medieval-murano-san-salvatore locator (12.35511 E, 45.45816 N). Built by the judge Domenico Mauro before April 1068, through Castagnetti (castagnetti-1992). It has an 80 m disc with a hamlet of 3 households on 0.21 ha of free ground."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium through the repository’s Playwright, on a local vite preview of the release build",
+    "cameras": [
+      "torcello (12.41924, 45.49854, zoom 17.7, pitch 45)",
+      "torcello campanile and Santa Fosca close views (zoom 18, pitch 60)",
+      "murano (12.355, 45.4565, zoom 16.2, pitch 45)",
+      "murano overhead (zoom 16)",
+      "san cipriano and san salvatore close views"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water"
+    ],
+    "captures": 21,
+    "consoleErrors": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "At c. 1120 Torcello shows the basilica-roofed cathedral, the 55 m campanile under its pyramid and Santa Fosca with its gable, drum and cone, each standing on the cathedral ground at working and high water, with no gap under the walls. At high water the houses on marsh are hidden. The flat view shows the three roof outlines.",
+      "The c. 1100 view shows the cathedral alone, and the c. 1200 view shows the same three forms as c. 1120.",
+      "Murano shows Santa Maria inside its nucleus, San Salvatore with three houses to its north-east, and San Cipriano alone at the Calle San Cipriano point, all on land, in 3D at working and high water and flat.",
+      "The reader shows the c. 1120 Torcello and Murano histories in English. No console or page errors and no request outside the local server."
+    ]
+  },
+  "regression": {
+    "stackBase": "18549ab71",
+    "result": "git diff 18549ab71 54e1cc4a1 is empty for early-c1100-sites.json, early-settlement-1100.json, early-settlement-c1100.geojson, geometry-c1100.json, rivoalto-archipelago-c1100.json, settlement-1100.md and the c. 1100 review record. The only c. 1100 file changed is test/early-c1100-edition.test.js, which inserts c. 1120 into the edition order. npm test passes 1393 of 1393, including the pinned hashes of the earlier outputs in early-terrain-c1120.test.js. The generators were not re-run in the shared worktree. The renderer change to conjectural wall feet in early-block-roofs.js applies to every edition, and the c. 1100 Torcello capture shows its houses on the ground."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1120.md",
+    "research/data/early-1120.json",
+    "research/notes/early/settlement-1120.md",
+    "research/data/early-c1120-sites.json",
+    "research/data/early-settlement-1120.json",
+    "research/data/early-settlement-c1120.geojson",
+    "research/data/early-settlement-c1100.geojson",
+    "research/data/early-lagoon/geometry-c1120.json",
+    "research/data/early-lagoon/geometry-c1100.json",
+    "research/data/early-north.json",
+    "research/data/period-appearance.json",
+    "src/early-roof-forms.js",
+    "src/early-relief.js",
+    "src/early-block-roofs.js",
+    "src/early-sites.js",
+    "src/early-editions.js",
+    "src/early-landmark-history.js",
+    "public/reviews/district-audits/northern-lagoon-c1100-independent.json",
+    "research/data/people/c1120.json",
+    "public/city/people/c1120.json",
+    "src/state.js",
+    "src/early-reader.js",
+    "src/early-roof-meshes.js",
+    "src/early-reconstruction.js",
+    "src/early-settlement-placement.js",
+    "scripts/early-settlement.mjs"
+  ],
+  "failures": [],
+  "rechecks": [
+    {
+      "run": "c1120-recheck-ad16b4d47c6109959b86e4192b2466afb1063682",
+      "date": "2026-12-13",
+      "reviewer": "Independent review of the c. 1120 edition (Claude Opus)",
+      "reviewedHead": "ad16b4d47c6109959b86e4192b2466afb1063682",
+      "status": "passed",
+      "original": {
+        "status": "corrections-required",
+        "reviewedHead": "54e1cc4a143bcd56db58a7cb523dc76a642d8948",
+        "reviewer": "Independent review of the c. 1120 edition (Claude Opus)",
+        "date": "2026-12-12",
+        "note": {
+          "en": "Torcello passes. The Orseolo cathedral is drawn as at c. 1100, and the campanile and Santa Fosca stand in their c. 1200 forms. All three are graded C on every attribute and roofed in reused Roman flanged tiles. San Cipriano stands alone at the Calle San Cipriano point, and San Salvatore stands at its locator with a three-household hamlet. All 72 sampled attributes pass. Two corrections are required. Murano loses all five masonry houses it has at c. 1100, although the packet keeps the c. 1100 shares, no record dates the loss and Murano’s own reasoning still claims 5%. Santa Maria di Murano cites Rando for the privilege of 1106 without a registered source.",
+          "it": "Torcello supera la verifica. La cattedrale orseoliana è disegnata come intorno al 1100, e il campanile e Santa Fosca sorgono nelle forme del 1200 circa. Tutti e tre hanno grado C in ogni attributo e tetti di tegole romane ad alette di reimpiego. San Cipriano sorge isolata sul punto della Calle San Cipriano, e San Salvatore sorge sul suo indicatore con un piccolo abitato di tre nuclei familiari. Tutti i 72 attributi del campione superano la verifica. Servono due correzioni. Murano perde tutte e cinque le case in muratura che ha intorno al 1100, benché il pacchetto mantenga le quote del 1100 circa, nessuna fonte dati la perdita e le motivazioni di Murano dichiarino ancora il 5%. Santa Maria di Murano cita Rando per il privilegio del 1106 senza una fonte registrata."
+        }
+      },
+      "method": {
+        "en": "Second and final round. Re-checked only the two round-1 failures, the round-1 observations the builder addressed and the Torcello changes since: git diff 54e1cc4a1 926f2ae58 and git diff c3ab2be09 ad16b4d47, with origin/main 8d2d4c866 merged in. Kept the round-1 sample. Regenerated every early settlement output in memory with scripts/early-settlement.mjs and compared it byte for byte with the committed files. Counted Murano’s walls, compared roof-unit rings with c. 1100, tested the northern people against their plots, roof units, landings and terrain cells, and read the site records through earlySiteFeatures. Ran npm test. Built a release build into the system temporary directory, served it with vite preview on a local port and captured it in headless Chromium through the repository’s Playwright.",
+        "it": "Secondo e ultimo turno. Sono stati ricontrollati solo i due errori del primo turno, le osservazioni del primo turno affrontate dal costruttore e le modifiche a Torcello successive: git diff 54e1cc4a1 926f2ae58 e git diff c3ab2be09 ad16b4d47, con origin/main 8d2d4c866 incorporato. È stato mantenuto il campione del primo turno. Tutti gli esiti degli insediamenti antichi sono stati rigenerati in memoria con scripts/early-settlement.mjs e confrontati byte per byte con i file registrati. Sono state contate le pareti di Murano, confrontati con il 1100 circa i perimetri delle unità di copertura, verificate le persone settentrionali rispetto a orti, recinti, unità di copertura, approdi e celle del terreno, e lette le schede dei siti tramite earlySiteFeatures. È stato eseguito npm test. Una versione compilata nella cartella temporanea di sistema, servita con vite preview su una porta locale, è stata acquisita con Chromium senza interfaccia grafica tramite il Playwright del repository."
+      },
+      "checks": {
+        "c1120-settlement-murano": {
+          "status": "resolved",
+          "finding": "Five masonry houses at Murano (3 reused Roman brick, 2 altinella brick) out of 105 households, as at c. 1100. The generated reasoning names the inland exception in both languages, and the method note and its Departures now describe the regenerated layout. Their counts of footprints kept (92/320, 90/210, 11/24) match an exact comparison of the outputs. The 30 Torcello and Murano roof units in the round-1 sample keep their grades. The captures show five larger two-storey brick houses spread through Murano’s rows."
+        },
+        "murano-santa-maria-early-church": {
+          "status": "resolved",
+          "finding": "rando-1992 is registered in early-c1120-sites.json and is on the record’s sourceIds. The record now reads john-deacon-1008, itwiki-murano-duomo, dorigo-equilo-churches and rando-1992, with grades C C D D D B."
+        },
+        "generic-church-departures": {
+          "status": "resolved",
+          "finding": "The Departures entry “Generic church grades at Murano” records footprint C for San Cipriano and San Salvatore (D in the packet) and date B for Santa Maria (C in the packet), as the generic-church convention of c. 1100."
+        },
+        "santa-fosca-later-reading": {
+          "status": "resolved",
+          "finding": "fosca=later is parsed and written only for c. 1120 (src/state.js). It passes the site through alternativeReading, which removes the footprint (flat), the mesh and drum (3D) and the relief terrace at working and high water. The Torcello reader shows a bilingual control, “The date of Santa Fosca at Torcello”, which cites lorenzoni-1992 and lorenzoni-2000-venezia (now registered and on the record), restores its state from a shared URL and writes fosca=later back when switched. The site note and the method note’s Contested readings table give the same reading."
+        },
+        "torcello-tower-meshes": {
+          "status": "passed",
+          "finding": "towerMeshVolumes applies only to c. 1120, so the campanile and Santa Fosca are drawn by their meshes, walls with roof, and MapLibre no longer extrudes them. At zooms 15, 16, 17 and 18, at working and high water, the shaft and its pyramid, and Santa Fosca’s walls, drum and cone, stand on the cathedral ground with no gap at the foot or below the roof. At zoom 13 the island reads correctly, with no raised water. c. 1200 keeps its extruded shafts."
+        },
+        "people-at-work": {
+          "status": "passed",
+          "finding": "30 people stand in the northern area: 27 gardeners in Torcello (20) and Murano (7) gardens and 3 herders in pens (1 and 2). Each stands inside its anchor plot and clear of every roof unit and landing, on cells that are land at low and working water. People are mounted only at working water (src/early-reconstruction.js), so none stands on the marsh at high water, where the plots are hidden. None is at Ammiana or San Salvatore."
+        }
+      },
+      "visual": {
+        "browser": "Headless Chromium through the repository’s Playwright, on a local vite preview of a release build in the system temporary directory",
+        "cameras": [
+          "torcello overview (12.41924, 45.49854, zoom 15.5, pitch 45) in both Santa Fosca readings",
+          "torcello close (12.41870, 45.49790, zoom 18, pitch 60) in both readings",
+          "torcello campanile (12.41967, 45.49811, zooms 15, 16, 17 and 18, pitch 60)",
+          "santa fosca (12.41878, 45.49815, zoom 18 and 16.5, pitch 60)",
+          "torcello at zoom 13 and 12.2 in both readings",
+          "torcello flat, zoom 16 and 18, in both readings",
+          "murano (12.355, 45.4565, zoom 16.2, pitch 45), masonry close view (12.3579, 45.4579, zoom 17.8, pitch 55) and flat",
+          "c. 1100 torcello close view for comparison"
+        ],
+        "modes": [
+          "3D working water",
+          "3D high water",
+          "flat working water",
+          "flat high water"
+        ],
+        "captures": 47,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "externalRequests": 0,
+        "screenshots": "System temporary directory",
+        "findings": [
+          "In the default reading Torcello shows the cathedral, the campanile and Santa Fosca with its drum, each standing on the cathedral terrace at working and high water. With fosca=later Santa Fosca, its drum and its terrace are gone in 3D and its footprint is gone in the flat view. The cathedral, campanile and houses are unchanged, and the ground that Santa Fosca held stays open.",
+          "At high water the houses, gardens and people on marsh are hidden, and the three monuments stand on the dry cathedral ground.",
+          "Murano shows five masonry houses among its timber rows, Santa Maria inside the nucleus and San Salvatore with its three houses, all on land.",
+          "The c. 1100 Torcello view shows the cathedral alone, as before.",
+          "The Torcello reader’s Santa Fosca control works in English and Italian, restores from fosca=later and writes the parameter when switched."
+        ]
+      },
+      "regression": {
+        "base": "8d2d4c866",
+        "result": "git diff 8d2d4c866 ad16b4d47 is empty for early-c1100-sites.json, early-settlement.json, early-settlement-1100.json, early-settlement-c1100.geojson, geometry-c1100.json, rivoalto-archipelago-c1100.json, early-north.json, settlement-1100.md, people/c1100.json, public/city/people/c1100.json and the c. 1100 northern review record. The only c. 1100 file changed is test/early-c1100-edition.test.js. scripts/early-settlement.mjs, re-run in memory at ad16b4d47, reproduces c700, c840, c1000, c1100 and c1120 byte for byte. towerMeshVolumes and the c. 1120 readings are keyed to c1120 only, and earlyRoofForms.c1100 is unchanged. npm test: 1605 tests, 1596 pass, 0 fail, 9 skipped."
+      },
+      "observations": [
+        "Not blocking: the c. 1120 Murano history in src/early-editions.js (en and it) still says that Santa Maria stands “beside San Salvatore”. Their volumes are about 180 m apart (round-1 observation, not a failure).",
+        "Not blocking: Murano’s reasoning says its masonry houses stand in its inland rows “as at c. 1100”. That describes the c. 1100 rule, not their c. 1100 places, which the Departures entry says moved."
+      ]
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review of the c. 1120 edition (Claude Opus)",
+    "date": "2026-12-13",
+    "note": {
+      "en": "Passed after re-checks. Murano again draws its five masonry houses of c. 1100 in its inland rows, with the exception stated in its reasoning and the regenerated layout listed under Departures. Santa Maria di Murano cites the registered Rando source. Santa Fosca’s later date is a cited switch (fosca=later). The Torcello towers stand whole on their ground at every zoom, and the people at work stand on dry, open ground. c. 1100 is unchanged.",
+      "it": "Supera la verifica dopo i ricontrolli. Murano disegna di nuovo le sue cinque case in muratura del 1100 circa nelle file interne, con l’eccezione dichiarata nelle motivazioni e la nuova disposizione elencata tra le Deviazioni. Santa Maria di Murano cita la fonte registrata di Rando. La datazione più tarda di Santa Fosca è un comando con citazioni (fosca=later). Le torri di Torcello sorgono intere sul loro terreno a ogni zoom, e le persone al lavoro stanno su terreno asciutto e aperto. Il 1100 circa è invariato."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1120-independent.json"
+  }
+}

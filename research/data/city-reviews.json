@@ -2263,6 +2263,42 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent.json"
     }
   },
+  "rivoalto/c1120": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1120 edition (GPT Sol)",
+      "date": "2026-12-13",
+      "note": {
+        "en": "The Gradenigo position correction passes. The closest stall corner clears the inferred rio line by 0.011 m, and the minimum outline distance to the canal is 0.533 m.",
+        "it": "La correzione della posizione delle botteghe dei Gradenigo supera la verifica. L’angolo più vicino dista 0,011 m dalla linea ipotizzata del rio e la distanza minima dei perimetri dal canale è di 0,533 m."
+      },
+      "record": "/reviews/district-audits/rivoalto-c1120-independent.json"
+    }
+  },
+  "northern-lagoon/c1120": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1120 edition (Claude Opus)",
+      "date": "2026-12-13",
+      "note": {
+        "en": "Round 2 passes. Murano again draws five masonry houses among its 105 households, as at c. 1100: three in reused Roman brick and two in altinella brick. Having no first row on the bank, it places them in its inland rows, and the generated bilingual reasoning states this exception. The method note now says that the northern nuclei are laid out afresh, and its Departures give the footprints kept from c. 1100: 92 of 320 at Torcello, 90 of 210 at Murano and 11 of 24 at Ammiana, counts confirmed by script. Rando (1992) is registered and cited on Santa Maria di Murano. Santa Fosca’s later date is now a cited, bilingual switch at Torcello (fosca=later), which removes its footprint, mesh and terrace. The campanile and Santa Fosca stand whole on their ground at every zoom checked, and the people at work stand in open plots on dry ground. The c. 1100 outputs are unchanged.",
+        "it": "Il secondo turno supera la verifica. Murano disegna di nuovo cinque case in muratura tra i suoi 105 nuclei familiari, come intorno al 1100: tre in laterizi romani di reimpiego e due in altinelle. Non avendo una prima fila sulla riva, le colloca nelle sue file interne, e le motivazioni bilingui generate dichiarano questa eccezione. La nota di metodo ora dice che i nuclei settentrionali sono disposti di nuovo, e le sue Deviazioni indicano le impronte mantenute dal 1100 circa: 92 su 320 a Torcello, 90 su 210 a Murano e 11 su 24 ad Ammiana, conteggi confermati tramite script. Rando (1992) è registrato e citato per Santa Maria di Murano. La datazione più tarda di Santa Fosca è ora un comando bilingue con citazioni a Torcello (fosca=later), che toglie la sua impronta, il modello e la terrazza. Il campanile e Santa Fosca sorgono interi sul loro terreno a ogni zoom verificato, e le persone al lavoro stanno in spazi aperti su terreno asciutto. Gli esiti del 1100 circa sono invariati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1120-independent.json"
+    }
+  },
+  "lido-mainland-edge/c1120": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1120 edition (GPT Sol)",
+      "date": "2026-12-13",
+      "note": {
+        "en": "The present-day Malamocco pin and its localized Vianelli credit are correct. Sant’Ilario cites Lorenzoni and Corner. San Nicolò’s flat silhouette is clear and its 3D ground shadow remains visible. Both c. 1120 Fusina cards link directly to Pastorello’s p. 227 beside Bondesan and Furlanetto. The archive transcription confirms the 1110 battle on the Brenta near Sant’Ilario. The c. 1100 outputs are unchanged.",
+        "it": "Il segnaposto di Malamocco attuale e il riferimento a Vianelli in italiano sono corretti. Sant’Ilario cita Lorenzoni e Corner. A San Nicolò la sagoma in piano è nitida e l’ombra sul terreno resta visibile in 3D. Entrambe le schede di Fusina del 1120 circa rimandano direttamente a p. 227 dell’edizione Pastorello, accanto al riferimento a Bondesan e Furlanetto. La trascrizione dell’archivio conferma la battaglia del 1110 sul Brenta presso Sant’Ilario. I dati prodotti per il 1100 circa sono invariati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1120-independent.json"
+    }
+  },
   "cannaregio/c1600": {
     "independent": {
       "status": "passed",

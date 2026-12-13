@@ -8,7 +8,7 @@ import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyMeshSites, earlyStyle } from '../src/early-style.js'
 import * as groundRelief from '../src/ground-relief.js'
-import { churchReadings, torcelloHouseReading } from '../src/state.js'
+import { alternativeReading, c1120Readings, churchReadings, torcelloHouseReading } from '../src/state.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
 
@@ -41,12 +41,18 @@ function distanceToRing(ring, [x, y]) {
   }))
 }
 
+// The alternative readings the site packets take: the c. 540 houses, and at c. 1120 its two readings together, which
+// leave out both their sites (test/early-c1120-edition.test.js checks each alone).
+const alternatives = (/** @type {string} */ eraId) => eraId === 'c1120'
+  ? ['', alternativeReading(eraId, Object.fromEntries(Object.entries(c1120Readings).map(([key, { value }]) => [key, value])))]
+  : ['', torcelloHouseReading]
+
 /** Every reading of an edition that draws a different set of volumes, with the polygons it extrudes. */
 function readings(eraId, water) {
   /** @type {Map<string, {options: {reading: string, arcades: string}, volumes: {id: string, polygon: number[][][], top: number, base: number}[]}>} */
   const found = new Map()
   for (const reading of churchReadings) {
-    for (const arcades of ['', torcelloHouseReading]) {
+    for (const arcades of alternatives(eraId)) {
       const style = earlyStyle(eraId, { water, reading, arcades })
       const layer = style.layers.find(({ id }) => id === 'early-site-volume')
       const filter = featureFilter(/** @type {any} */ (layer).filter)
@@ -187,7 +193,7 @@ test('every scene model on the relief stands with its walls on the ground at eve
   for (const eraId of reliefEditions) {
     for (const water of scenarios) {
       for (const reading of churchReadings) {
-        for (const arcades of ['', torcelloHouseReading]) {
+        for (const arcades of alternatives(eraId)) {
           const { features } = earlySiteFeatures(eraId, reading, arcades, { water })
           const outlines = new Map(features.filter(({ geometry }) => ['Polygon', 'MultiPolygon'].includes(geometry.type))
             .map(({ geometry, properties }) => [properties.id, geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates]))

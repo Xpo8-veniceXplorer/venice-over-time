@@ -92,7 +92,7 @@ test('fresh visits in both languages open the 1500 city looking up the Grand Can
 })
 
 test('each edition opens on the Rialto, in the lagoon before the first crossing and in the city after it', () => {
-  const lagoonEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100']
+  const lagoonEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120']
   for (const eras of [en, it]) {
     for (const { id } of eras) {
       for (const query of [`?era=${id}&view=3d`, `?era=${id}&view=3d&place=ponte-di-rialto`, `?era=${id}&view=3d&place=unknown`]) {

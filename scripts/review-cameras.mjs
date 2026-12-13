@@ -175,6 +175,7 @@ function earlyRecord(row, era) {
       c840: 'The early church floor and baptistery site mark the episcopal phase. The later church floor attributed to 864–867 follows this view.',
       c1000: 'The fixed view shows Torcello before the cathedral rebuilding begun in 1008.',
       c1100: 'The fixed view shows the Orseolo cathedral begun in 1008, before the campanile and Santa Fosca were drawn.',
+      c1120: 'The fixed view shows the Orseolo cathedral with its campanile and Santa Fosca, roofed in reused Roman tiles.',
     }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })
   }
   if ((areaId === 'rivoalto' && era.year >= 700) || areaId === 'san-marco') {
@@ -183,6 +184,7 @@ function earlyRecord(row, era) {
       c840: 'The basin view shows the provisional ducal complex beside one proposed plan for the first San Marco.',
       c1000: 'The basin view shows the ducal centre as repaired after the fire of 976, with Pietro Tribuno’s civitas strip running west to Santa Maria Zobenigo.',
       c1100: 'The basin view shows the Contarini church of 1094 with its low brick domes beside the old castle, and the civitas behind them.',
+      c1120: 'The basin view shows the Contarini church with its bare brick west narthex beside the old castle, in use again after the fire of 1106.',
       c1200: 'The same basin view shows the basilica and the ducal precinct after Ziani’s works.',
       c1346: 'The same basin view shows the Gothic works alongside earlier elements of the ducal precinct.',
     }[eraId]

@@ -1,11 +1,12 @@
 // Roofs fitted to the outlines of the c. 1200 and c. 1346 site volumes listed in early-roof-forms.js.
 // MapLibre extrudes the walls to the eaves (the feature height) and these meshes add the roof above.
-// The basilica draws its own walls so that the aisles can stand lower than the nave. Each roof keeps
+// The basilica draws its own walls so that the aisles can stand lower than the nave, and a tower on the relief draws its
+// own so that its shaft stands on the roof's ground (towerMeshVolumes). Each roof keeps
 // its covering's full pitch: unlike the block roofs, a site roof has no 4.5 m limit on its rise.
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, ShapeUtils, Vector2 } from 'three'
 import { apexTriangles, roofPitch, roofTriangles } from './early-block-roofs.js'
-import { drawsEarlyRoof, earlyRoofForm } from './early-roof-forms.js'
+import { drawsEarlyRoof, earlyRoofForm, towerMeshVolumes } from './early-roof-forms.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { appearanceFor } from './period-materials.js'
 
@@ -173,6 +174,7 @@ function openWalls(geometry, ring, height) {
  * @param {ReturnType<typeof import('./early-sites.js').earlySiteFeatures>['features']} features
  */
 export function earlyRoofLandmarks(eraId, features) {
+  const towers = towerMeshVolumes(eraId)
   return features.flatMap(({ geometry, properties }) => {
     const { id, height } = properties
     if (!drawsEarlyRoof(eraId, id) || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) return []
@@ -191,11 +193,12 @@ export function earlyRoofLandmarks(eraId, features) {
       coordinate: /** @type {[number, number]} */ (centre.toLngLat().toArray()),
       bearing: 0,
       pickable: true,
-      // A basilica and open walls replace their extrusions. The other roofs sit on one.
-      checkExtrusions: form !== 'basilica' && form !== 'walls',
+      // A basilica, open walls and a tower on the relief replace their extrusions. The other roofs sit on one.
+      checkExtrusions: form !== 'basilica' && form !== 'walls' && !towers.includes(id),
       build(overview) {
         const mesh = new LandmarkGeometry(overview)
         for (const ring of parts) {
+          if (towers.includes(id)) walls(mesh, ring, height)
           if (form === 'basilica') basilica(mesh, ring, height, pitch)
           else if (form === 'walls') openWalls(mesh, ring, height)
           else if (form === 'drum') centralDrum(mesh, ring, height, pitch)
