@@ -35,6 +35,15 @@ test('a slow Today scene announces loading until the city draws', async ({ page 
   }
   await settled(page)
   await expect(loading).toBeHidden()
+  // A deliberate drag outlasts the banner's delay but never requests a new scene.
+  await page.mouse.move(600, 350)
+  await page.mouse.down()
+  await page.mouse.move(650, 350, { steps: 5 })
+  await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'true')
+  await page.waitForTimeout(450)
+  await expect(loading).toBeHidden()
+  await page.mouse.up()
+  await settled(page)
 })
 
 test('Today has no split with itself', async ({ page }) => {

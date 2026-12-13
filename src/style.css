@@ -1124,7 +1124,7 @@ body:has(#reader:target) #app {
   visibility: hidden;
 }
 /* Skip brief tile refreshes and leave failures to the retry message. */
-#geography[aria-busy="true"] ~ #map-status[hidden] + #scene-loading {
+#geography[data-scene-loading][aria-busy="true"] ~ #map-status[hidden] + #scene-loading {
   visibility: visible;
   transition: visibility 0s 350ms;
 }
