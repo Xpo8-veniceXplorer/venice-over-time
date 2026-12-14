@@ -92,6 +92,29 @@ The IGM editions were not found, but the 1908 Porto di Lido sheet is a public-do
 
 The 1908 Porto di Lido sheet still marks F. S. Andrea as a military work, a gun emplacement, so the army had not left by 1908. It shows no buildings at this scale. Nothing found dates the 17 buildings.
 
+### Visentini's island plates (for several entries)
+
+Four sections below use Antonio Visentini's *Isolario Veneto* plates, the etched copper plates of 1735–1738 at the ETH Graphische Sammlung, published under the Public Domain Mark. The islands registers already use nine of the twenty; five more bear on the open entries here: [IV, San Cristoforo](https://doi.org/10.16903/ethz-grs-2014.0373.8), [VI, San Francesco del Deserto](https://doi.org/10.16903/ethz-grs-2014.0373.10), [X, San Giacomo di Paludo](https://doi.org/10.16903/ethz-grs-2014.0373.14), [XIV, San Michele](https://doi.org/10.16903/ethz-grs-2014.0373.18) and [XV, San Mattia](https://doi.org/10.16903/ethz-grs-2014.0373.19). The photographs show the plates, so each view is mirror-reversed; it was read reversed back. Each is a view from the water, about 8 × 18 cm, with no plan control. As in the minor-islands register, a plate grades presence, height, roof and appearance at B for 1735–1738, and C by persistence for c. 1729.
+
+### san-cristoforo-pre-cemetery-outlines
+
+Plate IV shows San Cristoforo from the water: the large church with a pinnacled gabled front on the right, a low bell tower, conventual ranges with a chimney to the left, walls along the bank and a landing with steps. Zanetti (1866), [p. 14](https://doi.org/10.48644/khi_escidoc_64855), gives the phases: a windmill in 1332, a hospice from 1353, Bridgettines from 1424 to 1436, then the Augustinian hermits from 1454, who rebuilt church and convent. The government occupied the island for fortification works in 1807, and church and convent disappeared in 1810.
+
+- **Grade.** Church, bell tower and ranges at 1735–1738: B for presence, height and appearance; C for c. 1729. Footprint: still held.
+
+### islands-burano-torcello-c1729-survey
+
+Two dated views of 1735–1738 cover islands of this register: Visentini's plates VI and X. San Francesco del Deserto shows a church with a spired bell tower, conventual ranges, cypresses and a long walled bank; San Giacomo di Paludo a church with a small domed bell tower, side buildings and a waterside house. Visentini has no plate of Burano, Mazzorbo or Torcello.
+
+For Tironi's drawings for Sandi's *Ventiquattro prospettive delle isole della laguna di Venezia* (Teodoro Viero, 1779), holders' copies are now located. The Metropolitan Museum holds [“View of Mazzorbo”](https://www.metmuseum.org/art/collection/search/459944) (1975.1.541) and [“View of the Island of San Giacomo in Paludo”](https://www.metmuseum.org/art/collection/search/459945) (1975.1.294), both in the public domain. The [Albertina](https://sammlungenonline.albertina.at/objects/24423/die-insel-s-francesco-del-deserto-in-der-lagune-von-venedig) holds six (inv. 1850–1855): Santo Spirito, San Clemente, La Grazia, two views of Murano and San Francesco del Deserto; its record says others are at the Morgan Library. None of these is Torcello or Burano. Byam Shaw and Knox's catalogue of the Lehman drawings (1986, no. 178, note 8) lists the drawings' owners.
+
+- **Grade.** San Francesco del Deserto and San Giacomo in Paludo at 1735–1738: B for what the plates show; C for c. 1729.
+- **Map.** None for Burano, Mazzorbo and Torcello. The two small islands can carry Visentini's forms at c. 1729.
+
+### islands-burano-torcello-build-mazzorbo-row
+
+The holder's original of the Tironi–Sandi view is the Met's drawing 1975.1.541, pen and ink with grey wash, 28 × 41.4 cm, with a 4,000-pixel public-domain image. It shows the row of low houses on the far bank of the canal, running from the spired bell tower on the left to the walled convent with the domed bell tower on the right, with chimneys and a waterside path. It is sharper than the engraving on Commons, but still unfitted, so the row's ends are not resolved.
+
 ### islands-murano-santo-stefano-demolition
 
 Zanetti's *Guida di Murano* (1866) is now readable in full, in the [Florence scan](https://doi.org/10.48644/khi_escidoc_64855). His pp. 67–70 resolve the conflict. The church closed in 1813, when the parish moved to San Pietro Martire, “perchè molto più vasta”. “Essa poi si demoliva nel 1835; la facciata prospettica dell'atrio molto più tardi (1860).” So 1813 is the closure and 1835 the demolition.
@@ -118,6 +141,8 @@ Zanetti (1866), pp. 168–171, gives a direction but no outline. The walker leav
 - **Grade.** Joined to Murano by 1866: C. Position relative to San Giuseppe: C, a walking direction.
 - **Map.** The label point on today's Fondamenta San Mattia stays a label. A fit of the Napoleonic sheet can now use San Giuseppe's walls as a check point.
 
+Visentini's plate XV (see the plates section above) shows San Mattia walled from the water: a gabled church with a small spired bell-cote, a tall square bell tower, a low range to the left, a three-storey block to the right with a chimney, an arched water gate and a landing with steps. With it, the c. 1729 edition can draw San Mattia's church, bell tower and two ranges at C, but the islet's outline still needs a fitted plan.
+
 ### islands-murano-zanetti-guide-1866
 
 The guide has a full scan: the copy of the [Kunsthistorisches Institut in Florenz](https://doi.org/10.48644/khi_escidoc_64855), under the Public Domain Mark, which the Deutsche Digitale Bibliothek also lists. Its page images load, and its table of contents gives the walking order of the itinerary, pp. 17–179. In order: the Colonna landing; the Rio dei Vetrai with the Bigaglia conterie works, and the Ognaro, Moratto, Zanetti–Dorigo, Marietti (with the Casino Mocenigo), Bassano and Ongaro works; Palazzo Soranzo; Campo Santo Stefano; San Pietro Martire; Fondamenta da Mula, now Barbini; the Ponte Lungo; Santa Maria degli Angeli; the Riva Lunga with the Graziati works; San Bernardo; the bishop's palace, then the town hall and museum; Santi Maria e Donato; Palazzo Trevisan; Palazzo Pesaro with the Pavanello works; Fondamenta San Jacopo with a lime kiln; Fondamenta San Matteo with the cemetery; the Fondamenta delle Terese; San Giuseppe; San Mattia; and Fondamenta San Salvatore. This round read pp. 11–16, 67–70, 167–171 and 377. The rest is not yet read, so the entry stays open.
@@ -137,6 +162,8 @@ Zanetti (1866), pp. 11–12, says the monastery was rebuilt with the church arou
 
 - **Grade.** Loss of the library wing in 1819: date C. Its position: unknown.
 - **Map.** None.
+
+Visentini's plate XIV (see the plates section above) shows from the water the Emiliana chapel, the church with its dome and domed bell tower, and to one side a tall three-storey range and lower ranges behind a walled bank. It gives the ranges' heights in 1735–1738 (B), not their plan or dates.
 
 ### islands-murano-build-paved-ground
 

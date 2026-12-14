@@ -161,7 +161,22 @@
     },
     "notes": [
       "research/notes/registers/islands-burano-torcello.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The holder’s original of the view is online: Tironi’s drawing “View of Mazzorbo”, Metropolitan Museum 1975.1.541, pen and ink with grey wash, 28 × 41.4 cm, in the public domain with a 4,000-pixel image. It shows the row of low houses on the far bank of the canal, running from the spired bell tower on the left to the walled convent with the domed bell tower on the right, with chimneys and a waterside path. The drawing is sharper than the Commons engraving but still unfitted, so the row’s ends are not resolved.",
+        "it": "L’originale del possessore è in rete: il disegno di Tironi «View of Mazzorbo», Metropolitan Museum 1975.1.541, penna e inchiostro con acquerello grigio, 28 × 41,4 cm, di pubblico dominio con un’immagine di 4.000 pixel. Mostra la fila di case basse sulla riva opposta del canale, dal campanile a cuspide a sinistra al convento murato con il campanile a cupola a destra, con camini e una fondamenta sull’acqua. Il disegno è più nitido dell’incisione su Commons ma non è ancora adattato, quindi gli estremi della fila restano incerti."
+      },
+      "next": {
+        "en": "Fit the Met drawing with held-out points on the two bell towers and the canal banks, then read the Napoleonic sheet of Mazzorbo for the houses along the canal.",
+        "it": "Adattare il disegno del Met con punti di verifica sui due campanili e sulle rive del canale, poi leggere il foglio napoleonico di Mazzorbo per le case lungo il canale."
+      },
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/459944",
+        "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Mazzorbo,_incisione_tratta_da_disegno_di_Francesco_Tironi.jpg"
+      ]
+    }
   },
   {
     "id": "islands-burano-torcello-build-unplaced-houses",
