@@ -58,7 +58,7 @@ La ricerca sul catasto napoleonico ha individuato sette schede per Burano. Resta
 - [`islands-lido-fort-dates`](gaps-cartography-lido.md#islands-lido-fort-dates)
 - [`islands-lido-mose-works`](gaps-cartography-lido.md#islands-lido-mose-works)
 - [`islands-murano-1913-source`](gaps-cartography-murano.md#islands-murano-1913-source)
-- [`islands-murano-1997-orthophoto-date`](gaps-cartography-murano.md#islands-murano-1997-orthophoto-date) · settled 14 December 2026, [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md)
+- [`islands-murano-1997-orthophoto-date`](gaps-cartography-murano.md#islands-murano-1997-orthophoto-date)
 - [`islands-murano-napoleonic-sheets`](gaps-cartography-murano.md#islands-murano-napoleonic-sheets)
 - [`islands-murano-sacche-dates`](gaps-cartography-murano.md#islands-murano-sacche-dates)
 - [`islands-murano-san-mattia-islet`](gaps-cartography-murano.md#islands-murano-san-mattia-islet)

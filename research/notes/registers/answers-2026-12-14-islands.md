@@ -23,16 +23,6 @@ The summer issues of 1859 have no notice of the Fisola baths. That fits Nicolett
 - **Grade.** Presence in 1865: date A, a primary official notice. Presence in 1860: date A, a dated notice. Presence at c. 1863: A, bracketed by the two. Position: C, on the beach behind Santa Maria Elisabetta, between the Brunswick land and Fisola's land; no plan places it. Form: B for 1860 only, bathing tents with a café-restaurant; the form of 1865 is not described. Footprint: held.
 - **Map.** In `research/data/islands/lido-events.json`, `bathing-establishment-1857` runs to 1866, and its note gives the three records. In `research/data/islands/lido.json`, the c. 1863 text no longer says the establishment was closed from 1859 to 1867. The locator at the sea end of the Gran Viale stays approximate, since the 1865 text puts it behind Santa Maria Elisabetta.
 
-### islands-murano-1997-orthophoto-date
-
-The flight date was already recorded: on 11 December 2026 the national date layer OI.DATEVOLO.1994 returned AIMA record 128090w, August 1996, at Murano, Serenella and San Mattia. A repeat query on 14 December returned a database error from the service, so the 11 December reading stands. The open part was the reuse terms, which the national metadata now give.
-
-- The images: the metadata record of the [1994–1996 black-and-white orthophotos, zone UTM32](http://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte:299FN3:4dca3621-4baa-49ee-90b5-33ca42a4bb4e), which covers the Veneto, sets no access limit and one condition of use: “Questo servizio è ad accesso pubblico. Citare sempre la fonte del servizio.” The service's own capabilities say “Nessuna condizione applicata” and “Nessuno”. The [Geoportale FAQ](https://gn.mase.gov.it/portale/faq) puts every dataset except the orthophotos under CC BY 4.0. So the images may be viewed and traced from with the source cited, but they are not under an open licence and are not republished.
-- The dates: the metadata record of the [flight-date polygons](http://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte:299FN3:bd78d3e0-4f64-4c80-bd33-4ea6e17b8a29) puts them under CC BY 4.0.
-
-- **Grade.** Date of the Murano imagery: A, August 1996, from the flight-date record. Rights: the images `holder` (public viewing, cite the source); the date polygons `cleared` (CC BY 4.0).
-- **Map.** The 1997 Murano source note cites AIMA 128090w, August 1996, with the credit “Ministero dell'Ambiente e della Sicurezza Energetica, Geoportale Nazionale”. No image is republished. The full outline comparison stays with `islands-murano-build-1997-frames`.
-
 ### minor-islands-reg-battery-dates
 
 The settle test asked for a dated military plan or IGM sheet showing each battery island. Two sheets of the Austro-Hungarian 1:75,000 special map, both with corrections to 24 October 1908 and a legend that classifies fortifications, name all six. The [Venezia–Padova sheet](https://archive.org/details/rcin.org.pl.WA51_174950_PANC583-316-r1908_Venezia-Padova-Zone-24_144071), Zone 24 Col. VI, states in its margin that it was drawn from the Italian 1:25,000 map of 1894–1896. The [Porto di Lido sheet](https://archive.org/details/rcin.org.pl.WA51_174916_PANC583-315-r1908_Venezia-Porto-di-Lido_144072), Zone 24 Col. VII, joins it on the east.
@@ -65,6 +55,18 @@ The thesis georeferences the plan in QGIS with a Helmert transformation on survi
 - **Map.** In `research/data/islands/sant-erasmo.json`, the Certosa at c. 1600 and c. 1729 can draw the church, the small and great cloisters and the cells from the georeferenced plan, checked against the surviving lay brothers' cloister and the *casa dell'ortolano*. 1500 keeps the church under construction (C). The builder should trace from the ASVe drawing itself where possible; the thesis's figures guide the placement.
 
 ## Advanced
+
+### islands-murano-1997-orthophoto-date
+
+**Returned to open after review, 14 December 2026, with status `rights`.** The flight date is settled, but the test also asks for the reuse terms. Viewing with credit is not a licence for traced outlines, as `city-west-santa-croce-port-1997` records, and row 16 of `docs/human-actions.md` still asks the ministry. / **Riaperta dopo la revisione, 14 dicembre 2026, con stato `rights`.** La data del volo è risolta, ma la verifica chiede anche le condizioni di riuso. La consultazione con citazione non è una licenza per i contorni ricalcati, come registra `city-west-santa-croce-port-1997`, e la riga 16 di `docs/human-actions.md` lo chiede ancora al ministero.
+
+The flight date was already recorded: on 11 December 2026 the national date layer OI.DATEVOLO.1994 returned AIMA record 128090w, August 1996, at Murano, Serenella and San Mattia. A repeat query on 14 December returned a database error from the service, so the 11 December reading stands. The open part was the reuse terms, which the national metadata now give.
+
+- The images: the metadata record of the [1994–1996 black-and-white orthophotos, zone UTM32](http://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte:299FN3:4dca3621-4baa-49ee-90b5-33ca42a4bb4e), which covers the Veneto, sets no access limit and one condition of use: “Questo servizio è ad accesso pubblico. Citare sempre la fonte del servizio.” The service's own capabilities say “Nessuna condizione applicata” and “Nessuno”. The [Geoportale FAQ](https://gn.mase.gov.it/portale/faq) puts every dataset except the orthophotos under CC BY 4.0. So the images may be viewed and traced from with the source cited, but they are not under an open licence and are not republished.
+- The dates: the metadata record of the [flight-date polygons](http://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte:299FN3:bd78d3e0-4f64-4c80-bd33-4ea6e17b8a29) puts them under CC BY 4.0.
+
+- **Grade.** Date of the Murano imagery: A, August 1996, from the flight-date record. Rights: the images `holder` (public viewing, cite the source); the date polygons `cleared` (CC BY 4.0).
+- **Map.** The 1997 Murano source note cites AIMA 128090w, August 1996, with the credit “Ministero dell'Ambiente e della Sicurezza Energetica, Geoportale Nazionale”. No image is republished. The full outline comparison stays with `islands-murano-build-1997-frames`.
 
 ### minor-islands-reg-sant-angelo-lightning
 

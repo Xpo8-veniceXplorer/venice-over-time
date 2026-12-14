@@ -106,6 +106,39 @@
     }
   },
   {
+    "id": "bridges-giudecca-junghans-crossings",
+    "areaEditions": [
+      "giudecca/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Ponte dei Scorzeri and the Ponte dei Bolzeri cross the Rio dei Scorzeri on the former Junghans site, where the August 1996 orthophoto shows built ground and no canal. They are held in 1997, but the list of changes after 17 September 1997 does not record the canal or its bridges.",
+      "it": "Il ponte dei Scorzeri e il ponte dei Bolzeri attraversano il rio dei Scorzeri nell’area dell’ex Junghans, dove l’ortofoto dell’agosto 1996 mostra terreno costruito e nessun canale. Restano sospesi nel 1997, ma l’elenco delle modifiche successive al 17 settembre 1997 non registra il canale né i suoi ponti."
+    },
+    "settle": {
+      "en": "A dated record of the Junghans redevelopment that cut the Rio dei Scorzeri, then an entry in research/data/period-city/post-1997.json.",
+      "it": "Un documento datato della riqualificazione dell’ex Junghans che aprì il rio dei Scorzeri, poi una voce in research/data/period-city/post-1997.json."
+    },
+    "notes": [
+      "research/notes/city/bridges-1729-1997.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The Ministry of Culture’s atlas of contemporary architecture dates the ex-Junghans scheme 1995–2003 and says it adds a new canal and a new dock. Cino Zucchi’s project page dates the competition and master plan to 1996–1997 and mentions a new canal across the south residential block. Neither names the Rio dei Scorzeri or gives the year the canal was cut. The 1997 data already hold both bridges back and draw the Junghans ground as land.",
+        "it": "L’atlante dell’architettura contemporanea del Ministero della cultura data il piano ex Junghans 1995–2003 e dice che aggiunge un nuovo canale e una nuova darsena. La pagina di progetto di Cino Zucchi data concorso e piano al 1996–1997 e cita un nuovo canale attraverso il blocco residenziale sud. Nessuna delle due nomina il rio dei Scorzeri né dà l’anno dello scavo. I dati del 1997 tengono già fuori i due ponti e disegnano a terra l’area Junghans."
+      },
+      "next": {
+        "en": "Find a dated record of the cut, such as a building permit, a works report or a dated photograph, then add the canal and its two bridges to post-1997.json.",
+        "it": "Trovare un documento datato dello scavo, come una licenza edilizia, una relazione dei lavori o una foto datata, poi aggiungere il canale e i due ponti a post-1997.json."
+      },
+      "sources": [
+        "https://atlantearchitetturacontemporanea.cultura.gov.it/en/edilizia-residenziale-ex-junghans-venezia/",
+        "https://www.zucchiarchitetti.com/projects/urban-design/pu002/"
+      ]
+    }
+  },
+  {
     "id": "bridges-castello-paludo-parade-ground-surface",
     "areaEditions": [
       "castello/c1886",

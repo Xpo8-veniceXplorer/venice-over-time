@@ -184,6 +184,43 @@
     }
   },
   {
+    "id": "early-c540-variae-date",
+    "areaEditions": [
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The context of XII.22 and Mommsen's editorial dating support 537–538 for XII.24. The proposed date of a later revision or publication still needs its commentary citation.",
+      "it": "Il contesto di XII.22 e la datazione editoriale di Mommsen sostengono il 537–538 per XII.24. Manca ancora il riferimento nel commento per la proposta di una revisione o pubblicazione successiva."
+    },
+    "settle": {
+      "en": "A reading of both commentaries on the date of the letter and of the collection.",
+      "it": "La lettura dei due commenti sulla data della lettera e della raccolta."
+    },
+    "holder": "L’Erma di Bretschneider; University of California Press",
+    "notes": [
+      "research/notes/early/early-421-540.md",
+      "research/notes/early/gaps-archaeology-founding.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The letter, Variae XII.24, was written in 537–538 (Mommsen’s dating and the context of XII.22). For the collection, O’Donnell gives 538, and Bjornlie’s 2019 introduction, pp. 7–8, argues for after 540. Giardina’s commentary was not read.",
+        "it": "La lettera, Variae XII.24, fu scritta nel 537–538 (datazione di Mommsen e contesto di XII.22). Per la raccolta O’Donnell dà il 538, e l’introduzione di Bjornlie del 2019, pp. 7–8, sostiene una data dopo il 540. Il commento di Giardina non è stato letto."
+      },
+      "next": {
+        "en": "Read Giardina’s commentary, vol. 5, at XII.22–24.",
+        "it": "Leggere il commento di Giardina, vol. 5, a XII.22–24."
+      },
+      "sources": [
+        "https://www.dmgh.de/mgh_auct_ant_12/index.htm#page/379/mode/1up",
+        "https://content.ucpress.edu/title/9780520297364/9780520297364_intro.pdf"
+      ]
+    }
+  },
+  {
     "id": "early-altinum-aerial-plan",
     "areaEditions": [
       "northern-lagoon/421",

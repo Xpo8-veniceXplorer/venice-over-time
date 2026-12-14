@@ -6,16 +6,6 @@ Three entries are settled and removed from their gap files: `boats-c540-san-fran
 
 ## Settled
 
-### boats-c540-san-francesco
-
-**Answer.** The boat lay beside the wharf, not in the bank. Housley, Ammerman and McClennen, [*That sinking feeling* (2004)](https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf), pp. 147–148, report the 1993 excavation on the north side of the church: "the remains of a boat", with ribs of oak, a hull of lime and pegs of dogwood or cornelian cherry. AMS dates on two pegs put its building between AD 425 and 550. It lay at −1.67 m. "At a lower level in the same excavation, −1.80 m", vertical and horizontal poles are read as "an enclosure or simple wharf of similar age to the boat". The bank revetments of the late 4th to early 6th century come from a different trench, dug in 1998 next to it (p. 148; fig. 4, p. 149). So the boat was not part of the bank.
-
-Pomey and Boetto, [*Ancient Mediterranean sewn-boat traditions* (IJNA 48.1, 2019)](https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Pomey2019-SewnShips.pdf), p. 13, describe a different find: two planks of a dismantled Roman sewn boat, reused in a submerged early medieval embankment near the island and found in 2004. That reuse does not concern the 1993 boat.
-
-**Grade.** Date A: two AMS dates on the hull's pegs. Position C: the boat lay at the wharf, 0.13 m above its poles, but whether it was moored afloat or abandoned there is not stated. Footprint D: no length or beam is reported. De Min's report was not read; it could refine the position but not the date.
-
-**Map change.** Place one flat plank boat, 7 × 1.4 m, at 12.4172, 45.4741 in c. 540, beside the `san-francesco-north-bank-palisades` record in `research/data/early-north.json`. This is the berth the [c. 1200–1346 boat note](../early/boats-1200-1346.md#421-and-c-540) tested and found to be water at the working level.
-
 ### boats-c1729-bucintoro-shed
 
 **Answer.** The Bucintoro's shed is the Squero del Bucintoro, which still stands in the south part of the Arsenale Vecchio. On Maffioletti's plan it stands on the east side of the Darsena dell'Arsenale Vecchio, between the old basin and the water of the Arsenale Nuovo.
@@ -51,6 +41,18 @@ ACTV's boats therefore keep higher limits than other boats, written into the reg
 **Map change.** In `research/data/boats/today.json`, the motor topo, motorboat and taxi drawn at 6 km/h exceed the 5 km/h limit wherever they run in the rii and the Canale di Cannaregio. They should go at 5 km/h or less there and 7 km/h or less on the Grand Canal. The vaporetto and motoscafo at 8 km/h are within ACTV's 11 km/h on the Grand Canal but above its 7 km/h in the rii. On the Giudecca canal and the Fondamente Nove canal, 11 km/h applies to all.
 
 ## Advanced
+
+### boats-c540-san-francesco
+
+**Returned to advanced after review, 14 December 2026.** The settle test places a boat only if it lay afloat at the wharf. Housley does not say so, the boat lay 0.13 m above the poles, and De Min’s report was not read. / **Riportata ad approfondita dopo la revisione, 14 dicembre 2026.** La verifica colloca una barca solo se era a galla presso l’approdo. Housley non lo dice, la barca giaceva 0,13 m sopra i pali e la relazione di De Min non è stata letta.
+
+**Answer.** The boat lay beside the wharf, not in the bank. Housley, Ammerman and McClennen, [*That sinking feeling* (2004)](https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf), pp. 147–148, report the 1993 excavation on the north side of the church: "the remains of a boat", with ribs of oak, a hull of lime and pegs of dogwood or cornelian cherry. AMS dates on two pegs put its building between AD 425 and 550. It lay at −1.67 m. "At a lower level in the same excavation, −1.80 m", vertical and horizontal poles are read as "an enclosure or simple wharf of similar age to the boat". The bank revetments of the late 4th to early 6th century come from a different trench, dug in 1998 next to it (p. 148; fig. 4, p. 149). So the boat was not part of the bank.
+
+Pomey and Boetto, [*Ancient Mediterranean sewn-boat traditions* (IJNA 48.1, 2019)](https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Pomey2019-SewnShips.pdf), p. 13, describe a different find: two planks of a dismantled Roman sewn boat, reused in a submerged early medieval embankment near the island and found in 2004. That reuse does not concern the 1993 boat.
+
+**Grade.** Date A: two AMS dates on the hull's pegs. Position C: the boat lay at the wharf, 0.13 m above its poles, but whether it was moored afloat or abandoned there is not stated. Footprint D: no length or beam is reported. De Min's report was not read; it could refine the position but not the date.
+
+**Map change.** None yet. A boat placed now would need footprint D at a site dated before 900, which the grade-D rule does not allow, and the test places one only if the boat lay afloat at the wharf.
 
 ### boats-medieval-ship-sizes
 
@@ -137,7 +139,6 @@ The other open boat entries were not reached in this round.
 
 | File | Feature | Change | Source and grade |
 | --- | --- | --- | --- |
-| `research/data/early-north.json` (c. 540) | A flat plank boat at San Francesco del Deserto | Add one 7 × 1.4 m boat at 12.4172, 45.4741, beside `san-francesco-north-bank-palisades` | Housley et al. 2004, pp. 147–148: position C, date A, footprint D |
 | `research/data/boats/c1200.json`, `research/data/boats/c1346.json` | `types.nave.form` | `lengthM` 24.4 → 29.9, `beamM` 9.85 → 7.48; with the model's draught of 30% of freeboard, the 6.5 m hull gives `freeboardM` about 5.0 | Venetian contract of 1268, Leibniz 1693, p. 25; Tucci 1995: footprint C |
 | `research/data/boats/c1346.json` | `types.great-galley.form.beamM` | 6 → 5.3 | Lane's early 14th-century ratio of 7.6 to 1, via Tucci 1995, n. 65: C |
 | `research/data/boats/1500.json` | Merchant galley length | Recheck the midpoint: Michael's galley is 118½ Venetian feet, about 41.2 m, not 36.9 m. The midpoint with de Nicolò's 48.0 m is about 44.6 m, not 42.4 m | Michael of Rhodes p. 135b; Rossi's 118½ feet: C |

@@ -275,5 +275,39 @@
         "https://bur.regione.veneto.it/BurvServices/pubblica/burvGalleryDettaglio.aspx?id=1057"
       ]
     }
+  },
+  {
+    "id": "islands-murano-1997-orthophoto-date",
+    "places": [
+      "early-murano"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "National AIMA record 128090w dates the orthophoto to August 1996 at the samples on Murano, Serenella and San Mattia, before the edition date of 17 September 1997. This meets the sampled date requirement. Reuse terms and full parcel comparisons remain open.",
+      "it": "Il record nazionale AIMA 128090w data l’ortofoto all’agosto 1996 nei campioni di Murano, Serenella e San Mattia, prima del 17 settembre 1997, data dell’edizione. Il requisito di datazione nei punti campionati è soddisfatto. Restano aperti il riuso e i confronti particellari completi."
+    },
+    "settle": {
+      "en": "A successful flight-date query over Murano, or the AIMA metadata for the flight, and the terms for reuse of the image.",
+      "it": "Una richiesta della data di volo su Murano andata a buon fine, o i metadati AIMA del volo, e i termini di riuso dell’immagine."
+    },
+    "holder": "Ministero dell'Ambiente (Geoportale Nazionale)",
+    "notes": [
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/gaps-cartography-murano.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The AIMA flight of August 1996 (record 128090w) covers Murano, Serenella and San Mattia, as the national flight-date layer returned on 11 December 2026, so the date is settled. The image metadata allow public viewing with the source cited. That is not a licence for traced outlines, so the reuse terms wait on row 16 of docs/human-actions.md.",
+        "it": "Il volo AIMA dell’agosto 1996 (scheda 128090w) copre Murano, Serenella e San Mattia, come ha restituito lo strato nazionale delle date di volo l’11 dicembre 2026, quindi la data è risolta. I metadati delle immagini consentono la consultazione pubblica citando la fonte. Non è una licenza per i contorni ricalcati, quindi le condizioni di riuso attendono la riga 16 di docs/human-actions.md."
+      },
+      "next": {
+        "en": "Wait for the ministry’s answer under human-actions row 16 before tracing from the AIMA frames.",
+        "it": "Attendere la risposta del ministero alla riga 16 delle azioni umane prima di ricalcare dai fotogrammi AIMA."
+      },
+      "sources": [
+        "http://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte:299FN3:4dca3621-4baa-49ee-90b5-33ca42a4bb4e"
+      ]
+    }
   }
 ]

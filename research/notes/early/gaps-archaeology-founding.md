@@ -90,9 +90,7 @@ At XII.24.1 the prefect orders transport of supplies from Istria to Ravenna, wit
 
 **Next / Prossima verifica.** Compare the full Giardina commentary on XII.24 with Dorigo's and Ruggini's readings, especially the antecedent of “eius”, the plural “Venetiae” and any independent attestation of a tribune's jurisdiction. / Confrontare il commento integrale di Giardina a XII.24 con Dorigo e Ruggini, in particolare per l'antecedente di «eius», il plurale «Venetiae» e le eventuali attestazioni indipendenti della giurisdizione di un tribuno.
 
-### `early-c540-variae-date` · Settled
-
-**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-founding.md](../registers/answers-2026-12-14-founding.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+### `early-c540-variae-date` · Open
 
 Mommsen prints 537/538 beside XII.24, while XII.22 on p. 378 names the present first indiction. Fontes Istrie gives the same date range and identifies BnF lat. 2186 fols. 43r–v as a witness. The Giardina/Torrossa page and the UC Press page for Bjornlie make the editions identifiable. They did not supply both ad locum commentaries for comparison. The Latin letter gives no day or regnal year. The indiction is evidence for the order's administrative context and leaves the date of the literary collection a separate question. [Mommsen, pp. 378–380](https://www.dmgh.de/mgh_auct_ant_12/index.htm#page/379/mode/1up) · [Fontes Istrie](https://fontesistrie.eu/537_CV3) · [Giardina et al., vol. 5](https://www.torrossa.com/en/resources/an/4211183) · [Bjornlie, publisher record](https://www.ucpress.edu/books/the-variae/hardcover)
 

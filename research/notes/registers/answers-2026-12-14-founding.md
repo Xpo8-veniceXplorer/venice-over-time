@@ -13,13 +13,6 @@ Canal's whole text, in Limentani's 1972 edition as digitised by RIALFrI (Gambino
 - **Grade.** Legend text only. Canal is a dated witness (1267–1275) for the year 421.
 - **Map change.** None to geometry. The 421 edition note may keep "Martino da Canal gave the year 421". It must not credit Canal with 25 March.
 
-### `early-c540-variae-date` · Letter 537–538; collection 537–538 or after 540
-
-The letter, *Variae* XII.24, was written in 537–538, as Mommsen's dating and the context of XII.22 already showed. [Mommsen XII.24](https://www.dmgh.de/mgh_auct_ant_12/index.htm#page/379/mode/1up) The later date proposed for the collection is Bjornlie's. In the introduction to his translation, he writes that "an earlier generation of scholarship assumed that Cassiodorus assembled the Variae between 537 and 540". He argues instead that Cassiodorus "may have produced the Variae later in the 540s", probably in Constantinople after receiving the patriciate (Introduction, pp. 1 and 7–8). [Bjornlie 2019, Introduction](https://content.ucpress.edu/title/9780520297364/9780520297364_intro.pdf) The traditional view is O'Donnell's: Cassiodorus "concluded the publication of the Variae" in 538 (chapter 4, opening paragraph). [O'Donnell, *Cassiodorus*, ch. 4](https://faculty.georgetown.edu/jod/texts/cassbook/chap4.html) Kovalev 2025 argues against Bjornlie for publication in Italy in 537–538 (abstract). [Kovalev 2025](https://doi.org/10.7868/s0131878025010027) Giardina's commentary was not read. It is not needed to cite the later-date proposal.
-
-- **Grade.** Date of writing: C, from the editor's dating and the letter's context. Date of the collection: contested, text only.
-- **Map change.** The c. 540 edition note gives three dates separately: written 537–538; collected 537–538 (O'Donnell) or after 540 (Bjornlie); surviving in 13th-century copies.
-
 ### `early-churches-before-840` · None of the five has a document before 840
 
 The deeds that survive from before 840 are four: 800 (Senigallia, for Brondolo), 819 (the Sant'Ilario privilege), [825] (Patriarch Fortunatus's list for Grado) and 829 (Giustiniano Particiaco's will). [800](https://saame.it/fonte/documenti-veneziani-venezia-1/) · [819](https://saame.it/fonte/documenti-veneziani-venezia-2/) · [825](https://saame.it/fonte/documenti-veneziani-venezia-3/) · [829](https://saame.it/fonte/documenti-veneziani-venezia-4/) The 829 will names San Zaccaria, Sant'Ilario, the basilica of San Giorgio, the church of Olivolo and the San Marco still to be built. The 819 privilege adds San Servolo. The "monasterium sancti Iuliani in insula" of 825 is San Giuliano in Isola near Grado, not San Zulian. None names San Moisè, San Giuliano, Santa Maria Zobenigo, San Gregorio or San Teodoro. A search of all 36 pre-1000 deeds found none of the five as a church. *Moyse* occurs only as a surname in the tithe list of 979–991, and *Gregorius* and *Theodorus* only as personal names. [979–991](https://saame.it/fonte/documenti-veneziani-venezia-24/) Their first secure deeds therefore fall after 1000. Before 840 they rest only on John the Deacon, writing about 1000, who places San Moisè and San Gregorio in episodes of the 810s–820s. [John the Deacon](https://archive.org/details/cronachevenezian00mont/page/122/mode/1up)
@@ -35,6 +28,15 @@ Flavia De Rubeis, a Latin palaeographer, re-examined the stone in *Lezioni Marci
 - **Map change.** `research/data/early-north.json`, feature `torcello-cathedral-first` and source `torcello-inscription-readings`: the default reading is Torcello (De Rubeis 2020). Add her find-spot description to the note.
 
 ## Advanced
+
+### `early-c540-variae-date` · Letter 537–538; collection 537–538 or after 540
+
+**Returned to advanced after review, 14 December 2026.** The test asks for a reading of both commentaries, and Giardina’s was not read. / **Riportata ad approfondita dopo la revisione, 14 dicembre 2026.** La verifica chiede la lettura di entrambi i commenti, e quello di Giardina non è stato letto.
+
+The letter, *Variae* XII.24, was written in 537–538, as Mommsen's dating and the context of XII.22 already showed. [Mommsen XII.24](https://www.dmgh.de/mgh_auct_ant_12/index.htm#page/379/mode/1up) The later date proposed for the collection is Bjornlie's. In the introduction to his translation, he writes that "an earlier generation of scholarship assumed that Cassiodorus assembled the Variae between 537 and 540". He argues instead that Cassiodorus "may have produced the Variae later in the 540s", probably in Constantinople after receiving the patriciate (Introduction, pp. 1 and 7–8). [Bjornlie 2019, Introduction](https://content.ucpress.edu/title/9780520297364/9780520297364_intro.pdf) The traditional view is O'Donnell's: Cassiodorus "concluded the publication of the Variae" in 538 (chapter 4, opening paragraph). [O'Donnell, *Cassiodorus*, ch. 4](https://faculty.georgetown.edu/jod/texts/cassbook/chap4.html) Kovalev 2025 argues against Bjornlie for publication in Italy in 537–538 (abstract). [Kovalev 2025](https://doi.org/10.7868/s0131878025010027) Giardina's commentary was not read. It is not needed to cite the later-date proposal.
+
+- **Grade.** Date of writing: C, from the editor's dating and the letter's context. Date of the collection: contested, text only.
+- **Map change.** The c. 540 edition note gives three dates separately: written 537–538; collected 537–538 (O'Donnell) or after 540 (Bjornlie); surviving in 13th-century copies.
 
 ### `pre1000-island-geography-toponyms` · Luprio and Gemine first appear in 880
 

@@ -46,17 +46,19 @@ Research round 2 for the gap files `city-east-castello`, `city-east-cannaregio`,
 
 *Verdier e Cattois (vol. 2, p. 217) pubblicano una pianta del piano terra della Ca’ d’Oro anteriore al restauro Franchetti, con corte, scala diritta, pozzo e porta di terra. Grado B per l’impianto; C se riferito al 1500.*
 
+## Advanced
+
 ### `bridges-giudecca-junghans-crossings`
 
-**Answer.** The Ministry of Culture's atlas of contemporary architecture dates the ex-Junghans scheme 1995–2003. It says the plan "modifies [the micro-fabric] substantially through different volumes, a new canal and a new dock" ([Atlante architettura contemporanea](https://atlantearchitetturacontemporanea.cultura.gov.it/en/edilizia-residenziale-ex-junghans-venezia/)). Cino Zucchi's own project page dates the closed competition and master plan to 1996–1997. It says the plan opens "a new canal which crosses the south residential block" ([CZA, Ex Junghans](https://www.zucchiarchitetti.com/projects/urban-design/pu002/)). The canal under the Ponte dei Scorzeri and the Ponte dei Bolzeri was therefore cut in the Junghans works, after the master plan of 1996–97. That is consistent with the August 1996 orthophoto, which shows built ground there.
+**Returned to advanced after review, 14 December 2026.** Neither source names the Rio dei Scorzeri or gives the year the new canal was cut, and the test also asks for a `post-1997.json` entry. / **Riportata ad approfondita dopo la revisione, 14 dicembre 2026.** Nessuna delle due fonti nomina il rio dei Scorzeri né dà l’anno dello scavo del nuovo canale, e la verifica chiede anche una voce in `post-1997.json`.
 
-**Grade.** Date C: two independent sources bracket the cut to 1997–2003 but neither gives its year.
+**Answer.** The Ministry of Culture's atlas of contemporary architecture dates the ex-Junghans scheme 1995–2003. It says the plan "modifies [the micro-fabric] substantially through different volumes, a new canal and a new dock" ([Atlante architettura contemporanea](https://atlantearchitetturacontemporanea.cultura.gov.it/en/edilizia-residenziale-ex-junghans-venezia/)). Cino Zucchi's own project page dates the closed competition and master plan to 1996–1997. It says the plan opens "a new canal which crosses the south residential block" ([CZA, Ex Junghans](https://www.zucchiarchitetti.com/projects/urban-design/pu002/)). Neither source names the Rio dei Scorzeri or gives the year the new canal was cut.
 
-**What it changes.** Add the Rio dei Scorzeri and its two bridges to `research/data/period-city/post-1997.json` as built in the Junghans works of 1997–2003. Drop them from 1997 in `research/data/period-city/bridges-1729-1997/giudecca.json`.
+**Grade.** Not graded: the sources place a new canal in the ex-Junghans works of 1995–2003 but do not name this one or date it.
 
-*Il canale del rio dei Scorzeri fu scavato con il piano ex Junghans (concorso e piano 1996–97, lavori fino al 2003), quindi dopo il 17 settembre 1997: i ponti dei Scorzeri e dei Bolzeri vanno tra le modifiche successive al 1997.*
+**What it changes.** Nothing yet. The 1997 data already hold the Ponte dei Scorzeri and the Ponte dei Bolzeri back and draw the Junghans ground as land. A dated record of the cut would add the canal and its bridges to `research/data/period-city/post-1997.json`.
 
-## Advanced
+*Le due fonti collocano un nuovo canale nel piano ex Junghans (1995–2003) ma non nominano il rio dei Scorzeri né danno l’anno dello scavo. I dati del 1997 tengono già fuori i ponti dei Scorzeri e dei Bolzeri e disegnano a terra l’area Junghans.*
 
 ### `city-east-santa-lucia-new-station`
 
@@ -166,6 +168,5 @@ René Seindal's chronology of the Strada Nova lists the demolition of two blocks
 5. Arsenale in c. 1886: two uncovered slips (100 m plus 45 m launching way) on the largely filled Galeazze canal. Three covered slips and about half of the Tettoia delle Seghe gone. The rest of the Tettoia is a tracing hall of 84.48 × 24.19 m. Vergini enclosure wall 7.40 m high and 1.00 m thick. North-east tip of San Pietro di Castello cut back. Source: 1881 volume, pp. 72–76.
 6. `research/data/period-city/bridges-1729-1997/castello.json`, `castello-ponte-de-quintavale`: first built 1910, accepted 1912, so it stands in 1913 (grade C, Zucchetta via Conoscere Venezia). The present form is timber on a timber-and-iron structure, not stone. Keep c. 1886 held because of the unexplained iron bridge on the 1884 Genio plan.
 7. Same file, `castello-ponte-marco-polo`: add a timber form from 1834 to 1860, so the crossing stands in 1846 (grade C, Tassini 1887). Note the stone date conflict, 1912 against 1914.
-8. `research/data/period-city/post-1997.json`: add the Rio dei Scorzeri and the Ponte dei Scorzeri and Ponte dei Bolzeri as built in the ex-Junghans works, 1997–2003. Remove them from 1997 in `research/data/period-city/bridges-1729-1997/giudecca.json`.
-9. `research/data/period-city/bell-towers.json`, Santa Sofia (`osm-20658830-2f13b6c0f723ed73`), 1846 note: the bell chamber was still in use in 1836 (Fontana, pp. 8–9). Keep the belfry in 1846 at grade C unless a later record dates the reduction before 1846.
-10. Ca' d'Oro, 1500 detailed site: take the ground-floor layout (water stair, vestibule, court E with straight stair, well F, land gate K) from Verdier and Cattois, vol. 2, p. 217. Grade B for the layout, C for 1500.
+8. `research/data/period-city/bell-towers.json`, Santa Sofia (`osm-20658830-2f13b6c0f723ed73`), 1846 note: the bell chamber was still in use in 1836 (Fontana, pp. 8–9). Keep the belfry in 1846 at grade C unless a later record dates the reduction before 1846.
+9. Ca' d'Oro, 1500 detailed site: take the ground-floor layout (water stair, vestibule, court E with straight stair, well F, land gate K) from Verdier and Cattois, vol. 2, p. 217. Grade B for the layout, C for 1500.
