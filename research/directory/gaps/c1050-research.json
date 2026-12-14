@@ -20,7 +20,22 @@
     "notes": [
       "research/notes/early/early-1050.md",
       "research/notes/early/pre1000/written-record-demography.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Searched for the decima list of 994–1008 (Cessi, Documenti II, nr. 70) in a printed or online edition. SAAME’s corpus of Venetian documents ends at 1000 and does not include it, and Romanin I prints only extracts of the lists of 978 and 979. No count of people, hearths or houses for 1008–1051 was found.",
+        "it": "Cercato l’elenco delle decime del 994–1008 (Cessi, Documenti II, nr. 70) in un’edizione a stampa o in rete. Il corpus dei documenti veneziani di SAAME si ferma al 1000 e non lo comprende, e Romanin I pubblica solo estratti degli elenchi del 978 e del 979. Non si è trovato alcun conteggio di persone, fuochi o case per il 1008–1051."
+      },
+      "next": {
+        "en": "Cessi, Documenti relativi alla storia di Venezia anteriori al Mille II (1942), nr. 70, read in a library for the payers’ localities.",
+        "it": "Cessi, Documenti relativi alla storia di Venezia anteriori al Mille II (1942), nr. 70, letto in biblioteca per le località dei contribuenti."
+      },
+      "sources": [
+        "https://saame.it/fonte/documenti-veneziani/",
+        "https://archive.org/details/romanin-storia-documentata-di-venezia-v-1"
+      ]
+    }
   },
   {
     "id": "c1050-rialto-canal-front",
@@ -82,35 +97,17 @@
     "work": {
       "checked": "2026-12-14",
       "result": {
-        "en": "Searched online for a study of the foot in 11th-century Venetian deeds. Found only the official tables of 1877, with the piede da fabbrica of 0.347735 m, and general essays on Venetian metrology; none tests an 11th-century deed against a surviving plot.",
-        "it": "Cercato in rete uno studio del piede negli atti veneziani dell’XI secolo. Si sono trovate solo le tavole ufficiali del 1877, con il piede da fabbrica di 0,347735 m, e saggi generali di metrologia veneziana; nessuno verifica un atto dell’XI secolo su un lotto conservato."
+        "en": "Dorigo (Storia di Venezia, 1995) says the unit changed from the Roman to the Venetian foot slowly, between the 11th and the 13th century: first for land measures, then for buildings, last for sculpture. He gives the oldest walls as two Roman feet thick and gives a canal-front division of 1197 in Venetian feet. His study of the unit is in Venezia origini I, pp. 335–340. It does not say which foot a deed of 1051 used.",
+        "it": "Dorigo (Storia di Venezia, 1995) dice che l’unità passò dal piede romano a quello veneto lentamente, fra l’XI e il XIII secolo: prima per le misure dei terreni, poi per gli edifici, infine per la scultura. Indica i muri più antichi spessi due piedi romani e dà in piedi veneti una divisione sul Canale del 1197. Il suo studio sull’unità è in Venezia origini I, pp. 335–340. Non dice quale piede usasse un atto del 1051."
       },
       "next": {
-        "en": "Dorigo, Venezia romanica (2003), on the units of the deeds, or a deed whose bounds survive in the 1808 parcels.",
-        "it": "Dorigo, Venezia romanica (2003), sulle unità degli atti, oppure un atto i cui confini sopravvivano nelle particelle del 1808."
-      }
+        "en": "Dorigo, Venezia origini I (1983), pp. 335–340, read in a library.",
+        "it": "Dorigo, Venezia origini I (1983), pp. 335–340, letto in biblioteca."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+      ]
     }
-  },
-  {
-    "id": "c1050-solarii-1051",
-    "areaEditions": [
-      "rivoalto/c1100"
-    ],
-    "places": [
-      "ponte-di-rialto"
-    ],
-    "status": "contested",
-    "text": {
-      "en": "The deed of 1051 divides ‘solarii cum stationes’ on the Rialto canal. Agazzi reads the solarii as multi-storey buildings; Dorigo counts only four deeds before 1100 with an upper floor (1013, 1038, 1069, 1070) and leaves 1051 out. The c. 1050 packet draws the stalls with one upper floor.",
-      "it": "L’atto del 1051 divide ‘solarii cum stationes’ sul canale di Rialto. Agazzi legge i solarii come edifici a più piani; Dorigo conta solo quattro atti anteriori al 1100 con un piano superiore (1013, 1038, 1069, 1070) e lascia fuori il 1051. Il pacchetto del 1050 circa disegna le botteghe con un piano superiore."
-    },
-    "settle": {
-      "en": "Dorigo’s own reading of the deed in Venezia romanica (2003), or a study of solarium in Venetian deeds of the 11th century.",
-      "it": "La lettura dell’atto dello stesso Dorigo in Venezia romanica (2003), oppure uno studio di solarium negli atti veneziani dell’XI secolo."
-    },
-    "notes": [
-      "research/notes/early/early-1050.md"
-    ]
   },
   {
     "id": "c1050-deeds-1013-1048",
@@ -154,7 +151,22 @@
     "notes": [
       "research/notes/early/early-1050.md",
       "research/notes/early/gaps-lagoon-medieval-sites.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Dorigo’s own reading in Storia di Venezia (1995) says the Badoer brothers of 1038 owned the great lake on part of which the Frari later rose: the lacus Badovariorum lay between San Giacomo dall’Orio and the Frari, and Paolino da Venezia’s 14th-century plan still shows a remnant. Corner (Ecclesiae Venetae VI, pp. 328–329) says the Badoer land ran from San Stin to the rio Marin. Neither places the house or names the rivo maiore publico.",
+        "it": "La lettura dello stesso Dorigo nella Storia di Venezia (1995) dice che i fratelli Badoer del 1038 possedevano il grande lago su parte del quale sorsero poi i Frari: il lacus Badovariorum stava fra San Giacomo dall’Orio e i Frari, e la pianta trecentesca di Paolino da Venezia ne mostra ancora un resto. Corner (Ecclesiae Venetae VI, pp. 328–329) dice che la terra Badoer andava da San Stin al rio Marin. Nessuno dei due colloca la casa o nomina il rivo maiore publico."
+      },
+      "next": {
+        "en": "Paolino’s plan read for the lake’s remnant, then Dorigo, Venezia romanica (2003), for the house and the main public rio.",
+        "it": "La pianta di Paolino letta per il resto del lago, poi Dorigo, Venezia romanica (2003), per la casa e il rio maggiore pubblico."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+        "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n362/mode/1up"
+      ]
+    }
   },
   {
     "id": "c1050-torcello-raising",
@@ -181,12 +193,12 @@
     "work": {
       "checked": "2026-12-14",
       "result": {
-        "en": "Morice (2024), a survey of how the cathedral has been dated, gives phases in 864, 1008 and the late 12th century but no structural or scientific date for the raised walls. Gorini’s stratigraphic study of the basilica (Aquileia Nostra 71, 2000, cc. 365–416) is open on OpenstarTs, but its download failed on 14 December.",
-        "it": "Morice (2024), una rassegna delle datazioni della cattedrale, dà fasi nell’864, nel 1008 e nella seconda metà del XII secolo, ma nessuna data strutturale o scientifica dei muri sopraelevati. Lo studio stratigrafico della basilica di Gorini (Aquileia Nostra 71, 2000, coll. 365–416) è aperto su OpenstarTs, ma lo scaricamento non è riuscito il 14 dicembre."
+        "en": "Gorini’s stratigraphic study (Aquileia Nostra 71, 2000, cc. 395–402) was read. The church of 1008 was built in one campaign on a marble socle about 2 m high. In a later phase the central body of the façade was raised, with the mosaics of the mid-11th century, the synthronon and the crypt; the upper walls were rebuilt thinner after the earthquake of 1117. The phases are relative and stylistic, with no scientific date.",
+        "it": "Letto lo studio stratigrafico di Gorini (Aquileia Nostra 71, 2000, coll. 395–402). La chiesa del 1008 fu costruita in un’unica campagna su uno zoccolo di marmo alto circa 2 m. In una fase successiva il corpo centrale della facciata fu alzato, insieme ai mosaici della metà dell’XI secolo, al synthronon e alla cripta; i muri alti furono rifatti più sottili dopo il terremoto del 1117. Le fasi sono relative e stilistiche, senza datazioni scientifiche."
       },
       "next": {
-        "en": "Read Gorini (2000), cc. 365–416, for the masonry phases of the raised walls.",
-        "it": "Leggere Gorini (2000), coll. 365–416, per le fasi murarie dei muri sopraelevati."
+        "en": "A mortar or timber date from the raised walls, or the excavation report of the 1996 soundings in the basilica and baptistery.",
+        "it": "Una datazione di malte o legni dei muri rialzati, oppure la relazione dei saggi del 1996 nella basilica e nel battistero."
       },
       "sources": [
         "https://hal.science/hal-04598456",

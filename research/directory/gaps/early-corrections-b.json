@@ -23,12 +23,12 @@
     "work": {
       "checked": "2026-12-14",
       "result": {
-        "en": "Morice (2024), a survey of how Torcello cathedral has been dated, and the searches on the cathedral’s 11th-century phases say nothing about its roof coverings. No dated record of the coverings was found.",
-        "it": "Morice (2024), una rassegna delle datazioni della cattedrale di Torcello, e le ricerche sulle fasi dell’XI secolo non dicono nulla delle coperture. Non si è trovato alcun documento datato sui manti."
+        "en": "Gorini’s stratigraphic study (Aquileia Nostra 71, 2000, cc. 395–402) was read in full. It names roof beams and their sockets but no covering, and Morice (2024) says nothing on the coverings either. No dated record of the coverings was found.",
+        "it": "Letto per intero lo studio stratigrafico di Gorini (Aquileia Nostra 71, 2000, coll. 395–402). Cita travi del tetto e i loro fori ma nessuna copertura, e neppure Morice (2024) dice nulla delle coperture. Non si è trovata alcuna notizia datata delle coperture."
       },
       "next": {
-        "en": "Gorini’s stratigraphic study of the basilica (Aquileia Nostra 71, 2000, cc. 365–416) for the roof phases.",
-        "it": "Lo studio stratigrafico della basilica di Gorini (Aquileia Nostra 71, 2000, coll. 365–416) per le fasi della copertura."
+        "en": "The restoration reports of the cathedral roofs (Soprintendenza), or Forlati’s study of the basilica, read for tiles found under the present roofs.",
+        "it": "Le relazioni di restauro dei tetti della cattedrale (Soprintendenza), oppure lo studio di Forlati sulla basilica, letti per le tegole trovate sotto i tetti attuali."
       },
       "sources": [
         "https://hal.science/hal-04598456",
@@ -58,6 +58,20 @@
     "notes": [
       "research/notes/early/settlement-1050.md",
       "research/notes/early/settlement-1120.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Gorini (Aquileia Nostra 71, 2000, cc. 397–398) gives three floors in the cathedral: the cocciopesto of the first church, 70–80 cm below today’s floor; the mosaic floor of the 9th century, about 30 cm below it; and the opus sectile of 1008, still in use. So the cell has a cited level for each edition: about −0.75 m against today’s floor at c. 700, about −0.30 m at c. 840, and today’s floor at c. 1200 and c. 1346. Whether the cell is part of the detailed site is still the coordinator’s decision.",
+        "it": "Gorini (Aquileia Nostra 71, 2000, coll. 397–398) indica tre pavimenti nella cattedrale: il cocciopesto della prima chiesa, 70–80 cm sotto il pavimento attuale; il mosaico del IX secolo, circa 30 cm sotto; e l’opus sectile del 1008, ancora in uso. La cella ha quindi una quota citata per ogni edizione: circa −0,75 m rispetto al pavimento attuale intorno al 700, circa −0,30 m intorno all’840, e il pavimento attuale intorno al 1200 e al 1346. Se la cella faccia parte del sito di dettaglio resta una decisione del coordinatore."
+      },
+      "next": {
+        "en": "The coordinator’s decision, then a builder’s change that gives the cell these levels at c. 700, c. 1200 and c. 1346, and a re-check of those area–editions.",
+        "it": "La decisione del coordinatore, poi una modifica di chi costruisce che dia alla cella queste quote intorno al 700, al 1200 e al 1346, e un nuovo controllo di quelle combinazioni area–edizione."
+      },
+      "sources": [
+        "https://www.openstarts.units.it/handle/10077/16071"
+      ]
+    }
   }
 ]
