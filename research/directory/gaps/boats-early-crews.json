@@ -1,0 +1,53 @@
+[
+  {
+    "id": "boats-early-crews-stance",
+    "areaEditions": [
+      "northern-lagoon/c700", "rivoalto/c840", "rivoalto/c1000", "northern-lagoon/c1000", "rivoalto/c1050", "northern-lagoon/c1050",
+      "rivoalto/c1100", "northern-lagoon/c1100", "rivoalto/c1120", "northern-lagoon/c1120", "rivoalto/c1160", "northern-lagoon/c1160"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No dated picture of a lagoon boat being rowed between about 700 and 1200 was read. The plank boat’s rower sits at one oar in c. 700 and c. 840, after the Aquileia floor of 313–350, and stands at a long oar in a forcola from c. 1000, after Carpaccio’s Rialto of c. 1494–1496; both carries run three and a half to eight and a half centuries, and the stance, the oars and the forcola are D.",
+      "it": "Non si è letta alcuna immagine datata di una barca lagunare a remi fra il 700 e il 1200 circa. Il vogatore della barca in tavole siede a un solo remo nel 700 e nell’840 circa, secondo il pavimento di Aquileia del 313–350, e sta in piedi a un remo lungo sulla forcola dal 1000 circa, secondo il Rialto di Carpaccio del 1494–1496 circa; entrambi i trasferimenti coprono da tre secoli e mezzo a otto e mezzo, e la postura, i remi e la forcola hanno grado D."
+    },
+    "settle": {
+      "en": "A dated picture of the 9th to 12th century of a small boat rowed in the lagoon or the Po delta, such as the San Clemente chapel mosaics at San Marco (1100–1150) if they show small boats rowed, or the enamels of the Pala d’Oro; or a find of an oar, a forcola or a tholepin from a lagoon boat of those centuries.",
+      "it": "Un’immagine datata fra IX e XII secolo di una piccola barca a remi in laguna o nel delta del Po, come i mosaici della cappella di San Clemente in San Marco (1100–1150) se mostrano piccole barche a remi, o gli smalti della Pala d’Oro; oppure il ritrovamento di un remo, di una forcola o di uno scalmo di una barca lagunare di quei secoli."
+    },
+    "notes": ["research/notes/early/boats-early-crews.md"]
+  },
+  {
+    "id": "boats-early-crews-paddle",
+    "areaEditions": [
+      "northern-lagoon/c700", "rivoalto/c840", "rivoalto/c1000", "northern-lagoon/c1000", "rivoalto/c1050", "northern-lagoon/c1050",
+      "rivoalto/c1100", "northern-lagoon/c1100", "rivoalto/c1120", "northern-lagoon/c1120", "rivoalto/c1160", "northern-lagoon/c1160"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Medas has the logboats go only by paddle, but no paddle from the lagoon or the Po of these centuries was read, nor how a logboat was paddled. The paddler is drawn seated low facing the bow with a single-bladed paddle of about 1.4 m, alone in the boat, all at grade D; whether he knelt, sat or stood, and whether two worked one boat, is unknown.",
+      "it": "Secondo Medas le piroghe procedevano solo a pagaia, ma non si è letta alcuna pagaia della laguna o del Po di questi secoli, né come si spingesse una piroga. Il pagaiatore è disegnato seduto in basso, rivolto verso la prua, con una pagaia a pala singola di circa 1,4 m, da solo nella barca, tutto con grado D; se stesse in ginocchio, seduto o in piedi, e se una barca la spingessero in due, non si sa."
+    },
+    "settle": {
+      "en": "Medas’s full report of the Ponte di Piave logboat (2008) or his corpus of Po valley logboats, for fittings, wear or paddles found with a hull; or a dated paddle from a lagoon or Po excavation.",
+      "it": "La relazione completa di Medas sulla piroga di Ponte di Piave (2008) o il suo catalogo delle piroghe padane, per attrezzature, segni d’uso o pagaie trovate con uno scafo; oppure una pagaia datata da uno scavo in laguna o nel Po."
+    },
+    "notes": ["research/notes/early/boats-early-crews.md"]
+  },
+  {
+    "id": "boats-early-crews-count",
+    "areaEditions": [
+      "northern-lagoon/c700", "rivoalto/c840", "rivoalto/c1000", "northern-lagoon/c1000", "rivoalto/c1050", "northern-lagoon/c1050",
+      "rivoalto/c1100", "northern-lagoon/c1100", "rivoalto/c1120", "northern-lagoon/c1120", "rivoalto/c1160", "northern-lagoon/c1160"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No source read counts the people in a small boat of c. 700 to c. 1160. Each boat under way carries one person, the fewest that move it, at grade D. John the Deacon carries the dead Domenico Morosini in a small boat after 979 and Otto III crosses at night in one in 1001, without saying who rowed or how many.",
+      "it": "Nessuna fonte letta conta le persone a bordo di una piccola barca dal 700 al 1160 circa. Ogni barca in navigazione porta una persona, il minimo che la muove, con grado D. Giovanni Diacono fa portare Domenico Morosini morto su una piccola barca dopo il 979 e Ottone III attraversa di notte su una piccola barca nel 1001, senza dire chi vogasse né quanti fossero."
+    },
+    "settle": {
+      "en": "A charter, lease or fishing agreement of the 9th to 12th century that names a boat’s crew or its oars, such as a lease of a fishing water of the period.",
+      "it": "Una carta, una locazione o un patto di pesca fra IX e XII secolo che indichi l’equipaggio di una barca o i suoi remi, come la locazione di un’acqua da pesca dell’epoca."
+    },
+    "notes": ["research/notes/early/boats-early-crews.md"]
+  }
+]

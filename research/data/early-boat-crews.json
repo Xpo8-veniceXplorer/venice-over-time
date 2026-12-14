@@ -1,0 +1,282 @@
+{
+  "description": {
+    "en": "The crews of the conjectural boats under way of c. 700 to c. 1160, by boat type and edition, with a grade for each attribute. A crew rides only on a feature whose item is boat-under-way; it names its type, never a boat’s id or place, so it follows whatever boats the settlement data draws. The evidence is set out in research/notes/early/boats-early-crews.md.",
+    "it": "Gli equipaggi delle barche congetturali in navigazione dal 700 al 1160 circa, per tipo di barca ed edizione, con un grado per ciascun attributo. Un equipaggio sale solo su un elemento con item boat-under-way; indica il tipo, mai l’identificativo o la posizione di una barca, perciò segue le barche che i dati dell’insediamento disegnano. Le prove sono esposte in research/notes/early/boats-early-crews.md."
+  },
+  "item": "boat-under-way",
+  "editions": ["c700", "c840", "c1000", "c1050", "c1100", "c1120", "c1160"],
+  "pose": {
+    "stroke": 0.5,
+    "reason": {
+      "en": "The early boats lie still, so each crew is drawn once, halfway through its stroke, with the blade in the water.",
+      "it": "Le barche antiche sono ferme, perciò ogni equipaggio è disegnato una sola volta, a metà della palata, con la pala in acqua."
+    }
+  },
+  "sources": {
+    "medas-2017": {
+      "title": {
+        "en": "Medas, La navigazione lungo le idrovie padane, 2017",
+        "it": "Medas, La navigazione lungo le idrovie padane, 2017"
+      },
+      "url": "https://www.archeomedia.net/wp-content/uploads/2021/02/Medas_La_navigazione_lungo_le_idrovie_pa.pdf"
+    },
+    "pezzo-2010": {
+      "title": {
+        "en": "Pezzo and others, the absolute dating of the Ponte di Piave logboat, 2010",
+        "it": "Pezzo e altri, la datazione assoluta della piroga di Ponte di Piave, 2010"
+      },
+      "url": "http://www.museocivico.rovereto.tn.it/UploadDocs/3287_art04_pezzo.pdf"
+    },
+    "aquileia-boat": {
+      "title": {
+        "en": "Aquileia basilica floor, 313–350: an erote rowing a boat (photograph)",
+        "it": "Pavimento della basilica di Aquileia, 313–350: un erote che voga una barca (fotografia)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Mosaico_pavimentale_della_basilica_di_aquileia,_313-350_dc._ca.,_storie_di_giona,_fauna_marina_08_barca_con_erote.jpg"
+    },
+    "aquileia-fishing": {
+      "title": {
+        "en": "Aquileia basilica floor, 313–350: Jonah at rest and fishing scenes (photograph)",
+        "it": "Pavimento della basilica di Aquileia, 313–350: riposo di Giona e scene di pesca (fotografia)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Aquileia_-_Basilica_-_Riposo_Giona_e_scene_di_pesca_(esposizione_33).jpg"
+    },
+    "john-deacon": {
+      "title": {
+        "en": "John the Deacon, Chronicon Venetum, ed. Monticolo, Cronache veneziane antichissime, 1890",
+        "it": "Giovanni Diacono, Chronicon Venetum, a cura di Monticolo, Cronache veneziane antichissime, 1890"
+      },
+      "url": "https://archive.org/details/cronachevenezian00mont"
+    },
+    "carpaccio-rialto": {
+      "title": {
+        "en": "Carpaccio, The Miracle of the Relic of the Holy Cross at the Rialto Bridge, c. 1494–1496",
+        "it": "Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto, 1494–1496 circa"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Miracle_of_the_Holy_Cross_at_Rialto_by_Vittore_Carpaccio.jpg"
+    }
+  },
+  "crews": [
+    {
+      "id": "logboat-paddler",
+      "type": "logboat",
+      "editions": ["c700", "c840", "c1000", "c1050", "c1100", "c1120", "c1160"],
+      "crew": [{ "at": 0.45, "side": 0, "pose": "paddle", "oarSide": -1 }],
+      "colours": { "crew": "#8a7356" },
+      "grades": {
+        "propulsion": {
+          "grade": "C",
+          "reason": {
+            "en": "Paddled. Medas finds that on the rivers, canals, marshes and lagoons boats went chiefly by oar, the small ones by paddle, and that the logboats and skin boats used the paddle alone (pp. 156–157). The Ponte di Piave logboat of the first half of the 9th century shows no thole, rowlock or seat for an oar.",
+            "it": "A pagaia. Secondo Medas su fiumi, canali, paludi e lagune si navigava soprattutto a remi, le barche minori a pagaia, e le piroghe monossili e i carabi usavano soltanto la pagaia (pp. 156–157). La piroga di Ponte di Piave della prima metà del IX secolo non mostra scalmi, forcole né sedili per un remo."
+          },
+          "sourceIds": ["medas-2017", "pezzo-2010"]
+        },
+        "count": {
+          "grade": "D",
+          "reason": {
+            "en": "One paddler, the fewest that move the boat. The 6.40 × 0.62–0.70 m hull from the Piave has no thwart or fitting that gives a crew, and no source read counts the people in a logboat.",
+            "it": "Un solo pagaiatore, il minimo che muove la barca. Lo scafo di 6,40 × 0,62–0,70 m del Piave non ha banchi né attrezzature che indichino un equipaggio, e nessuna fonte letta conta le persone a bordo di una piroga."
+          },
+          "sourceIds": ["pezzo-2010"]
+        },
+        "stance": {
+          "grade": "D",
+          "reason": {
+            "en": "Seated low on the floor, facing the bow. No source read shows whether a paddler in a logboat of the lagoon sat, knelt or stood.",
+            "it": "Seduto in basso sul fondo, rivolto verso la prua. Nessuna fonte letta mostra se in laguna chi pagaiava una piroga stesse seduto, in ginocchio o in piedi."
+          },
+          "sourceIds": []
+        },
+        "oars": {
+          "grade": "D",
+          "reason": {
+            "en": "One single-bladed paddle of about 1.4 m, worked on the starboard side without a fulcrum. Medas names the paddle but describes none, and no paddle from the lagoon or the Po of these centuries was read.",
+            "it": "Una pagaia a pala singola di circa 1,4 m, manovrata sul lato destro senza fulcro. Medas nomina la pagaia ma non ne descrive alcuna, e non si è letta alcuna pagaia della laguna o del Po di questi secoli."
+          },
+          "sourceIds": ["medas-2017"]
+        },
+        "position": {
+          "grade": "D",
+          "reason": {
+            "en": "A little aft of amidships, in the hollow between the stepped blocks the Ponte di Piave boat keeps at its bow and stern. The exact place is illustrative.",
+            "it": "Poco a poppa del centro, nell’incavo fra i massicci a gradini che la barca di Ponte di Piave conserva a prua e a poppa. Il punto preciso è indicativo."
+          },
+          "sourceIds": ["pezzo-2010"]
+        },
+        "appearance": {
+          "grade": "D",
+          "reason": {
+            "en": "A plain undyed tone, as the settlement’s people on land. No picture of the lagoon’s people survives from before 900, and none of a boatman of these dates was read, so the colour is a placeholder.",
+            "it": "Una tinta semplice di stoffa grezza, come gli abitanti dell’insediamento a terra. Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di un barcaiolo di queste date è stata letta, perciò il colore è provvisorio."
+          },
+          "sourceIds": []
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Most Po valley logboats with laboratory dates fall in the 6th–12th centuries (Medas), the Ponte di Piave boat in the first half of the 9th by tree rings and radiocarbon; paddling is carried across every edition from c. 700 to c. 1160.",
+            "it": "La maggior parte delle piroghe padane con datazione di laboratorio cade tra VI e XII secolo (Medas), quella di Ponte di Piave nella prima metà del IX secondo dendrocronologia e radiocarbonio; la pagaia è estesa a tutte le edizioni dal 700 al 1160 circa."
+          },
+          "sourceIds": ["medas-2017", "pezzo-2010"]
+        }
+      }
+    },
+    {
+      "id": "plank-boat-seated-rower",
+      "type": "plank-boat",
+      "editions": ["c700", "c840"],
+      "crew": [{ "at": 0.42, "side": 0, "pose": "oar-seated", "oarSide": -1 }],
+      "colours": { "crew": "#8a7356" },
+      "grades": {
+        "propulsion": {
+          "grade": "C",
+          "reason": {
+            "en": "Rowed. Medas finds that on the rivers, canals, marshes and lagoons boats went chiefly by oar, the paddle only in logboats and skin boats, the sail only in a fair wind, and towing from the bank against the current (pp. 156–157). No plank boat of the lagoon was read with its oars.",
+            "it": "A remi. Secondo Medas su fiumi, canali, paludi e lagune si navigava soprattutto a remi, a pagaia solo con piroghe e carabi, a vela solo col vento favorevole, e con il traino dalla riva controcorrente (pp. 156–157). Non si è letta alcuna barca in tavole della laguna con i suoi remi."
+          },
+          "sourceIds": ["medas-2017"]
+        },
+        "count": {
+          "grade": "D",
+          "reason": {
+            "en": "One rower, as the same 7 × 1.4 m boat carries in c. 1200. No source read counts the crew of a small lagoon boat of these dates.",
+            "it": "Un solo vogatore, come la stessa barca di 7 × 1,4 m nel 1200 circa. Nessuna fonte letta conta l’equipaggio di una piccola barca lagunare di queste date."
+          },
+          "sourceIds": []
+        },
+        "stance": {
+          "grade": "D",
+          "reason": {
+            "en": "Seated, as the nearest dated depiction read shows a small boat rowed: on the Aquileia basilica floor of 313–350 a single figure sits at one oar in each fishing boat. It is a regional fishing scene of erotes, about four to five centuries before c. 700 and c. 840, not a lagoon boat, so the stance stays a placeholder; which way the figure faces cannot be read, and the drawn rower faces aft as a seated oarsman pulls.",
+            "it": "Seduto, come la più vicina raffigurazione datata letta mostra una piccola barca a remi: sul pavimento della basilica di Aquileia del 313–350 in ogni barca da pesca una sola figura siede a un remo. È una scena di pesca regionale con eroti, circa quattro o cinque secoli prima del 700 e dell’840, non una barca lagunare, perciò la postura resta provvisoria; non si capisce verso dove guardi la figura, e il vogatore disegnato guarda a poppa come chi tira il remo da seduto."
+          },
+          "sourceIds": ["aquileia-boat", "aquileia-fishing"]
+        },
+        "oars": {
+          "grade": "D",
+          "reason": {
+            "en": "One oar, over a tholepin on the starboard gunwale, as the Aquileia boats give one oar to a figure. No oar or tholepin of the lagoon of these centuries was read.",
+            "it": "Un solo remo, su uno scalmo sul bordo destro, come le barche di Aquileia danno un remo a ciascuna figura. Non si è letto alcun remo né scalmo della laguna di questi secoli."
+          },
+          "sourceIds": ["aquileia-boat", "aquileia-fishing"]
+        },
+        "position": {
+          "grade": "D",
+          "reason": {
+            "en": "A little aft of amidships, the oar to starboard. The Aquileia boats seat their oarsman towards one end, but their hulls are drawn, not measured.",
+            "it": "Poco a poppa del centro, con il remo a destra. Le barche di Aquileia mettono il vogatore verso un’estremità, ma i loro scafi sono disegnati, non misurati."
+          },
+          "sourceIds": ["aquileia-boat", "aquileia-fishing"]
+        },
+        "appearance": {
+          "grade": "D",
+          "reason": {
+            "en": "A plain undyed tone, as the settlement’s people on land. No picture of the lagoon’s people survives from before 900, so the colour is a placeholder.",
+            "it": "Una tinta semplice di stoffa grezza, come gli abitanti dell’insediamento a terra. Nessuna immagine degli abitanti della laguna sopravvive da prima del 900, perciò il colore è provvisorio."
+          },
+          "sourceIds": []
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Rowing is the ordinary way on the inland waters in the late antique and early medieval sources Medas gathers; the plank boat keeps its own date (C) in the settlement record.",
+            "it": "La voga è il modo ordinario di navigare nelle acque interne nelle fonti tardoantiche e altomedievali raccolte da Medas; la barca in tavole conserva la propria data (C) nel registro dell’insediamento."
+          },
+          "sourceIds": ["medas-2017"]
+        }
+      }
+    },
+    {
+      "id": "plank-boat-standing-rower",
+      "type": "plank-boat",
+      "editions": ["c1000", "c1050", "c1100", "c1120", "c1160"],
+      "crew": [{ "at": 0.22, "side": 0.15, "pose": "oar", "oarSide": -1 }],
+      "colours": { "crew": "#8a7356" },
+      "grades": {
+        "propulsion": {
+          "grade": "C",
+          "reason": {
+            "en": "Rowed. Medas finds that on the rivers, canals, marshes and lagoons boats went chiefly by oar, the paddle only in logboats and skin boats (pp. 156–157). John the Deacon carries the body of Domenico Morosini from Olivolo to San Zaccaria in a small boat (parva linter) in the late 10th century (p. 144), but does not say how it was moved.",
+            "it": "A remi. Secondo Medas su fiumi, canali, paludi e lagune si navigava soprattutto a remi, a pagaia solo con piroghe e carabi (pp. 156–157). Giovanni Diacono fa portare il corpo di Domenico Morosini da Olivolo a San Zaccaria su una piccola barca (parva linter) alla fine del X secolo (p. 144), ma non dice come si muovesse."
+          },
+          "sourceIds": ["medas-2017", "john-deacon"]
+        },
+        "count": {
+          "grade": "D",
+          "reason": {
+            "en": "One rower, as the same 7 × 1.4 m boat carries in c. 1200. No source read counts the crew of a small lagoon boat of these dates.",
+            "it": "Un solo vogatore, come la stessa barca di 7 × 1,4 m nel 1200 circa. Nessuna fonte letta conta l’equipaggio di una piccola barca lagunare di queste date."
+          },
+          "sourceIds": []
+        },
+        "stance": {
+          "grade": "D",
+          "reason": {
+            "en": "Standing and facing the bow, the Venetian way, as the c. 1200 edition rows the same boat. The nearest dated depiction read is Carpaccio’s Rialto of c. 1494–1496, where every boatman stands at a single long oar, carried back three and a half to five centuries; the Aquileia floor of 313–350, with its seated oarsmen, lies further from these dates, about six and a half to eight and a half centuries. No picture of c. 1000–1160 read shows a Venetian boat rowed.",
+            "it": "In piedi e rivolto verso la prua, alla veneta, come l’edizione del 1200 circa voga la stessa barca. La più vicina raffigurazione datata letta è il Rialto di Carpaccio del 1494–1496 circa, dove ogni barcaiolo sta in piedi a un solo remo lungo, riportato indietro di tre secoli e mezzo o cinque; il pavimento di Aquileia del 313–350, con i suoi vogatori seduti, è più lontano da queste date, da sei secoli e mezzo a otto e mezzo. Nessuna immagine del 1000–1160 letta mostra una barca veneziana a remi."
+          },
+          "sourceIds": ["carpaccio-rialto"]
+        },
+        "oars": {
+          "grade": "D",
+          "reason": {
+            "en": "One long oar resting in a forcola on the starboard gunwale, as Carpaccio paints it; neither the oar nor the forcola is attested before then.",
+            "it": "Un solo remo lungo appoggiato a una forcola sul bordo destro, come lo dipinge Carpaccio; né il remo né la forcola sono attestati prima di allora."
+          },
+          "sourceIds": ["carpaccio-rialto"]
+        },
+        "position": {
+          "grade": "D",
+          "reason": {
+            "en": "Aft, where the c. 1200 rower stands, a little further forward because the early hull narrows to a point at the stern.",
+            "it": "A poppa, dove sta il vogatore del 1200 circa, un po’ più avanti perché lo scafo antico si restringe a punta verso poppa."
+          },
+          "sourceIds": []
+        },
+        "appearance": {
+          "grade": "D",
+          "reason": {
+            "en": "A plain undyed tone, as the settlement’s people on land. No picture of a boatman of these dates was read, so the colour is a placeholder.",
+            "it": "Una tinta semplice di stoffa grezza, come gli abitanti dell’insediamento a terra. Non si è letta alcuna immagine di un barcaiolo di queste date, perciò il colore è provvisorio."
+          },
+          "sourceIds": []
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "Rowing is the ordinary way on the inland waters in the sources Medas gathers into the Middle Ages; the plank boat keeps its own date (C) in the settlement record.",
+            "it": "La voga è il modo ordinario di navigare nelle acque interne nelle fonti raccolte da Medas fino al medioevo; la barca in tavole conserva la propria data (C) nel registro dell’insediamento."
+          },
+          "sourceIds": ["medas-2017"]
+        }
+      }
+    }
+  ],
+  "none": [
+    {
+      "id": "moored-and-drawn-up",
+      "items": ["boat"],
+      "reason": {
+        "en": "A boat at its landing or drawn up on the marsh lies idle, and its people are ashore, as in every later edition.",
+        "it": "Una barca all’approdo o tirata in secco sulla barena è ferma e la sua gente è a terra, come in tutte le edizioni successive."
+      }
+    },
+    {
+      "id": "ships",
+      "types": ["coaster", "merchant-ship"],
+      "reason": {
+        "en": "The ships are drawn moored along the deep channels with no sail set, so nobody rows or sails them. John the Deacon has the doge’s ships sail and row (remigantibus nautis) along Istria in 1000 (p. 156), which would crew a ship under way if one were drawn.",
+        "it": "Le navi sono disegnate ormeggiate lungo i canali profondi senza vele spiegate, perciò nessuno le voga né le governa a vela. Giovanni Diacono fa navigare le navi del doge a vela e a remi (remigantibus nautis) lungo l’Istria nel 1000 (p. 156), il che darebbe un equipaggio a una nave in navigazione se ne fosse disegnata una."
+      }
+    },
+    {
+      "id": "no-boats",
+      "editions": ["421", "c540"],
+      "reason": {
+        "en": "These editions draw no boats (research/notes/early/boats-1200-1346.md, 421 and c. 540), so they carry no crews.",
+        "it": "Queste edizioni non disegnano barche (research/notes/early/boats-1200-1346.md, 421 e 540 circa), perciò non hanno equipaggi."
+      }
+    }
+  ]
+}
