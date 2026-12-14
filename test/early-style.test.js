@@ -184,7 +184,7 @@ test('all early editions load only landscape, dated sites and block groups in bo
     const flat = withTextures(() => earlyStyle(id, { flat: true }))
     const medieval = ['c1200', 'c1346'].includes(id)
     // c. 700, c. 840, c. 1000, c. 1100 and c. 1120 load their conjectural houses into the block source.
-    const blocks = medieval || ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160'].includes(id)
+    const blocks = medieval || ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160'].includes(id)
     for (const style of [scene, flat]) {
       assert.deepEqual(validateStyleMin(style), [], id)
       assert.deepEqual(Object.keys(style.sources), ['early-landscape',

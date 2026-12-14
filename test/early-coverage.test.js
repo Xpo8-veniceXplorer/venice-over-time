@@ -45,13 +45,13 @@ function checkRowFields(row) {
 }
 
 function checkInventories(early, late, combined) {
-  assert.equal(early.rows.length, 42)
+  assert.equal(early.rows.length, 45)
   assert.equal(late.rows.length, 108)
-  assert.equal(combined.rows.length, 150)
-  assert.equal(new Set(combined.rows.map(({ areaId, eraId }) => areaId + '/' + eraId)).size, 150)
+  assert.equal(combined.rows.length, 153)
+  assert.equal(new Set(combined.rows.map(({ areaId, eraId }) => areaId + '/' + eraId)).size, 153)
   assert.deepEqual(combined.sources, late.sources)
   assert.deepEqual(combined.earlySources, early.sources)
-  assert.deepEqual(combined.rows.slice(0, 42), early.rows)
+  assert.deepEqual(combined.rows.slice(0, 45), early.rows)
   for (const row of combined.rows) checkRowFields(row)
   for (const [index, row] of early.rows.entries()) {
     const registry = earlyCoverageRows[index]
@@ -66,7 +66,7 @@ function checkInventories(early, late, combined) {
     assert.deepEqual(row.sourceIds, [...new Set(Object.values(row.featureSources).flat())].sort())
     assert.ok(row.sourceIds.every(id => early.sources[id]?.url))
   }
-  for (const [index, { assets, review, ...row }] of combined.rows.slice(42).entries()) {
+  for (const [index, { assets, review, ...row }] of combined.rows.slice(45).entries()) {
     const { review: lateReview, ...lateRow } = late.rows[index]
     assert.deepEqual(row, lateRow)
     assert.equal(assets.traceRecord, row.traceRecord ? '../district-tracings/' + row.traceRecord : null)
@@ -673,7 +673,7 @@ test('the CLI keeps the late contract and returns sources for the selected early
   const late = runAudit(['inventory'])
   assert.equal(late.rows.length, 108)
   assert.deepEqual(Object.keys(late), ['sources', 'rows'])
-  assert.equal(runAudit(['inventory', '--all']).rows.length, 150)
+  assert.equal(runAudit(['inventory', '--all']).rows.length, 153)
   const evidence = input => runAudit(['evidence', '-'], input)
   assert.equal(evidence({ eraId: '1846', id: 'ponte-dell-accademia' }).state, 'absent')
 

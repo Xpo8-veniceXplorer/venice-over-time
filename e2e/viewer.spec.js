@@ -296,7 +296,7 @@ for (const { path, heading, firstEdition, lastEdition, source } of [
   { path: '/', heading: 'Timeline', firstEdition: '421 · legendary · The lagoon before Venice', lastEdition: 'Today · Modern map', source: 'Source' },
   { path: '/it/', heading: 'Cronologia', firstEdition: '421 · data leggendaria · La laguna prima di Venezia', lastEdition: 'Oggi · Mappa moderna', source: 'Fonte' },
 ]) {
-  test(`${heading} links all nineteen editions without JavaScript`, async ({ browser, baseURL }) => {
+  test(`${heading} links all twenty editions without JavaScript`, async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
     try {
       const page = await context.newPage()
@@ -305,7 +305,7 @@ for (const { path, heading, firstEdition, lastEdition, source } of [
       const timeline = page.locator('#reader').getByRole('navigation', { name: heading })
       await expect(timeline.getByRole('heading', { level: 2 })).toBeVisible()
       const ids = [
-        '421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346', '1500',
+        '421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346', '1500',
         'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
       ]
       const entries = timeline.getByRole('listitem')

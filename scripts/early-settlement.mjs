@@ -1,5 +1,6 @@
-// Conjectural houses of c. 700, c. 840, c. 1000, c. 1100 and c. 1120, from the working values in
-// research/data/early-settlement.json (and, for c. 1100, research/data/early-settlement-1100.json, and for c. 1120 that
+// Conjectural houses of c. 700, c. 840, c. 1000, c. 1050, c. 1100, c. 1120 and c. 1160, from the working values in
+// research/data/early-settlement.json (and, for c. 1050, research/data/early-settlement-1050.json, for c. 1100,
+// research/data/early-settlement-1100.json, and for c. 1120 that
 // file and research/data/early-settlement-1120.json), the terrain in research/data/early-lagoon/geometry.json
 // (geometry-c1100.json and geometry-c1120.json for those editions) and the site footprints of src/early-sites.js.
 // Writes research/data/early-settlement-<edition>.geojson for each edition and prints the placed count against
@@ -25,12 +26,13 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const read = path => readFileSync(root + path, 'utf8')
 const settlementPath = 'research/data/early-settlement.json'
 const terrainPath = 'research/data/early-lagoon/geometry.json'
-export const editions = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
+export const editions = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160']
 // An edition whose entries live in a file of their own, so that adding it leaves the packet, which the outputs of the
 // earlier editions hash, as it was. The file adds the edition's parameters, nucleus entries, nuclei, sources and
 // water-and-yards entries to the packet. A file that names an edition it inherits from (c. 1120 from c. 1100) is read
 // after that edition's own: the edition takes every entry of that edition it does not give itself.
-const editionPackets = { c1100: 'research/data/early-settlement-1100.json', c1120: 'research/data/early-settlement-1120.json',
+const editionPackets = { c1050: 'research/data/early-settlement-1050.json', c1100: 'research/data/early-settlement-1100.json',
+  c1120: 'research/data/early-settlement-1120.json',
   c1160: 'research/data/early-settlement-1160.json' }
 export const outputPath = (/** @type {string} */ edition) => `research/data/early-settlement-${edition}.geojson`
 const repoPage = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
@@ -151,6 +153,12 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
     note: join(entry.text, households?.basis ?? entry.hutBasis, huts),
     grades: { ...grades, material: P.walls.grade.material, colour: P.walls.grade.colour },
     reasoning,
+    // A house a deed records keeps the grades and reasoning the deed gives it; its modelled form keeps the nucleus's.
+    ...(entry.fixedBuildings && { fixed: Object.fromEntries(entry.fixedBuildings.map(building => [building.id, {
+      grades: { ...grades, material: P.walls.grade.material, colour: P.walls.grade.colour, ...building.grades },
+      reasoning: building.reasoning,
+      sources: known(building.sourceIds),
+    }])) }),
     landingGrades: { ...grades, footprint: P.landing.grade.size, height: P.landing.grade.size, roof: 'N', appearance: P.walls.grade.material },
     landingReasoning: { ...reasoning, footprint: P.landing.reason, height: P.landing.reason, appearance: P.walls.reason },
     sources: {
@@ -366,7 +374,8 @@ export function buildEditions() {
     const targetOf = ({ nucleus, entry, anchors }) => ({
       id: nucleus.id, anchors: anchors.map(({ coordinate }) => toLocal(coordinate)),
       households: entry.households?.value ?? 0, huts: entry.huts ?? 0, elite: eliteCount(entry, E), large: entry.large ?? 0,
-      ...(E.masonry && { masonry: Math.round((entry.households?.value ?? 0) * E.masonry.sharePct.value / 100) }),
+      // A nucleus may give its own count, as San Stin's one masonry house of 1038 at c. 1050, which the share would round away.
+      ...(E.masonry && { masonry: entry.masonry ?? Math.round((entry.households?.value ?? 0) * E.masonry.sharePct.value / 100) }),
       extentHa: entry.extentHa.value, extentMaxHa: entry.extentHa.range[1], radiusM: entry.radiusM ?? nucleus.radiusM,
       densityMaxPerHa: entry.densityMaxPerHa ?? E.densityPerHa.range[1],
       ...(entry.rows && { rows: plannedRows }),
@@ -498,11 +507,22 @@ export function buildEditions() {
         },
       })
     }
+    // A house a deed records is the first of its nucleus's two-level houses with the deed's walls.
+    const fixed = new Map()
+    for (const { nucleus, entry } of ordered) {
+      for (const record of entry.fixedBuildings ?? []) {
+        const houses = placement.buildings.filter(building => building.nucleus === nucleus.id && building.type === 'elite' &&
+          building.wall === record.walls && !fixed.has(building.id)).slice(0, record.count)
+        if (houses.length < record.count) throw new Error(`${nucleus.id}: no two-level house of ${record.walls} for ${record.id}`)
+        for (const house of houses) fixed.set(house.id, record.id)
+      }
+    }
     for (const building of placement.buildings) {
       features.push({
         type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring(building.quad)] },
         properties: {
           id: building.id, kind: 'roof-unit', block_id: group(building.nucleus), setting: building.nucleus, building: building.type,
+          ...(fixed.has(building.id) && { fixed: fixed.get(building.id) }),
           ...(building.household !== null && { household: building.household + 1 }),
           wall: building.wall, roof: building.roof, pitch: building.pitch, overhang: P.roof.overhangM, storeys: building.storeys, height: building.eaves,
           ridge: bearing(building.rect.u), width: Math.round(building.rect.halfWidth * 20) / 10,

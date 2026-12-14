@@ -2227,6 +2227,42 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent.json"
     }
   },
+  "rivoalto/c1050": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1050 edition (GPT Sol)",
+      "date": "2026-12-14",
+      "note": {
+        "en": "The ducal hall now has date grade C. Both languages explain that John the Deacon dates the palace works and that the hall’s survival or reconstruction after 976 is inferred. The Badoer house uses appearance C and date B in its card and review view. Both Badoer house cards now name the boathouse (cavanna) from the 1038 deed (Baracchi, doc. I, p. 313, cited on the card as pp. 312–316) and list it among the details omitted from the model, as the research packet specifies. The existing editions’ generated files and shared sea-level values match origin/main.",
+        "it": "La sala ducale ha ora il grado C per la data. In entrambe le lingue si spiega che Giovanni Diacono data i lavori del palazzo e che la sopravvivenza o la ricostruzione della sala dopo il 976 è dedotta. La scheda e la vista di revisione della casa Badoer riportano C per l’aspetto e B per la data. Entrambe le versioni della scheda della casa Badoer riportano ora la cavana dell’atto del 1038 (Baracchi, doc. I, p. 313, citato nella scheda alle pp. 312–316) e la elencano fra i particolari omessi dal modello, come previsto dal dossier. I file generati delle edizioni esistenti e i valori del livello marino in comune coincidono con origin/main."
+      },
+      "record": "/reviews/district-audits/rivoalto-c1050-independent.json"
+    }
+  },
+  "northern-lagoon/c1050": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1050 edition (Claude Opus)",
+      "date": "2026-12-14",
+      "note": {
+        "en": "Corrections required. Torcello draws the raised Orseolo cathedral with C on all six attributes, with no campanile and no Santa Fosca, and the cathedral=works reading removes it and draws only its plan (height and roof N) in both views, the meshes and the relief. The reading survives a shared link, drops on leaving c. 1050 and says which reading the scene shows. Grade C and the default rest honestly on Lorenzoni’s reading and Dorigo’s early-11th-century date, and no record dates the end of the works. The place history’s move to 1051 changes only a sort key under the label “11th century”. Murano, the settlement, all 72 sampled attributes and the 169 people at work pass, and c. 700 to c. 1160 are unchanged. Two corrections are required. First, the period-appearance override for the cathedral covers c. 1100–c. 1160 only, so at c. 1050 the cathedral falls back to the lagoon-house defaults and is drawn in wattle and daub under reed thatch, against its own record of masonry and reused Roman flanged tiles. Second, the card and site note say no source dates the campanile or Santa Fosca before 1100, but the same card’s timeline lists Corner’s deed of 1011 and the Dizionario Biografico’s dating of the bell tower to Bishop Orso Orseolo after 1008.",
+        "it": "Servono correzioni. Torcello disegna la cattedrale orseoliana sopraelevata con grado C in tutti e sei gli attributi, senza campanile né Santa Fosca, e la lettura cathedral=works la toglie e ne disegna solo la pianta (altezza e copertura N) nelle due viste, nei modelli e nel rilievo. La lettura si conserva in un link condiviso, decade lasciando il 1050 circa e dice quale lettura mostra la scena. Il grado C e la lettura predefinita poggiano onestamente sulla lettura di Lorenzoni e sulla datazione di Dorigo all’inizio dell’XI secolo, e nessuna fonte data la fine dei lavori. Lo spostamento al 1051 nella storia del luogo cambia solo una chiave d’ordinamento sotto l’etichetta «XI secolo». Murano, l’insediamento, tutti i 72 attributi del campione e le 169 persone al lavoro superano la verifica, e il periodo dal 700 circa al 1160 circa è invariato. Servono due correzioni. Primo, la scheda d’aspetto della cattedrale copre solo il periodo dal 1100 circa al 1160 circa, perciò intorno al 1050 la cattedrale ricade sui valori predefiniti della casa lagunare ed è disegnata in graticcio e argilla sotto un tetto di canna palustre, contro la propria scheda, che indica muratura e tegole romane ad alette di reimpiego. Secondo, la scheda del luogo e la nota del sito dicono che nessuna fonte data il campanile o Santa Fosca prima del 1100, ma la cronologia della stessa scheda elenca l’atto del 1011 citato da Corner e la datazione del campanile al vescovo Orso Orseolo, dopo il 1008, nel Dizionario Biografico."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1050-independent.json"
+    }
+  },
+  "lido-mainland-edge/c1050": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1050 edition (GPT Sol)",
+      "date": "2026-12-14",
+      "note": {
+        "en": "Poveglia is resolved in both languages. Both Malamocco notes say the cathedral was already submerged by April 1110 and the decree authorized the move. The dates of the cathedral’s loss, the actual transfer and the loss of the rest of old Metamauco remain open.",
+        "it": "La correzione per Poveglia è confermata in entrambe le lingue. Entrambe le note su Malamocco precisano che nell’aprile 1110 la cattedrale era già sommersa e che il decreto autorizzò il trasferimento. Restano da datare la perdita della cattedrale, il trasferimento effettivo della sede e la scomparsa del resto dell’antica Metamauco."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1050-independent.json"
+    }
+  },
   "rivoalto/c1100": {
     "independent": {
       "status": "passed",

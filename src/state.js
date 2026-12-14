@@ -31,14 +31,20 @@ export const c1160Readings = /** @type {const} */ ({
   torcello: { value: 'cathedral-only', sites: ['torcello-campanile', 'torcello-santa-fosca'] },
   batario: { value: 'filled', sites: ['batario-filled-1156'] },
 })
+// c. 1050 has one switchable reading: the raising of the Torcello cathedral begun in 1008 runs past 1050 (cathedral=works),
+// which leaves out the raised church and draws its plan on the ground. By default the scene draws the raised church.
+export const c1050Readings = /** @type {const} */ ({
+  cathedral: { value: 'works', sites: ['torcello-cathedral-orseolo', 'torcello-works-1050'] },
+})
 // The site packets take one alternative reading per edition: the Ca' Loredan arcades in c. 1200 or these houses in c. 540.
 // For c. 1120 it lists the sites its chosen readings leave out, joined by commas.
 export const alternativeReading = (eraId, state) => eraId === 'c540' ? state.houses ?? ''
   : eraId === 'c1120' ? Object.entries(c1120Readings).filter(([key]) => state[key]).map(([, { site }]) => site).join(',')
   : eraId === 'c1160' ? Object.entries(c1160Readings).filter(([key]) => state[key]).flatMap(([, { sites }]) => sites).join(',')
+  : eraId === 'c1050' ? Object.entries(c1050Readings).filter(([key]) => state[key]).flatMap(([, { sites }]) => sites).join(',')
     : state.arcades ?? ''
-// The conjectural houses of c. 700, c. 840, c. 1000, c. 1100 and c. 1120 are drawn unless a link switches them off.
-export const settlementEditions = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
+// The conjectural houses of c. 700 to c. 1160 are drawn unless a link switches them off.
+export const settlementEditions = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160']
 export const hiddenSettlement = 'hidden'
 // The people at work are drawn in every 3D scene unless a link switches them off.
 export const hiddenPeople = 'hidden'
@@ -59,14 +65,14 @@ export const defaultSurveySplit = 52
 // crossing sits on the lower third with the bend towards the Fondaco beyond it.
 const lagoonOpening = { center: [12.33593, 45.43804], zoom: 14.6, pitch: 45, bearing: 45 }
 const cityOpening = { center: [12.3363, 45.43831], zoom: 17.75, pitch: 60, bearing: 45 }
-const lagoonOpeningEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
+const lagoonOpeningEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160']
 
 export function openingCamera(eraId) {
   const camera = lagoonOpeningEditions.includes(eraId) ? lagoonOpening : cityOpening
   return { ...camera, center: [...camera.center] }
 }
 export const lidoMainlandArea = 'lido-mainland-edge'
-export const lidoMainlandAreaEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
+export const lidoMainlandAreaEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160']
 export const lidoMainlandOverview = { center:[12.380, 45.410], zoom:12.35, pitch:0, bearing:0 }
 
 export const northernLagoonFrame = 'northern-lagoon'
@@ -185,6 +191,8 @@ export function readState(search, eras, places) {
     fosca: (era.id === 'c1120' || (comparing && compareFrom === 'c1120')) && params.get('fosca') === c1120Readings.fosca.value
       ? c1120Readings.fosca.value : '',
     ...c1160Reading(params, era.id === 'c1160' || (comparing && compareFrom === 'c1160')),
+    cathedral: (era.id === 'c1050' || (comparing && compareFrom === 'c1050')) && params.get('cathedral') === c1050Readings.cathedral.value
+      ? c1050Readings.cathedral.value : '',
     settlement: settlementEditions.includes(comparing ? compareFrom : era.id) && params.get('settlement') === hiddenSettlement
       ? hiddenSettlement : '',
     people: params.get('people') !== hiddenPeople,
@@ -246,6 +254,9 @@ export function stateURL(state, href) {
     if (shows1160 && state[key] === c1160Readings[key].value) url.searchParams.set(key, c1160Readings[key].value)
     else url.searchParams.delete(key)
   }
+  if ((state.era === 'c1050' || (comparing && state.compareFrom === 'c1050')) && state.cathedral === c1050Readings.cathedral.value)
+    url.searchParams.set('cathedral', c1050Readings.cathedral.value)
+  else url.searchParams.delete('cathedral')
   if (settlementEditions.includes(comparing ? state.compareFrom : state.era) && state.settlement === hiddenSettlement)
     url.searchParams.set('settlement', hiddenSettlement)
   else url.searchParams.delete('settlement')

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { editions } from '../src/catalog.js'
 import { timelinePositions } from '../src/timeline.js'
 
-const earlyIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']
+const earlyIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']
 const editionIds = [...earlyIds, '1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const churchReadings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
 // The slider places each edition by its year on a 0–1000 track.

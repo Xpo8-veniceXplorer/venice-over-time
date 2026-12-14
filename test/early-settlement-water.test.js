@@ -220,9 +220,9 @@ test('no salt pan is drawn before 958, and at c. 1000 the settlement counts the 
   assert.equal(W.saltPans.drawn, false)
   const years = Object.fromEntries(timeline('en').map(era => [era.id, era.year]))
   for (const edition of editions) {
-    // The c. 1000 terrain draws one complex at the edge of the Rialto group and three at Murano; c. 1100 keeps them, and
-    // c. 1120 replaces the Luprio complex with that of 1106 in Castello, which c. 1160 keeps.
-    if (['c1000', 'c1100', 'c1120', 'c1160'].includes(edition)) assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
+    // The c. 1000 terrain draws one complex at the edge of the Rialto group and three at Murano; c. 1050 and c. 1100 keep
+    // them, and c. 1120 replaces the Luprio complex with that of 1106 in Castello, which c. 1160 keeps.
+    if (['c1000', 'c1050', 'c1100', 'c1120', 'c1160'].includes(edition)) assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
     else {
       assert.ok(years[edition] < W.saltPans.firstRecordYear, edition)
       assert.equal(outputs[edition].summary.waterAndYards.saltPans, 0)

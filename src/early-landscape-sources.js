@@ -43,6 +43,46 @@ export const earlyLandscapeSources = {
       it: 'La prima menzione scritta del taglio del Brenta in laguna a Sant’Ilario è un documento del 1143–1146.',
     },
   },
+  torcelloRenewal1008: {
+    title: 'John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171',
+    url: 'https://archive.org/details/cronachevenezian00mont/page/171/mode/1up',
+    note: {
+      en: 'Bishop Orso Orseolo began renewing the decayed church of Santa Maria at Torcello in 1008.',
+      it: 'Il vescovo Orso Orseolo iniziò nel 1008 a rinnovare la chiesa fatiscente di Santa Maria a Torcello.',
+    },
+  },
+  lorenzoniTorcello: {
+    title: 'Lorenzoni, I principali monumenti architettonici, Storia di Venezia (1992), section Torcello',
+    url: 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
+    note: {
+      en: 'Lorenzoni reads the standing cathedral as the Orseolo work of 1008, carried on and raised under Bishop Vitale, who held the see until about the middle of the 11th century.',
+      it: 'Lorenzoni legge la cattedrale conservata come l’opera orseoliana del 1008, proseguita e sopraelevata sotto il vescovo Vitale, che resse la sede fino a circa la metà dell’XI secolo.',
+    },
+  },
+  housleyFloors: {
+    title: 'Housley, Ammerman and McClennen (2004), That Sinking Feeling, pp. 142, 147–148',
+    url: 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf',
+    note: {
+      en: 'Floors stood at least 1 m above the mean sea level of their time: a building rule, not a measured level.',
+      it: 'I pavimenti stavano almeno 1 m sopra il livello medio del mare del loro tempo: una regola costruttiva, non una quota misurata.',
+    },
+  },
+  torcelloBaptistery: {
+    title: 'Calaon, Torcello Scavata 2 (2014), § 2.1.2, pp. 36–37',
+    url: 'https://iris.unive.it/handle/10278/43962',
+    note: {
+      en: 'Excavations date the first baptistery, whose remains lie in front of the cathedral, to the late seventh or early eighth century.',
+      it: 'Gli scavi datano alla fine del VII o all’inizio dell’VIII secolo il primo battistero, i cui resti si trovano davanti alla cattedrale.',
+    },
+  },
+  cornerSantaFosca1011: {
+    title: 'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572',
+    url: 'https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up',
+    note: {
+      en: 'A deed of 1011 records two sisters of Torcello giving rents to the church of Santa Fosca, already built.',
+      it: 'Un atto del 1011 registra due sorelle di Torcello che assegnano rendite alla chiesa di Santa Fosca, già costruita.',
+    },
+  },
 }
 
 export const rivoalto540Limit = {

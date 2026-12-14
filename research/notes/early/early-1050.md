@@ -76,7 +76,7 @@ Each row gives the earliest and latest supported dates. “Primary” means a da
 | San Pietro di Castello | Orso’s cathedral and the bishop’s palace | Same | Same; the palace burned in 1120 | Position C, date B |
 | San Servolo | Monastery church of 819 | Same | Same | Date B (819 and 1001); generic church |
 | Torcello cathedral | First church floor, `torcello-cathedral-first`, footprint without height | The Orseolo church, raised, with side apses and crypt: `torcello-cathedral-orseolo` as drawn at c. 1100 | Same | Every attribute C, date C. See [Torcello](#torcello) |
-| Torcello campanile and Santa Fosca | Absent | Absent | Absent | No source read dates either before 1100. Lorenzoni’s proposal puts Santa Fosca in the Orseolo works; Dorigo puts its apses after the import of the Contarini design |
+| Torcello campanile and Santa Fosca | Absent | Absent | Absent | The standing campanile is dated only to the 11th century, and the Santa Fosca of Corner’s deed of 1011 may be an earlier church of unknown form, so neither is drawn by July 1051. Lorenzoni’s proposal puts Santa Fosca in the Orseolo works; Dorigo puts its apses after the import of the Contarini design |
 | San Nicolò al Lido | Absent | Absent | Basilica of 1053–1063 | Founded 1053 at the earliest |
 | Murano, Santa Maria | Church of the promise of February 999 | Same | Same | Position C, date B ([SAAME, Venezia 34](https://saame.it/fonte/documenti-veneziani-venezia-34/)) |
 | Murano, Santo Stefano | Not drawn | Held: probable, not drawn | Not drawn | First record 1063; no locator read. See [Parishes](#parishes-and-churches) |

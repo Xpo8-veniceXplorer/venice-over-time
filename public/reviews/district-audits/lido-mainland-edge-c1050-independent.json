@@ -1,0 +1,361 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1050",
+  "key": "lido-mainland-edge/c1050",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1050 edition (GPT Sol)",
+  "date": "2026-12-14",
+  "note": {
+    "en": "Poveglia is resolved in both languages. Both Malamocco notes say the cathedral was already submerged by April 1110 and the decree authorized the move. The dates of the cathedral’s loss, the actual transfer and the loss of the rest of old Metamauco remain open.",
+    "it": "La correzione per Poveglia è confermata in entrambe le lingue. Entrambe le note su Malamocco precisano che nell’aprile 1110 la cattedrale era già sommersa e che il decreto autorizzò il trasferimento. Restano da datare la perdita della cattedrale, il trasferimento effettivo della sede e la scomparsa del resto dell’antica Metamauco."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1050-independent.json",
+  "reviewedHead": "0ef49a7aceaa72a45b84218021e361bc3e775fd5",
+  "reviewRounds": 2,
+  "method": {
+    "en": "One independent pass on the c. 1050 release at the fixed Lido, Malamocco and mainland cameras used by the c. 1160 review. Checked the packet, method, local source register, dated changes, visible terrain, generated households and people, and both reader languages in local headless Chromium. San Servolo falls under Rivoalto in the coverage inventory and was included here for continuity. Checked cited passages against the repository’s source readings.",
+    "it": "Un’unica revisione indipendente della versione del 1050 circa dalle inquadrature fisse del Lido, di Malamocco e della gronda usate nella revisione del 1160 circa. Sono stati verificati il fascicolo, il metodo, il registro delle fonti, i cambiamenti datati, il terreno visibile, i nuclei domestici e le figure generate e le due lingue delle schede in Chromium locale senza interfaccia. Nell’inventario San Servolo ricade in Rivoalto ed è stato incluso qui per continuità. I passi citati sono stati confrontati con le letture delle fonti nel repository."
+  },
+  "sample": {
+    "run": "c1050-6dd77db234a116d074507c0e522d38c3878bf118",
+    "method": "Resolve household roof units to their block group. Where the population is nonzero, sort by the lexicographic SHA-256 digest of JSON.stringify([area, edition, run, featureId]), with feature ID as tie-break, and select the first 12.",
+    "population": 0,
+    "requested": 12,
+    "ordinary": [],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 0,
+    "failedAttributes": 0,
+    "failureRate": null,
+    "notes": [
+      "The 4,023 roof units resolve to 20 Rivoalto and three northern-lagoon groups. Rivoalto has 3,472 roof units and 1,796 households. The northern lagoon has 551 roof units and 277 households. The Lido and mainland edge has zero ordinary roof units and zero households."
+    ]
+  },
+  "originalFailures": [
+    {
+      "id": "early-malamocco",
+      "attributes": [
+        "bilingual reader text",
+        "date",
+        "landmark history sources"
+      ],
+      "finding": "Both current cards fall back to the 840 observation. They locate the modern village and identify unlocated Madamauci, but omit that old Metamauco was still inhabited around 1050. The district overview has the correct wording and no settlement geometry is drawn. The linked c. 1110 history also says the sources read give no year for the move to Chioggia and omits the dated April 1110 authorization.",
+      "evidence": [
+        "src/early-editions.js:370",
+        "src/early-editions.js:513",
+        "research/data/early-1050.json:1363",
+        "research/data/place-histories.json:31213",
+        "research/notes/registers/lido-mainland-edge.md",
+        "research/notes/early/early-1120.md#malamocco"
+      ],
+      "correction": "Add a 1050 observation in English and Italian that says old Metamauco was still inhabited and remains unlocated, with the 1044 diocesan evidence reported by Rando or the packet’s Castagnetti source. Keep the current-village label as a geographic reference. Cite Vianelli p. 69 for the April 1110 authorization and cathedral loss in the linked history, distinct from Dorigo’s approximate chronology for the old town.",
+      "status": "open"
+    },
+    {
+      "id": "early-fusina",
+      "attributes": [
+        "branch identification",
+        "date",
+        "bilingual reader sources"
+      ],
+      "finding": "Both c. 1050 cards say the Brenta reaches the lagoon “here” after the cut of 1143, next to a pin for the broad Fusina 1 excavation locality. The linked history places the second outflow south of Fusina. The 1050 observation links Calaon for timber evidence alone and gives no source for the Brenta sentence. The scene has no Brenta mouth at Fusina.",
+      "evidence": [
+        "src/early-editions.js:383",
+        "src/early-editions.js:392",
+        "research/data/place-histories.json:31280",
+        "research/notes/early/medieval.md:27",
+        "research/notes/early/pre1000/southern-lagoon.md:103"
+      ],
+      "correction": "In both languages locate the later branch south of Fusina, distinguish it from the Fusina 1 excavation pin, and cite Bondesan and Furlanetto for 1143 and Moine, Corrò and Primon for the 1143–1146 attestation. Keep Calaon as the timber source.",
+      "status": "open"
+    },
+    {
+      "id": "early-sant-ilario",
+      "attributes": [
+        "bilingual reader text",
+        "date",
+        "bilingual reader sources"
+      ],
+      "finding": "Both c. 1050 cards cite Lorenzoni for the abbey’s churches and omit the river Una and the later Brenta entry at Sant’Ilario. The linked 1144 war history mentions the cut with Bondesan and Furlanetto, but the current observation gives readers neither the distinction nor the 1143–1146 source. The abbey remains correctly an edge label and no Brenta mouth is drawn.",
+      "evidence": [
+        "src/early-editions.js:405",
+        "src/early-editions.js:408",
+        "research/data/place-histories.json:32398",
+        "research/notes/early/pre1000/southern-lagoon.md:70",
+        "research/notes/early/medieval.md:27"
+      ],
+      "correction": "Keep the two churches and approximate abbey location. In both languages identify the documented Una and state that the Brenta entered the lagoon at the delta only after the later diversion. Link the 819 donation and the two sources for the cut and its 1143–1146 attestation.",
+      "status": "open"
+    },
+    {
+      "id": "burano-mazzorbo-poveglia",
+      "attributes": [
+        "Poveglia label"
+      ],
+      "finding": "The packet admits Poveglia as a label. The c. 1050 place list and flat scene centred on the island omit it. The same omission is present in the c. 1000 and c. 1100 place lists.",
+      "evidence": [
+        "research/notes/early/early-1050.md:85",
+        "research/data/early-1050.json:1389",
+        "src/early-editions.js:228",
+        "src/catalog.js:320"
+      ],
+      "correction": "Publish a Poveglia geographic label for c. 1050 under the packet’s label-only rule. Use the packet’s Castagnetti and c. 1000 settlement references.",
+      "status": "open"
+    }
+  ],
+  "observations": [
+    "District coverage contains 11 working-water terrain features, zero site records and zero event IDs. Four terrain features covering 160.5 km² change class between low and high water. The levels are −0.93, −0.68 and −0.44 m relative to 1897 Punta della Salute tide-gauge zero.",
+    "The 1,126 work figures resolve to 957 at Rivoalto and 169 in the northern lagoon, including three at the Torcello quay. No figures are drawn on the Lido, on the mainland edge or at San Servolo.",
+    "Both water levels and both view modes omit the monastery shore and basilica at San Nicolò in c. 1050. The terrain still draws the schematic natural inlet. Both district summaries date the monastery after the edition and there is no active San Nicolò basilica card. The c. 1100 comparison shows its shore and basilica.",
+    "Both Malamocco labels locate today’s village. Old Metamauco has no ground patch, church or settlement geometry. The schematic barrier and inlet persist.",
+    "The mainland shows the inherited coast, channels and western flats. The Brenta diversion and later mainland works are absent. Sant’Ilario appears as the approximate out-of-frame abbey locator and Fusina 1 is a broad archaeological locator.",
+    "San Secondo and San Giacomo in Paludo stay held as the packet requires. The scene shows no buildings at San Clemente, San Lazzaro, San Giorgio in Alga or the other held or later islands. In the district there are no bell towers, curved clay roof tiles, altinella brick or marble. The edition title and summary agree with the packet in both languages and the focused exclusions test passed."
+  ],
+  "siteChecks": [
+    {
+      "id": "san-servolo-early-church",
+      "grades": "C C D D D B",
+      "evidence": "The 819 privilege and John the Deacon’s 1001 landing support the generic church’s presence (date B in the packet). The island centre and conjectural east–west alignment give position C. Dorigo’s measured churches at Equilo inform the generic 13 × 18 m footprint (C) and the illustrative 7 m volume. Its actual height, roof, wall fabric and colour remain unknown (D for the generic church). The English and Italian cards name the inference and link the 819 privilege, the chronicle and the Equilo study. The c. 1000 church-ground patch carries forward. Rendered working water shows the church standing on that patch without monastery buildings, tower, houses or people."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 through Playwright on a local Vite release build",
+    "cameras": [
+      "San Nicolò at 12.38166,45.42793,18.00,45.0,320.0 in 3D and 12.38166,45.42793,18.00,0.0,0.0 in flat",
+      "Malamocco stretch at 12.35100,45.38300,12.55,25.0,0.0 in 3D and 12.35100,45.38300,12.55,0.0,0.0 in flat",
+      "Brenta and mainland edge at 12.28000,45.41600,13.75,13.5,0.0 in 3D and 12.28000,45.41600,13.75,0.0,0.0 in flat"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water"
+    ],
+    "captures": 44,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "failedRequests": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "All 27 fixed-camera views rendered across c. 1000, c. 1050 and c. 1100. The c. 1050 San Nicolò shore matches the earlier reading across all three settings. The later basilica and shore appear at c. 1100. The Malamocco and mainland comparisons show continuous schematic terrain and omit the later Brenta cut.",
+      "A further 12 captures document the three place cards and edition-source panels in English and Italian. Five captures document Poveglia and the San Servolo scene and evidence card in both languages.",
+      "The first supplemental attempt reached the Poveglia view and hit a 5-second readiness timeout at the San Servolo camera. The retry completed with a longer readiness allowance. The Vite build succeeded and the preview server was stopped."
+    ]
+  },
+  "regression": {
+    "stackBase": "1350f807ec2b2233b4a7c30d660e99e9acc6a4ff",
+    "result": "All 36 tracked outputs and inputs selected for c. 700, c. 840, c. 1000, c. 1100, c. 1120 and c. 1160 matched origin/main byte for byte, including terrain, archipelago, settlement and people. Runtime comparisons matched sea levels, landscapes and relief at all three water levels, default site features and evidence records, and effective appearance for the six editions. The shared sea-level and appearance edition rows matched. The release build and 44 focused tests passed."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1050.md",
+    "research/data/early-1050.json",
+    "research/notes/early/settlement-1050.md",
+    "research/notes/early/early-1120.md#malamocco",
+    "research/notes/early/san-nicolo.md",
+    "research/notes/early/medieval.md",
+    "research/notes/early/pre1000/southern-lagoon.md",
+    "research/notes/registers/lido-mainland-edge.md",
+    "research/notes/registers/islands-minor.md",
+    "research/directory/sources/register-lido-mainland-edge.json",
+    "research/data/early-c1050-sites.json",
+    "research/data/early-medieval.json",
+    "research/data/early-settlement-c1050.geojson",
+    "research/data/early-lagoon/geometry-c1050.json",
+    "research/data/early-lagoon/sea-levels.json",
+    "research/data/place-histories.json",
+    "public/city/people/c1050.json",
+    "scripts/early-coverage.mjs",
+    "src/early-editions.js",
+    "src/early-reader.js",
+    "public/reviews/district-audits/lido-mainland-edge-c1160-independent.json"
+  ],
+  "failures": [
+    {
+      "id": "early-malamocco",
+      "attributes": [
+        "bilingual reader text",
+        "date",
+        "landmark history sources"
+      ],
+      "finding": "Both current cards fall back to the 840 observation. They locate the modern village and identify unlocated Madamauci, but omit that old Metamauco was still inhabited around 1050. The district overview has the correct wording and no settlement geometry is drawn. The linked c. 1110 history also says the sources read give no year for the move to Chioggia and omits the dated April 1110 authorization.",
+      "evidence": [
+        "src/early-editions.js:370",
+        "src/early-editions.js:513",
+        "research/data/early-1050.json:1363",
+        "research/data/place-histories.json:31213",
+        "research/notes/registers/lido-mainland-edge.md",
+        "research/notes/early/early-1120.md#malamocco"
+      ],
+      "correction": "Add a 1050 observation in English and Italian that says old Metamauco was still inhabited and remains unlocated, with the 1044 diocesan evidence reported by Rando or the packet’s Castagnetti source. Keep the current-village label as a geographic reference. Cite Vianelli p. 69 for the April 1110 authorization and cathedral loss in the linked history, distinct from Dorigo’s approximate chronology for the old town.",
+      "status": "resolved"
+    },
+    {
+      "id": "early-fusina",
+      "attributes": [
+        "branch identification",
+        "date",
+        "bilingual reader sources"
+      ],
+      "finding": "Both c. 1050 cards say the Brenta reaches the lagoon “here” after the cut of 1143, next to a pin for the broad Fusina 1 excavation locality. The linked history places the second outflow south of Fusina. The 1050 observation links Calaon for timber evidence alone and gives no source for the Brenta sentence. The scene has no Brenta mouth at Fusina.",
+      "evidence": [
+        "src/early-editions.js:383",
+        "src/early-editions.js:392",
+        "research/data/place-histories.json:31280",
+        "research/notes/early/medieval.md:27",
+        "research/notes/early/pre1000/southern-lagoon.md:103"
+      ],
+      "correction": "In both languages locate the later branch south of Fusina, distinguish it from the Fusina 1 excavation pin, and cite Bondesan and Furlanetto for 1143 and Moine, Corrò and Primon for the 1143–1146 attestation. Keep Calaon as the timber source.",
+      "status": "resolved"
+    },
+    {
+      "id": "early-sant-ilario",
+      "attributes": [
+        "bilingual reader text",
+        "date",
+        "bilingual reader sources"
+      ],
+      "finding": "Both c. 1050 cards cite Lorenzoni for the abbey’s churches and omit the river Una and the later Brenta entry at Sant’Ilario. The linked 1144 war history mentions the cut with Bondesan and Furlanetto, but the current observation gives readers neither the distinction nor the 1143–1146 source. The abbey remains correctly an edge label and no Brenta mouth is drawn.",
+      "evidence": [
+        "src/early-editions.js:405",
+        "src/early-editions.js:408",
+        "research/data/place-histories.json:32398",
+        "research/notes/early/pre1000/southern-lagoon.md:70",
+        "research/notes/early/medieval.md:27"
+      ],
+      "correction": "Keep the two churches and approximate abbey location. In both languages identify the documented Una and state that the Brenta entered the lagoon at the delta only after the later diversion. Link the 819 donation and the two sources for the cut and its 1143–1146 attestation.",
+      "status": "resolved"
+    },
+    {
+      "id": "burano-mazzorbo-poveglia",
+      "attributes": [
+        "Poveglia label"
+      ],
+      "finding": "The packet admits Poveglia as a label. The c. 1050 place list and flat scene centred on the island omit it. The same omission is present in the c. 1000 and c. 1100 place lists.",
+      "evidence": [
+        "research/notes/early/early-1050.md:85",
+        "research/data/early-1050.json:1389",
+        "src/early-editions.js:228",
+        "src/catalog.js:320"
+      ],
+      "correction": "Publish a Poveglia geographic label for c. 1050 under the packet’s label-only rule. Use the packet’s Castagnetti and c. 1000 settlement references.",
+      "status": "resolved"
+    }
+  ],
+  "rechecks": [
+    {
+      "id": "early-malamocco",
+      "status": "resolved",
+      "finding": "Both pending notes confirm that the cathedral was already submerged by April 1110 and that the decree authorized the move. Both ask for a record dating the cathedral’s loss, the actual transfer of the see and the loss of the rest of old Metamauco.",
+      "correction": "In both pending notes, say the cathedral was already submerged by April 1110 and the decree authorized the transfer in that month. Retain the question about the loss of the rest of the town.",
+      "evidence": [
+        "src/early-editions.js:392",
+        "research/data/place-histories.json:31217",
+        "research/data/place-histories.json:31249",
+        "research/notes/early/early-1120.md#malamocco"
+      ]
+    },
+    {
+      "id": "early-fusina",
+      "status": "resolved",
+      "finding": "Both cards retain Calaon’s eighth-century timber evidence and distinguish the broad Fusina 1 pin from the later outflow south of Fusina. The linked sources support the entry at Sant’Ilario following the 1143 cut and the separately dated written attestation of 1143–1146. Bondesan and Furlanetto describe the southern outflow from historical cartography.",
+      "evidence": [
+        "src/early-editions.js:410",
+        "research/notes/early/medieval.md:27",
+        "research/notes/early/settlement-1160.md:21",
+        "research/notes/early/pre1000/southern-lagoon.md:103"
+      ]
+    },
+    {
+      "id": "early-sant-ilario",
+      "status": "resolved",
+      "finding": "Both cards use the May 819 donation for the chapel by the Una, retain Lorenzoni’s account of the two churches from 883, and place the Brenta entry at the abbey delta after Padua’s later cut at Stra. Both cite Bondesan and Furlanetto for 1143 and Moine, Corrò and Primon for the 1143–1146 written attestation. The approximate edge locator remains visible.",
+      "evidence": [
+        "src/early-editions.js:436",
+        "research/notes/early/pre1000/southern-lagoon.md:70",
+        "research/notes/early/settlement-1160.md:21"
+      ]
+    },
+    {
+      "id": "burano-mazzorbo-poveglia",
+      "status": "resolved",
+      "finding": "Both cards and citation titles identify people from Poveglia and San Zaccaria’s marshes. The cards give the date and the abbess’s lease of fishing and fowling, in line with the repository’s reading of SAAME Venezia 30. The locator sits on tidal flat at working water.",
+      "correction": "In both languages describe the lease as evidence of people from Poveglia and identify San Zaccaria’s marshes. Qualify the geographic claim unless the document or a cited study places the leased waters at the island. Update the citation title as well.",
+      "evidence": [
+        "src/early-editions.js:63",
+        "src/early-editions.js:402",
+        "research/notes/registers/lido-mainland-edge.md:18",
+        "research/notes/registers/lido-mainland-edge.md:38",
+        "research/data/early-lagoon/geometry-c1050.json"
+      ]
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review of the c. 1050 edition (GPT Sol)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Poveglia is resolved in both languages. Both Malamocco notes say the cathedral was already submerged by April 1110 and the decree authorized the move. The dates of the cathedral’s loss, the actual transfer and the loss of the rest of old Metamauco remain open.",
+      "it": "La correzione per Poveglia è confermata in entrambe le lingue. Entrambe le note su Malamocco precisano che nell’aprile 1110 la cattedrale era già sommersa e che il decreto autorizzò il trasferimento. Restano da datare la perdita della cattedrale, il trasferimento effettivo della sede e la scomparsa del resto dell’antica Metamauco."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1050-independent.json"
+  },
+  "roundOneNote": {
+    "en": "The c. 1050 scene keeps the Lido free of the San Nicolò basilica and monastery shore, and the mainland edge free of the later Brenta mouths. San Servolo retains its schematic church and the area draws no households or people. The bilingual Malamocco, Fusina and Sant’Ilario cards need corrections to the dated account and its citations. Poveglia needs the label specified by the packet.",
+    "it": "Nella scena del 1050 circa sul Lido mancano la basilica e la riva monastica di San Nicolò, e sulla gronda mancano le foci più tarde del Brenta. San Servolo conserva la sua chiesa schematica e nell’area non sono raffigurati nuclei domestici né figure. Le schede bilingui di Malamocco, Fusina e Sant’Ilario richiedono correzioni al racconto cronologico e alle fonti. A Poveglia manca l’etichetta prevista dal fascicolo."
+  },
+  "roundTwoNote": {
+    "en": "Round 2 confirms the corrected Fusina and Sant’Ilario cards in both languages. The c. 1050 Malamocco card now gives the evidence for continued habitation and cites the April 1110 authorization, which the linked c. 1110 history still omits. Poveglia now has its locator on tidal flat and no houses. The two cards still describe the waters in the 996 lease as Poveglia’s, although the source reading identifies lessees from Poveglia and marshes of San Zaccaria.",
+    "it": "Il secondo controllo conferma le correzioni alle schede di Fusina e Sant’Ilario in entrambe le lingue. La scheda di Malamocco del 1050 circa ora documenta la continuità dell’abitato e cita l’autorizzazione dell’aprile 1110, ancora assente nella cronologia collegata del 1110 circa. Poveglia ora ha un segnaposto sulla velma e non vi sono case. Le due schede attribuiscono ancora a Poveglia le acque della concessione del 996, mentre la lettura della fonte identifica concessionari di Poveglia e barene di San Zaccaria."
+  },
+  "roundTwoConfirmation": {
+    "en": "Both Malamocco notes say the cathedral was already submerged by April 1110 and the decree authorized the move. The dates of the cathedral’s loss, the actual transfer and the loss of the rest of old Metamauco remain open. Both Poveglia cards and citation titles match the repository’s reading of SAAME Venezia 30 (the source page returned HTTP 403). The locator is on tidal flat at working water. The six existing editions from c. 700 to c. 1160 match origin/main in the data and runtime map checks. The place-history diff is confined to Malamocco’s 1110 entry.",
+    "it": "Entrambe le note su Malamocco precisano che nell’aprile 1110 la cattedrale era già sommersa e che il decreto autorizzò il trasferimento. Restano da datare la perdita della cattedrale, il trasferimento effettivo della sede e la scomparsa del resto dell’antica Metamauco. Le due schede di Poveglia e i titoli delle citazioni concordano con la lettura di SAAME Venezia 30 nel repository (la pagina della fonte ha restituito HTTP 403). Il punto ricade su una velma con l’acqua di riferimento. Le verifiche sui dati e sui risultati della mappa per le sei edizioni esistenti dal 700 circa al 1160 circa coincidono con origin/main. L’unica modifica alle cronologie dei luoghi riguarda la voce del 1110 di Malamocco."
+  },
+  "roundTwoSourceCheck": {
+    "en": "Checked the bilingual cards against the available texts of Castagnetti, Rando, Calaon, John the Deacon, Lorenzoni and Bondesan and Furlanetto. The repository’s readings supplied Vianelli p. 69, the two SAAME entries and Moine, Corrò and Primon pp. 208–211. Direct requests for the two SAAME entries and the Ca’ Foscari PDF returned HTTP 403.",
+    "it": "Le schede bilingui sono state confrontate con i testi accessibili di Castagnetti, Rando, Calaon, Giovanni Diacono, Lorenzoni e Bondesan e Furlanetto. Per Vianelli, p. 69, le due schede SAAME e Moine, Corrò e Primon, pp. 208–211, si è ricorsi alle letture nel repository. Le richieste dirette delle due schede SAAME e del PDF di Ca’ Foscari hanno restituito HTTP 403."
+  },
+  "roundTwoVisual": {
+    "browser": "Headless Chromium 159.0.8154.6 through Playwright on a local Vite release build",
+    "mode": "Flat, working water",
+    "captures": 8,
+    "screenshotDirectory": "System temporary directory",
+    "filenames": [
+      "malamocco-en.png",
+      "malamocco-it.png",
+      "fusina-en.png",
+      "fusina-it.png",
+      "sant-ilario-en.png",
+      "sant-ilario-it.png",
+      "poveglia-en.png",
+      "poveglia-it.png"
+    ],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "failedRequests": 0,
+    "externalRequests": 0,
+    "result": "All eight expanded cards and their map locators rendered. Sant’Ilario appeared as the selected outside-scene locator. The Vite build succeeded and the preview server was stopped."
+  },
+  "roundTwoRegression": {
+    "base": "b7ef3cd981190984aab2fa6d103e48e1aea1eb2d",
+    "editions": [
+      "c700",
+      "c840",
+      "c1000",
+      "c1100",
+      "c1120",
+      "c1160"
+    ],
+    "result": "All 25 edition-named data files compared against origin/main matched byte for byte, including settlement, people and edition-specific terrain. Runtime comparisons matched terrain, relief and terraces in all three water scenarios, sea levels, default sites and their evidence properties, effective appearance and bilingual place cards for all six editions. The targeted c. 1050 place-card test passed."
+  }
+}

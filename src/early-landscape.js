@@ -11,6 +11,7 @@ const waterSources = {
   c700: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c840: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1000: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
+  c1050: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1100: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1120: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1160: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
@@ -215,13 +216,13 @@ const groundNotes = {
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
 // The editions on the natural Rivoalto archipelago: those before 900, c. 1000, c. 1100, c. 1120 and c. 1160
 // (research/data/early-lagoon/build.py).
-const after1000 = new Set(['c1000', 'c1100', 'c1120', 'c1160'])
+const after1000 = new Set(['c1000', 'c1050', 'c1100', 'c1120', 'c1160'])
 const natural = new Set([...before900, ...after1000])
 // c. 1000, c. 1100 and c. 1120 stand on the c. 840 terrain: their cells take the reviewed grades, notes and sources of the
 // c. 840 cell of the same zone, unless terrain1000Notes, terrain1100Notes, terrain1120Notes and terrain1000Grades below
 // give their own.
 const reviewedId = (/** @type {string} */ eraId, /** @type {string} */ id) =>
-  after1000.has(eraId) ? id.replace(/^c1(?:[01][02]|16)0-/, 'c840-') : id
+  after1000.has(eraId) ? id.replace(/^c1(?:[01][02]|16|05)0-/, 'c840-') : id
 
 // Before 900 the channels and salt marshes of the 2002 survey (research/data/early-lagoon/bathymetry.py).
 const bathymetryGrades = {
@@ -324,6 +325,36 @@ const terrain1000Notes = {
     en: 'A low bank of about 0.25 ha round the courtyard of Palazzo Priuli Manfrin on the Cannaregio canal. There Rossi et al. dated a reed surface to 893–1155 and a stake pen to 892–1152, and read the plot of c. 1000 as emerged ground used for gardens or stock, with no house. The bank stands 0.35 m above the water: dry at low and working water, marsh at high water. The gardens and the pen drawn on it are conjectural. The place follows the excavation (C). Outline, area and height are schematic (D).',
     it: 'Una riva bassa di circa 0,25 ha attorno al cortile di Palazzo Priuli Manfrin sul canale di Cannaregio. Qui Rossi et al. hanno datato un piano di canne all’893–1155 e un recinto di pali all’892–1152, e leggono il lotto del 1000 circa come terreno emerso usato per orti o per il bestiame, senza case. La riva sta 0,35 m sopra l’acqua: asciutta con acqua bassa e di riferimento, barena con acqua alta. Gli orti e il recinto disegnati sopra sono ipotetici. La posizione segue lo scavo (C). Perimetro, superficie e quota sono schematici (D).',
   },
+}
+// What c. 1050 changes in the c. 1000 ground (archipelago_c1000.py). Its other cells keep their c. 1000 notes.
+const terrain1050Notes = {
+  'rivoalto-made-ground': {
+    en: 'Made ground of c. 1050, about 33 ha: the made ground of c. 1000, and the marsh within 60 m of the 19 churches of c. 1050 that also have a disc at c. 1100, which adds about 1.2 ha. Sixty metres is the radius the c. 1000 research set; the c. 1100 disc of 80 m on the same centre contains it, so no ground of c. 1050 is missing at c. 1100. The discs keep off the firm ground, the lakes, the canal, the San Gregorio marsh and the eight zones without houses that hold at c. 1050; the Frari–San Tomà ponds lapse, since the Badoer divided house plots at San Stin in 1038. The places follow the churches (C); outlines, areas and the height of 0.45 m above working water are schematic (D).',
+    it: 'Terreni di riporto del 1050 circa, circa 33 ha: i terreni di riporto del 1000 circa e la barena entro 60 m dalle 19 chiese del 1050 circa che hanno un disco anche al 1100 circa, che aggiungono circa 1,2 ha. Sessanta metri è il raggio fissato dalla ricerca sul 1000 circa; il disco di 80 m del 1100 circa, con lo stesso centro, lo contiene, perciò nessun terreno del 1050 circa manca al 1100 circa. I dischi restano fuori dal suolo stabile, dai laghi, dal canale, dalla palude di San Gregorio e dalle otto zone senza case che valgono al 1050 circa; gli stagni dei Frari e di San Tomà decadono, perché i Badoer divisero lotti con case a San Stin nel 1038. Le posizioni seguono le chiese (C); perimetri, superfici e la quota di 0,45 m sopra l’acqua di riferimento sono schematici (D).',
+  },
+  'rivoalto-salt-pans': {
+    en: 'The salt-pan complex of c. 1000 on the Luprio margin, about 12 ha of closed water behind dikes, stays at c. 1050: Hocquet has the Luprio pans give way only shortly after 1107. Hocquet also has salt pans at Castello before August 1046; they stand at c. 1050 (date C) but are not drawn, since he places them no more closely than Castello. The zones are documented (B); the choice, place, outline and area are schematic (D).',
+    it: 'Il complesso di saline del 1000 circa sul margine di Luprio, circa 12 ha di acqua chiusa da argini, resta al 1050 circa: per Hocquet le saline di Luprio scompaiono solo poco dopo il 1107. Hocquet attesta anche saline a Castello prima dell’agosto 1046; esistono al 1050 circa (data C) ma non sono disegnate, perché non le colloca più precisamente che a Castello. Le zone sono documentate (B); la scelta, la posizione, il perimetro e la superficie sono schematici (D).',
+  },
+  'san-marco-campanile-ground': {
+    en: 'The small square in front of the first San Marco, round the campanile base. Lorenzoni has it close “all’incirca subito ad occidente del campanile” until Ziani enlarged it, and di Lenardo et al. (§3.1) have the Rio Batario cross it about 60 m from the basilica, so the model draws about 0.38 ha from the church front to the bank of the rio, round the tower’s base of 912, 12 m square (Procuratoria) (position and footprint C). It lies level with the ducal ground, at 0.9 m in the model: the church repaired after 976 and the tower’s foundations of 912 stand on that ground, and the square between them is taken at their level (height C). It is trodden earth: no source dates paving in the square before Ziani’s works of 1172–1178 (appearance C). Its exact banks and level are unknown.',
+    it: 'La piccola piazza davanti al primo San Marco, attorno al basamento del campanile. Per Lorenzoni essa “si chiudeva all’incirca subito ad occidente del campanile” fino all’ampliamento di Ziani, e per di Lenardo et al. (§3.1) il rio Batario la attraversava a circa 60 m dalla basilica, perciò il modello disegna circa 0,38 ha dalla fronte della chiesa alla riva del rio, attorno al basamento della torre del 912, di 12 m di lato (Procuratoria) (posizione e impronta C). Sta alla quota del terreno ducale, 0,9 m nel modello: la chiesa restaurata dopo il 976 e le fondazioni della torre del 912 poggiano su quel terreno, e la piazza fra di esse è presa alla loro quota (altezza C). È terra battuta: nessuna fonte data una pavimentazione della piazza prima dei lavori di Ziani del 1172–1178 (aspetto C). Rive e quota esatte restano ignote.',
+  },
+  'torcello-cathedral-ground': {
+    en: 'The ground of the cathedral around 1050. Bishop Orso Orseolo began renewing the church of Santa Maria in 1008 (John the Deacon), and Lorenzoni reads the standing cathedral as that work, raised under Bishop Vitale, who held the see until about 1050, so the ground under it was in use then (date C). Two fifth-century walls lie beneath the cathedral portico (Housley, Ammerman and McClennen) and late Roman finds beside it (Calaon et al.), so the place is long-raised occupation ground, drawn dry at every water level (position and appearance C). The outline takes in the ground of the standing complex: the cathedral, the excavated remains of the first baptistery in front of its façade (Calaon), and the sites of Santa Fosca, where a church already stood in 1011 (Corner), and of the campanile, within about 15 m of a line drawn round them. The baptistery and the church of 1011 put church ground there before 1050; the limits of the precinct around 1050 are unrecorded (footprint C). Housley, Ammerman and McClennen give the rule that floors stood at least 1 m above the mean sea level of their time (pp. 142, 147–148). The model sets this ground at +0.21 m ZMPS, 0.89 m above the working water of c. 1050: a schematic setting of that raised ground, not a measured level, since no surveyed section ties the ground at the cathedral to a datum (height C).',
+    it: 'Il suolo della cattedrale intorno al 1050. Il vescovo Orso Orseolo iniziò nel 1008 a rinnovare la chiesa di Santa Maria (Giovanni Diacono), e Lorenzoni legge la cattedrale conservata come quell’opera, sopraelevata sotto il vescovo Vitale, che resse la sede fino a circa il 1050, perciò il suolo sotto di essa era allora in uso (data C). Due muri del V secolo si trovano sotto il portico della cattedrale (Housley, Ammerman e McClennen) e reperti tardoromani accanto a essa (Calaon et al.), perciò il luogo è un suolo di frequentazione rialzato da lungo tempo, disegnato asciutto a ogni livello dell’acqua (posizione e aspetto C). Il perimetro comprende il suolo del complesso conservato: la cattedrale, i resti scavati del primo battistero davanti alla facciata (Calaon) e i luoghi di Santa Fosca, dove una chiesa sorgeva già nel 1011 (Corner), e del campanile, entro circa 15 m da una linea tracciata attorno a essi. Il battistero e la chiesa del 1011 vi pongono un suolo ecclesiastico prima del 1050; i limiti del recinto intorno al 1050 non sono documentati (impronta C). Housley, Ammerman e McClennen danno la regola per cui i pavimenti stavano almeno 1 m sopra il livello medio del mare del loro tempo (pp. 142, 147–148). Il modello pone questo suolo a +0,21 m ZMPS, 0,89 m sopra l’acqua di riferimento del 1050 circa: una resa schematica di quel suolo rialzato, non una quota misurata, perché nessuna sezione rilevata lega il suolo della cattedrale a un riferimento altimetrico (altezza C).',
+  },
+}
+// c. 1050 grades and cites the square round the campanile base from the records its note gives, as c. 1160 does, and
+// the ground of the Torcello cathedral, which stands raised at c. 1050, from the records of the church on it.
+const terrain1050Grades = {
+  'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' },
+  'torcello-cathedral-ground': { position: 'C', footprint: 'C', height: 'C', appearance: 'C', date: 'C' },
+}
+const terrain1050Sources = {
+  'san-marco-campanile-ground': ['san-marco-phases'],
+  'torcello-cathedral-ground': ['torcello-occupation', 'housleyFloors', 'torcelloRenewal1008', 'lorenzoniTorcello', 'torcelloBaptistery',
+    'cornerSantaFosca1011'],
 }
 // What c. 1100 changes in the c. 1000 ground (archipelago_c1000.py). Its other cells keep their c. 1000 notes.
 const terrain1100Notes = {
@@ -535,9 +566,12 @@ export function earlyLandscape(eraId, water = 'working') {
       const channelLabel = rivoalto && rivoaltoEarlyChannelLabels[properties.zone]
       const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
-      const northScenario = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160'].includes(eraId) && northScenarioZones.has(properties.zone)
+      // At c. 1050 the cathedral ground has its own dated note and grades.
+      const northScenario = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160'].includes(eraId) && northScenarioZones.has(properties.zone) &&
+        !(eraId === 'c1050' && terrain1050Notes[properties.zone])
       const reviewed = reviewedId(eraId, properties.id)
       const own1000 = eraId === 'c1000' ? terrain1000Notes[properties.zone]
+        : eraId === 'c1050' ? terrain1050Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1100' ? terrain1100Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1120' ? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1160' ? terrain1160Notes[properties.zone] ?? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
@@ -573,6 +607,7 @@ export function earlyLandscape(eraId, water = 'working') {
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
             : groundSources[reviewed] ? [...properties.sourceIds, ...groundSources[reviewed]]
             : eraId === 'c1160' && terrain1160Sources[properties.zone] ? [...properties.sourceIds, ...terrain1160Sources[properties.zone]]
+            : eraId === 'c1050' && terrain1050Sources[properties.zone] ? [...properties.sourceIds, ...terrain1050Sources[properties.zone]]
             : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
@@ -597,6 +632,7 @@ export function earlyLandscape(eraId, water = 'working') {
             ...(natural.has(eraId) ? bathymetryGrades[properties.zone] : {}),
             ...(after1000.has(eraId) ? terrain1000Grades[properties.zone] : {}),
             ...(eraId === 'c1160' ? terrain1160Grades[properties.zone] : {}),
+            ...(eraId === 'c1050' ? terrain1050Grades[properties.zone] : {}),
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),

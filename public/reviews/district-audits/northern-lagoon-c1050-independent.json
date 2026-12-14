@@ -1,0 +1,250 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1050",
+  "key": "northern-lagoon/c1050",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1050 edition (Claude Opus)",
+  "date": "2026-12-14",
+  "note": {
+    "en": "Corrections required. Torcello draws the raised Orseolo cathedral with C on all six attributes, with no campanile and no Santa Fosca, and the cathedral=works reading removes it and draws only its plan (height and roof N) in both views, the meshes and the relief. The reading survives a shared link, drops on leaving c. 1050 and says which reading the scene shows. Grade C and the default rest honestly on Lorenzoni’s reading and Dorigo’s early-11th-century date, and no record dates the end of the works. The place history’s move to 1051 changes only a sort key under the label “11th century”. Murano, the settlement, all 72 sampled attributes and the 169 people at work pass, and c. 700 to c. 1160 are unchanged. Two corrections are required. First, the period-appearance override for the cathedral covers c. 1100–c. 1160 only, so at c. 1050 the cathedral falls back to the lagoon-house defaults and is drawn in wattle and daub under reed thatch, against its own record of masonry and reused Roman flanged tiles. Second, the card and site note say no source dates the campanile or Santa Fosca before 1100, but the same card’s timeline lists Corner’s deed of 1011 and the Dizionario Biografico’s dating of the bell tower to Bishop Orso Orseolo after 1008.",
+    "it": "Servono correzioni. Torcello disegna la cattedrale orseoliana sopraelevata con grado C in tutti e sei gli attributi, senza campanile né Santa Fosca, e la lettura cathedral=works la toglie e ne disegna solo la pianta (altezza e copertura N) nelle due viste, nei modelli e nel rilievo. La lettura si conserva in un link condiviso, decade lasciando il 1050 circa e dice quale lettura mostra la scena. Il grado C e la lettura predefinita poggiano onestamente sulla lettura di Lorenzoni e sulla datazione di Dorigo all’inizio dell’XI secolo, e nessuna fonte data la fine dei lavori. Lo spostamento al 1051 nella storia del luogo cambia solo una chiave d’ordinamento sotto l’etichetta «XI secolo». Murano, l’insediamento, tutti i 72 attributi del campione e le 169 persone al lavoro superano la verifica, e il periodo dal 700 circa al 1160 circa è invariato. Servono due correzioni. Primo, la scheda d’aspetto della cattedrale copre solo il periodo dal 1100 circa al 1160 circa, perciò intorno al 1050 la cattedrale ricade sui valori predefiniti della casa lagunare ed è disegnata in graticcio e argilla sotto un tetto di canna palustre, contro la propria scheda, che indica muratura e tegole romane ad alette di reimpiego. Secondo, la scheda del luogo e la nota del sito dicono che nessuna fonte data il campanile o Santa Fosca prima del 1100, ma la cronologia della stessa scheda elenca l’atto del 1011 citato da Corner e la datazione del campanile al vescovo Orso Orseolo, dopo il 1008, nel Dizionario Biografico."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1050-independent.json",
+  "reviewedHead": "badf5b388a66e34affc960bb143c21872dcc99fc",
+  "reviewRounds": 2,
+  "method": {
+    "en": "One independent pass against git diff 1350f807e 6dd77db23, the c. 1050 edition on origin/main at 1350f807e. Checked the six attributes of each northern site against the c. 1050 packet (research/notes/early/early-1050.md and research/data/early-1050.json), its c. 1000 baseline and the method note research/notes/early/settlement-1050.md with its Departures, and checked the bilingual reader text, landmark history, place history and source register. The area follows northern-lagoon-c1160-independent.json: the Torcello, Murano and Ammiana nuclei and the site records north of Rivoalto, with Burano and Mazzorbo. Read every northern site through earlySiteFeatures and earlySiteRecord in both readings, and the appearance through appearanceFor and landmarkMaterialId. Drew 12 household roof units using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Tested every northern roof unit, plot and person against the c. 1050 terrain cells, the sites in both readings, the plots and the roof units with shapely 2.1.2. Regenerated the sea levels, terrain, settlement and people outputs of every early edition (421 to c. 1160) in a temporary copy of the commit and compared them byte for byte with the committed files. Ran npm test in that copy. Verified a release build in the system temporary directory, served locally with vite preview, in headless Chromium through the repository’s Playwright. Linked source sites were not opened during this review.",
+    "it": "Un’unica revisione indipendente di git diff 1350f807e 6dd77db23, l’edizione del 1050 circa su origin/main in 1350f807e. Sono stati verificati i sei attributi di ciascun sito settentrionale sulla base del pacchetto del 1050 circa (research/notes/early/early-1050.md e research/data/early-1050.json), della sua base del 1000 circa e della nota di metodo research/notes/early/settlement-1050.md con le sue Deviazioni, insieme ai testi bilingui del lettore, alla storia dei monumenti, alla storia del luogo e al registro delle fonti. L’area segue northern-lagoon-c1160-independent.json: i nuclei di Torcello, Murano e Ammiana e le schede dei siti a nord di Rivoalto, con Burano e Mazzorbo. Ogni sito settentrionale è stato letto tramite earlySiteFeatures ed earlySiteRecord in entrambe le letture, e l’aspetto tramite appearanceFor e landmarkMaterialId. Sono state estratte 12 unità di copertura familiari, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. Ogni unità di copertura, orto e persona settentrionale è stata verificata con shapely 2.1.2 rispetto alle celle del terreno del 1050 circa, ai siti in entrambe le letture, agli orti e recinti e alle unità di copertura. Gli esiti di livelli del mare, terreno, insediamento e persone di ogni edizione antica (dal 421 al 1160 circa) sono stati rigenerati in una copia temporanea del commit e confrontati byte per byte con i file registrati. In quella copia è stato eseguito npm test. Una versione compilata nella cartella temporanea di sistema, servita in locale con vite preview, è stata verificata con Chromium senza interfaccia grafica tramite il Playwright del repository. Durante la revisione non sono stati aperti i siti esterni delle fonti."
+  },
+  "sample": {
+    "run": "c1050-6dd77db234a116d074507c0e522d38c3878bf118",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds, of the Torcello, Murano and Ammiana nuclei.",
+    "population": 551,
+    "requested": 12,
+    "ordinary": [
+      "c1050-torcello-shed-009",
+      "c1050-torcello-shed-079",
+      "c1050-torcello-shed-109",
+      "c1050-murano-shed-004",
+      "c1050-torcello-house-057",
+      "c1050-torcello-shed-038",
+      "c1050-torcello-house-046",
+      "c1050-torcello-house-063",
+      "c1050-torcello-shed-087",
+      "c1050-torcello-shed-063",
+      "c1050-torcello-house-097",
+      "c1050-murano-house-084"
+    ],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 72,
+    "failedAttributes": 0,
+    "failureRate": 0,
+    "notes": [
+      "The population is 319 roof units at Torcello, 210 at Murano and 22 at Ammiana, for 160, 105 and 12 households, the c. 1000 counts the packet keeps (“no record changes them between 1008 and 1051”). c. 1000 draws 317, 210 and 24 roof units in the same nuclei; the difference follows the departure that keeps houses off the slivers of marsh and flat between land cells.",
+      "The five sampled houses are one storey, 4.5–5.5 × 8–10 m, with eaves of 2.2–2.6 m, wattle-and-daub walls and reed thatch at 50°. They fall within the packet’s 4.5–5.5 × 8–10 m, eaves of 2.0–2.8 m and thatch at 50° (45–60°).",
+      "The seven sampled sheds are 3.5 × 6 m timber sheds with eaves of 2.2 m under reed thatch at 50°, as at c. 1000, and the packet’s “2 buildings a household” (D).",
+      "Every sampled unit stands in its nucleus’s row on torcello-shore or murano-flats, land at low and working water and marsh at high water, and carries marsh_at_high, so it is hidden at high water. The date of each is the c. 1000 nucleus carried forward, as the packet states.",
+      "Every vertex of all 551 northern roof units lies on land at working water (torcello-shore, torcello-port, murano-flats or ammiana-motta). None overlaps a site in either reading or another roof unit, and all 228 northern plots lie on land at working water. The 23 units on land at high water (22 at Ammiana, 1 on torcello-port) are exactly those without marsh_at_high."
+    ]
+  },
+  "observations": [
+    "Masonry and upper floors follow the packet: 5 of Torcello’s 160 households (3.1%), 3 of Murano’s 105 (2.9%) and 1 of Ammiana’s 12 have a two-level masonry domus maior of 8 × 15 m, eaves 5.5 m, in reused Roman brick under shingle at 40°. With the timber two-level houses of 5 × 9 m and eaves 5.0 m (7 at Torcello, 5 at Murano), the two-level share is 7.5% at Torcello and 7.6% at Murano. No northern roof unit carries clay tile or altinella brick.",
+    "Ammiana’s one masonry house is 8% of its 12 households, above the packet’s 2–5%. It follows the share applied to the entry’s target of 25 households; the value is D.",
+    "Santa Maria di Murano is drawn exactly as at c. 1000: the generic church of 13 × 18 m, 7 m flat-topped, C C D D D B, at the Santi Maria e Donato locator, with a c. 1050 note in both languages that no record of 1009–1051 changes it. It is not a detailed site, so its D height, roof and appearance are allowed.",
+    "Santo Stefano di Murano is held and not drawn, as the packet requires, and the Murano card says it is first recorded in 1063. San Salvatore di Murano, the Burano and Mazzorbo pievi, the Torcello campanile and Santa Fosca, San Giacomo in Paludo and San Secondo are absent from the c. 1050 sites, and the Murano see appears nowhere. Burano, Mazzorbo, Ammiana and Costanziaco keep the same terrain cells and labels as at c. 1000 and c. 1100.",
+    "The cathedral=works plan is a surface of the surviving church’s outline, C C N N C C, cited to lorenzoni-1992 and john-deacon-1008, with a bilingual note that says the form of a church under works is unknown. In the default reading it is absent from the site packets, both map styles, the meshes and the relief terraces; with cathedral=works the raised church is absent from all four and the relief has one footprint fewer.",
+    "The cathedral=works reading restores from a shared link in a new page, the switch says “The scene shows: The works run past 1050: the plan only. The card text above describes the default reading.”, choosing the default drops the parameter, and moving to c. 1100 drops it too. The switch sits inside the collapsed Evidence and readings section, as at c. 1160.",
+    "The place-history entry “The campanile is built” moves from year 1050 to 1051. The timeline, the research page and the static reader print its dateLabel, “11th century” / “XI secolo”, and centuryLabel puts both years in the 11th century, so no false date is shown. The year is used only to sort the timeline and as the data-year key of an opened entry, which is why it moves off 1050, the year of the c. 1050 card entry. It now sorts just after that card.",
+    "The settlement note admits that the raised cathedral rests on Lorenzoni’s style dating, not on a record of 1009–1051. Grade C is the honest grade: C is reasoned inference with the reasoning recorded, and the note records it (the side apses, crypt and raising of Vitale’s episcopate, the change of plan in the 1020s and 1030s, mosaics at mid-century, and Dorigo’s three-apsed church at the start of the century). The default follows the better-supported reading, and the alternative carries its citations.",
+    "earlySiteFeatures('c1050') with no alternative argument (arcades undefined) returns both the raised church and the works plan. Every app caller passes a string from alternativeReading, so the scene never shows both; people.mjs reads the sites this way, and the plan lies inside the church’s outline, so no person is placed differently.",
+    "The people at work number 169 in the northern lagoon (137 gardeners, 29 herders, 3 carriers at the Torcello quay), of 1,126 in all against 1,129 at c. 1000. All stand on land at working water, the gardeners and herders inside their own garden or pen, under no roof and inside no site. The three carriers start on torcello-shore, land at working water, and the one that walks ends 2 m away on the same cell.",
+    "The cathedral’s ground (torcello-cathedral-ground) is land at all three water levels, and at high water the raised church stands on it with no gap under the walls while the houses on torcello-shore are hidden, as at c. 1000 and c. 1160."
+  ],
+  "siteChecks": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "grades": "C C C C C C",
+      "evidence": "The c. 1100 form carried to c. 1050: the surviving outline, a 14 m nave with a 22° gable to 16.8 m and aisle lean-tos from 10.5 m, recorded as inferred. The date is C on John the Deacon (1008), Lorenzoni (raising under Vitale, until about mid-century) and Dorigo (three-apsed church at the start of the century). Sources lorenzoni-1992, torcello-cathedral-phases, osm-torcello-cathedral, torcello-cathedral-iccd, john-deacon-1008, dorigo-1995-buildings. The note and grades pass. The drawn appearance fails, as does the sentence on the campanile and Santa Fosca (see failures)."
+    },
+    {
+      "id": "c1050-torcello-cathedral-works",
+      "grades": "C C N N C C",
+      "evidence": "The alternative reading: the surviving outline as a plan on the ground, in the neutral tone of the plans (rgba 160, 146, 126, 0.6), cited to lorenzoni-1992 and john-deacon-1008, with an English and Italian note that match sentence for sentence. Height and roof N because no form of the church under works is known. Shown only with cathedral=works."
+    },
+    {
+      "id": "murano-santa-maria-early-church",
+      "grades": "C C D D D B",
+      "evidence": "The c. 1000 record carried forward with a c. 1050 note: the charter of February 999 (date B), the generic Equilo church at the Santi Maria e Donato locator. Not a detailed site."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium through the repository’s Playwright, on a local vite preview of the release build",
+    "cameras": [
+      "torcello (12.41924, 45.49854, zoom 17.7, pitch 45), and flat at the same zoom",
+      "torcello from the south (12.41924, 45.4978, zoom 16.8, pitch 60)",
+      "murano (12.355, 45.4565, zoom 16.2, pitch 45), and flat at zoom 16",
+      "santa maria di murano close view (12.3572, 45.4575, zoom 18, pitch 55)"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water",
+      "cathedral=works in 3D at working and high water and flat",
+      "c. 1000 and c. 1100 at the Torcello camera",
+      "the Italian reader with cathedral=works"
+    ],
+    "captures": 15,
+    "consoleErrors": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "At c. 1050 Torcello shows the basilica-roofed cathedral alone on its ground among the houses, with no campanile or Santa Fosca, at working and high water. Its walls are beige and its roof the ochre of the reed thatch on the houses round it. At c. 1100 the same mesh has the red-brown flanged-tile roof and masonry walls (see failures).",
+      "With cathedral=works the cathedral is gone in 3D and flat, and the plan lies on the cathedral ground in the plans’ neutral tone. At c. 1000 the first church floor lies there instead, smaller, so the sequence c. 1000 floor, c. 1050 raised church (or plan) and c. 1100 raised church reads in order.",
+      "Murano at c. 1050 shows Santa Maria as a 7 m flat-topped volume among the nucleus houses, gardens and pens, as at c. 1000. At high water the houses on murano-flats are hidden and the church stands on marsh, as at c. 1000 and c. 1160. The camera reused from the c. 1160 record puts the nucleus at the right edge of the frame.",
+      "The English and Italian Torcello and Murano cards show the c. 1050 observations, and the Torcello timeline shows “11th century · The campanile is built” after the c. 1050 entry. No console or page errors and no request outside the local server."
+    ],
+    "round2": {
+      "browser": "Headless Chromium (Playwright’s chromium-1194 build) on vite preview of a release build of badf5b388 in the system temporary directory, port 5531, stopped afterwards",
+      "cameras": [
+        "torcello (12.41924, 45.49854, zoom 17.7, pitch 45)",
+        "torcello from the south (12.41924, 45.4978, zoom 17.2, pitch 58), c. 1050 and c. 1100",
+        "burano and mazzorbo place cameras, and an overview (12.4135, 45.486, zoom 15.4, pitch 30)"
+      ],
+      "captures": 10,
+      "consoleErrors": 0,
+      "externalRequests": 0,
+      "findings": [
+        "At c. 1050 the raised cathedral has masonry walls and the red-brown flanged-tile roof, identical to the c. 1100 capture from the same camera, at working and high water. At high water it stands on the dry cathedral ground while the houses on torcello-shore are hidden.",
+        "With cathedral=works the church is gone and the plan lies on the cathedral ground at working and high water, and the switch reads “The scene shows: The works run past 1050: the plan only.”",
+        "The Burano and Mazzorbo pins stand on open flats with nothing drawn, their cards titled “Burano around 1050” and “Mazzorbo around 1050” cite Castagnetti, and place=early-burano at c. 1000 falls back to the default place."
+      ]
+    }
+  },
+  "regression": {
+    "stackBase": "1350f807e",
+    "result": "git diff 1350f807e 6dd77db23 changes no output of c. 700 to c. 1160: the early-settlement geojson and json files of those editions, their site packets, geometry.json and the geometry and rivoalto-archipelago files of c. 1100 to c. 1160, and their people records are unchanged; sea-levels.json only adds c. 1050 entries. Running early-sea-levels.mjs, archipelago_c1000.py, build.py, early-settlement.mjs and people.mjs for 421 to c. 1160 in a temporary copy of 6dd77db23 reproduces every committed file byte for byte, so the new rule for carriers at a landing moves no other edition’s people (c. 700 to c. 1120 place their three Torcello quay carriers exactly as committed). npm test passes 1,690 of 1,699 tests with 0 failures and 9 skipped, including the pinned hashes in early-terrain-c1050.test.js.",
+    "round2": "git diff origin/main (b7ef3cd98) badf5b388 changes no committed output of 421 to c. 1160 other than c. 1050 (the c. 1050 files, sea-levels.json’s c. 1050 entries, c1050 eraIds in period-appearance.json, the 1051 place-history key). Regenerating every early output in a temporary copy of badf5b388 reproduces the committed tree byte for byte. npm test there: 1,695 pass, 0 fail, 9 skipped of 1,704."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1050.md",
+    "research/data/early-1050.json",
+    "research/notes/early/settlement-1050.md",
+    "research/data/early-c1050-sites.json",
+    "research/data/early-settlement-1050.json",
+    "research/data/early-settlement-c1050.geojson",
+    "research/data/early-settlement-c1000.geojson",
+    "research/data/early-lagoon/geometry-c1050.json",
+    "research/data/early-north.json",
+    "research/data/early-c1100-sites.json",
+    "research/data/period-appearance.json",
+    "research/data/place-histories.json",
+    "research/data/people/c1050.json",
+    "public/city/people/c1050.json",
+    "public/reviews/district-audits/northern-lagoon-c1160-independent.json",
+    "src/early-sites.js",
+    "src/state.js",
+    "src/early-reader.js",
+    "src/early-editions.js",
+    "src/catalog.js",
+    "src/app.js",
+    "src/period-materials.js",
+    "src/engraving.js",
+    "src/early-roof-forms.js",
+    "scripts/people.mjs",
+    "scripts/evidence-audit.mjs",
+    "test/early-c1050-edition.test.js",
+    "test/early-settlement-c1050.test.js",
+    "test/early-terrain-c1050.test.js",
+    "research/directory/gaps/early-corrections.json",
+    "research/data/early-lagoon/sources.json",
+    "src/early-landscape.js",
+    "src/early-landscape-sources.js"
+  ],
+  "failures": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "attributes": [
+        "roof",
+        "appearance"
+      ],
+      "finding": "The record’s note and grades give the c. 1050 cathedral masonry walls and reused Roman flanged tiles (roof C, appearance C), but research/data/period-appearance.json lists the cathedral’s override only for c1100, c1120 and c1160. appearanceFor('c1050', 'torcello-cathedral-orseolo') therefore falls back to the lagoon-house defaults: wall wattle-and-daub, roof reed-thatch, colour #b99a75, facade lagoon-house, cited to early-lagoon-housing and period-appearance-plan. landmarkMaterialId draws the mesh in those materials, so the 3D scene shows the Orseolo cathedral as a daub building under thatch, and the feature card lists those materials. At c. 1100 the same mesh is masonry under roman-flanged-roof-tile (#9b7966). The edition test passes because it checks only that the colour grade is not D.",
+      "evidence": [
+        "research/data/period-appearance.json#overrides.torcello-cathedral-orseolo",
+        "research/data/early-c1050-sites.json#c1050SiteEvidence.torcello-cathedral-orseolo",
+        "src/engraving.js (landmarkMaterialId)",
+        "test/early-c1050-edition.test.js"
+      ],
+      "correction": "Give the cathedral a c1050 appearance override: masonry walls and roman-flanged-roof-tile, colour #9b7966, each C. Since the c. 1100 roof note says “at c. 1100”, add a c1050 entry with its own English and Italian notes (or make the shared note date-neutral) rather than only adding c1050 to eraIds. Add a test that appearanceFor('c1050', 'torcello-cathedral-orseolo') gives masonry and roman-flanged-roof-tile.",
+      "round2": {
+        "status": "resolved",
+        "en": "period-appearance.json has a c1050 record for the cathedral: masonry, roman-flanged-roof-tile and #9b7966, each C, with notes dated around 1050. The 3D mesh renders as at c. 1100, and the new test checks the landmark wall and roof colours.",
+        "it": "period-appearance.json ha una scheda c1050 per la cattedrale: muratura, tegole romane ad alette e #9b7966, ciascuno C, con note datate intorno al 1050. Il modello 3D è reso come intorno al 1100, e il nuovo test verifica le tinte di muri e tetto del monumento."
+      }
+    },
+    {
+      "id": "torcello-cathedral-orseolo",
+      "attributes": [
+        "date"
+      ],
+      "finding": "The c. 1050 site note (“The campanile and Santa Fosca are not drawn: no source read dates them before 1100.”) and the c. 1050 Torcello card observation say the same in both languages. The timeline on that card, from research/data/place-histories.json, lists “1011 · Santa Fosca is already built” (Corner’s deed of 1011, C) and “11th century · The campanile is built” (B), where the Dizionario Biografico counts the bell tower among Bishop Orso Orseolo’s additions after 1008. After the move to 1051 that entry sorts directly under the c. 1050 card. The absences follow the packet, but the reason given misstates what the atlas’s own sources say.",
+      "evidence": [
+        "research/data/early-c1050-sites.json#c1050SiteEvidence.torcello-cathedral-orseolo",
+        "src/early-editions.js (Torcello atYear1050 observation)",
+        "research/data/place-histories.json#early-torcello (1011, 1051)"
+      ],
+      "correction": "Keep both absent and give the actual reason in English and Italian, for example: the standing campanile is dated only to the 11th century (the regional record after Lorenzetti; the Dizionario Biografico puts it among Orso’s additions without a year), and the Santa Fosca of the deed of 1011 may be an earlier church of unknown form, so neither is drawn before c. 1120. Add the campanile’s dating to the contested readings in research/notes/early/settlement-1050.md. c. 1100 carries the same sentence and may take the same fix.",
+      "round2": {
+        "status": "resolved",
+        "en": "The site note, the Torcello card and early-1050.md give the campanile’s 11th-century dating and the possibly earlier Santa Fosca of 1011 as the reason, citing torcello-campanile-iccd and corner-1758-santa-fosca; settlement-1050.md lists both under contested readings. “before 1100” no longer appears in the c. 1050 notes, which a test checks in both languages.",
+        "it": "La nota del sito, la scheda di Torcello ed early-1050.md danno come ragione la datazione del campanile all’XI secolo e la Santa Fosca del 1011, forse più antica, citando torcello-campanile-iccd e corner-1758-santa-fosca; settlement-1050.md elenca entrambi tra le letture contese. «prima del 1100» non compare più nelle note del 1050 circa, e un test lo verifica nelle due lingue."
+      }
+    }
+  ],
+  "nits": [
+    {
+      "en": "The Mazzorbo locator says “The Capello family acts here from 960”. Castagnetti (n. 210) says the Capello, a family of Mazzorbo, take part in public acts from 960; the acts need not be at Mazzorbo. “A family of Mazzorbo, the Capello, appears in public acts from 960” would follow him more closely.",
+      "it": "Il localizzatore di Mazzorbo dice «La famiglia Capello vi agisce dal 960». Castagnetti (n. 210) dice che i Capello, famiglia di Mazzorbo, partecipano agli atti pubblici dal 960, non necessariamente a Mazzorbo. «Una famiglia di Mazzorbo, i Capello, compare negli atti pubblici dal 960» lo seguirebbe più da vicino."
+    },
+    {
+      "en": "Outside this area–edition: the c. 1100 Torcello card still says no source read dates the campanile or Santa Fosca before 1100, the sentence round 1 corrected at c. 1050.",
+      "it": "Fuori da questa area–edizione: la scheda di Torcello del 1100 circa dice ancora che nessuna fonte letta data il campanile o Santa Fosca prima del 1100, la frase corretta al primo turno per il 1050 circa."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review of the c. 1050 edition (Claude Opus)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Passed in round 2. At c. 1050 the raised Orseolo cathedral now renders in masonry under reused Roman flanged tiles (#9b7966), each C, as at c. 1100, and its card and note give the real reason the campanile (dated only to the 11th century) and the Santa Fosca of 1011 (perhaps an earlier church) stay absent. The cathedral ground takes cited C grades, Burano and Mazzorbo are dated locators, and c. 700 to c. 1160 are unchanged.",
+      "it": "Superata al secondo turno. Intorno al 1050 la cattedrale orseoliana sopraelevata è ora resa in muratura sotto tegole romane ad alette di reimpiego (#9b7966), ciascuna C, come intorno al 1100, e scheda e nota danno la ragione vera per cui il campanile (datato soltanto all’XI secolo) e la Santa Fosca del 1011 (forse una chiesa più antica) restano assenti. Il suolo della cattedrale ha gradi C citati, Burano e Mazzorbo sono localizzatori datati, e il periodo dal 700 circa al 1160 circa è invariato."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1050-independent.json"
+  },
+  "round2": {
+    "diff": "git diff 6dd77db23 badf5b388 -- . ':!public/reviews' (73ec3bcf6 and badf5b388; the merge f2f68a4d6 of origin/main with #454 was not reviewed)",
+    "note": {
+      "en": "Passed in round 2. Both failures are resolved. At c. 1050 appearanceFor gives the Orseolo cathedral masonry walls, roman-flanged-roof-tile and #9b7966, each C, from its own c1050 record in period-appearance.json with English and Italian notes dated around 1050, and in 3D it renders exactly as at c. 1100, at working and high water; the new edition test fails against the round-1 period-appearance.json and passes with the fix. The site note, the Torcello card and the packet note early-1050.md now give the real reason in both languages: the standing campanile is dated only to the 11th century (heritage record CRV-A_0001706) and the Santa Fosca of Corner’s deed of 1011 (p. 572) may be an earlier church of unknown form, so both stay absent; settlement-1050.md lists both under contested readings, with the Dizionario Biografico and Save Venice for the campanile. The cathedral ground at c. 1050 now carries position, footprint, appearance and date C and height and roof N, cited to Housley, Ammerman and McClennen (torcello-occupation), John the Deacon (1008) and Lorenzoni, and stays dry at every water level. Burano and Mazzorbo are c. 1050-only locator pins with no structure, standing on western-flats (mudflat at low water, uncertain at working water, channel at high water), date C; their Castagnetti claims (Burano tithe payers about 1000, n. 166; the Capello of Mazzorbo in public acts from 960, n. 210; the pievi of 1064, n. 200) match the cited chapter. Two nits remain, neither blocking.",
+      "it": "Superata al secondo turno. Le due mancanze sono risolte. Intorno al 1050 appearanceFor dà alla cattedrale orseoliana muri in muratura, tegole romane ad alette (roman-flanged-roof-tile) e la tinta #9b7966, ciascuno di grado C, dalla sua scheda c1050 in period-appearance.json con note in inglese e in italiano datate intorno al 1050, e in 3D è resa esattamente come intorno al 1100, con acqua ordinaria e alta; il nuovo test dell’edizione fallisce con il period-appearance.json del primo turno e passa con la correzione. La nota del sito, la scheda di Torcello e la nota del pacchetto early-1050.md danno ora in entrambe le lingue la ragione vera: il campanile conservato è datato soltanto all’XI secolo (scheda del patrimonio CRV-A_0001706) e la Santa Fosca dell’atto del 1011 citato da Corner (p. 572) può essere una chiesa più antica di forma ignota, perciò entrambi restano assenti; settlement-1050.md elenca entrambi tra le letture contese, con il Dizionario Biografico e Save Venice per il campanile. Il suolo della cattedrale intorno al 1050 ha ora posizione, impronta, aspetto e data C e altezza e copertura N, citati a Housley, Ammerman e McClennen (torcello-occupation), Giovanni Diacono (1008) e Lorenzoni, e resta asciutto a ogni livello dell’acqua. Burano e Mazzorbo sono localizzatori del solo 1050 circa, senza alcuna struttura, su western-flats (velma con acqua bassa, incerto con acqua ordinaria, canale con acqua alta), data C; le affermazioni tratte da Castagnetti (contribuenti della decima di Burano intorno al Mille, n. 166; i Capello di Mazzorbo negli atti pubblici dal 960, n. 210; le pievi del 1064, n. 200) corrispondono al capitolo citato. Restano due osservazioni minori, nessuna bloccante."
+    },
+    "checks": [
+      "appearanceFor(c1000|c1050|c1100, torcello-cathedral-orseolo): c1000 wattle-and-daub/reed-thatch/#b99a75 (lagoon-house default, no cathedral drawn then), c1050 and c1100 masonry/roman-flanged-roof-tile/#9b7966, each C.",
+      "test/early-c1050-edition.test.js: with research/data/period-appearance.json from 6dd77db23, “the raised Torcello cathedral renders in masonry under reused Roman flanged tiles, each graded C” fails (9 pass, 1 fail); at badf5b388 all 10 pass.",
+      "earlyLandscape(c1050) torcello-cathedral-ground: grades position C, footprint C, height N, roof N, appearance C, date C; sources north1983, torcello-excavations, torcello-occupation, torcelloRenewal1008, lorenzoniTorcello; land at low, working and high water.",
+      "early-burano (12.4175, 45.4856) and early-mazzorbo (12.40889, 45.48694): type locator, position C, a single observation of 1050 with until 1050, cited to Castagnetti; absent at c. 1000 and c. 1100. Castagnetti’s chapter was read for this round.",
+      "Regenerated early-sea-levels.mjs, archipelago.py, archipelago_c1000.py, build.py (shapely 2.1.2), early-settlement.mjs and people.mjs in a temporary copy of badf5b388: diff -r against the committed tree is empty."
+    ],
+    "failuresResolved": [
+      "torcello-cathedral-orseolo: roof, appearance",
+      "torcello-cathedral-orseolo: date"
+    ]
+  }
+}

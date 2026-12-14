@@ -1,0 +1,528 @@
+{
+  "area": "rivoalto",
+  "edition": "c1050",
+  "key": "rivoalto/c1050",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1050 edition (GPT Sol)",
+  "date": "2026-12-14",
+  "note": {
+    "en": "The ducal hall now has date grade C. Both languages explain that John the Deacon dates the palace works and that the hall’s survival or reconstruction after 976 is inferred. The Badoer house uses appearance C and date B in its card and review view. Both Badoer house cards now name the boathouse (cavanna) from the 1038 deed (Baracchi, doc. I, p. 313, cited on the card as pp. 312–316) and list it among the details omitted from the model, as the research packet specifies. The existing editions’ generated files and shared sea-level values match origin/main.",
+    "it": "La sala ducale ha ora il grado C per la data. In entrambe le lingue si spiega che Giovanni Diacono data i lavori del palazzo e che la sopravvivenza o la ricostruzione della sala dopo il 976 è dedotta. La scheda e la vista di revisione della casa Badoer riportano C per l’aspetto e B per la data. Entrambe le versioni della scheda della casa Badoer riportano ora la cavana dell’atto del 1038 (Baracchi, doc. I, p. 313, citato nella scheda alle pp. 312–316) e la elencano fra i particolari omessi dal modello, come previsto dal dossier. I file generati delle edizioni esistenti e i valori del livello marino in comune coincidono con origin/main."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1050-independent.json",
+  "reviewedHead": "7780c26befb0c593d0b17f45dc9bc51d2e86a524",
+  "reviewRounds": 2,
+  "method": {
+    "en": "One independent pass after the final bake, against 1350f807e. Read the specified packet, its recorded departures, the Baracchi 1038 and 1051 transcriptions, Agazzi’s account and the relevant passage in John the Deacon. Checked the six effective site and sampled household attributes in the runtime records, their citations and the bilingual reader. Measured whole polygons and distances in local metres independently with Shapely. Regenerated and compared the outputs in temporary storage and inspected the production build from fixed cameras in headless Chromium.",
+    "it": "Un’unica revisione indipendente dopo l’ultima generazione, rispetto a 1350f807e. Sono stati letti il dossier, gli scostamenti dichiarati, le trascrizioni di Baracchi degli atti del 1038 e del 1051, lo studio di Agazzi e il passo pertinente di Giovanni Diacono. Sono stati verificati i sei attributi effettivi dei siti e del campione nei dati usati dall’applicazione, con le citazioni e i testi bilingui. Poligoni interi e distanze sono stati misurati in metri locali con Shapely. I dati sono stati rigenerati e confrontati in una cartella temporanea e la versione di produzione è stata esaminata da posizioni fisse con Chromium senza interfaccia grafica."
+  },
+  "sample": {
+    "run": "c1050-6dd77db234a116d074507c0e522d38c3878bf118",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 Rivoalto household roof units, including sheds and excluding market stalls.",
+    "population": 3462,
+    "requested": 12,
+    "ordinary": [
+      "c1050-san-giacomo-dall-orio-shed-057",
+      "c1050-civitas-strip-shed-146",
+      "c1050-olivolo-house-022",
+      "c1050-santa-maria-formosa-house-003",
+      "c1050-ca-vendramin-shed-047",
+      "c1050-malibran-shed-037",
+      "c1050-civitas-strip-shed-014",
+      "c1050-san-giacomo-dall-orio-house-058",
+      "c1050-upper-bend-shed-070",
+      "c1050-san-zaccaria-house-018",
+      "c1050-santi-apostoli-house-054",
+      "c1050-rialto-rise-shed-023"
+    ],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 72,
+    "failedAttributes": 0,
+    "failureRate": 0,
+    "notes": [
+      "Five ordinary houses and seven sheds, all on working-water firm land. All 12 had sourced bilingual reasoning and grades C/D/D/D/D/C in the six-attribute order above.",
+      "The full Rivoalto population has 1,796 houses, 136 upper floors (7.57%) and 53 masonry houses (2.95%). All masonry is reused Roman brick, with upper floor and 40° shingle. All other roofs are reed thatch at 50° or shingle at 40°. The c. 1050 working settings are 7.5% and 3%.",
+      "Whole-footprint intersections found no household roof unit in the retained exclusion polygons or discs, later land, marsh, mudflat or water at working level. No centre-to-centre path at 25 m links the Rialto groups with San Zulian or the civitas. The named Badoer house was checked separately from the draw."
+    ]
+  },
+  "originalFailures": [
+    {
+      "id": "ducal-castrum-hall",
+      "attributes": [
+        "date"
+      ],
+      "finding": "The drawn 675 m² ducal residence carries date B from the c. 1000 record. John the Deacon dates Orseolo’s palace works and chapel, but supplies no identification of this residence or evidence that the inferred c. 840 hall remained in use after the repairs of 976.",
+      "correction": "Grade the survival of the inferred hall C in its c. 1050 record. Keep the dated palace works and chapel as evidence for the surrounding complex, and explain the difference in both languages.",
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/ducal.md",
+        "docs/citywide-3d-delivery-plan.md#accuracy-standard"
+      ],
+      "status": "resolved",
+      "round2Finding": "The published c. 1050 hall record uses date C in both languages and explains that John the Deacon dates the palace works and chapel. The hall’s survival after the 976 fire or its rebuilding on the old plan is inferred."
+    },
+    {
+      "id": "c1050-san-stin-elite-001",
+      "attributes": [
+        "appearance",
+        "date"
+      ],
+      "finding": "The sole masonry upper-storey house at San Stin matches the intended Badoer geometry. The built reader and review grades take the generic nucleus profile (appearance D, date C), whereas fixedBuildings gives the Badoer house appearance C and date B. The individual card omits the fixed record and most of the deed’s details, including the arch, vault, heated rooms and boathouse.",
+      "correction": "Attach the bilingual Badoer record to the generated house, and use its grades, reasoning and citations in the individual card and grade view. Keep position C and the conjectural form at D.",
+      "evidence": [
+        "research/data/early-settlement-1050.json",
+        "research/data/early-settlement-c1050.geojson",
+        "research/notes/early/early-1050.md#ordinary-houses",
+        "scripts/early-settlement.mjs",
+        "src/early-block-groups.js",
+        "src/early-reader.js",
+        "research/data/early-1050.json",
+        "research/notes/early/settlement-1050.md"
+      ],
+      "status": "resolved",
+      "round2Finding": "The generator tags this unit as badoer-house-1038. Its effective grades are C/D/D/D/C/B and all five neighbouring houses retain the nucleus grades. Both cards cite the deed of 24 April 1038 and its February 1104 copy in Venetian style. Both describe the wall, arch, vault and heated rooms. Add the boathouse (cavanna) to both languages of the individual card, as required by the packet’s badoer-house-san-stin entry. The settlement note also says the boathouse is in fixedBuildings."
+    }
+  ],
+  "siteChecks": [
+    {
+      "id": "ducal-first-dorigo",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1050.md#landmarks-in-each-edition",
+        "research/notes/early/ducal.md",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The position follows the surviving crypt and Dorigo’s reading, carried from c. 1000. The 570 m² footprint is a masonry-tinted ground plan of the first church. John the Deacon and the Procuratoria chronology support repair in 976–978 and the continued pre-Contarini reading."
+    },
+    {
+      "id": "ducal-first-dorigo-atrium",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1050.md#landmarks-in-each-edition",
+        "research/notes/early/ducal.md",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The 140 m² ground plan is Dorigo’s inferred atrium beside the crypt-based plan. John the Deacon names the atrium doors in 976 and its persistence after repair is inferred. No Contarini narthex, domes or basilica volume are drawn."
+    },
+    {
+      "id": "ducal-castrum",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1050.md#landmarks-in-each-edition",
+        "research/notes/early/ducal.md",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The basin-side enclosure retains the c. 1000 plan and masonry tint. Lorenzoni and the later palace site support the inferred position and perimeter. John the Deacon records the attack, repairs and Otto III’s visit in 1001. The walls have no extrusion."
+    },
+    {
+      "id": "ducal-castrum-towers",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1050.md#landmarks-in-each-edition",
+        "research/notes/early/ducal.md",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The three inherited masonry-tinted footprints are provisional. John the Deacon attests the eastern tower in 1001. Lorenzoni’s reading supports the other two candidate locations, so the composite date is C."
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1050.md#landmarks-in-each-edition",
+        "research/notes/early/ducal.md",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The masonry-tinted plan inside the enclosure is inherited from the c. 840 residence reading. Height and roof are N. Survival or rebuilding after the 976 fire is inferred at date grade C."
+    },
+    {
+      "id": "san-teodoro-early-church",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1050.md#landmarks-in-each-edition",
+        "research/notes/early/ducal.md",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The ordinary schematic church keeps its c. 1000 position and the approximately 13 × 18 m Equilo-based ground plan. Its 7 m generic volume, unknown roof and neutral material are flagged D. The chronicle supports the church’s presence in 976 and the site record carries the repair-era reading."
+    },
+    {
+      "id": "c1050-san-marco-campanile-ground-1",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-lagoon/geometry-c1050.json",
+        "src/early-landscape.js",
+        "research/notes/early/settlement-1050.md"
+      ],
+      "finding": "The 3,835 m² small square retains its c. 1000 footprint and covers the campanile base. Its inferred extent follows Lorenzoni and the Rio Batario alignment. The ground surface is +0.22 m on the model datum, 0.90 m above working water, at the adjacent ducal ground level. The terrain card explains the inferred trodden earth, and the roof is inapplicable."
+    },
+    {
+      "id": "ducal-campanile-base",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/early-1050.md#landmarks-in-each-edition",
+        "research/notes/early/ducal.md",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The 12 m square base lies wholly inside the small square at the tower’s inferred historical position. The Procuratoria documents the foundation works and agrees with the 12 m footprint reading. A grade C reused-brick-and-stone tint marks the base only, with no shaft, cap or belfry."
+    },
+    {
+      "id": "gradenigo-canal-front",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B",
+        "colour": "C"
+      },
+      "evidence": [
+        "research/data/early-settlement-1050.json",
+        "research/data/early-settlement-c1050.geojson",
+        "research/notes/early/early-1050.md#the-rialto-bank-in-july-1051",
+        "research/notes/early/settlement-1050.md"
+      ],
+      "finding": "Ten timber two-storey stalls with 5.2 m eaves, 40° shingle and 2.60 × 3.85 m footprints form a single 26 m row. All ten polygons are identical to c. 1100 and c. 1120. The first is about 0.01 m beyond the extended northwest market edge that represents the deed’s rio boundary. Minimum exact distance from any stall outline point to the modelled canal is 0.533 m. Baracchi’s doc. II gives contiguous 58½ and 19½ foot shares and existing solarii and stalls, with C analogues for built form and colour. The move from an interior row to the bank is recorded."
+    },
+    {
+      "id": "rialto-market-block",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "C",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/data/early-lagoon/geometry-c1050.json",
+        "research/data/early-settlement-c1050.geojson"
+      ],
+      "finding": "The 6,318 m² open, unpaved block follows Dorigo via the c. 1100 model. The deed establishes the existing activity and leaves the limits inferred. No household roof intersects it. At working water a 0.74 m² edge sliver overlaps a mudflat cell and the rest is land, the same sliver already present beneath the inherited c. 1100 outline."
+    },
+    {
+      "id": "c1050-rialto-aurio-stalls",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/notes/early/early-1050.md#the-rialto-bank-in-july-1051"
+      ],
+      "finding": "A selectable position behind the canal row is consistent with Baracchi’s boundary on the Aurio heirs’ stalls. The locus has no drawn building or count."
+    },
+    {
+      "id": "c1050-rialto-butchers-stalls",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/notes/early/early-1050.md#the-rialto-bank-in-july-1051"
+      ],
+      "finding": "A locator on the north side of the market ground indicates the Beccarie holding. Baracchi lists the stalls and empty ground to the canal among the undivided properties and gives no stall count."
+    },
+    {
+      "id": "c1050-rialto-garden",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/notes/early/early-1050.md#the-rialto-bank-in-july-1051"
+      ],
+      "finding": "The garden is a locator beside the Aurio stalls, following the deed’s intervening common calle."
+    },
+    {
+      "id": "rialto-forum",
+      "grades": {
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-settlement-1050.json",
+        "research/notes/early/settlement-1050.md"
+      ],
+      "finding": "The forum locator lies across the canal on the San Bartolomeo bank, with the inherited 40 × 50 m household exclusion. Its extent is unknown, and the change to a locator is documented."
+    },
+    {
+      "id": "san-giovanni-elemosinario-early-church",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/notes/early/early-1050.md#parishes-and-churches",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The 1051 deed names a place inside the church. Its generic 13 × 18 m church volume follows the 1808 parcel axis and Equilo analogy. Its 7 m form, roof and finish are explicitly schematic outside the detailed market site. There is no bell tower."
+    },
+    {
+      "id": "san-stin-early-church",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-c1050-sites.json",
+        "research/data/early-c1100-sites.json",
+        "research/notes/early/early-1050.md#parishes-and-churches",
+        "research/data/period-appearance.json"
+      ],
+      "finding": "The 1038 deed names the church and its rio. The 1808 parcel and Equilo analogue support the position and plan at C. The generic volume is 7 m high with uncertain roof and material, and no bell tower."
+    },
+    {
+      "id": "c1050-san-stin-elite-001",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "B"
+      },
+      "evidence": [
+        "research/data/early-settlement-1050.json",
+        "research/data/early-settlement-c1050.geojson",
+        "src/early-reader.js"
+      ],
+      "finding": "The only one of the six San Stin houses with an upper floor is 22 m from the church disc centre. It is 8 × 15 m with 5.5 m eaves, reused Roman brick and shingle. The card and grade view use the fixed record for appearance C and date B. Both cards cite the boathouse from the 1038 deed and list it among the details omitted from the model."
+    }
+  ],
+  "observations": [
+    "All 19 disc IDs, centres and 60 m radii match the packet and the corresponding c. 1100 centres. About 1.244 ha is added. The eight exclusions match the packet. The Frari–San Tomà house exclusion lapses, while open water remains. Rialto Nova places 65 households on its 2.9 ha target, down from 80 at c. 1000.",
+    "The bilingual notes, parcel records, site cards and dated landmark histories agree on the July 1051 window, repaired first San Marco, base-only campanile, the market locations and absent crossing. The round 2 confirmation records the Badoer card correction.",
+    "No later basilica, marble skin, narthex, dome, horses, bell chamber, larger square, Rialto crossing, mint, San Giacomo, public market row, private tower, San Benetto hamlet, patriarch’s house, clay-tile household roof, altinella wall, Arsenal salt pans of 1106, or named confinium appears in Rivoalto.",
+    "The new Rivoalto place observations for Rialto, the ducal palace, San Marco and Olivolo do not collide with, displace or inherit text from an existing dated history row. The added campanile and San Stae landmark histories each have one c. 1050 state. The unrelated Torcello row is still labelled 11th century in English and XI secolo in Italian."
+  ],
+  "regression": {
+    "stackBase": "1350f807ec2b2233b4a7c30d660e99e9acc6a4ff",
+    "result": "The sea-level, archipelago, terrain, settlement and people generators ran in temporary storage. All 31 earlier files checked against the review base matched byte for byte, and all shared sea-level rows matched. The five regenerated outputs for this build also matched the reviewed head. The production build and 43 focused tests passed. Origin/main moved to b7ef3cd98 during review. Its generated c. 700–c. 1160 outputs still match. It has a separately merged revision to the authored c. 1100 market evidence file."
+  },
+  "visual": {
+    "status": "captured",
+    "browser": "Headless Chromium 159.0.8154.6 through Playwright on a local Vite production preview",
+    "cameras": [
+      "overview 12.34330,45.43480,14.50,29,0",
+      "ducal 12.34020,45.43367,16.80,45,345",
+      "market 12.33499,45.43860,18.00,45,325"
+    ],
+    "modes": [
+      "c. 1050 3D working water",
+      "c. 1050 3D high water",
+      "c. 1050 flat working water at pitch 0",
+      "c. 1000 and c. 1100 3D working-water overview"
+    ],
+    "captures": 11,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary storage",
+    "findings": [
+      "The ducal cameras show the ground plans, the campanile base, the small square and the schematic San Teodoro volume. The view retains the c. 1000 shoreline and forecourt treatment. The c. 1100 comparison adds the brick domes and more developed market.",
+      "The Rialto close-ups show the single row of ten stalls above the bank, the three market locators and the block around the generic church. The canal remains open at working and high water. Surrounding flats and patches change class in the high-water views.",
+      "The only four console warnings were Chromium’s headless WebGL ReadPixels GPU stall diagnostics. The production preview served the captures without failed requests, HTTP errors, page errors, external requests or modern scene assets. The preview server was stopped."
+    ],
+    "failedRequests": 0,
+    "consoleWarnings": 4,
+    "modernAssetRequests": 0,
+    "captureNames": [
+      "c1050-overview-3d-working.png",
+      "c1050-overview-3d-high.png",
+      "c1050-overview-flat-working.png",
+      "c1050-ducal-3d-working.png",
+      "c1050-ducal-3d-high.png",
+      "c1050-ducal-flat-working.png",
+      "c1050-market-3d-working.png",
+      "c1050-market-3d-high.png",
+      "c1050-market-flat-working.png",
+      "c1000-overview-3d-working.png",
+      "c1100-overview-3d-working.png"
+    ]
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1050.md",
+    "research/notes/early/settlement-1050.md",
+    "research/data/early-1050.json",
+    "research/data/early-c1050-sites.json",
+    "research/data/early-c1100-sites.json",
+    "research/data/early-ducal.json",
+    "research/data/early-settlement-1050.json",
+    "research/data/early-settlement-c1050.geojson",
+    "research/data/early-lagoon/geometry-c1050.json",
+    "research/data/early-lagoon/rivoalto-archipelago-c1050.json",
+    "research/data/period-appearance.json",
+    "src/early-reader.js",
+    "src/catalog.js",
+    "src/early-landmark-history.js",
+    "research/directory/sources/c1050-edition.json",
+    "research/data/early-lagoon/sea-levels.json",
+    "research/data/period-city/medieval-edges.json",
+    "research/data/place-histories.json",
+    "public/reviews/district-audits/rivoalto-c1100-independent.json",
+    "scripts/evidence-audit.mjs",
+    "src/early-landscape.js",
+    "test/early-c1050-edition.test.js",
+    "test/early-settlement-c1050.test.js",
+    "test/early-terrain-c1050.test.js"
+  ],
+  "round1Note": {
+    "en": "The castle hall’s date grade and the Badoer house’s published evidence require correction. Geometry, the seeded household sample, visual continuity and the baseline regression comparison passed.",
+    "it": "Il grado della data della sala del castello e la scheda pubblicata della casa Badoer vanno corretti. Geometrie, campione delle abitazioni, continuità visiva e confronto con la base hanno superato i controlli."
+  },
+  "round2": {
+    "note": {
+      "en": "The ducal hall now has date grade C. Both languages explain that John the Deacon dates the palace works and that the hall’s survival or reconstruction after 976 is inferred. The Badoer house uses appearance C and date B in its card and review view. Its individual card still omits the boathouse explicitly required by the c. 1050 packet in both languages. The existing editions’ generated files and shared sea-level values match origin/main.",
+      "it": "La sala ducale ha ora il grado C per la data. In entrambe le lingue si spiega che Giovanni Diacono data i lavori del palazzo e che la sopravvivenza o la ricostruzione della sala dopo il 976 è dedotta. La scheda e la vista di revisione della casa Badoer riportano C per l’aspetto e B per la data. In entrambe le lingue la scheda della casa omette ancora la cavana, che il dossier del 1050 circa richiede espressamente. I file generati delle edizioni esistenti e i valori del livello marino in comune coincidono con origin/main."
+    },
+    "visual": {
+      "status": "captured",
+      "browser": "Headless Chromium 159.0.8154.6 through Playwright on a local Vite production preview",
+      "cameras": [
+        "San Stin 12.32696,45.43780,18.00,0,0",
+        "ducal 12.34020,45.43367,16.80,45,345"
+      ],
+      "modes": [
+        "c. 1050 flat working water, appearance in English and date in Italian",
+        "c. 1050 3D working water at the ducal centre"
+      ],
+      "captures": 3,
+      "captureNames": [
+        "c1050-badoer-card-en.png",
+        "c1050-badoer-card-it.png",
+        "c1050-ducal-centre.png"
+      ],
+      "screenshots": "System temporary storage",
+      "consoleWarnings": 4,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "failedRequests": 0,
+      "externalRequests": 0,
+      "findings": [
+        "The Badoer house opened from the map in both languages and displayed the corrected grades, deed details and citation. The boathouse was absent in both cards. The full card captures use an expanded dialog height.",
+        "The ducal capture shows the low plans of the enclosure and hall and the ground of the small square. The preview was stopped after capture. The four console warnings were headless WebGL ReadPixels diagnostics."
+      ]
+    },
+    "regression": {
+      "baseline": "b7ef3cd981190984aab2fa6d103e48e1aea1eb2d",
+      "result": "All 32 baseline terrain, archipelago, waterway-bank, settlement and people files checked were byte-identical, including the c. 700 to c. 1160 outputs already on origin/main. All shared sea-level values matched. Seven regenerated settlement outputs and the regenerated sea-level table matched the checkout. The production build and three focused tests passed."
+    },
+    "confirmation": {
+      "en": "Both Badoer house cards now name the boathouse (cavanna) from the 1038 deed (Baracchi, doc. I, p. 313, cited on the card as pp. 312–316) and list it among the details omitted from the model, as the research packet specifies. The diff’s other shared change is the 1110 Metamauco place history. The existing c. 700 to c. 1160 outputs and shared sea-level values match origin/main.",
+      "it": "Entrambe le versioni della scheda della casa Badoer riportano ora la cavana dell’atto del 1038 (Baracchi, doc. I, p. 313, citato nella scheda alle pp. 312–316) e la elencano fra i particolari omessi dal modello, come previsto dal dossier. L’altra modifica ai dati condivisi riguarda la scheda storica di Metamauco del 1110. I dati generati già presenti dal 700 circa al 1160 circa e i valori del livello marino in comune coincidono con origin/main."
+    }
+  }
+}

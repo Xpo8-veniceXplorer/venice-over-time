@@ -129,8 +129,9 @@ export function mountMap(
   let fosca = state.fosca
   let torcello = state.torcello
   let batario = state.batario
+  let cathedral = state.cathedral
   // The one alternative reading the site packets take for the edition shown (state.js).
-  const alternative = () => alternativeReading(current.id, { arcades, houses, narthex, fosca, torcello, batario })
+  const alternative = () => alternativeReading(current.id, { arcades, houses, narthex, fosca, torcello, batario, cathedral })
   let settlement = state.settlement
   let terrainReference = state.terrainReference
   let selected = state.place
@@ -773,6 +774,7 @@ export function mountMap(
         (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses) ||
         (nextEra.id === 'c1120' && (narthex !== next.narthex || fosca !== next.fosca)) ||
         (nextEra.id === 'c1160' && (narthex !== next.narthex || torcello !== next.torcello || batario !== next.batario)) ||
+        (nextEra.id === 'c1050' && cathedral !== next.cathedral) ||
         (settlementEditions.includes(nextEra.id) && settlement !== next.settlement)
       )
       const splitChanged = todaySplit !== next.todaySplit
@@ -785,6 +787,7 @@ export function mountMap(
       fosca = next.fosca
       torcello = next.torcello
       batario = next.batario
+      cathedral = next.cathedral
       settlement = next.settlement
       terrainReference = next.terrainReference
       building = next.building
