@@ -4,6 +4,10 @@ Risposte del 14 dicembre 2026: le isole.
 
 This note answers open questions in the gap files of the islands group: `islands-minor`, `islands-lido`, `islands-murano`, `islands-sant-erasmo`, `islands-burano-torcello`, their `-build` files, `islands-cadastre-clearance` and `san-michele`. It covers the entries with status `source` or `contested`. Each section is headed by the entry id. It gives the answer, the sources read with their pages, the grade under the plan's [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard) and the change it implies for the map. The changes are collected for a builder at the end. This note changes no data.
 
+Of the 56 entries with status `source` or `contested` at the start, four are settled and removed from their gap files, twenty are advanced, and three record a search that found nothing. Three advanced entries change status from `contested` to `source`: Santo Stefano di Murano, Sant'Angelo della Polvere and Sacca Sessola. The other 29 were not reached in this round; their work records are unchanged. Most of those need archive copies, full-resolution aerial frames, a coordinator's decision or a builder's fit rather than a new reading.
+
+The most useful new sources are Zanetti's *Guida di Murano* (1866), found in full in a Florence scan; the *Gazzetta Uffiziale di Venezia* of 1860–1865 on the Internet Archive; two Austro-Hungarian 1:75,000 sheets corrected to 1908, which name every lagoon fort and battery; five more of Visentini's island plates of 1735–1738; the Met's Tironi drawings; and Gargioni's georeferenced plan of the Certosa (2025).
+
 ## Settled
 
 ### islands-lido-c1863-bathing
@@ -96,6 +100,12 @@ So Quattro Fontane was still listed as a work in 1908, five years before Baedeke
 
 - **Grade.** South jetty begun in 1888: C at best, from a secondary source quoted second-hand. Both arms present by 1908: B.
 - **Map.** None until Pecorari's source is read. If it confirms 1888, c. 1886 draws no San Nicolò jetty (C), as it does now.
+
+### sant-erasmo-reg-gallo-1552
+
+The 1552 drawing is Domenico Gallo's earliest signed map. Lanaro's entry on [Gallo in the *Dizionario Biografico degli Italiani*](https://www.treccani.it/enciclopedia/domenico-gallo_(Dizionario-Biografico)/) (vol. 51, 1998) singles out “il disegno dell'isola di Sant'Erasmo, datato 1552” for its colour, ornament, detail, landscape and perspective. Its sources list Gallo's drawings in the ASVe: Savi ed esecutori alle acque, Serie Laguna, n. 19, and Miscellanea mappe nn. 109, 258, 261, 335, 347, 659, 669, 677, 741, 925, 957 and 1207, among others. It does not say which of them is the Sant'Erasmo drawing. The regional record of Ca' Bianca La Vela cites the drawing from its bibliography code 10000173, “laguna Venezia, 1995”, pp. 154–155: the collective *La laguna di Venezia* (Verona), which Lanaro also cites. On that drawing the record describes Punta Vela fenced and divided into a vineyard and a triangular pond, with the main building and its outside cavana on today's site.
+
+- **Grade.** The drawing's date, 1552: C, a signed date reported by two secondary sources. What it shows: C until the drawing is seen.
 
 ### sant-erasmo-reg-igm-sheets
 
