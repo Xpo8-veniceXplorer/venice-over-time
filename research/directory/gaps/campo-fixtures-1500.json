@@ -20,6 +20,20 @@
     },
     "notes": [
       "research/notes/city/campo-fixtures-1500.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The Venice Project Center’s public repository v26b-ancient holds a wellhead survey of October–November 2025 (venetian_wellheads.csv, 257 rows) with latitude, longitude, code, stone and condition. It has points in six campi now placed at a centre or an offset: San Gallo (SM004W), San Geremia (CN108W, CN110W), Santi Apostoli (CN136W–CN138W), San Giacomo dall’Orio (SC191W, SC195W), Sant’Aponal (SP162W) and Santa Maria Formosa (CS089W and others). It records no placing date and no move since 1500, and the repository states no licence. Rizzi’s catalogue was not found online.",
+        "it": "Il repository pubblico v26b-ancient del Venice Project Center contiene un censimento delle vere di ottobre–novembre 2025 (venetian_wellheads.csv, 257 righe) con latitudine, longitudine, codice, pietra e stato. Ha punti in sei campi ora collocati al centro o con uno scostamento: San Gallo (SM004W), San Geremia (CN108W, CN110W), Santi Apostoli (CN136W–CN138W), San Giacomo dall’Orio (SC191W, SC195W), Sant’Aponal (SP162W) e Santa Maria Formosa (CS089W e altre). Non registra la data di collocazione né spostamenti dal 1500, e il repository non indica una licenza. Il catalogo di Rizzi non si è trovato in rete."
+      },
+      "next": {
+        "en": "Check each VPC point against its campo and the print, ask VPC for reuse terms, and read Rizzi for wellheads moved since 1500.",
+        "it": "Verificare ogni punto VPC sul suo campo e sulla stampa, chiedere a VPC le condizioni di riuso e leggere Rizzi per le vere spostate dal 1500."
+      },
+      "sources": [
+        "https://github.com/veniceprojectcenter/v26b-ancient/blob/f348ca8dbe0227bcc1a6f79107d34e9522c75430/data/venetian_wellheads.csv"
+      ]
+    }
   }
 ]
