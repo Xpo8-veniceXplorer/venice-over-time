@@ -148,17 +148,19 @@
     "work": {
       "checked": "2026-12-14",
       "result": {
-        "en": "No record of Methamaucum novum was found in Corner’s printed deeds of 1108–1109 or in his Notizie. The “1107” probably comes from Bishop Stefano Badoer’s oath of 1107 as bishop of Malamocco (Corner, Notizie, p. 672). That concerns the bishop’s title, not a village.",
-        "it": "Nei documenti del 1108–1109 stampati da Corner e nelle sue Notizie non si è trovata alcuna attestazione di Methamaucum novum. Il «1107» deriva probabilmente dal giuramento del vescovo Stefano Badoer, nel 1107, come vescovo di Malamocco (Corner, Notizie, p. 672). Riguarda il titolo del vescovo, non un villaggio."
+        "en": "No record of Methamaucum novum was found in Corner’s printed deeds of 1108–1109 or in his Notizie. The “1107” probably comes from Bishop Stefano Badoer’s oath of 1107 as bishop of Malamocco (Corner, Notizie, p. 672). That concerns the bishop’s title, not a village. Gloria’s Codice diplomatico padovano for 1101–1183 has no entry for Malamocco or Metamauco in its index (pp. 584–590). Kehr’s notice of the see (IP VII/2, p. 116) records only the monasteries’ move from Metamauco early in the 12th century.",
+        "it": "Nei documenti del 1108–1109 stampati da Corner e nelle sue Notizie non si è trovata alcuna attestazione di Methamaucum novum. Il «1107» deriva probabilmente dal giuramento del vescovo Stefano Badoer, nel 1107, come vescovo di Malamocco (Corner, Notizie, p. 672). Riguarda il titolo del vescovo, non un villaggio. Il Codice diplomatico padovano di Gloria per il 1101–1183 non ha voci per Malamocco o Metamauco nel suo indice (pp. 584–590). La scheda di Kehr sulla sede (IP VII/2, p. 116) registra solo il trasferimento dei monasteri da Metamauco all’inizio del XII secolo."
       },
       "next": {
-        "en": "Search Lanfranchi’s San Giorgio Maggiore volumes (1968) and the Codice diplomatico padovano for a 12th-century record of Malamocco on the Lido.",
-        "it": "Cercare nei volumi di San Giorgio Maggiore di Lanfranchi (1968) e nel Codice diplomatico padovano un documento del XII secolo su Malamocco al Lido."
+        "en": "Search Lanfranchi’s San Giorgio Maggiore volumes (1968) and Coleti’s San Moisè documents (1758), p. 33, which Kehr cites for a will of 1123, for a 12th-century record of Malamocco on the Lido.",
+        "it": "Cercare nei volumi di Lanfranchi su San Giorgio Maggiore (1968) e nei documenti di San Moisè di Coleti (1758), p. 33, citati da Kehr per un testamento del 1123, un documento del XII secolo su Malamocco al Lido."
       },
       "sources": [
         "https://archive.org/details/notiziestoriched00corn",
         "https://babel.hathitrust.org/cgi/pt?id=hvd.hxj8vk&seq=200",
-        "https://archive.org/details/ecclesiaeveneta00pasqgoog"
+        "https://archive.org/details/ecclesiaeveneta00pasqgoog",
+        "https://www.digitale-sammlungen.de/en/view/bsb11500987?page=139",
+        "https://babel.hathitrust.org/cgi/pt?id=uc1.%24c153747&seq=544"
       ]
     }
   },
@@ -252,13 +254,16 @@
     "work": {
       "checked": "2026-12-14",
       "result": {
-        "en": "A web search for 12th-century counts of households, hearths or tithe payers at Rialto, through Luzzatto, Dorigo and Jacoby, found none. The loan of 1164 with 112 guarantors stays the only numeric bound.",
-        "it": "Una ricerca in rete di conteggi del XII secolo di nuclei familiari, fuochi o contribuenti a Rialto, attraverso Luzzatto, Dorigo e Jacoby, non ha trovato nulla. Il prestito del 1164 con 112 garanti resta l’unico riferimento numerico."
+        "en": "No count was found. Jacoby (1995) writes that there are no quantitative data and no reliable estimate for the second half of the 12th century; he thinks Venice did not exceed 50,000 people. The loan of 1164 with 112 guarantors stays the only numeric bound.",
+        "it": "Non si è trovato alcun conteggio. Jacoby (1995) scrive che mancano dati quantitativi e una stima attendibile per la seconda metà del XII secolo; ritiene che Venezia non superasse i 50.000 abitanti. Il prestito del 1164 con 112 garanti resta l’unico riferimento numerico."
       },
       "next": {
-        "en": "Read Luzzatto, Storia economica di Venezia, pp. 17–24, and Jacoby, “La dimensione demografica e sociale” (1995), for any 12th-century estimate.",
-        "it": "Leggere Luzzatto, Storia economica di Venezia, pp. 17–24, e Jacoby, «La dimensione demografica e sociale» (1995), per una stima del XII secolo."
-      }
+        "en": "Read Luzzatto, Storia economica di Venezia, pp. 17–24, and count the deeds of 1100–1125 in the Codice diplomatico veneziano that name houses.",
+        "it": "Leggere Luzzatto, Storia economica di Venezia, pp. 17–24, e contare gli atti del 1100–1125 nel Codice diplomatico veneziano che nominano case."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/la-dimensione-demografica-e-sociale_(Storia-di-Venezia)/"
+      ]
     }
   },
   {
@@ -352,15 +357,17 @@
     "work": {
       "checked": "2026-12-14",
       "result": {
-        "en": "A web search for the source of the hundred nuns found only tourism pages that repeat it. Trevisan’s history of the church (2016) names no deaths, nor do the annals, Dandolo or Corner.",
-        "it": "Una ricerca in rete della fonte delle cento monache ha trovato solo pagine turistiche che la ripetono. La storia della chiesa di Trevisan (2016) non nomina morti, né lo fanno gli annali, Dandolo o Corner."
+        "en": "The oldest printed source found is Tassini, Curiosità veneziane (1863), entry “S. Zaccaria”: in the fire of 1105 “vuolsi”, it is said, that 100 nuns died, suffocated in the crypt. Sansovino’s San Zaccaria chapter (1663 edition, pp. 82–84) has no fire and no deaths. Nor do Trevisan (2016), the annals, Dandolo or Corner.",
+        "it": "La più antica fonte a stampa trovata è Tassini, Curiosità veneziane (1863), voce «S. Zaccaria»: nell’incendio del 1105 «vuolsi» che morissero 100 monache, soffocate nel sotterraneo. Il capitolo di Sansovino su San Zaccaria (edizione del 1663, pp. 82–84) non ha incendio né morti. Né li hanno Trevisan (2016), gli annali, Dandolo o Corner."
       },
       "next": {
-        "en": "Check Sansovino’s Venetia città nobilissima (1581) and Sanudo’s Vite dei dogi, the likely origins of the story.",
-        "it": "Verificare la Venetia città nobilissima di Sansovino (1581) e le Vite dei dogi di Sanudo, probabili origini del racconto."
+        "en": "Check Sanudo’s Vite dei dogi and the 17th- and 18th-century chronicles of San Zaccaria for the story before Tassini.",
+        "it": "Verificare le Vite dei dogi di Sanudo e le cronache di San Zaccaria del Sei e Settecento per il racconto prima di Tassini."
       },
       "sources": [
-        "https://air.uniud.it/handle/11390/1088669"
+        "https://air.uniud.it/handle/11390/1088669",
+        "https://archive.org/details/bub_gb_HCNQhOEfvEYC",
+        "https://archive.org/details/venetiacittnobil00sans"
       ]
     }
   }
