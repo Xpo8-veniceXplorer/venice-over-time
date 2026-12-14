@@ -61,7 +61,7 @@ function header(route) {
   return `<header class="site-header"><div class="site-header__inner">
     <div class="brand"><a class="brand__mark" href="https://venicexplorer.com/"><picture><source media="(max-width: 1040px)" srcset="${h(root)}/vx-pin.svg"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"></picture></a>
       <span class="brand__divider" aria-hidden="true"></span><span class="brand__text"><b>${h(t.brand)}</b><small>${h(t.releaseStatus)} · ${h(index.editions[0].year)}–${h(t.today)}</small></span></div>
-    <nav class="sections" aria-label="${h(t.mainNav)}"><a class="section-tab" href="${h(mapPath)}">${icon('map', root)}${h(t.mapTab)}</a><a class="section-tab" href="?" aria-current="page">${icon('book', root)}${h(t.research)}</a></nav>
+    <nav class="sections" aria-label="${h(t.mainNav)}"><a class="section-tab" href="${h(mapPath)}">${icon('map', root)}${h(t.mapTab)}</a><a class="section-tab" href="?" aria-current="page">${icon('book', root)}${h(t.research)}</a><a class="section-tab" href="${h(root + (locale === 'it' ? '/it' : '') + '/about/')}">${icon('info', root)}${h(t.about)}</a></nav>
     ${route.page === 'browse' && route.tab !== 'areas' ? `<form class="search" role="search">${searchIcon}
       <input class="search__input" type="search" name="q" value="${h(route.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>` : ''}
     <div class="site-actions"><a id="lang" class="mast-btn" href="${h(root + (other === 'it' ? '/it' : '') + '/research/' + query)}" lang="${other}" aria-label="${other === 'it' ? 'Italiano' : 'English'}">${icon('globe', root)}${other.toUpperCase()}</a>
