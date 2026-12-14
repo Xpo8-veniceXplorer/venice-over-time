@@ -961,8 +961,8 @@
       ],
       "placeId": "ponte-di-rialto",
       "note": {
-        "en": "c. 1100 draws only the one-storey rows and lacks the canal front; a later continuity PR corrects c. 1100.",
-        "it": "Il 1100 circa disegna solo le file a un piano e non ha il fronte sul canale; una successiva PR di continuità corregge il 1100."
+        "en": "c. 1100 draws the one-storey rows and, since commit 2c4035a21, the canal front too.",
+        "it": "Il 1100 circa disegna le file a un piano e, dal commit 2c4035a21, anche il fronte sul canale."
       }
     },
     {
@@ -3049,8 +3049,8 @@
           "record": "gradenigo-canal-front",
           "definedIn": "research/data/early-1050.json, houses.parameters.c1050.marketCanalFront",
           "atC1120": {
-            "en": "Carried unchanged from c. 1050: no record dates its removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls. It stands with the c. 1100 block and stall rows. c. 1100 lacks it; a later continuity PR corrects c. 1100.",
-            "it": "Riportato invariato dal 1050 circa: nessuna fonte ne data la scomparsa, e Dorigo legge la donazione Aurio del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo. Sta con l’isolato e le file di bancarelle del 1100. Il 1100 circa ne è privo; una successiva PR di continuità corregge il 1100."
+            "en": "Carried unchanged from c. 1050: no record dates its removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls. It stands with the c. 1100 block and stall rows. c. 1100 draws it too, since commit 2c4035a21.",
+            "it": "Riportato invariato dal 1050 circa: nessuna fonte ne data la scomparsa, e Dorigo legge la donazione Aurio del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo. Sta con l’isolato e le file di bancarelle del 1100. Anche il 1100 circa lo disegna, dal commit 2c4035a21."
           }
         },
         "boatSheds": {
