@@ -311,7 +311,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   assert.equal(events.size, 0)
 })
 
-test('a walker who pans into view after the clock moved takes its current step, and keeps it as a dot', t => {
+for (const edge of [undefined, 5]) test(`a walker who pans into view after the clock moved takes its current step, and keeps it as a dot${edge ? `, its anchor ${edge} m outside the view` : ''}`, t => {
   const media = Object.assign(new EventTarget(), { matches: false })
   globalThis.matchMedia = () => media
   globalThis.document = Object.assign(new EventTarget(), { hidden: false })
@@ -330,9 +330,12 @@ test('a walker who pans into view after the clock moved takes its current step, 
   let center = east(0)
   const scene = new Scene()
   const events = new Map()
-  // The porter alone can leave the view; everyone else stays in it and keeps the clock running.
+  // The porter alone can leave the view; everyone else stays in it and keeps the clock running. With an edge, the view's
+  // bounds stop that many metres east of the porter's anchor, though its walk reaches into them.
+  const edgeLng = edge && east(edge).lng
   const map = {
     getCenter: () => center, getZoom: () => 18, getPixelRatio: () => 1,
+    ...edge ? { getBounds: () => ({ toArray: () => [[edgeLng, lat - 0.01], [lng + 0.01, lat + 0.01]] }) } : {},
     project: ([x, y]) => ({ x: away && x === lng && y === lat ? -500 : 100, y: 100 }),
     getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
     on: (event, handler) => events.set(event, handler), off: event => events.delete(event),

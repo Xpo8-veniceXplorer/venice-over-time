@@ -17,6 +17,8 @@ export { hasPeople, peopleEditionIds } from './people-switch.js'
 // Use a dot while a figure is too small to read, and beyond the radius of the detailed meshes.
 const peopleDetailZoom = 16.5
 export const peopleReach = 600
+// A walker can stand this far from its anchor: the longest walk the bake allows, 20 m, with a figure's reach to spare.
+const viewPadM = 25
 
 /** @typedef {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'getPixelRatio' | 'on' | 'off' | 'triggerRepaint' | 'project' | 'getCanvas'> &
  *   Partial<Pick<import('maplibre-gl').Map, 'getBounds'>>} PeopleMap */
@@ -367,8 +369,10 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     let dotsChanged = false
     const motion = moving()
     // The part of the map in view, where a figure the animation left behind catches up; one beyond it waits for the move
-    // that brings it in. Without bounds, every figure counts as in view.
+    // that brings it in. The bounds widen by the longest walk and a figure's reach, since a walker can be in view while
+    // its anchor is not. Without bounds, every figure counts as in view.
     const [[west, south], [east, north]] = map.getBounds?.().toArray() ?? [[-180, -90], [180, 90]]
+    const padLat = viewPadM / 111320, padLng = padLat / Math.cos(center.lat * Math.PI / 180)
     walkingDots.clear()
     for (const batch of batches) {
       const { mesh, records } = batch
@@ -387,7 +391,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
         } else if (figure && motionPreference && item.posedClock !== clock) {
           // A figure the animation left out of view since the clock last moved catches up as it comes into view.
           const [lng, lat] = item.placement.coordinate
-          if (lng >= west && lng <= east && lat >= south && lat <= north) {
+          if (lng >= west - padLng && lng <= east + padLng && lat >= south - padLat && lat <= north + padLat) {
             pose(batch, item.slot, motion)
             changed = true
           }
