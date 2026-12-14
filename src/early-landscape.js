@@ -326,6 +326,39 @@ const terrain1000Notes = {
     it: 'Una riva bassa di circa 0,25 ha attorno al cortile di Palazzo Priuli Manfrin sul canale di Cannaregio. Qui Rossi et al. hanno datato un piano di canne all’893–1155 e un recinto di pali all’892–1152, e leggono il lotto del 1000 circa come terreno emerso usato per orti o per il bestiame, senza case. La riva sta 0,35 m sopra l’acqua: asciutta con acqua bassa e di riferimento, barena con acqua alta. Gli orti e il recinto disegnati sopra sono ipotetici. La posizione segue lo scavo (C). Perimetro, superficie e quota sono schematici (D).',
   },
 }
+// The ground of the Torcello cathedral, a detailed site, at c. 1000, c. 1100, c. 1120 and c. 1160, cited as c. 1050 cites it:
+// each edition's cathedral phase and modelled level. c. 1050 keeps its own note below.
+const torcelloGround = {
+  c1000: { year: 1000, surface: 0.19, sourceIds: ['torcello-occupation', 'housleyFloors', 'torcelloRenewal1008', 'torcelloBaptistery', 'cornerSantaFosca1011'] },
+  c1100: { year: 1100, surface: 0.23 },
+  c1120: { year: 1120, surface: 0.24, reading: true },
+  c1160: { year: 1160, surface: 0.25, reading: true },
+}
+const torcelloGroundLater = ['torcello-occupation', 'housleyFloors', 'torcelloRenewal1008', 'lorenzoniTorcello', 'torcelloBaptistery',
+  'cornerSantaFosca1011', 'torcelloCampanileRecord']
+/** @param {keyof typeof torcelloGround} eraId */
+function torcelloGroundNote(eraId) {
+  const { year, surface, reading } = /** @type {{year: number, surface: number, reading?: boolean}} */ (torcelloGround[eraId])
+  const level = { en: surface.toFixed(2), it: surface.toFixed(2).replace('.', ',') }
+  const phase = year === 1000 ? {
+    en: 'The church is still that of the ninth century: John the Deacon records that Bishop Orso Orseolo began renewing it in 1008, when it was almost worn out with age, so the church and its ground were in use around 1000 (date C).',
+    it: 'La chiesa è ancora quella del IX secolo: Giovanni Diacono ricorda che il vescovo Orso Orseolo iniziò a rinnovarla nel 1008, quando era ormai quasi consunta dalla vecchiaia, perciò la chiesa e il suo suolo erano in uso intorno al 1000 (data C).',
+  } : {
+    en: `The Orseolo cathedral that Bishop Orso Orseolo began in 1008 (John the Deacon) stands raised, as Lorenzoni reads it, and${reading ? ' in the default reading' : ''} the campanile and Santa Fosca stand beside it, so the ground under them was in use then (date C).`,
+    it: `La cattedrale orseoliana che il vescovo Orso Orseolo iniziò nel 1008 (Giovanni Diacono) sorge sopraelevata, come la legge Lorenzoni, e${reading ? ' nella lettura predefinita' : ''} accanto sorgono il campanile e Santa Fosca, perciò il suolo sotto di essi era allora in uso (data C).`,
+  }
+  const outline = year === 1000 ? {
+    en: 'The outline takes in the ground of the later complex: the cathedral, the excavated remains of the first baptistery in front of its façade (Calaon), and the sites of Santa Fosca, where a church stood by 1011 (Corner), and of the campanile, within about 15 m of a line drawn round them. The first church and its baptistery put church ground there before 1000; the limits of the precinct around 1000 are unrecorded (footprint C).',
+    it: 'Il perimetro comprende il suolo del complesso successivo: la cattedrale, i resti scavati del primo battistero davanti alla facciata (Calaon) e i luoghi di Santa Fosca, dove una chiesa sorgeva entro il 1011 (Corner), e del campanile, entro circa 15 m da una linea tracciata attorno a essi. La prima chiesa e il suo battistero vi pongono un suolo ecclesiastico prima del 1000; i limiti del recinto intorno al 1000 non sono documentati (impronta C).',
+  } : {
+    en: `The outline takes in the ground of the standing complex: the cathedral, the excavated remains of the first baptistery in front of its façade (Calaon), Santa Fosca, where a church already stood in 1011 (Corner), and the campanile, which the regional record dates to the 11th century, within about 15 m of a line drawn round them; the limits of the precinct around ${year} are unrecorded (footprint C).`,
+    it: `Il perimetro comprende il suolo del complesso conservato: la cattedrale, i resti scavati del primo battistero davanti alla facciata (Calaon), Santa Fosca, dove una chiesa sorgeva già nel 1011 (Corner), e il campanile, che la scheda regionale data all’XI secolo, entro circa 15 m da una linea tracciata attorno a essi; i limiti del recinto intorno al ${year} non sono documentati (impronta C).`,
+  }
+  return {
+    en: `The ground of the cathedral around ${year}. ${phase.en} Two fifth-century walls lie beneath the cathedral portico (Housley, Ammerman and McClennen) and late Roman finds beside it (Calaon et al.), so the place is long-raised occupation ground, drawn dry at every water level (position and appearance C). ${outline.en} Housley, Ammerman and McClennen give the rule that floors stood at least 1 m above the mean sea level of their time (pp. 142, 147–148). The model sets this ground at +${level.en} m ZMPS, 0.89 m above the working water of c. ${year}: a schematic setting of that raised ground, not a measured level, since no surveyed section ties the ground at the cathedral to a datum (height C).`,
+    it: `Il suolo della cattedrale intorno al ${year}. ${phase.it} Due muri del V secolo si trovano sotto il portico della cattedrale (Housley, Ammerman e McClennen) e reperti tardoromani accanto a essa (Calaon et al.), perciò il luogo è un suolo di frequentazione rialzato da lungo tempo, disegnato asciutto a ogni livello dell’acqua (posizione e aspetto C). ${outline.it} Housley, Ammerman e McClennen danno la regola per cui i pavimenti stavano almeno 1 m sopra il livello medio del mare del loro tempo (pp. 142, 147–148). Il modello pone questo suolo a +${level.it} m ZMPS, 0,89 m sopra l’acqua di riferimento del ${year} circa: una resa schematica di quel suolo rialzato, non una quota misurata, perché nessuna sezione rilevata lega il suolo della cattedrale a un riferimento altimetrico (altezza C).`,
+  }
+}
 // What c. 1050 changes in the c. 1000 ground (archipelago_c1000.py). Its other cells keep their c. 1000 notes.
 const terrain1050Notes = {
   'rivoalto-made-ground': {
@@ -421,9 +454,11 @@ const terrain1160Notes = {
 // written date of the Brenta's cut.
 const terrain1160Grades = { 'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' } }
 const terrain1160Sources = { 'san-marco-campanile-ground': ['san-marco-phases'], 'brenta-sant-ilario': ['moineBrenta'] }
-// From c. 1000 the square round the campanile base, on the ducal centre, takes cited C grades and the source of its note.
+// From c. 1000 the square round the campanile base and the ground of the Torcello cathedral, both on detailed sites, take
+// cited C grades and the sources of their notes.
 const terrain1000Grades = {
   'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' },
+  'torcello-cathedral-ground': { position: 'C', footprint: 'C', height: 'C', appearance: 'C', date: 'C' },
   'rivoalto-lakes': { position: 'D', date: 'D' },
   'rivoalto-salt-pans': { position: 'D' },
   'murano-salt-pans': { position: 'D' },
@@ -577,10 +612,12 @@ export function earlyLandscape(eraId, water = 'working') {
       const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
       // At c. 1050 the cathedral ground has its own dated note and grades.
+      const cathedralGround = properties.zone === 'torcello-cathedral-ground' && Object.hasOwn(torcelloGround, eraId)
       const northScenario = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160'].includes(eraId) && northScenarioZones.has(properties.zone) &&
-        !(eraId === 'c1050' && terrain1050Notes[properties.zone])
+        !(eraId === 'c1050' && terrain1050Notes[properties.zone]) && !cathedralGround
       const reviewed = reviewedId(eraId, properties.id)
-      const own1000 = eraId === 'c1000' ? terrain1000Notes[properties.zone]
+      const own1000 = cathedralGround ? torcelloGroundNote(/** @type {keyof typeof torcelloGround} */ (eraId))
+        : eraId === 'c1000' ? terrain1000Notes[properties.zone]
         : eraId === 'c1050' ? terrain1050Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1100' ? terrain1100Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1120' ? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone]
@@ -619,6 +656,7 @@ export function earlyLandscape(eraId, water = 'working') {
             : eraId === 'c1160' && terrain1160Sources[properties.zone] ? [...properties.sourceIds, ...terrain1160Sources[properties.zone]]
             : eraId === 'c1050' && terrain1050Sources[properties.zone] ? [...properties.sourceIds, ...terrain1050Sources[properties.zone]]
             : after1000.has(eraId) && properties.zone === 'san-marco-campanile-ground' ? [...properties.sourceIds, 'san-marco-phases']
+            : cathedralGround ? [...properties.sourceIds, ...(torcelloGround[eraId].sourceIds ?? torcelloGroundLater)]
             : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,

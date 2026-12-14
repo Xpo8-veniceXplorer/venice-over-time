@@ -55,12 +55,13 @@
           "file": "research/data/period-city/medieval-edges.json",
           "kind": "later-land",
           "reason": {
-            "en": "Corrections B: c. 1100 leaves out every later-land zone of medieval-edges.json, ground that is water or marsh at c. 1200 and c. 1346, such as the water before the Arsenale dry docks east of Olivolo, so no house, landing, plot, boat or ship stands in one, as at c. 1050 and from c. 1120.",
-            "it": "Correzioni B: il 1100 circa esclude ogni zona di terra successiva di medieval-edges.json, terreni che sono acqua o barena intorno al 1200 e al 1346, come le acque prima dei bacini di carenaggio dell’Arsenale a est di Olivolo, perciò nessuna casa, approdo, lotto, barca o nave vi sorge, come al 1050 circa e dal 1120 circa."
+            "en": "Corrections B: c. 1100 leaves out every later-land zone of medieval-edges.json, ground that is water or marsh at c. 1200 and c. 1346, such as the water before the Arsenale dry docks east of Olivolo, so no house, landing, plot, boat or ship stands in one, as at c. 1050 and from c. 1120. The boats under way it displaces stay with their own nucleus: the places are chosen as before, so the other hamlets keep their boats, and a displaced boat is refitted in its own nucleus’s water or dropped.",
+            "it": "Correzioni B: il 1100 circa esclude ogni zona di terra successiva di medieval-edges.json, terreni che sono acqua o barena intorno al 1200 e al 1346, come le acque prima dei bacini di carenaggio dell’Arsenale a est di Olivolo, perciò nessuna casa, approdo, lotto, barca o nave vi sorge, come al 1050 circa e dal 1120 circa. Le barche in navigazione che essa sposta restano con il proprio nucleo: i posti sono scelti come prima, perciò gli altri abitati mantengono le loro barche, e una barca spostata è ricollocata nelle acque del proprio nucleo o tolta."
           },
           "sourceIds": [
             "medieval-edges"
-          ]
+          ],
+          "keepsUnderWay": true
         }
       },
       "newNuclei": [

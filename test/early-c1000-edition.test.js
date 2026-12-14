@@ -240,3 +240,12 @@ test('the c. 1000 place notes describe c. 1000 alone: c. 1200 and c. 1346 keep t
     }
   }
 })
+
+test('the c. 1000 Torcello cathedral ground, on a detailed site, carries cited C grades and its modelled level', () => {
+  const ground = /** @type {any} */ (earlyLandscape('c1000').features.find(({ properties }) => properties.zone === 'torcello-cathedral-ground')).properties
+  assert.deepEqual(ground.grades, { position: 'C', footprint: 'C', height: 'C', roof: 'N', appearance: 'C', date: 'C' })
+  for (const locale of ['en', 'it']) {
+    assert.ok(ground.note[locale].includes(`+${ground.surfaceM.toFixed(2).replace('.', locale === 'it' ? ',' : '.')} m ZMPS`), locale)
+  }
+  assert.match(ground.note.en, /still that of the ninth century/)
+})

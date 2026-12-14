@@ -20,5 +20,30 @@
       "research/notes/early/settlement-1100.md",
       "research/notes/early/early-1000-1100.md"
     ]
+  },
+  {
+    "id": "corrections-b-torcello-ground-other-editions",
+    "areaEditions": [
+      "northern-lagoon/c700",
+      "northern-lagoon/c840",
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "places": [
+      "early-torcello"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Corrections B gives Torcello’s cathedral ground cell cited grade C from c. 1000 to c. 1160, as c. 1050 does, because the c. 1050 note treats the cell as part of the detailed site. The same cell still carries grade D at c. 700 and c. 840 for footprint, appearance and date, and at c. 1200 and c. 1346 for footprint, height and appearance. The atlas’s terrain notes grade schematic landforms D, while the accuracy standard allows D on a detailed site only for the height and roof of a feature dated before 900, so whether the cell is terrain or part of the detailed site decides which rule applies.",
+      "it": "Le correzioni B danno alla cella del terreno della cattedrale di Torcello il grado C motivato dal 1000 al 1160 circa, come fa il 1050 circa, perché la nota del 1050 tratta la cella come parte del sito di dettaglio. La stessa cella ha ancora il grado D intorno al 700 e all’840 per impronta, aspetto e data, e intorno al 1200 e al 1346 per impronta, altezza e aspetto. Le note sul terreno dell’atlante danno il grado D alle forme schematiche del terreno, mentre lo standard di accuratezza ammette il D in un sito di dettaglio solo per l’altezza e la copertura di elementi anteriori al 900, perciò è decisivo stabilire se la cella sia terreno o parte del sito di dettaglio."
+    },
+    "settle": {
+      "en": "Decide whether the cathedral ground cell is part of Torcello’s detailed site in every edition. If it is, extend the cited grade C evidence of c. 1050 to c. 700, c. 840, c. 1200 and c. 1346 with each edition’s phase and level, and re-check those area–editions.",
+      "it": "Stabilire se la cella del terreno della cattedrale faccia parte del sito di dettaglio di Torcello in ogni edizione. In tal caso estendere al 700, all’840, al 1200 e al 1346 circa le prove di grado C del 1050 circa, con la fase e la quota di ciascuna edizione, e ricontrollare quelle combinazioni area–edizione."
+    },
+    "notes": [
+      "research/notes/early/settlement-1050.md",
+      "research/notes/early/settlement-1120.md"
+    ]
   }
 ]

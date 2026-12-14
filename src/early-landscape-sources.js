@@ -75,6 +75,14 @@ export const earlyLandscapeSources = {
       it: 'Gli scavi datano alla fine del VII o all’inizio dell’VIII secolo il primo battistero, i cui resti si trovano davanti alla cattedrale.',
     },
   },
+  torcelloCampanileRecord: {
+    title: 'Catalogo generale dei beni culturali, campanile, Torcello (record CRV-A_0001706, Regione Veneto)',
+    url: 'https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706',
+    note: {
+      en: 'The regional record assigns the construction of the whole tower to the 11th century, after Lorenzetti (1939); no stage is dated separately.',
+      it: 'La scheda regionale assegna la costruzione dell’intera torre all’XI secolo, dopo Lorenzetti (1939); nessuna fase è datata a parte.',
+    },
+  },
   cornerSantaFosca1011: {
     title: 'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572',
     url: 'https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up',

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { editionInputs, outputPath } from '../scripts/early-settlement.mjs'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
+import { earlyLandscape } from '../src/early-landscape.js'
 import { drawsEarlyRoof, earlyRoofForm, roofMeshVolumes, towerMeshVolumes } from '../src/early-roof-forms.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { toLocal } from '../src/early-settlement-placement.js'
@@ -33,6 +34,23 @@ const inRing = ([x, y], ring) => {
   return inside
 }
 const ringOf = feature => feature.geometry.coordinates[0].map(toLocal)
+
+// A footprint meets a later-land ring where a corner of either lies inside the other or two of their sides cross, so an
+// edge that runs across the ring between two corners counts too.
+const edgesOfRing = ring => ring.slice(1).map((point, i) => [ring[i], point])
+const turn = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+const crossing = ([a, b], [c, d]) => turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b)
+const boxOf = ring => [Math.min(...ring.map(([x]) => x)), Math.min(...ring.map(([, y]) => y)), Math.max(...ring.map(([x]) => x)), Math.max(...ring.map(([, y]) => y))]
+const laterRings = JSON.parse(read('research/data/period-city/medieval-edges.json')).zones.filter(({ kind }) => kind === 'later-land')
+  .flatMap(({ geometry }) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates).map(([outer]) => outer.map(toLocal)))
+  .map(ring => ({ ring, box: boxOf(ring) }))
+const onLaterLand = feature => {
+  const ring = feature.geometry.coordinates[0].map(toLocal)
+  const box = boxOf(ring)
+  return laterRings.some(later => later.box[0] <= box[2] && box[0] <= later.box[2] && later.box[1] <= box[3] && box[1] <= later.box[3] &&
+    (ring.some(point => inRing(point, later.ring)) || later.ring.some(point => inRing(point, ring)) ||
+      edgesOfRing(ring).some(edge => edgesOfRing(later.ring).some(other => crossing(edge, other)))))
+}
 const centroid = ring => [0, 1].map(axis => ring.slice(0, -1).reduce((sum, point) => sum + point[axis], 0) / (ring.length - 1))
 const sides = ring => ring.slice(1).map((point, i) => Math.hypot(point[0] - ring[i][0], point[1] - ring[i][1]))
 /** The corners, pulled 1 cm inside, and the middle of a footprint in local metres. */
@@ -342,6 +360,13 @@ test('Torcello shows the Orseolo cathedral of 1008 at c. 1100 with the campanile
     assert.ok(towerMeshVolumes('c1100').includes(id), id)
   }
   for (const locale of ['en', 'it']) assert.doesNotMatch(sites.get('torcello-cathedral-orseolo').properties.note[locale], /before 1100|prima del 1100/)
+  // Its ground carries cited C grades and the modelled level, as at c. 1050.
+  const ground = /** @type {any} */ (earlyLandscape('c1100').features.find(({ properties }) => properties.zone === 'torcello-cathedral-ground')).properties
+  assert.deepEqual(ground.grades, { position: 'C', footprint: 'C', height: 'C', roof: 'N', appearance: 'C', date: 'C' })
+  for (const locale of ['en', 'it']) {
+    assert.ok(ground.note[locale].includes(`+${ground.surfaceM.toFixed(2).replace('.', locale === 'it' ? ',' : '.')} m ZMPS`), locale)
+  }
+
   const { properties } = sites.get('torcello-cathedral-orseolo')
   assert.equal(properties.grades.date, 'C')
   assert.match(properties.note.en, /second phase/)
@@ -361,4 +386,25 @@ test('Torcello shows the Orseolo cathedral of 1008 at c. 1100 with the campanile
   }
   assert.ok(!sites.has('medieval-lido-san-nicolo-church-ground'))
   assert.ok(earlySiteFeatures('c1200').features.some(({ properties }) => properties.id === 'medieval-lido-san-nicolo-church-ground'))
+})
+
+test('corrections B: c. 1100 keeps off the later land with its boats under way at Olivolo, and draws the San Salvatore hamlet', () => {
+  assert.equal(E.laterLand.kind, 'later-land')
+  for (const feature of output.features.filter(({ geometry }) => geometry.type === 'Polygon')) {
+    assert.ok(!onLaterLand(feature), feature.properties.id)
+  }
+  // The boats under way the later land displaces are refitted at Olivolo, not given to other hamlets, and none is dropped.
+  assert.deepEqual([group('olivolo').under_way, output.summary.waterAndYards.underWay.dropped], [6, 0])
+  assert.equal(group('olivolo').households, group('olivolo').households_target)
+  assert.deepEqual([group('murano-san-salvatore').households, group('murano-san-salvatore').households_target], [3, 3])
+  // c. 1120 keeps its own San Salvatore entry, and neither it nor c. 1160 reads the correction.
+  const entries = editionInputs('c1120').data.nuclei.filter(({ id }) => id === 'murano-san-salvatore')
+  assert.deepEqual(entries.map(({ editions, introducedIn }) => [Object.keys(editions), introducedIn]), [[['c1120'], 'c1120']])
+  for (const edition of ['c1120', 'c1160']) {
+    assert.ok(!editionInputs(edition).own.some(({ path }) => path.startsWith('research/data/early-settlement-corrections.json')), edition)
+  }
+  // The hall's survival after 976 is inferred, and its card cites John the Deacon in Monticolo's edition.
+  const hall = /** @type {any} */ (earlySiteRecord('ducal-castrum-hall', 'c1100'))
+  assert.equal(hall.properties.grades.date, 'C')
+  for (const id of ['john-deacon-976', 'john-deacon-1001']) assert.match(hall.sources[id].url, /cronachevenezian00mont/, id)
 })

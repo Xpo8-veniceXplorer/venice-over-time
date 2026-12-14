@@ -201,3 +201,19 @@ test('the records the c. 1160 review corrected say what their sources support', 
   const roof = model.children.find(mesh => mesh.material.name === 'landmark-donato-flanged-roof')
   assert.equal('#' + roof.material.color.getHexString(), appearance.materials['roman-flanged-roof-tile'].baseColor)
 })
+
+test('corrections B: the c. 1160 Torcello notes say c. 1100 draws the campanile and Santa Fosca, and the cathedral ground is cited', () => {
+  for (const id of ['torcello-campanile', 'torcello-santa-fosca']) {
+    const { note } = /** @type {any} */ (earlySiteRecord(id, 'c1160')).properties
+    assert.match(note.en, /drawn since c\. 1100, on the same dating/, id)
+    assert.match(note.it, /dal 1100 circa, sulla stessa datazione/, id)
+    assert.doesNotMatch(note.en + note.it, /leaves it out|tralascia|reading of c\. 1100|lettura del 1100/, id)
+  }
+  assert.match(/** @type {any} */ (earlySiteRecord('torcello-cathedral-orseolo', 'c1160')).properties.note.en, /In the default reading the campanile/)
+  assert.equal(/** @type {any} */ (earlySiteRecord('ducal-castrum-hall', 'c1160')).properties.grades.date, 'C')
+  const ground = /** @type {any} */ (earlyLandscape('c1160').features.find(({ properties }) => properties.zone === 'torcello-cathedral-ground')).properties
+  assert.deepEqual(ground.grades, { position: 'C', footprint: 'C', height: 'C', roof: 'N', appearance: 'C', date: 'C' })
+  for (const locale of ['en', 'it']) {
+    assert.ok(ground.note[locale].includes(`+${ground.surfaceM.toFixed(2).replace('.', locale === 'it' ? ',' : '.')} m ZMPS`), locale)
+  }
+})

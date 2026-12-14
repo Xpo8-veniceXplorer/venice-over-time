@@ -91,7 +91,7 @@ const pinned = {
   'early-settlement-c700.geojson': 'b1b32bd8abef3cfa2228ecee8624a47c646996e2ce4dadcc3f2a48288e848824',
   'early-settlement-c840.geojson': '6645ab9db6bebf22cac00833f0d9b8e90a8b5ba0cdaa33e252041b9eb834e456',
   'early-settlement-c1000.geojson': '298c20a3f8de040be8b6a0589f1bae047c717b197a5701c4d9073b7c00946cc6',
-  'early-settlement-c1100.geojson': '9b8ac8ec42c0ce34fb517232e8d1b329c98b807d36b0aaa41397e08d0e1ad9d2',
+  'early-settlement-c1100.geojson': 'c83e9b02924108c9233600c8acd60c3c3da7b277f246aad82ee5c94261ecdaa9',
   'early-settlement-c1120.geojson': 'bca69dc9d71880c77b4e9fc60d13bd9a36bc5219f101b174b5ae798e007e0d2a',
 }
 

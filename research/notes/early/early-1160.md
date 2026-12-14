@@ -214,7 +214,7 @@ The title follows the house style of naming the edition’s new landmark after t
 - **The west narthex.** Present by 1160 at C. Its first dated record is Vitale Michiel’s burial “in atrio ducalis capele” in 1102 (Dandolo), supported by Lorenzoni’s “probabilmente” and the Procuratoria’s façade remains of the 11th or early 12th century. It is absent at c. 1100 because the first record of an atrium is of 1102, and appears from c. 1120.
 - **Ca’ Farsetti.** Dorigo identifies it with the Dandolo house demolished in 1147 and rebuilt “dalle fondamenta” at public cost under Domenico Morosini (Dandolo’s chronicle). The review of Schulz reports that Renier Dandolo bought the lot and the house appears complete by 1208–1209, and [Italian Wikipedia](https://it.wikipedia.org/wiki/Ca%27_Farsetti) gives the 13th century. The default draws no Ca’ Farsetti at c. 1160; Dorigo’s reading stays switchable.
 - **The patriarch’s palace.** 1156 from a 15th-century chronicle against the first record of 1164.
-- **Torcello’s campanile and Santa Fosca.** Shown at C on the 11th-century dating; the cathedral-only reading of c. 1100 stays switchable.
+- **Torcello’s campanile and Santa Fosca.** Shown at C on the 11th-century dating; the cathedral alone, as at c. 1050, stays switchable.
 - **The Crociferi.** “A century before” the sale of 1254 gives about 1154, which cannot be placed on either side of 1160. Not drawn by default.
 - **Fra Paolino’s plan.** Temanza titled it a plan of about the middle of the 12th century, and Schulz reads it as a copy of a plan of the 1140s ([c. 1200 note](early-1200-1346.md#fra-paolinos-plan)). It is not used for c. 1160: each church is dated by its own record.
 - **First Rialto bridge.** 1173 or c. 1180; neither falls in this edition.

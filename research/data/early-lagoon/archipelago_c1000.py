@@ -43,7 +43,8 @@ not changed.
 
 c. 1120 (builtGround.c1120 in research/data/early-1120.json) keeps the c. 1100 ground and writes
 rivoalto-archipelago-c1120.json: a disc round each of the 48 churches the packet selects (selectedIds), centred on the
-packet's locator. The 26 discs of c. 1100 add nothing new. The 22 discs new at c. 1120 fill the archipelago's marsh as at
+packet's locator. The 27 discs of c. 1100 add nothing new; San Salvatore di Murano's, which corrections B carried back
+to c. 1100 (carriedToC1100), fills nothing. The 21 discs new at c. 1120 fill the archipelago's marsh as at
 c. 1100 and also the tidal flats inside the later town (laterTown), since nine of their churches stand on the flats,
 where the 1106 notices put houses beside them; they keep off the same ground and the 2002 survey's channels, and they
 fill nothing at Murano or San Servolo. The Luprio salt pans are gone, and one complex of 1106 lies between the rio

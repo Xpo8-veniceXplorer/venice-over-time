@@ -107,7 +107,7 @@ Beyond the nineteen, the scene draws **Santa Maria di Murano** as a generic chur
 
 In tilted 3D views, a fading stroke on the plans marks the buildings attested by John the Deacon. In c. 1000 these are the repaired church, palace enclosure, hall and eastern tower. In c. 1100 the Contarini basilica takes the church’s place. The strokes have no elevation in the model. The other palace towers and the possible surviving atrium remain plans alone.
 
-**Torcello**, the third detailed site, draws its first cathedral floor `torcello-cathedral-first` at c. 1000 as a footprint without height, date B: John the Deacon records the church renewed in 1008, worn out by age.
+**Torcello**, the third detailed site, draws its first cathedral floor `torcello-cathedral-first` at c. 1000 as a footprint without height, date B: John the Deacon records the church renewed in 1008, worn out by age. The ground the cathedral stands on, `torcello-cathedral-ground`, takes cited C grades since corrections B, as at c. 1050, for the church of the ninth century that John the Deacon has renewed from 1008: raised occupation ground over the fifth-century walls under the portico (Housley, Ammerman and McClennen), the outline of the complex with the first baptistery’s remains (Calaon) and the site of the Santa Fosca of 1011 (Corner), and its modelled level, +0.19 m ZMPS or 0.89 m above the working water, as the model’s schematic setting of that ground beside their rule that floors stood at least 1 m above the mean sea (height C).
 
 **The forum of 942–959**, `rialto-forum`, is open ground of 40 × 50 m on the bank midway between San Bartolomeo and Santi Apostoli: position C from Dorigo’s deed of 1112, date B from John the Deacon, footprint D. It keeps the houses off.
 

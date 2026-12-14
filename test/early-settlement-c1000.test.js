@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { outputPath } from '../scripts/early-settlement.mjs'
+import { editionInputs, outputPath } from '../scripts/early-settlement.mjs'
 import { editions } from '../src/catalog.js'
 import { prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockCard } from '../src/early-reader.js'
@@ -32,6 +32,23 @@ const inRing = ([x, y], ring) => {
   return inside
 }
 const inPolygon = (point, polygon) => inRing(point, polygon[0]) && !polygon.slice(1).some(hole => inRing(point, hole))
+
+// A footprint meets a later-land ring where a corner of either lies inside the other or two of their sides cross, so an
+// edge that runs across the ring between two corners counts too.
+const edgesOfRing = ring => ring.slice(1).map((point, i) => [ring[i], point])
+const turn = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+const crossing = ([a, b], [c, d]) => turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b)
+const boxOf = ring => [Math.min(...ring.map(([x]) => x)), Math.min(...ring.map(([, y]) => y)), Math.max(...ring.map(([x]) => x)), Math.max(...ring.map(([, y]) => y))]
+const laterRings = JSON.parse(read('research/data/period-city/medieval-edges.json')).zones.filter(({ kind }) => kind === 'later-land')
+  .flatMap(({ geometry }) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates).map(([outer]) => outer.map(toLocal)))
+  .map(ring => ({ ring, box: boxOf(ring) }))
+const onLaterLand = feature => {
+  const ring = feature.geometry.coordinates[0].map(toLocal)
+  const box = boxOf(ring)
+  return laterRings.some(later => later.box[0] <= box[2] && box[0] <= later.box[2] && later.box[1] <= box[3] && box[1] <= later.box[3] &&
+    (ring.some(point => inRing(point, later.ring)) || later.ring.some(point => inRing(point, ring)) ||
+      edgesOfRing(ring).some(edge => edgesOfRing(later.ring).some(other => crossing(edge, other)))))
+}
 const polygonsOf = geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
 const local = geometry => polygonsOf(geometry).map(polygon => polygon.map(ring => ring.map(toLocal)))
 const centroid = ring => [0, 1].map(axis => ring.slice(0, -1).reduce((sum, point) => sum + point[axis], 0) / (ring.length - 1))
@@ -388,4 +405,20 @@ test('the c. 1000 summary counts every garden and pen it draws, the Priuli Manfr
   assert.equal(gardens.placed, drawn('garden'))
   assert.equal(pens.placed, drawn('pen'))
   assert.ok(collection.features.some(({ properties }) => properties.item === 'bank-garden'))
+})
+
+test('c. 840 and c. 1000 keep every house, landing, plot, boat and ship off the later land, from a correction no later edition inherits', () => {
+  for (const edition of ['c840', 'c1000']) {
+    const { data, own } = editionInputs(edition)
+    assert.equal(data.parameters[edition].laterLand.kind, 'later-land', edition)
+    assert.ok(own.some(({ path }) => path === `research/data/early-settlement-corrections.json#${edition}`), edition)
+    const settlement = JSON.parse(read(outputPath(edition)))
+    for (const feature of settlement.features.filter(({ geometry }) => geometry.type === 'Polygon')) {
+      assert.ok(!onLaterLand(feature), `${edition} ${feature.properties.id}`)
+    }
+    // Olivolo keeps every household.
+    const olivolo = settlement.features.find(({ properties }) => properties.kind === 'block-group' && properties.setting === 'olivolo').properties
+    assert.equal(olivolo.households, olivolo.households_target, edition)
+  }
+  assert.ok(!editionInputs('c1050').own.some(({ path }) => path.startsWith('research/data/early-settlement-corrections.json')))
 })

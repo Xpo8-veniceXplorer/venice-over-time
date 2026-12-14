@@ -119,7 +119,7 @@ The table gives every row of the c. 1100 packet and adds the churches first reco
 | Santa Croce di Luprio | — | Yes (C) | Given to the Cluniacs in 1109 |
 | San Cipriano di Murano | — | Yes (C) | Built 1109–1111 (Corner) |
 | San Servolo | — | Yes | 819; nuns from February 1109. Drawn since c. 1000 |
-| San Salvatore, Murano | — | Yes (C) | Built by the judge Domenico Mauro before the sentence of April 1068 (Ughelli V, coll. 1374–1375), known through [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/), n. 216, as the [c. 1050 note](early-1050.md#written-anchors) records. c. 1100 lacks it although it stood before 1068 |
+| San Salvatore, Murano | Yes (C) | Yes (C) | Built by the judge Domenico Mauro before the sentence of April 1068 (Ughelli V, coll. 1374–1375), known through [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/), n. 216, as the [c. 1050 note](early-1050.md#written-anchors) records. Drawn at c. 1100 too since corrections B |
 | Santo Stefano di Murano | — | Unknown | Corner dates it to about the start of the 11th century without a record |
 | San Secondo, San Giacomo in Paludo | — | Yes (C) | 1034 and 1046 ([minor islands register](../registers/islands-minor.md)). Not drawn: neither c. 1000 nor c. 1100 draws them though they stood at both dates. Draw them only if c. 1100 gains them too |
 
