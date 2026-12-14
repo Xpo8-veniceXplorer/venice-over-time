@@ -41,7 +41,22 @@
     },
     "notes": [
       "research/notes/early/early-1050.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The Aurio gift of May 1097 (Romanin I, pp. 396–397) shows the Gradenigo stalls still on the canal, with an Aurio row beside them running from the canal to the Aurio calle. Agazzi reproduces Dorigo’s plates 16A–B as her figures 3–4 (p. 10), but at about 550 × 800 pixels, too coarse to trace the rio or read a scale. She says the rio of San Giovanni was later filled and is now Calle del Paradiso, and cites the deed of 1134 through Dorigo, p. 855 (p. 6).",
+        "it": "La donazione Aurio del maggio 1097 (Romanin I, pp. 396–397) mostra le botteghe Gradenigo ancora sul canale, con accanto una fila degli Aurio che va dal canale alla calle degli Aurio. Agazzi riproduce le tavole 16A–B di Dorigo come sue figure 3–4 (p. 10), ma a circa 550 × 800 pixel, troppo poco per seguire il rio o leggere una scala. Scrive che il rio di San Giovanni fu poi interrato ed è oggi Calle del Paradiso, e cita l’atto del 1134 attraverso Dorigo, p. 855 (p. 6)."
+      },
+      "next": {
+        "en": "Read Dorigo’s plates 16A–B in print, and check Calle del Paradiso on the 1808 parcels as the line of the rio.",
+        "it": "Leggere a stampa le tavole 16A–B di Dorigo e verificare Calle del Paradiso sulle particelle del 1808 come tracciato del rio."
+      },
+      "sources": [
+        "https://archive.org/details/romanin-storia-documentata-di-venezia-v-1",
+        "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf"
+      ]
+    }
   },
   {
     "id": "c1050-foot-unit",
@@ -63,7 +78,18 @@
     "notes": [
       "research/notes/early/early-1050.md",
       "research/notes/early/early-1000-1100.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Searched online for a study of the foot in 11th-century Venetian deeds. Found only the official tables of 1877, with the piede da fabbrica of 0.347735 m, and general essays on Venetian metrology; none tests an 11th-century deed against a surviving plot.",
+        "it": "Cercato in rete uno studio del piede negli atti veneziani dell’XI secolo. Si sono trovate solo le tavole ufficiali del 1877, con il piede da fabbrica di 0,347735 m, e saggi generali di metrologia veneziana; nessuno verifica un atto dell’XI secolo su un lotto conservato."
+      },
+      "next": {
+        "en": "Dorigo, Venezia romanica (2003), on the units of the deeds, or a deed whose bounds survive in the 1808 parcels.",
+        "it": "Dorigo, Venezia romanica (2003), sulle unità degli atti, oppure un atto i cui confini sopravvivano nelle particelle del 1808."
+      }
+    }
   },
   {
     "id": "c1050-solarii-1051",
@@ -151,7 +177,22 @@
     "notes": [
       "research/notes/early/early-1050.md",
       "research/notes/early/north.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Morice (2024), a survey of how the cathedral has been dated, gives phases in 864, 1008 and the late 12th century but no structural or scientific date for the raised walls. Gorini’s stratigraphic study of the basilica (Aquileia Nostra 71, 2000, cc. 365–416) is open on OpenstarTs, but its download failed on 14 December.",
+        "it": "Morice (2024), una rassegna delle datazioni della cattedrale, dà fasi nell’864, nel 1008 e nella seconda metà del XII secolo, ma nessuna data strutturale o scientifica dei muri sopraelevati. Lo studio stratigrafico della basilica di Gorini (Aquileia Nostra 71, 2000, coll. 365–416) è aperto su OpenstarTs, ma lo scaricamento non è riuscito il 14 dicembre."
+      },
+      "next": {
+        "en": "Read Gorini (2000), cc. 365–416, for the masonry phases of the raised walls.",
+        "it": "Leggere Gorini (2000), coll. 365–416, per le fasi murarie dei muri sopraelevati."
+      },
+      "sources": [
+        "https://hal.science/hal-04598456",
+        "https://www.openstarts.units.it/handle/10077/16071"
+      ]
+    }
   },
   {
     "id": "c1050-murano-santo-stefano",
@@ -172,48 +213,22 @@
     },
     "notes": [
       "research/notes/early/early-1050.md"
-    ]
-  },
-  {
-    "id": "c1050-minor-island-labels",
-    "areaEditions": [
-      "northern-lagoon/c1100",
-      "lido-mainland-edge/c1100"
     ],
-    "status": "source",
-    "text": {
-      "en": "San Secondo (a nunnery built by the Baffo in 1034, Corner) and San Giacomo in Paludo (marsh granted for a pilgrims’ hospice in 1046, Paoletti) rest on later accounts. Neither is drawn at c. 1100, so the c. 1050 packet leaves them out as well.",
-      "it": "San Secondo (un monastero femminile costruito dai Baffo nel 1034, Corner) e San Giacomo in Paludo (palude concessa per un ospizio di pellegrini nel 1046, Paoletti) si basano su resoconti tardi. Nessuno dei due è disegnato al 1100 circa, perciò il pacchetto del 1050 circa li lascia fuori."
-    },
-    "settle": {
-      "en": "The foundation charters, or a decision to add both islands as labels to c. 1050 and c. 1100 together.",
-      "it": "Le carte di fondazione, oppure la decisione di aggiungere entrambe le isole come etichette al 1050 e al 1100 circa insieme."
-    },
-    "notes": [
-      "research/notes/early/early-1050.md"
-    ]
-  },
-  {
-    "id": "c1050-gradenigo-front-1097",
-    "areaEditions": [
-      "rivoalto/c1100"
-    ],
-    "places": [
-      "ponte-di-rialto"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "The c. 1050 packet draws the Gradenigo canal front of 1051, stalls with upper floors. Dorigo reads the Aurio gift of 1097 as a row of stalls among the Gradenigo stalls, so the front probably still stood at c. 1100, but the c. 1100 market draws only one-storey rows.",
-      "it": "Il pacchetto del 1050 circa disegna il fronte Gradenigo sul canale del 1051, botteghe sormontate da un piano. Dorigo legge la donazione Aurio del 1097 come una fila di botteghe tra quelle dei Gradenigo, perciò il fronte probabilmente esisteva ancora intorno al 1100, ma il mercato del 1100 circa disegna solo file a un piano."
-    },
-    "settle": {
-      "en": "The text of the Aurio gift of May 1097 (Codice diplomatico veneziano nr. 354; Romanin, Storia documentata I, pp. 396–397) and its bounds.",
-      "it": "Il testo della donazione Aurio del maggio 1097 (Codice diplomatico veneziano nr. 354; Romanin, Storia documentata I, pp. 396–397) e i suoi confini."
-    },
-    "notes": [
-      "research/notes/early/early-1050.md",
-      "research/notes/early/settlement-1100.md"
-    ]
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Ughelli V (1720), coll. 1373–1374, read in full: in January 1152 Patriarch Enrico Dandolo judged between Santa Maria and Santo Stefano of Murano. The plebanus produced two promises of the vicini, of October 1063 and June 1109, both beginning ‘Nos omnes Vicarii S. Stephani plebis Muriani’. So the church had vicars by October 1063 (date A, a primary record quoted in the judgement). No survey made before the demolition was found. The 1500 woodcut, already in the label register, and the surviving oratory, the former chapel of the Santissimo Sacramento, give a locator.",
+        "it": "Ughelli V (1720), coll. 1373–1374, letto per intero: nel gennaio 1152 il patriarca Enrico Dandolo giudicò tra Santa Maria e Santo Stefano di Murano. Il pievano presentò due promissioni dei vicini, dell’ottobre 1063 e del giugno 1109, che cominciano entrambe «Nos omnes Vicarii S. Stephani plebis Muriani». La chiesa aveva dunque vicari entro l’ottobre 1063 (data A, un documento primario citato nella sentenza). Non si è trovato un rilievo anteriore alla demolizione. La xilografia del 1500, già nel registro delle etichette, e l’oratorio superstite, l’antica cappella del Santissimo Sacramento, danno un localizzatore."
+      },
+      "next": {
+        "en": "The Napoleonic cadastre sheet of Murano, or Zanetti, Guida di Murano (1866), pp. 67–68, for the church’s site before demolition.",
+        "it": "Il foglio del catasto napoleonico di Murano, oppure Zanetti, Guida di Murano (1866), pp. 67–68, per il sito della chiesa prima della demolizione."
+      },
+      "sources": [
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC",
+        "https://it.wikipedia.org/wiki/Chiesa_di_Santo_Stefano_(Venezia%2C_Murano)"
+      ]
+    }
   },
   {
     "id": "c1050-san-giovanni-bell-tower",
@@ -234,7 +249,24 @@
     },
     "notes": [
       "research/notes/early/early-1050.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The statement comes from Corner, Notizie storiche (1758), pp. 338–339: in 1071, under Domenico Selvo, the bell tower collapsed ‘o per vecchiezza, o per disgrazia’. Corner names no source. Dandolo’s chapter on Selvo (RIS XII.1, pp. 214–215) and the Annales Venetici breves (MGH SS 14, pp. 70–71) do not record it, so the tower before 1071 rests on an 18th-century account (date C).",
+        "it": "L’affermazione viene da Corner, Notizie storiche (1758), pp. 338–339: nel 1071, sotto Domenico Selvo, il campanile rovinò «o per vecchiezza, o per disgrazia». Corner non cita fonti. Il capitolo di Dandolo su Selvo (RIS XII.1, pp. 214–215) e gli Annales Venetici breves (MGH SS 14, pp. 70–71) non lo registrano, perciò la torre anteriore al 1071 poggia su un resoconto del XVIII secolo (data C)."
+      },
+      "next": {
+        "en": "Corner’s Latin chapter on San Giovanni Elemosinario in Ecclesiae Venetae, which should cite the record; the tomes read online (II, IV–VIII, XI, XIII) do not contain it.",
+        "it": "Il capitolo latino di Corner su San Giovanni Elemosinario nelle Ecclesiae Venetae, che dovrebbe citare il documento; i tomi letti in rete (II, IV–VIII, XI, XIII) non lo contengono."
+      },
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn",
+        "https://archive.org/details/rerumitalicarums121card",
+        "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+        "https://archive.org/details/gri_33125006186684/page/71/mode/1up"
+      ]
+    }
   },
   {
     "id": "c1050-castello-salt-pans-1046",
@@ -258,6 +290,20 @@
     "notes": [
       "research/notes/early/early-1050.md",
       "research/notes/early/pre1000/land-and-water-use.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Searched for Hocquet’s 1970 article: it is found only as a library record (Sudoc) and a paid copy service. No open copy, and no printed record of August 1046, was found.",
+        "it": "Cercato l’articolo di Hocquet del 1970: si trova solo come scheda di biblioteca (Sudoc) e in un servizio di copie a pagamento. Non si è trovata una copia aperta né un’edizione dell’atto dell’agosto 1046."
+      },
+      "next": {
+        "en": "A library copy of Atti dell’Istituto Veneto 128, pp. 525–574, read at pp. 568–569.",
+        "it": "Una copia di biblioteca degli Atti dell’Istituto Veneto 128, pp. 525–574, letta alle pp. 568–569."
+      },
+      "sources": [
+        "https://www.sudoc.fr/224307029"
+      ]
+    }
   }
 ]
