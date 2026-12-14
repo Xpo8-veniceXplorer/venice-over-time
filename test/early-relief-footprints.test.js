@@ -291,7 +291,8 @@ test('the terraces raise the water only as quays and steepen no other bank beyon
                   if (quay.has(row * size + column)) continue
                   const cell = cellOnRow(at(column, row)[0])
                   if (cell?.height !== 0) continue
-                  assert.equal(tile[row * size + column], 0, `${eraId} ${water} ${options.reading} ${cell.id} at ${column}, ${row} of ${zoom}/${key}`)
+                  // The message is built only on a failure: these checks run for every pixel of every tile.
+                  if (tile[row * size + column] !== 0) assert.equal(tile[row * size + column], 0, `${eraId} ${water} ${options.reading} ${cell.id} at ${column}, ${row} of ${zoom}/${key}`)
                   checked++
                 }
               }
@@ -300,8 +301,8 @@ test('the terraces raise the water only as quays and steepen no other bank beyon
               for (let column = 0; column < size; column++) {
                 const i = row * size + column
                 if (quay.has(i)) continue
-                if (column > 0 && !quay.has(i - 1)) assert.ok(Math.abs(tile[i] - tile[i - 1]) <= steepest, `${eraId} ${water} ${zoom}/${key} ${column}, ${row}`)
-                if (row > 0 && !quay.has(i - size)) assert.ok(Math.abs(tile[i] - tile[i - size]) <= steepest, `${eraId} ${water} ${zoom}/${key} ${column}, ${row}`)
+                if (column > 0 && !quay.has(i - 1) && !(Math.abs(tile[i] - tile[i - 1]) <= steepest)) assert.fail(`${eraId} ${water} ${zoom}/${key} ${column}, ${row}`)
+                if (row > 0 && !quay.has(i - size) && !(Math.abs(tile[i] - tile[i - size]) <= steepest)) assert.fail(`${eraId} ${water} ${zoom}/${key} ${column}, ${row}`)
               }
             }
           }

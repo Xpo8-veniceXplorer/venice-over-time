@@ -2,9 +2,9 @@ import maplibregl from 'maplibre-gl'
 
 export const sanNicoloId = 'medieval-lido-san-nicolo-church'
 export const sanNicoloGroundId = 'medieval-lido-san-nicolo-church-ground'
-export const sanNicoloEras = ['c1100', 'c1120', 'c1200', 'c1346']
+export const sanNicoloEras = ['c1100', 'c1120', 'c1160', 'c1200', 'c1346']
 // The editions whose Lido shore holds the whole basilica, so that no support patch is drawn.
-const shoreEras = ['c1100', 'c1120']
+const shoreEras = ['c1100', 'c1120', 'c1160']
 // Centre of the west front, fitted to the surviving south arcade. Local +y runs toward the apses.
 export const sanNicoloFront = /** @type {[number, number]} */ ([12.381530, 45.427920])
 export const sanNicoloBearing = 86
@@ -65,6 +65,7 @@ const flangedRoof = { value: 'roman-flanged-roof-tile', grade: 'C', sourceIds: [
 const sanNicoloRoofs = {
   c1100: flangedRoof,
   c1120: flangedRoof,
+  c1160: flangedRoof,
   ...Object.fromEntries(['c1200', 'c1346'].map(eraId => [eraId, { value: 'clay-roof-tile', grade: 'C',
     sourceIds: ['san-nicolo-survey', 'torcello-cathedral-iccd'], note: {
       en: 'Beam seats support a higher central roof. From 1197 the lagoon’s kilns make curved clay tiles, which the surviving medieval churches of the lagoon carry, as the heritage catalogue records at Torcello, so the roof is drawn in them. The pitch and the apse coverings are illustrative.',
@@ -94,7 +95,7 @@ export const sanNicoloPacket = {
     },
   },
   features: [{
-    // The east end extends past the schematic precinct. Supply only the local building ground. At c. 1100 and c. 1120 the
+    // The east end extends past the schematic precinct. Supply only the local building ground. At c. 1100, c. 1120 and c. 1160 the
     // terrain's San Nicolò shore holds the whole basilica, so the patch is drawn only with the precinct of c. 1200 and c. 1346.
     geometry: { type: 'Polygon', coordinates: [[[-9, -2], [9, -2], [9, 23], [-9, 23], [-9, -2]].map(mapPoint)] },
     properties: {

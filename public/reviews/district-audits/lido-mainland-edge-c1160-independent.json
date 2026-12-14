@@ -1,0 +1,295 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1160",
+  "key": "lido-mainland-edge/c1160",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1160 edition (GPT Sol)",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Round 2 checked the four original findings at a089cd1fc. The Malamocco story confines the April 1110 decree to the cathedral and the transfer of the see and relics. The San Nicolò card cites the disputed tower account, and the method note documents both carriers among 1,374 people. The Brenta ribbon and Fusina story now distinguish Bondesan and Furlanetto’s 1143 date from Moine, Corrò and Primon’s 1143–1146 document and separate the Fusina 1 pin from the southern outflow. The Brenta terrain card and Sant’Ilario story now distinguish the two dates in both languages. At a72d4524d the terrain overview and edge sites summary give 1143–1146 in both languages.",
+    "it": "Il secondo controllo ha ripreso i quattro rilievi originali alla revisione a089cd1fc. La scheda di Malamocco riferisce il decreto dell’aprile 1110 alla cattedrale e al trasferimento della sede e delle reliquie. La scheda di San Nicolò cita il racconto della torre controversa e la nota di metodo documenta i due addetti alle consegne tra le 1.374 figure. La scheda della fascia del Brenta e quella di Fusina distinguono ora il 1143 di Bondesan e Furlanetto dal documento del 1143–1146 di Moine, Corrò e Primon e separano il segnaposto di Fusina 1 dalla foce meridionale. La scheda del terreno del Brenta e quella di Sant’Ilario distinguono ora le due date in entrambe le lingue. Alla revisione a72d4524d la panoramica del terreno e la sintesi dei siti del Lido e della gronda riportano il 1143–1146 in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1160-independent.json",
+  "reviewedHead": "a72d4524d88228a58ca2b0f6224336f8b4e8198b",
+  "reviewRounds": 2,
+  "method": {
+    "en": "One independent pass at the fixed Lido and mainland cameras against origin/main 9625adade and the c. 1160 packet. Traced six grades at San Nicolò, dated changes, island holds, generated roof units and people, and bilingual reader text and source links. Used the repository’s source readings and inspected the local Vite release build in headless Playwright. The shared coverage assigns San Servolo to Rivoalto; it was checked here for the requested historical continuity.",
+    "it": "Un’unica revisione indipendente a inquadrature fisse sul Lido e sulla gronda, rispetto a origin/main 9625adade e al fascicolo del 1160 circa. Sono stati verificati i sei gradi di San Nicolò, i cambiamenti datati, le isole sospese, le unità con tetto e le figure generate, il testo bilingue e i collegamenti alle fonti. Sono state usate le letture del repository e la build locale di Vite in Playwright senza interfaccia. La copertura assegna San Servolo a Rivoalto; è stato verificato qui per la continuità storica richiesta."
+  },
+  "sample": {
+    "run": "c1160-5d309fb8dfab2e75d1cb9c4ece4a16ee7dc73be2",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds. All roof units resolved to their block-group setting before sampling.",
+    "population": 0,
+    "requested": 12,
+    "ordinary": [],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 0,
+    "failedAttributes": 0,
+    "failureRate": null,
+    "notes": [
+      "All 4,848 roof units resolve to the 43 Rivoalto and five northern-lagoon groups. There are 4,263 roof units in Rivoalto and 585 in the northern lagoon. The Lido and mainland edge has no ordinary buildings or households to sample."
+    ]
+  },
+  "originalFailures": [
+    {
+      "id": "early-malamocco",
+      "attributes": [
+        "date",
+        "bilingual reader sources"
+      ],
+      "finding": "Both c. 1160 stories say all of Old Metamauco was under the sea by April 1110 and link Vianelli p. 69. The decree dates the submergence of the cathedral and authorizes the transfer of the see and relics. The account of the whole town's loss comes from Dandolo, and the c. 1160 packet gives 1107–1116 for that wider event. The modern pin and both geometry exclusions pass.",
+      "evidence": [
+        "src/early-editions.js:348",
+        "research/notes/early/early-1120.md#malamocco",
+        "research/data/early-1160.json"
+      ],
+      "correction": "Name the cathedral in the April 1110 sentence in both languages. If retaining the claim about the entire town, attribute it to Dandolo and keep the wider date range separate.",
+      "status": "resolved"
+    },
+    {
+      "id": "medieval-brenta-north-course",
+      "attributes": [
+        "date",
+        "bilingual reader sources",
+        "branch identification"
+      ],
+      "finding": "The ribbon has position, footprint and date C, correctly follows the c. 1200 site geometry, and cites Bondesan and Furlanetto §13 for the 1143 diversion. The ribbon, terrain and linked place cards omit the 1143–1146 chronology from the Sant’Ilario research. The Fusina story says the river reaches the lagoon “here” beside the archaeological marker, though the source puts the second outflow south of Fusina and the bake carries one c. 1200 corridor.",
+      "evidence": [
+        "research/data/early-c1160-sites.json:1303",
+        "research/data/early-lagoon/landforms.py:508",
+        "src/early-editions.js:363",
+        "src/early-editions.js:385",
+        "research/notes/early/early-1160.md#written-anchors",
+        "research/notes/early/pre1000/southern-lagoon.md:75",
+        "research/notes/early/medieval.md:27"
+      ],
+      "correction": "Keep 1143 as the date reported by Bondesan and Furlanetto, add the cited 1143–1146 reading from Moine, Corrò and Primon, and explain in both languages that the Fusina pin locates Fusina 1 and the southern outflow is described by the source. Identify the drawn ribbon as the schematic corridor.",
+      "status": "resolved"
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "attributes": [
+        "bilingual landmark history sources"
+      ],
+      "finding": "Both c. 1160 feature cards recount the disputed 1100 tower and the editors’ doubts. Their published citations support the basilica, its survey and the roof inference. The card has no citation for the tower account or the editors’ note.",
+      "evidence": [
+        "research/data/early-c1160-sites.json:1260",
+        "src/early-reader.js:563",
+        "research/notes/registers/lido-mainland-edge.md:50",
+        "research/directory/sources/register-lido-mainland-edge.json"
+      ],
+      "correction": "Link the existing register citation to the Lido monk’s Translatio, chapters 44–45, pp. 278–280, including the editors’ note on p. 280. Keep the tower out of the scene.",
+      "status": "resolved"
+    },
+    {
+      "id": "island-nicolo",
+      "attributes": [
+        "people at work",
+        "method note"
+      ],
+      "finding": "The c. 1160 release places 1,391 people. Its two San Nicolò carriers are visible at working water on the lagoon side and come from the existing island-work rule, which is added after reading the edition’s people packet. The method note says the generator places 1,389 and lists only city activities.",
+      "evidence": [
+        "research/notes/early/settlement-1160.md:78",
+        "research/data/island-people.json:840",
+        "scripts/people.mjs:440",
+        "public/city/people/c1160.json"
+      ],
+      "correction": "Record the two inferred San Nicolò deliveries and their source in the method note and give the complete generated count of 1,391.",
+      "status": "resolved"
+    }
+  ],
+  "observations": [
+    "The Lido and mainland edge coverage has two site records and 13 working-water landscape features. Four terrain features covering 158.0 km² change class between low and high water. The levels are −0.90, −0.64 and −0.38 m. There are no event IDs in the area inventory. Dated claims were checked against the packet’s anchors and the source register.",
+    "Both Malamocco pin labels identify the present-day village. Old Metamauco is text only, and the modern village has neither a modeled settlement platform nor houses. The natural barrier and conjectural Malamocco inlet persist. Vianelli’s decree is linked directly at p. 69 in both languages.",
+    "Sant’Ilario remains an edge locator for the abbey’s broad area, with Lorenzoni for the two churches and Bondesan and Furlanetto for the diversion. Corner also appears in its sources. The Fusina card cites Calaon for the uncertain timber structure and Bondesan and Furlanetto for the diversion. The localized credits appear in the published reader.",
+    "The San Servolo church and its 80 m disc carry forward from c. 1120 under Rivoalto coverage. The 7 m model is a generic early church, with position and footprint C and height, roof and fabric D. Corner’s p. 488 reports the February 1109 grant to Abbess Vita and the nuns of Santi Basso e Leone (date C). No households or work figures appear on San Servolo.",
+    "San Clemente’s 1141 hospice (Corner p. 485), San Secondo, San Giacomo in Paludo and Santa Scolastica are held without discs or volumes. The scoped absences also hold for the disputed San Nicolò tower, curved clay roof tiles, settlement geometry at either Malamocco, San Lazzaro, San Giorgio in Alga and the later Fusina works.",
+    "The two San Nicolò carriers use the existing grade-C location and activity inference from the Benedictine landing and short deliveries. Each stands on dry ground at working water. The visual scene hides the figures at high water. The individual trips and loads are illustrative."
+  ],
+  "siteChecks": [
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "grades": "C C C C C C",
+      "evidence": "Position C: the surviving south arcade fits the monastery wall controls, with the held-out west wing agreeing to about 2 m at the published figure’s resolution. Footprint C: excavated south and central apse remains and an inferred north apse give about 21 × 14 m without the atrium. Height C: beam seats of about 9 and 6.77 m and ridge of about 11 m come from the registered survey. Roof C: the stepped section follows the beam seats, and flanged Roman tiles are inferred from Altinum and Torcello, with pitch and apse coverings illustrative. Appearance C: surveyed reused Roman brick extrapolated across the exterior, including inferred colour. Date C: Bernardello and Merlo and Lorenzoni support the 1053–1063 foundation. The distinct outline vertices and mesh origin share the same rendered ground height at each scenario, about 1.71, 1.45 and 1.19 m at 1×. The tower history requires the citation listed under failures."
+    },
+    {
+      "id": "medieval-brenta-north-course",
+      "grades": "C C D N C C",
+      "evidence": "The site geometry is identical to the c. 1200 ribbon and absent at c. 1120. Position and footprint C describe its inferred alignment. Depth is D, roof is N, and the site record’s appearance C is the schematic water surface. Date C follows Bondesan and Furlanetto §13, which cites Cessi, Fersuoch and Bortolami. The wider c1160-brenta-sant-ilario-1 terrain channel is graded C for broad location and date, D for its schematic envelope, depth and appearance, and N for roof. It cites Bondesan and Furlanetto and D’Alpaos. The channel follows the same centerline and has a different outline from the narrower site ribbon."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 159.0.8154.6 through the repository’s Playwright on the local Vite release build",
+    "cameras": [
+      "San Nicolò at 12.38166,45.42793,18.00,45.0,320.0 in 3D and 12.38166,45.42793,18.00,0.0,0.0 in flat",
+      "Malamocco stretch at 12.35100,45.38300,12.55,25.0,0.0 in 3D and 12.35100,45.38300,12.55,0.0,0.0 in flat",
+      "Brenta and mainland edge at 12.28000,45.41600,13.75,13.5,0.0 in 3D and 12.28000,45.41600,13.75,0.0,0.0 in flat"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water"
+    ],
+    "captures": 19,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "failedRequests": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "Nine c. 1160 scene captures cover the three cameras and the three requested settings. Four 3D working-water captures show San Nicolò and the mainland edge at c. 1120 and c. 1200. Six further captures show the place cards in English and Italian.",
+      "San Nicolò sits on dry ground at both water levels, with a grounded shadow and legible stepped roof and apses. Its flat silhouette is clear. The c. 1120 silhouette matches, and c. 1200 adds its schematic precinct. The two delivery workers appear at working water.",
+      "The Malamocco stretch has the schematic inlet and no settlement geometry in any of the three settings. The Brenta corridor is visible in 3D at working and high water and in flat at working water. It is absent at c. 1120 and follows the c. 1200 course.",
+      "The release build succeeded. The preview server was stopped after the captures."
+    ],
+    "round2": {
+      "browser": "Headless Chromium 158.0.8127.108 via Playwright on a local Vite release build",
+      "captures": [
+        "malamocco-en.png",
+        "brenta-mouth-en.png",
+        "san-nicolo-en.png",
+        "malamocco-it.png",
+        "brenta-mouth-it.png",
+        "san-nicolo-it.png"
+      ],
+      "screenshots": "System temporary directory",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "failedRequests": 0,
+      "externalRequests": 0,
+      "findings": [
+        "Captured the Malamocco, Brenta ribbon and San Nicolò church cards in English and Italian. Checked the Fusina story, Sant’Ilario story and Brenta terrain card in both languages.",
+        "The release build succeeded. The Vite preview server was stopped after the captures and terrain-card checks."
+      ]
+    }
+  },
+  "regression": {
+    "stackBase": "9625adade",
+    "result": "Compared 24 tracked data outputs and site packets with origin/main byte for byte, covering lagoon terrain, the Rivoalto archipelago, settlement, and people at c. 700, c. 840, c. 1000, c. 1100 and c. 1120. All matched. All five entries in each of the shared sea-level and period-appearance ledgers matched. The release build and 51 focused tests passed.",
+    "round2": {
+      "stackBase": "9625adade38229eb4600667dbeb5a0c465e03c9a",
+      "result": "All 24 outputs and site or people packets from the first comparison matched origin/main byte for byte for c. 700 through c. 1120, as did the two additional settlement method packets. All five edition rows matched in each of the sea-level and period-appearance ledgers. The appearance records that apply to these five editions also matched. The release build and 97 focused tests passed."
+    }
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1160.md",
+    "research/data/early-1160.json",
+    "research/notes/early/settlement-1160.md",
+    "research/notes/early/early-1120.md#malamocco",
+    "research/notes/early/san-nicolo.md",
+    "research/notes/early/medieval.md",
+    "research/notes/early/pre1000/southern-lagoon.md",
+    "research/notes/registers/lido-mainland-edge.md",
+    "research/notes/registers/islands-minor.md",
+    "research/directory/sources/register-lido-mainland-edge.json",
+    "research/data/early-c1160-sites.json",
+    "research/data/early-medieval.json",
+    "research/data/early-settlement-c1160.geojson",
+    "research/data/early-lagoon/geometry-c1160.json",
+    "research/data/early-lagoon/sea-levels.json",
+    "research/data/early-lagoon/sources.json",
+    "research/data/island-people.json",
+    "public/city/people/c1160.json",
+    "scripts/early-coverage.mjs",
+    "src/early-editions.js",
+    "src/early-reader.js",
+    "src/early-san-nicolo.js",
+    "src/early-relief.js",
+    "public/reviews/district-audits/lido-mainland-edge-c1120-independent.json"
+  ],
+  "failures": [
+    {
+      "id": "medieval-brenta-north-course",
+      "attributes": [
+        "date",
+        "bilingual reader sources",
+        "branch identification"
+      ],
+      "finding": "The Brenta terrain card and Sant’Ilario story now distinguish the two dates in both languages. The area overview still gives 1143 alone.",
+      "evidence": [
+        "src/early-editions.js:387",
+        "src/early-editions.js:486",
+        "src/early-landscape.js:372",
+        "src/early-landscape-sources.js:38",
+        "research/directory/sources/pre1000-southern-lagoon.json:3"
+      ],
+      "correction": "Add Moine, Corrò and Primon’s 1143–1146 written attestation to the c. 1160 area overview in English and Italian.",
+      "status": "resolved"
+    }
+  ],
+  "rechecks": [
+    {
+      "id": "early-malamocco",
+      "status": "resolved",
+      "finding": "Both rendered cards date the cathedral’s submergence and the decree authorizing the transfer of the see and relics to April 1110. The Vianelli link targets the scan of p. 69 cited for the decree. The earlier claim dating the loss of the entire town is gone.",
+      "evidence": [
+        "src/early-editions.js:348",
+        "research/notes/early/early-1120.md#malamocco"
+      ]
+    },
+    {
+      "id": "medieval-brenta-north-course",
+      "status": "resolved",
+      "finding": "Both ribbon and Fusina cards distinguish the 1143 date from the 1143–1146 document and identify the Fusina 1 pin separately from the southern outflow. The method note identifies the c. 1200 ribbon as schematic. The live terrain card and Sant’Ilario place story still give 1143 alone in both languages, without Moine, Corrò and Primon. The c. 1160 area overview also repeats 1143 alone. The repository’s source reading was available; a direct request for the university PDF returned HTTP 403.",
+      "evidence": [
+        "research/data/early-c1160-sites.json:1415",
+        "research/notes/early/settlement-1160.md:21",
+        "src/early-editions.js:364",
+        "src/early-editions.js:387",
+        "src/early-editions.js:486",
+        "src/early-landscape.js:372",
+        "research/notes/early/pre1000/southern-lagoon.md:75"
+      ],
+      "correction": "Add the same distinction between the 1143 date and the 1143–1146 written attestation to the terrain card and Sant’Ilario place story in both languages, with the Moine, Corrò and Primon citation. Align the area summary with that account.",
+      "confirmation": {
+        "en": "At a72d4524d the c. 1160 terrain overview, edge sites summary and Brenta-related card bodies all give 1143–1146 in English and Italian.",
+        "it": "Alla revisione a72d4524d la panoramica del terreno, la sintesi dei siti del Lido e della gronda e i testi delle schede sul Brenta per il 1160 circa riportano tutti il 1143–1146 in italiano e in inglese."
+      }
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "status": "resolved",
+      "finding": "Both rendered feature cards link the Lido monk’s Translatio, chapters 44–45, pp. 278–280, with note a on p. 280. The citation matches the passage and editorial note transcribed in the register. The c. 1160 site feature list adds no tower.",
+      "evidence": [
+        "research/data/early-c1160-sites.json:1337",
+        "research/notes/registers/lido-mainland-edge.md:50"
+      ]
+    },
+    {
+      "id": "island-nicolo",
+      "status": "resolved",
+      "finding": "The generated file has 1,374 people and two island-nicolo carriers. The documented breakdown matches all five generated counts. Compared with round 1 the bake has 16 fewer gardeners and one fewer herder. The method note traces the inferred lagoon-side deliveries to the island rule and Bernardello and Merlo’s study of the monastery boat channel.",
+      "evidence": [
+        "research/notes/early/settlement-1160.md:80",
+        "research/data/island-people.json:840",
+        "scripts/people.mjs:440",
+        "public/city/people/c1160.json"
+      ]
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review of the c. 1160 edition (GPT Sol)",
+    "date": "2026-12-13",
+    "note": {
+      "en": "Round 2 checked the four original findings at a089cd1fc. The Malamocco story confines the April 1110 decree to the cathedral and the transfer of the see and relics. The San Nicolò card cites the disputed tower account, and the method note documents both carriers among 1,374 people. The Brenta ribbon and Fusina story now distinguish Bondesan and Furlanetto’s 1143 date from Moine, Corrò and Primon’s 1143–1146 document and separate the Fusina 1 pin from the southern outflow. The Brenta terrain card and Sant’Ilario story now distinguish the two dates in both languages. At a72d4524d the terrain overview and edge sites summary give 1143–1146 in both languages.",
+      "it": "Il secondo controllo ha ripreso i quattro rilievi originali alla revisione a089cd1fc. La scheda di Malamocco riferisce il decreto dell’aprile 1110 alla cattedrale e al trasferimento della sede e delle reliquie. La scheda di San Nicolò cita il racconto della torre controversa e la nota di metodo documenta i due addetti alle consegne tra le 1.374 figure. La scheda della fascia del Brenta e quella di Fusina distinguono ora il 1143 di Bondesan e Furlanetto dal documento del 1143–1146 di Moine, Corrò e Primon e separano il segnaposto di Fusina 1 dalla foce meridionale. La scheda del terreno del Brenta e quella di Sant’Ilario distinguono ora le due date in entrambe le lingue. Alla revisione a72d4524d la panoramica del terreno e la sintesi dei siti del Lido e della gronda riportano il 1143–1146 in entrambe le lingue."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1160-independent.json"
+  },
+  "roundOneNote": {
+    "en": "San Nicolò’s six grade-C attributes and its dry shore carry forward. The Brenta follows the c. 1200 ribbon, and both Malamocco settlements remain free of buildings. The bilingual reader needs a more precise account of the Metamauco decree, the Brenta chronology and the source for the disputed San Nicolò tower. The method note undercounts the figures and omits the two San Nicolò carriers.",
+    "it": "A San Nicolò si mantengono i sei attributi di grado C e la riva emersa. Il Brenta segue la fascia del 1200 circa e i due abitati di Malamocco restano privi di edifici. Nelle schede bilingui occorre precisare il contenuto del decreto su Metamauco, la cronologia del Brenta e la fonte della controversa torre di San Nicolò. La nota di metodo sottostima il numero delle figure e omette i due addetti alle consegne di San Nicolò."
+  }
+}

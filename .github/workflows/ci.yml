@@ -82,12 +82,13 @@ jobs:
           base: main
           filters: .github/filters.yml
 
-  # The tests in two halves side by side, each on its own runner. Lint,
-  # typecheck and build go with the second half, which has the lighter tests,
-  # so neither runner waits long for the other and the billed minutes stay
-  # about the same. The first half took 7 min 40 s on its first run, and the
-  # same tests have taken up to 1.6 times as long on a slower runner, so the
-  # limit stays at 15 min.
+  # The tests in three parts side by side, each on its own runner. Lint,
+  # typecheck and build go with the second part, which has the lightest tests,
+  # so no runner waits long for the others. The first half took 7 min 40 s on
+  # its first run, and the same tests have taken up to 1.6 times as long on a
+  # slower runner, so the limit stays at 15 min. With c. 1160's tests the
+  # second of two halves ran past it; in three parts the longest takes about
+  # what the slower half took before.
   app:
     needs: changes
     if: needs.changes.outputs.app == 'true'
@@ -97,7 +98,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -111,9 +112,9 @@ jobs:
         run: npm run lint
       - if: matrix.shard == 2
         run: npm run typecheck
-      # npm test, one half of the files. Node ignores --test-shard after the
+      # npm test, one third of the files. Node ignores --test-shard after the
       # file list, so npm test -- cannot pass it.
-      - run: node --test --test-concurrency=4 --test-shard="$SHARD/2" test/*.test.js
+      - run: node --test --test-concurrency=4 --test-shard="$SHARD/3" test/*.test.js
         env:
           SHARD: ${{ matrix.shard }}
       - if: matrix.shard == 2

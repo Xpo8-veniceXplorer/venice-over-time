@@ -256,6 +256,11 @@ export function earlyDucalLandmarks(eraId, reading = defaultChurchReading) {
     { id: 'ducal-basilica', coordinate: ducalAnchor, bearing, build: overview => contariniRoof(false, overview) },
     { id: 'ducal-basilica-west', coordinate: ducalAnchor, bearing, build: overview => westFront(false, overview) },
   ]
+  // c. 1160 keeps the church and narthex of c. 1120; the campanile's finished shaft is an extrusion, without its head.
+  if (eraId === 'c1160') return [
+    { id: 'ducal-basilica', coordinate: ducalAnchor, bearing, build: overview => contariniRoof(false, overview) },
+    { id: 'ducal-basilica-west', coordinate: ducalAnchor, bearing, build: overview => westFront(false, overview) },
+  ]
   if (eraId !== 'c1200' && eraId !== 'c1346') return []
   const raised = eraId === 'c1346'
   return [

@@ -13,6 +13,7 @@ const waterSources = {
   c1000: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1100: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1120: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
+  c1160: ['datum', 'index2016', 'central2017', 'north2017', 'north1983'],
   c1200: ['datum', 'index2016', 'central1999', 'north1983'],
   c1346: ['datum', 'index2016', 'central1999', 'north1983', 'stairs'],
   '1500': ['datum', 'stairs'],
@@ -212,15 +213,15 @@ const groundNotes = {
 }
 
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
-// The editions on the natural Rivoalto archipelago: those before 900, c. 1000, c. 1100 and c. 1120
+// The editions on the natural Rivoalto archipelago: those before 900, c. 1000, c. 1100, c. 1120 and c. 1160
 // (research/data/early-lagoon/build.py).
-const after1000 = new Set(['c1000', 'c1100', 'c1120'])
+const after1000 = new Set(['c1000', 'c1100', 'c1120', 'c1160'])
 const natural = new Set([...before900, ...after1000])
 // c. 1000, c. 1100 and c. 1120 stand on the c. 840 terrain: their cells take the reviewed grades, notes and sources of the
 // c. 840 cell of the same zone, unless terrain1000Notes, terrain1100Notes, terrain1120Notes and terrain1000Grades below
 // give their own.
 const reviewedId = (/** @type {string} */ eraId, /** @type {string} */ id) =>
-  after1000.has(eraId) ? id.replace(/^c1[01][02]0-/, 'c840-') : id
+  after1000.has(eraId) ? id.replace(/^c1(?:[01][02]|16)0-/, 'c840-') : id
 
 // Before 900 the channels and salt marshes of the 2002 survey (research/data/early-lagoon/bathymetry.py).
 const bathymetryGrades = {
@@ -358,6 +359,29 @@ const terrain1120Notes = {
     it: 'Un complesso di saline di circa 12 ha: acqua chiusa da argini. Hocquet registra una salina costruita nel 1106 tra il rio dell’Arsenal e il rio di Castello e attiva al più tardi fino al 1181; il rio di Castello è inteso come il canale di San Pietro. È disegnata sulle velme tra il canale di Olivolo, il futuro rio dell’Arsenal, e quel canale, lontano da San Pietro di Castello, con la misura del complesso di Luprio, le cui saline erano scomparse poco dopo il 1107. Le saline che Hocquet registra a Castello prima del 1046 sono una scheda distinta senza luogo noto, perciò non sono disegnate. Il perimetro indica un’estensione approssimativa dei bacini, disegnata con un argine tutto intorno. Il luogo tra i due rii è documentato (C, tramite Hocquet); perimetro e superficie sono schematici (D).',
   },
 }
+// What c. 1160 changes in the c. 1120 ground. Its other cells keep their c. 1120, c. 1100 or c. 1000 notes.
+const terrain1160Notes = {
+  'rivoalto-made-ground': {
+    en: 'Made ground of c. 1160, about 63 ha: the made ground of c. 1120, and the ground within 80 m of each church first eligible at c. 1160, which the deeds and chronicles of 1120–1160 place there. Their discs fill the marsh and, inside the later town, the tidal flats, as the discs of c. 1120 do, clear of the lakes, the canal, the salt pans of 1106 and the zones without houses. The fill is dated by the churches (C); its outlines, area and height are schematic (D).',
+    it: 'Terreni di riporto del 1160 circa, circa 63 ha: i terreni di riporto del 1120 circa, e il terreno entro 80 m da ogni chiesa ammessa per la prima volta intorno al 1160, che gli atti e le cronache del 1120–1160 vi collocano. I loro dischi colmano la barena e, entro la città più tarda, le velme, come i dischi del 1120 circa, lontano dai laghi, dal canale, dalle saline del 1106 e dalle zone senza case. L’interramento è datato dalle chiese (C); perimetri, superficie e quota sono schematici (D).',
+  },
+  'rivoalto-channel': {
+    en: 'The Grand Canal at c. 1160 is drawn as at c. 1000: the course of c. 840 between banks advanced by fill, about 58–84 m wide north of Rialto and 116–122 m to the south. No source dates a change to its banks between 1000 and 1160, and no bridge crosses it before 1173 or about 1180. Its course, widths and depth are schematic (D).',
+    it: 'Intorno al 1160 il Canal Grande è disegnato come intorno al 1000: il corso dell’840 circa tra rive avanzate con interramenti, largo circa 58–84 m a nord di Rialto e 116–122 m più a sud. Nessuna fonte data un cambiamento delle sue rive tra il 1000 e il 1160, e nessun ponte lo attraversa prima del 1173 o del 1180 circa. Corso, larghezze e profondità sono schematici (D).',
+  },
+  'brenta-sant-ilario': {
+    en: 'Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta, with a second branch south of Fusina: Bondesan and Furlanetto (§13) date the cut to 1143, and Moine, Corrò and Primon (§9.2) give its first written mention as a document of 1143–1146 (date C). The inflow follows the course the c. 1200 edition draws; the branch south of Fusina is not drawn. Its reach, width and banks are schematic (D).',
+    it: 'Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario, con un secondo ramo a sud di Fusina: Bondesan e Furlanetto (§13) datano il taglio al 1143, e Moine, Corrò e Primon (§9.2) ne danno la prima menzione scritta in un documento del 1143–1146 (data C). L’immissione segue il corso che disegna l’edizione del 1200 circa; il ramo a sud di Fusina non è disegnato. Tracciato, larghezza e sponde sono schematici (D).',
+  },
+  'san-marco-campanile-ground': {
+    en: 'The small square in front of San Marco, round the campanile raised to its full height in 1148–1156. Lorenzoni has it close “all’incirca subito ad occidente del campanile”, and di Lenardo et al. (§3.1) have the Rio Batario cross it about 60 m from the basilica, so the model draws about 0.38 ha from the church front to the bank of the rio, round the tower’s base of 912, 12 m square (Procuratoria) (position and footprint C). It lies level with the ducal ground, at 0.9 m in the model: the basilica of 1094 and the tower’s foundations of 912 stand on that ground, and the square between them is taken at their level (height C). It is trodden earth: no source dates paving in the square before Ziani’s works of 1172–1178 (appearance C). Its exact banks and level are unknown.',
+    it: 'La piccola piazza davanti a San Marco, attorno al campanile portato alla piena altezza nel 1148–1156. Per Lorenzoni essa “si chiudeva all’incirca subito ad occidente del campanile”, e per di Lenardo et al. (§3.1) il rio Batario la attraversava a circa 60 m dalla basilica, perciò il modello disegna circa 0,38 ha dalla fronte della chiesa alla riva del rio, attorno al basamento della torre del 912, di 12 m di lato (Procuratoria) (posizione e impronta C). Sta alla quota del terreno ducale, 0,9 m nel modello: la basilica del 1094 e le fondazioni della torre del 912 poggiano su quel terreno, e la piazza fra di esse è presa alla loro quota (altezza C). È terra battuta: nessuna fonte data una pavimentazione della piazza prima dei lavori di Ziani del 1172–1178 (aspetto C). Rive e quota esatte restano ignote.',
+  },
+}
+// What c. 1160 grades and cites of its own: the square round the campanile, from the records its note gives, and the
+// written date of the Brenta's cut.
+const terrain1160Grades = { 'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' } }
+const terrain1160Sources = { 'san-marco-campanile-ground': ['san-marco-phases'], 'brenta-sant-ilario': ['moineBrenta'] }
 const terrain1000Grades = {
   'rivoalto-lakes': { position: 'D', date: 'D' },
   'rivoalto-salt-pans': { position: 'D' },
@@ -511,11 +535,12 @@ export function earlyLandscape(eraId, water = 'working') {
       const channelLabel = rivoalto && rivoaltoEarlyChannelLabels[properties.zone]
       const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
-      const northScenario = ['c700', 'c840', 'c1000', 'c1100', 'c1120'].includes(eraId) && northScenarioZones.has(properties.zone)
+      const northScenario = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160'].includes(eraId) && northScenarioZones.has(properties.zone)
       const reviewed = reviewedId(eraId, properties.id)
       const own1000 = eraId === 'c1000' ? terrain1000Notes[properties.zone]
         : eraId === 'c1100' ? terrain1100Notes[properties.zone] ?? terrain1000Notes[properties.zone]
-        : eraId === 'c1120' ? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
+        : eraId === 'c1120' ? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone]
+        : eraId === 'c1160' ? terrain1160Notes[properties.zone] ?? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
       const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
       const giudeccaNote = giudeccaTerrain[properties.zone]
       // On the natural archipelago the 2002 survey and the archipelago explain their own cells; a row's general note follows.
@@ -547,6 +572,7 @@ export function earlyLandscape(eraId, water = 'working') {
             : natural.has(eraId) && properties.zone === 'olivolo' ? [...properties.sourceIds, 'island-map']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
             : groundSources[reviewed] ? [...properties.sourceIds, ...groundSources[reviewed]]
+            : eraId === 'c1160' && terrain1160Sources[properties.zone] ? [...properties.sourceIds, ...terrain1160Sources[properties.zone]]
             : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
@@ -570,6 +596,7 @@ export function earlyLandscape(eraId, water = 'working') {
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
             ...(natural.has(eraId) ? bathymetryGrades[properties.zone] : {}),
             ...(after1000.has(eraId) ? terrain1000Grades[properties.zone] : {}),
+            ...(eraId === 'c1160' ? terrain1160Grades[properties.zone] : {}),
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),

@@ -1,0 +1,1255 @@
+{
+  "id": "early-settlement-1160",
+  "title": {
+    "en": "Settlement packet, c. 1160",
+    "it": "Pacchetto degli insediamenti, 1160 circa"
+  },
+  "status": "research",
+  "method": "research/notes/early/settlement-1160.md",
+  "extends": "research/data/early-settlement-1120.json",
+  "inherits": "c1120",
+  "note": {
+    "en": "The c. 1160 entries of the settlement packet, in a file of their own so that the packet and the c. 1100 and c. 1120 files, which the earlier outputs hash, stay as they were. scripts/early-settlement.mjs reads them for c. 1160 only, after the c. 1120 file: c. 1160 takes every c. 1120 parameter, nucleus entry and water-and-yards entry it does not give itself (inherits), and adds the parameters below and the hamlets of the ten churches new at c. 1160, each counted from the free ground of its disc.",
+    "it": "Le voci del 1160 circa del pacchetto degli insediamenti, in un file a sé perché il pacchetto e i file del 1100 e del 1120 circa, di cui gli esiti precedenti registrano l’impronta, restino com’erano. scripts/early-settlement.mjs le legge solo per il 1160 circa, dopo il file del 1120 circa: il 1160 circa prende ogni parametro, voce di nucleo e voce su acque e cortili del 1120 circa che non dà da sé (inherits), e aggiunge i parametri qui sotto e gli abitati delle dieci chiese nuove intorno al 1160, ciascuno contato dal terreno libero del suo disco."
+  },
+  "sources": {
+    "early-1160": {
+      "title": "c. 1160 · The Morosini campanile",
+      "url": "research/notes/early/early-1160.md",
+      "access": "Repository note. The parishes and church discs of c. 1160, the new hamlets and the house shares."
+    },
+    "lagoon-c1160": {
+      "title": "Rivoalto archipelago at c. 1160",
+      "url": "research/data/early-lagoon/rivoalto-archipelago-c1160.json"
+    },
+    "osm-overpass": {
+      "title": "OpenStreetMap, read through the Overpass API",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Street and church ways that place the churches new at c. 1160, as research/data/early-1160.json gives them."
+    }
+  },
+  "sharedParameters": {},
+  "parameters": {
+    "c1160": {
+      "method": "research/notes/early/settlement-1160.md",
+      "title": {
+        "en": "Settlement at Rivoalto and in the lagoon, c. 1160",
+        "it": "Insediamenti a Rivoalto e in laguna, 1160 circa"
+      },
+      "terrain": "research/data/early-lagoon/geometry-c1160.json",
+      "archipelagoHouseholds": {
+        "fromNuclei": true,
+        "grade": "D",
+        "reason": {
+          "en": "No population is known for c. 1160. The working value is the sum of the Rialto nuclei: every nucleus and hamlet of c. 1120 with its households, and the hamlets of the churches new at c. 1160 at 14 households per ha on the land of their discs that no c. 1120 disc covers; the range is the sum of their ranges. It follows from the ground, not from a record.",
+          "it": "Non si conosce alcuna popolazione per il 1160 circa. Il valore di lavoro è la somma dei nuclei di Rialto: ogni nucleo e abitato del 1120 circa con i suoi nuclei familiari, e gli abitati delle chiese nuove intorno al 1160 a 14 nuclei per ha sul terreno dei loro dischi che nessun disco del 1120 circa copre; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
+        },
+        "sourceIds": [
+          "early-1160",
+          "early-1120"
+        ]
+      },
+      "masonry": {
+        "sharePct": {
+          "value": 7,
+          "range": [
+            5,
+            10
+          ]
+        },
+        "walls": [
+          "reused-roman-brick",
+          "altinella-brick"
+        ],
+        "footprintM": [
+          8,
+          15
+        ],
+        "storeys": 2,
+        "drawnEavesM": 5.5,
+        "grade": {
+          "direction": "C",
+          "share": "D",
+          "material": "C"
+        },
+        "reason": {
+          "en": "7% of the households (5–10%, the c. 1160 packet, up from 3–8%) have a masonry house: the fires of 1106–1149 pushed building towards altinella brick (Dorigo), and stone houses are recorded at San Zulian in 1115 and Santa Ternita in 1130. They are drawn as Dorigo’s domus maiores at 8 × 15 m, two storeys with eaves at 5.5 m, with walls of reused Roman brick and of altinella brick in turn and a roof of shingle, as the walled house at San Marco of 1161 was covered with shingles. Each stands in the first row on the bank, with the timber buildings of its plot behind it, as the deed of July 1115 at San Zulian describes (placement C). Murano is the exception: its houses stand in inland rows, none in a first row on the bank, so its masonry houses stand among them in those rows, as at c. 1100 and c. 1120. The share is a working value between the 80 surnames of the loan of 1164 and Dorigo’s 200 great houses of about 1200 (direction C, value D).",
+          "it": "Il 7% dei nuclei familiari (5–10%, il pacchetto del 1160 circa, in aumento dal 3–8%) ha una casa in muratura: gli incendi del 1106–1149 spinsero l’edilizia verso l’altinella (Dorigo), e case di pietra sono attestate a San Zulian nel 1115 e a Santa Ternita nel 1130. Sono disegnate come le domus maiores di Dorigo di 8 × 15 m, a due piani con gronda a 5,5 m, con muri alternati di laterizi romani di reimpiego e di altinella e un tetto di scandole, come la casa murata a San Marco del 1161 coperta di scandole. Ognuna sorge nella prima fila sulla riva, con gli edifici lignei del suo lotto dietro, come descrive l’atto del luglio 1115 a San Zulian (collocazione C). Fa eccezione Murano: le sue case sorgono in file interne, nessuna in una prima fila sulla riva, perciò le sue case in muratura sorgono tra esse in quelle file, come nel 1100 e nel 1120 circa. La quota è un valore di lavoro fra gli 80 cognomi del prestito del 1164 e le 200 grandi case che Dorigo stima intorno al 1200 (tendenza C, valore D)."
+        },
+        "sourceIds": [
+          "early-1160",
+          "dorigo-1995"
+        ],
+        "atBank": true
+      },
+      "neverZones": [
+        {
+          "id": "priuli-manfrin",
+          "label": {
+            "en": "The Cannaregio canal bank at Palazzo Priuli Manfrin",
+            "it": "La riva del canale di Cannaregio a Palazzo Priuli Manfrin"
+          },
+          "polygon": [
+            [
+              12.325469,
+              45.4439
+            ],
+            [
+              12.3254624,
+              45.4439704
+            ],
+            [
+              12.3254428,
+              45.4440397
+            ],
+            [
+              12.3254105,
+              45.4441065
+            ],
+            [
+              12.325366,
+              45.4441698
+            ],
+            [
+              12.3253101,
+              45.4442285
+            ],
+            [
+              12.3252438,
+              45.4442815
+            ],
+            [
+              12.3251681,
+              45.4443281
+            ],
+            [
+              12.3250845,
+              45.4443673
+            ],
+            [
+              12.3249943,
+              45.4443985
+            ],
+            [
+              12.324899,
+              45.4444212
+            ],
+            [
+              12.3248004,
+              45.444435
+            ],
+            [
+              12.3247,
+              45.4444396
+            ],
+            [
+              12.3245996,
+              45.444435
+            ],
+            [
+              12.324501,
+              45.4444212
+            ],
+            [
+              12.3244057,
+              45.4443985
+            ],
+            [
+              12.3243155,
+              45.4443673
+            ],
+            [
+              12.3242319,
+              45.4443281
+            ],
+            [
+              12.3241562,
+              45.4442815
+            ],
+            [
+              12.3240899,
+              45.4442285
+            ],
+            [
+              12.324034,
+              45.4441698
+            ],
+            [
+              12.3239895,
+              45.4441065
+            ],
+            [
+              12.3239572,
+              45.4440397
+            ],
+            [
+              12.3239376,
+              45.4439704
+            ],
+            [
+              12.323931,
+              45.4439
+            ],
+            [
+              12.3239376,
+              45.4438296
+            ],
+            [
+              12.3239572,
+              45.4437603
+            ],
+            [
+              12.3239895,
+              45.4436935
+            ],
+            [
+              12.324034,
+              45.4436302
+            ],
+            [
+              12.3240899,
+              45.4435715
+            ],
+            [
+              12.3241562,
+              45.4435185
+            ],
+            [
+              12.3242319,
+              45.4434719
+            ],
+            [
+              12.3243155,
+              45.4434327
+            ],
+            [
+              12.3244057,
+              45.4434015
+            ],
+            [
+              12.324501,
+              45.4433788
+            ],
+            [
+              12.3245996,
+              45.443365
+            ],
+            [
+              12.3247,
+              45.4433604
+            ],
+            [
+              12.3248004,
+              45.443365
+            ],
+            [
+              12.324899,
+              45.4433788
+            ],
+            [
+              12.3249943,
+              45.4434015
+            ],
+            [
+              12.3250845,
+              45.4434327
+            ],
+            [
+              12.3251681,
+              45.4434719
+            ],
+            [
+              12.3252438,
+              45.4435185
+            ],
+            [
+              12.3253101,
+              45.4435715
+            ],
+            [
+              12.325366,
+              45.4436302
+            ],
+            [
+              12.3254105,
+              45.4436935
+            ],
+            [
+              12.3254428,
+              45.4437603
+            ],
+            [
+              12.3254624,
+              45.4438296
+            ],
+            [
+              12.325469,
+              45.4439
+            ]
+          ],
+          "grade": {
+            "presence": "A",
+            "outline": "D"
+          },
+          "reason": {
+            "en": "The excavated plot is pens and gardens at c. 1000, not houses: a reed surface of 893–1155 and a stake pen of 892–1152. The c. 1000 terrain draws a small bank there, which holds the gardens and pen of the bank yards and no house.",
+            "it": "Il lotto scavato è fatto di recinti e orti intorno al 1000, non di case: un piano di canne dell’893–1155 e un recinto di pali dell’892–1152. Il terreno del 1000 circa vi disegna una piccola riva, che accoglie gli orti e il recinto dei lotti senza case e nessuna casa."
+          },
+          "sourceIds": [
+            "pre1000-rialto-archaeology",
+            "rossi-2023"
+          ]
+        },
+        {
+          "id": "rialto-forum",
+          "label": {
+            "en": "The forum of 942–959",
+            "it": "Il foro del 942–959"
+          },
+          "polygon": [
+            [
+              12.337438,
+              45.4387952
+            ],
+            [
+              12.337438,
+              45.4392448
+            ],
+            [
+              12.3369254,
+              45.4392448
+            ],
+            [
+              12.3369254,
+              45.4387952
+            ],
+            [
+              12.337438,
+              45.4387952
+            ]
+          ],
+          "grade": {
+            "presence": "B",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "dorigo-1995",
+            "john-deacon"
+          ],
+          "reason": {
+            "en": "The forum stays open ground: no conjectural house stands on the 40 × 50 m drawn for it at c. 1000. Its extent is unknown, so at c. 1100 it is a locator and this zone, not a drawn ground, keeps the houses off (outline D).",
+            "it": "Il foro resta terreno aperto: nessuna casa congetturale sorge sui 40 × 50 m disegnati per esso intorno al 1000. La sua estensione è ignota, perciò intorno al 1100 è un indicatore e questa zona, non un terreno disegnato, tiene lontane le case (perimetro D)."
+          }
+        },
+        {
+          "id": "san-silvestro-vineyard",
+          "label": {
+            "en": "The San Silvestro vineyard",
+            "it": "La vigna di San Silvestro"
+          },
+          "polygon": [
+            [
+              12.3338354,
+              45.4379056
+            ],
+            [
+              12.334419,
+              45.4380914
+            ],
+            [
+              12.3346308,
+              45.4377638
+            ],
+            [
+              12.3340472,
+              45.437578
+            ],
+            [
+              12.3338354,
+              45.4379056
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "agazzi-2023",
+            "early-1000-1100"
+          ],
+          "reason": {
+            "en": "The vineyard, parcelled but unbuilt in 1098, stays open: no conjectural house stands on the 50 × 40 m nearest the church. Its place and size are unknown, so it is a locator and this zone keeps the houses off (outline D).",
+            "it": "La vigna, lottizzata ma non edificata nel 1098, resta aperta: nessuna casa congetturale sorge sui 50 × 40 m più vicini alla chiesa. Posizione e misura sono ignote, perciò è un indicatore e questa zona tiene lontane le case (perimetro D)."
+          }
+        },
+        {
+          "id": "san-giovanni-grisostomo-gap",
+          "label": {
+            "en": "Open ground east of the Rialto forum",
+            "it": "Terreno aperto a est del foro di Rialto"
+          },
+          "polygon": [
+            [
+              12.337438,
+              45.43835
+            ],
+            [
+              12.337438,
+              45.4401
+            ],
+            [
+              12.33768,
+              45.4401
+            ],
+            [
+              12.33768,
+              45.43835
+            ],
+            [
+              12.337438,
+              45.43835
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "early-1160",
+            "dorigo-1995"
+          ],
+          "reason": {
+            "en": "No continuous strip joins Rialto to San Marco: the Merceria became continuous only in the 13th century (Dorigo), so no chain of buildings each within 25 m of the next may join the civitas to Rialto (early-1160.md, Open ground). Where the houses of c. 1160 would close the gap, this zone keeps them off; its place follows the gap the houses of c. 1120 leave, and its outline is the model’s, not a record’s (outline D).",
+            "it": "Nessuna fascia continua unisce Rialto a San Marco: la Merceria divenne continua solo nel XIII secolo (Dorigo), quindi nessuna catena di edifici, ciascuno entro 25 m dal successivo, può unire la civitas a Rialto (early-1160.md, Terreno aperto). Dove le case del 1160 circa chiuderebbero il varco, questa zona le tiene lontane; la sua posizione segue il varco lasciato dalle case del 1120 circa, e il suo perimetro è del modello, non di una fonte (perimetro D)."
+          }
+        },
+        {
+          "id": "san-lio-gap",
+          "label": {
+            "en": "Open ground at San Lio",
+            "it": "Terreno aperto a San Lio"
+          },
+          "polygon": [
+            [
+              12.33852,
+              45.43735
+            ],
+            [
+              12.33852,
+              45.43752
+            ],
+            [
+              12.3389,
+              45.43752
+            ],
+            [
+              12.3389,
+              45.43735
+            ],
+            [
+              12.33852,
+              45.43735
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "early-1160",
+            "dorigo-1995"
+          ],
+          "reason": {
+            "en": "No continuous strip joins Rialto to San Marco: the Merceria became continuous only in the 13th century (Dorigo), so no chain of buildings each within 25 m of the next may join the civitas to Rialto (early-1160.md, Open ground). Where the houses of c. 1160 would close the gap, this zone keeps them off; its place follows the gap the houses of c. 1120 leave, and its outline is the model’s, not a record’s (outline D).",
+            "it": "Nessuna fascia continua unisce Rialto a San Marco: la Merceria divenne continua solo nel XIII secolo (Dorigo), quindi nessuna catena di edifici, ciascuno entro 25 m dal successivo, può unire la civitas a Rialto (early-1160.md, Terreno aperto). Dove le case del 1160 circa chiuderebbero il varco, questa zona le tiene lontane; la sua posizione segue il varco lasciato dalle case del 1120 circa, e il suo perimetro è del modello, non di una fonte (perimetro D)."
+          }
+        }
+      ],
+      "firmGround": {
+        "grade": "D",
+        "reason": {
+          "en": "The terrain of c. 1160 leaves slivers of marsh and flat, a few centimetres to a metre wide, between land cells, which the test at points a metre apart can miss. Every house and shed of c. 1160 also keeps its footprint off any cell edge with marsh or flat 2 cm to one side, so each stands wholly on firm ground at the working level.",
+          "it": "Il terreno del 1160 circa lascia sottili strisce di barena e di velma, larghe da pochi centimetri a un metro, fra le celle di terra, che la verifica in punti distanti un metro può non cogliere. Ogni casa e tettoia del 1160 circa tiene inoltre la sua impronta lontana da ogni bordo di cella con barena o velma a 2 cm da un lato, così che ciascuna sorga interamente su terreno solido al livello medio."
+        }
+      },
+      "olderDiscs": {
+        "file": "research/data/early-lagoon/rivoalto-archipelago-c1160.json",
+        "reason": {
+          "en": "A hamlet new at c. 1160 takes the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, as the packet founds a new hamlet where a new disc meets no c. 1120 disc, and an extension disc adds the land beyond the disc it extends. Only those discs are left out: the ground the older nuclei hold beyond them, out to their extent, is not, so a new hamlet’s houses may stand inside an older nucleus’s extent, as all of San Daniele’s stand inside Olivolo’s.",
+          "it": "Un abitato nuovo intorno al 1160 prende il terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, come il pacchetto fonda un nuovo abitato dove un nuovo disco non incontra alcun disco del 1120 circa, e un disco di estensione aggiunge il terreno oltre il disco che estende. Sono esclusi solo quei dischi: il terreno che i nuclei più antichi occupano oltre di essi, fino alla loro estensione, non lo è, perciò le case di un abitato nuovo possono sorgere entro l’estensione di un nucleo più antico, come tutte quelle di San Daniele sorgono entro quella di Olivolo."
+        }
+      }
+    }
+  },
+  "nuclei": {
+    "san-maurizio": {
+      "c1160": {
+        "state": "present",
+        "text": {
+          "en": "Houses round San Maurizio, whose church burned with the houses beside it in 1106.",
+          "it": "Case attorno a San Maurizio, la cui chiesa bruciò con le case vicine nel 1106."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 1,
+          "range": [
+            1,
+            2
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The model assigns 14 households per hectare to 0.08 ha of available ground within 80 m of the church. This gives one household, with a range of 1–2 at 8–20 per hectare. At c. 1160 it keeps that one household, as every hamlet of c. 1120 keeps its own. The nuclei placed before it lay out afresh, so its house stands further from the church and the drawn extent is 0.25 ha: 4 households per ha, below the packet’s 8–20.",
+            "it": "Il modello assegna 14 nuclei familiari per ettaro agli 0,08 ha disponibili entro 80 m dalla chiesa. Ne risulta un nucleo, con un intervallo di 1–2 alla densità di 8–20 per ettaro. Intorno al 1160 conserva quel nucleo, come ogni abitato del 1120 circa conserva i propri. I nuclei collocati prima di esso si dispongono di nuovo, perciò la sua casa sorge più lontano dalla chiesa e l’estensione disegnata è di 0,25 ha: 4 nuclei per ha, sotto gli 8–20 del pacchetto."
+          },
+          "sourceIds": [
+            "early-1120",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 0.08,
+          "range": [
+            0.06,
+            8
+          ],
+          "grade": "D"
+        },
+        "yields": {
+          "discM": 80
+        }
+      }
+    }
+  },
+  "newNuclei": [
+    {
+      "id": "san-daniele",
+      "name": {
+        "en": "San Daniele",
+        "it": "San Daniele"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Daniele, a hamlet new at c. 1160.",
+            "it": "Case attorno a San Daniele, un abitato nuovo intorno al 1160."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1160, at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1160, alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.35729,
+        45.43489
+      ],
+      "coordinateMethod": "Ramo San Daniel, OpenStreetMap way 219330218, read through the Overpass API; the street keeps the name of the demolished church, ±100 m. No 1808 church parcel identified.",
+      "coordinateSourceId": "osm-overpass",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1138,
+        "latest": 1138,
+        "text": {
+          "en": "“Ecclesiam sancti Danielis positam in castello”, given to the Cistercians in June 1138 (CDV nr. 881, read through Dorigo, n. 72).",
+          "it": "“Ecclesiam sancti Danielis positam in castello”, data ai cistercensi nel giugno 1138 (CDV nr. 881, letto tramite Dorigo, n. 72)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "osm-overpass"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Daniele church site",
+            "it": "il sito della chiesa di San Daniele"
+          },
+          "coordinate": [
+            12.35729,
+            45.43489
+          ],
+          "sourceId": "osm-overpass"
+        }
+      ]
+    },
+    {
+      "id": "santa-maria-della-carita",
+      "name": {
+        "en": "Santa Maria della Carità",
+        "it": "Santa Maria della Carità"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Santa Maria della Carità, a hamlet new at c. 1160.",
+            "it": "Case attorno a Santa Maria della Carità, un abitato nuovo intorno al 1160."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1160, at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1160, alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.32809,
+        45.43137
+      ],
+      "coordinateMethod": "Parish core in medieval-edges.json, as c. 1100 and c. 1120 centre the disc.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1120,
+        "latest": 1134,
+        "text": {
+          "en": "Founded by Marco Giuliani about 1120–1124, a church by 1134 (Corner, p. 445; secondary only).",
+          "it": "Fondata da Marco Giuliani intorno al 1120–1124, chiesa nel 1134 (Corner, p. 445; solo fonte secondaria)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Santa Maria della Carità church site",
+            "it": "il sito della chiesa di Santa Maria della Carità"
+          },
+          "coordinate": [
+            12.32809,
+            45.43137
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-stae",
+      "name": {
+        "en": "San Stae",
+        "it": "San Stae"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Stae, beside the hamlet of Santa Maria Mater Domini, which its disc extends.",
+            "it": "Case attorno a San Stae, accanto all’abitato di Santa Maria Mater Domini, che il suo disco estende."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "The disc of San Stae extends the hamlet of Santa Maria Mater Domini: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Stae estende l’abitato di Santa Maria Mater Domini: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.33066,
+        45.44133
+      ],
+      "coordinateMethod": "Parish core in medieval-edges.json, as c. 1100 and c. 1120 centre the disc.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1127,
+        "latest": 1127,
+        "text": {
+          "en": "First recorded in 1127 (medieval-edges.json).",
+          "it": "Attestata per la prima volta nel 1127 (medieval-edges.json)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Stae church site",
+            "it": "il sito della chiesa di San Stae"
+          },
+          "coordinate": [
+            12.33066,
+            45.44133
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-giovanni-grisostomo",
+      "name": {
+        "en": "San Giovanni Grisostomo",
+        "it": "San Giovanni Grisostomo"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Giovanni Grisostomo, beside the hamlet of Santi Apostoli, which its disc extends.",
+            "it": "Case attorno a San Giovanni Grisostomo, accanto all’abitato di Santi Apostoli, che il suo disco estende."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "The disc of San Giovanni Grisostomo extends the hamlet of Santi Apostoli: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Giovanni Grisostomo estende l’abitato di Santi Apostoli: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.33725,
+        45.43916
+      ],
+      "coordinateMethod": "Present church, OpenStreetMap way 138804284, read through the Overpass API; the church stands on its medieval site (C).",
+      "coordinateSourceId": "osm-overpass",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1151,
+        "latest": 1151,
+        "text": {
+          "en": "The confinio of the brothers Basilio in the charter of January 1151 (Ongania, doc. 79, p. 9).",
+          "it": "Il confinio dei fratelli Basilio nella quietanza del gennaio 1151 (Ongania, doc. 79, p. 9)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "osm-overpass"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Giovanni Grisostomo church site",
+            "it": "il sito della chiesa di San Giovanni Grisostomo"
+          },
+          "coordinate": [
+            12.33725,
+            45.43916
+          ],
+          "sourceId": "osm-overpass"
+        }
+      ]
+    },
+    {
+      "id": "san-matteo-di-rialto",
+      "name": {
+        "en": "San Matteo",
+        "it": "San Matteo"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Matteo, beside the hamlet of San Giovanni Elemosinario, which its disc extends.",
+            "it": "Case attorno a San Matteo, accanto all’abitato di San Giovanni Elemosinario, che il suo disco estende."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "The disc of San Matteo extends the hamlet of San Giovanni Elemosinario: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Matteo estende l’abitato di San Giovanni Elemosinario: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.33323,
+        45.43883
+      ],
+      "coordinateMethod": "Campiello San Mattio, OpenStreetMap way 498881572, read through the Overpass API; ±40 m. No 1808 church parcel identified.",
+      "coordinateSourceId": "osm-overpass",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1156,
+        "latest": 1157,
+        "text": {
+          "en": "Founded in February 1156 on a tiny free plot among the stalls (CDV nr. 2250, read through Dorigo, n. 58).",
+          "it": "Fondata nel febbraio 1156 su una minuscola area libera fra le bancarelle (CDV nr. 2250, letto tramite Dorigo, n. 58)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "osm-overpass"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Matteo church site",
+            "it": "il sito della chiesa di San Matteo"
+          },
+          "coordinate": [
+            12.33323,
+            45.43883
+          ],
+          "sourceId": "osm-overpass"
+        }
+      ]
+    },
+    {
+      "id": "san-luca",
+      "name": {
+        "en": "San Luca",
+        "it": "San Luca"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Luca, beside the hamlet of San Paternian, which its disc extends.",
+            "it": "Case attorno a San Luca, accanto all’abitato di San Paternian, che il suo disco estende."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "The disc of San Luca extends the hamlet of San Paternian: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Luca estende l’abitato di San Paternian: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.33378,
+        45.43575
+      ],
+      "coordinateMethod": "Present church, OpenStreetMap way 138800554, read through the Overpass API.",
+      "coordinateSourceId": "osm-overpass",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1147,
+        "latest": 1147,
+        "text": {
+          "en": "The Dandolo houses “de sancto Luca” of 1147, in Dandolo’s chronicle.",
+          "it": "Le case dei Dandolo “de sancto Luca” del 1147, nella cronaca di Dandolo."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "osm-overpass"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Luca church site",
+            "it": "il sito della chiesa di San Luca"
+          },
+          "coordinate": [
+            12.33378,
+            45.43575
+          ],
+          "sourceId": "osm-overpass"
+        }
+      ]
+    },
+    {
+      "id": "santa-maria-in-broglio",
+      "name": {
+        "en": "Santa Maria in Broglio",
+        "it": "Santa Maria in Broglio"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Santa Maria in Broglio, beside the hamlet of San Moisè, which its disc extends.",
+            "it": "Case attorno a Santa Maria in Broglio, accanto all’abitato di San Moisè, che il suo disco estende."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "The disc of Santa Maria in Broglio extends the hamlet of San Moisè: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di Santa Maria in Broglio estende l’abitato di San Moisè: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.337038,
+        45.433197
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel of the Chiesa dell’Ascensione (parcel GG), EPFL way/4672, as cited by the event santa-maria-in-broglio-demolished in events.json.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1144,
+        "latest": 1144,
+        "text": {
+          "en": "The Templars’ church, attested before June 1144 (CDV nr. 1120, read through Dorigo, nn. 4 and 86).",
+          "it": "La chiesa dei Templari, attestata prima del giugno 1144 (CDV nr. 1120, letto tramite Dorigo, nn. 4 e 86)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Santa Maria in Broglio church site",
+            "it": "il sito della chiesa di Santa Maria in Broglio"
+          },
+          "coordinate": [
+            12.337038,
+            45.433197
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "santi-filippo-e-giacomo",
+      "name": {
+        "en": "Santi Filippo e Giacomo",
+        "it": "Santi Filippo e Giacomo"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Santi Filippo e Giacomo, beside the hamlet of San Teodoro, which its disc extends.",
+            "it": "Case attorno a Santi Filippo e Giacomo, accanto all’abitato di San Teodoro, che il suo disco estende."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "The disc of Santi Filippo e Giacomo extends the hamlet of San Teodoro: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di Santi Filippo e Giacomo estende l’abitato di San Teodoro: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.340873,
+        45.434856
+      ],
+      "coordinateMethod": "Centroid of the 1808 parcel “Chiesa sopressa di Santa Appolonia e loccali annessi” (parcel 2437), EPFL way/5055; identification of the Ammiana house with Sant’Apollonia C.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1153,
+        "latest": 1153,
+        "text": {
+          "en": "The church of the monks of Ammiana at Sant’Apollonia, attested before November 1153 (CDV nr. 2176, read through Dorigo, n. 46).",
+          "it": "La chiesa dei monaci di Ammiana a Sant’Apollonia, attestata prima del novembre 1153 (CDV nr. 2176, letto tramite Dorigo, n. 46)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "epfl-1808"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Santi Filippo e Giacomo church site",
+            "it": "il sito della chiesa di Santi Filippo e Giacomo"
+          },
+          "coordinate": [
+            12.340873,
+            45.434856
+          ],
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "murano-san-martino",
+      "name": {
+        "en": "San Martino di Murano",
+        "it": "San Martino di Murano"
+      },
+      "kind": "house-cluster",
+      "area": "northern-lagoon",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Martino di Murano, beside the hamlet of Santa Maria di Murano, which its disc extends.",
+            "it": "Case attorno a San Martino di Murano, accanto all’abitato di Santa Maria di Murano, che il suo disco estende."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "The disc of San Martino di Murano extends the hamlet of Santa Maria di Murano: at the packet’s working density of 14 households per ha (8–20) on the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, which the generator measures (disc_ground_ha). The ground older nuclei hold beyond those discs is not left out, so its houses may stand inside an older nucleus’s extent.",
+              "it": "Il disco di San Martino di Murano estende l’abitato di Santa Maria di Murano: alla densità di lavoro del pacchetto di 14 nuclei familiari per ha (8–20) sul terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, che il generatore misura (disc_ground_ha). Il terreno che i nuclei più antichi occupano oltre quei dischi non è escluso, perciò le sue case possono sorgere entro l’estensione di un nucleo più antico."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.35819,
+        45.45786
+      ],
+      "coordinateMethod": "Feature medieval-murano-san-martino in early-medieval.json.",
+      "coordinateSourceId": "early-medieval",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1137,
+        "latest": 1137,
+        "text": {
+          "en": "Standing by April 1137, in a gift printed by Corner (secondary only).",
+          "it": "Esistente nell’aprile 1137, in una donazione pubblicata da Corner (solo fonte secondaria)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "early-medieval"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Martino di Murano church site",
+            "it": "il sito della chiesa di San Martino di Murano"
+          },
+          "coordinate": [
+            12.35819,
+            45.45786
+          ],
+          "sourceId": "early-medieval"
+        }
+      ]
+    }
+  ],
+  "waterAndYards": {}
+}

@@ -35,6 +35,14 @@ export const earlyLandscapeSources = {
       it: 'La lettera del 537–538 descrive abitazioni sparse e terreni trattenuti da rami intrecciati. Offre un quadro regionale senza localizzare attività a Rivoalto o Olivolo.',
     },
   },
+  moineBrenta: {
+    title: 'Moine, Corrò and Primon, Paesaggi artificiali a Venezia (2017), §9.2, pp. 208–211',
+    url: 'https://iris.unive.it/retrieve/e4239ddc-99b2-7180-e053-3705fe0a3322/mira-libro-cianografica-compressed.pdf',
+    note: {
+      en: 'The first written mention of the Brenta’s cut into the lagoon at Sant’Ilario is a document of 1143–1146.',
+      it: 'La prima menzione scritta del taglio del Brenta in laguna a Sant’Ilario è un documento del 1143–1146.',
+    },
+  },
 }
 
 export const rivoalto540Limit = {

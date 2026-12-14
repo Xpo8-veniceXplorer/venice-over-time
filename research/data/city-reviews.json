@@ -2299,6 +2299,42 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c1120-independent.json"
     }
   },
+  "rivoalto/c1160": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1160 edition (GPT Sol)",
+      "date": "2026-12-13",
+      "note": {
+        "en": "All seven round-one findings are resolved. The bilingual campanile records explain the bare brick as a grade C inference. The basin beyond the filled Rio Batario mouth remains water at working level. The c. 700–c. 1120 outputs match the review baseline 9625adade. Three production-preview captures from round two show both Batario readings and the Rialto–San Zulian gap.",
+        "it": "Tutti e sette i rilievi della prima revisione sono risolti. Le schede bilingui del campanile motivano il laterizio a vista come deduzione di grado C. Il bacino oltre la foce del rio Batario interrato resta in acqua al livello ordinario. I dati dal 700 circa al 1120 circa coincidono con la base di revisione 9625adade. Tre riprese della versione di produzione del secondo turno mostrano le due letture del rio Batario e il varco fra Rialto e San Zulian."
+      },
+      "record": "/reviews/district-audits/rivoalto-c1160-independent.json"
+    }
+  },
+  "northern-lagoon/c1160": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent re-check of the c. 1160 edition (Claude Opus)",
+      "date": "2026-12-13",
+      "note": {
+        "en": "Round 2 passed: all four corrections are resolved, and three nits remain to fix before merging. Santa Fosca’s English note no longer has the broken fragment. Santi Maria e Donato’s apse cone, nave gable, aisle lean-tos and façade each have reasons for grade C in both languages, from Ruskin’s three-aisled plan and the standing church, and the c. 1160 roofs use the flanged-tile colour #a86b50. The Donato ground and channel are drawn: no northern roof unit, plot, landing or boat stands in the channel (53 roof units and 15 plots did in round 1), 23 roof units stand on the settled ground, and at high water the church stands on its ground. Burano and Mazzorbo are locators, and the omission of the baptistery label and the Torcello groups is recorded as a departure with reasons. The 147 northern people stand inside their own plots on land at working water, under no roof and outside the channel. c. 700 to c. 1120 are unchanged against origin/main.",
+        "it": "Il secondo giro supera la verifica: le quattro correzioni sono risolte, e restano tre rifiniture da fare prima dell’unione. La nota inglese di Santa Fosca non contiene più il frammento spezzato. Il cono dell’abside, il tetto a due falde della navata, gli spioventi delle navatelle e la facciata dei Santi Maria e Donato hanno ciascuno la motivazione del grado C nelle due lingue, dalla pianta a tre navate di Ruskin e dalla chiesa conservata, e le coperture del 1160 circa hanno il colore delle tegole ad alette #a86b50. Il terreno e il canale di Donato sono disegnati: nessuna unità di copertura, orto, approdo o barca settentrionale sorge nel canale (al primo giro vi sorgevano 53 unità di copertura e 15 orti), 23 unità di copertura sorgono sul terreno abitato, e all’acqua alta la chiesa sorge sul proprio terreno. Burano e Mazzorbo sono indicatori, e l’esclusione dell’etichetta del battistero e dei gruppi di Torcello è registrata come deviazione con le sue ragioni. Le 147 persone settentrionali stanno nei propri orti e recinti, su terreno asciutto all’acqua di lavoro, sotto nessun tetto e fuori dal canale. Il periodo dal 700 circa al 1120 circa è invariato rispetto a origin/main."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c1160-independent.json"
+    }
+  },
+  "lido-mainland-edge/c1160": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent review of the c. 1160 edition (GPT Sol)",
+      "date": "2026-12-13",
+      "note": {
+        "en": "Round 2 checked the four original findings at a089cd1fc. The Malamocco story confines the April 1110 decree to the cathedral and the transfer of the see and relics. The San Nicolò card cites the disputed tower account, and the method note documents both carriers among 1,374 people. The Brenta ribbon and Fusina story now distinguish Bondesan and Furlanetto’s 1143 date from Moine, Corrò and Primon’s 1143–1146 document and separate the Fusina 1 pin from the southern outflow. The Brenta terrain card and Sant’Ilario story now distinguish the two dates in both languages. At a72d4524d the terrain overview and edge sites summary give 1143–1146 in both languages.",
+        "it": "Il secondo controllo ha ripreso i quattro rilievi originali alla revisione a089cd1fc. La scheda di Malamocco riferisce il decreto dell’aprile 1110 alla cattedrale e al trasferimento della sede e delle reliquie. La scheda di San Nicolò cita il racconto della torre controversa e la nota di metodo documenta i due addetti alle consegne tra le 1.374 figure. La scheda della fascia del Brenta e quella di Fusina distinguono ora il 1143 di Bondesan e Furlanetto dal documento del 1143–1146 di Moine, Corrò e Primon e separano il segnaposto di Fusina 1 dalla foce meridionale. La scheda del terreno del Brenta e quella di Sant’Ilario distinguono ora le due date in entrambe le lingue. Alla revisione a72d4524d la panoramica del terreno e la sintesi dei siti del Lido e della gronda riportano il 1143–1146 in entrambe le lingue."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c1160-independent.json"
+    }
+  },
   "cannaregio/c1600": {
     "independent": {
       "status": "passed",

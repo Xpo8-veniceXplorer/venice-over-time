@@ -117,7 +117,7 @@ test('the c. 840 enclosure exposes inferred masonry and unidentified rock in eit
       assert.doesNotMatch(review, /Euganean stone ·|Pietra euganea ·/)
     }
   }
-  for (const era of Object.keys(appearanceData.editions).filter(era => !['c840', 'c1000', 'c1100', 'c1120'].includes(era))) {
+  for (const era of Object.keys(appearanceData.editions).filter(era => !['c840', 'c1000', 'c1100', 'c1120', 'c1160'].includes(era))) {
     assert.deepEqual(appearanceFieldsFor(era, id), [], era)
     assert.equal(earlySiteRecord(id, era), undefined, era)
   }

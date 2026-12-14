@@ -16,7 +16,7 @@ const before900 = new Set(earlyEditions('en').filter(({ year }) => year < 900).m
 
 // The plan's three early detailed sites and their editions. c. 1000 joins the checks below once the app registers it;
 // until then the test of c. 1000 at the end reads its sites directly.
-const earlySites = { altinum: ['421', 'c540'], torcello: earlyEditionIds, 'ducal-centre': ['c840', 'c1000', 'c1100', 'c1120', 'c1200', 'c1346'] }
+const earlySites = { altinum: ['421', 'c540'], torcello: earlyEditionIds, 'ducal-centre': ['c840', 'c1000', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346'] }
 
 // Early features that carry a city detailed site before 1500. Accademia, the Salute and the
 // Redentore are absent in every early edition.
@@ -122,9 +122,9 @@ test('the rule allows grade D only for height and roof before 900, and N only wh
   assert.deepEqual(violations([{ ...clean, grade: 'D' }]), [clean.key])
 })
 
-test('the eleven detailed sites have grades in all eighteen editions', () => {
+test('the eleven detailed sites have grades in all nineteen editions', () => {
   assert.equal(detailedSiteIds.length, 8)
-  assert.equal(new Set([...evidenceEditionIds, ...earlyEditionIds]).size, 18)
+  assert.equal(new Set([...evidenceEditionIds, ...earlyEditionIds]).size, 19)
   const rows = gradeRows()
   const covered = new Set(rows.flatMap(({ sites, era }) => sites.map(site => `${site}/${era}`)))
   for (const era of evidenceEditionIds) for (const site of detailedSiteIds) assert.ok(covered.has(`${site}/${era}`), `${site}/${era}`)

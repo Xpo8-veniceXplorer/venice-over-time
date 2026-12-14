@@ -86,6 +86,8 @@ test('no conjectural house stands in water or marsh at the working water, and hi
   for (const edition of editions) {
     const working = cellsOf(edition, 1)
     const high = cellsOf(edition, 2)
+    // A settled site ground, such as the Murano bank at c. 1160, is drawn dry at every water level with the houses on it.
+    const settled = earlySiteFeatures(edition).features.filter(({ properties }) => properties.settled).flatMap(({ geometry }) => local(geometry))
     for (const feature of buildings(edition)) {
       const points = samples(feature)
       const wet = points.filter(point => classAt(working, point)?.cls !== 'land')
@@ -93,7 +95,8 @@ test('no conjectural house stands in water or marsh at the working water, and hi
       // The corners themselves too: marsh may clip a corner by a few centimetres, inside the sampled grid's edge. Made
       // ground, raised and kept by its builders, keeps its houses at high water, as the built ground of c. 1200 does.
       const marsh = [...points, ...feature.geometry.coordinates[0].slice(0, 4).map(toLocal)]
-        .some(point => classAt(high, point)?.cls !== 'land' && classAt(working, point)?.zone !== 'rivoalto-made-ground')
+        .some(point => classAt(high, point)?.cls !== 'land' && classAt(working, point)?.zone !== 'rivoalto-made-ground' &&
+          !settled.some(polygon => inPolygon(point, polygon)))
       assert.equal(Boolean(feature.properties.marsh_at_high), marsh, `${edition} ${feature.properties.id} at high water`)
     }
     // A landing reaches out from the bank, off the firm ground.
@@ -110,8 +113,11 @@ test('conjectural houses and landings keep 2 m clear of every detailed site and 
     const sites = new Map()
     for (const reading of churchReadings) {
       for (const { geometry, properties } of earlySiteFeatures(edition, reading).features) {
-        // A court inside a site, such as the castrum's, belongs to the site.
-        if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') sites.set(properties.id, local(geometry).map(([outer]) => [outer]))
+        // A court inside a site, such as the castrum's, belongs to the site. A settled ground, such as the Murano bank at
+        // c. 1160, is where the houses stand.
+        if ((geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') && !properties.settled) {
+          sites.set(properties.id, local(geometry).map(([outer]) => [outer]))
+        }
       }
     }
     for (const nucleus of inputs[edition].data.nuclei) {
@@ -159,7 +165,9 @@ test('each nucleus draws its working value of households, or fewer with the shor
       const p = group.properties
       const entry = inputs[edition].data.nuclei.find(({ id }) => id === p.setting).editions[edition]
       assert.equal(entry.massing, 'default-on', p.id)
-      assert.equal(p.households_target, entry.households?.value ?? 0, p.id)
+      // A hamlet counted from its ground (c. 1160) takes its households from its free disc ground at its density.
+      if (entry.yields?.perHa) assert.ok(Math.abs(p.households_target - p.disc_ground_ha * entry.yields.perHa) < 1, p.id)
+      else assert.equal(p.households_target, entry.households?.value ?? 0, p.id)
       const mine = buildings(edition).filter(({ properties }) => properties.block_id === p.id)
       const households = new Set(mine.filter(({ properties }) => properties.household).map(({ properties }) => properties.household))
       assert.equal(households.size, p.households, p.id)

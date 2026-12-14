@@ -129,6 +129,8 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
     const sites = []
     for (const reading of churchReadings) {
       for (const { geometry, properties } of earlySiteFeatures(edition, reading).features) {
+        // A settled ground, such as the Murano bank at c. 1160, is where the houses and their yards stand.
+        if (properties.settled) continue
         if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') for (const [outer] of local(geometry)) sites.push([properties.id, outer])
       }
     }
@@ -219,8 +221,8 @@ test('no salt pan is drawn before 958, and at c. 1000 the settlement counts the 
   const years = Object.fromEntries(timeline('en').map(era => [era.id, era.year]))
   for (const edition of editions) {
     // The c. 1000 terrain draws one complex at the edge of the Rialto group and three at Murano; c. 1100 keeps them, and
-    // c. 1120 replaces the Luprio complex with that of 1106 in Castello.
-    if (['c1000', 'c1100', 'c1120'].includes(edition)) assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
+    // c. 1120 replaces the Luprio complex with that of 1106 in Castello, which c. 1160 keeps.
+    if (['c1000', 'c1100', 'c1120', 'c1160'].includes(edition)) assert.equal(outputs[edition].summary.waterAndYards.saltPans, 4)
     else {
       assert.ok(years[edition] < W.saltPans.firstRecordYear, edition)
       assert.equal(outputs[edition].summary.waterAndYards.saltPans, 0)

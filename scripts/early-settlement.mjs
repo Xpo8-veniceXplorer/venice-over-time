@@ -25,12 +25,13 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const read = path => readFileSync(root + path, 'utf8')
 const settlementPath = 'research/data/early-settlement.json'
 const terrainPath = 'research/data/early-lagoon/geometry.json'
-export const editions = ['c700', 'c840', 'c1000', 'c1100', 'c1120']
+export const editions = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
 // An edition whose entries live in a file of their own, so that adding it leaves the packet, which the outputs of the
 // earlier editions hash, as it was. The file adds the edition's parameters, nucleus entries, nuclei, sources and
 // water-and-yards entries to the packet. A file that names an edition it inherits from (c. 1120 from c. 1100) is read
 // after that edition's own: the edition takes every entry of that edition it does not give itself.
-const editionPackets = { c1100: 'research/data/early-settlement-1100.json', c1120: 'research/data/early-settlement-1120.json' }
+const editionPackets = { c1100: 'research/data/early-settlement-1100.json', c1120: 'research/data/early-settlement-1120.json',
+  c1160: 'research/data/early-settlement-1160.json' }
 export const outputPath = (/** @type {string} */ edition) => `research/data/early-settlement-${edition}.geojson`
 const repoPage = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 const water = ['channel', 'mudflat']
@@ -53,7 +54,8 @@ function siteFootprints(edition, data) {
   const footprints = new Map()
   for (const reading of churchReadings) {
     for (const { geometry, properties } of earlySiteFeatures(edition, reading).features) {
-      if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') footprints.set(properties.id, geometry)
+      // A settled ground, such as the Murano bank carried back to c. 1160, keeps no house off.
+      if ((geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') && !properties.settled) footprints.set(properties.id, geometry)
     }
   }
   for (const nucleus of data.nuclei) {
@@ -76,6 +78,10 @@ function drawnNuclei(edition, data) {
     return { nucleus, entry, anchors: entry.anchors ?? nucleus.anchors }
   })
 }
+
+/** A nucleus's range of households: its packet's, or for a hamlet counted from its ground, 8–20 per ha of that ground. */
+const rangeOf = (entry, row) => entry.yields?.perHa ? [Math.round(row.discGroundHa * 8), Math.round(row.discGroundHa * 20)]
+  : entry.households?.range ?? [0, 0]
 
 /** How many of a nucleus's households have a two-level house: its own count, or the edition's share of them. */
 const eliteCount = (entry, E) => entry.elite ?? (E.elite?.sharePct ? Math.round((entry.households?.value ?? 0) * E.elite.sharePct.value / 100) : 0)
@@ -220,8 +226,11 @@ function editionData(data, own, edition) {
       ...(from && { [edition]: { ...data.parameters[from],
         neverZones: data.parameters[from].neverZones.filter(zone => !zone.only || zone.only === edition),
         ...own.parameters[edition] } }) },
+    // Each new nucleus remembers the edition that brought it, so that the hamlets of each edition that yield are placed in
+    // turn (placeYielding).
     nuclei: [...(from ? nuclei : data.nuclei).map(nucleus => own.nuclei[nucleus.id]
-      ? { ...nucleus, editions: { ...nucleus.editions, ...own.nuclei[nucleus.id] } } : nucleus), ...own.newNuclei],
+      ? { ...nucleus, editions: { ...nucleus.editions, ...own.nuclei[nucleus.id] } } : nucleus),
+    ...own.newNuclei.map(nucleus => ({ ...nucleus, introducedIn: edition }))],
     waterAndYards: { ...W, ...Object.fromEntries(Object.keys(W).map(key => [key, carry(W[key])])),
       ...Object.fromEntries(Object.entries(own.waterAndYards).map(([key, entries]) => [key, { ...carry(W[key]), ...entries }])) },
   }
@@ -294,7 +303,10 @@ export function buildEditions() {
     const land = polygonsOf(({ classes }) => classes[1] === 'land')
     // Made ground was raised and kept by its builders, so, like the built ground of c. 1200, its houses stand at every
     // water level, though the model classes it as marsh at the high level.
-    const highLand = polygonsOf(({ classes, zone }) => classes[2] === 'land' || (classes[1] === 'land' && madeGround.has(zone)))
+    // A settled site ground, such as the Murano bank carried back to c. 1160, is drawn dry at every water level, and so are
+    // the houses on it.
+    const highLand = [...polygonsOf(({ classes, zone }) => classes[2] === 'land' || (classes[1] === 'land' && madeGround.has(zone))),
+      ...earlySiteFeatures(edition).features.filter(({ properties }) => properties.settled).flatMap(({ geometry }) => localPolygons(geometry))]
     const waterPolygons = polygonsOf(({ classes }) => water.includes(classes[1]))
     const excludedZones = new Set(nuclei.flatMap(({ nucleus }) => nucleus.excludeTerrainZones ?? []))
     // Leave the pre-Ziani square clear of domestic buildings, plots and landings.
@@ -359,11 +371,16 @@ export function buildEditions() {
       densityMaxPerHa: entry.densityMaxPerHa ?? E.densityPerHa.range[1],
       ...(entry.rows && { rows: plannedRows }),
       ...(entry.yields && { discM: entry.yields.discM }),
+      // A hamlet that counts its households from the free ground of its disc (c. 1160).
+      ...(entry.yields?.perHa && { perHa: entry.yields.perHa, eliteShare: (E.elite?.sharePct.value ?? 0) / 100,
+        masonryShare: (E.masonry?.sharePct.value ?? 0) / 100 }),
     })
     const rules = {
       frontageM: E.frontageM.value, setbacksM: P.rows.setbacksM, rowPenaltyM: P.placement.rowPenaltyM, gapM: P.placement.gapM,
       siteMarginM: P.placement.siteMarginM, sampleM: P.placement.sampleM, maxReachM: P.placement.maxReachM, maxDepthM: P.placement.maxDepthM,
       ...(E.groundCheck && { groundCheckM: E.groundCheck.spacingM }),
+      // c. 1160 also keeps every building off the slivers of marsh and flat between two land cells.
+      ...(E.firmGround && { slivers: true }),
       buildingsPerHousehold: E.buildingsPerHousehold.value,
       landing: { widthM: P.landing.widthM.value, reachM: P.landing.reachM },
       types, houseWidthsM: P.houseFootprintM.drawnWidths, houseLengthsM: P.houseFootprintM.drawnLengths,
@@ -374,19 +391,33 @@ export function buildEditions() {
     }
     // A hamlet that yields, such as a church hamlet new at c. 1120, takes only the ground the other nuclei leave: they
     // are placed first, as if it were not there, and it is placed after them on the ground they do not hold, clear of
-    // their buildings and landings.
+    // their buildings and landings. The hamlets that yield are placed edition by edition, in the order the editions
+    // inherit, each edition's after those of the editions before it, on the ground none of those holds: at c. 1160 the
+    // hamlets of c. 1120 claim their ground before the churches new at c. 1160 take theirs.
     const later = nuclei.filter(({ entry }) => entry.yields)
     const first = nuclei.filter(({ entry }) => !entry.yields).map(targetOf)
     const placement = placeSettlement({ edition, land, highLand, water: waterPolygons, exclusions, rules, nuclei: first })
-    if (later.length) {
+    const passes = editions.filter(at => later.some(({ nucleus }) => nucleus.introducedIn === at))
+    /** @type {((point: number[]) => boolean)[]} */
+    const holds = [heldGround({ land, nuclei: first, report: placement.report })]
+    for (const at of passes) {
+      const group = later.filter(({ nucleus }) => nucleus.introducedIn === at).map(targetOf)
       const standing = [...placement.buildings, ...placement.landings].map(({ id, quad }) => ({ id, polygon: [[...quad, quad[0]]] }))
+      // Hamlets counted from their ground (c. 1160) take the land of their church's disc that no older church's disc
+      // covers, as the packet founds a hamlet where a new disc meets none of the edition before; older nuclei's buildings
+      // and landings stay clear of them.
+      const counted = group.some(({ perHa }) => perHa) && E.olderDiscs
+      const older = counted ? JSON.parse(read(E.olderDiscs.file)).method.discs.filter(disc => !disc[4])
+        .map(([, centre, radius]) => [toLocal(centre), radius]) : []
+      const held = counted ? (/** @type {number[]} */ point) => older.some(([[x, y], radius]) => Math.hypot(point[0] - x, point[1] - y) <= radius)
+        : holds.length === 1 ? holds[0] : (/** @type {number[]} */ point) => holds.some(holdsPoint => holdsPoint(point))
       const after = placeSettlement({
-        edition, land, highLand, water: waterPolygons, exclusions: [...exclusions, ...standing], rules,
-        nuclei: later.map(targetOf), held: heldGround({ land, nuclei: first, report: placement.report }),
+        edition, land, highLand, water: waterPolygons, exclusions: [...exclusions, ...standing], rules, nuclei: group, held,
       })
       placement.buildings.push(...after.buildings)
       placement.landings.push(...after.landings)
       placement.report.push(...after.report)
+      holds.push(heldGround({ land, nuclei: group, report: after.report }))
     }
     // The stalls of a market, in rows inside its block, clear of the churches and every other site.
     for (const { nucleus, entry } of markets) {
@@ -452,9 +483,12 @@ export function buildEditions() {
         type: 'Feature', geometry: { type: 'Point', coordinates: anchors[0].coordinate },
         properties: {
           id: group(nucleus.id), kind: 'block-group', setting: nucleus.id, area: nucleus.area, conjectural: true,
-          households: row.households.placed, households_target: row.households.target, households_range: entry.households?.range ?? [0, 0],
+          households: row.households.placed, households_target: row.households.target, households_range: rangeOf(entry, row),
           huts: entry.huts ?? 0, buildings: row.buildings.placed, buildings_target: row.buildings.target, landings: row.landings,
-          extent_ha: row.extentHa, extent_target_ha: entry.extentHa.value, extent_range_ha: entry.extentHa.range,
+          ...(entry.yields?.perHa ? {
+            extent_ha: row.extentHa, extent_target_ha: Math.max(Math.round(row.discGroundHa * 10) / 10, 0.1),
+            extent_range_ha: [Math.ceil(row.households.target / 20 * 10) / 10, 8],
+          } : { extent_ha: row.extentHa, extent_target_ha: entry.extentHa.value, extent_range_ha: entry.extentHa.range }),
           density_per_ha: row.densityPerHa, roofed_share_pct: row.roofedSharePct, reach_m: row.reachM,
           facing_marsh: row.facingMarsh, inland: row.inland, marsh_at_high: row.marshAtHigh, ...(entry.rows && { planned_rows: true }),
           ...(entry.market && { stalls: row.buildings.placed, stalls_target: row.buildings.target }),
@@ -577,7 +611,11 @@ export function buildEditions() {
           rivoaltoHouseholds: {
             placed: rivoalto.reduce((sum, row) => sum + row.households.placed, 0),
             target: rivoalto.reduce((sum, row) => sum + row.households.target, 0),
-            workingValue: E.archipelagoHouseholds.value, range: E.archipelagoHouseholds.range,
+            // An edition whose hamlets count their households from their ground takes the working value from the nuclei.
+            ...(E.archipelagoHouseholds.fromNuclei ? {
+              workingValue: rivoalto.reduce((sum, row) => sum + row.households.target, 0),
+              range: [0, 1].map(i => rivoalto.reduce((sum, row) => sum + rangeOf(ordered.find(({ nucleus }) => nucleus.id === row.id).entry, row)[i], 0)),
+            } : { workingValue: E.archipelagoHouseholds.value, range: E.archipelagoHouseholds.range }),
           },
           waterAndYards: {
             ...Object.fromEntries(['boats', 'ships', 'fences', 'gardens', 'vineyards', 'pens'].map(key => [key, {

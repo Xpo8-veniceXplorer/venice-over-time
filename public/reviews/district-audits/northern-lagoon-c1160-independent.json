@@ -1,0 +1,379 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1160",
+  "key": "northern-lagoon/c1160",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the c. 1160 edition (Claude Opus)",
+  "date": "2026-12-13",
+  "note": {
+    "en": "Round 2 passed: all four corrections are resolved, and three nits remain to fix before merging. Santa Fosca’s English note no longer has the broken fragment. Santi Maria e Donato’s apse cone, nave gable, aisle lean-tos and façade each have reasons for grade C in both languages, from Ruskin’s three-aisled plan and the standing church, and the c. 1160 roofs use the flanged-tile colour #a86b50. The Donato ground and channel are drawn: no northern roof unit, plot, landing or boat stands in the channel (53 roof units and 15 plots did in round 1), 23 roof units stand on the settled ground, and at high water the church stands on its ground. Burano and Mazzorbo are locators, and the omission of the baptistery label and the Torcello groups is recorded as a departure with reasons. The 147 northern people stand inside their own plots on land at working water, under no roof and outside the channel. c. 700 to c. 1120 are unchanged against origin/main.",
+    "it": "Il secondo giro supera la verifica: le quattro correzioni sono risolte, e restano tre rifiniture da fare prima dell’unione. La nota inglese di Santa Fosca non contiene più il frammento spezzato. Il cono dell’abside, il tetto a due falde della navata, gli spioventi delle navatelle e la facciata dei Santi Maria e Donato hanno ciascuno la motivazione del grado C nelle due lingue, dalla pianta a tre navate di Ruskin e dalla chiesa conservata, e le coperture del 1160 circa hanno il colore delle tegole ad alette #a86b50. Il terreno e il canale di Donato sono disegnati: nessuna unità di copertura, orto, approdo o barca settentrionale sorge nel canale (al primo giro vi sorgevano 53 unità di copertura e 15 orti), 23 unità di copertura sorgono sul terreno abitato, e all’acqua alta la chiesa sorge sul proprio terreno. Burano e Mazzorbo sono indicatori, e l’esclusione dell’etichetta del battistero e dei gruppi di Torcello è registrata come deviazione con le sue ragioni. Le 147 persone settentrionali stanno nei propri orti e recinti, su terreno asciutto all’acqua di lavoro, sotto nessun tetto e fuori dal canale. Il periodo dal 700 circa al 1120 circa è invariato rispetto a origin/main."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1160-independent.json",
+  "reviewedHead": "a089cd1fc1d53d4510470063b59a05d560f021c6",
+  "reviewRounds": 2,
+  "method": {
+    "en": "One independent pass against git diff 9625adade 5d309fb8d, the c. 1160 edition on origin/main at 9625adade. Checked the six attributes of each northern site against the c. 1160 packet (research/notes/early/early-1160.md and research/data/early-1160.json), its c. 1120 baseline and the build’s method note with its Departures, and checked the bilingual reader text, landmark history and source register. The area follows northern-lagoon-c1120-independent.json: the Torcello, Murano and Ammiana nuclei, the San Salvatore and San Martino di Murano hamlets, and the site records north of Rivoalto, with Burano and Mazzorbo. Read every northern site through earlySiteFeatures and earlySiteRecord, and the appearance through appearanceFor. Drew 12 household roof units using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Tested every northern roof unit and person against the c. 1160 terrain cells, the sites, their plots and the roof units with shapely 2.1.2, and the Murano nucleus against the c. 1200 Donato ground and channel. Regenerated the terrain, settlement and people outputs of every early edition in a temporary copy of the commit and compared them byte for byte with the committed files. Ran npm test. Verified a release build in the system temporary directory, served locally with vite preview, in headless Chromium through the repository’s Playwright. Linked source sites were not opened during this review.",
+    "it": "Un’unica revisione indipendente di git diff 9625adade 5d309fb8d, l’edizione del 1160 circa su origin/main in 9625adade. Sono stati verificati i sei attributi di ciascun sito settentrionale sulla base del pacchetto del 1160 circa (research/notes/early/early-1160.md e research/data/early-1160.json), della sua base del 1120 circa e della nota di metodo della costruzione con le sue Deviazioni, insieme ai testi bilingui del lettore, alla storia dei monumenti e al registro delle fonti. L’area segue northern-lagoon-c1120-independent.json: i nuclei di Torcello, Murano e Ammiana, i piccoli abitati di San Salvatore e San Martino di Murano e le schede dei siti a nord di Rivoalto, con Burano e Mazzorbo. Ogni sito settentrionale è stato letto tramite earlySiteFeatures ed earlySiteRecord, e l’aspetto tramite appearanceFor. Sono state estratte 12 unità di copertura familiari, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. Ogni unità di copertura e ogni persona settentrionale è stata verificata con shapely 2.1.2 rispetto alle celle del terreno del 1160 circa, ai siti, ai propri orti e recinti e alle unità di copertura, e il nucleo di Murano rispetto al terreno e al canale di Donato del 1200 circa. Gli esiti di terreno, insediamento e persone di ogni edizione antica sono stati rigenerati in una copia temporanea del commit e confrontati byte per byte con i file registrati. È stato eseguito npm test. Una versione compilata nella cartella temporanea di sistema, servita in locale con vite preview, è stata verificata con Chromium senza interfaccia grafica tramite il Playwright del repository. Durante la revisione non sono stati aperti i siti esterni delle fonti."
+  },
+  "sample": {
+    "run": "c1160-5d309fb8dfab2e75d1cb9c4ece4a16ee7dc73be2",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds, of the Torcello, Murano, Ammiana, San Salvatore di Murano and San Martino di Murano nuclei.",
+    "population": 585,
+    "requested": 12,
+    "ordinary": [
+      "c1160-torcello-house-012",
+      "c1160-murano-shed-047",
+      "c1160-torcello-shed-158",
+      "c1160-murano-shed-024",
+      "c1160-torcello-house-115",
+      "c1160-murano-house-036",
+      "c1160-murano-house-011",
+      "c1160-murano-shed-100",
+      "c1160-murano-house-024",
+      "c1160-torcello-elite-001",
+      "c1160-murano-san-martino-shed-007",
+      "c1160-murano-house-047"
+    ],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 72,
+    "failedAttributes": 0,
+    "failureRate": 0,
+    "notes": [
+      "The population is 318 roof units at Torcello, 209 at Murano, 24 at Ammiana, 5 at San Salvatore di Murano and 29 at San Martino di Murano, against 557 in the same nuclei at c. 1120.",
+      "The six sampled houses are one storey, 4.5–5 × 8–10 m, with eaves of 2.6–2.8 m and wattle-and-daub walls, five under reed thatch at 50° and one under shingle at 40°. They fall within the packet’s 4 × 6 to 5 × 10 m, 2.5–3.2 m, thatch at 50° and shingle on 6% of the rest.",
+      "The five sampled sheds are 3.5 × 6 m timber sheds with eaves of 2.2 m under reed thatch at 50°, the T7 open work-shed analogue of c. 1120.",
+      "c1160-torcello-elite-001 is a two-storey domus maior of 8 × 15 m with eaves of 5.5 m, reused Roman brick walls and shingle at 40°, in row 1 on the bank. It matches the packet’s 8 × 15 m, 5.0–6.5 m and shingle on masonry houses, and the deed of 1115 the method note cites for bank placement.",
+      "Every vertex of all 585 northern roof units lies on land at working water (torcello-shore, torcello-port, murano-flats or ammiana-motta). None overlaps a site. No roof unit lies within 600 m of San Cipriano."
+    ]
+  },
+  "originalFailures": [
+    {
+      "id": "torcello-santa-fosca",
+      "attributes": [
+        "date"
+      ],
+      "finding": "The c. 1160 English note reads “… before the Contarini San Marco (date C). 1120 reading at Torcello switches to it.” The fragment is what remains of c. 1120’s clause on the later date and the fosca switch, which c. 1160 drops. The Italian note has no such sentence, so the two languages differ, and the card states a switch that does not exist at c. 1160.",
+      "evidence": [
+        "research/data/early-c1160-sites.json#c1160SiteEvidence.torcello-santa-fosca",
+        "research/data/early-c1120-sites.json#c1120SiteEvidence.torcello-santa-fosca"
+      ],
+      "correction": "Delete “1120 reading at Torcello switches to it.” from the English note. Its last sentence already gives the c. 1160 alternative.",
+      "status": "resolved",
+      "resolution": {
+        "en": "Resolved. The English note no longer has the fragment, and its sentences now match the Italian note. Its last sentence names the cathedral-only reading as the c. 1160 alternative.",
+        "it": "Risolto. La nota inglese non contiene più il frammento e ora corrisponde frase per frase a quella italiana. L’ultima frase indica la lettura della sola cattedrale come alternativa del 1160 circa."
+      }
+    },
+    {
+      "id": "medieval-murano-donato-apse",
+      "attributes": [
+        "roof",
+        "appearance"
+      ],
+      "finding": "The record raises the roof from the D of c. 1200 to C, with the reasoning “the low cone the standing apse carries, carried back with it”. At c. 1160 the mesh (buildDonato with donato-nave) also draws the 23 × 37 m nave under a gable and the aisles under lean-to roofs, the larger part of the roof, which the c. 1200 note calls schematic context with the roof covering uncertain. No reasoning is recorded for those roofs. The appearance override likewise raises the façade from D to C with no note. Grade D is not allowed on a detailed site after 900, so each C needs its reasoning recorded.",
+      "evidence": [
+        "research/data/early-c1160-sites.json#c1160SiteEvidence.medieval-murano-donato-apse",
+        "src/early-donato.js (buildDonato: nave box, clerestory, gable and aisle profiles)",
+        "src/murano-donato.js (donato1200Note: “The nave and roof provide schematic context”)",
+        "src/period-materials.js (donatoApse1160.facade)"
+      ],
+      "correction": "Record in English and Italian why the nave gable and the aisle lean-tos are C at c. 1160, for example as the 12th-century nave and aisles of the standing church carried back with the apse, with the source of their pitch, and give the façade grade its note. If no reasoning supports them, stop drawing the nave and aisle roofs at c. 1160.",
+      "status": "resolved",
+      "resolution": {
+        "en": "Resolved. The record now gives reasons in both languages for every roof the mesh draws: the apse cone is the one the standing apse carries, and the nave gable and aisle lean-tos belong to the three-aisled basilica that Ruskin’s plan identifies, as on the standing church and the lagoon’s three-aisled churches. That supports roof C for the form. The pitch, 3 m over the 11 m nave and 1.65 m over the 6 m aisles, comes from the c. 1200 model and is not cited separately (see observations). The façade C now has a note: the apse is measured and the nave and aisle walls are plain masses. The c. 1160 mesh roofs the apse, nave and aisles in donato-flanged-roof, which is the material roman-flanged-roof-tile (#a86b50). In 3D it matches the Torcello roofs, and c. 1120 and c. 1200 keep their own roofs.",
+        "it": "Risolto. La scheda ora motiva nelle due lingue ogni tetto che il modello disegna: il cono dell’abside è quello dell’abside conservata, e il tetto a due falde della navata e gli spioventi delle navatelle appartengono alla basilica a tre navate che la pianta di Ruskin individua, come nella chiesa conservata e nelle chiese lagunari a tre navate. Questo sostiene il grado C della forma della copertura. La pendenza, 3 m sugli 11 m della navata e 1,65 m sui 6 m delle navatelle, viene dal modello del 1200 circa e non è citata a parte (vedi osservazioni). Il grado C della facciata ora ha una nota: l’abside è misurata, e i muri di navata e navatelle sono masse lisce. Il modello del 1160 circa copre abside, navata e navatelle con donato-flanged-roof, cioè il materiale roman-flanged-roof-tile (#a86b50). In 3D corrisponde ai tetti di Torcello, e il 1120 e il 1200 circa conservano le proprie coperture."
+      }
+    },
+    {
+      "id": "medieval-murano-donato-channel",
+      "attributes": [
+        "position",
+        "date"
+      ],
+      "finding": "The packet’s continuity list (continuity.c1200DatedBefore1160) shows medieval-murano-donato-ground and its channel at c. 1160 (999, 1141). The build draws neither, and the method note’s Departures do not mention them. Instead 53 roof units and 15 plots of the Murano nucleus stand in the c. 1200 channel’s course, and 16 roof units and 20 plots on the c. 1200 ground. At high water the church stands on marsh.",
+      "evidence": [
+        "research/data/early-1160.json#continuity.c1200DatedBefore1160",
+        "research/notes/early/early-1160.md#continuity-with-c-1200",
+        "research/notes/early/settlement-1160.md#departures-from-the-packet",
+        "research/data/early-settlement-c1160.geojson"
+      ],
+      "correction": "Carry the Donato ground and channel to c. 1160 and keep the Murano houses out of the channel. Otherwise, record under Departures why they are left out at c. 1160.",
+      "status": "resolved",
+      "resolution": {
+        "en": "Resolved. The c. 1160 site features now include the Donato ground (marked settled) and the Donato channel, with the c. 1200 outlines. No roof unit, plot, landing or boat at Torcello, Murano, Ammiana, San Salvatore or San Martino overlaps the channel (0 of 579 roof units and 0 of 217 plots, where round 1 counted 53 and 15). 23 roof units and 19 plots stand on the ground, which the c. 1200 record labels the church and settled bank. Every northern roof unit and plot lies wholly on land at working water. The church lies wholly inside its ground and clear of the channel. The departures recorded in settlement-1160.md hold: Murano San Salvatore draws 2 of its 3 households on 0.10 ha, and San Martino draws 14 households on 0.98 ha. In 3D at working water the channel is drawn as water and the houses line both banks. At high water the church stands on its dry ground beside the channel, as at c. 1200.",
+        "it": "Risolto. Gli elementi dei siti del 1160 circa ora comprendono il terreno di Donato (segnato come abitato) e il canale di Donato, con i perimetri del 1200 circa. Nessuna unità di copertura, orto, approdo o barca di Torcello, Murano, Ammiana, San Salvatore o San Martino si sovrappone al canale (0 su 579 unità di copertura e 0 su 217 orti, dove la prima revisione ne contava 53 e 15). 23 unità di copertura e 19 orti sorgono sul terreno, che la scheda del 1200 circa chiama chiesa e riva abitata. Ogni unità di copertura e ogni orto settentrionale sta interamente su terreno asciutto all’acqua di lavoro. La chiesa sta interamente sul proprio terreno e fuori dal canale. Le deviazioni registrate in settlement-1160.md sono confermate: Murano San Salvatore disegna 2 dei suoi 3 nuclei familiari su 0,10 ha, e San Martino 14 nuclei su 0,98 ha. In 3D all’acqua di lavoro il canale è disegnato come acqua e le case ne fiancheggiano le due rive. All’acqua alta la chiesa sorge sul proprio terreno asciutto accanto al canale, come intorno al 1200."
+      }
+    },
+    {
+      "id": "medieval-burano-pievi",
+      "attributes": [
+        "position",
+        "date"
+      ],
+      "finding": "The continuity list also shows medieval-burano-pievi and medieval-mazzorbo-pieve (1064, 1106, 1151), the Torcello baptistery label and medieval-torcello-groups at c. 1160. The build draws none of them, the northern Sites text does not mention Burano or Mazzorbo, and the Departures are silent. The pievano of Burano’s signature of 1151 is one of the packet’s own anchors, and the Torcello groups carry the San Giovanni Evangelista nunnery of 994–1024. The packet is inconsistent on the baptistery label: its landmark table gives it to c. 1200 only.",
+      "evidence": [
+        "research/data/early-1160.json#continuity.c1200DatedBefore1160",
+        "research/data/early-1160.json#landmarks (torcello)",
+        "research/notes/early/early-1160.md#written-anchors",
+        "src/early-editions.js (north1160Sites)"
+      ],
+      "correction": "Draw the Burano and Mazzorbo pievi locators at c. 1160, or list them under Departures with the reason. Record under Departures the leaving out of the Torcello groups, which the settlement nucleus replaces as at c. 1120, and of the baptistery label, citing the landmark table.",
+      "status": "resolved",
+      "resolution": {
+        "en": "Resolved. The c. 1160 site features now draw medieval-burano-pievi and medieval-mazzorbo-pieve as locators (position and date C, other attributes N). The northern Sites text names them, and the flat view shows both markers. The departures leave out the Torcello baptistery label, because the packet’s landmark table gives it to c. 1200 only, and the Torcello groups, because the settlement nucleus replaces them as at c. 1120. Both reasons are recorded. The Mazzorbo card text has a small error (see nits).",
+        "it": "Risolto. Gli elementi dei siti del 1160 circa ora disegnano medieval-burano-pievi e medieval-mazzorbo-pieve come indicatori (posizione e data C, gli altri attributi N). Il testo dei siti settentrionali li nomina, e la vista piana mostra i due indicatori. Le deviazioni escludono l’etichetta del battistero di Torcello, perché la tabella dei monumenti del pacchetto la assegna solo al 1200 circa, e i gruppi di Torcello, perché il nucleo insediativo li sostituisce come intorno al 1120. Entrambi i motivi sono registrati. Il testo della scheda di Mazzorbo contiene un piccolo errore (vedi rifiniture)."
+      }
+    }
+  ],
+  "observations": [
+    "Masonry and upper floors follow the packet: 11 of Torcello’s 160 households (6.9%), 7 of Murano’s 105 (6.7%), 1 of Ammiana’s 12 and 1 of San Martino’s 15 have a masonry house, and the two-level share is 10% at Torcello and 10.5% at Murano. Murano’s masonry houses stand in its inland rows, as the method note states. No roof unit anywhere in the c. 1160 output carries clay tile: 4,206 are reed thatch and 642 shingle.",
+    "San Martino di Murano is a generic church (C C D D D C) at the c. 1200 locator, cited to Corner’s gift of April 1137 (corner-murano). Its hamlet has 15 households on 1.05 ha. San Salvatore and San Cipriano carry their c. 1120 records with a c. 1160 note. Santo Stefano, the Murano parish groups, Santa Maria degli Angeli, the Ammiana nunnery, Sant’Adriano, San Lazzaro and San Giorgio in Alga are absent, as the packet requires.",
+    "The 154 northern people at work (124 gardeners and 30 herders) all stand on land at working water, inside their own garden or pen, and under no roof.",
+    "The Torcello sites stand on torcello-cathedral-ground, land at all three water levels (+0.25 m). The Murano churches and Santi Maria e Donato stand on murano-flats, land at low and working water and marsh at high water.",
+    "Santi Maria e Donato renders its roofs in the c. 1200 schematic roof colour (donato-roof, #857267), not in the terracotta of the flanged-tile roofs at Torcello, although its appearance record now names reused Roman flanged tiles.",
+    "The Murano card says the scene draws the church’s apse in its c. 1200 form; the scene also draws the c. 1200 nave and aisles.",
+    "The Torcello timeline lists “late 12th century: Santa Fosca is built” after the c. 1160 card. c. 1160 drops c. 1120’s fosca=later switch, and its cathedral-only reading cites only Lorenzoni, whose dating supports the default.",
+    "Torcello’s cathedral note at c. 1160 still says “The campanile and Santa Fosca now stand beside it” in the cathedral-only reading. The reading line under the switch says that the card text describes the default reading, so the card is not misleading.",
+    "The method note now says people.mjs places 1,374 people at c. 1160, matching the committed output and a fresh run.",
+    "The pitch of Santi Maria e Donato’s nave gable and aisle lean-tos comes from the c. 1200 model and is not cited separately. Roof C rests on the form, a three-aisled basilica as on the standing church, which the record now explains.",
+    "The northern people number 147 (116 gardeners and 31 herders) on the new bake, against 154 in round 1. All stand on land at working water, inside their own garden or pen, under no roof and outside the Donato channel.",
+    "The Burano and Mazzorbo locators stand on tidal flat at every water level. The c. 1200 notes say the model draws both islands as marsh or tidal flat and give them no dated ground. The c. 1160 notes leave that sentence out."
+  ],
+  "siteChecks": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "grades": "C C C C C C",
+      "evidence": "As at c. 1120, with a c. 1160 note that no record of 1121–1160 changes it. A 14 m basilica on the carried-back outline, masonry walls and reused Roman flanged tile (C). Sources lorenzoni-1992, torcello-cathedral-phases, osm-torcello-cathedral, torcello-cathedral-iccd and john-deacon-1008."
+    },
+    {
+      "id": "torcello-campanile",
+      "grades": "C C C C C C",
+      "evidence": "The c. 1200 record carried back: a 55 m shaft under a 22° pyramid in reused Roman flanged tile, date C from the regional record after Lorenzetti. It is a tower mesh at c. 1160 (towerMeshEditions), and it stands whole on the cathedral ground at working and high water at zooms 15, 16.5 and 17.7. torcello=cathedral-only removes it."
+    },
+    {
+      "id": "torcello-santa-fosca",
+      "grades": "C C C C C C",
+      "evidence": "The c. 1200 record carried back: the standing outline under a 22° gable with a drum and cone, date C on Lorenzoni’s Orseolo dating. It stands whole on its ground at every zoom checked. torcello=cathedral-only removes it. Its English note carries a broken fragment (see failures)."
+    },
+    {
+      "id": "medieval-murano-donato-apse",
+      "grades": "C C C C C B",
+      "evidence": "The c. 1200 model (apse, nave and aisles) carried back to the church of 1141. Date B from the floor inscription of September 1141 (itwiki-duomo-murano, Niero 1999) and Dorigo’s 1141 for the free central apse. Position, footprint and height C. The roof is C in reused Roman flanged tiles, with recorded reasoning for the apse cone only (see failures). Walls masonry B and trim marble C (Ruskin). The church of 999 is no longer drawn."
+    },
+    {
+      "id": "murano-san-martino-early-church",
+      "grades": "C C D D D C",
+      "evidence": "A generic church of 13 × 18 m, 7 m high, at the c. 1200 locator (12.3581 E, 45.4579 N), dated by Corner’s gift of April 1137 (corner-murano). Its hamlet extends Santa Maria’s."
+    },
+    {
+      "id": "murano-san-salvatore-early-church",
+      "grades": "C C D D D C",
+      "evidence": "Carried from c. 1120 with a c. 1160 note. Built before April 1068 (castagnetti-1992) and standing in 1143 (Corner). Hamlet of 3 households, nearest roof unit 39 m."
+    },
+    {
+      "id": "san-cipriano-di-murano-early-church",
+      "grades": "C C D D D C",
+      "evidence": "Carried from c. 1120 with a c. 1160 note, at the Calle San Cipriano point, without houses: the nearest roof unit is more than 600 m away."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium through the repository’s Playwright, on a local vite preview of the release build",
+    "cameras": [
+      "torcello (12.41924, 45.49854, zoom 17.7, pitch 45), and at zoom 15 and 16.5",
+      "torcello towers from the south (zoom 16.5–18.5, pitch 60–70)",
+      "murano (12.355, 45.4565, zoom 16.2, pitch 45), and flat at zoom 16",
+      "santi maria e donato close view (12.3569, 45.4576, zoom 18, pitch 55)",
+      "san cipriano, san martino and san salvatore close views"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water",
+      "torcello=cathedral-only in 3D at working and high water and flat"
+    ],
+    "captures": 29,
+    "consoleErrors": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "At c. 1160 Torcello shows the basilica-roofed cathedral, the 55 m campanile under its pyramid and Santa Fosca with its drum and cone, each standing on the cathedral ground at working and high water with no gap under the walls, at zooms 15, 16.5 and 17.7. At high water the houses on marsh are hidden. The flat view shows the three roof outlines.",
+      "With torcello=cathedral-only the campanile and Santa Fosca and their outlines are gone in 3D and flat. The link restores the reading in a new page, the switch says “The scene shows: The cathedral alone, as at c. 1100”, choosing the default drops the parameter, and moving to c. 1120 drops it too.",
+      "The c. 1120 view matches c. 1160 at Torcello, and the c. 1200 view shows the same three forms on the larger c. 1200 ground.",
+      "Murano shows Santi Maria e Donato in its c. 1200 form among the nucleus houses, San Martino with its hamlet, San Salvatore with three houses and San Cipriano alone, all on land at working water. At high water the church stands on marsh without the ground and channel it has at c. 1200.",
+      "The English and Italian reader cards for Torcello, Murano and Ammiana show the c. 1160 observations. No console or page errors and no request outside the local server."
+    ]
+  },
+  "regression": {
+    "stackBase": "9625adade",
+    "result": "git diff 9625adade 5d309fb8d changes no output of c. 700 to c. 1120: early-settlement-c700 to -c1120 geojson, early-settlement-1100 and -1120 json, early-c1100- and early-c1120-sites.json, geometry.json, geometry-c1100 and -c1120 json, the rivoalto-archipelago files and the people records are unchanged, and origin/main is 9625adade. Running early-sea-levels.mjs, archipelago_c1000.py, build.py, early-settlement.mjs and people.mjs for c700 to c1160 in a temporary copy of 5d309fb8d reproduces every committed output byte for byte. npm test passes 1,663 tests with 0 failures and 9 skipped, including the pinned hashes in early-terrain-c1160.test.js."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1160.md",
+    "research/data/early-1160.json",
+    "research/notes/early/settlement-1160.md",
+    "research/data/early-c1160-sites.json",
+    "research/data/early-settlement-1160.json",
+    "research/data/early-settlement-c1160.geojson",
+    "research/data/early-settlement-c1120.geojson",
+    "research/data/early-lagoon/geometry-c1160.json",
+    "research/data/early-c1120-sites.json",
+    "research/data/early-medieval.json",
+    "research/data/people/c1160.json",
+    "public/city/people/c1160.json",
+    "public/reviews/district-audits/northern-lagoon-c1120-independent.json",
+    "src/early-sites.js",
+    "src/early-donato.js",
+    "src/murano-donato.js",
+    "src/period-materials.js",
+    "src/early-roof-forms.js",
+    "src/state.js",
+    "src/early-reader.js",
+    "src/catalog.js",
+    "src/early-editions.js",
+    "test/early-c1160-edition.test.js",
+    "test/early-settlement-c1160.test.js",
+    "test/early-terrain-c1160.test.js",
+    "research/data/period-appearance.json",
+    "research/data/early-medieval.json#c1200SiteEvidence",
+    "src/early-settlement-placement.js",
+    "scripts/early-settlement.mjs"
+  ],
+  "failures": [],
+  "rechecks": [
+    {
+      "run": "c1160-recheck-a089cd1fc1d53d4510470063b59a05d560f021c6",
+      "date": "2026-12-13",
+      "reviewer": "Independent re-check of the c. 1160 edition (Claude Opus)",
+      "reviewedHead": "a089cd1fc1d53d4510470063b59a05d560f021c6",
+      "status": "passed",
+      "original": {
+        "status": "corrections-required",
+        "reviewedHead": "5d309fb8dfab2e75d1cb9c4ece4a16ee7dc73be2",
+        "reviewer": "Independent review of the c. 1160 edition (Claude Opus)",
+        "date": "2026-12-13",
+        "note": {
+          "en": "Torcello passes: the Orseolo cathedral, campanile and Santa Fosca carry C on every attribute, stand whole on their cathedral ground at every zoom checked, and the cathedral-only reading (torcello=cathedral-only) removes the tower and Santa Fosca from the geometry, meshes and terraces, survives a shared link and says which reading the scene shows. All 72 sampled attributes pass, and the 154 people at work stand in open plots on dry ground. Four corrections are required. Santa Fosca’s English note keeps a broken fragment that the Italian lacks. Santi Maria e Donato’s roof is C with reasoning for the apse cone only, while the mesh also draws the nave and aisle roofs that c. 1200 calls schematic context. The packet’s continuity list shows the Donato ground and channel, the Burano and Mazzorbo pievi, the Torcello baptistery label and the Torcello groups at c. 1160; the build draws none of them and its Departures do not mention them, and 53 Murano roof units stand in the c. 1200 channel’s course. The c. 700 to c. 1120 outputs are unchanged.",
+          "it": "Torcello supera la verifica: la cattedrale orseoliana, il campanile e Santa Fosca hanno grado C in ogni attributo, sorgono interi sul terreno della cattedrale a ogni zoom verificato, e la lettura della sola cattedrale (torcello=cathedral-only) toglie la torre e Santa Fosca da geometria, modelli e terrazze, si conserva in un link condiviso e dice quale lettura mostra la scena. Tutti i 72 attributi del campione superano la verifica, e le 154 persone al lavoro stanno in spazi aperti su terreno asciutto. Servono quattro correzioni. La nota inglese di Santa Fosca conserva un frammento spezzato che manca in quella italiana. La copertura dei Santi Maria e Donato ha grado C con una motivazione che riguarda solo il cono dell’abside, mentre il modello disegna anche i tetti della navata e delle navate laterali che il 1200 circa chiama contesto schematico. L’elenco di continuità del pacchetto mostra intorno al 1160 il terreno e il canale di Donato, le pievi di Burano e Mazzorbo, l’etichetta del battistero di Torcello e i gruppi di Torcello; la costruzione non ne disegna nessuno e le sue Deviazioni non li nominano, e 53 unità di copertura di Murano sorgono sul tracciato del canale del 1200 circa. Gli esiti dal 700 circa al 1120 circa sono invariati."
+        }
+      },
+      "method": {
+        "en": "Re-checked only the features that failed in round 1, against git diff 5d309fb8d a089cd1fc and the departures in research/notes/early/settlement-1160.md. Read the c. 1160 records through earlySiteFeatures and earlySiteRecord, and the Donato mesh through src/early-donato.js and src/period-materials.js. Tested every northern roof unit, plot, landing, boat and person against the c. 1160 terrain cells and the c. 1160 Donato ground and channel with shapely 2.1.2. Regenerated the terrain, settlement and people outputs of c. 700 to c. 1160 (early-sea-levels.mjs, archipelago_c1000.py, build.py, early-settlement.mjs, people.mjs) in a temporary copy of a089cd1fc and compared them byte for byte with the committed files. Compared every c. 700 to c. 1120 output with origin/main. Ran npm test in the same copy. Built a release in the system temporary directory, served it with vite preview on 127.0.0.1:5551 and captured 15 views in headless Chromium through the repository’s Playwright. The original seeded sample is kept.",
+        "it": "Sono stati ricontrollati solo gli elementi non conformi al primo giro, su git diff 5d309fb8d a089cd1fc e sulle deviazioni di research/notes/early/settlement-1160.md. Le schede del 1160 circa sono state lette tramite earlySiteFeatures ed earlySiteRecord, e il modello di Donato tramite src/early-donato.js e src/period-materials.js. Ogni unità di copertura, orto, approdo, barca e persona settentrionale è stata verificata con shapely 2.1.2 rispetto alle celle del terreno del 1160 circa e al terreno e al canale di Donato del 1160 circa. Gli esiti di terreno, insediamento e persone dal 700 circa al 1160 circa (early-sea-levels.mjs, archipelago_c1000.py, build.py, early-settlement.mjs, people.mjs) sono stati rigenerati in una copia temporanea di a089cd1fc e confrontati byte per byte con i file registrati. Ogni esito dal 700 circa al 1120 circa è stato confrontato con origin/main. Nella stessa copia è stato eseguito npm test. Una versione compilata nella cartella temporanea di sistema è stata servita con vite preview su 127.0.0.1:5551, e ne sono state acquisite 15 viste con Chromium senza interfaccia grafica tramite il Playwright del repository. Il campione estratto al primo giro è conservato."
+      },
+      "note": {
+        "en": "Round 2 passed: all four corrections are resolved, and three nits remain to fix before merging. Santa Fosca’s English note no longer has the broken fragment. Santi Maria e Donato’s apse cone, nave gable, aisle lean-tos and façade each have reasons for grade C in both languages, from Ruskin’s three-aisled plan and the standing church, and the c. 1160 roofs use the flanged-tile colour #a86b50. The Donato ground and channel are drawn: no northern roof unit, plot, landing or boat stands in the channel (53 roof units and 15 plots did in round 1), 23 roof units stand on the settled ground, and at high water the church stands on its ground. Burano and Mazzorbo are locators, and the omission of the baptistery label and the Torcello groups is recorded as a departure with reasons. The 147 northern people stand inside their own plots on land at working water, under no roof and outside the channel. c. 700 to c. 1120 are unchanged against origin/main.",
+        "it": "Il secondo giro supera la verifica: le quattro correzioni sono risolte, e restano tre rifiniture da fare prima dell’unione. La nota inglese di Santa Fosca non contiene più il frammento spezzato. Il cono dell’abside, il tetto a due falde della navata, gli spioventi delle navatelle e la facciata dei Santi Maria e Donato hanno ciascuno la motivazione del grado C nelle due lingue, dalla pianta a tre navate di Ruskin e dalla chiesa conservata, e le coperture del 1160 circa hanno il colore delle tegole ad alette #a86b50. Il terreno e il canale di Donato sono disegnati: nessuna unità di copertura, orto, approdo o barca settentrionale sorge nel canale (al primo giro vi sorgevano 53 unità di copertura e 15 orti), 23 unità di copertura sorgono sul terreno abitato, e all’acqua alta la chiesa sorge sul proprio terreno. Burano e Mazzorbo sono indicatori, e l’esclusione dell’etichetta del battistero e dei gruppi di Torcello è registrata come deviazione con le sue ragioni. Le 147 persone settentrionali stanno nei propri orti e recinti, su terreno asciutto all’acqua di lavoro, sotto nessun tetto e fuori dal canale. Il periodo dal 700 circa al 1120 circa è invariato rispetto a origin/main."
+      },
+      "nits": [
+        {
+          "id": "medieval-mazzorbo-pieve",
+          "finding": "The c. 1160 note begins “The pievi of Mazzorbo” (Italian “Le pievi di Mazzorbo”). The c. 1200 record and its label give one pieve at Mazzorbo, after Rando. The note was copied from the Burano note, so it also cites the settlement of 1151, which names no pievano of Mazzorbo.",
+          "correction": "Write “The pieve of Mazzorbo, which a papal privilege of 1064 lists for the diocese of Torcello and the privilege of 1106 repeats (Rando; date C).” and the Italian to match, then keep the locator sentence. Drop the 1151 clause, or say that it names Burano’s pievano.",
+          "evidence": [
+            "research/data/early-c1160-sites.json#c1160SiteEvidence.medieval-mazzorbo-pieve",
+            "research/data/early-medieval.json#c1200SiteEvidence.medieval-mazzorbo-pieve"
+          ]
+        },
+        {
+          "id": "medieval-murano-donato-ground",
+          "finding": "At c. 1160 the ground’s grades fall back to the base record’s, height D, roof D and appearance C. The c. 1200 record gives roof N, since ground has no roof, and appearance D, since its surface finish is unknown. The c. 1160 note explains only position, footprint and date.",
+          "correction": "Give the c. 1160 evidence roof N, and either carry c. 1200’s appearance grade or give the appearance C a reason in English and Italian.",
+          "evidence": [
+            "research/data/early-c1160-sites.json#c1160SiteEvidence.medieval-murano-donato-ground",
+            "src/early-sites.js (propertiesForEra)"
+          ]
+        },
+        {
+          "id": "murano-settled-bank-high-water",
+          "finding": "The 23 roof units and 19 plots on the Donato ground are flagged marsh_at_high from the murano-flats cells, so at high water they are hidden while the ground is still drawn dry. The bank the record calls settled therefore shows only the church at high water. The rest of Murano is hidden at high water too, as at c. 1120.",
+          "correction": "Keep units that stand wholly on a settled ground at high water when the bake is next run, or record under Departures that houses on the ground follow the terrain cells at high water.",
+          "evidence": [
+            "research/data/early-settlement-c1160.geojson",
+            "research/notes/early/settlement-1160.md#departures-from-the-packet"
+          ]
+        }
+      ],
+      "visual": {
+        "cameras": [
+          "torcello (12.41924, 45.49854, zoom 17.7, pitch 45) and low (12.4189, 45.4979, zoom 18.4, pitch 70)",
+          "murano (12.355, 45.4565, zoom 16.2, pitch 45), 3D and flat",
+          "santi maria e donato from the north (12.3569, 45.4576, zoom 18, pitch 55) and from the south (12.3569, 45.457, zoom 17.4, pitch 60, bearing 160), with c. 1120 and c. 1200 from the same camera",
+          "burano and mazzorbo flat (12.413, 45.486, zoom 15.2)"
+        ],
+        "modes": [
+          "3D working water",
+          "3D high water",
+          "flat working water"
+        ],
+        "captures": 15,
+        "consoleErrors": 0,
+        "externalRequests": 0,
+        "screenshots": "System temporary directory",
+        "findings": [
+          "Murano at c. 1160, working water: the Donato channel is drawn as water through the nucleus, and the houses, yards and plots line both banks with none in it. Santi Maria e Donato stands on its ground among the houses. Its nave and aisle roofs and apse cone are terracotta and match the flanged-tile roofs at Torcello.",
+          "Murano at c. 1160, high water: the church stands on its dry ground beside the channel, as at c. 1200. The houses on marsh are hidden, including those on the ground (see nits), and San Cipriano and San Salvatore stay.",
+          "Torcello at c. 1160 shows the cathedral, the 55 m campanile and Santa Fosca whole on the cathedral ground at working and high water, with the houses on marsh hidden at high water. It is unchanged from round 1.",
+          "Burano and Mazzorbo: the flat view shows both locator markers on the tidal flat.",
+          "The Torcello and Murano reader cards show the c. 1160 observations. The Murano card still says the scene draws the apse in its c. 1200 form, as round 1 noted. No console or page errors and no request outside the local server."
+        ]
+      },
+      "regression": {
+        "stackBase": "9625adade",
+        "result": "git diff 9625adade a089cd1fc changes no output of c. 700 to c. 1120: the changed outputs are all c. 1160 files (early-c1160-sites.json, early-settlement-1160.json, early-settlement-c1160.geojson, geometry-c1160.json, rivoalto-archipelago-c1160.json and both c1160 people files), and origin/main is 9625adade. In a temporary copy of a089cd1fc, running early-sea-levels.mjs, archipelago_c1000.py, build.py, early-settlement.mjs and people.mjs for c700, c840, c1000, c1100, c1120 and c1160 reproduces every committed file byte for byte (diff -r finds no differences). people.mjs places 1,374 people at c. 1160 (1,061 gardeners, 236 herders, 17 porters, 58 people coming and going and 2 carriers), as the method note says. npm test passes 1,668 of 1,677 tests with 0 failures and 9 skipped."
+      }
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the c. 1160 edition (Claude Opus)",
+    "date": "2026-12-13",
+    "note": {
+      "en": "Round 2 passed: the four corrections are resolved. Santa Fosca’s note is fixed. Santi Maria e Donato’s roofs and façade have reasons for grade C and the flanged-tile colour. The Donato ground and channel are drawn with no Murano house in the channel and the church on its ground at high water. The Burano and Mazzorbo pievi are locators, and the baptistery label and Torcello groups are recorded as departures. Three nits remain to fix before merging. c. 700 to c. 1120 are unchanged.",
+      "it": "Il secondo giro supera la verifica: le quattro correzioni sono risolte. La nota di Santa Fosca è corretta. Le coperture e la facciata dei Santi Maria e Donato hanno la motivazione del grado C e il colore delle tegole ad alette. Il terreno e il canale di Donato sono disegnati, senza case di Murano nel canale e con la chiesa sul proprio terreno all’acqua alta. Le pievi di Burano e Mazzorbo sono indicatori, e l’etichetta del battistero e i gruppi di Torcello sono registrati come deviazioni. Restano tre rifiniture da fare prima dell’unione. Il periodo dal 700 circa al 1120 circa è invariato."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1160-independent.json"
+  },
+  "round2Note": {
+    "en": "Round 2 passed: all four corrections are resolved, and three nits remain to fix before merging. Santa Fosca’s English note no longer has the broken fragment. Santi Maria e Donato’s apse cone, nave gable, aisle lean-tos and façade each have reasons for grade C in both languages, from Ruskin’s three-aisled plan and the standing church, and the c. 1160 roofs use the flanged-tile colour #a86b50. The Donato ground and channel are drawn: no northern roof unit, plot, landing or boat stands in the channel (53 roof units and 15 plots did in round 1), 23 roof units stand on the settled ground, and at high water the church stands on its ground. Burano and Mazzorbo are locators, and the omission of the baptistery label and the Torcello groups is recorded as a departure with reasons. The 147 northern people stand inside their own plots on land at working water, under no roof and outside the channel. c. 700 to c. 1120 are unchanged against origin/main.",
+    "it": "Il secondo giro supera la verifica: le quattro correzioni sono risolte, e restano tre rifiniture da fare prima dell’unione. La nota inglese di Santa Fosca non contiene più il frammento spezzato. Il cono dell’abside, il tetto a due falde della navata, gli spioventi delle navatelle e la facciata dei Santi Maria e Donato hanno ciascuno la motivazione del grado C nelle due lingue, dalla pianta a tre navate di Ruskin e dalla chiesa conservata, e le coperture del 1160 circa hanno il colore delle tegole ad alette #a86b50. Il terreno e il canale di Donato sono disegnati: nessuna unità di copertura, orto, approdo o barca settentrionale sorge nel canale (al primo giro vi sorgevano 53 unità di copertura e 15 orti), 23 unità di copertura sorgono sul terreno abitato, e all’acqua alta la chiesa sorge sul proprio terreno. Burano e Mazzorbo sono indicatori, e l’esclusione dell’etichetta del battistero e dei gruppi di Torcello è registrata come deviazione con le sue ragioni. Le 147 persone settentrionali stanno nei propri orti e recinti, su terreno asciutto all’acqua di lavoro, sotto nessun tetto e fuori dal canale. Il periodo dal 700 circa al 1120 circa è invariato rispetto a origin/main."
+  },
+  "nits": [
+    {
+      "id": "medieval-mazzorbo-pieve",
+      "finding": "The c. 1160 note begins “The pievi of Mazzorbo” (Italian “Le pievi di Mazzorbo”). The c. 1200 record and its label give one pieve at Mazzorbo, after Rando. The note was copied from the Burano note, so it also cites the settlement of 1151, which names no pievano of Mazzorbo.",
+      "correction": "Write “The pieve of Mazzorbo, which a papal privilege of 1064 lists for the diocese of Torcello and the privilege of 1106 repeats (Rando; date C).” and the Italian to match, then keep the locator sentence. Drop the 1151 clause, or say that it names Burano’s pievano.",
+      "evidence": [
+        "research/data/early-c1160-sites.json#c1160SiteEvidence.medieval-mazzorbo-pieve",
+        "research/data/early-medieval.json#c1200SiteEvidence.medieval-mazzorbo-pieve"
+      ]
+    },
+    {
+      "id": "medieval-murano-donato-ground",
+      "finding": "At c. 1160 the ground’s grades fall back to the base record’s, height D, roof D and appearance C. The c. 1200 record gives roof N, since ground has no roof, and appearance D, since its surface finish is unknown. The c. 1160 note explains only position, footprint and date.",
+      "correction": "Give the c. 1160 evidence roof N, and either carry c. 1200’s appearance grade or give the appearance C a reason in English and Italian.",
+      "evidence": [
+        "research/data/early-c1160-sites.json#c1160SiteEvidence.medieval-murano-donato-ground",
+        "src/early-sites.js (propertiesForEra)"
+      ]
+    },
+    {
+      "id": "murano-settled-bank-high-water",
+      "finding": "The 23 roof units and 19 plots on the Donato ground are flagged marsh_at_high from the murano-flats cells, so at high water they are hidden while the ground is still drawn dry. The bank the record calls settled therefore shows only the church at high water. The rest of Murano is hidden at high water too, as at c. 1120.",
+      "correction": "Keep units that stand wholly on a settled ground at high water when the bake is next run, or record under Departures that houses on the ground follow the terrain cells at high water.",
+      "evidence": [
+        "research/data/early-settlement-c1160.geojson",
+        "research/notes/early/settlement-1160.md#departures-from-the-packet"
+      ]
+    }
+  ]
+}

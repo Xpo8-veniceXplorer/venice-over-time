@@ -6,6 +6,7 @@ import santaCroce from '../research/data/early-santa-croce.json' with { type: 'j
 import castello from '../research/data/early-castello-c1346.json' with { type: 'json' }
 import sites1100 from '../research/data/early-c1100-sites.json' with { type: 'json' }
 import sites1120 from '../research/data/early-c1120-sites.json' with { type: 'json' }
+import sites1160 from '../research/data/early-c1160-sites.json' with { type: 'json' }
 import waterWorks from '../research/data/early-water-works.json' with { type: 'json' }
 import { absorbedBlock } from './early-block-ids.js'
 import { earlyPiazzaPacket } from './early-piazza.js'
@@ -33,7 +34,7 @@ const medievalPacket = {
   sources: { ...medieval.sources, ...santaCroce.sources },
 }
 const castelloPacket = { sources: { ...medieval.sources, ...castello.sources }, features: castello.features }
-const packets = [north, waterWorks, rivoalto, ducal, sites1100, sites1120, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
+const packets = [north, waterWorks, rivoalto, ducal, sites1100, sites1120, sites1160, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
   sources: arcadeReferences,
   features: [{
     geometry: {
@@ -71,16 +72,19 @@ const torcelloSources = { ...north.sources, ...torcello.sources }
 const c1000SiteEvidence = { ...north.c1000SiteEvidence, ...rivoalto.c1000SiteEvidence, ...ducal.c1000SiteEvidence }
 // The records of other editions that c. 1100 and c. 1120 also draw, with their state in each: its note, grades and further
 // sources, and for the ducal castle a plan clipped by the Contarini church (research/data/early-c1100-sites.json and
-// early-c1120-sites.json). c. 1120 builds on c. 1100: a record both list takes its c. 1120 evidence over its c. 1100 one.
+// early-c1120-sites.json). c. 1120 builds on c. 1100, and c. 1160 on c. 1120 (early-c1160-sites.json): a record they list
+// takes the evidence of the latest over that of the editions before it.
 /** @type {Record<string, Record<string, any>>} */
-const carriedEvidence = { c1100: sites1100.c1100SiteEvidence, c1120: sites1120.c1120SiteEvidence }
-const carriedOn = /** @type {Record<string, string>} */ ({ c1120: 'c1100' })
-const carriedSources = { c1100: sites1100.sources, c1120: { ...sites1100.sources, ...sites1120.sources } }
+const carriedEvidence = { c1100: sites1100.c1100SiteEvidence, c1120: sites1120.c1120SiteEvidence, c1160: sites1160.c1160SiteEvidence }
+const carriedOn = /** @type {Record<string, string>} */ ({ c1120: 'c1100', c1160: 'c1120' })
+const carriedSources = { c1100: sites1100.sources, c1120: { ...sites1100.sources, ...sites1120.sources },
+  c1160: { ...sites1100.sources, ...sites1120.sources, ...sites1160.sources } }
 const carried = (/** @type {string} */ era, /** @type {string} */ id) => Object.hasOwn(carriedEvidence[era] ?? {}, id)
-/** A record's evidence in an edition that carries it, over its evidence in the edition that one builds on. */
+/** A record's evidence in an edition that carries it, over its evidence in the editions that one builds on. */
 function carriedRecord(/** @type {string} */ era, /** @type {string} */ id) {
   const own = carriedEvidence[era][id]
-  const base = carriedOn[era] && carriedEvidence[carriedOn[era]][id]
+  const earlier = carriedOn[era]
+  const base = earlier && carriedEvidence[earlier][id] ? carriedRecord(earlier, id) : undefined
   return base ? { ...base, ...own, grades: { ...base.grades, ...own.grades }, sourceIds: [...new Set([...base.sourceIds, ...own.sourceIds])] } : own
 }
 
@@ -132,7 +136,8 @@ function visible(properties, era, reading, arcades) {
     (!properties.reading || era === 'c1000' || properties.reading === reading) &&
     (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
     (era !== 'c1120' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
-    (!properties.alternative || arcades === undefined || arcades === properties.alternative)
+    (era !== 'c1160' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
+    (!properties.alternative || arcades === undefined || arcades.split(',').includes(properties.alternative))
 }
 
 export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades = undefined, inscription = undefined) {

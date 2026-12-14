@@ -200,6 +200,12 @@ export function region(polygons) {
       }
     }
   }
+  const sliverSide = (/** @type {number[]} */ a, /** @type {number[]} */ b) => {
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const [nx, ny] = [-(b[1] - a[1]) / length * 0.02, (b[0] - a[0]) / length * 0.02]
+    const middle = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+    return !contains([middle[0] + nx, middle[1] + ny]) || !contains([middle[0] - nx, middle[1] - ny])
+  }
   return {
     contains,
     /** Boundary edges in ring order, with the side of the set. */
@@ -225,10 +231,12 @@ export function region(polygons) {
       }
       return true
     },
-    /** Whether a whole quadrilateral lies inside the set. @param {number[][]} quad */
-    containsQuad(quad) {
+    /** Whether a whole quadrilateral lies inside the set. With `slivers`, an edge with the set on both sides 0.4 m out but
+     * not on both sides 2 cm out, the side of a sliver of marsh or flat between two cells, also counts as a boundary.
+     * @param {number[][]} quad @param {boolean} [slivers] */
+    containsQuad(quad, slivers = false) {
       if (!quad.every(contains)) return false
-      return !index.near(bounds(quad)).some(({ a, b, bank }) => bank && segmentMeetsQuad(a, b, quad))
+      return !index.near(bounds(quad)).some(({ a, b, bank }) => (bank || slivers && sliverSide(a, b)) && segmentMeetsQuad(a, b, quad))
     },
   }
 }
@@ -325,8 +333,10 @@ export function bankSamples(land, water, spacing) {
  *   their setbacks. Without a period, rows beyond the list go on at the step between its first two; with one, the list repeats.
  * @typedef {{id: string, anchors: number[][], households: number, huts: number, elite: number, large: number,
  *   extentHa: number, extentMaxHa: number, radiusM: number, densityMaxPerHa: number, rows?: RowScheme, masonry?: number,
- *   discM?: number}} NucleusTarget The ground within `discM` of the anchors that a nucleus holds is reported as its disc ground.
+ *   discM?: number, perHa?: number, eliteShare?: number, masonryShare?: number}} NucleusTarget The ground within `discM`
+ * of the anchors that a nucleus holds is reported as its disc ground; with `perHa` the nucleus takes its households from it.
  * @typedef {{frontageM: number, setbacksM: number[], rowPenaltyM: number, gapM: number, siteMarginM: number, groundCheckM?: number,
+ *   slivers?: boolean,
  *   buildingsPerHousehold: number, maxReachM: number, maxDepthM: number, sampleM: number, landing: {widthM: number, reachM: number},
  *   types: Record<string, BuildingType>, houseWidthsM: number[], houseLengthsM: number[], eavesM: number[],
  *   shingleShare: number, pitch: {thatch: number, shingle: number}, masonryWalls?: string[], masonryAtBank?: boolean}} PlacementRules
@@ -446,7 +456,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
   const free = rect => !placed.near(bounds(corners(rect, rules.gapM))).some(other => rectsMeet(rect, other, rules.gapM))
   const fits = (rect, needsLand = true) => {
     const quad = corners(rect)
-    return (!needsLand || land.containsQuad(quad)) && clearOf(corners(rect, rules.siteMarginM), rules.siteMarginM) &&
+    return (!needsLand || land.containsQuad(quad, rules.slivers)) && clearOf(corners(rect, rules.siteMarginM), rules.siteMarginM) &&
       free(rect) && (!needsLand || solid(land, rect, rules.groundCheckM))
   }
   const occupy = rect => placed.add(rect, bounds(corners(rect)))
@@ -455,6 +465,15 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
   /** @type {Map<string, number>} */
   const extentRadius = new Map()
   for (const nucleus of nuclei) {
+    // A hamlet counted from its ground, such as a church hamlet new at c. 1160, takes its households from the free ground
+    // of its disc at its density, and its two-level and masonry houses from the edition's shares of them.
+    if (nucleus.perHa) {
+      const ha = extentWithin(nucleus, nucleus.discM)
+      nucleus.households = Math.round(ha * nucleus.perHa)
+      nucleus.elite = Math.round(nucleus.households * nucleus.eliteShare)
+      nucleus.masonry = Math.round(nucleus.households * nucleus.masonryShare)
+      nucleus.extentHa = Math.max(Math.round(ha * 10) / 10, 0.1)
+    }
     const own = slots.get(nucleus.id)
       .map((slot, order) => ({ ...slot, order, score: slot.distance + rules.rowPenaltyM * slot.row }))
       .sort((a, b) => a.tier - b.tier || a.score - b.score || a.order - b.order)
