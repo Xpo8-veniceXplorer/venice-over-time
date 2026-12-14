@@ -1,0 +1,45 @@
+[
+  {
+    "path": "research/data/city-population.json",
+    "title": {
+      "en": "Residents of the historic city by edition",
+      "it": "Abitanti della città storica per edizione"
+    },
+    "summary": {
+      "en": "The residents of the six sestieri with the Giudecca, or before them the Rialto archipelago, at each of the 20 editions: census and register counts from 1871, the Republic’s counts from 1509 to 1797 and the 1857 Austrian census, scholarly estimates for 1338, and the working values and growth curve of the early population model before that. Each row gives its year, any range, a grade with the reasoning and its sources. The people bake scales each edition’s passers-by to these figures.",
+      "it": "Gli abitanti dei sei sestieri con la Giudecca, o prima di essi dell’arcipelago realtino, in ciascuna delle 20 edizioni: censimenti e anagrafe dal 1871, i conteggi della Repubblica dal 1509 al 1797 e il censimento austriaco del 1857, le stime degli studiosi per il 1338 e, prima, i valori di lavoro e la curva di crescita del modello della popolazione antica. Ogni riga dà l’anno, l’eventuale intervallo, un grado con il ragionamento e le fonti. La cottura delle persone proporziona i passanti di ogni edizione a queste cifre."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1000",
+      "c1050",
+      "c1100",
+      "c1120",
+      "c1160",
+      "c1200",
+      "c1346",
+      "1500",
+      "c1600",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce",
+      "giudecca"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]

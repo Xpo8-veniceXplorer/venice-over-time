@@ -1,0 +1,74 @@
+[
+  {
+    "id": "city-population-c1729-count",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "castello/c1729",
+      "dorsoduro/c1729",
+      "san-marco/c1729",
+      "san-polo/c1729",
+      "santa-croce/c1729",
+      "giudecca/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No count of the city’s people near 1729 has been read. The model takes the mean of Beltrami’s counts of 1760 and 1797.",
+      "it": "Non si è letto alcun conteggio degli abitanti vicino al 1729. Il modello prende la media dei conteggi di Beltrami del 1760 e del 1797."
+    },
+    "settle": {
+      "en": "Beltrami’s table of counts (Storia della popolazione di Venezia, 1954, p. 59) or Rosina’s reconstruction of 1633–1797 (2000), read for the years nearest 1729.",
+      "it": "La tavola dei conteggi di Beltrami (Storia della popolazione di Venezia, 1954, p. 59) o la ricostruzione di Rosina per il 1633–1797 (2000), letta per gli anni più vicini al 1729."
+    },
+    "notes": [
+      "research/notes/city/people-at-work.md"
+    ]
+  },
+  {
+    "id": "city-population-c1200-estimate",
+    "areaEditions": [
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "giudecca/c1200"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No count or estimate of the city’s people at c. 1200 has been found. The model runs the early growth curve, from 12,000 in 1000 to 133,000 in 1338.",
+      "it": "Non si è trovato alcun conteggio o stima degli abitanti della città intorno al 1200. Il modello applica la curva di crescita antica, da 12.000 nel 1000 a 133.000 nel 1338."
+    },
+    "settle": {
+      "en": "A dated estimate of the city around 1200, for example from the parish registers, the fleets of the Fourth Crusade or the estimo.",
+      "it": "Una stima datata della città intorno al 1200, per esempio dalle parrocchie, dalle flotte della quarta crociata o dall’estimo."
+    },
+    "notes": [
+      "research/notes/city/people-at-work.md"
+    ]
+  },
+  {
+    "id": "city-population-1846-readings",
+    "areaEditions": [
+      "cannaregio/1846",
+      "castello/1846",
+      "dorsoduro/1846",
+      "san-marco/1846",
+      "san-polo/1846",
+      "santa-croce/1846",
+      "giudecca/1846"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Two readings of the Austrian tables differ for 1846: nearly 128,000 (Del Negro) and more than 123,000 on the eve of 1848 (Derosas). The model takes their mean.",
+      "it": "Due letture delle tavole austriache divergono per il 1846: quasi 128.000 (Del Negro) e oltre 123.000 alla vigilia del 1848 (Derosas). Il modello ne prende la media."
+    },
+    "settle": {
+      "en": "The Austrian Tafeln zur Statistik for 1846, read for the city with and without the garrison and visitors.",
+      "it": "Le Tafeln zur Statistik austriache del 1846, lette per la città con e senza guarnigione e forestieri."
+    },
+    "notes": [
+      "research/notes/city/people-at-work.md"
+    ]
+  }
+]
