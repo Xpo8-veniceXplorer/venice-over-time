@@ -66,10 +66,17 @@
     },
     "osm": {
       "title": {
-        "en": "OpenStreetMap contributors, present-day crossings and campi",
-        "it": "Contributori di OpenStreetMap, attraversamenti e campi odierni"
+        "en": "OpenStreetMap contributors, present-day streets, crossings and campi",
+        "it": "Contributori di OpenStreetMap, vie, attraversamenti e campi odierni"
       },
       "url": "https://www.openstreetmap.org/copyright"
+    },
+    "register-1808-geometries": {
+      "title": {
+        "en": "EPFL Time Machine, geometries of the 1808 Venetian land register, pinned",
+        "it": "EPFL Time Machine, geometrie del catasto veneziano del 1808, versione fissata"
+      },
+      "url": "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_geometries.geojson"
     }
   },
   "activities": {
@@ -745,6 +752,81 @@
       "where": {
         "en": "Near a bridge.",
         "it": "Vicino a un ponte."
+      }
+    },
+    "ways": {
+      "anchors": "ways",
+      "areas": [
+        "cannaregio",
+        "castello",
+        "dorsoduro",
+        "san-marco",
+        "san-polo",
+        "santa-croce",
+        "giudecca"
+      ],
+      "ways": [
+        "pedestrian",
+        "footway"
+      ],
+      "closed": [
+        "castello-arsenale-precinct"
+      ],
+      "spacingM": 10,
+      "lanesM": [
+        0.5,
+        -0.5,
+        0,
+        1,
+        -1,
+        1.5,
+        -1.5
+      ],
+      "radiusM": 15,
+      "maxWalkM": 20,
+      "count": [
+        0,
+        0.45,
+        3
+      ],
+      "hubs": [
+        {
+          "id": "rialto",
+          "coordinate": [
+            12.33593,
+            45.43804
+          ],
+          "radiusM": 700,
+          "factor": 3
+        },
+        {
+          "id": "san-marco",
+          "coordinate": [
+            12.33884,
+            45.43414
+          ],
+          "radiusM": 700,
+          "factor": 3
+        }
+      ],
+      "mix": {
+        "pedestrian": 1
+      },
+      "facing": "lanes",
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "On a street, quay or campo that the modern map draws as a public way, where it lies on the edition’s own open ground: clear of the edition’s water, walls and gardens, and outside the Arsenale precinct of the 1808 register, a closed state yard. Whether each stretch was public at the date is not checked against a dated plan. Passers-by keep to either side of the way and walk a stretch of it there and back. Their places, walks and number are illustrative, the number rising towards Rialto and San Marco.",
+          "it": "In una calle, su una fondamenta o in un campo che la carta moderna disegna come via pubblica, dove cade sul suolo libero dell’edizione: fuori dall’acqua, dai muri e dai giardini dell’edizione, e fuori dal recinto dell’Arsenale del catasto del 1808, cantiere di Stato chiuso. Non si verifica su una pianta datata che ogni tratto fosse pubblico alla data. I passanti stanno ai due lati della via e ne percorrono un tratto avanti e indietro. Posizioni, percorsi e numero sono indicativi, e il numero cresce verso Rialto e San Marco."
+        },
+        "sourceIds": [
+          "osm",
+          "register-1808-geometries"
+        ]
+      },
+      "where": {
+        "en": "On a street or quay.",
+        "it": "In una calle o su una fondamenta."
       }
     }
   },
