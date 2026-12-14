@@ -99,11 +99,11 @@ The totals include the passers-by and the islands. The last column lists the tra
 | --- | ---: | --- |
 | 421 | 24 | Porters at Altinum's harbour gate |
 | c. 540 | 71 | Porters at Altinum and on Torcello's quay; salt workers and fishers at Lio Piccolo, conjectural |
-| c. 700 | 296 | Gardeners and herders of the conjectural settlement |
-| c. 840 | 1342 | Gardeners and herders of the conjectural settlement |
-| c. 1000 | 4026 | Gardeners and herders of the conjectural settlement |
-| c. 1100 | 7464 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
-| c. 1120 | 8500 | Gardeners, herders and workers at the Rialto market |
+| c. 700 | 291 | Gardeners and herders of the conjectural settlement |
+| c. 840 | 1341 | Gardeners and herders of the conjectural settlement |
+| c. 1000 | 4025 | Gardeners and herders of the conjectural settlement |
+| c. 1100 | 7463 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
+| c. 1120 | 8495 | Gardeners, herders and workers at the Rialto market |
 | c. 1200 | 13606 | Porters at the Rialto market |
 | c. 1346 | 31412 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
 | 1500 | 31426 | Water carriers, Rialto porters, vegetable sellers and fishmongers |

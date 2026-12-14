@@ -538,7 +538,9 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     const stat = stats[ruleId] = { anchors: anchors.length, target: 0, placed: 0 }
     for (const anchor of anchors) {
       const [low, base, top] = anchor.count ?? rule.count
-      const [working, high] = rule.crowd && inCity(anchor.x, anchor.y) ? [base * scale, top * scale] : [base, top]
+      // A crowd anchor in the city scales, and its people stand in the city too.
+      const city = rule.crowd && inCity(anchor.x, anchor.y)
+      const [working, high] = city ? [base * scale, top * scale] : [base, top]
       // Each anchor takes the working number on average: a share of one more person, by its own seeded value, and never
       // more than the whole people its high value allows.
       const want = Math.max(low, Math.min(Math.floor(high), Math.floor(working + unitHash(record.edition + ruleId + anchor.id))))
@@ -596,7 +598,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
             for (let s = 0; s < steps && !spot; s++) {
               const angle = turn + 2 * Math.PI * s / steps
               const [x, y] = rounded(anchor.x + radius * Math.cos(angle), anchor.y + radius * Math.sin(angle))
-              if (clear(x, y, reach)) spot = [x, y]
+              if ((!city || inCity(x, y)) && clear(x, y, reach)) spot = [x, y]
             }
           }
         }

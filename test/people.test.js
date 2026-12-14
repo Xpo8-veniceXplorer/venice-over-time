@@ -60,9 +60,8 @@ test('each edition draws its share of the city’s residents, and the medieval a
     assert.equal(city.target, cityTarget(id), id + ': the shipped target is stale, run node scripts/people.mjs ' + id)
     const inside = people.filter(row => inCity(...toLocal([row[2], row[3]]))).length
     assert.equal(inside, city.placed, id)
-    // The surplus is left out, so the city holds its target exactly where its streets and houses have room, and Today
-    // always holds 13,000. Elsewhere a full stretch may leave it up to 3%, or ten people, short.
-    assert.ok(inside <= city.target && inside >= city.target - Math.max(10, 0.03 * city.target), `${id}: ${inside} people in the city against ${city.target}`)
+    // The bake aims above the target and leaves out the surplus, so the city holds its target exactly; Today holds 13,000.
+    assert.equal(inside, city.target, `${id}: ${inside} people in the city against ${city.target}`)
     if (id === 'today') assert.equal(inside, 13000)
     if (editionYear(id) >= 1200) {
       assert.ok(people.filter(row => row[1] === 'pedestrian' && row[8]).length >= 40, id + ': walking pedestrians')
