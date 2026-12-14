@@ -172,6 +172,21 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
   ]
 }
 
+/**
+ * The review grade of a part of Santi Maria e Donato's model in c. 1200 or c. 1346, from that edition's appearance record,
+ * or undefined where the edition or the review mode has none.
+ * @param {string} eraId @param {string | undefined} grade @param {string} tone
+ */
+export function donatoPartGrade(eraId, grade, tone) {
+  if (!['c1200', 'c1346'].includes(eraId) || !['appearance', 'material', 'colour'].includes(grade ?? '')) return undefined
+  const appearance = appearanceFor(eraId, donatoId)
+  // The plain nave and aisle walls are graded with the façade, and the roofs with their covering (period-materials.js).
+  if (tone === 'donato-nave') return appearance.facade.grade
+  if (tone === 'donato-roof') return appearance.roof.grade
+  if (grade !== 'material') return appearance.colour.grade
+  return (tone === 'donato-marble' ? appearance.trim : appearance.wall).grade
+}
+
 /** @param {{eraId: string, grade?: string, reading?: string, arcades?: string, water?: 'low' | 'working' | 'high',
  *   settlement?: string, onBusy?: (busy: boolean) => void}} options */
 export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', water = 'working', settlement = '', onBusy = undefined }) {
@@ -187,15 +202,9 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
   const landmarks = earlySceneLandmarks(eraId, features, reading, arcades, water)
     .map(landmark => relief ? onRelief(landmark, eraId, water, sites) : landmark)
   const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
-  const donatoAppearance = eraId === 'c1200' && grades?.has(donatoId) ? appearanceFor(eraId, donatoId) : undefined
   return renderLandmarks(landmarks, grades ? (id, tone) => {
-    if (id === donatoId && donatoAppearance && ['appearance', 'material', 'colour'].includes(grade)) {
-      // The plain nave and aisle walls are graded with the façade, and the roofs with their covering (period-materials.js).
-      if (tone === 'donato-nave') return donatoAppearance.facade.grade
-      if (tone === 'donato-roof') return donatoAppearance.roof.grade
-      if (grade !== 'material') return donatoAppearance.colour.grade
-      return (tone === 'donato-marble' ? donatoAppearance.trim : donatoAppearance.wall).grade
-    }
+    const donatoPart = id === donatoId ? donatoPartGrade(eraId, grade, tone) : undefined
+    if (donatoPart) return donatoPart
     if ((id === sanNicoloId || arsenaleMeshIds.includes(id) || ordinaryEarlyRoof(eraId, id) || drawsEarlyRoof(eraId, id)) &&
       (grade === 'material' || grade === 'colour')) {
       const appearance = appearanceFor(eraId, id)
