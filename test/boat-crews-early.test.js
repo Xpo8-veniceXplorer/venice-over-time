@@ -8,7 +8,7 @@ import { crewTriangles } from '../src/boat-crew.js'
 import { hullFrame } from '../src/boat-forms.js'
 import { prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup } from '../src/early-block-roofs.js'
-import { earlyCrew, earlyCrewGrade, earlyCrewTriangles, outlineFrame } from '../src/early-boat-crews.js'
+import { earlyCrew, earlyCrewBatch, earlyCrewGrade, earlyCrewTriangles, outlineFrame } from '../src/early-boat-crews.js'
 import { hullOutline } from '../src/early-settlement-water.js'
 
 const read = (/** @type {string} */ path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
@@ -192,12 +192,57 @@ test('the 3D scene draws a crew on each boat under way, each triangle naming its
       const { ids, faces } = mesh.geometry.userData.faceRecords
       return { mesh, ids: new Set([...faces].map(face => ids[face])) }
     }
-    const { ids } = crewed(earlyBlockRoofGroup(blocks, origin, scale))
+    const { mesh: plain, ids } = crewed(earlyBlockRoofGroup(blocks, origin, scale))
     assert.deepEqual([...ids].sort(), underWay(edition).map(({ properties }) => properties.id).sort(), edition)
+    // Each face lies within a few metres of the boat it names: the crew and its oars stay on and beside their own hull.
+    const { ids: names, faces } = plain.geometry.userData.faceRecords
+    const position = plain.geometry.getAttribute('position')
+    const local = (/** @type {number[]} */ [lng, lat]) => {
+      const point = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
+      return [(point.x - origin.x) / scale, (origin.y - point.y) / scale]
+    }
+    const centres = new Map(underWay(edition).map(({ properties, geometry }) => {
+      const ring = geometry.coordinates[0].slice(0, -1).map(local)
+      return [properties.id, [0, 1].map(axis => ring.reduce((sum, point) => sum + point[axis], 0) / ring.length)]
+    }))
+    let furthest = 0
+    for (let face = 0; face < Math.min(faces.length, position.count / 3); face++) {
+      const centre = centres.get(names[faces[face]])
+      assert.ok(centre, edition + ': face ' + face + ' names a boat under way')
+      for (let k = 0; k < 3; k++) {
+        furthest = Math.max(furthest, Math.hypot(position.getX(3 * face + k) - centre[0], position.getY(3 * face + k) - centre[1]))
+      }
+    }
+    assert.ok(furthest < 5, edition + ': a crew face ' + furthest.toFixed(2) + ' m from its own boat')
+    assert.equal(faces.length, position.count / 3, edition + ': one record for each face')
     const { mesh } = crewed(earlyBlockRoofGroup(blocks, origin, scale, 'roof'))
     const colours = mesh.geometry.getAttribute('color').array
     const neutral = earlyBlockRoofGroup(blocks, origin, scale, 'roof').children
       .find((/** @type {any} */ child) => child.material?.name === 'early-block-craft-grade-N').material.color.toArray()
     for (let i = 0; i < colours.length; i += 3) assert.deepEqual([...colours.slice(i, i + 3)].map(value => Math.round(value * 1e4)), neutral.map(value => Math.round(value * 1e4)))
   }
+})
+
+test('an inspection shows the crew attribute that answers each of the map’s attributes', () => {
+  const attributes = ['propulsion', 'count', 'stance', 'oars', 'position', 'appearance', 'date']
+  // Each grade names its attribute, so the test tells every mapping apart.
+  const crew = /** @type {any} */ ({ grades: Object.fromEntries(attributes.map(attribute => [attribute, { grade: attribute }])) })
+  const shown = Object.fromEntries(['position', 'footprint', 'height', 'roof', 'appearance', 'material', 'colour', 'date']
+    .map(attribute => [attribute, earlyCrewGrade(crew, attribute)]))
+  assert.deepEqual(shown, {
+    position: 'position', footprint: 'oars', height: 'stance', roof: 'N', appearance: 'appearance', material: 'appearance',
+    colour: 'appearance', date: 'date',
+  })
+})
+
+test('a crew is lifted with the water or ground under its boat', () => {
+  const outline = hullOutline({ centre: [12, 30], u: [0.6, 0.8], halfLength: 3.5, halfWidth: 0.7 })
+  const properties = { item: 'boat-under-way', boat: 'plank-boat', height: 0.4 }
+  const [level, raised] = [0, 1.25].map(base => {
+    const batch = earlyCrewBatch('c1100')
+    batch.add(properties, outline, 0, base)
+    return batch.positions
+  })
+  assert.ok(level.length > 0 && level.length === raised.length)
+  for (let i = 0; i < level.length; i++) assert.ok(Math.abs(raised[i] - level[i] - (i % 3 === 2 ? 1.25 : 0)) < 1e-9, 'corner value ' + i)
 })
