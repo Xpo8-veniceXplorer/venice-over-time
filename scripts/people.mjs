@@ -1,9 +1,10 @@
 // Place each edition's people at work: node scripts/people.mjs [edition ...]
 // Reads the edition's record (research/data/people/<edition>.json) and its open ground, and writes
 // public/city/people/<edition>.json: the record, so the reader needs no second file, and the people it places. Each
-// rule names its anchors: the wellheads the edition draws, the sites it lists, or the gardens and pens of the
-// conjectural settlement. A person stands wholly on open ground, clear of water, walls, bridges and wellheads, and of
-// every other person. People on the water belong to the boats (scripts/boats.mjs), not to this layer.
+// rule names its anchors: the wellheads the edition draws, the sites it lists, the public ways of the modern map, or the
+// gardens and pens of the conjectural settlement. A person stands wholly on open ground, clear of water, walls, bridges
+// and wellheads, and of every other person. People on the water belong to the boats (scripts/boats.mjs), not to this
+// layer.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { log } from 'node:console'
 import { argv } from 'node:process'
@@ -13,7 +14,7 @@ import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { Box3 } from 'three'
-import { exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
+import { areaPolygons, exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
 import { bridges1500 } from '../src/bridges-1500.js'
 import { periodBridgeEditions } from '../src/bridges-period.js'
 import { addIslandPeople, islandClearances } from './island-people.mjs'
@@ -105,6 +106,12 @@ const tileOf = ([lng, lat], z) => {
   const n = 2 ** z
   return [Math.floor((lng + 180) / 360 * n), Math.floor((1 - Math.asinh(Math.tan(lat * radians)) / Math.PI) / 2 * n)]
 }
+/** A tile's extent, [west, south, east, north] in degrees. */
+const tileBounds = (tx, ty, z) => {
+  const n = 2 ** z
+  const lat = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) / radians
+  return [tx / n * 360 - 180, lat(ty + 1), (tx + 1) / n * 360 - 180, lat(ty)]
+}
 function readTile(path) {
   // A pooled Node buffer can start at a byte offset that Pbf ignores, so copy the bytes first.
   return existsSync(path) ? new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))) : undefined
@@ -179,8 +186,105 @@ export function segmentDistance([px, py], [ax, ay], [bx, by]) {
   return Math.hypot(px - ax - t * dx, py - ay - t * dy)
 }
 
+const wayCache = new Map()
+/** The closed precincts a rule names, from their district-work records, as a lookup in local metres. @param {any} rule */
+function closedGround(rule) {
+  const closed = new PolygonIndex()
+  for (const precinct of rule.closed ?? []) {
+    const { geometry } = JSON.parse(readFileSync(join(root, 'research/data/district-work', precinct + '.json'), 'utf8')).precinct
+    for (const polygon of polygonsOf(geometry)) closed.add(localRings(polygon))
+  }
+  return closed
+}
+
+/**
+ * Points along the public ways of the pinned modern map inside the rule's areas, one every `spacingM`, each with the
+ * way's direction there. Bridges, covered passages and the closed precincts the rule names (district-work records) are
+ * left out. Each tile keeps only the points inside its own extent, so a way that runs into the next tile's margin is not
+ * counted twice.
+ * @param {{areas: string[], ways: string[], spacingM: number, closed?: string[]}} rule
+ * @returns {{id: string, coordinate: number[], along: number[]}[]}
+ */
+export function wayAnchors(rule) {
+  const key = JSON.stringify([rule.areas, rule.ways, rule.spacingM, rule.closed])
+  if (wayCache.has(key)) return wayCache.get(key)
+  const areas = new PolygonIndex()
+  for (const { rings } of areaPolygons(rule.areas)) areas.add(rings)
+  const closed = closedGround(rule)
+  const anchors = []
+  const folder = join(root, 'public/modern/14')
+  const numbers = names => names.map(name => Number(name.replace(/\.pbf$/, ''))).sort((a, b) => a - b)
+  for (const tx of numbers(readdirSync(folder))) for (const ty of numbers(readdirSync(join(folder, String(tx))))) {
+    const [west, south, east, north] = tileBounds(tx, ty, 14)
+    const layer = readTile(join(folder, `${tx}/${ty}.pbf`))?.layers.transportation
+    for (let i = 0; i < (layer?.length ?? 0); i++) {
+      const feature = layer.feature(i)
+      const { class: kind, subclass, brunnel } = feature.properties
+      if (kind !== 'path' || !rule.ways.includes(String(subclass)) || brunnel) continue
+      const geometry = feature.toGeoJSON(tx, ty, 14).geometry
+      const lines = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.type === 'MultiLineString'
+        ? geometry.coordinates : polygonsOf(geometry).flat()
+      for (const line of lines) {
+        let next = rule.spacingM / 2, walked = 0
+        for (let k = 1; k < line.length; k++) {
+          const [ax, ay] = toLocal(line[k - 1]), [bx, by] = toLocal(line[k])
+          const length = Math.hypot(bx - ax, by - ay)
+          for (; length && next <= walked + length; next += rule.spacingM) {
+            const t = (next - walked) / length
+            const x = ax + t * (bx - ax), y = ay + t * (by - ay)
+            const [lng, lat] = toLngLat([x, y])
+            if (lng < west || lng >= east || lat < south || lat >= north || !areas.at(x, y) || closed.at(x, y)) continue
+            anchors.push({ id: 'w' + anchors.length.toString(36), coordinate: [+lng.toFixed(7), +lat.toFixed(7)],
+              along: [(bx - ax) / length, (by - ay) / length] })
+          }
+          walked += length
+        }
+      }
+    }
+  }
+  wayCache.set(key, anchors)
+  return anchors
+}
+
+/** The people placed so far, found by the 4 m cells around a point. */
+class Crowd {
+  constructor() {
+    /** @type {Map<string, any[]>} */
+    this.cells = new Map()
+  }
+  /** @param {{x: number, y: number}} person */
+  add(person) {
+    const key = Math.floor(person.x / 4) + ',' + Math.floor(person.y / 4)
+    if (!this.cells.has(key)) this.cells.set(key, [])
+    this.cells.get(key).push(person)
+  }
+  /** Everyone in the cells within `radius` of a point, and perhaps a few farther. */
+  near(x, y, radius) {
+    const found = []
+    for (let i = Math.floor((x - radius) / 4); i <= Math.floor((x + radius) / 4); i++) {
+      for (let j = Math.floor((y - radius) / 4); j <= Math.floor((y + radius) / 4); j++) found.push(...this.cells.get(i + ',' + j) ?? [])
+    }
+    return found
+  }
+}
+
+/**
+ * The count at a point of a rule with hubs: the working number rises towards each hub, up to its factor at the centre,
+ * and never above the rule's high value. Without hubs, the rule's own count. @param {any} rule
+ */
+function busier(rule, x, y) {
+  if (!rule.hubs) return undefined
+  const [low, working, high] = rule.count
+  const factor = Math.max(1, ...rule.hubs.map(hub => {
+    const [hx, hy] = toLocal(hub.coordinate)
+    return 1 + (hub.factor - 1) * Math.max(0, 1 - Math.hypot(x - hx, y - hy) / hub.radiusM)
+  }))
+  return [low, Math.min(high, working * factor), high]
+}
+
 /** Use the same anchors when loading nearby obstacles and when placing the people. */
 function sitesFor(id, rule) {
+  if (rule.anchors === 'ways') return wayAnchors(rule)
   if (rule.anchors === 'campi') {
     // The public spaces survive the removal of the wellheads themselves.
     return campoFixturesFor('1500').map(({ id, coordinate }) => ({ id, coordinate }))
@@ -305,11 +409,13 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
     if (year < activity.years[0] || year > activity.years[1]) throw new Error(`${record.edition}: ${id} is dated ${activity.years.join('–')}`)
   }
   const placed = []
+  const crowd = new Crowd()
   const walkers = []
   const ids = new Set()
   const reaches = Object.fromEntries(Object.entries(record.activities).map(([key, activity]) => [key, figureReach(activity.form)]))
+  const widest = Math.max(...Object.values(reaches))
   const clear = (x, y, reach) => open(x, y, reach) &&
-    placed.every(other => Math.hypot(other.x - x, other.y - y) >= other.reach + reach + clearanceM)
+    crowd.near(x, y, reach + widest + clearanceM).every(other => Math.hypot(other.x - x, other.y - y) >= other.reach + reach + clearanceM)
   // A person is checked where they ship: at their rounded coordinate.
   const rounded = (x, y) => toLocal(toLngLat([x, y]).map(value => +value.toFixed(7)))
   const bearingTo = (x, y, tx, ty) => ((Math.atan2(tx - x, ty - y) / radians) % 360 + 360) % 360
@@ -319,6 +425,7 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
     ids.add(id)
     person.id = id
     placed.push(person)
+    crowd.add(person)
   }
 
   // Figures placed one by one: at their recorded place, or the nearest open ground within their radius.
@@ -340,6 +447,9 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
 
   /** @type {Record<string, {anchors: number, target: number, placed: number}>} */
   const stats = {}
+  // Where each rule's people may not stand or walk, such as the Arsenale for passers-by.
+  const closedFor = Object.fromEntries(Object.entries(record.rules ?? {}).filter(([, rule]) => rule.closed)
+    .map(([ruleId, rule]) => [ruleId, closedGround(rule)]))
   for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
     const anchors = rule.anchors === 'wellheads' ? wells.map(({ id, x, y }) => ({ id, x, y, radius: rule.radiusM }))
       : rule.anchors === 'plots' ? plots.filter(({ use }) => rule.uses.includes(use)).map(plot => {
@@ -349,8 +459,9 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
       })
         : sitesFor(record.edition, rule).map(site => {
           const [x, y] = toLocal(site.coordinate)
-          return { id: site.id, x, y, radius: site.radiusM ?? rule.radiusM, count: site.count }
-        })
+          return { id: site.id, x, y, radius: site.radiusM ?? rule.radiusM, count: site.count ?? busier(rule, x, y), along: site.along }
+        // A modern way counts only where it crosses the edition's own open ground, not its water or buildings.
+        }).filter(anchor => !anchor.along || open(anchor.x, anchor.y, 0))
     const stat = stats[ruleId] = { anchors: anchors.length, target: 0, placed: 0 }
     for (const anchor of anchors) {
       const [low, working, high] = anchor.count ?? rule.count
@@ -362,7 +473,27 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
         const activity = pick(rule.mix, unitHash(key + 'activity'))
         const reach = reaches[activity]
         let spot
-        if (anchor.plot) {
+        if (anchor.along) {
+          // On the way: at a seeded step along it, in a lane to the right of the direction of travel, or else at the
+          // stretch's other steps and in its other lanes, so passers-by spread along the street and keep to their side.
+          const [ux, uy] = anchor.along
+          const half = rule.spacingM / 2
+          const first = Math.floor(unitHash(key + 'start') * (4 * half + 1)) / 2 - half
+          const steps = [first]
+          for (let d = 0.5; d <= 2 * half; d += 0.5) steps.push(...[first + d, first - d].filter(s => Math.abs(s) <= half))
+          const side = unitHash(key + 'side') < 0.5 ? 1 : -1
+          for (const along of steps) {
+            for (const lane of rule.lanesM) {
+              const [x, y] = rounded(anchor.x + along * ux + side * lane * uy, anchor.y + along * uy - side * lane * ux)
+              if (!closedFor[ruleId]?.at(x, y) && clear(x, y, reach)) {
+                // The right-hand lane walks with the way's direction, the left-hand one against it.
+                spot = [x, y, Math.atan2(ux, uy) / radians + (side * lane < 0 || (!lane && side < 0) ? 180 : 0)]
+                break
+              }
+            }
+            if (spot) break
+          }
+        } else if (anchor.plot) {
           // A seeded point inside the plot whose whole reach stays in it.
           const xs = anchor.plot.rings[0].map(([x]) => x)
           const ys = anchor.plot.rings[0].map(([, y]) => y)
@@ -395,7 +526,7 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
         }
         if (!spot) continue
         const [x, y] = spot
-        const facing = rule.facing === 'anchor' ? bearingTo(x, y, anchor.x, anchor.y)
+        const facing = rule.facing === 'lanes' ? spot[2] : rule.facing === 'anchor' ? bearingTo(x, y, anchor.x, anchor.y)
           : rule.facing === 'away-or-anchor' ? bearingTo(x, y, anchor.x, anchor.y) + (unitHash(key + 'away') < 0.5 ? 0 : 180)
             : unitHash(key + 'bearing') * 360
         const person = { id: `${record.edition}-${ruleId}-${Math.floor(unitHash(key) * 36 ** 6).toString(36).padStart(6, '0')}`,
@@ -409,18 +540,23 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
   // Keep every original placement. A carrier can walk either way along the bearing, within the site's radius.
   // Check each quarter metre against the ground and reserve the whole walk against later carriers, even on turns.
   const point = (p, d) => [p.x + d * Math.sin(p.bearing * radians), p.y + d * Math.cos(p.bearing * radians)]
-  const maxWalk = 6
+  // Six metres unless a rule allows passers-by a longer stretch of street.
+  const walkLimit = person => record.rules[person.rule]?.maxWalkM ?? 6
+  const longest = Math.max(6, ...Object.values(record.rules ?? {}).map(rule => rule.maxWalkM ?? 6))
   for (const { person, anchor } of walkers) {
+    const maxWalk = walkLimit(person)
     // Only nearby routes can intersect, even if both walkers head straight towards each other.
-    const neighbours = placed.filter(other => other !== person && Math.hypot(other.x - person.x, other.y - person.y) <=
-      2 * maxWalk + person.reach + other.reach + clearanceM + 0.02)
+    const neighbours = crowd.near(person.x, person.y, maxWalk + longest + person.reach + widest + clearanceM + 0.02)
+      .filter(other => other !== person && Math.hypot(other.x - person.x, other.y - person.y) <=
+        maxWalk + longest + person.reach + other.reach + clearanceM + 0.02)
     // A carrier at a landing who starts on dry ground keeps to it, as at the Torcello quay beside the marsh.
     const dry = record.rules[person.rule]?.anchors === 'landings' && !marsh(person.x, person.y)
     const length = direction => {
       let distance = 0
       for (let d = 0.25; d <= maxWalk; d += 0.25) {
         const [x, y] = point(person, direction * d)
-        if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y))) break
+        if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y)) ||
+          closedFor[person.rule]?.at(x, y)) break
         if (neighbours.some(other =>
           segmentDistance([x, y], [other.x, other.y], point(other, other.walkM ?? 0)) < person.reach + other.reach + clearanceM + 0.02)) break
         distance = d
