@@ -178,6 +178,7 @@ Il *Palazzo ducale di Venezia* di Zanotto, vol. I (1853), elenca nell’indice d
 - **`early-ghetto-novo-island`.** Searches found the foundry decree of 29 May 1306 for the old getto, but nothing on the consolidation of the Ghetto Nuovo island in 1350. · Nulla sul consolidamento del 1350.
 - **`early-santa-lucia-c1200`.** Corner, pp. 251–252, cites a bull of Sixtus IV of 1478 in which the parishioners say the church was over 400 years old. He does not place the first church. · Il Corner non colloca la prima chiesa.
 - **`early-sant-elena-medieval-outlines`.** Corner, pp. 64–65, repeats the hospital of about 1175, the relics of 1211 and the grant of the whole island in 1233. He gives no shoreline. · Nessuna linea di riva.
+- **`early-campanili-heights`.** Corner, p. 343, transcribes the same San Polo inscription as Levi: the tower was finished on 22 December 1352. He gives no height. · Il Corner trascrive la stessa iscrizione di San Polo (22 dicembre 1352) senza altezza.
 - **`islands-medieval-burano-mazzorbo-ground`.** Capulli and others (2003) surveyed early traces around Burano. The paper is not open, so it was not read. · L’articolo non è in accesso aperto. [Capulli et al. 2003](https://air.uniud.it/handle/11390/878069)
 
 ## Map changes for a builder · Modifiche alla mappa per chi costruisce
