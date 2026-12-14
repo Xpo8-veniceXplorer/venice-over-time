@@ -130,6 +130,8 @@ La scheda BUR 2020 n. 8 dà una torre di ferro del 1912 e la sostituzione in pie
 
 ### `islands-murano-1997-orthophoto-date`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Advanced · Approfondita**
 
 On 11 December 2026, MASE OI.DATEVOLO.1994 returned AIMA record 128090w and August 1996 at Murano, Serenella and San Mattia. This verifies the source month at the three points before the 17 September 1997 map edition. The national black-and-white series still spans 1994–1998. The 1994 and 1999 CIRCE previews give independent coverage checks. The AIMA date points leave full footprint comparison and image-specific reuse open.

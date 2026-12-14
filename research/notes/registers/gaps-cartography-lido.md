@@ -56,6 +56,8 @@ L’11 dicembre 2026 sono state consultate le sette schede della Regione Veneto 
 
 ### `islands-lido-c1863-bathing`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Advanced · Approfondita**
 
 The July 1857 Gazzetta text contains a notice explicitly naming Fisola’s bathing establishment at Lido. The July–September 1863 OCR search turns up Chitarin’s establishments at the Salute, San Cassiano and San Moisè, which are city addresses. Murray 1863 p. 397 confirms seasonal bathing and steamer service, without identifying an operating beach structure. Nicoletto’s closure and 1867 rebuilding leave the possibility of a dormant 1857 structure still open.

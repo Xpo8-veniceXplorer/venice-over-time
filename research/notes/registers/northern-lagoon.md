@@ -146,7 +146,7 @@ The basis of the Torcello campanile attribution is now identified. Regional reco
 
 Recorded in [the gap file](../../directory/gaps/register-northern-lagoon.json).
 
-- `northern-lagoon-reg-1064-privilege`. The 1064 privilege listing the seven pievi is known only through Rando. Kehr's *Italia pontificia* VII is lending-only on the Internet Archive.
+- `northern-lagoon-reg-1064-privilege`. The 1064 privilege listing the seven pievi is known only through Rando. Kehr's *Italia pontificia* VII is lending-only on the Internet Archive. Settled 14 December 2026: [answers-2026-12-14-early-lagoon.md](answers-2026-12-14-early-lagoon.md).
 - `northern-lagoon-reg-lanfranchi-ammiana-edition`. Lanfranchi's *S. Lorenzo di Ammiana* is not read, including doc. 71 of 1185 and the leases that place the nunnery's chapels, mills and old bridge.
 - `northern-lagoon-reg-murano-early-ground-reports`. Three reports said to hold physical evidence for early Murano and Mazzorbo are known only from bibliographies: Zaccaria Ruggiu (1985), Calderoni and others (1998) and Bortoletto (1999).
 - `northern-lagoon-reg-sfd-1233-instrument`. The text of the 1233 donation of San Francesco del Deserto is unread. The friars' history and Corner (p. 602) say it concerns an island with a church already built, which supports the chapel locator. The 1865 history quotes only its vineyards and canals. This is a check on the source, not a likely correction.

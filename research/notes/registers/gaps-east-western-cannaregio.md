@@ -102,6 +102,8 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-ca-d-oro-1500`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-castello-cannaregio.md](answers-2026-12-14-castello-cannaregio.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open, partial evidence.** The façade contract printed by Cecchetti (Archivio veneto 31, pp. 201–204) gives the dimensions of the corner returns and merlons. The Franchetti biography records a reconstructed open stair and loss or removal of later additions after the purchase in 1894. The combination constrains the exterior front and warns against deriving the court’s 1500 plan solely from present fabric.
 
 **Aperto, riscontro parziale.** Il contratto edito da Cecchetti, Archivio veneto 31, pp. 201–204, misura risvolti e merli. La biografia Franchetti registra il rifacimento della scala esterna e le alterazioni rimosse dopo l’acquisto del 1894. Il cortile attuale non fissa la pianta del 1500.
@@ -125,6 +127,8 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 **Prossima verifica.** Leggere le condizioni e collegarne le adiacenze alle serie Fossati e a Ughi prima di dividere la cortina in singole case.
 
 ## `city-east-ghetto-novissimo`
+
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-castello-cannaregio.md](answers-2026-12-14-castello-cannaregio.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
 
 **Open, evidence still missing.** The public bibliographic record OL1771801M confirms the 1991 study La città degli ebrei without offering a full text. Concina’s separate urban-history chapter points to the book in note 27 after discussing the copper works and early housing, but the cited passage supplies no 1633 decree.
 

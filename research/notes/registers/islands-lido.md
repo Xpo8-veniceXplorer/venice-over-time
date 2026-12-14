@@ -235,7 +235,7 @@ Recorded in [the gap file](../../directory/gaps/islands-lido.json). The island c
 
 - `islands-lido-denaix-reuse`: whether the atlas may trace from Denaix's sheets under CC BY-NC-SA 4.0.
 - `islands-lido-austro-italian-sheets`: CIRCE locates 20 Censo stabile attivato entries for Malamocco. Their date and correction fields require verification on the sheets before grading footprints from c. 1863 to 1913.
-- `islands-lido-c1863-bathing`: whether a bathing establishment stood in c. 1863.
+- `islands-lido-c1863-bathing`: whether a bathing establishment stood in c. 1863. Settled 14 December 2026: [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md).
 - `islands-lido-jetty-dates`: when each arm of the Lido inlet's jetties was begun and finished.
 - `islands-lido-mose-works`: the dated outlines of each MOSE addition.
 - `islands-lido-1997-flight`: AIMA dates the four Lido sample points to August 1996. The requested regional or IUAV original for 1996–1997 remains to be located.

@@ -272,7 +272,7 @@ The full list is in [minor-islands-events.json](../../data/islands/minor-islands
 Recorded in [the gap file](../../directory/gaps/islands-minor.json). On 11 December 2026 the [follow-up source checks](gaps-minor-islands-and-torcello.md) identified a public-domain lagoon chart from the 1840–1913 interval, Admiralty 1483, published in 1893 and corrected through August 1901. They also document the 2024 AGEA imagery at all 37 present island locators. The IGM licences, ASVe permissions and pending area assignments have separate entries.
 
 - `minor-islands-reg-octagon-dates`. The octagons' dates and names conflict.
-- `minor-islands-reg-battery-dates`. The 19th-century batteries are undated.
+- `minor-islands-reg-battery-dates`. The 19th-century batteries are undated. Settled 14 December 2026: [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md).
 - `c1600-battery-islands` (in the c. 1600 gap file). Whether each battery island stood in 1846 and c. 1863.
 - `minor-islands-reg-la-grazia-1849`. Gardens or a powder magazine after 1810; the hospital undated.
 - `minor-islands-reg-sacca-sessola-phases`. Hospital works from 1892 or plans from 1904.

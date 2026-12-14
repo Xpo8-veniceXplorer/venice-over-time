@@ -52,6 +52,8 @@ Il canale correva lungo il lato orientale curvo di campo San Polo, con ponti pri
 
 ### `vpc-cartography-rio-terra-saoneri`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-santa-croce-san-polo.md](answers-2026-12-14-santa-croce-san-polo.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Advanced · Approfondita**
 
 The local chronology identifies the Rio dei Saoneri between the Frari and the Rio di San Polo, with a western fill to Calle dei Saoneri in 1779 and an eastern fill in 1824 leaving the Rio Amalteo. Tassini 1872 pp. 502–503 also names Calle dei Saoneri in his independent description of the bent Rio dei Nomboli; pp. 650–651 describe soap makers at the old Ponte dei Savoni without giving either fill year. The two descriptions must be placed on the map before identifying VPC 315 or using either date on the Nomboli branch.

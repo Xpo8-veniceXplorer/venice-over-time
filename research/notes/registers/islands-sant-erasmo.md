@@ -171,7 +171,7 @@ On 11 December 2026 the construction chronology was established. The San Marco s
 Recorded in [the gap file](../../directory/gaps/islands-sant-erasmo.json).
 
 - `sant-erasmo-reg-napoleonic-maps`. The Napoleonic maps of Sant'Erasmo (1808, mappa 12) and of the Giudecca with the islands (1809) are the last cadastral surveys before the Certosa was demolished. Not consulted.
-- `sant-erasmo-reg-certosa-monastery-plan`. Denaix places the monastery at the island's east end, but no plan of it was found and Denaix cannot be traced yet. Busato and Sfameni's book of 2009 was not read. Three ruined outlines in OpenStreetMap near 12.3737° E are unidentified.
+- `sant-erasmo-reg-certosa-monastery-plan`. Denaix places the monastery at the island's east end, but no plan of it was found and Denaix cannot be traced yet. Busato and Sfameni's book of 2009 was not read. Three ruined outlines in OpenStreetMap near 12.3737° E are unidentified. Settled 14 December 2026: [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md).
 - `sant-erasmo-reg-igm-sheets`. IGM 1:25,000 sheet 51 II N.E. Venezia, editions of 1887, 1908 and 1910, at the IUAV map library. Not found online.
 - `sant-erasmo-reg-censo-attivato`. The *Censo stabile attivato* map 119 of Sant'Erasmo and its fellow sheets for 1846–1868. Not consulted.
 - `sant-erasmo-reg-gallo-1552`. Domenico Gallo's map of 1552, the map of 1691, the drawing of 1777, and the 16th-century maps said to show towers on Sant'Erasmo. Not located.

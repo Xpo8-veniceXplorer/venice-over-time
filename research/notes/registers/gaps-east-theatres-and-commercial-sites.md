@@ -14,6 +14,8 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-fenice-early-dates`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-san-marco-citywide.md](answers-2026-12-14-san-marco-citywide.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open, partial evidence.** Balistreri’s DBI entry on Selva distinguishes the February 1789 site survey, the November contest and actual building beginning in 1790. Venezia e le sue lagune, pp. 395–398, says the first building took eighteen months and that the Meduna rebuilding after the fire was completed in a few months. The account lists construction interventions including raising the roof, but gives no start day or month for the rebuilding.
 
 **Aperto, riscontro parziale.** Balistreri nel DBI distingue il rilievo del febbraio 1789, il concorso di novembre e l’avvio dei lavori nel 1790. Venezia e le sue lagune, pp. 395–398, dà diciotto mesi per la prima fabbrica e pochi mesi per la ricostruzione Meduna, di cui non data l’inizio.
@@ -109,6 +111,8 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 **Prossima verifica.** Reperire il titolo edilizio della prima copertura o un rilievo pre-intervento datato con pianta, sezione e tetto.
 
 ## `city-east-teatro-verde`
+
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-san-marco-citywide.md](answers-2026-12-14-san-marco-citywide.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
 
 **Open, partial evidence.** The Ministry census, record 4627, gives the September 1952 start in its narrative but identifies 1953–54 as execution in its structured fields. Art Bonus independently dates opening to 11 July 1954 and attributes the project to Vietti and Scattolin. The small discrepancy within the census leaves foundation preparation versus main execution open.
 

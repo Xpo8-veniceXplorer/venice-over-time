@@ -170,7 +170,7 @@ Recorded in [the gap file](../../directory/gaps/islands-murano.json).
 - `islands-murano-1913-source`. No dated plan or photograph of Murano for 1913 was found, and no edition of IGM sheet 51 II NE near 1913.
 - `islands-murano-san-mattia-islet`. The medieval islet of San Mattia lies inside today's Sacca San Mattia and needs a historical fit before it is drawn.
 - `islands-murano-iron-lighthouse-site`. The 1912 iron lighthouse stood inland of today's tower; its site needs a dated plan or photograph.
-- `islands-murano-1997-orthophoto-date`. AIMA verifies August 1996 for Murano, Serenella and San Mattia. Full parcel comparisons and reuse terms remain open.
+- `islands-murano-1997-orthophoto-date`. AIMA verifies August 1996 for Murano, Serenella and San Mattia. Full parcel comparisons and reuse terms remain open. Settled 14 December 2026: [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md).
 
 The four Regione Veneto building records have been read with their dating evidence, storeys and roofs. [Catalogue findings](gaps-cartography-murano.md#islands-murano-catalogo-records)
 
