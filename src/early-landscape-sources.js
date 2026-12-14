@@ -59,6 +59,30 @@ export const earlyLandscapeSources = {
       it: 'Lorenzoni legge la cattedrale conservata come l’opera orseoliana del 1008, proseguita e sopraelevata sotto il vescovo Vitale, che resse la sede fino a circa la metà dell’XI secolo.',
     },
   },
+  housleyFloors: {
+    title: 'Housley, Ammerman and McClennen (2004), That Sinking Feeling, pp. 142, 147–148',
+    url: 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf',
+    note: {
+      en: 'Floors stood at least 1 m above the mean sea level of their time: a building rule, not a measured level.',
+      it: 'I pavimenti stavano almeno 1 m sopra il livello medio del mare del loro tempo: una regola costruttiva, non una quota misurata.',
+    },
+  },
+  torcelloBaptistery: {
+    title: 'Calaon, Torcello Scavata 2 (2014), § 2.1.2, pp. 36–37',
+    url: 'https://iris.unive.it/handle/10278/43962',
+    note: {
+      en: 'Excavations date the first baptistery, whose remains lie in front of the cathedral, to the late seventh or early eighth century.',
+      it: 'Gli scavi datano alla fine del VII o all’inizio dell’VIII secolo il primo battistero, i cui resti si trovano davanti alla cattedrale.',
+    },
+  },
+  cornerSantaFosca1011: {
+    title: 'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572',
+    url: 'https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up',
+    note: {
+      en: 'A deed of 1011 records two sisters of Torcello giving rents to the church of Santa Fosca, already built.',
+      it: 'Un atto del 1011 registra due sorelle di Torcello che assegnano rendite alla chiesa di Santa Fosca, già costruita.',
+    },
+  },
 }
 
 export const rivoalto540Limit = {

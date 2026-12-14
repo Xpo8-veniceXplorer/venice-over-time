@@ -135,7 +135,8 @@ test('the Badoer house’s card and review view take the deed’s appearance and
   }
   // The hamlet's other houses keep the nucleus's grades.
   assert.deepEqual(['appearance', 'date'].map(attribute => grade('c1050-san-stin-house-001', attribute)), ['D', 'C'])
-  for (const [locale, deed] of [['en', /24 April 1038[\s\S]*arch[\s\S]*vault[\s\S]*heated room/], ['it', /24 aprile 1038[\s\S]*arco[\s\S]*volta[\s\S]*stanza riscaldata/]]) {
+  for (const [locale, deed] of [['en', /24 April 1038[\s\S]*arch[\s\S]*vault[\s\S]*heated room[\s\S]*boathouse \(cavanna\)/],
+    ['it', /24 aprile 1038[\s\S]*arco[\s\S]*volta[\s\S]*stanza riscaldata[\s\S]*cavana per le barche \(cavanna\)/]]) {
     const card = earlyBlockCard('c1050-san-stin-elite-001', editions(locale).find(({ id }) => id === 'c1050'), locale)
     const row = attribute => card.split(`<dt>${attributeName(attribute, locale)}</dt>`)[1].split('</dd>')[0]
     for (const [attribute, value] of Object.entries(expected)) assert.match(row(attribute), new RegExp(`<b>${value}</b>`), `${locale} ${attribute}`)

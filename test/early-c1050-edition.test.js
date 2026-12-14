@@ -2,12 +2,13 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import appearance from '../research/data/period-appearance.json' with { type: 'json' }
+import histories from '../research/data/place-histories.json' with { type: 'json' }
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { editionIds } from '../scripts/research-directory.mjs'
 import { allPlaces, editions, nearestObservation, placeForEra, placesForEra } from '../src/catalog.js'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
 import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
-import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
+import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 import { earlyReview, earlyStory } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { terraces } from '../src/early-relief.js'
@@ -117,11 +118,19 @@ test('the ducal centre stands as at c. 1000, the Torcello cathedral raised, and 
   assert.ok(sites.has('ducal-first-dorigo') && sites.has('ducal-first-dorigo-atrium') && !sites.has('ducal-basilica'))
   const torcello = earlySiteRecord('torcello-cathedral-orseolo', 'c1050').properties
   assert.ok(Object.values(torcello.grades).every(grade => grade === 'C'))
-  // The ground the cathedral stands on is dated and cited from the same works; ground has no height of its own.
+  // The ground the cathedral stands on is dated and cited from the same works, and its modelled level, which the relief
+  // draws, is the note's schematic setting of the raised occupation ground; terrain has no roof.
   const ground = earlyLandscape('c1050').features.find(({ properties }) => properties.zone === 'torcello-cathedral-ground').properties
-  assert.deepEqual(ground.grades, { ...torcello.grades, height: 'N', roof: 'N' })
-  for (const id of ['torcelloRenewal1008', 'lorenzoniTorcello', 'torcello-occupation']) assert.ok(earlyLandscapeSources[id] && ground.sourceIds.includes(id), id)
-  for (const locale of ['en', 'it']) assert.match(ground.note[locale], /1008/)
+  assert.deepEqual(ground.grades, { ...torcello.grades, roof: 'N' })
+  for (const id of ['torcelloRenewal1008', 'lorenzoniTorcello', 'torcello-occupation', 'housleyFloors', 'torcelloBaptistery', 'cornerSantaFosca1011']) {
+    assert.ok(earlyLandscapeSources[id] && ground.sourceIds.includes(id), id)
+  }
+  const above = (ground.surfaceM - earlySeaLevels.c1050.working).toFixed(2)
+  for (const [locale, comma] of [['en', '.'], ['it', ',']]) {
+    assert.match(ground.note[locale], /1008/)
+    assert.ok(ground.note[locale].includes(`+${ground.surfaceM.toFixed(2).replace('.', comma)} m ZMPS, ${above.replace('.', comma)} m`), locale)
+    assert.doesNotMatch(ground.note[locale], /40 m/)
+  }
   assert.ok(!sites.has('torcello-cathedral-first'))
   for (const { properties } of sites.values()) {
     if (!detailed.includes(properties.site)) continue
@@ -178,12 +187,23 @@ test('c. 1050 adds locators at Burano, Mazzorbo and Poveglia and dated entries a
     for (const id of ['early-burano', 'early-mazzorbo', 'early-poveglia']) {
       assert.equal(card('c1050', id).type, 'locator', id)
       assert.match(card('c1050', id).observations[0].text[locale], locale === 'en' ? /is a locator/ : /è un localizzatore/, id)
+      // The terrain at the point is tidal flat at the working water only: channel or marsh at the other levels.
+      assert.match(card('c1050', id).observations[0].text[locale], locale === 'en' ? /at the working water level/ : /con l’acqua di riferimento/, id)
       for (const other of ['c1000', 'c1100']) assert.equal(card(other, id), undefined, `${other} ${id}`)
     }
     const urls = observation => [observation.url, ...(observation.citations ?? []).map(({ url }) => url)]
+    // The 996 lease is of San Zaccaria's marshes to men of Poveglia, and the Capello's public acts need not be at Mazzorbo.
+    assert.match(card('c1050', 'early-poveglia').observations[0].text[locale], /San Zaccaria/)
+    assert.doesNotMatch(card('c1050', 'early-poveglia').observations[0].text[locale], /its canals|i suoi canali/)
+    assert.match(card('c1050', 'early-mazzorbo').observations[0].text[locale], locale === 'en' ? /not necessarily at Mazzorbo/ : /non necessariamente a Mazzorbo/)
     const malamocco = card('c1050', 'early-malamocco').observations[0]
     assert.match(malamocco.text[locale], locale === 'en' ? /still inhabited[\s\S]*No excavation, core or survey locates[\s\S]*April 1110/ : /ancora abitata[\s\S]*Nessuno scavo, carotaggio o indagine localizza[\s\S]*aprile 1110/)
     assert.ok(urls(malamocco).some(url => url.includes('bub_gb_jVY1AK4B_sgC')), 'the decree of 1110')
+    // The linked history entry of 1110 gives the decree too.
+    const loss = histories['early-malamocco'].find(({ year }) => year === 1110)
+    assert.match(loss.text[locale], locale === 'en' ? /April 1110[\s\S]*decree let the bishop move the see/ : /aprile 1110[\s\S]*decreto permise al vescovo di trasferire la sede/)
+    assert.doesNotMatch(loss.text[locale], /give no year|non danno l’anno/)
+    assert.ok(loss.citations.some(({ url }) => url.includes('bub_gb_jVY1AK4B_sgC')))
     const fusina = card('c1050', 'early-fusina').observations[0]
     assert.match(fusina.text[locale], locale === 'en' ? /south of Fusina/ : /a sud di Fusina/)
     assert.doesNotMatch(fusina.text[locale], /here only after|qui la laguna solo/)
