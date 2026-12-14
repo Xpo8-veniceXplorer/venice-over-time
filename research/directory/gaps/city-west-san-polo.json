@@ -1,35 +1,5 @@
 [
   {
-    "id": "city-west-san-polo-rio-terra-san-toma",
-    "areaEditions": ["san-polo/1846", "san-polo/c1863", "san-polo/c1886", "san-polo/1913"],
-    "status": "source",
-    "text": {
-      "en": "The plans show a change from open canal to street at the Frari end. The 1801 date and the exact western limit are not documented by the cited plans.",
-      "it": "Le piante mostrano il passaggio da rio aperto a strada verso i Frari. Le piante citate non documentano la data del 1801 né il limite occidentale esatto."
-    },
-    "settle": {
-      "en": "The primary record of the fill, giving its limits.",
-      "it": "Il documento originale dell’interramento, con i suoi limiti."
-    },
-    "notes": ["research/notes/districts/san-polo.md", "research/notes/registers/gaps-west-san-polo-sites.md"],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "Conoscere Venezia derives the original course from Coronelli (1697) and Ughi, names the alternate Rio de Ca’ Badoer and cites Tassini for the parish name in note 2. Its account gives 1801 for the conversion of the last reach. Ughi depicts both banks west of the Frari junction, where the 1846 BPL plan shows a street. The two maps bracket the infill visible on that alignment. The 1801 date and the exact western limit still require a works record.",
-        "it": "Conoscere Venezia ricostruisce il corso da Coronelli (1697) e Ughi, riporta il nome alternativo Rio de Ca’ Badoer e cita Tassini nella nota 2 per il nome della parrocchia. La data del 1801 per l’interramento dell’ultimo tratto proviene dal racconto locale. A ovest dell’incrocio con il rio dei Frari, Ughi incide le due sponde e la pianta BPL del 1846 mostra una strada. Le due carte delimitano l’intervallo della trasformazione visibile. L’anno e il limite occidentale preciso restano da verificare sull’atto dei lavori."
-      },
-      "next": {
-        "en": "The primary record of the fill, giving its limits. Search for the municipality or water office order and an attached plan under Rielo de San Tomà, Rio de San Stin and Rio de Ca’ Badoer.",
-        "it": "Il documento originale dell’interramento, con i suoi limiti. Cercare l’ordine comunale o dell’ufficio delle acque e l’eventuale pianta allegata sotto i nomi Rielo de San Tomà, Rio de San Stin e Rio de Ca’ Badoer."
-      },
-      "sources": [
-        "https://www.conoscerevenezia.it/?p=38705",
-        "https://www.loc.gov/item/2006629148/",
-        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636"
-      ]
-    }
-  },
-  {
     "id": "city-west-san-polo-san-rocco-c1729",
     "areaEditions": ["san-polo/c1729"],
     "places": ["san-rocco"],
@@ -44,14 +14,14 @@
     },
     "notes": ["research/notes/districts/san-polo.md", "research/notes/registers/gaps-west-san-polo-sites.md"],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The Scuola dates removal of chancel paintings to June 1725 and partial remounting to the end of the decade. It dates the nave remodelling to 1726–29 and the overall rebuilding to 1726–33, with the fifteenth-century chancel retained and the original layout generally followed. Martignago dates Scalfarotto’s perimeter works to 1726 and side-altar designs to 1733, citing Teseo. These dates describe different parts of the campaign. Ughi’s c. 1729 envelope could reflect an earlier observation. The state of the walls and roof at the time of the engraving remains unresolved.",
-        "it": "La Scuola data a giugno 1725 la rimozione dei dipinti del presbiterio e a fine decennio la loro parziale ricollocazione. Colloca il rifacimento della navata nel 1726–29 e il cantiere complessivo nel 1726–33, con conservazione del presbiterio quattrocentesco e rispetto, in generale, dell’impianto originario. Martignago, citando Teseo, indica il 1726 per le opere perimetrali di Scalfarotto e il 1733 per i disegni degli altari laterali. I riferimenti datano lavorazioni diverse. La sagoma di Ughi potrebbe dipendere da un rilievo precedente. Restano incerti lo stato dei muri e quello del tetto al tempo dell’incisione."
+        "en": "Nothing new. Exa searches found the Scuola’s page, Wikipedia, Chiese di Venezia (1726–1732) and the programme of a 2021 conference on the church. None gives a dated works entry for about 1729.",
+        "it": "Nessuna novità. Le ricerche su Exa hanno trovato la pagina della Scuola, Wikipedia, Chiese di Venezia (1726–1732) e il programma di un convegno del 2021 sulla chiesa. Nessuna dà una registrazione datata dei lavori verso il 1729."
       },
       "next": {
-        "en": "A dated record of the progress of the 1726–33 works. The payments and site entries cited by G. Teseo, Bollettino d’Arte 80–81 (1993), pp. 121–154, are leads for dating the enclosure and roof.",
-        "it": "Un documento datato dell’avanzamento dei lavori del 1726–33. Cercare le date di completamento dei muri e della copertura nei pagamenti e negli atti di cantiere citati da G. Teseo, Bollettino d’Arte 80–81 (1993), pp. 121–154."
+        "en": "Read Teseo, Bollettino d’Arte 80–81 (1993), pp. 121–154, and the proceedings of the 2021 San Rocco conference for the works payments.",
+        "it": "Leggere Teseo, Bollettino d’Arte 80–81 (1993), pp. 121–154, e gli atti del convegno del 2021 su San Rocco per i pagamenti dei lavori."
       },
       "sources": [
         "https://www.scuolagrandesanrocco.org/en/buildings/church/",
@@ -71,20 +41,19 @@
       "en": "A dated view or plan that ties the walls behind the canopy to their parcels.",
       "it": "Una veduta o una pianta datata che colleghi ai rispettivi lotti i muri dietro la tettoia."
     },
-    "notes": ["research/notes/districts/san-polo.md", "research/notes/city/city-geography.md", "research/notes/registers/gaps-west-san-polo-sites.md"],
+    "notes": ["research/notes/districts/san-polo.md", "research/notes/city/city-geography.md", "research/notes/registers/gaps-west-san-polo-sites.md", "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Beltrami’s April 1901 plate on p. 13 places the canopy and the turn to the Rio delle Beccherie. It documents market circulation and the footprint beside the canopy reported for 1884. Parcel 10070 sits inland of the main bank. The canal photograph NPG 3054, dated c. 1900 in the source register, shows round arches at the Fabbriche Nuove end and a roofline above the canopy. The canopy blocks the view of the lower walls. The pointed upper lights and a farther chimney stack cannot yet be tied to either Donzella lane or to parcel 10070. The layout beneath the later market hall remains incomplete.",
-        "it": "La tavola di Beltrami dell’aprile 1901 (p. 13) colloca la tettoia e la svolta verso il rio delle Beccherie. Documenta i percorsi del mercato e il sedime presso la tettoia riferita al 1884. Il lotto 10070 è arretrato rispetto alla riva principale. La fotografia dal Canal Grande NPG 3054, datata al 1900 circa nel registro delle fonti, mostra archi a tutto sesto verso le Fabbriche Nuove e il profilo dei tetti sopra la tettoia. Quest’ultima nasconde i muri in basso. Le aperture ogivali dei piani alti e un comignolo più lontano restano senza attribuzione a una delle due calli della Donzella o al lotto 10070. La disposizione precedente sotto il nuovo mercato resta da completare."
+        "en": "Carlo Naya’s photograph “Pescheria Rialto com’era nel 1870” (IRE Venezia) shows the land side before the 1884 canopy. There are timber stalls and booths under pantiled pent roofs, with masonry houses behind pierced by small windows. It does not show the lane mouths, so it cannot yet tie the walls to parcel 10070.",
+        "it": "La fotografia di Carlo Naya «Pescheria Rialto com’era nel 1870» (IRE Venezia) mostra il lato di terra prima della tettoia del 1884: banchi e casotti in legno sotto tettoie a coppi, con case in muratura e piccole finestre sullo sfondo. Non mostra gli sbocchi delle calli, quindi non lega ancora i muri alla particella 10070."
       },
       "next": {
-        "en": "A dated view or plan that ties the walls behind the canopy to their parcels. A pre-clearance survey or a land-side photograph of both lane mouths and the canopy return could identify the openings, finishes, storeys, eaves and roof of 10070.",
-        "it": "Una veduta o una pianta datata che colleghi ai rispettivi lotti i muri dietro la tettoia. Un rilievo anteriore alla demolizione o una fotografia da terra con entrambi gli imbocchi e il risvolto della tettoia potrebbe attribuire al 10070 le aperture, le finiture, i piani, la gronda e la copertura."
+        "en": "Find other Naya or Ongania views of the market from the Donzella lanes, and match their windows to parcel 10070.",
+        "it": "Cercare altre vedute di Naya o Ongania del mercato dalle calli della Donzella e confrontarne le finestre con la particella 10070."
       },
       "sources": [
-        "https://archive.org/details/lediliziamoderna10unse/page/n22/mode/1up",
-        "https://iiif.micr.io/QaNQT/full/max/0/default.jpg"
+        "http://catalogo.beniculturali.it/detail/Veneto/PhotographicHeritage/CRV-F_0022036"
       ]
     }
   },
@@ -101,20 +70,18 @@
       "en": "A measured section or a survey height of the tower.",
       "it": "Una sezione rilevata o una quota di rilievo del campanile."
     },
-    "notes": ["research/notes/city/period-city.md", "research/notes/districts/san-polo.md", "research/notes/registers/gaps-west-san-polo-sites.md"],
+    "notes": ["research/notes/city/period-city.md", "research/notes/districts/san-polo.md", "research/notes/registers/gaps-west-san-polo-sites.md", "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The basilica reports 70 m and describes the later polygonal crown. Levi (§55, pp. 36–37) gives “ottanta circa” in 1890. The mapped OpenStreetMap parts in the atlas reach 55 m at the shaft and 61 m at the crown. The sources provide no verified common base level or measured summit. The restoration study is catalogued under repository handle 10251/94315 and the alternate Iuav handle 11578/313592. The restoration elevation has yet to be read.",
-        "it": "La basilica indica 70 m e descrive il coronamento poligonale di epoca successiva. Nel 1890 Levi (§55, pp. 36–37) indica «ottanta circa». Le parti OpenStreetMap usate nell’atlante arrivano a 55 m per il fusto e a 61 m per il coronamento. Restano da verificare una quota di partenza comune e il punto di sommità effettivamente misurato. Lo studio di restauro è schedato con l’handle 10251/94315 e con il riferimento alternativo Iuav 11578/313592. Il prospetto di rilievo resta da consultare."
+        "en": "The restoration paper gives no total height. It cites a 1902 levelling on 48 stone benchmarks and a 1990 photogrammetric restitution of the elevations, with 2 cm of westward movement at 45 m (p. 94). In 1904 the lean was 76.5 cm over 42.5 m (p. 97). Fig. 8 on p. 98 is an arch, not the tower.",
+        "it": "L’articolo sul restauro non dà l’altezza totale. Cita la livellazione del 1902 su 48 capisaldi e il rilievo fotogrammetrico dei prospetti del 1990, con 2 cm di spostamento verso ovest a 45 m (p. 94). Nel 1904 lo strapiombo era di 76,5 cm su 42,5 m (p. 97). La fig. 8 a p. 98 è un arco, non la torre."
       },
       "next": {
-        "en": "A measured section or a survey height of the tower. Read the Loggia restoration paper or its underlying survey for the shaft cornice, crown and finial on a stated base datum.",
-        "it": "Una sezione rilevata o una quota di rilievo del campanile. Dallo studio in Loggia o dal rilievo originale servono le quote della cornice del fusto, del coronamento e del pinnacolo riferite a un piano di base esplicito."
+        "en": "Request the 1990 photogrammetric elevations of the bell tower from the Soprintendenza, with their datum.",
+        "it": "Chiedere alla Soprintendenza i prospetti fotogrammetrici del 1990 del campanile, con la quota di riferimento."
       },
       "sources": [
-        "https://www.basilicadeifrari.it/il-campanile/",
-        "https://archive.org/details/icampanilidivene00levi",
         "https://doi.org/10.4995/loggia.2010.3039"
       ]
     }
@@ -133,20 +100,19 @@
       "it": "I dati numerici del rilievo di Guerra e Fanello, confrontati con il modello."
     },
     "holder": "IUAV",
-    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-san-polo-sites.md"],
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-san-polo-sites.md", "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Rondelet’s 1841 Tav. IV gives a 28.83 m chord and a 27.6 m opening at mean water. Tav. III records the sequence of stairs and landings. The 1834 measurement in Fabbriche gives about 28.9 m for the span on its own scale and supports the comparison with the nineteenth-century chord. The archived abstract of Guerra and Fanello’s 2011 study describes control-point photogrammetry of the pavement and a laser scan of the arch soffit, and reports slight deformation to the northeast. The repository returned HTTP 403 during the check. The detailed modern section and numerical data remain unavailable for comparison with the model, which follows Rondelet. The landmark table still uses approximate dimensions from a tourism page.",
-        "it": "Nella tav. IV del 1841 Rondelet distingue la corda di 28,83 m dalla luce di 27,6 m al medio mare. La tav. III documenta la successione delle scale e dei pianerottoli. Nelle Fabbriche del 1834, la campata di circa 28,9 m secondo la scala della fonte offre un confronto per la corda ottocentesca. Il riassunto archiviato di Guerra e Fanello (2011) descrive la fotogrammetria della pavimentazione con punti di controllo e il rilievo laser dell’intradosso e segnala una lieve deformazione a nord-est. Il sito del deposito Iuav ha restituito HTTP 403 durante la verifica. Mancano ancora la sezione e le quote moderne per il confronto con il modello, basato su Rondelet. La tabella dei monumenti indica ancora misure approssimative da una pagina turistica."
+        "en": "A second measured survey exists: Achilli, Bragagnolo, Fabris and Menin (Padua, 2012), by laser scanning, photogrammetry and topography under a convention with Insula, tied to the RAMSES network. Only the abstract was read. The record page returned HTTP 403, and no open text was found for it or for Guerra and Fanello.",
+        "it": "Esiste un secondo rilievo misurato: Achilli, Bragagnolo, Fabris e Menin (Padova, 2012), con laser scanner, fotogrammetria e topografia in convenzione con Insula, collegato alla rete RAMSES. Letto solo il riassunto. La pagina della scheda ha risposto HTTP 403 e non si è trovato un testo aperto né per questo né per Guerra e Fanello."
       },
       "next": {
-        "en": "Guerra and Fanello’s numeric survey, compared with the model. Obtain the coordinates or dimensioned soffit section from Iuav, with abutment and pavement reference levels that can be compared with both Rondelet plates.",
-        "it": "I dati numerici del rilievo di Guerra e Fanello, confrontati con il modello. Servono le coordinate o una sezione quotata dell’intradosso dallo Iuav, con i riferimenti delle spalle e della pavimentazione per confrontarle con entrambe le tavole di Rondelet."
+        "en": "Ask Insula or the Padua geomatics laboratory for the dimensioned sections of the 2009–2012 survey, or Iuav for Guerra and Fanello’s.",
+        "it": "Chiedere a Insula o al laboratorio di geomatica di Padova le sezioni quotate del rilievo 2009–2012, oppure allo Iuav quelle di Guerra e Fanello."
       },
       "sources": [
-        "https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n39/mode/1up",
-        "https://archive.org/details/bub_gb_BxgZGCNA6pcC/page/n74/mode/1up",
+        "https://hdl.handle.net/11577/2665876",
         "https://air.iuav.it/handle/11578/48288"
       ]
     }
@@ -163,21 +129,19 @@
       "en": "A dated plan that separates the church from the convent, and a dated record of its demolition.",
       "it": "Una pianta datata che distingua la chiesa dal convento e un documento datato della sua demolizione."
     },
-    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-san-polo-sites.md"],
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-san-polo-sites.md", "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "In the provenance of a Crucifixion panel, Moschini (1815, vol. II, p. 507) calls its former home the “chiesa atterrata di s. Niccolò de’ Frari”. This direct reference establishes demolition by 1815 and supersedes the earlier c. 1830 suggestion. Levi (§139, pp. 87–88) places suppression and the end of church use in 1806 and the Austrian purchase of the convent around 1850. The 1808 EPFL relation/629 represents parcel 11728, which covers the convent and court. The aggregate footprint can include surviving convent walls after the church disappeared. The church outline and the exact demolition year remain open.",
-        "it": "Per la provenienza di una tavola con la Crocifissione, Moschini (1815, vol. II, p. 507) scrive «chiesa atterrata di s. Niccolò de’ Frari». La chiesa risulta quindi demolita entro il 1815. Va corretta l’ipotesi del 1830 circa riportata nella scheda precedente. Levi (§139, pp. 87–88) colloca nel 1806 la soppressione e la cessazione dell’uso della chiesa, e attorno al 1850 l’acquisto austriaco del convento. La relation/629 del catasto EPFL del 1808 corrisponde al mappale 11728, che comprende convento e corte. La sagoma complessiva è compatibile con la permanenza delle murature del convento dopo la scomparsa della chiesa. Restano da individuare il sedime specifico della chiesa e l’anno esatto della demolizione."
+        "en": "Tassini (1885), pp. 65–66, gives the founding around 1332, the rebuilding and consecration of 1582, and the fire and rebuilding of the convent after 1733. He ends: “L’attuale Archivio abbraccia anche queste fabbriche.” He gives no demolition year. Part of the fabric is inside the State Archive.",
+        "it": "Tassini (1885), pp. 65–66, dà la fondazione verso il 1332, la ricostruzione e consacrazione del 1582, l’incendio del convento nel 1733 e la ricostruzione. Conclude: «L’attuale Archivio abbraccia anche queste fabbriche». Non dà l’anno della demolizione. Parte della fabbrica è dentro l’Archivio di Stato."
       },
       "next": {
-        "en": "A dated plan that separates the church from the convent, and a dated record of its demolition. Look for a pre-suppression convent plan naming San Nicoletto and a Demanio inventory, transfer or demolition entry after the 1806 suppression.",
-        "it": "Una pianta datata che distingua la chiesa dal convento e un documento datato della sua demolizione. Cercare una pianta anteriore alla soppressione che nomini San Nicoletto e, nelle carte del Demanio, un inventario, un atto di trasferimento o una registrazione della demolizione successivi alla soppressione del 1806."
+        "en": "Look for the Demanio transfer of the convent to the archive, and a plan of the archive buildings that shows the church site.",
+        "it": "Cercare il passaggio demaniale del convento all’archivio e una pianta degli edifici dell’archivio che mostri il sedime della chiesa."
       },
       "sources": [
-        "https://archive.org/details/guidaperlacittdi02mosc",
-        "https://archive.org/details/icampanilidivene00levi",
-        "https://doi.org/10.5281/zenodo.16761169"
+        "http://asa.archiviostudiadriatici.it/islandora/object/libria:96839"
       ]
     }
   },
@@ -195,14 +159,14 @@
     },
     "notes": ["research/notes/city/period-appearance.md", "research/notes/registers/gaps-west-san-polo-sites.md"],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Piana and Danzi name Campiello Pozzo Longo and Calle Colloalto at civics 2356–2358 in the text above fig. 5. The detail and caption show a fine, single-colour red layer over brick, comparable in technique to regalzier, without imitation joints. The authors place it broadly in the fifteenth to sixteenth centuries. The photograph has no elevation key. The sampled face, application by 1500, and exposure around 1729 each remain unresolved.",
-        "it": "Piana e Danzi indicano campiello Pozzo Longo e calle Colloalto ai civici 2356–2358 nel testo sopra la fig. 5. Il particolare e la didascalia documentano un sottile strato rosso monocromo sul laterizio, vicino per tecnica al regalzier e privo di giunti imitati. Gli autori propongono una datazione tra XV e XVI secolo. La fotografia di dettaglio è priva di riferimenti al prospetto. Restano aperti il fronte campionato, l’eventuale stesura entro il 1500 e la presenza a vista nel 1729 circa."
+        "en": "Nothing new. Exa searches found Piana and Danzi’s catalogue essay on medieval plasters, a 2017 paper on Venetian red and the Wikipedia page on regalzier. None keys the sample to a face, bay or storey at Calle Colloalto.",
+        "it": "Nessuna novità. Le ricerche su Exa hanno trovato il saggio di Piana e Danzi sugli intonaci medievali, un articolo del 2017 sul rosso veneziano e la voce di Wikipedia sul regalzier. Nessuno collega il campione a una facciata, una campata o un piano in calle Colloalto."
       },
       "next": {
-        "en": "Survey records that locate and date the layer on the building. Find the fig. 5 survey sheet with face, bay and storey, and a stratigraphic record relating the coat and its exposure to dated alterations.",
-        "it": "Documenti di rilievo che collochino e datino lo strato sull’edificio. La scheda della fig. 5 dovrebbe identificare prospetto, campata e piano. La stratigrafia dovrebbe collegare la stesura e le eventuali fasi di esposizione alle trasformazioni datate."
+        "en": "Ask the authors or Iuav for the survey sheet of the Calle Colloalto sample.",
+        "it": "Chiedere agli autori o allo Iuav la scheda di rilievo del campione di calle Colloalto."
       },
       "sources": [
         "https://www.corila.it/wp-content/uploads/2022/02/VolumeAttiRisultati2002_vol_II_r.pdf#page=82"
@@ -221,6 +185,17 @@
       "en": "Independent local wall control on both frontages and a register crosswalk for the later number of parcel 10466.",
       "it": "Controlli indipendenti sui muri di entrambi i fronti e un riscontro nei registri per il numero catastale successivo della particella 10466."
     },
-    "notes": ["research/notes/registers/gaps-west-san-polo-cadastre.md", "research/notes/registers/gaps-west-index.md"]
+    "notes": ["research/notes/registers/gaps-west-san-polo-cadastre.md", "research/notes/registers/gaps-west-index.md"],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Not searched online. The answer needs the restricted Austrian cadastre and local wall control on site, and neither is open.",
+        "it": "Non cercato in rete. La risposta richiede il catasto austriaco riservato e controlli sui muri sul posto, e nessuno dei due è aperto."
+      },
+      "next": {
+        "en": "Once the cadastre clearance is filed, read the register crosswalk for parcel 10466. Take wall control points on both Rio di San Polo fronts.",
+        "it": "Depositata l’autorizzazione del catasto, leggere il raccordo dei registri per la particella 10466. Prendere punti di controllo sui muri di entrambi i fronti del rio di San Polo."
+      }
+    }
   }
 ]
