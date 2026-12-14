@@ -50,10 +50,12 @@ function vertices(site, overview = false) {
 test('Burano grows from indicative parish rows to a dense canal core, with no undated modern houses', () => {
   const failures = []
   for (const wall of walls) {
-    // c. 1600 (slot 0.5) is built back from c. 1729's input (scripts/period_city/c1600.py).
+    // c. 1600 (slot 0.5) is built back from c. 1729's input (scripts/period_city/c1600.py), with 1500's rows inside the
+    // Denaix blocks it reverts (research/data/period-city/c1600-build.json).
     for (const slot of [0, 0.5, 1, 2, 3, 4, 5].filter(slot => wall.first <= slot && slot <= wall.last)) {
       const entry = input.editions[eras[Math.ceil(slot)]]
-      const group = entry.blockGroups.find(row => wall.building_id.startsWith('island-block-burano-torcello-' + row.id))
+      const groups = slot === 0.5 ? [...entry.blockGroups, ...input.editions['1500'].blockGroups] : entry.blockGroups
+      const group = groups.find(row => wall.building_id.startsWith('island-block-burano-torcello-' + row.id))
       if (group) {
         assert.equal(wall.footprint_grade, 'D')
         assert.equal(wall.height_source, 'period-city-blocks')

@@ -1,0 +1,41 @@
+{
+  "area": "burano-torcello",
+  "edition": "c1729",
+  "key": "burano-torcello/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-c1729-independent-recheck-denaix.json",
+  "note": {
+    "en": "Denaix’s survey and Paoletti’s description support carrying back an inferred built core. Some included blocks reach into orchards, open boatyards or cultivated margins and need to be held out or limited to supported frontages.",
+    "it": "Il rilievo di Denaix e la descrizione di Paoletti consentono di ricostruire a ritroso un nucleo edificato per inferenza. Alcuni isolati inclusi si estendono in frutteti, cantieri scoperti o margini coltivati e vanno esclusi o limitati ai fronti documentati."
+  },
+  "method": {
+    "en": "Reproduced the 24.5 m held-out median and 40.7 m maximum with byte-identical output on a temporary copy. Compared 12 SHA-256-sorted blocks, all ten mixed blocks and disputed edges with sheet 13, then checked the bilingual notes and decoded slot 1. The in-app camera views were unverified.",
+    "it": "Su una copia temporanea sono stati riprodotti la mediana di 24,5 m e il massimo di 40,7 m con punti esclusi a turno, ottenendo un risultato identico byte per byte. Sono stati confrontati con il foglio 13 dodici isolati ordinati per SHA-256, tutti e dieci gli isolati misti e i margini dubbi, quindi sono state verificate le note bilingui e decodificata la fascia 1. Le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "59dbab0b4b877d4daeba9d8fbaa03b353a790ffa",
+  "change": "islands-held-fabric, 1f8dbe984..59dbab0b4",
+  "rechecks": "/reviews/district-audits/burano-torcello-c1729-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "parish-rows"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "The replacement is present at slot 1 and parish rows remain at slot 0 only. Correct the built readings at (6750.9,6309.7), (6609.6,6130.3), (7011.8,6007.5) and (6821.0,5959.9), and resolve the adjoining disputed edges before rebaking.",
+      "source": "Denaix sheet 13, Phaidra o:329315, Paoletti (1837), scripts/island-burano-denaix.py, and decoded Burano city tiles"
+    }
+  ]
+}

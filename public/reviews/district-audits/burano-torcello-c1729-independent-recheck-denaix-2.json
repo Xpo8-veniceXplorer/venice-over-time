@@ -1,0 +1,39 @@
+{
+  "area": "burano-torcello",
+  "edition": "c1729",
+  "key": "burano-torcello/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-c1729-independent-recheck-denaix-2.json",
+  "previous": "/reviews/district-audits/burano-torcello-c1729-independent-recheck-denaix.json",
+  "note": {
+    "en": "The orchard, open boatyard and disputed edges are excluded from the house rows. The block group carries the evidenced core of 1809–1811 back to about 1729 at grade C.",
+    "it": "Il frutteto, il cantiere scoperto e i margini dubbi sono esclusi dalle file di case. Il gruppo di isolati riporta al 1729 circa, con grado C, il nucleo documentato nel 1809–1811."
+  },
+  "method": {
+    "en": "Re-read the four corrected blocks, eight held edges and four canal-edge strips on sheet 13 using the six-point fit. Compared both languages and decoded the slot 1 walls against the classified blocks. In-app camera views remain unverified.",
+    "it": "Con l’adattamento su sei punti sono stati riletti sul foglio 13 i quattro isolati corretti, gli otto margini tenuti in sospeso e le quattro fasce lungo i canali. Sono stati confrontati i testi nelle due lingue e i muri decodificati della fascia 1 con gli isolati classificati. Le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "86e1bdad11d3614fcd7006d6f81d12506bfdb350",
+  "change": "islands-held-fabric, 59dbab0b4..86e1bdad1",
+  "rechecks": "/reviews/district-audits/burano-torcello-c1729-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "parish-rows"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "Sheet 13 supports garden at (6750.9, 6309.7), open yard at (6609.6, 6130.3), and holding (7011.8, 6007.5) and (6821.0, 5959.9) with the other mixed or unresolved edges. Slot 1 contains 712 Denaix wall IDs confined to the 85 selected blocks within geometry precision. Walls occupy 77 of those blocks, with the same eight blocks already empty at the previous head. Slot 1 has no parish rows.",
+      "source": "Denaix sheet 13, Phaidra o:329315, Paoletti (1837) as cited in the group note, and decoded Burano city tiles"
+    }
+  ]
+}

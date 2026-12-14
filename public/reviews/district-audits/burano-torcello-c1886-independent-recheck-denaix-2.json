@@ -1,0 +1,39 @@
+{
+  "area": "burano-torcello",
+  "edition": "c1886",
+  "key": "burano-torcello/c1886",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-c1886-independent-recheck-denaix-2.json",
+  "previous": "/reviews/district-audits/burano-torcello-c1886-independent-recheck-denaix.json",
+  "note": {
+    "en": "Around 1886, the house rows carry forward the evidenced core of 1809–1811 and leave the disputed margins open. Both languages say that the extent of building after 1810 is unresolved.",
+    "it": "Intorno al 1886 le file di case riprendono il nucleo documentato nel 1809–1811 e lasciano liberi i margini dubbi. Entrambe le lingue indicano che l’estensione dell’abitato dopo il 1810 resta da accertare."
+  },
+  "method": {
+    "en": "Re-read the four corrected blocks, eight held edges and four canal-edge strips on the fitted sheet 13. Compared the English and Italian group and edition notes, and decoded slot 4 against the classified blocks. In-app camera views remain unverified.",
+    "it": "Sul foglio 13 georeferenziato sono stati riletti i quattro isolati corretti, gli otto margini tenuti in sospeso e le quattro fasce lungo i canali. Sono state confrontate le note inglesi e italiane del gruppo e dell’edizione e sono stati verificati i muri decodificati della fascia 4 rispetto agli isolati classificati. Le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "86e1bdad11d3614fcd7006d6f81d12506bfdb350",
+  "change": "islands-held-fabric, 59dbab0b4..86e1bdad1",
+  "rechecks": "/reviews/district-audits/burano-torcello-c1886-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "canal-rows"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "Slot 4 has 712 Denaix wall IDs and zero canal-row wall IDs. Denaix walls occupy 77 of the 85 selected blocks and respect the corrected exclusions within tile precision. The other eight selected blocks were also empty at the previous head.",
+      "source": "Denaix sheet 13, Phaidra o:329315, the bilingual c. 1886 group and edition notes, and decoded Burano city tiles"
+    }
+  ]
+}

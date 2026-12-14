@@ -21,7 +21,21 @@ The undated *Pianta di Murano* at 1:5000, a Commons photograph of a plan whose l
 - **Fit.** An affine transform from the photograph's pixels to the bake's metric frame, over 11 control points: five canal corners and junctions read on the OpenStreetMap water, the Rio dei Vetrai mouth and three standing churches (Santa Maria degli Angeli, San Pietro Martire, Santi Maria e Donato). The residual is 17.7 m RMS. Held out one at a time, the points fall a median 20.4 m, at the 90th percentile 46.4 m and at most 46.5 m from their place. A thin-plate spline did no better held out. The worst points are the San Donato canal branch and the church beside it, which the plan draws closer together than they stand.
 - **Built land.** Pixels whose red exceeds green by 28 and whose blue is within 40 of green, with the red outlines closed around buildings, holes under 400 px filled and specks under 60 px dropped, inside the island and outside the key. The result is warped and grown by 6 m for the fit.
 - **Blocks.** Today's blocks are the island's ground less its OpenStreetMap water, campi and a 1 m band either side of each street. The plan's built land within them, less the five dated buildings and parts under 40 m², is the 21.6 ha block group of 1846–1913.
-- **Bank frontage.** The part of that group within 30 m of today's canals, 8.6 ha, is the block group of c. 1729. The de' Barbari woodcut shows building along every bank in 1500 and the plan shows the same banks built about 1880, so these blocks are bracketed at C. The woodcut itself is not fitted. For 1500, the rows in de’ Barbari and Bordone (1528) support a settlement on those banks. Their placement on the later strips and their height are illustrative (D). A nominal two storeys and the spaces behind the rows suggest Bordone’s houses with gardens. No furnace or ordinary house is identified.
+- **Bank frontage.** The part of that group within 30 m of today's canals, 8.6 ha, is the block group of c. 1729. The plan of about 1880 gives the blocks; the de' Barbari woodcut shows building along every bank in 1500, at the scale of the banks, not the blocks, so building on these banks is bracketed by the two at C. The woodcut cannot be fitted at block scale ([below](#the-woodcut-fit)). For 1500, the rows in de’ Barbari and Bordone (1528) support a settlement on those banks. Their placement on the later strips and their height are illustrative (D). A nominal two storeys and the spaces behind the rows suggest Bordone’s houses with gardens. No furnace or ordinary house is identified.
+
+## The woodcut fit
+
+The de' Barbari woodcut was tested for a fit on the Cleveland Museum of Art's full-resolution scan of its impression, 31,686 × 15,253 pixels, CC0. [Impression](https://www.clevelandart.org/art/1949.565) Nine points stand on both the woodcut and today's map: the mouth and the junction of the Rio dei Vetrai, the junction of the Canal Grande and the San Donato canal, the south-east corner of the ground between the Rio dei Vetrai and the Canal Grande, the tip of the San Giacomo strip, Santa Chiara, the bell tower of Santi Maria e Donato, Santa Maria degli Angeli and San Michele in Isola. Each was held out in turn. [`murano-woodcut-fit.py`](../../../scripts/murano-woodcut-fit.py)
+
+| Transform | Held-out median | 90th percentile | Maximum |
+| --- | ---: | ---: | ---: |
+| Projective | 128 m | 564 m | 879 m |
+| Affine | 199 m | 374 m | 508 m |
+| Thin-plate spline | 88 m | 478 m | 563 m |
+
+The plan of about 1880 holds out at a median 20 m and at most 47 m, which allows blocks. The woodcut misses by four times that at best. It draws Murano at the horizon of the view, squeezing the west end, where Santa Maria degli Angeli lands about 500 m from its place under every transform, and stretching the east. No fit to it supports tracing its built blocks, so 1500 keeps the estimated rows on the bank strips at D. What the woodcut supports is a reading bank by bank, which the rows already follow: it draws houses along every bank of the Canal Grande, the Rio dei Vetrai and the San Donato canal.
+
+It also draws a deep bay on the south shore between Santa Chiara and the mouth of the Canal Grande, where land stands today. When it was filled, if it was, is open ([`islands-murano-woodcut-south-bay`](../../directory/gaps/islands-held-fabric.json)).
 
 ## 1997
 
@@ -100,7 +114,8 @@ The script caches the plan photograph and the four CTR tiles under `.cache/islan
 
 Recorded in [the build's gap file](../../directory/gaps/islands-murano-build.json).
 
-- Fit the woodcut with its own held-out points, which would let 1500 draw the districts lost between 1806 and 1861 and grade its blocks B.
+- Find a plan of Murano from the sixteenth century: the woodcut cannot be fitted at block scale ([above](#the-woodcut-fit)), so 1500 draws no district lost between 1806 and 1861.
+- Read Denaix's plan of Murano of 1809–1811 ([sheet 15](https://phaidra.unipd.it/detail/o:329317)), the dated plan closest to c. 1729, as Burano's sheet is read ([register](../registers/islands-burano-torcello.md#denaixs-survey-of-18091811)).
 - Find the plan's holder's copy, which would raise 1846–1913 to B; read the Austrian sheets once the archive confirms the island clearance.
 - Check the 1997 outlines against the frames of 1994 and 1999 one by one.
 - Measure the bell tower's storeys on an uncut copy of Rahtgens' figs. 96–97.
