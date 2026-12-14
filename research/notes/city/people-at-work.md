@@ -60,7 +60,7 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 
 ## Crowd size
 
-Today draws 13,000 people in the historic city, the owner's choice of 14 December 2026. Every other edition draws 13,000 × its residents ÷ today's 47,625, from the sourced and graded [population table](../../data/city-population.json): about one figure for every 3.7 residents. The historic city is the seven city areas, so the lagoon islands, Altinum, Torcello and Lio Piccolo keep their own samples. Only the passer-by rules carry `crowd`: the streets, campi, crossings, Rialto market-goers, San Marco and, from c. 700 to c. 1160, the people round the houses. The bake scales their counts together by one factor so that the city holds the target on average. The work groups and the figures placed one by one keep their samples, so a trade does not grow with the city.
+Today draws 13,000 people in the historic city, the owner's choice of 14 December 2026. Every other edition draws 13,000 × its residents ÷ today's 47,625, from the sourced and graded [population table](../../data/city-population.json): about one figure for every 3.7 residents. The historic city is the seven city areas, so the lagoon islands, Altinum, Torcello and Lio Piccolo keep their own samples. Only the passer-by rules carry `crowd`: the streets, campi, crossings, Rialto market-goers, San Marco and, from c. 700 to c. 1160, the people round the houses. The bake scales their counts in the city together by one factor. The work groups and the figures placed one by one keep their samples, so a trade does not grow with the city.
 
 - **c. 700 to c. 1160.** The `houses` rule stands residents within 8 m of the houses of the conjectural settlement. They go with the settlement when it is switched off.
 - **c. 1200 and c. 1346.** The `ways` rule walks the medieval streets. No bridge of these dates has been inventoried, and the campi are located from the 1500 view, so neither has crossing or campo groups; the records list both as exclusions.
@@ -68,28 +68,28 @@ Today draws 13,000 people in the historic city, the owner's choice of 14 Decembe
 
 | Edition | Residents | Grade | Target | Placed | Crowd scale |
 | --- | ---: | --- | ---: | ---: | ---: |
-| 421 | 24 | D | 0 | 0 | 1 |
-| c. 540 | 71 | D | 0 | 0 | 1 |
-| c. 700 | 531 | D | 205 | 199 | 4.8297 |
-| c. 840 | 3,000 | D | 819 | 819 | 0.7536 |
-| c. 1000 | 12,000 | D | 3,276 | 3,263 | 0.6635 |
-| c. 1050 | 17,100 | D | 4,668 | 4,689 | 1.0791 |
-| c. 1100 | 24,400 | D | 6,660 | 6,673 | 1.5017 |
-| c. 1120 | 28,200 | D | 7,698 | 7,697 | 1.6503 |
-| c. 1160 | 37,500 | D | 10,236 | 10,256 | 2.207 |
-| c. 1200 | 49,800 | D | 13,594 | 13,540 | 2.0793 |
-| c. 1346 | 115,000 | C | 31,391 | 31,347 | 4.5933 |
-| 1500 | 115,000 | B | 31,391 | 31,266 | 3.4974 |
-| c. 1600 | 146,054 | C | 39,868 | 39,755 | 4.3192 |
-| c. 1729 | 143,358 | C | 39,132 | 39,014 | 4.166 |
-| 1846 | 125,500 | B | 34,257 | 34,207 | 3.5512 |
-| c. 1863 | 120,066 | C | 32,774 | 32,806 | 3.3732 |
-| c. 1886 | 129,851 | B | 35,445 | 35,390 | 3.4383 |
-| 1913 | 154,891 | B | 42,280 | 42,087 | 4.1157 |
-| 1997 | 68,600 | A | 18,725 | 18,682 | 1.3477 |
-| Today | 47,625 | A | 13,000 | 13,021 | 0.9353 |
+| 421 | 0 | D | 0 | 0 | 1 |
+| c. 540 | 0 | D | 0 | 0 | 1 |
+| c. 700 | 750 | D | 205 | 205 | 4.9746 |
+| c. 840 | 3,000 | D | 819 | 819 | 0.7763 |
+| c. 1000 | 12,000 | D | 3,276 | 3,276 | 0.6834 |
+| c. 1050 | 17,100 | D | 4,668 | 4,668 | 1.1114 |
+| c. 1100 | 24,400 | D | 6,660 | 6,660 | 1.5468 |
+| c. 1120 | 28,200 | D | 7,698 | 7,698 | 1.6998 |
+| c. 1160 | 37,500 | D | 10,236 | 10,236 | 2.2732 |
+| c. 1200 | 49,800 | D | 13,594 | 13,594 | 2.2505 |
+| c. 1346 | 115,000 | C | 31,391 | 31,391 | 4.8303 |
+| 1500 | 115,000 | B | 31,391 | 31,391 | 3.6023 |
+| c. 1600 | 146,054 | C | 39,868 | 39,868 | 4.4488 |
+| c. 1729 | 143,358 | C | 39,132 | 39,132 | 4.291 |
+| 1846 | 128,000 | B | 34,940 | 34,940 | 3.731 |
+| c. 1863 | 120,066 | C | 32,774 | 32,774 | 3.4744 |
+| c. 1886 | 129,851 | B | 35,445 | 35,445 | 3.5415 |
+| 1913 | 154,891 | B | 42,280 | 42,280 | 4.2392 |
+| 1997 | 68,600 | A | 18,725 | 18,725 | 1.3882 |
+| Today | 47,625 | A | 13,000 | 13,000 | 0.9633 |
 
-421 and c. 540 have no residents in the future city, so they draw no one there. The placed counts fall within 3% of each target, or ten people for the smallest.
+421 and c. 540 have no residents in the future city, so they draw no one there. The bake aims 3% above each target and leaves out the surplus passers-by in a seeded order, so every edition holds its target exactly.
 
 ## Editions
 
@@ -99,20 +99,20 @@ The totals include the passers-by and the islands. The last column lists the tra
 | --- | ---: | --- |
 | 421 | 24 | Porters at Altinum's harbour gate |
 | c. 540 | 71 | Porters at Altinum and on Torcello's quay; salt workers and fishers at Lio Piccolo, conjectural |
-| c. 700 | 531 | Gardeners and herders of the conjectural settlement |
-| c. 840 | 1241 | Gardeners and herders of the conjectural settlement |
-| c. 1000 | 3820 | Gardeners and herders of the conjectural settlement |
-| c. 1100 | 7799 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
-| c. 1120 | 8899 | Gardeners, herders and workers at the Rialto market |
-| c. 1200 | 13552 | Porters at the Rialto market |
-| c. 1346 | 31368 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
-| 1500 | 31301 | Water carriers, Rialto porters, vegetable sellers and fishmongers |
-| c. 1600 | 39793 | As 1500, with masons at the Prigioni Nuove and the Procuratie Nuove |
-| c. 1729 | 39056 | As 1500, with porters at the Dogana da Mar and masons at the Gesuati, San Simeon Piccolo and Campo San Vidal |
-| 1846, c. 1863, c. 1886 | 34244, 32847, 35433 | Water carriers, porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
-| 1913 | 42132 | Porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
-| 1997 | 18718 | Porters with hand carts at Rialto, vegetable sellers and fishmongers |
-| Today | 13062 | As 1997, with Veritas street cleaners in six campi |
+| c. 700 | 296 | Gardeners and herders of the conjectural settlement |
+| c. 840 | 1342 | Gardeners and herders of the conjectural settlement |
+| c. 1000 | 4026 | Gardeners and herders of the conjectural settlement |
+| c. 1100 | 7464 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
+| c. 1120 | 8500 | Gardeners, herders and workers at the Rialto market |
+| c. 1200 | 13606 | Porters at the Rialto market |
+| c. 1346 | 31412 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
+| 1500 | 31426 | Water carriers, Rialto porters, vegetable sellers and fishmongers |
+| c. 1600 | 39906 | As 1500, with masons at the Prigioni Nuove and the Procuratie Nuove |
+| c. 1729 | 39172 | As 1500, with porters at the Dogana da Mar and masons at the Gesuati, San Simeon Piccolo and Campo San Vidal |
+| 1846, c. 1863, c. 1886 | 34977, 32812, 35488 | Water carriers, porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
+| 1913 | 42324 | Porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
+| 1997 | 18761 | Porters with hand carts at Rialto, vegetable sellers and fishmongers |
+| Today | 13041 | As 1997, with Veritas street cleaners in six campi |
 
 ### 421 and c. 540
 

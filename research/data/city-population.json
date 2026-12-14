@@ -74,6 +74,20 @@
       },
       "url": "https://doi.org/10.1163/24523666-06010003"
     },
+    "buringh-dataset": {
+      "title": {
+        "en": "Eltjo Buringh, dataset of European city populations, 700–1500",
+        "it": "Eltjo Buringh, dati sulla popolazione delle città europee, 700–1500"
+      },
+      "url": "https://doi.org/10.17026/dans-xzy-u62q"
+    },
+    "chandler-reba": {
+      "title": {
+        "en": "Tertius Chandler’s urban populations, digitized by Reba, Reitsma and Seto, 2016",
+        "it": "Le popolazioni urbane di Tertius Chandler, digitalizzate da Reba, Reitsma e Seto, 2016"
+      },
+      "url": "https://doi.org/10.6084/m9.figshare.2059494"
+    },
     "pactum-840": {
       "title": {
         "en": "The pact of 840 between the Venetians and Lothar I",
@@ -115,7 +129,7 @@
       }
     },
     "1846": {
-      "population": 125500,
+      "population": 128000,
       "range": [
         123000,
         128000
@@ -127,8 +141,8 @@
         "derosas-demografia"
       ],
       "reason": {
-        "en": "Two readings of the Austrian tables differ: nearly 128,000 inhabitants in 1846 (Del Negro) and more than 123,000 on the eve of the 1848 revolution (Derosas). The model takes their mean.",
-        "it": "Due letture delle tavole austriache divergono: quasi 128.000 abitanti nel 1846 (Del Negro) e oltre 123.000 alla vigilia della rivoluzione del 1848 (Derosas). Il modello ne prende la media."
+        "en": "Nearly 128,000 inhabitants in 1846, from the Austrian tables (Del Negro). Derosas reads the same series as more than 123,000 on the eve of the 1848 revolution and doubts how reliable it is, so the figure may run high.",
+        "it": "Quasi 128.000 abitanti nel 1846, dalle tavole austriache (Del Negro). Derosas legge nella stessa serie oltre 123.000 alla vigilia della rivoluzione del 1848 e ne dubita l’affidabilità, perciò la cifra può essere alta."
       }
     },
     "1913": {
@@ -273,14 +287,20 @@
     },
     "c1200": {
       "population": 49800,
+      "range": [
+        47000,
+        70000
+      ],
       "year": 1200,
       "grade": "D",
       "sourceIds": [
+        "buringh-dataset",
+        "chandler-reba",
         "enciclopedia-italiana"
       ],
       "reason": {
-        "en": "No count or estimate of the city’s people at c. 1200 has been found. The model runs the geometric growth that research/notes/early/pre1000/written-record-demography.md uses for c. 1100, from 12,000 in 1000 to the Enciclopedia Italiana’s 133,000 in 1338, to 1200: about 49,800.",
-        "it": "Non si è trovato alcun conteggio o stima degli abitanti della città intorno al 1200. Il modello estende al 1200 la crescita geometrica che research/notes/early/pre1000/written-record-demography.md usa per il 1100 circa, da 12.000 nel 1000 ai 133.000 del 1338 dell’Enciclopedia Italiana: circa 49.800."
+        "en": "No count of the city’s people at c. 1200 has been found. Two published series give 47,000 (Buringh) and 70,000 (Chandler); research/notes/early/pre1000/written-record-demography.md finds both weak, since Buringh imputes his early values and Chandler’s are unexplained. The model runs the geometric growth it uses for c. 1100, from 12,000 in 1000 to the Enciclopedia Italiana’s 133,000 in 1338, to 1200: about 49,800, near Buringh’s figure.",
+        "it": "Non si è trovato alcun conteggio degli abitanti della città intorno al 1200. Due serie pubblicate danno 47.000 (Buringh) e 70.000 (Chandler); research/notes/early/pre1000/written-record-demography.md le giudica entrambe deboli, perché Buringh stima i valori antichi e quelli di Chandler non sono spiegati. Il modello estende al 1200 la crescita geometrica che usa per il 1100 circa, da 12.000 nel 1000 ai 133.000 del 1338 dell’Enciclopedia Italiana: circa 49.800, vicino al valore di Buringh."
       }
     },
     "c1346": {

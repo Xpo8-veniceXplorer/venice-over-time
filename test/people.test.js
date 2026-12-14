@@ -60,8 +60,10 @@ test('each edition draws its share of the city’s residents, and the medieval a
     assert.equal(city.target, cityTarget(id), id + ': the shipped target is stale, run node scripts/people.mjs ' + id)
     const inside = people.filter(row => inCity(...toLocal([row[2], row[3]]))).length
     assert.equal(inside, city.placed, id)
-    // Within 3%, or ten people for the smallest crowds, of the target.
-    assert.ok(Math.abs(inside - city.target) <= Math.max(10, 0.03 * city.target), `${id}: ${inside} people in the city against ${city.target}`)
+    // The surplus is left out, so the city holds its target exactly where its streets and houses have room, and Today
+    // always holds 13,000. Elsewhere a full stretch may leave it up to 3%, or ten people, short.
+    assert.ok(inside <= city.target && inside >= city.target - Math.max(10, 0.03 * city.target), `${id}: ${inside} people in the city against ${city.target}`)
+    if (id === 'today') assert.equal(inside, 13000)
     if (editionYear(id) >= 1200) {
       assert.ok(people.filter(row => row[1] === 'pedestrian' && row[8]).length >= 40, id + ': walking pedestrians')
     }
@@ -155,16 +157,22 @@ for (const id of editions) {
     for (const figure of data.figures) assert.ok(ids.has(figure.id), figure.id + ' is not shipped')
     for (const [key, rule] of Object.entries(data.rules)) {
       const counts = new Map()
-      for (const person of placed.filter(({ rule: name }) => name === key)) counts.set(person.anchor, (counts.get(person.anchor) ?? 0) + 1)
-      for (const [anchor, count] of counts) {
+      // A house is in or out of the city by its centre, as the bake reads it; a site, street or plot by its people.
+      const houses = new Map(context.houses.map(({ id: house, x, y }) => [house, [x, y]]))
+      for (const person of placed.filter(({ rule: name }) => name === key)) {
+        const [count, at] = counts.get(person.anchor) ?? [0, houses.get(person.anchor) ?? toLocal(person.coordinate)]
+        counts.set(person.anchor, [count + 1, at])
+      }
+      for (const [anchor, [count, at]] of counts) {
         const site = rule.sites?.find(({ id: siteId }) => siteId === anchor)
-        // A crowd rule's limit grows with the edition's crowd scale.
-        const high = (site?.count ?? rule.count)[2] * (rule.crowd ? city.scale : 1)
+        // A crowd rule's limit grows with the edition's crowd scale inside the city, in whole people.
+        const high = Math.floor((site?.count ?? rule.count)[2] * (rule.crowd && inCity(...at) ? city.scale : 1))
         assert.ok(count <= high, `${id} ${key} ${anchor}: ${count} people, above ${high}`)
       }
-      // Passers-by fill the open ground of the streets; where a stretch is already full a few are left out.
-      if (rule.anchors === 'ways') assert.ok(stats[key].placed >= 0.98 * stats[key].target, `${id} ${key}: placed ${stats[key].placed} of ${stats[key].target}`)
-      else assert.equal(stats[key].placed, stats[key].target, `${id} ${key}: placed ${stats[key].placed} of ${stats[key].target}`)
+      // Passers-by fill the open ground of the streets, and the city's surplus is left out after; work groups fill exactly.
+      if (rule.crowd || rule.anchors === 'ways') {
+        assert.ok(stats[key].placed <= stats[key].target && stats[key].placed >= 0.9 * stats[key].target, `${id} ${key}: placed ${stats[key].placed} of ${stats[key].target}`)
+      } else assert.equal(stats[key].placed, stats[key].target, `${id} ${key}: placed ${stats[key].placed} of ${stats[key].target}`)
       assert.ok(stats[key].placed > 0, `${id} ${key}: no one placed`)
     }
   })
@@ -254,6 +262,27 @@ test('from 1500 passers-by walk the streets of every area, busier towards the hu
     const density = name => passers.filter(({ anchor }) => anchors.get(anchor) === name).length /
       [...anchors.values()].filter(value => value === name).length
     assert.ok(density('near') > 1.5 * density('far'), `${id}: ${density('near')} near the hubs, ${density('far')} far`)
+  }
+})
+
+test('the medieval streets keep their passers-by off the marsh', () => {
+  for (const id of ['c1200', 'c1346']) {
+    const data = record(id)
+    const { marsh } = groundContext(id, data)
+    const reach = figureReach(data.activities.pedestrian.form)
+    const passers = shipped(id).people.filter(row => row[5] === 'ways').map(personPlacement)
+    assert.ok(passers.length > 1000, id)
+    for (const { coordinate, bearing, walkM, id: person } of passers) {
+      const [x, y] = toLocal(coordinate)
+      for (let d = 0; d <= Math.abs(walkM); d += 0.25) {
+        const along = Math.sign(walkM) * d, angle = bearing * Math.PI / 180
+        const [px, py] = [x + along * Math.sin(angle), y + along * Math.cos(angle)]
+        for (let k = 0; k <= 12; k++) {
+          const r = k ? reach + clearanceM : 0
+          assert.ok(!marsh(px + r * Math.cos(k * Math.PI / 6), py + r * Math.sin(k * Math.PI / 6)), `${person} stands or walks on marsh`)
+        }
+      }
+    }
   }
 })
 
