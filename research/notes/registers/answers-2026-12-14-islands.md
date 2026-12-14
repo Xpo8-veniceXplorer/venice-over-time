@@ -29,7 +29,68 @@ The flight date was already recorded: on 11 December 2026 the national date laye
 - **Grade.** Date of the Murano imagery: A, August 1996, from the flight-date record. Rights: the images `holder` (public viewing, cite the source); the date polygons `cleared` (CC BY 4.0).
 - **Map.** The 1997 Murano source note cites AIMA 128090w, August 1996, with the credit “Ministero dell'Ambiente e della Sicurezza Energetica, Geoportale Nazionale”. No image is republished. The full outline comparison stays with `islands-murano-build-1997-frames`.
 
+### minor-islands-reg-battery-dates
+
+The settle test asked for a dated military plan or IGM sheet showing each battery island. Two sheets of the Austro-Hungarian 1:75,000 special map, both with corrections to 24 October 1908 and a legend that classifies fortifications, name all six. The [Venezia–Padova sheet](https://archive.org/details/rcin.org.pl.WA51_174950_PANC583-316-r1908_Venezia-Padova-Zone-24_144071), Zone 24 Col. VI, states in its margin that it was drawn from the Italian 1:25,000 map of 1894–1896. The [Porto di Lido sheet](https://archive.org/details/rcin.org.pl.WA51_174916_PANC583-315-r1908_Venezia-Porto-di-Lido_144072), Zone 24 Col. VII, joins it on the east.
+
+| Inventory name | 1908 name | Symbol | Position on the sheet |
+| --- | --- | --- | --- |
+| Poveglia | Batt.a Lag. Poveglia | unmaintained work, still defensible | open lagoon west of Poveglia, south of the Batt.a di Laguna Podo |
+| Fisolo | Batt.e di Laguna Fisolo | masonry work with open rampart | south-west of Poveglia, by the Canale Fisolo |
+| Campalto | Batt.a Lag. Campalto | unmaintained work | north of the railway bridge, east of the Canale di Campalto |
+| Tessera | Batt.a Lag. Tessera | gun emplacement | Seno di Tessera, by the Canale degli Angeli |
+| Carbonera | Batt.a Carbonera | masonry work | north of Murano, by the Canale Carbonera |
+| Tresse | Batt.a Lag. Tresse | unmaintained work | west of the railway station, by the aqueduct pumping works |
+
+The sheets also name the Batt.a di Laguna Podo and, in the northern lagoon, Batt.a S. Marco, the Ridotto Mazzorbo, the Ridotto Crevan and Batt.a S. Antonio at Torcello.
+
+- **Grade.** Presence of each battery by 1908: B, depicted on a dated military map. Presence on the 1894–1896 base: C, since the corrections may have added them. Position: C, at 1:75,000. Start of works: not dated; the Genio civile inventory still gives use by 1873–1877.
+- **Map.** The six battery islands can be drawn in 1913 at C, matched to today's islands by the 1908 names, and in c. 1886 at C from the inventory's 1873–1877 files. Campalto, Tresse and Poveglia were already unmaintained by 1908.
+
 ## Advanced
+
+### minor-islands-reg-sant-angelo-lightning
+
+Cicogna's *Inscrizioni veneziane* V (1842), [p. 452 and notes 1–2](https://archive.org/details/bub_gb_qWMI9V_FbdIC/page/n456/mode/1up), settles the year. The other copy on the Internet Archive lacks pp. 452–453.
+
+- In 1569, not 1555 as Corner wrote, the island was given over to powder making. Note 1 quotes Agostini's chronicle: on 13 September 1569 the Senate decided to take “il luogo di Santo Angelo di Concordia nel quale ci stavano due soli frati del Carmine, il qual luogo è quasi rovinato … per far la polvere dell'artiglieria”, to build low walls around it, lower the bell tower and set guards.
+- The works served until 29 August 1689, when lightning fired the powder stores and every building was flattened, leaving a few ruins of the old monastery in the marsh. Note 2: “Anche qui malamente il Cornaro pone l'anno 1589 … Il fulmine avvenne nel 1689, come dal contemporaneo Coronelli e da altri manoscritti.” Cicogna quotes Coronelli's *Isolario* II, p. 54: on the fatal day of 29 August 1689, at the fourth hour, lightning struck the stores, which held 800 barrels of powder, burned the whole island and flattened the buildings, so that in 1697 only heaps of stone and sulphur on the shore were left.
+- Coronelli also describes the island before and after. Before the fire it was ringed by a thick wall with four towers at the four corners, with one marble gate reached by a landing stage and a cavana with another gate. In 1697 a keeper's hut and a cistern stood there.
+- The 1589 of *Venezia e le sue lagune* (1847), p. 491, derives from Corner. The 1689 of the Comune's pages and Wikipedia agrees with Coronelli.
+- The nunnery before 1346 is still not documented. Cicogna (p. 450) cites Dandolo and Sanudo for Doge Domenico Contarini (1043–1070) as founder of a house of monks; the nuns are first named by Corner's abbesses of 1398, 1418 and 1424. A judgement of 1508 shows nuns still living there after the union of 1474 with Santa Croce, so the house was inhabited in 1500.
+
+- **Grade.** Destruction on 29 August 1689: date C, a near-contemporary printed account quoted by a careful editor; A needs the artillery or Senate record. Powder works from 1569: date C, a chronicle quoted by Cicogna. The walled island with four corner towers before 1689: form C, from Coronelli's text. The monks' house under Contarini: C.
+- **Status.** Changed from `contested` to `source`: 1589 is Corner's error.
+- **Map.** In `research/data/islands/minor-islands-events.json` and the register, the lightning is 29 August 1689. 1500 keeps the Benedictine house, still inhabited. c. 1600 shows the powder works: low walls, the lowered bell tower and, before 1689, a walled island with four corner towers (C). c. 1729 shows ruins with a keeper's hut and a cistern (C, by persistence from 1697).
+
+### minor-islands-reg-octagon-dates
+
+The 1908 sheets name three octagons at their present positions: “Ottagono” at the Alberoni and “Ottagono S. Pietro” on the Venezia–Padova sheet, both with the symbol for unmaintained works, and “Ottagono Poveglia” beside Poveglia. Campana appears only as the Canale Campana, with a small unlabelled islet mark beside it. The Abbandonato is not named, and Caroman is off these sheets. The maps date no foundation, so the conflict between Sanmicheli's time and the War of Chioggia stands.
+
+- **Grade.** Presence of the Alberoni, San Pietro and Poveglia octagons by 1908: B. Foundation: unresolved.
+
+### islands-lido-fort-dates
+
+The 1908 sheets classify each work. On the Porto di Lido sheet, F. S. Niccolò is an armoured work (*Panzerwerk*), F. Quattro Fontane and Batt.a Casabianca are masonry works with open ramparts, Batt.a S. M. Elisabetta is a gun emplacement, Batt.a Terreperse is named, and F. di Malamocco is named. On the Venezia–Padova sheet, the Alberoni has the star-shaped F. Alberoni, the masonry Batt.a Rocchetta and the unmaintained Ottagono. Between Malamocco and the Alberoni the only work named is Batt.a S. Leonardo, whose symbol is not legible at the scan's resolution.
+
+So Quattro Fontane was still listed as a work in 1908, five years before Baedeker called it dismantled. Baedeker's “large new fort” between Malamocco and the Alberoni is either San Leonardo or a work built after the 1908 corrections.
+
+- **Grade.** The class of each work in 1908: B. The identity of Baedeker's fort: C at best.
+
+### islands-lido-jetty-dates
+
+[Muraca (1982)](https://icce-ojs-tamu.tdl.org/icce/index.php/icce/article/download/3682/3365/), in the Coastal Engineering Proceedings, dates the Lido jetties to 1882–1910, the north jetty 3,635 m long and the south 3,155 m. A [local history newsletter](https://www.restovenezia.it/395Mail.pdf), citing Pecorari's *Lido di Venezia, oggi e nella storia*, p. 40, has the north jetty begun in 1882 and the south jetty, at San Nicolò, begun in 1888 after it and finished in 1895. If that holds, the San Nicolò jetty had not been started at c. 1886. The 1908 Porto di Lido sheet draws both arms.
+
+- **Grade.** South jetty begun in 1888: C at best, from a secondary source quoted second-hand. Both arms present by 1908: B.
+- **Map.** None until Pecorari's source is read. If it confirms 1888, c. 1886 draws no San Nicolò jetty (C), as it does now.
+
+### sant-erasmo-reg-igm-sheets
+
+The IGM editions were not found, but the 1908 Porto di Lido sheet is a public-domain Austrian derivative, and its Venezia–Padova neighbour states that it was drawn from the Italian 1:25,000 map of 1894–1896. On Sant'Erasmo it names F. S. Erasmo, Batt.a S. Erasmo, the Ridotto S. Erasmo nuovo and vecchio, and, on the Vignole, Batt. Garzina, the Ridotto Filippini and a munitions store, with F. S. Andrea. At this scale it gives presence and rough position, not outlines.
+
+### sant-erasmo-reg-sant-andrea-later-buildings
+
+The 1908 Porto di Lido sheet still marks F. S. Andrea as a military work, a gun emplacement, so the army had not left by 1908. It shows no buildings at this scale. Nothing found dates the 17 buildings.
 
 ### islands-murano-santo-stefano-demolition
 
@@ -88,3 +149,5 @@ Zanetti (1866), p. 377, lists the Comune's street works. The street along the Ri
 - The 1997 Murano source note: AIMA 128090w, August 1996, date A; images under the Geoportale's public-access terms with the source cited; date polygons CC BY 4.0.
 - Santo Stefano di Murano, in the Murano events: church present until 1835 (C, Zanetti 1866, p. 69), atrium front until 1860 (C), oratory of Santo Stefano from 26 December 1848 (C, p. 68).
 - The Murano events, Sacca San Mattia: a first fill from 1859 (C, Zanetti 1866, p. 377); San Mattia joined to Murano by 1866 (C, p. 168).
+- `research/data/islands/minor-islands-events.json`, Sant'Angelo della Polvere: the lightning and explosion on 29 August 1689, not 1589 (C, Cicogna V, p. 452, quoting Coronelli); powder works from 13 September 1569 (C). c. 1600: walled island with four corner towers and a lowered bell tower (C). c. 1729: ruins, a keeper's hut and a cistern (C).
+- `research/data/islands/minor-islands.json`, the six battery islands (Poveglia, Fisolo, Campalto, Tessera, Carbonera, Tresse): present in 1913, matched to today's islands by their names on the 1908 sheets (presence B, position C); present at c. 1886 from the inventory's 1873–1877 files (C).

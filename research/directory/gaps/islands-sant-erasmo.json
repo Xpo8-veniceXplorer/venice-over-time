@@ -95,18 +95,19 @@
       "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The IUAV index locates 1:25,000 sheet M891 051-II-NE, Venezia. Its analogue object 2851 is edition 4, dated 1966. The regional church record separately lists the 1887, 1908 and 1910 maps at IUAV. The index record supplies no scan or image terms for those earlier editions.",
-        "it": "Il quadro d’unione IUAV individua la tavoletta a 1:25.000 M891 051-II-NE, Venezia. L’oggetto analogico 2851 corrisponde all’edizione 4 del 1966. La scheda regionale della chiesa elenca separatamente presso lo IUAV le carte del 1887, 1908 e 1910. La scheda d’indice non fornisce scansioni o condizioni di riuso per le edizioni storiche."
+        "en": "The IGM editions were not found, but an Austrian derivative is online in the public domain: the 1:75,000 Spezialkarte sheet “Venezia – Porto di Lido”, Zone 24 Col. VII, corrected to 24 October 1908, from the Polish Academy of Sciences library on the Internet Archive. Its neighbour, Venezia–Padova, states that it was drawn from the Italian 1:25,000 map of 1894–1896. On Sant’Erasmo it names F. S. Erasmo, Batt.a S. Erasmo, the Ridotto S. Erasmo nuovo and vecchio, Batt. Garzina, the Ridotto Filippini and a munitions store on the Vignole, and F. S. Andrea. At this scale it gives presence and rough position, not outlines.",
+        "it": "Le edizioni IGM non si sono trovate, ma in rete c’è un derivato austriaco di pubblico dominio: il foglio della Spezialkarte al 75.000 «Venezia – Porto di Lido», Zone 24 Col. VII, aggiornato al 24 ottobre 1908, della biblioteca dell’Accademia polacca delle scienze sull’Internet Archive. Il foglio vicino, Venezia–Padova, dichiara di derivare dalla carta italiana al 25.000 del 1894–1896. Su Sant’Erasmo nomina F. S. Erasmo, Batt.a S. Erasmo, i Ridotti S. Erasmo nuovo e vecchio, Batt. Garzina, il Ridotto Filippini e un deposito di munizioni alle Vignole, e F. S. Andrea. A questa scala dà presenza e posizione approssimata, non contorni."
       },
       "next": {
-        "en": "Ask the IUAV map library and the IGM historical archive for 51 II NE Venezia, 1887 and 1908 or 1910. Check the survey and revision dates in the margins and obtain image-specific reproduction terms.",
-        "it": "Richiedere alla cartoteca IUAV e all’archivio storico IGM la tavoletta 51 II NE Venezia del 1887 e quella del 1908 o 1910. Verificare le date di rilievo e revisione nei margini e ottenere le condizioni di riproduzione delle singole immagini."
+        "en": "Ask the IUAV map library and the IGM for 51 II NE Venezia of 1887 and 1908 or 1910, with their survey dates and reproduction terms. Use the 1908 Spezialkarte to check names.",
+        "it": "Chiedere alla cartoteca IUAV e all’IGM il 51 II NE Venezia del 1887 e del 1908 o 1910, con le date di rilievo e le condizioni di riproduzione. Usare la Spezialkarte del 1908 per controllare i nomi."
       },
       "sources": [
-        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/tavoletteIGM_vista2/FeatureServer/4/2851?f=pjson",
-        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa"
+        "https://archive.org/details/rcin.org.pl.WA51_174916_PANC583-315-r1908_Venezia-Porto-di-Lido_144072",
+        "https://archive.org/details/rcin.org.pl.WA51_174950_PANC583-316-r1908_Venezia-Padova-Zone-24_144071",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/tavoletteIGM_vista2/FeatureServer/4/2851?f=pjson"
       ]
     }
   },
@@ -241,19 +242,19 @@
       "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "ASVe Genio civile inventory 602, p. 626, lists the handover papers for the Vignole forts, Castello, S. Andrea and Batteria Garzin in b. 909, 7/3/1D, 12 O.V. (1868–93). It lists plans, sections, sketches and maps for the combined file without assigning them to individual sites. The Demanio’s 2024 sheet counts 17 buildings. These sources do not date the construction of each or the army’s departure.",
-        "it": "L’inventario ASVe 602 del Genio civile, p. 626, elenca gli atti di consegna dei forti Vignole, Castello, S. Andrea e Batteria Garzin nella b. 909, 7/3/1D, 12 O.V. (1868–93). Indica planimetrie, sezioni, schizzi e mappe per il fascicolo complessivo, senza attribuirli ai singoli siti. La scheda del Demanio del 2024 conta 17 fabbricati. Queste fonti non datano la costruzione di ciascun edificio né la partenza dell’esercito."
+        "en": "The Austrian 1:75,000 sheet corrected to 24 October 1908 still marks F. S. Andrea as a military work, a gun emplacement, so the army had not left by 1908. It shows no buildings at this scale. Nothing dates the 17 buildings.",
+        "it": "Il foglio austriaco al 75.000 aggiornato al 24 ottobre 1908 segna ancora F. S. Andrea come opera militare, una postazione d’artiglieria, quindi l’esercito non l’aveva lasciato nel 1908. A questa scala non mostra edifici. Nulla data i 17 edifici."
       },
       "next": {
-        "en": "Read the S. Andrea handover inventory and any dated site plan in b. 909. Cross-reference its building numbers with the Demanio’s 2024 survey and the later military handback record.",
-        "it": "Consultare il verbale di consegna di S. Andrea e le eventuali planimetrie datate nella b. 909. Confrontarne i numeri di fabbricato con il rilievo del Demanio del 2024 e con il successivo verbale di riconsegna militare."
+        "en": "Read the S. Andrea handover inventory in ASVe Genio civile b. 909 and cross-reference it with the Demanio’s 2024 survey and the later military handback record.",
+        "it": "Leggere l’inventario di consegna di S. Andrea in ASVe Genio civile b. 909 e confrontarlo con il rilievo del Demanio del 2024 e con il successivo verbale di riconsegna militare."
       },
       "sources": [
+        "https://archive.org/details/rcin.org.pl.WA51_174916_PANC583-315-r1908_Venezia-Porto-di-Lido_144072",
         "https://asve.arianna4.cloud/cdn-images/201428.pdf",
-        "https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf",
-        "https://beniabbandonati.cultura.gov.it/beni/isola-ex-forte-di-s-andrea/"
+        "https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf"
       ]
     }
   },
