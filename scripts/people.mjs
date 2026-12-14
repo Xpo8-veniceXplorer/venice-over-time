@@ -14,7 +14,7 @@ import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { Box3 } from 'three'
-import { areaPolygons, exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
+import { areaPolygons, cityAreas, exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
 import { bridges1500 } from '../src/bridges-1500.js'
 import { periodBridgeEditions } from '../src/bridges-period.js'
 import { addIslandPeople, islandClearances } from './island-people.mjs'
@@ -334,6 +334,8 @@ export function groundContext(id, record) {
   const wells = []
   /** @type {{id: string, use: string, rings: number[][][]}[]} */
   const plots = []
+  /** @type {{id: string, x: number, y: number}[]} */
+  const houses = []
   /** @type {(x: number, y: number) => boolean} */
   let water = () => false
   /** @type {(x: number, y: number) => boolean} */
@@ -359,10 +361,19 @@ export function groundContext(id, record) {
     water = waterTest(id)
     const blocks = JSON.parse(gunzipSync(readFileSync(join(root, `research/data/period-city/blocks-${id}.geojson.gz`))).toString('utf8'))
     for (const { geometry } of blocks.features) for (const polygon of polygonsOf(geometry)) walls.add(localRings(polygon))
+    // The marsh at working water, last painted first: the landscape, then the dated sites' land and marsh.
+    const marshes = new PolygonIndex()
+    for (const { properties, geometry } of earlyLandscape(id, 'working').features) {
+      for (const polygon of polygonsOf(geometry)) marshes.add(localRings(polygon), properties.classification === 'marsh')
+    }
     for (const { properties, geometry } of earlySiteFeatures(id).features) {
+      if (['water', 'land', 'marsh'].includes(properties.kind)) {
+        for (const polygon of polygonsOf(geometry)) marshes.add(localRings(polygon), properties.kind === 'marsh')
+      }
       if (properties.kind !== 'building' && !(properties.kind === 'block' && properties.height > 0)) continue
       for (const polygon of polygonsOf(geometry)) walls.add(localRings(polygon))
     }
+    marsh = (x, y) => marshes.at(x, y) === true
   } else {
     // The lagoon at its working water: the last surface painted at a point says whether it is water.
     const surfaces = new PolygonIndex()
@@ -388,28 +399,78 @@ export function groundContext(id, record) {
         if (properties.kind === 'roof-unit' || properties.kind === 'landing') {
           for (const polygon of polygonsOf(geometry)) walls.add(localRings(polygon))
         }
+        // Each roof unit with a household is a house its people can stand outside.
+        if (properties.kind === 'roof-unit' && properties.household > 0) {
+          const ring = localRings(polygonsOf(geometry)[0])[0]
+          houses.push({ id: properties.id, x: ring.reduce((sum, [x]) => sum + x, 0) / ring.length, y: ring.reduce((sum, [, y]) => sum + y, 0) / ring.length })
+        }
         if (properties.kind === 'open-plot') {
           for (const polygon of polygonsOf(geometry)) plots.push({ id: properties.id, use: properties.use ?? properties.item, rings: localRings(polygon) })
         }
       }
     }
   }
+  // The wellheads and the bridges, found by the cells around a point, so a check costs the same however wide the
+  // edition's crowd spreads. A bridge is listed in every cell within the widest pad of its segment.
+  const step = campoFixtureForms.wellhead.step[0] / 2
+  const wellCells = new Map()
+  for (const well of wells) {
+    const key = Math.floor(well.x / 4) + ',' + Math.floor(well.y / 4)
+    if (!wellCells.has(key)) wellCells.set(key, [])
+    wellCells.get(key).push(well)
+  }
+  const widestPad = bridgeClearanceM + 2
+  const bridgeCells = new Map()
+  for (const s of segments) {
+    for (let i = Math.floor((s.left - widestPad) / 25); i <= Math.floor((s.right + widestPad) / 25); i++) {
+      for (let j = Math.floor((s.bottom - widestPad) / 25); j <= Math.floor((s.top + widestPad) / 25); j++) {
+        const key = i + ',' + j
+        if (!bridgeCells.has(key)) bridgeCells.set(key, [])
+        bridgeCells.get(key).push(s)
+      }
+    }
+  }
   const blocked = (/** @type {number} */ x, /** @type {number} */ y) => {
     if (walls.at(x, y)) return true
-    const step = campoFixtureForms.wellhead.step[0] / 2
-    return wells.some(well => Math.abs(well.x - x) < step && Math.abs(well.y - y) < step)
+    for (let i = Math.floor((x - step) / 4); i <= Math.floor((x + step) / 4); i++) {
+      for (let j = Math.floor((y - step) / 4); j <= Math.floor((y + step) / 4); j++) {
+        if ((wellCells.get(i + ',' + j) ?? []).some(well => Math.abs(well.x - x) < step && Math.abs(well.y - y) < step)) return true
+      }
+    }
+    return false
   }
+  /** @type {Map<number, number[][]>} */
+  const rings = new Map()
   return {
     open(x, y, reach) {
-      const r = reach + clearanceM
-      const samples = [[0, 0], ...Array.from({ length: 12 }, (_, k) => [Math.cos(k * Math.PI / 6) * r, Math.sin(k * Math.PI / 6) * r])]
-      if (samples.some(([dx, dy]) => water(x + dx, y + dy) || blocked(x + dx, y + dy))) return false
+      if (reach + bridgeClearanceM > widestPad) throw new Error(`a reach of ${reach} m is wider than the bridge index allows`)
+      if (!rings.has(reach)) {
+        const r = reach + clearanceM
+        rings.set(reach, [[0, 0], ...Array.from({ length: 12 }, (_, k) => [Math.cos(k * Math.PI / 6) * r, Math.sin(k * Math.PI / 6) * r])])
+      }
+      if (rings.get(reach).some(([dx, dy]) => water(x + dx, y + dy) || blocked(x + dx, y + dy))) return false
       const pad = bridgeClearanceM + reach
-      return !segments.some(s => x > s.left - pad && x < s.right + pad && y > s.bottom - pad && y < s.top + pad &&
-        segmentDistance([x, y], s.a, s.b) < pad)
+      return !(bridgeCells.get(Math.floor(x / 25) + ',' + Math.floor(y / 25)) ?? []).some(s => x > s.left - pad && x < s.right + pad &&
+        y > s.bottom - pad && y < s.top + pad && segmentDistance([x, y], s.a, s.b) < pad)
     },
-    wells, plots, marsh,
+    wells, plots, houses, marsh,
   }
+}
+
+const cityPopulation = JSON.parse(readFileSync(join(root, 'research/data/city-population.json'), 'utf8'))
+// Today draws 13,000 people in the historic city, the owner's choice of 14 December 2026. Every other edition draws in
+// proportion to the city's residents at its date (research/data/city-population.json).
+export const todayFigures = 13000
+/** The number of people an edition draws in the historic city. @param {string} id */
+export const cityTarget = id => Math.round(todayFigures * cityPopulation.editions[id].population / cityPopulation.editions.today.population)
+let cityIndex
+/** Whether a point in local metres lies in the historic city, the seven city areas. */
+export const inCity = (x, y) => {
+  if (!cityIndex) {
+    cityIndex = new PolygonIndex()
+    for (const { rings } of areaPolygons(cityAreas)) cityIndex.add(rings)
+  }
+  return Boolean(cityIndex.at(x, y))
 }
 
 /**
@@ -417,9 +478,11 @@ export function groundContext(id, record) {
  * @param {any} record The edition's people record.
  * @param {ReturnType<typeof groundContext>} context
  * @returns {{people: {id: string, activity: string, x: number, y: number, bearing: number, rule: string, anchor: string,
- *   nudgedM: number, reach: number, walkM?: number}[], stats: Record<string, {anchors: number, target: number, placed: number}>}}
+ *   nudgedM: number, reach: number, walkM?: number}[], stats: Record<string, {anchors: number, target: number, placed: number}>,
+ *   city: {target: number, scale: number, placed: number, leftOut: number}}} `city` gives the historic city's target, the
+ *   crowd rules' scale, the people placed there and the surplus passers-by left out.
  */
-export function placePeople(record, { open, wells, plots, marsh = () => false }) {
+export function placePeople(record, { open, wells, plots, houses = [], marsh = () => false }) {
   const year = editionYear(record.edition)
   for (const [id, activity] of Object.entries(record.activities)) {
     if (year < activity.years[0] || year > activity.years[1]) throw new Error(`${record.edition}: ${id} is dated ${activity.years.join('–')}`)
@@ -464,16 +527,17 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
   /** @type {Record<string, {anchors: number, target: number, placed: number}>} */
   const stats = {}
   // A passer-by keeps to the way that supplied their point: near its line, inside the rule's areas and with their whole
-  // reach outside its closed precincts, both where they stand and at every step of their walk.
+  // reach outside its closed precincts and off the marsh, both where they stand and at every step of their walk.
   const keepsTo = Object.fromEntries(Object.entries(record.rules ?? {}).filter(([, rule]) => rule.anchors === 'ways')
     .map(([ruleId, rule]) => {
       const { lines, areas, closed } = wayGround(rule)
       const tolerance = wayTolerance(rule)
       return [ruleId, (anchor, x, y, reach) => lineDistance([x, y], lines[anchor.line]) <= tolerance && Boolean(areas.at(x, y)) &&
-        !reachSamples(reach).some(([dx, dy]) => closed.at(x + dx, y + dy))]
+        !reachSamples(reach).some(([dx, dy]) => closed.at(x + dx, y + dy) || marsh(x + dx, y + dy))]
     }))
-  for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
-    const anchors = rule.anchors === 'wellheads' ? wells.map(({ id, x, y }) => ({ id, x, y, radius: rule.radiusM }))
+  const anchorsOf = Object.fromEntries(Object.entries(record.rules ?? {}).map(([ruleId, rule]) => [ruleId,
+    rule.anchors === 'wellheads' ? wells.map(({ id, x, y }) => ({ id, x, y, radius: rule.radiusM }))
+      : rule.anchors === 'houses' ? houses.map(({ id, x, y }) => ({ id, x, y, radius: rule.radiusM }))
       : rule.anchors === 'plots' ? plots.filter(({ use }) => rule.uses.includes(use)).map(plot => {
         const xs = plot.rings[0].map(([x]) => x)
         const ys = plot.rings[0].map(([, y]) => y)
@@ -483,13 +547,32 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
           const [x, y] = toLocal(site.coordinate)
           return { id: site.id, x, y, radius: site.radiusM ?? rule.radiusM, count: site.count ?? busier(rule, x, y), along: site.along,
             line: site.line }
-        // A modern way counts only where it crosses the edition's own open ground, not its water or buildings.
-        }).filter(anchor => !anchor.along || open(anchor.x, anchor.y, 0))
+        // A modern way counts only where it crosses the edition's own firm open ground, not its water, buildings or marsh.
+        }).filter(anchor => !anchor.along || (open(anchor.x, anchor.y, 0) && !marsh(anchor.x, anchor.y)))]))
+  // The crowd rules, the passers-by, scale together in the historic city so that it holds the edition's target. They aim 3%
+  // above it, and the surplus is left out once everyone is placed. The work, the figures and the people outside the city
+  // keep their own samples.
+  const target = cityTarget(record.edition)
+  let fixed = (record.figures ?? []).filter(({ coordinate }) => inCity(...toLocal(coordinate))).length, crowding = 0
+  for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
+    for (const anchor of anchorsOf[ruleId].filter(({ x, y }) => inCity(x, y))) {
+      const [low, working, high] = anchor.count ?? rule.count
+      if (rule.crowd) crowding += working
+      else fixed += Math.max(low, Math.min(high, working))
+    }
+  }
+  const scale = crowding ? Math.max(0, (target - fixed) / crowding) * 1.03 : 1
+  for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
+    const anchors = anchorsOf[ruleId]
     const stat = stats[ruleId] = { anchors: anchors.length, target: 0, placed: 0 }
     for (const anchor of anchors) {
-      const [low, working, high] = anchor.count ?? rule.count
-      // Each anchor takes the working number on average: a share of one more person, by its own seeded value.
-      const want = Math.max(low, Math.min(high, Math.floor(working + unitHash(record.edition + ruleId + anchor.id))))
+      const [low, base, top] = anchor.count ?? rule.count
+      // A crowd anchor in the city scales, and its people stand in the city too.
+      const city = rule.crowd && inCity(anchor.x, anchor.y)
+      const [working, high] = city ? [base * scale, top * scale] : [base, top]
+      // Each anchor takes the working number on average: a share of one more person, by its own seeded value, and never
+      // more than the whole people its high value allows.
+      const want = Math.max(low, Math.min(Math.floor(high), Math.floor(working + unitHash(record.edition + ruleId + anchor.id))))
       stat.target += want
       for (let k = 0; k < want; k++) {
         const key = `${record.edition}/${ruleId}/${anchor.id}/${k}`
@@ -544,7 +627,7 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
             for (let s = 0; s < steps && !spot; s++) {
               const angle = turn + 2 * Math.PI * s / steps
               const [x, y] = rounded(anchor.x + radius * Math.cos(angle), anchor.y + radius * Math.sin(angle))
-              if (clear(x, y, reach)) spot = [x, y]
+              if ((!city || inCity(x, y)) && clear(x, y, reach)) spot = [x, y]
             }
           }
         }
@@ -561,6 +644,20 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
       }
     }
   }
+  // Leave out the city's surplus passers-by, in a seeded order that spreads the gaps across the city.
+  const surplus = new Set(placed.filter(({ x, y, rule }) => record.rules[rule]?.crowd && inCity(x, y))
+    .sort((a, b) => unitHash(a.id + 'surplus') - unitHash(b.id + 'surplus'))
+    .slice(0, Math.max(0, placed.filter(({ x, y }) => inCity(x, y)).length - target)))
+  if (surplus.size) {
+    for (const person of surplus) {
+      ids.delete(person.id)
+      stats[person.rule].placed--
+    }
+    placed.splice(0, placed.length, ...placed.filter(person => !surplus.has(person)))
+    walkers.splice(0, walkers.length, ...walkers.filter(({ person }) => !surplus.has(person)))
+    crowd.cells.clear()
+    for (const person of placed) crowd.add(person)
+  }
   // Keep every original placement. A carrier can walk either way along the bearing, within the site's radius.
   // Check each quarter metre against the ground and reserve the whole walk against later carriers, even on turns.
   const point = (p, d) => [p.x + d * Math.sin(p.bearing * radians), p.y + d * Math.cos(p.bearing * radians)]
@@ -575,12 +672,14 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
         maxWalk + longest + person.reach + other.reach + clearanceM + 0.02)
     // A carrier at a landing who starts on dry ground keeps to it, as at the Torcello quay beside the marsh.
     const dry = record.rules[person.rule]?.anchors === 'landings' && !marsh(person.x, person.y)
+    // A passer-by of a crowd who belongs to the city, by their anchor or where they stand, keeps to it as they walk.
+    const city = Boolean(record.rules[person.rule]?.crowd) && (inCity(anchor.x, anchor.y) || inCity(person.x, person.y))
     const length = direction => {
       let distance = 0
       for (let d = 0.25; d <= maxWalk; d += 0.25) {
         const [x, y] = point(person, direction * d)
         if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y)) ||
-          (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach))) break
+          (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach)) || (city && !inCity(x, y))) break
         if (neighbours.some(other =>
           segmentDistance([x, y], [other.x, other.y], point(other, other.walkM ?? 0)) < person.reach + other.reach + clearanceM + 0.02)) break
         distance = d
@@ -590,7 +689,8 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
     const forward = length(1), back = length(-1)
     if (Math.max(forward, back) >= 2) person.walkM = forward >= back ? forward : -back
   }
-  return { people: placed, stats }
+  return { people: placed, stats, city: { target, scale: +scale.toFixed(4), placed: placed.filter(({ x, y }) => inCity(x, y)).length,
+    leftOut: surplus.size } }
 }
 
 /** The edition's people in the shipped form, [id, activity, lng, lat, bearing, rule, anchor, nudge in metres, walk?], which
@@ -614,8 +714,8 @@ if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
   mkdirSync(join(root, 'public/city/people'), { recursive: true })
   for (const id of ids) {
     const record = readPeopleRecord(id)
-    const { people, stats } = placePeople(record, groundContext(id, record))
-    writeFileSync(peopleOutputPath(id), JSON.stringify({ edition: id, stats, record, people: shippedPeople(people) }) + '\n')
-    log(id, people.length, 'people', JSON.stringify(stats))
+    const { people, stats, city } = placePeople(record, groundContext(id, record))
+    writeFileSync(peopleOutputPath(id), JSON.stringify({ edition: id, city, stats, record, people: shippedPeople(people) }) + '\n')
+    log(id, people.length, 'people', JSON.stringify(city), JSON.stringify(stats))
   }
 }

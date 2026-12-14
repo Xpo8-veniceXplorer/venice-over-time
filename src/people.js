@@ -75,8 +75,8 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   const step = new Matrix4()
   const byActivity = new Map()
   for (const placement of people.map(personPlacement)) {
-    // The people of the conjectural settlement's plots and landings go with it.
-    if (!settlement && ['plots', 'landings'].includes(record.rules[placement.rule]?.anchors)) continue
+    // The people of the conjectural settlement's plots, landings and houses go with it.
+    if (!settlement && ['plots', 'landings', 'houses'].includes(record.rules[placement.rule]?.anchors)) continue
     // Vary the crowd's clothing without a draw call per person. Keep early cloth in undyed tones.
     const form = record.activities[placement.activity].form
     const variant = !grade && form.dressTones ? placement.bearing % (form.dressTones.length + 1) : 0
@@ -95,6 +95,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       return { x: anchor.x, y: anchor.y, z: ground?.(placement.coordinate) ?? 0, anchor, placement,
         matrix: /** @type {import('three').Matrix4 | undefined} */ (undefined),
         heights: /** @type {number[]} */ ([]), phase: placement.bearing / 360, evidence,
+        stepClock: -1, stepElements: new Float64Array(placement.walkM ? 16 : 0), stride: 0,
         colour: grade ? new Color(gradeColors[personGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
     })
     const material = new MeshStandardMaterial({ vertexColors: !grade, roughness: 1, flatShading: true })
@@ -155,6 +156,11 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   const timeOf = phase => clock * (0.8 + 0.3 * phase) + phase * 8
   /** @param {(typeof batches)[number]['records'][number]} item */
   function walkingStep(item) {
+    // The clock stands still while the map moves, so every move until the next frame reuses the step already worked out.
+    if (item.stepClock === clock) {
+      step.fromArray(item.stepElements)
+      return item.stride
+    }
     const { heights, placement: { walkM }, evidence: { form: { pose } } } = item
     const { distance, turn, stride } = walkingPose(walkM, timeOf(item.phase), pose === 'cart')
     step.makeRotationZ(turn + (pose === 'yoke' ? 0.12 * stride : 0)).setPosition(0, distance, 0).premultiply(matrixOf(item))
@@ -162,6 +168,9 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       const d = Math.abs(distance), j = Math.floor(d)
       step.elements[14] = MathUtils.lerp(heights[j], heights[Math.ceil(d)], d - j)
     }
+    item.stepClock = clock
+    item.stepElements.set(step.elements)
+    item.stride = stride
     return stride
   }
 

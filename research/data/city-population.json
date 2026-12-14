@@ -1,0 +1,398 @@
+{
+  "definition": {
+    "en": "Residents of the historic city: the six sestieri with the Giudecca, or before them the Rialto archipelago, the future historic centre. The lagoon islands, the Lido and the mainland are not counted.",
+    "it": "Residenti della città storica: i sei sestieri con la Giudecca, o prima di essi l’arcipelago realtino, il futuro centro storico. Isole della laguna, Lido e terraferma non sono contati."
+  },
+  "sources": {
+    "comune-population-zones": {
+      "title": {
+        "en": "Comune di Venezia, resident population by zone, 1871–2025",
+        "it": "Comune di Venezia, popolazione residente per zone, 1871–2025"
+      },
+      "url": "https://www.comune.venezia.it/sites/comune.venezia.it/files/page/files/A01_T01_ST_Pop_zone_1871_2025.ods"
+    },
+    "comune-scheda-storica": {
+      "title": {
+        "en": "Comune di Venezia, history of the population registers, 1811–1871",
+        "it": "Comune di Venezia, scheda storica delle anagrafi, 1811–1871"
+      },
+      "url": "https://www.comune.venezia.it/it/content/scheda-storica"
+    },
+    "derosas-demografia": {
+      "title": {
+        "en": "Renzo Derosas, La demografia dei poveri, Storia di Venezia, 2002",
+        "it": "Renzo Derosas, La demografia dei poveri, Storia di Venezia, 2002"
+      },
+      "url": "https://www.treccani.it/enciclopedia/la-demografia-dei-poveri-pescatori-facchini-e-industrianti-nella-venezia-di-meta-ottocento_(Storia-di-Venezia)/"
+    },
+    "del-negro-1848": {
+      "title": {
+        "en": "Piero Del Negro, Il 1848 e dopo, Storia di Venezia, 2002",
+        "it": "Piero Del Negro, Il 1848 e dopo, Storia di Venezia, 2002"
+      },
+      "url": "https://www.treccani.it/enciclopedia/il-1848-e-dopo_(Storia-di-Venezia)/"
+    },
+    "ciriacono-territorio": {
+      "title": {
+        "en": "Salvatore Ciriacono, Il governo del territorio, Storia di Venezia, 1998",
+        "it": "Salvatore Ciriacono, Il governo del territorio, Storia di Venezia, 1998"
+      },
+      "url": "https://www.treccani.it/enciclopedia/il-governo-del-territorio-l-ambiente-urbano-e-la-laguna_(altro)/"
+    },
+    "sella-economia": {
+      "title": {
+        "en": "Domenico Sella, L’economia, Storia di Venezia, 1994",
+        "it": "Domenico Sella, L’economia, Storia di Venezia, 1994"
+      },
+      "url": "https://www.treccani.it/enciclopedia/l-economia_(Storia-di-Venezia)/"
+    },
+    "meccanismi-traffici": {
+      "title": {
+        "en": "I meccanismi dei traffici, Storia di Venezia",
+        "it": "I meccanismi dei traffici, Storia di Venezia"
+      },
+      "url": "https://www.treccani.it/enciclopedia/i-meccanismi-dei-traffici_(Storia-di-Venezia)/"
+    },
+    "enciclopedia-italiana": {
+      "title": {
+        "en": "Venezia, Enciclopedia Italiana, 1937",
+        "it": "Venezia, Enciclopedia Italiana, 1937"
+      },
+      "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-Italiana)/"
+    },
+    "castagnetti-insediamenti": {
+      "title": {
+        "en": "Andrea Castagnetti, Insediamenti e populi, Storia di Venezia",
+        "it": "Andrea Castagnetti, Insediamenti e populi, Storia di Venezia"
+      },
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
+    },
+    "buringh-medieval-cities": {
+      "title": {
+        "en": "Eltjo Buringh, The population of European cities, 700–1500, 2021",
+        "it": "Eltjo Buringh, La popolazione delle città europee, 700–1500, 2021"
+      },
+      "url": "https://doi.org/10.1163/24523666-06010003"
+    },
+    "buringh-dataset": {
+      "title": {
+        "en": "Eltjo Buringh, dataset of European city populations, 700–1500",
+        "it": "Eltjo Buringh, dati sulla popolazione delle città europee, 700–1500"
+      },
+      "url": "https://doi.org/10.17026/dans-xzy-u62q"
+    },
+    "chandler-reba": {
+      "title": {
+        "en": "Tertius Chandler’s urban populations, digitized by Reba, Reitsma and Seto, 2016",
+        "it": "Le popolazioni urbane di Tertius Chandler, digitalizzate da Reba, Reitsma e Seto, 2016"
+      },
+      "url": "https://doi.org/10.6084/m9.figshare.2059494"
+    },
+    "pactum-840": {
+      "title": {
+        "en": "The pact of 840 between the Venetians and Lothar I",
+        "it": "Il patto dell’840 tra i Veneziani e Lotario I"
+      },
+      "url": "https://fontesistrie.eu/840_PL"
+    },
+    "john-the-deacon": {
+      "title": {
+        "en": "John the Deacon, Istoria Veneticorum, in Monticolo, Cronache veneziane antichissime, 1890",
+        "it": "Giovanni Diacono, Istoria Veneticorum, in Monticolo, Cronache veneziane antichissime, 1890"
+      },
+      "url": "https://archive.org/details/cronachevenezian00mont"
+    }
+  },
+  "editions": {
+    "421": {
+      "population": 0,
+      "year": 421,
+      "grade": "D",
+      "sourceIds": [
+        "john-the-deacon"
+      ],
+      "reason": {
+        "en": "No settlement in the future historic centre is recorded or excavated for this date, and John the Deacon calls Rialto the last island settled. The edition’s people stand at Altinum, outside the city.",
+        "it": "Nessun insediamento nel futuro centro storico è documentato o scavato per questa data, e Giovanni Diacono dice Rialto l’ultima isola abitata. Le persone dell’edizione stanno ad Altino, fuori dalla città."
+      }
+    },
+    "1500": {
+      "population": 115000,
+      "year": 1509,
+      "grade": "B",
+      "sourceIds": [
+        "sella-economia"
+      ],
+      "reason": {
+        "en": "About 115,000 inhabitants in 1509, nine years after the edition (Sella).",
+        "it": "Circa 115.000 anime nel 1509, nove anni dopo l’edizione (Sella)."
+      }
+    },
+    "1846": {
+      "population": 128000,
+      "range": [
+        123000,
+        128000
+      ],
+      "year": 1846,
+      "grade": "B",
+      "sourceIds": [
+        "del-negro-1848",
+        "derosas-demografia"
+      ],
+      "reason": {
+        "en": "Nearly 128,000 inhabitants in 1846, from the Austrian tables (Del Negro). Derosas reads the same series as more than 123,000 on the eve of the 1848 revolution and doubts how reliable it is, so the figure may run high.",
+        "it": "Quasi 128.000 abitanti nel 1846, dalle tavole austriache (Del Negro). Derosas legge nella stessa serie oltre 123.000 alla vigilia della rivoluzione del 1848 e ne dubita l’affidabilità, perciò la cifra può essere alta."
+      }
+    },
+    "1913": {
+      "population": 154891,
+      "year": 1911,
+      "grade": "B",
+      "sourceIds": [
+        "comune-population-zones"
+      ],
+      "reason": {
+        "en": "The 1911 census counted 154,891 residents in the historic centre, two years before the edition; the centre grew by under 1% a year between 1901 and 1921.",
+        "it": "Il censimento del 1911 contò 154.891 residenti nel centro storico, due anni prima dell’edizione; il centro crebbe meno dell’1% l’anno tra 1901 e 1921."
+      }
+    },
+    "1997": {
+      "population": 68600,
+      "year": 1997,
+      "grade": "A",
+      "sourceIds": [
+        "comune-population-zones"
+      ],
+      "reason": {
+        "en": "68,600 residents in the historic centre in 1997, from the municipal register.",
+        "it": "68.600 residenti nel centro storico nel 1997, dall’anagrafe comunale."
+      }
+    },
+    "c540": {
+      "population": 0,
+      "year": 540,
+      "grade": "D",
+      "sourceIds": [
+        "john-the-deacon"
+      ],
+      "reason": {
+        "en": "No settlement in the future historic centre is recorded or excavated for this date. The edition’s people stand at Altinum, Torcello and Lio Piccolo, outside the city.",
+        "it": "Nessun insediamento nel futuro centro storico è documentato o scavato per questa data. Le persone dell’edizione stanno ad Altino, Torcello e Lio Piccolo, fuori dalla città."
+      }
+    },
+    "c700": {
+      "population": 750,
+      "range": [
+        0,
+        1500
+      ],
+      "year": 700,
+      "grade": "D",
+      "sourceIds": [
+        "buringh-medieval-cities",
+        "john-the-deacon"
+      ],
+      "reason": {
+        "en": "No text gives the people of the Rialto archipelago at c. 700. research/notes/early/pre1000/written-record-demography.md puts them at 0–1,500, below the 500–1,400 Buringh gives a place at its first mention; the model takes the middle, 750.",
+        "it": "Nessun testo dà gli abitanti dell’arcipelago realtino intorno al 700. research/notes/early/pre1000/written-record-demography.md li stima in 0–1.500, sotto i 500–1.400 che Buringh dà a un luogo alla prima menzione; il modello prende il valore medio, 750."
+      }
+    },
+    "c840": {
+      "population": 3000,
+      "range": [
+        1500,
+        5000
+      ],
+      "year": 840,
+      "grade": "D",
+      "sourceIds": [
+        "pactum-840",
+        "buringh-medieval-cities"
+      ],
+      "reason": {
+        "en": "research/notes/early/pre1000/written-record-demography.md puts the Rialto archipelago at 1,500–5,000 people, working value 3,000, from the fleet of 840, Rialto’s share of the communities of the 840 pact and Buringh’s rule.",
+        "it": "research/notes/early/pre1000/written-record-demography.md stima l’arcipelago realtino in 1.500–5.000 persone, valore di lavoro 3.000, dalla flotta dell’840, dalla quota di Rialto tra le comunità del patto dell’840 e dalla regola di Buringh."
+      }
+    },
+    "c1000": {
+      "population": 12000,
+      "range": [
+        8000,
+        20000
+      ],
+      "year": 1000,
+      "grade": "D",
+      "sourceIds": [
+        "castagnetti-insediamenti",
+        "buringh-medieval-cities"
+      ],
+      "reason": {
+        "en": "research/notes/early/pre1000/written-record-demography.md puts the Rialto archipelago at 8,000–20,000 people, working value 12,000, from the more than 300 houses burned in 976, the parishes, Torcello’s houses and the tax lists.",
+        "it": "research/notes/early/pre1000/written-record-demography.md stima l’arcipelago realtino in 8.000–20.000 persone, valore di lavoro 12.000, dalle oltre 300 case bruciate nel 976, dalle parrocchie, dalle case di Torcello e dalle liste fiscali."
+      }
+    },
+    "c1050": {
+      "population": 17100,
+      "year": 1050,
+      "grade": "D",
+      "sourceIds": [
+        "enciclopedia-italiana"
+      ],
+      "reason": {
+        "en": "No count or estimate of the city’s people at c. 1050 has been found. The model runs the geometric growth that research/notes/early/pre1000/written-record-demography.md uses for c. 1100, from 12,000 in 1000 to the Enciclopedia Italiana’s 133,000 in 1338, to 1050: about 17,100.",
+        "it": "Non si è trovato alcun conteggio o stima degli abitanti della città intorno al 1050. Il modello estende al 1050 la crescita geometrica che research/notes/early/pre1000/written-record-demography.md usa per il 1100 circa, da 12.000 nel 1000 ai 133.000 del 1338 dell’Enciclopedia Italiana: circa 17.100."
+      }
+    },
+    "c1100": {
+      "population": 24400,
+      "range": [
+        20000,
+        40000
+      ],
+      "year": 1100,
+      "grade": "D",
+      "sourceIds": [
+        "castagnetti-insediamenti",
+        "enciclopedia-italiana"
+      ],
+      "reason": {
+        "en": "research/notes/early/pre1000/written-record-demography.md puts the archipelago at 20,000–40,000 people at c. 1100, from the growth of the confinia, and runs geometric growth from 12,000 in 1000 to the Enciclopedia Italiana’s 133,000 in 1338: about 24,400.",
+        "it": "research/notes/early/pre1000/written-record-demography.md stima l’arcipelago in 20.000–40.000 persone intorno al 1100, dalla crescita dei confinia, e applica una crescita geometrica da 12.000 nel 1000 ai 133.000 del 1338 dell’Enciclopedia Italiana: circa 24.400."
+      }
+    },
+    "c1120": {
+      "population": 28200,
+      "year": 1120,
+      "grade": "D",
+      "sourceIds": [
+        "enciclopedia-italiana"
+      ],
+      "reason": {
+        "en": "No count or estimate of the city’s people at c. 1120 has been found. The model runs the geometric growth that research/notes/early/pre1000/written-record-demography.md uses for c. 1100, from 12,000 in 1000 to the Enciclopedia Italiana’s 133,000 in 1338, to 1120: about 28,200.",
+        "it": "Non si è trovato alcun conteggio o stima degli abitanti della città intorno al 1120. Il modello estende al 1120 la crescita geometrica che research/notes/early/pre1000/written-record-demography.md usa per il 1100 circa, da 12.000 nel 1000 ai 133.000 del 1338 dell’Enciclopedia Italiana: circa 28.200."
+      }
+    },
+    "c1160": {
+      "population": 37500,
+      "year": 1160,
+      "grade": "D",
+      "sourceIds": [
+        "enciclopedia-italiana"
+      ],
+      "reason": {
+        "en": "No count or estimate of the city’s people at c. 1160 has been found. The model runs the geometric growth that research/notes/early/pre1000/written-record-demography.md uses for c. 1100, from 12,000 in 1000 to the Enciclopedia Italiana’s 133,000 in 1338, to 1160: about 37,500.",
+        "it": "Non si è trovato alcun conteggio o stima degli abitanti della città intorno al 1160. Il modello estende al 1160 la crescita geometrica che research/notes/early/pre1000/written-record-demography.md usa per il 1100 circa, da 12.000 nel 1000 ai 133.000 del 1338 dell’Enciclopedia Italiana: circa 37.500."
+      }
+    },
+    "c1200": {
+      "population": 49800,
+      "range": [
+        47000,
+        70000
+      ],
+      "year": 1200,
+      "grade": "D",
+      "sourceIds": [
+        "buringh-dataset",
+        "chandler-reba",
+        "enciclopedia-italiana"
+      ],
+      "reason": {
+        "en": "No count of the city’s people at c. 1200 has been found. Two published series give 47,000 (Buringh) and 70,000 (Chandler); research/notes/early/pre1000/written-record-demography.md finds both weak, since Buringh imputes his early values and Chandler’s are unexplained. The model runs the geometric growth it uses for c. 1100, from 12,000 in 1000 to the Enciclopedia Italiana’s 133,000 in 1338, to 1200: about 49,800, near Buringh’s figure.",
+        "it": "Non si è trovato alcun conteggio degli abitanti della città intorno al 1200. Due serie pubblicate danno 47.000 (Buringh) e 70.000 (Chandler); research/notes/early/pre1000/written-record-demography.md le giudica entrambe deboli, perché Buringh stima i valori antichi e quelli di Chandler non sono spiegati. Il modello estende al 1200 la crescita geometrica che usa per il 1100 circa, da 12.000 nel 1000 ai 133.000 del 1338 dell’Enciclopedia Italiana: circa 49.800, vicino al valore di Buringh."
+      }
+    },
+    "c1346": {
+      "population": 115000,
+      "range": [
+        110000,
+        133000
+      ],
+      "year": 1338,
+      "grade": "C",
+      "sourceIds": [
+        "meccanismi-traffici",
+        "enciclopedia-italiana"
+      ],
+      "reason": {
+        "en": "The standard estimate for 1338 is 110,000–120,000, of whom 50,000–60,000 remained after the plague of 1348; the model takes 115,000. The Enciclopedia Italiana of 1937 gives 133,000.",
+        "it": "La stima corrente per il 1338 è 110.000–120.000, dei quali 50.000–60.000 rimasero dopo la peste del 1348; il modello prende 115.000. L’Enciclopedia Italiana del 1937 dà 133.000."
+      }
+    },
+    "c1600": {
+      "population": 146054,
+      "range": [
+        141625,
+        148637
+      ],
+      "year": 1600,
+      "grade": "C",
+      "sourceIds": [
+        "sella-economia"
+      ],
+      "reason": {
+        "en": "Interpolated between the Republic’s counts of 1586, 148,637, and 1624, 141,625, the only two of the period (Sella, after Beltrami).",
+        "it": "Interpolato tra i conteggi della Repubblica del 1586, 148.637, e del 1624, 141.625, gli unici due del periodo (Sella, da Beltrami)."
+      }
+    },
+    "c1729": {
+      "population": 143358,
+      "range": [
+        137240,
+        149476
+      ],
+      "year": 1729,
+      "grade": "C",
+      "sourceIds": [
+        "ciriacono-territorio"
+      ],
+      "reason": {
+        "en": "No count near 1729 has been read. Beltrami gives 149,476 in 1760 and 137,240 in 1797 (Ciriacono); the model takes their mean.",
+        "it": "Non si è letto alcun conteggio vicino al 1729. Beltrami dà 149.476 nel 1760 e 137.240 nel 1797 (Ciriacono); il modello ne prende la media."
+      }
+    },
+    "c1863": {
+      "population": 120066,
+      "range": [
+        113525,
+        128787
+      ],
+      "year": 1863,
+      "grade": "C",
+      "sourceIds": [
+        "comune-scheda-storica",
+        "comune-population-zones"
+      ],
+      "reason": {
+        "en": "Interpolated between the Austrian census of 1857, 113,525 residents of the city (120,414 with foreigners), and the 1871 census, 128,787 residents of the historic centre.",
+        "it": "Interpolato tra il censimento austriaco del 1857, 113.525 residenti in città (120.414 con i forestieri), e il censimento del 1871, 128.787 residenti nel centro storico."
+      }
+    },
+    "c1886": {
+      "population": 129851,
+      "year": 1881,
+      "grade": "B",
+      "sourceIds": [
+        "comune-population-zones",
+        "derosas-demografia"
+      ],
+      "reason": {
+        "en": "The 1881 census counted 129,851 residents in the historic centre, five years before the edition. No census was taken in 1891.",
+        "it": "Il censimento del 1881 contò 129.851 residenti nel centro storico, cinque anni prima dell’edizione. Nel 1891 non si tenne alcun censimento."
+      }
+    },
+    "today": {
+      "population": 47625,
+      "year": 2025,
+      "grade": "A",
+      "sourceIds": [
+        "comune-population-zones"
+      ],
+      "reason": {
+        "en": "47,625 residents in the historic centre on 31 December 2025, from the municipal register.",
+        "it": "47.625 residenti nel centro storico al 31 dicembre 2025, dall’anagrafe comunale."
+      }
+    }
+  }
+}

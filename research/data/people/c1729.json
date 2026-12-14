@@ -940,7 +940,8 @@
           ],
           "radiusM": 26
         }
-      ]
+      ],
+      "crowd": true
     },
     "san-marco": {
       "anchors": "sites",
@@ -1001,7 +1002,8 @@
           ],
           "radiusM": 31
         }
-      ]
+      ],
+      "crowd": true
     },
     "campi": {
       "anchors": "campi",
@@ -1029,7 +1031,8 @@
       "where": {
         "en": "In or near a campo.",
         "it": "In un campo o nei suoi pressi."
-      }
+      },
+      "crowd": true
     },
     "approaches": {
       "anchors": "crossings",
@@ -1056,7 +1059,8 @@
       "where": {
         "en": "Near a bridge.",
         "it": "Vicino a un ponte."
-      }
+      },
+      "crowd": true
     },
     "ways": {
       "anchors": "ways",
@@ -1131,7 +1135,8 @@
       "where": {
         "en": "On a street or quay.",
         "it": "In una calle o su una fondamenta."
-      }
+      },
+      "crowd": true
     }
   },
   "figures": [
