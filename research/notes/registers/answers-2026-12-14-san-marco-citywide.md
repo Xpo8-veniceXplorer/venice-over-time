@@ -31,10 +31,9 @@ The museum's demolition of the old range in February 1513 stays a separate event
 **Answer.** The Teatro Verde was built from 1952 to 1954.
 
 - The Cini Foundation's history: “the Teatro Verde (construction began in 1952)”, by Luigi Vietti and Angelo Scattolin, using demolition material from the island's restoration. It also captions a 1953 photograph by Giacomelli, *Construction of the Teatro Verde*. [Fondazione Cini](https://www.cini.it/en/chi-siamo/)
-- FAI's place page: “costruito a partire dal 1952”, opened in July 1954. [FAI](https://fondoambiente.it/luoghi/teatro-verde)
 - These agree with the Ministry census's September 1952 start and with the opening on 11 July 1954 in Art Bonus. [Census 4627](https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627) · [Art Bonus](https://artbonus.gov.it/176-teatro-verde.html)
 
-**Grade.** B. The owner's account and a dated 1953 construction photograph support the 1952–1954 range. The census's narrative and its fields differ only on whether foundations count as execution. No edition falls between 1952 and 1954.
+**Grade.** B. The owner's account and a dated 1953 construction photograph support the 1952–1954 range. FAI’s Venice page repeats the Cini wording, so it is not counted as a second source. The census's narrative and its fields differ only on whether foundations count as execution. No edition falls between 1952 and 1954.
 
 ## Advanced
 

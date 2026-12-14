@@ -20,7 +20,7 @@ Fisola's establishment stood on the Lido in the early 1860s. Two dated records i
 
 The summer issues of 1859 have no notice of the Fisola baths. That fits Nicoletto's closure in 1859, for the war, but not a closure until 1867: the baths reopened in 1860 and stood in 1865. So the rebuilding of 1867 to 108 cabins followed an establishment that had worked in the early 1860s; whether it opened in 1866, a war year, was not checked.
 
-- **Grade.** Presence in 1865: date A, a primary official notice. Presence in 1860: date A, a dated notice. Presence at c. 1863: A, bracketed by the two. Position: C, on the beach behind Santa Maria Elisabetta, between the Brunswick land and Fisola's land; no plan places it. Form: B for 1860 only, bathing tents with a café-restaurant; the form of 1865 is not described. Footprint: held.
+- **Grade.** Presence in 1865: date A, a primary official notice. Presence in 1860: date A, a dated notice. Presence at c. 1863: C, inferred from seasonal notices of 1860, 1862 (which does not name Fisola) and 1865. Position: C, on the beach behind Santa Maria Elisabetta, between the Brunswick land and Fisola's land; no plan places it. Form: B for 1860 only, bathing tents with a café-restaurant; the form of 1865 is not described. Footprint: held.
 - **Map.** In `research/data/islands/lido-events.json`, `bathing-establishment-1857` runs to 1866, and its note gives the three records. In `research/data/islands/lido.json`, the c. 1863 text no longer says the establishment was closed from 1859 to 1867. The locator at the sea end of the Gran Viale stays approximate, since the 1865 text puts it behind Santa Maria Elisabetta.
 
 ### minor-islands-reg-battery-dates
@@ -223,7 +223,7 @@ Zanetti (1866), p. 377, lists the Comune's street works. The street along the Ri
 
 ## Map changes for a builder
 
-- `research/data/islands/lido-events.json`, `bathing-establishment-1857`: `latest` 1866; note: tents of the Bagni Fisola with a café-restaurant on the beach at Santa Maria Elisabetta in June 1860, baths open in June 1862, and “lo Stabilimento balneario di Giovanni Fisola” behind Santa Elisabetta on 23 May 1865; date A. Sources: the three *Gazzetta* pages above.
+- `research/data/islands/lido-events.json`, `bathing-establishment-1857`: `latest` 1866; note: tents of the Bagni Fisola with a café-restaurant on the beach at Santa Maria Elisabetta in June 1860, baths open in June 1862, and “lo Stabilimento balneario di Giovanni Fisola” behind Santa Elisabetta on 23 May 1865. Each notice dates its own year at A, but the presence they imply at c. 1863 is C. Sources: the three *Gazzetta* pages above.
 - `research/data/islands/lido.json`, the c. 1863 edition text: replace “Fisola's establishment was closed from 1859 to 1867” with “Fisola's establishment reopened in 1860 and stood in 1865; its geometry is held”.
 - The 1997 Murano source note: AIMA 128090w, August 1996, date A; images under the Geoportale's public-access terms with the source cited; date polygons CC BY 4.0.
 - Santo Stefano di Murano, in the Murano events: church present until 1835 (C, Zanetti 1866, p. 69), atrium front until 1860 (C), oratory of Santo Stefano from 26 December 1848 (C, p. 68).
