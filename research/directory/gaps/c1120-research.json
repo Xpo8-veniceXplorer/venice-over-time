@@ -37,25 +37,22 @@
     },
     "notes": [
       "research/notes/early/early-1120.md"
-    ]
-  },
-  {
-    "id": "c1120-carita-date",
-    "places": [
-      "ponte-dell-accademia"
     ],
-    "status": "contested",
-    "text": {
-      "en": "Dorigo dates Santa Maria della Carità to 1109, citing Dandolo IX, XI, 8, and medieval-edges.json follows him. The only entry of about 1109 in that chapter naming a Santa Maria de Caritate is the gift of Santa Croce in Luprio to the abbot of the Cluniac Sancta Maria de Caritate, La Charité-sur-Loire. Corner dates the Venetian Carità to about 1120, under Calixtus II, and its consecration to 1177.",
-      "it": "Dorigo data Santa Maria della Carità al 1109 citando Dandolo IX, XI, 8, e medieval-edges.json lo segue. L’unica notizia del 1109 circa in quel capitolo che nomini una Santa Maria de Caritate è la donazione di Santa Croce in Luprio all’abate della cluniacense Sancta Maria de Caritate, La Charité-sur-Loire. Corner data la Carità veneziana al 1120 circa, sotto Callisto II, e la consacrazione al 1177."
-    },
-    "settle": {
-      "en": "Check the paragraph numbering of Dandolo’s chapter in Pastorello’s edition, and read the papal letters to Marco Giuliani and to the canons of Santa Maria in Porto in Italia Pontificia VII.",
-      "it": "Verificare la numerazione dei paragrafi del capitolo di Dandolo nell’edizione Pastorello e leggere le lettere papali a Marco Giuliani e ai canonici di Santa Maria in Porto in Italia Pontificia VII."
-    },
-    "notes": [
-      "research/notes/early/early-1120.md"
-    ]
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Trevisan (2016, pp. 54–66) dates San Zaccaria’s Romanesque church as one building begun just after the 1106 fire, perhaps in 1107, and probably finished under Abbess Vita Michiel (1116–1124). He notes San Lorenzo’s phase after 1106 and fire traces in its excavation. Moscardo (2023) dates San Nicolò dei Mendicoli’s present church to the start of the second half of the 12th century. No date was found for the other churches.",
+        "it": "Trevisan (2016, pp. 54–66) data la chiesa romanica di San Zaccaria come un unico edificio iniziato subito dopo l’incendio del 1106, forse nel 1107, e compiuto probabilmente sotto la badessa Vita Michiel (1116–1124). Ricorda la fase di San Lorenzo posteriore al 1106 e le tracce dell’incendio nel suo scavo. Moscardo (2023) data la chiesa attuale di San Nicolò dei Mendicoli all’inizio della seconda metà del XII secolo. Per le altre chiese non si è trovata alcuna data."
+      },
+      "next": {
+        "en": "Read De Min (1994, 1999) on San Lorenzo and Dorigo, Venezia romanica (2003), pp. 84–93, for the other churches.",
+        "it": "Leggere De Min (1994, 1999) su San Lorenzo e Dorigo, Venezia romanica (2003), pp. 84–93, per le altre chiese."
+      },
+      "sources": [
+        "https://air.uniud.it/handle/11390/1088669",
+        "https://doi.org/10.12876/ocnus3109"
+      ]
+    }
   },
   {
     "id": "c1120-san-marco-narthex",
@@ -73,7 +70,23 @@
     },
     "notes": [
       "research/notes/early/early-1120.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Cantone (2016, pp. 143–145) summarises the building phases. Zuliani puts the atrium in Contarini’s programme at the end of the 11th century, Polacco adds the narthex in the early 12th century, and Demus dates the porch mosaics to the last quarter of the 11th century. Leo da Molino gave the porch door in 1112. Only Polacco’s reading might put the narthex after 1120.",
+        "it": "Cantone (2016, pp. 143–145) riassume le fasi costruttive. Zuliani pone l’atrio nel programma di Contarini alla fine dell’XI secolo, Polacco aggiunge il nartece nel primo XII secolo e Demus data i mosaici del portale all’ultimo quarto dell’XI secolo. Leone da Molin donò la porta del portale nel 1112. Solo la lettura di Polacco potrebbe porre il nartece dopo il 1120."
+      },
+      "next": {
+        "en": "Read Zuliani, Veneto romanico (2008), p. 50, and Polacco, La basilica d’oro (1991), pp. 30–34, for the date of the narthex.",
+        "it": "Leggere Zuliani, Veneto romanico (2008), p. 50, e Polacco, La basilica d’oro (1991), pp. 30–34, per la data del nartece."
+      },
+      "sources": [
+        "https://publ.actual-art.org/aptha/en/article/view/10529",
+        "https://hdl.handle.net/10278/3709237",
+        "https://archive.org/details/rerumitalicarums121card"
+      ]
+    }
   },
   {
     "id": "c1120-torcello-dating",
@@ -95,7 +108,21 @@
     "notes": [
       "research/notes/early/early-1120.md",
       "research/notes/early/settlement-1100.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Trevisan (2016, pp. 64–66) gives Santa Fosca’s apse cornice, with Caorle and San Zaccaria, to one atelier of about 1095–1125. He reports that Tigler (2013) puts Santa Fosca in the second quarter of the 12th century. Both building studies date it after Lorenzoni’s first half of the 11th century, so its presence at c. 1100 is doubtful and at c. 1120 open. Nothing dates the campanile.",
+        "it": "Trevisan (2016, pp. 64–66) attribuisce la cornice absidale di Santa Fosca, con Caorle e San Zaccaria, a un’unica bottega del 1095–1125 circa. Riferisce che Tigler (2013) pone Santa Fosca nel secondo quarto del XII secolo. Entrambi gli studi la datano dopo la prima metà dell’XI secolo di Lorenzoni, perciò la sua presenza intorno al 1100 è dubbia e intorno al 1120 aperta. Nulla data il campanile."
+      },
+      "next": {
+        "en": "Read Tigler 2013, pp. 269–271, and find a dated study of the campanile.",
+        "it": "Leggere Tigler 2013, pp. 269–271, e trovare uno studio datato del campanile."
+      },
+      "sources": [
+        "https://air.uniud.it/handle/11390/1088669"
+      ]
+    }
   },
   {
     "id": "c1120-new-malamocco",
@@ -117,7 +144,23 @@
     "notes": [
       "research/notes/early/early-1120.md",
       "research/notes/registers/lido-mainland-edge.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "No record of Methamaucum novum was found in Corner’s printed deeds of 1108–1109 or in his Notizie. The “1107” probably comes from Bishop Stefano Badoer’s oath of 1107 as bishop of Malamocco (Corner, Notizie, p. 672). That concerns the bishop’s title, not a village.",
+        "it": "Nei documenti del 1108–1109 stampati da Corner e nelle sue Notizie non si è trovata alcuna attestazione di Methamaucum novum. Il «1107» deriva probabilmente dal giuramento del vescovo Stefano Badoer, nel 1107, come vescovo di Malamocco (Corner, Notizie, p. 672). Riguarda il titolo del vescovo, non un villaggio."
+      },
+      "next": {
+        "en": "Search Lanfranchi’s San Giorgio Maggiore volumes (1968) and the Codice diplomatico padovano for a 12th-century record of Malamocco on the Lido.",
+        "it": "Cercare nei volumi di San Giorgio Maggiore di Lanfranchi (1968) e nel Codice diplomatico padovano un documento del XII secolo su Malamocco al Lido."
+      },
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn",
+        "https://babel.hathitrust.org/cgi/pt?id=hvd.hxj8vk&seq=200",
+        "https://archive.org/details/ecclesiaeveneta00pasqgoog"
+      ]
+    }
   },
   {
     "id": "c1120-castello-salt-pan",
@@ -136,7 +179,21 @@
     },
     "notes": [
       "research/notes/early/early-1120.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Hocquet’s n. 9 cites no deed. It refers to his article “Histoire et cartographie. Les salines de Venise et Chioggia au Moyen Âge” (Atti dell’Istituto Veneto 128, 1969–70, pp. 525–574), pp. 568–569. His n. 1 says his deeds come from the typescript Codice diplomatico veneziano at the ASVe.",
+        "it": "La n. 9 di Hocquet non cita alcun atto. Rinvia al suo articolo «Histoire et cartographie. Les salines de Venise et Chioggia au Moyen Âge» (Atti dell’Istituto Veneto 128, 1969–70, pp. 525–574), pp. 568–569. La sua n. 1 dice che gli atti provengono dal Codice diplomatico veneziano dattiloscritto all’ASVe."
+      },
+      "next": {
+        "en": "Read Hocquet 1969–70, pp. 568–569, in a library, then the deed it names for the 1106 salt pan.",
+        "it": "Leggere in biblioteca Hocquet 1969–70, pp. 568–569, e poi l’atto che cita per la salina del 1106."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/"
+      ]
+    }
   },
   {
     "id": "c1120-mint-deed",
@@ -191,7 +248,18 @@
     },
     "notes": [
       "research/notes/early/early-1120.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "A web search for 12th-century counts of households, hearths or tithe payers at Rialto, through Luzzatto, Dorigo and Jacoby, found none. The loan of 1164 with 112 guarantors stays the only numeric bound.",
+        "it": "Una ricerca in rete di conteggi del XII secolo di nuclei familiari, fuochi o contribuenti a Rialto, attraverso Luzzatto, Dorigo e Jacoby, non ha trovato nulla. Il prestito del 1164 con 112 garanti resta l’unico riferimento numerico."
+      },
+      "next": {
+        "en": "Read Luzzatto, Storia economica di Venezia, pp. 17–24, and Jacoby, “La dimensione demografica e sociale” (1995), for any 12th-century estimate.",
+        "it": "Leggere Luzzatto, Storia economica di Venezia, pp. 17–24, e Jacoby, «La dimensione demografica e sociale» (1995), per una stima del XII secolo."
+      }
+    }
   },
   {
     "id": "c1120-santa-scolastica-site",
@@ -212,7 +280,21 @@
     },
     "notes": [
       "research/notes/early/early-1120.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Corner (Notizie, p. 174 and pp. 557–558) says Santa Scolastica was rebuilt after the fire under the Ammiana monks. It was a chapel, never a parish, and before 1208 the sacristy of Santi Filippo e Giacomo, beside which the monks had their hospice. He doubts the Corte di Santa Scolastica tradition because that site lies too far away. This favours the site beside Santi Filippo e Giacomo. No deed naming neighbours was read.",
+        "it": "Corner (Notizie, p. 174 e pp. 557–558) dice che Santa Scolastica fu ricostruita dopo l’incendio sotto i monaci di Ammiana. Fu una cappella, mai parrocchia, e prima del 1208 la sacrestia dei Santi Filippo e Giacomo, presso cui i monaci avevano l’ospizio. Dubita della tradizione della corte di Santa Scolastica perché quel sito è troppo lontano. Ciò favorisce il sito accanto ai Santi Filippo e Giacomo. Non si è letto alcun atto con i confinanti."
+      },
+      "next": {
+        "en": "Read the Santi Filippo e Giacomo deeds in the Mensa patriarcale fonds at the ASVe, which Corner calls authentic documents.",
+        "it": "Leggere gli atti dei Santi Filippo e Giacomo nel fondo Mensa patriarcale all’ASVe, che Corner chiama documenti autentici."
+      },
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn"
+      ]
+    }
   },
   {
     "id": "c1120-san-lio-1109",
@@ -230,28 +312,25 @@
     },
     "notes": [
       "research/notes/early/early-1120.md"
-    ]
-  },
-  {
-    "id": "c1120-corner-documents",
-    "areaEditions": [
-      "northern-lagoon/c1100"
     ],
-    "places": [
-      "early-murano"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The dates for San Cipriano’s move to Murano (1108–1111), the nuns’ grant of San Servolo (February 1109) and the Carità’s founding (about 1120) were read only in Corner’s Notizie storiche and Dandolo. Corner printed the documents in his Ecclesiae Torcellanae and Ecclesiae Venetae, which were not read.",
-      "it": "Le date del trasferimento di San Cipriano a Murano (1108–1111), della concessione di San Servolo alle monache (febbraio 1109) e della fondazione della Carità (1120 circa) sono state lette solo nelle Notizie storiche di Corner e in Dandolo. Corner stampò i documenti nelle Ecclesiae Torcellanae ed Ecclesiae Venetae, che non sono state lette."
-    },
-    "settle": {
-      "en": "Read Ecclesiae Torcellanae III, pp. 192–194, and Ecclesiae Venetae V, p. 107, and the Carità volume, and compare the dates.",
-      "it": "Leggere Ecclesiae Torcellanae III, pp. 192–194, Ecclesiae Venetae V, p. 107, e il volume sulla Carità, e confrontare le date."
-    },
-    "notes": [
-      "research/notes/early/early-1120.md"
-    ]
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The 1109 gift is not in print. Corner (Ecclesiae Venetae IX, p. 312) dates it only from Dandolo, and Kehr (IP VII/2, p. 192) finds no surviving privilege. Corner’s San Lio list takes the 1109 vicar from Dandolo, then jumps to a pievano of 1316. Dandolo calls the Metamauco nuns’ house “Sancti Leonis” in the next paragraph. The San Servolo grant of 1109 names the nuns “Sancti Bassi & Sancti Leonis de Methamauco”.",
+        "it": "La donazione del 1109 non è stampata. Corner (Ecclesiae Venetae IX, p. 312) la data solo da Dandolo, e Kehr (IP VII/2, p. 192) non trova alcun privilegio superstite. L’elenco di Corner per San Lio ricava il vicario del 1109 da Dandolo e passa poi a un pievano del 1316. Dandolo chiama «Sancti Leonis» il monastero delle monache di Metamauco nel paragrafo successivo. La concessione di San Servolo del 1109 nomina le monache «Sancti Bassi & Sancti Leonis de Methamauco»."
+      },
+      "next": {
+        "en": "Find a deed naming San Lio or its confinio before 1125 in the Codice diplomatico veneziano.",
+        "it": "Trovare nel Codice diplomatico veneziano un atto anteriore al 1125 che nomini San Lio o il suo confinio."
+      },
+      "sources": [
+        "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=323",
+        "https://babel.hathitrust.org/cgi/pt?id=uc1.%24c153747&seq=620",
+        "https://archive.org/details/ecclesiaeveneta02corngoog",
+        "https://archive.org/details/ecclesiaeveneta00pasqgoog",
+        "https://archive.org/details/rerumitalicarums121card"
+      ]
+    }
   },
   {
     "id": "c1120-san-zaccaria-nuns",
@@ -269,6 +348,20 @@
     },
     "notes": [
       "research/notes/early/early-1120.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "A web search for the source of the hundred nuns found only tourism pages that repeat it. Trevisan’s history of the church (2016) names no deaths, nor do the annals, Dandolo or Corner.",
+        "it": "Una ricerca in rete della fonte delle cento monache ha trovato solo pagine turistiche che la ripetono. La storia della chiesa di Trevisan (2016) non nomina morti, né lo fanno gli annali, Dandolo o Corner."
+      },
+      "next": {
+        "en": "Check Sansovino’s Venetia città nobilissima (1581) and Sanudo’s Vite dei dogi, the likely origins of the story.",
+        "it": "Verificare la Venetia città nobilissima di Sansovino (1581) e le Vite dei dogi di Sanudo, probabili origini del racconto."
+      },
+      "sources": [
+        "https://air.uniud.it/handle/11390/1088669"
+      ]
+    }
   }
 ]

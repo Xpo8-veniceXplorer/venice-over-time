@@ -16,7 +16,21 @@
     "notes": [
       "research/notes/early/settlement-1120.md",
       "research/notes/early/early-1120.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Moscardo (2023, p. 195) writes that the manner and time of turning the lakes, marshes and salt pans north of San Nicolò dei Mendicoli into urban ground are unknown. The Mendigola settlement dates from the 11th century. No excavated surface or dated deed under the nine churches was found.",
+        "it": "Moscardo (2023, p. 195) scrive che non si conoscono modi e tempi della trasformazione in suolo urbano di laghi, paludi e saline a nord di San Nicolò dei Mendicoli. L’insediamento della Mendigola risale all’XI secolo. Non si è trovata alcuna superficie scavata né atto datato sotto le nove chiese."
+      },
+      "next": {
+        "en": "Read Modesti’s history of San Nicolò dei Mendicoli in the proceedings of the 2022 conference, and the 1970s restoration reports, for floor and fill levels.",
+        "it": "Leggere la storia di San Nicolò dei Mendicoli di Modesti negli atti del convegno del 2022 e le relazioni dei restauri degli anni Settanta, per le quote dei pavimenti e dei riporti."
+      },
+      "sources": [
+        "https://doi.org/10.12876/ocnus3109"
+      ]
+    }
   },
   {
     "id": "c1120-san-basso-volume",
@@ -35,14 +49,29 @@
     "notes": [
       "research/notes/early/settlement-1120.md",
       "research/notes/early/early-1120.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "di Lenardo et al. (2025, §§ 3.1–3.3) and the 1912 campanile volume (Molmenti, pp. 3–5) were read for a dated ground level on the north side of the Piazzetta dei Leoncini before 1172. Neither gives one.",
+        "it": "Si sono letti di Lenardo et al. (2025, §§ 3.1–3.3) e il volume del 1912 sul campanile (Molmenti, pp. 3–5) per una quota datata del lato settentrionale della Piazzetta dei Leoncini prima del 1172. Nessuno dei due la fornisce."
+      },
+      "next": {
+        "en": "Read Beltrami’s 1903 surveys of the Piazza in the 1912 volume (pp. 67–115) and Agazzi, Platea Sancti Marci (1991), for levels by San Basso.",
+        "it": "Leggere i rilievi della Piazza di Beltrami del 1903 nel volume del 1912 (pp. 67–115) e Agazzi, Platea Sancti Marci (1991), per le quote presso San Basso."
+      },
+      "sources": [
+        "https://doi.org/10.3390/heritage8020075",
+        "https://hdl.handle.net/2027/njp.32101075431120"
+      ]
+    }
   },
   {
     "id": "c1120-hamlet-extent",
     "places": [
       "ponte-di-rialto"
     ],
-    "status": "source",
+    "status": "archive",
     "text": {
       "en": "The fire notices put houses round each named church by 1106 but give no extent. The new church hamlets of c. 1120 take only the land of their discs that the hamlets of c. 1100 do not hold, so San Provolo, San Basso, San Marcuola and San Lio get none and the archipelago draws 2,049 households.",
       "it": "Le notizie degli incendi pongono case attorno a ogni chiesa nominata entro il 1106, ma non ne danno l’estensione. I nuovi abitati attorno alle chiese del 1120 circa prendono solo il terreno dei loro dischi che gli abitati del 1100 circa non occupano, perciò San Provolo, San Basso, San Marcuola e San Lio non ne hanno e l’arcipelago conta 2.049 nuclei familiari."
@@ -54,6 +83,22 @@
     "notes": [
       "research/notes/early/settlement-1120.md",
       "research/notes/early/early-1120.md"
-    ]
+    ],
+    "holder": "Archivio di Stato di Venezia",
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Two deeds of 1109 read in Corner name confinia at Rialto (San Salvatore and San Giovanni confessore) but give no bounds. Hocquet’s n. 1 confirms that the Codice diplomatico veneziano is Lanfranchi’s typescript in the Archivio di Stato. The deeds of 1100–1125 must be read there; only a few are in print.",
+        "it": "Due atti del 1109 letti in Corner nominano confini a Rialto (San Salvatore e San Giovanni confessore) ma non ne danno i limiti. La n. 1 di Hocquet conferma che il Codice diplomatico veneziano è il dattiloscritto di Lanfranchi all’Archivio di Stato. Gli atti del 1100–1125 vanno letti lì; pochi sono stampati."
+      },
+      "next": {
+        "en": "Read the confinio deeds of 1100–1125 in the Codice diplomatico veneziano at the ASVe, or in the printed San Lorenzo (Gaeta 1959) and San Giorgio Maggiore (Lanfranchi 1968) volumes.",
+        "it": "Leggere gli atti dei confini del 1100–1125 nel Codice diplomatico veneziano all’ASVe, oppure nei volumi a stampa di San Lorenzo (Gaeta 1959) e di San Giorgio Maggiore (Lanfranchi 1968)."
+      },
+      "sources": [
+        "https://babel.hathitrust.org/cgi/pt?id=hvd.hxj8vk&seq=200",
+        "https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/"
+      ]
+    }
   }
 ]
