@@ -1,0 +1,52 @@
+{
+  "area": "burano-torcello",
+  "edition": "1913",
+  "key": "burano-torcello/1913",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix-5.json",
+  "previous": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix-4.json",
+  "rechecks": "/reviews/district-audits/burano-torcello-1913-island-life.json",
+  "reviewedHead": "03895240d5bf5c0262e4409ba13439994b08a222",
+  "change": "burano-vigneri-fronts, d53b26c3a..03895240d",
+  "note": {
+    "en": "Both languages correctly identify the west corner house as the two-storey front with the tall exterior chimney stack and place the front with three visible storeys farther left. The descriptions of plaster, shutters and pitched tiled roofs are limited to what Trombini’s photograph shows. The placement of individual eaves, doors and windows in the 1913 model remains on hold.",
+    "it": "Entrambe le versioni identificano correttamente la casa all’angolo ovest con il fronte di due piani e l’alto camino esterno e collocano più a sinistra il fronte con tre piani visibili. Le descrizioni dell’intonaco, delle imposte e dei tetti a falde in coppi si limitano a quanto mostra la fotografia di Trombini. Nel modello del 1913 resta in sospeso la collocazione delle gronde, delle porte e delle finestre dei singoli fronti."
+  },
+  "method": {
+    "en": "Rechecked only the corrected Corte dei Vigneri wording. Compared both languages with the upper photograph on page 111, confirmed the viewing direction from the named court and canal in the modern map tile, and compared the generator, generated notes, research directory and register at the reviewed commit. The photograph leaves some upper walls and roofs out of view, and this pass leaves the match to individual 1913 footprints, the persistence of details to 1913, the suitability of the Austrian sheet and the in-app views unverified.",
+    "it": "La verifica ha riguardato soltanto il testo corretto sulla corte dei Vigneri. Le due versioni sono state confrontate con la fotografia in alto a pagina 111. La direzione dello sguardo è stata confermata grazie alla corte identificata per nome e al canale nel tassello della mappa odierna, e sono stati confrontati lo script di generazione, le note generate, la directory di ricerca e il registro nel commit esaminato. La fotografia lascia fuori campo parte dei muri superiori e dei tetti, e in questa verifica restano da accertare la corrispondenza con le singole sagome del 1913, la permanenza dei dettagli fino al 1913, l’idoneità del foglio austriaco e le viste nell’app."
+  },
+  "checked": [
+    {
+      "ids": [
+        "island-block-burano-torcello-corte-dei-vigneri",
+        "i403",
+        "islands-burano-1904-corte-dei-vigneri"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "bilingual reader"
+      ],
+      "finding": "The west corner has two storeys, an exterior chimney stack, a ground-floor door and an upper shuttered window. Three levels of windows are visible farther left. Chimneys and ground-floor doors are visible on the east, where some upper walls and roofs are cropped or obscured. Both languages support the same reading.",
+      "source": "F. Trombini’s Corte dei Vigneri photograph in Molmenti and Mantovani (1904), p. 111, https://archive.org/download/leisoledellalagu08molmuoft/page/n116.jpg. Modern map tile public/modern/14/8757/5862.pbf."
+    },
+    {
+      "ids": [
+        "island-block-burano-torcello-corte-dei-vigneri",
+        "i403",
+        "islands-burano-1904-corte-dei-vigneri"
+      ],
+      "attributes": [
+        "bilingual reader",
+        "frontage correspondence"
+      ],
+      "finding": "The generator and both generated evidence notes agree in English and Italian. The research-directory entry gives the corrected corner attribution, and the register describes two and three storeys across the fronts. The prior attribution is absent from the current wording. The city tile and roofscape Git tree IDs match the 72e91cae9 baseline.",
+      "source": "Git diff d53b26c3a..03895240d, scripts/island-burano-denaix.py, research/data/islands/burano-torcello.json, research/data/period-city/tile-evidence.json, research/directory/gaps/islands-held-fabric.json and research/notes/registers/islands-burano-torcello.md."
+    }
+  ]
+}
