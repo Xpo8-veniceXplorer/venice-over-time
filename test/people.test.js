@@ -63,6 +63,12 @@ test('each edition draws its share of the city’s residents, and the medieval a
     // The bake aims above the target and leaves out the surplus, so the city holds its target exactly; Today holds 13,000.
     assert.equal(inside, city.target, `${id}: ${inside} people in the city against ${city.target}`)
     if (id === 'today') assert.equal(inside, 13000)
+    // A passer-by who starts in the city walks in it: the middle and the end of every walk stay in the city.
+    const { record: data } = shipped(id)
+    for (const row of people.filter(row => data.rules[row[5]]?.crowd && row[8] && inCity(...toLocal([row[2], row[3]])))) {
+      const [x, y] = toLocal([row[2], row[3]]), angle = row[4] * Math.PI / 180
+      for (const share of [0.5, 1]) assert.ok(inCity(x + share * row[8] * Math.sin(angle), y + share * row[8] * Math.cos(angle)), `${row[0]} walks out of the city`)
+    }
     if (editionYear(id) >= 1200) {
       assert.ok(people.filter(row => row[1] === 'pedestrian' && row[8]).length >= 40, id + ': walking pedestrians')
     }

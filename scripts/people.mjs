@@ -643,12 +643,14 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
         maxWalk + longest + person.reach + other.reach + clearanceM + 0.02)
     // A carrier at a landing who starts on dry ground keeps to it, as at the Torcello quay beside the marsh.
     const dry = record.rules[person.rule]?.anchors === 'landings' && !marsh(person.x, person.y)
+    // A passer-by of a crowd who belongs to the city, by their anchor or where they stand, keeps to it as they walk.
+    const city = Boolean(record.rules[person.rule]?.crowd) && (inCity(anchor.x, anchor.y) || inCity(person.x, person.y))
     const length = direction => {
       let distance = 0
       for (let d = 0.25; d <= maxWalk; d += 0.25) {
         const [x, y] = point(person, direction * d)
         if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y)) ||
-          (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach))) break
+          (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach)) || (city && !inCity(x, y))) break
         if (neighbours.some(other =>
           segmentDistance([x, y], [other.x, other.y], point(other, other.walkM ?? 0)) < person.reach + other.reach + clearanceM + 0.02)) break
         distance = d
