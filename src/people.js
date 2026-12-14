@@ -88,6 +88,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     byActivity.get(key).placements.push(placement)
   }
   const batches = []
+  let dotCount = 0
   for (const [activity, { form, placements }] of byActivity) {
     const records = placements.map(placement => {
       const anchor = MercatorCoordinate.fromLngLat(placement.coordinate)
@@ -95,7 +96,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       return { x: anchor.x, y: anchor.y, z: ground?.(placement.coordinate) ?? 0, anchor, placement,
         matrix: /** @type {import('three').Matrix4 | undefined} */ (undefined),
         heights: /** @type {number[]} */ ([]), phase: placement.bearing / 360, evidence,
-        stepClock: -1, stepElements: new Float64Array(placement.walkM ? 16 : 0), stride: 0,
+        stepClock: -1, stepElements: new Float64Array(placement.walkM ? 16 : 0), stride: 0, dot: dotCount++, slot: -1,
         colour: grade ? new Color(gradeColors[personGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
     })
     const material = new MeshStandardMaterial({ vertexColors: !grade, roughness: 1, flatShading: true })
@@ -119,6 +120,8 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       }
     }
     mesh.name = `people/${activity}`
+    // The people nearby change as the map moves, so draw the whole batch and work out its bounds only for a pick.
+    mesh.frustumCulled = false
     mesh.count = 0
     mesh.visible = false
     mesh.userData.people = []
@@ -214,7 +217,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     clock += Math.min(0.2, (now - lastFrame) / 1000)
     lastFrame = now
     if (walkingDots.size) {
-      walkingDots.forEach(positionDot)
+      for (const item of walkingDots) positionDot(item, true)
       positions.needsUpdate = true
     }
     for (const batch of batches) {
@@ -224,7 +227,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       mesh.morphTexture.needsUpdate = true
       if (batch.carrier) {
         mesh.instanceMatrix.needsUpdate = true
-        mesh.computeBoundingSphere()
+        mesh.boundingSphere = null
       }
     }
   }
@@ -259,27 +262,46 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     }, 100)
   }
 
-  // The map draws at device resolution. Keep the dots round and legible even at a steep pitch.
-  const positions = new BufferAttribute(new Float32Array(people.length * 3), 3)
+  // The map draws at device resolution. Keep the dots round and legible even at a steep pitch. Every person keeps one dot
+  // slot, drawn only while the person is not a figure, so a move touches only the people who change between the two.
+  const positions = new BufferAttribute(new Float32Array(dotCount * 3), 3)
+  const shownDots = new BufferAttribute(new Float32Array(dotCount), 1)
+  const colours = new BufferAttribute(new Float32Array(dotCount * 3), 3)
   // On frames already drawn for nearby figures, keep walkers beyond 600 m on the same clock.
-  const walkingDots = new Map()
-  function positionDot(item, index) {
-    walkingStep(item)
-    positions.setXYZ(index, step.elements[12], step.elements[13], step.elements[14] + 1.2)
+  /** @type {Set<(typeof batches)[number]['records'][number]>} */
+  const walkingDots = new Set()
+  const moving = () => Boolean(motionPreference && !motionPreference.matches)
+  /** Put a person's dot at their current step, or where they stand. Reading the motion setting is slow, so a loop passes
+   * it in. @param {(typeof batches)[number]['records'][number]} item @param {boolean} [motion] */
+  function positionDot(item, motion = moving()) {
+    if (item.placement.walkM && motion) {
+      walkingStep(item)
+      positions.setXYZ(item.dot, step.elements[12], step.elements[13], step.elements[14] + 1.2)
+    } else {
+      positions.setXYZ(item.dot, (item.x - origin.x) / scale, (origin.y - item.y) / scale, item.z + 1.2)
+    }
   }
-  const colours = new BufferAttribute(new Float32Array(people.length * 3), 3)
+  for (const { records } of batches) {
+    for (const item of records) {
+      positionDot(item)
+      if (item.colour) colours.setXYZ(item.dot, item.colour.r, item.colour.g, item.colour.b)
+    }
+  }
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', positions)
   geometry.setAttribute('color', colours)
+  geometry.setAttribute('shown', shownDots)
   const dots = new Points(geometry, new ShaderMaterial({
     transparent: true, depthWrite: false, vertexColors: true,
     uniforms: { diameter: { value: 0 } },
     vertexShader: `
       uniform float diameter;
+      attribute float shown;
       varying vec3 ink;
       void main() {
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-        gl_PointSize = diameter;
+        // A person drawn as a figure leaves their dot outside the view.
+        gl_Position = shown > .5 ? projectionMatrix * modelViewMatrix * vec4(position, 1.) : vec4(2., 2., 2., 1.);
+        gl_PointSize = diameter * shown;
         ink = color;
       }`,
     fragmentShader: `
@@ -292,7 +314,34 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   }))
   dots.name = 'people/dots'
   dots.frustumCulled = false
+  dots.visible = false
   scene.add(dots)
+  let dotsShown = 0
+
+  /** Write a figure into its slot. @param {(typeof batches)[number]} batch @param {number} i */
+  function place(batch, i) {
+    const item = batch.visible[i]
+    if (!motionPreference || !batch.carrier) batch.mesh.setMatrixAt(i, matrixOf(item))
+    if (item.colour) batch.mesh.setColorAt(i, item.colour)
+    if (motionPreference) pose(batch, i)
+    batch.mesh.userData.people[i] = item.evidence
+  }
+  /** @param {(typeof batches)[number]} batch @param {(typeof batches)[number]['records'][number]} item */
+  function show(batch, item) {
+    item.slot = batch.visible.push(item) - 1
+    place(batch, item.slot)
+  }
+  /** Fill the leaving figure's slot with the last one. @param {(typeof batches)[number]} batch @param {(typeof batches)[number]['records'][number]} item */
+  function hide(batch, item) {
+    const last = batch.visible.pop()
+    batch.mesh.userData.people.pop()
+    if (last !== item) {
+      batch.visible[item.slot] = last
+      last.slot = item.slot
+      place(batch, last.slot)
+    }
+    item.slot = -1
+  }
 
   let last = ''
   function refresh(reset = false) {
@@ -310,45 +359,51 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     last = key
     const anchor = MercatorCoordinate.fromLngLat(center)
     const reach = peopleReach * anchor.meterInMercatorCoordinateUnits()
-    let count = 0
+    let dotsChanged = false
+    const motion = moving()
     walkingDots.clear()
     for (const batch of batches) {
-      const { mesh, records, visible } = batch
-      const shown = []
-      if (enabled) for (const item of records) {
-        const { x, y, z, colour } = item
-        if (near && (anchor.x - x) ** 2 + (anchor.y - y) ** 2 <= reach * reach) {
-          shown.push(item)
-        } else {
-          if (item.placement.walkM && motionPreference && !motionPreference.matches) {
-            positionDot(item, count)
-            if (near) walkingDots.set(count, item)
-          } else {
-            positions.setXYZ(count, (x - origin.x) / scale, (origin.y - y) / scale, z + 1.2)
-          }
-          if (colour) colours.setXYZ(count, colour.r, colour.g, colour.b)
-          count++
-        }
+      const { mesh, records } = batch
+      let changed = reset
+      // A new motion setting re-poses every figure in record order and puts every dot back on its step.
+      if (reset) {
+        for (const item of batch.visible) item.slot = -1
+        batch.visible.length = 0
+        mesh.userData.people.length = 0
       }
-      if (!reset && shown.length === visible.length && shown.every((item, i) => item === visible[i])) continue
-      batch.visible = shown
-      shown.forEach((item, i) => {
-        if (!motionPreference || !batch.carrier) mesh.setMatrixAt(i, matrixOf(item))
-        if (item.colour) mesh.setColorAt(i, item.colour)
-        if (motionPreference) pose(batch, i)
-      })
+      for (const item of records) {
+        const figure = near && (anchor.x - item.x) ** 2 + (anchor.y - item.y) ** 2 <= reach * reach
+        if (figure && item.slot < 0) {
+          show(batch, item)
+          changed = true
+        } else if (!figure && item.slot >= 0) {
+          hide(batch, item)
+          changed = true
+        }
+        const dot = enabled && !figure ? 1 : 0
+        if (shownDots.array[item.dot] !== dot || (reset && dot)) {
+          // A person who turns back into a dot takes the step their figure had reached.
+          if (dot) positionDot(item, motion)
+          dotsShown += dot - shownDots.array[item.dot]
+          shownDots.array[item.dot] = dot
+          dotsChanged = true
+        }
+        if (dot && near && motion && item.placement.walkM) walkingDots.add(item)
+      }
+      if (!changed) continue
       if (mesh.morphTexture) mesh.morphTexture.needsUpdate = true
-      mesh.count = shown.length
-      mesh.visible = shown.length > 0
-      mesh.userData.people = shown.map(({ evidence }) => evidence)
+      mesh.count = batch.visible.length
+      mesh.visible = mesh.count > 0
       mesh.instanceMatrix.needsUpdate = true
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
-      mesh.computeBoundingBox()
-      mesh.computeBoundingSphere()
+      mesh.boundingBox = null
+      mesh.boundingSphere = null
     }
-    geometry.setDrawRange(0, count)
-    dots.visible = count > 0
-    positions.needsUpdate = true
+    if (dotsChanged) {
+      positions.needsUpdate = true
+      shownDots.needsUpdate = true
+    }
+    dots.visible = dotsShown > 0
     if (grade) colours.needsUpdate = true
     map.triggerRepaint()
   }

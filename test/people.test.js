@@ -234,7 +234,9 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
     settlement: true, ground: () => { readings++; return 2 },
   })
   const mesh = scene.children[0]
-  const position = () => new Vector3().setFromMatrixPosition(mesh.getMatrixAt(0, new Matrix4()))
+  // The porter's figure slot: the first figure placed, and a new slot each time it comes back from a dot.
+  const slot = () => mesh.userData.people.findIndex(({ id }) => id === row[0])
+  const position = () => new Vector3().setFromMatrixPosition(mesh.getMatrixAt(slot(), new Matrix4()))
   const start = position()
   const samples = readings
   frames = 0
@@ -253,7 +255,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   const [hit] = ray.intersectObject(mesh)
   assert.equal(mesh.userData.people[hit.instanceId].id, row[0])
   // A side view of the forward shin misses both legs of the resting pose.
-  const matrix = mesh.getMatrixAt(0, new Matrix4())
+  const matrix = mesh.getMatrixAt(slot(), new Matrix4())
   const shin = new Raycaster(new Vector3(2, 0.16, 0.13).applyMatrix4(matrix),
     new Vector3(-1, 0, 0).transformDirection(matrix))
   assert.equal(shin.intersectObject(mesh)[0]?.instanceId, 0)
@@ -278,7 +280,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   assert.ok(point.distanceTo(moved) > 0.05, 'the dot moves with the nearby figures')
   center = east(599)
   events.get('move')()
-  assert.equal(mesh.userData.people[0].id, row[0])
+  assert.ok(slot() >= 0, 'the porter is a figure again')
   assert.ok(point.distanceTo(position()) < 0.001, 'the figure keeps the step across the 600 m boundary')
   events.get('idle')()
   for (let i = 0; i < 8; i++) {
@@ -342,7 +344,9 @@ test('people show at every zoom, with dots beyond the detailed figures and no du
   assert.ok(dots?.isPoints)
   const figures = scene.children.filter(child => child !== dots)
   const detailed = () => figures.reduce((sum, mesh) => sum + /** @type {any} */ (mesh).count, 0)
-  const total = () => detailed() + (dots.visible ? dots.geometry.drawRange.count : 0)
+  // Each person keeps a dot slot, drawn only while they are not a figure.
+  const shown = points => points.geometry.getAttribute('shown').array.reduce((sum, value) => sum + value, 0)
+  const total = () => detailed() + (dots.visible ? shown(dots) : 0)
   for (zoom = 9; zoom <= 18; zoom += 0.25) {
     handlers.get('move')()
     assert.equal(total(), baked.people.length, 'zoom ' + zoom)
@@ -365,7 +369,7 @@ test('people show at every zoom, with dots beyond the detailed figures and no du
   const settlement = shipped('c1100')
   const clear = mountPeople(/** @type {any} */ (map), scene, settlement, origin, scale, { settlement: false, grade: 'position' })
   const market = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
-  assert.equal(market.geometry.drawRange.count, settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed +
+  assert.equal(shown(market), settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed +
     settlement.stats['island-nicolo'].placed)
   assert.ok(market.geometry.getAttribute('color').getX(0) > 0, 'inspection dots use grade colours')
   clear()
