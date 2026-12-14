@@ -1,108 +1,108 @@
 [
-  {
-    "id": "lido-build-iuav-frames",
-    "places": [
-      "early-malamocco"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "The IUAV index lists the 1994 and 1999 frames over the Lido but serves no image: on 11 December 2026 its URL field was empty and the 1994 frames are prints. The national flight-date layer returned a database error, so the 1994–1998 orthophoto cannot date a building over the Lido. The 1997 edition therefore draws ordinary buildings only as the built-up land of the 17 September 1997 Landsat scene, a block group at 30 m.",
-      "it": "L’indice IUAV elenca i fotogrammi del 1994 e del 1999 sul Lido ma non fornisce immagini: l’11 dicembre 2026 il campo URL era vuoto e i fotogrammi del 1994 sono stampe. Lo strato nazionale delle date di volo ha restituito un errore di database, perciò l’ortofoto 1994–1998 non può datare un edificio sul Lido. L’edizione del 1997 disegna quindi gli edifici ordinari solo come costruito della scena Landsat del 17 settembre 1997, un gruppo di isolati a 30 m."
-    },
-    "settle": {
-      "en": "Scans of the IUAV frames 1994venezia and 1999venetocent over the Lido, or a confirmed local date of the national orthophoto there.",
-      "it": "Le scansioni dei fotogrammi IUAV 1994venezia e 1999venetocent sul Lido, o una data locale confermata dell’ortofoto nazionale."
-    },
-    "notes": [
-      "research/notes/city/lido-dated-input.md"
-    ],
-    "holder": "Università Iuav di Venezia"
+ {
+  "id": "lido-build-iuav-frames",
+  "places": [
+   "early-malamocco"
+  ],
+  "status": "archive",
+  "text": {
+   "en": "The IUAV index lists the 1994 and 1999 frames over the Lido but serves no image: on 11 December 2026 its URL field was empty and the 1994 frames are prints. The national flight-date layer returned a database error, so the 1994–1998 orthophoto cannot date a building over the Lido. The 1997 edition therefore draws ordinary buildings only as the built-up land of the 17 September 1997 Landsat scene, a block group at 30 m.",
+   "it": "L’indice IUAV elenca i fotogrammi del 1994 e del 1999 sul Lido ma non fornisce immagini: l’11 dicembre 2026 il campo URL era vuoto e i fotogrammi del 1994 sono stampe. Lo strato nazionale delle date di volo ha restituito un errore di database, perciò l’ortofoto 1994–1998 non può datare un edificio sul Lido. L’edizione del 1997 disegna quindi gli edifici ordinari solo come costruito della scena Landsat del 17 settembre 1997, un gruppo di isolati a 30 m."
   },
-  {
-    "id": "lido-build-hotel-heights",
-    "places": [
-      "early-malamocco"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The 2008 LiDAR eaves proxy reads a courtyard or a low part on the Lido's large hotels: 6.91 m for the Grand Hotel des Bains and 6.54 m for the Excelsior. The 1913 and 1997 editions give the Hungaria 20 m from its description of 1906 and the Des Bains five storeys from Nicoletto, by type in 1913, and Today takes the same heights in place of the LiDAR readings and OpenStreetMap's storeys. No source read gives the Excelsior's storeys, so its five storeys are reasoned by type in 1913, 1997 and Today, and one height stands for its guest range and its lower public rooms.",
-      "it": "L’indicatore LiDAR di gronda del 2008 legge un cortile o una parte bassa sui grandi alberghi del Lido: 6,91 m per il Grand Hotel des Bains e 6,54 m per l’Excelsior. Le edizioni del 1913 e del 1997 danno all’Hungaria 20 m dalla sua descrizione del 1906 e al Des Bains cinque piani da Nicoletto, dedotti dal tipo nel 1913, e Oggi riprende le stesse altezze al posto delle letture LiDAR e dei piani di OpenStreetMap. Nessuna fonte letta dà i piani dell’Excelsior, perciò i suoi cinque piani sono dedotti dal tipo nel 1913, nel 1997 e Oggi, e una sola altezza vale per il corpo delle camere e per le sale comuni più basse."
-    },
-    "settle": {
-      "en": "A measured height or a storey count of the Excelsior's guest range and public rooms, and of the Des Bains' central block, dated before 1913 or, for the Des Bains, after the rebuilding of 1924–1926.",
-      "it": "Un’altezza misurata o il numero di piani del corpo delle camere e delle sale comuni dell’Excelsior, e del corpo centrale del Des Bains, datati prima del 1913 o, per il Des Bains, dopo la ricostruzione del 1924–1926."
-    },
-    "notes": [
-      "research/notes/city/lido-dated-input.md"
-    ],
-    "work": {
-      "checked": "2026-12-14",
-      "result": {
-        "en": "The Comune’s survey of the Lido’s architecture, record 262 (updated 2009, read in an archived copy), describes the Excelsior in two ways that do not agree. Its summary gives 4 storeys and a height of 12 m. Its room count gives a ground floor with 48 rooms, floors 1–3 with 18 apartments and 60 rooms, floors 4–6 with 120 rooms and a seventh floor of 54 staff rooms. Neither part says which range it describes or what source it uses, and neither is dated before 1913. The 1914 Sala Stucchi was built over the first-floor terrace.",
-        "it": "Il censimento comunale dell’architettura del Lido, scheda 262 (aggiornata nel 2009, letta in copia d’archivio), descrive l’Excelsior in due modi non concordi. Il riassunto dà 4 piani e 12 m di altezza. Il conteggio delle stanze dà un piano terra con 48 stanze, i piani 1–3 con 18 appartamenti e 60 stanze, i piani 4–6 con 120 stanze e un settimo piano con 54 stanze per il personale. Nessuna delle due parti dice a quale corpo si riferisce né quale fonte usa, e nessuna è datata prima del 1913. La Sala Stucchi del 1914 fu costruita sulla terrazza del primo piano."
-      },
-      "next": {
-        "en": "Find the source of the room count, probably the opening reports of July 1908 in the Gazzetta di Venezia, and a dated photograph before 1913 of the guest range and the public rooms to count storeys.",
-        "it": "Trovare la fonte del conteggio delle stanze, probabilmente le cronache dell’inaugurazione del luglio 1908 sulla Gazzetta di Venezia, e una fotografia datata anteriore al 1913 del corpo delle camere e delle sale pubbliche per contare i piani."
-      },
-      "sources": [
-        "https://web.archive.org/web/20260120160045/http://www2.comune.venezia.it/lidoliberty/descrizione/262.htm"
-      ]
-    }
+  "settle": {
+   "en": "Scans of the IUAV frames 1994venezia and 1999venetocent over the Lido, or a confirmed local date of the national orthophoto there.",
+   "it": "Le scansioni dei fotogrammi IUAV 1994venezia e 1999venetocent sul Lido, o una data locale confermata dell’ortofoto nazionale."
   },
-  {
-    "id": "lido-build-1913-traced",
-    "places": [
-      "early-malamocco"
-    ],
-    "status": "source",
-    "text": {
-      "en": "Baedeker's 1913 plan prints the canals of the Parco and the Giardini Pubblici, since filled, which the 1913 edition does not yet draw as water; its buildings are traced from it as block groups at the plan's scale, so their outlines are generalised.",
-      "it": "La pianta di Baedeker del 1913 stampa i canali del Parco e dei Giardini Pubblici, poi interrati, che l'edizione del 1913 non disegna ancora come acqua; i suoi edifici vi sono ricalcati come gruppi di isolati alla scala della pianta, perciò le loro sagome sono generalizzate."
-    },
-    "settle": {
-      "en": "The plan's canals traced as dated water, and a larger-scale dated plan of the resort before 1913 for the buildings' outlines.",
-      "it": "I canali della pianta ricalcati come acqua datata, e una pianta datata a scala maggiore della località prima del 1913 per le sagome degli edifici."
-    },
-    "notes": [
-      "research/notes/city/lido-dated-input.md"
-    ]
+  "notes": [
+   "research/notes/city/lido-dated-input.md"
+  ],
+  "holder": "Università Iuav di Venezia"
+ },
+ {
+  "id": "lido-build-hotel-heights",
+  "places": [
+   "early-malamocco"
+  ],
+  "status": "source",
+  "text": {
+   "en": "The 2008 LiDAR eaves proxy reads a courtyard or a low part on the Lido's large hotels: 6.91 m for the Grand Hotel des Bains and 6.54 m for the Excelsior. The 1913 and 1997 editions give the Hungaria 20 m from its description of 1906 and the Des Bains five storeys from Nicoletto, by type in 1913, and Today takes the same heights in place of the LiDAR readings and OpenStreetMap's storeys. No source read gives the Excelsior's storeys, so its five storeys are reasoned by type in 1913, 1997 and Today, and one height stands for its guest range and its lower public rooms.",
+   "it": "L’indicatore LiDAR di gronda del 2008 legge un cortile o una parte bassa sui grandi alberghi del Lido: 6,91 m per il Grand Hotel des Bains e 6,54 m per l’Excelsior. Le edizioni del 1913 e del 1997 danno all’Hungaria 20 m dalla sua descrizione del 1906 e al Des Bains cinque piani da Nicoletto, dedotti dal tipo nel 1913, e Oggi riprende le stesse altezze al posto delle letture LiDAR e dei piani di OpenStreetMap. Nessuna fonte letta dà i piani dell’Excelsior, perciò i suoi cinque piani sono dedotti dal tipo nel 1913, nel 1997 e Oggi, e una sola altezza vale per il corpo delle camere e per le sale comuni più basse."
   },
-  {
-    "id": "lido-build-san-nicolo-tower",
-    "places": [
-      "early-malamocco"
-    ],
-    "status": "source",
-    "text": {
-      "en": "San Nicolò's bell tower has no survey outline of its own. The model places it at the round cap the 2012 orthophoto shows on the church's north flank and gives it Levi's “about 38 metres”. The LiDAR cell C45421238 that would measure it was not fetched.",
-      "it": "Il campanile di San Nicolò non ha una sagoma di rilievo propria. Il modello lo colloca presso la cuspide rotonda che l’ortofoto del 2012 mostra sul fianco nord della chiesa e gli dà i «circa 38 metri» di Levi. La cella LiDAR C45421238 che lo misurerebbe non è stata scaricata."
-    },
-    "settle": {
-      "en": "The 2008 LiDAR surface over the tower, or a measured drawing of it.",
-      "it": "La superficie LiDAR del 2008 sopra la torre, o un suo rilievo misurato."
-    },
-    "notes": [
-      "research/notes/city/lido-dated-input.md"
-    ]
+  "settle": {
+   "en": "A measured height or a storey count of the Excelsior's guest range and public rooms, and of the Des Bains' central block, dated before 1913 or, for the Des Bains, after the rebuilding of 1924–1926.",
+   "it": "Un’altezza misurata o il numero di piani del corpo delle camere e delle sale comuni dell’Excelsior, e del corpo centrale del Des Bains, datati prima del 1913 o, per il Des Bains, dopo la ricostruzione del 1924–1926."
   },
-  {
-    "id": "lido-build-1878-shore-reuse",
-    "places": [
-      "early-malamocco"
-    ],
-    "status": "rights",
-    "text": {
-      "en": "The map of the Lido inlet labelled 1878 on the MOSE site shows the Lido's seaward shore at the north tip well inland of today's beach, which grew after the San Nicolò jetty. The site states © Consorzio Venezia Nuova, all rights reserved, and grants no reuse, so no shoreline is derived from it, and the editions before the jetty keep today's beach as a placeholder (D).",
-      "it": "La carta della bocca di Lido indicata come 1878 sul sito del MOSE mostra la riva a mare della punta nord ben più all'interno della spiaggia di oggi, cresciuta dopo il molo di San Nicolò. Il sito dichiara © Consorzio Venezia Nuova, tutti i diritti riservati, e non concede riuso, perciò non se ne ricava alcuna linea di riva, e le edizioni anteriori al molo mantengono la spiaggia di oggi come segnaposto (D)."
-    },
-    "settle": {
-      "en": "Permission from the Consorzio Venezia Nuova to derive the 1878 shoreline from the map, or an openly licensed dated map or survey of the Lido's shore before the jetties.",
-      "it": "Il permesso del Consorzio Venezia Nuova di ricavare dalla carta la linea di riva del 1878, o una carta o un rilievo datato e con licenza aperta della riva del Lido prima dei moli."
-    },
-    "notes": [
-      "research/notes/city/lido-dated-input.md"
-    ],
-    "holder": "Consorzio Venezia Nuova"
+  "notes": [
+   "research/notes/city/lido-dated-input.md"
+  ],
+  "work": {
+   "checked": "2026-12-14",
+   "result": {
+    "en": "The Comune’s survey of the Lido’s architecture, record 262 (updated 2009, read in an archived copy), describes the Excelsior in two ways that do not agree. Its summary gives 4 storeys and a height of 12 m. Its room count gives a ground floor with 48 rooms, floors 1–3 with 18 apartments and 60 rooms, floors 4–6 with 120 rooms and a seventh floor of 54 staff rooms. Neither part says which range it describes or what source it uses, and neither is dated before 1913. The 1914 Sala Stucchi was built over the first-floor terrace.",
+    "it": "Il censimento comunale dell’architettura del Lido, scheda 262 (aggiornata nel 2009, letta in copia d’archivio), descrive l’Excelsior in due modi non concordi. Il riassunto dà 4 piani e 12 m di altezza. Il conteggio delle stanze dà un piano terra con 48 stanze, i piani 1–3 con 18 appartamenti e 60 stanze, i piani 4–6 con 120 stanze e un settimo piano con 54 stanze per il personale. Nessuna delle due parti dice a quale corpo si riferisce né quale fonte usa, e nessuna è datata prima del 1913. La Sala Stucchi del 1914 fu costruita sulla terrazza del primo piano."
+   },
+   "next": {
+    "en": "Find the source of the room count, probably the opening reports of July 1908 in the Gazzetta di Venezia, and a dated photograph before 1913 of the guest range and the public rooms to count storeys.",
+    "it": "Trovare la fonte del conteggio delle stanze, probabilmente le cronache dell’inaugurazione del luglio 1908 sulla Gazzetta di Venezia, e una fotografia datata anteriore al 1913 del corpo delle camere e delle sale pubbliche per contare i piani."
+   },
+   "sources": [
+    "https://web.archive.org/web/20260120160045/http://www2.comune.venezia.it/lidoliberty/descrizione/262.htm"
+   ]
   }
+ },
+ {
+  "id": "lido-build-1913-traced",
+  "places": [
+   "early-malamocco"
+  ],
+  "status": "source",
+  "text": {
+   "en": "Baedeker's 1913 plan prints the canals of the Parco and the Giardini Pubblici, since filled, which the 1913 edition does not yet draw as water; its buildings are traced from it as block groups at the plan's scale, so their outlines are generalised.",
+   "it": "La pianta di Baedeker del 1913 stampa i canali del Parco e dei Giardini Pubblici, poi interrati, che l'edizione del 1913 non disegna ancora come acqua; i suoi edifici vi sono ricalcati come gruppi di isolati alla scala della pianta, perciò le loro sagome sono generalizzate."
+  },
+  "settle": {
+   "en": "The plan's canals traced as dated water, and a larger-scale dated plan of the resort before 1913 for the buildings' outlines.",
+   "it": "I canali della pianta ricalcati come acqua datata, e una pianta datata a scala maggiore della località prima del 1913 per le sagome degli edifici."
+  },
+  "notes": [
+   "research/notes/city/lido-dated-input.md"
+  ]
+ },
+ {
+  "id": "lido-build-san-nicolo-tower",
+  "places": [
+   "early-malamocco"
+  ],
+  "status": "source",
+  "text": {
+   "en": "San Nicolò's bell tower has no survey outline of its own. The model places it at the round cap the 2012 orthophoto shows on the church's north flank and gives it Levi's “about 38 metres”. The LiDAR cell C45421238 that would measure it was not fetched.",
+   "it": "Il campanile di San Nicolò non ha una sagoma di rilievo propria. Il modello lo colloca presso la cuspide rotonda che l’ortofoto del 2012 mostra sul fianco nord della chiesa e gli dà i «circa 38 metri» di Levi. La cella LiDAR C45421238 che lo misurerebbe non è stata scaricata."
+  },
+  "settle": {
+   "en": "The 2008 LiDAR surface over the tower, or a measured drawing of it.",
+   "it": "La superficie LiDAR del 2008 sopra la torre, o un suo rilievo misurato."
+  },
+  "notes": [
+   "research/notes/city/lido-dated-input.md"
+  ]
+ },
+ {
+  "id": "lido-build-1878-shore-reuse",
+  "places": [
+   "early-malamocco"
+  ],
+  "status": "rights",
+  "text": {
+   "en": "The map of the Lido inlet labelled 1878 on the MOSE site shows the Lido's seaward shore at the north tip well inland of today's beach, which grew after the San Nicolò jetty. The site states © Consorzio Venezia Nuova, all rights reserved, and grants no reuse, so no shoreline is derived from it, and the editions before the jetty keep today's beach as a placeholder (D).",
+   "it": "La carta della bocca di Lido indicata come 1878 sul sito del MOSE mostra la riva a mare della punta nord ben più all'interno della spiaggia di oggi, cresciuta dopo il molo di San Nicolò. Il sito dichiara © Consorzio Venezia Nuova, tutti i diritti riservati, e non concede riuso, perciò non se ne ricava alcuna linea di riva, e le edizioni anteriori al molo mantengono la spiaggia di oggi come segnaposto (D)."
+  },
+  "settle": {
+   "en": "Permission from the Consorzio Venezia Nuova to derive the 1878 shoreline from the map, or an openly licensed dated map or survey of the Lido's shore before the jetties.",
+   "it": "Il permesso del Consorzio Venezia Nuova di ricavare dalla carta la linea di riva del 1878, o una carta o un rilievo datato e con licenza aperta della riva del Lido prima dei moli."
+  },
+  "notes": [
+   "research/notes/city/lido-dated-input.md"
+  ],
+  "holder": "Consorzio Venezia Nuova"
+ }
 ]
