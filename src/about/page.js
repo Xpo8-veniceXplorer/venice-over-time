@@ -200,9 +200,8 @@ function giving(locale) {
     const amount = f.eur(option.amount)
     const href = option.link || mail(option.group === 'once' ? t.giftSubject(amount) : t.monthlySubject(amount, option.name))
     const label = option.link ? (option.group === 'once' ? t.give(amount) : t.giveMonthly(amount)) : (option.group === 'once' ? t.emailGive(amount) : t.emailGiveMonthly(amount))
-    return `<a class="btn btn--primary ab-pay ab-pay--${option.id}" href="${h(href)}">${svg(option.link ? 'lock' : 'heart')}${h(label)}</a>`
+    return `<div class="ab-payopt ab-payopt--${option.id}"><a class="btn btn--primary ab-pay" href="${h(href)}">${svg(option.link ? 'lock' : 'heart')}${h(label)}</a><p class="ab-trust">${svg('shield')}<span>${h(option.link ? t.stripeNote : t.emailNote)}</span></p></div>`
   }
-  const card = [...Object.values(paymentLinks.once), ...Object.values(paymentLinks.monthly)].some(Boolean)
   return `<div class="ab-card ab-give" role="group" aria-labelledby="give-t">
     <h2 id="give-t">${h(t.giveTitle)}</h2>
     <div class="ab-seg" role="radiogroup" aria-label="${h(t.howOften)}"><input type="radio" name="ab-freq" id="ab-once" checked><label for="ab-once">${h(t.oneOff)}</label><input type="radio" name="ab-freq" id="ab-monthly"><label for="ab-monthly">${h(t.monthly)}</label></div>
@@ -210,7 +209,6 @@ function giving(locale) {
     <div class="ab-tiles ab-tiles--monthly" role="radiogroup" aria-label="${h(t.amount)}">${monthly.map(tile).join('')}</div>
     <p class="ab-hint">${[...once, ...monthly].map(option => `<span class="ab-hint--${option.id}">${h(option.hint)}</span>`).join('')}</p>
     ${[...once, ...monthly].map(pay).join('\n    ')}
-    <p class="ab-trust">${svg('shield')}<span>${h(card ? t.stripeNote : t.emailNote)}</span></p>
   </div>`
 }
 
@@ -236,10 +234,9 @@ function sponsorSection(locale) {
   }).join('\n')
   const samples = {
     patrizio: `<span class="ab-chip">${h(t.yourName)} <small>· ${h(t.types.building.short)}</small></span>`,
-    procuratore: `<p class="ab-credit"><span>${h(t.supportedBy)} <a href="#support">${h(t.yourName)}</a></span></p>`,
-    doge: `<div class="ab-credit"><span class="ab-mono" aria-hidden="true">${h(t.yourName.charAt(0))}</span><span><b>${h(t.yourBrand)}</b>${h(t.mapCredit)}</span></div>`,
+    procuratore: `<span class="ab-chip"><a href="#support">${h(t.yourName)}</a> <small>· ${h(t.types.research.short)}</small></span>`,
+    doge: `<div class="ab-credit"><span class="ab-mono" aria-hidden="true">${h(t.yourBrand.charAt(0))}</span><span><b>${h(t.yourBrand)}</b>${h(t.types.building.name)}</span></div>`,
   }
-  const sampleLabel = { patrizio: t.howAppears, procuratore: t.onResearch, doge: t.onMap }
   const tierCards = tiers.map(tier => {
     const words = t.tiers[tier.id]
     const taken = sponsors[tier.id].length
@@ -249,7 +246,7 @@ function sponsorSection(locale) {
       <div class="ab-tier__top"><h4>${h(words.name)}</h4><span>${h(count)}</span></div>
       <p class="ab-tier__price">${h(f.eur(tier.amount))}<small>${h(t.aMonth)}</small></p>
       <ul class="ab-gets">${words.also ? `<li class="ab-gets__also">${h(words.also)}</li>` : ''}${words.gets.map(item => `<li>${svg('check')}${h(item)}</li>`).join('')}</ul>
-      <div class="ab-sample"><span class="ab-label">${h(sampleLabel[tier.id])}</span>${samples[tier.id]}</div>
+      <div class="ab-sample"><span class="ab-label">${h(t.onBoard)}</span>${samples[tier.id]}</div>
       <a class="btn ab-tier__btn" href="${h(href)}">${h(words.become)}</a>
     </article>`
   }).join('\n')

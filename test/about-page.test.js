@@ -3,6 +3,7 @@ import test from 'node:test'
 import usage from '../src/about/agent-usage.json' with { type: 'json' }
 import { aboutPage, daySpend, usageDays, workTypes } from '../src/about/page.js'
 import { paymentLinks } from '../src/about/support.js'
+import { extractLinks } from '../scripts/research-directory.mjs'
 import { shell } from '../src/template.js'
 
 test('the kinds of work and the models each add up to the measured total', () => {
@@ -38,13 +39,20 @@ test('every amount on the giving card has a way to give, by Stripe or by email',
   const html = aboutPage('en', '..')
   const options = [...Object.keys(paymentLinks.once).map(n => 'o' + n), ...Object.keys(paymentLinks.monthly).map(n => 'm' + n)]
   for (const id of options) {
-    const link = html.match(new RegExp(`class="btn btn--primary ab-pay ab-pay--${id}" href="([^"]+)"`))?.[1]
+    const link = html.match(new RegExp(`ab-payopt--${id}"><a class="btn btn--primary ab-pay" href="([^"]+)"`))?.[1]
     assert.ok(link, id)
     assert.match(link, /^(https:\/\/buy\.stripe\.com\/|mailto:contact@venicexplorer\.com\?subject=)/, id)
+    // Each amount carries its own note, so an amount still on email never promises card checkout.
+    const note = html.match(new RegExp(`ab-payopt--${id}">[\\s\\S]*?<span>([^<]+)</span></p></div>`))?.[1]
+    assert.equal(note, link.startsWith('mailto:') ? 'Card payments are not open yet. Email us and we will reply with how to give.' : 'Secure checkout on Stripe: card, Apple Pay, Google Pay or SEPA debit. Cancel a monthly gift any time.', id)
   }
 })
 
 test('the map links to the About page', () => {
   assert.match(shell('en', '.'), /<a class="section-tab" href="about\/">/)
   assert.match(shell('it', '..'), /<a class="section-tab" href="about\/">/)
+})
+
+test('a Stripe Payment Link pasted into the support settings is not a research citation', () => {
+  assert.deepEqual(extractLinks("once: { 8: 'https://buy.stripe.com/test_00example' },", { code: true }), [])
 })
