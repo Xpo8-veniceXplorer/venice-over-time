@@ -28,6 +28,8 @@ Source check of 11 December 2026, against [the lagoon synthesis](early-lagoon.md
 
 ## early-lagoon-datum-offset
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-early-lagoon.md](../registers/answers-2026-12-14-early-lagoon.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open, with the bathymetry tie resolved.** I read Sarretta et al., author manuscript §3.2, pp. 7–9, and opened the 2002 GeoTIFF `lagoonVe_2002_GBe.tif`. Its GeoKeys specify EPSG:3004, horizontal metres and 10 m pixels, with no vertical CRS. The survey paper supplies the missing context. The 1970 and 2002 Magistrato alle Acque surveys use Genoa 1942 (IGM42); the 1968 check using the Punta della Salute benchmark found IGM42 zero 23.56 cm above NANZ, the 1897 reference. Add +0.2356 m to the signed bed elevation to express it on the 1897 Venice plane. The average water level over the decade used for the 2002 survey is a separate quantity, close to the IGM42 zero in fig. 2. The regional LiDAR DTM publication supplies the 5 m cell size and Fuso 12 indexing and directs users to the `c0101071_Lidar5m` tile index. It gives no vertical reference or geoid. [Sarretta et al., author manuscript, §3.2 and fig. 2](https://doi.org/10.6084/m9.figshare.810481) · [2002 GeoTIFF](https://doi.org/10.6084/m9.figshare.1293558) · [Regione del Veneto, harmonised DTM](https://idt2.regione.veneto.it/nuovo-dtm-derivato-da-dati-lidar/)
 
 **Finding (EN).** Sarretta et al. §3.2 explicitly anchors the 2002 bathymetry to IGM42 at +0.2356 m on Venice’s 1897 reference. The regional DTM’s vertical reference is still unverified.

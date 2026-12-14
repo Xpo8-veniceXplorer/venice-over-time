@@ -1,28 +1,5 @@
 [
   {
-    "id": "medieval-edges-carita-1109",
-    "areaEditions": [
-      "dorsoduro/c1200",
-      "dorsoduro/c1346"
-    ],
-    "places": [
-      "ponte-dell-accademia"
-    ],
-    "status": "contested",
-    "text": {
-      "en": "medieval-edges.json, a bake input for the c. 1200 and c. 1346 block groups, gives Santa Maria della Carità a first secure date of 1109, a monastic foundation, at date B. The record of 1109 is the Badoer gift of Santa Croce in Luprio to the Cluniac abbot of Sancta Maria de Caritate, La Charité-sur-Loire, not the Venetian Carità. Corner (p. 445) dates the Venetian Carità to about 1120–1124: Marco Giuliani gave his goods and Calixtus II sent a blessed first stone (date C, secondary only). The bake input is unchanged until a re-bake takes the correction.",
-      "it": "medieval-edges.json, dato di ingresso della cottura dei gruppi di isolati del 1200 e del 1346 circa, dà a Santa Maria della Carità come prima data certa il 1109, una fondazione monastica, con data B. L’atto del 1109 è la donazione Badoer di Santa Croce in Luprio all’abate cluniacense di Sancta Maria de Caritate, La Charité-sur-Loire, non la Carità veneziana. Corner (p. 445) data la Carità veneziana al 1120–1124 circa: Marco Giuliani donò i suoi beni e Callisto II mandò una prima pietra benedetta (data C, solo fonti secondarie). Il dato di ingresso resta invariato finché una nuova cottura non accoglie la correzione."
-    },
-    "settle": {
-      "en": "A PR that changes the Carità’s firstSecureDate in medieval-edges.json to about 1120–1124 (Corner, p. 445; date C), changes the matching Italian date text, churches.santa-maria-della-carita.dateIt in medieval-landmarks.json, with it, and merges with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups, or a primary record of the foundation, such as the papal letters to Marco Giuliani and to the canons of Santa Maria in Porto in Italia Pontificia VII.",
-      "it": "Una PR che porti la firstSecureDate della Carità in medieval-edges.json al 1120–1124 circa (Corner, p. 445; data C), modifichi con essa il testo italiano della data, churches.santa-maria-della-carita.dateIt in medieval-landmarks.json, e che si unisca alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore, oppure un documento primario della fondazione, come le lettere papali a Marco Giuliani e ai canonici di Santa Maria in Porto in Italia Pontificia VII."
-    },
-    "notes": [
-      "research/notes/early/early-1120.md",
-      "research/notes/early/early-1160.md"
-    ]
-  },
-  {
     "id": "medieval-edges-san-marcuola-first-record",
     "areaEditions": [
       "cannaregio/c1200",
@@ -40,7 +17,21 @@
     "notes": [
       "research/notes/early/early-1120.md",
       "research/notes/early/early-1160.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The Annales Venetici breves were read again in MGH SS 14, p. 71: under 1116 more veneto, 3 January, ‘combusta fuit ecclesia sancti Hermachore et sancti Iohannis Decollati cum multis earum casis’. The citation holds; no source is missing.",
+        "it": "Gli Annales Venetici breves sono stati riletti in MGH SS 14, p. 71: sotto il 1116 more veneto, 3 gennaio, «combusta fuit ecclesia sancti Hermachore et sancti Iohannis Decollati cum multis earum casis». La citazione regge; non manca alcuna fonte."
+      },
+      "next": {
+        "en": "A builder’s PR as the settle test describes, merged with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups.",
+        "it": "Una PR di chi costruisce, come descrive la condizione di chiusura, unita alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore."
+      },
+      "sources": [
+        "https://archive.org/details/gri_33125006186684/page/71/mode/1up"
+      ]
+    }
   },
   {
     "id": "medieval-edges-mendicoli-first-record",
@@ -60,7 +51,21 @@
     "notes": [
       "research/notes/early/early-1120.md",
       "research/notes/early/early-1160.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "MGH SS 14, p. 70, read on the page image: the fire of 5 April 1106 burned, among 24 churches, ‘sancti Iervasii, sancti Barnabe, sancti Basilii, sancti Raphaelis, sancti Nicolay de Dorsoduro’. The citation holds; no source is missing.",
+        "it": "MGH SS 14, p. 70, letto sull’immagine della pagina: l’incendio del 5 aprile 1106 bruciò, tra 24 chiese, «sancti Iervasii, sancti Barnabe, sancti Basilii, sancti Raphaelis, sancti Nicolay de Dorsoduro». La citazione regge; non manca alcuna fonte."
+      },
+      "next": {
+        "en": "A builder’s PR as the settle test describes, merged with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups.",
+        "it": "Una PR di chi costruisce, come descrive la condizione di chiusura, unita alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore."
+      },
+      "sources": [
+        "https://archive.org/details/gri_33125006186684/page/70/mode/1up"
+      ]
+    }
   },
   {
     "id": "medieval-edges-angelo-raffaele-first-record",
@@ -80,7 +85,22 @@
     "notes": [
       "research/notes/early/early-1120.md",
       "research/notes/early/early-1160.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "MGH SS 14, p. 70, names ‘sancti Raphaelis’ among the churches burned on 5 April 1106, and p. 71 records a second fire in October 1149 that burned thirteen churches ‘cum ecclesia sancti Raphaelis’. The 1106–1149 of the current override spans two fires, not a building date; the first record is 5 April 1106.",
+        "it": "MGH SS 14, p. 70, nomina «sancti Raphaelis» tra le chiese bruciate il 5 aprile 1106, e la p. 71 registra un secondo incendio nell’ottobre 1149 che bruciò tredici chiese «cum ecclesia sancti Raphaelis». Il 1106–1149 della sostituzione attuale abbraccia due incendi, non una data di costruzione; la prima attestazione è il 5 aprile 1106."
+      },
+      "next": {
+        "en": "A builder’s PR as the settle test describes, merged with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups.",
+        "it": "Una PR di chi costruisce, come descrive la condizione di chiusura, unita alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore."
+      },
+      "sources": [
+        "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+        "https://archive.org/details/gri_33125006186684/page/71/mode/1up"
+      ]
+    }
   },
   {
     "id": "medieval-edges-san-trovaso-first-record",
@@ -100,6 +120,20 @@
     "notes": [
       "research/notes/early/early-1120.md",
       "research/notes/early/early-1160.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "MGH SS 14, p. 70, read on the page image, names ‘sancti Iervasii’ among the churches burned on 5 April 1106. The citation holds; no source is missing.",
+        "it": "MGH SS 14, p. 70, letto sull’immagine della pagina, nomina «sancti Iervasii» tra le chiese bruciate il 5 aprile 1106. La citazione regge; non manca alcuna fonte."
+      },
+      "next": {
+        "en": "A builder’s PR as the settle test describes, merged with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups.",
+        "it": "Una PR di chi costruisce, come descrive la condizione di chiusura, unita alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore."
+      },
+      "sources": [
+        "https://archive.org/details/gri_33125006186684/page/70/mode/1up"
+      ]
+    }
   }
 ]

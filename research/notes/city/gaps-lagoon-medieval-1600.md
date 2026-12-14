@@ -11,6 +11,8 @@ Checked 11 December 2026 against [the proposed c. 1600 edition](period-city-1600
 
 ## c1600-procuratie-nuove-bays
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-c1000-c1100.md](../registers/answers-2026-12-14-c1000-c1100.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open.** Guidarelli’s *Scamozzi* dates suspension of the costly works to 1589 and final approval of the three-level model and Scamozzi's removal to 1597. On the engraved Scolari city view the Piazza is compressed below San Marco. The label “Procuratie Nuove” sits inside the square by the south frontage, but the angle and overlap of the ranges make a bay count unreliable. A design approval dates the design and change of management. It provides no progress measurement at 1600. [Guidarelli, *Scamozzi*](https://www.treccani.it/enciclopedia/vincenzo-scamozzi_(Dizionario-Biografico)/) · [Scolari four-sheet engraving](https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621)
 
 - **EN.** The 1597 design approval and later engraving cannot count standing bays in 1600. Read the Procuratori’s accounts used by Morolli, looking for measurements or payments that name an arcade number and its position relative to the Libreria.

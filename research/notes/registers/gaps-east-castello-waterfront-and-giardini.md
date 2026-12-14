@@ -66,6 +66,8 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-british-pavilion-cafe`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-castello-cannaregio.md](answers-2026-12-14-castello-cannaregio.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open, evidence still missing.** La Biennale’s Giardini chronology lists the 1909 British pavilion by Edwin Alfred Rickards. Its relevant section gives the pavilion opening phase but no 1887 café date. The British Council pavilion routes tried directly did not supply a history in this check. The earlier café therefore remains a lead for a separate building phase.
 
 **Aperto, fonte ancora da reperire.** La cronologia della Biennale attribuisce a Edwin Alfred Rickards il padiglione britannico del 1909, senza datare un caffè nel 1887. Gli indirizzi del British Council provati direttamente non hanno restituito la scheda storica. Il caffè precedente resta una pista.

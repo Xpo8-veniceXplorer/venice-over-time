@@ -18,6 +18,8 @@ CIRCE indicizza due fogli della Certosa a 1:2.000. Il codice 005434 è privo di 
 
 ## `sant-erasmo-reg-certosa-monastery-plan`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open · Aperta**
 
 The original ASVe drawing of 20 November 1578 places a cluster of monastic buildings on the bank facing the channel to the port. It draws them as symbols. The 17 December 1728 drawing labels the cavana and canaletto and leaves the island interior blank. Denaix sheet 29 later locates the large court of cells on the eastern waterfront. The church footprint in relation to that court still lacks a labelled plan.

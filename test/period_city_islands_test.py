@@ -3,6 +3,7 @@
 uv run --python 3.13 --with 'shapely==2.2.0' python -B -m unittest discover -s test -p 'period_city_islands_test.py'
 """
 
+import ast
 import gzip
 import json
 from pathlib import Path
@@ -49,14 +50,19 @@ class DatedInput(unittest.TestCase):
                                  f'{area}/{era}')
 
     def test_burano_torcello_estimates_ordinary_rows_before_1997_and_dates_its_land(self):
-        # Only named buildings keep surveyed outlines. The examples of ordinary fabric have conjectural plans.
+        # Only named buildings keep surveyed outlines. From c. 1729 to 1913 Burano's houses are the blocks Denaix's survey
+        # of 1809–1811 draws built (scripts/island-burano-denaix.py); every other example of ordinary fabric, and Burano in
+        # 1500, has a conjectural plan.
         entries = islands.load_inputs()['burano-torcello']['editions']
         self.assertEqual(sorted(entries), sorted(islands.INPUT_EDITIONS))
         for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
             self.assertNotIn('builtExtent', entries[era], era)
             groups = entries[era]['blockGroups']
-            self.assertTrue(all(group['grades']['footprint'] == 'D' for group in groups))
-            self.assertIn('parish-rows' if era in ('1500', 'c1729') else 'canal-rows', [g['id'] for g in groups])
+            burano = 'parish-rows' if era == '1500' else 'denaix-blocks'
+            self.assertIn(burano, [g['id'] for g in groups])
+            self.assertNotIn('canal-rows', [g['id'] for g in groups])
+            for group in groups:
+                self.assertEqual(group['grades']['footprint'], 'C' if group['id'] in ('denaix-blocks', 'corte-dei-vigneri') else 'D', (era, group['id']))
             self.assertTrue(1 <= len(entries[era]['keep']) <= 4, era)
             # The canal dug through Santa Caterina's island in 1927 is land until then; in 1500 a locator marks San
             # Martino's undescribed church; the base map's pond on Torcello's baptistery site is ground before 1997.
@@ -74,6 +80,29 @@ class DatedInput(unittest.TestCase):
         self.assertTrue(len(houses) > 10)
         for identifier, anchor in houses:
             self.assertEqual(islands.standing_slots(entries, identifier, anchor)[0], SLOT['1997'], identifier)
+
+    def test_burano_from_c1729_to_1913_is_the_blocks_denaix_draws_built(self):
+        # The reading of each of today's blocks on Denaix's sheet 13 (scripts/island-burano-denaix.py): one group, the same
+        # in every edition it reaches, covers every block read as built and no block read as garden, open ground or San
+        # Martino's site.
+        script = ast.parse((Path(__file__).resolve().parents[1] / 'scripts' / 'island-burano-denaix.py').read_text())
+        reading = next(ast.literal_eval(node.value) for node in script.body if isinstance(node, ast.Assign)
+                       and isinstance(node.targets[0], ast.Name) and node.targets[0].id == 'READING')
+        entries = islands.load_inputs()['burano-torcello']['editions']
+        groups = [next(g for g in entries[era]['blockGroups'] if g['id'] == 'denaix-blocks') for era in ('c1729', '1846', 'c1863', 'c1886')]
+        self.assertTrue(all(group['geometry'] == groups[0]['geometry'] for group in groups))
+        built = islands.project(shape(groups[0]['geometry']))
+        # In 1913 the block at the canal end of the Corte dei Vigneri, photographed in 1904, is a group of its own at three
+        # storeys, so no unit there has one; together the two groups hold the same blocks.
+        late = {g['id']: g for g in entries['1913']['blockGroups'] if g['id'] in ('denaix-blocks', 'corte-dei-vigneri')}
+        vigneri = islands.project(shape(late['corte-dei-vigneri']['geometry']))
+        self.assertEqual((late['corte-dei-vigneri']['storeys'], late['corte-dei-vigneri']['grades']['height']), (3, 'C'))
+        self.assertTrue(vigneri.covers(Point(6722.3, 6197.6)))
+        # The two 1913 groups are simplified apart at 0.3 m, so their union may differ from c. 1729's by a few square metres.
+        self.assertLess(union_all([islands.project(shape(late['denaix-blocks']['geometry'])), vigneri]).symmetric_difference(built).area, 50)
+        for kind, points in reading.items():
+            for point in points:
+                self.assertEqual(built.covers(Point(point)), kind == 'built', (kind, point))
 
     def test_estimated_planted_ground_keeps_clear_of_water_and_buildings(self):
         inputs = islands.load_inputs()

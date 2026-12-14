@@ -178,7 +178,9 @@ Fecchio's fig. 1 shows one partly excavated timber house at Ca' Vendramin with a
 
 ## Churches, the palace and the chronicles
 
-### `early-churches-before-840` · Open
+### `early-churches-before-840` · Settled
+
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-founding.md](../registers/answers-2026-12-14-founding.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
 
 Monticolo's John the Deacon names a *plebanus* of San Moisè at p. 103 and the executions near San Gregorio at p. 108, both in narratives about the early ninth century written around 1000. San Giuliano appears in the account of patriarch Pietro's stay around 875–876 (pp. 122, 124), Zobenigo in the wall narrative at p. 131 (897), and San Teodoro in the fire of 976 at p. 139. Dandolo's story of Narses at Pastorello p. 73 is much later. A near-contemporary pre-840 instrument has yet to be matched to any of the five. [Monticolo edition](https://archive.org/details/cronachevenezian00mont/page/122/mode/1up) · [Rivoalto source register](../registers/rivoalto.md)
 

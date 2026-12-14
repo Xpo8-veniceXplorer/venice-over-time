@@ -207,14 +207,14 @@
       "research/notes/registers/gaps-east-cannaregio-archive.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Muttoni’s text calls plate XXII’s exterior still unfinished and XXIII the entire plan of the present church, describing construction from 1609 on Palladio’s model. This supports a record of the building as Muttoni understood it, rather than a claim that the engraving copies a surviving Palladio drawing. Plate XXIII’s bar is numbered 10–40 with no unit printed beside it. The outer walls measure roughly twice that 40-unit bar across the longer axis. A formal overlay and independently established unit remain open.",
-        "it": "Muttoni descrive nella tav. XXII l’esterno ancora incompiuto e nella XXIII l’intera pianta della chiesa presente, avviata nel 1609 sul modello di Palladio. La scala numerata 10–40 non indica l’unità. L’asse maggiore misura circa due volte la barra. Restano l’unità e la sovrapposizione verificata."
+        "en": "Muttoni’s Santa Lucia text calls Tav. XXII the unfinished exterior with the interior profile and Tav. XXIII the whole plan, but names no unit. In the same volume the key to San Giorgio gives the monks’ refectory as 28 by 90 feet. So Muttoni states Venetian buildings in feet there; at 0.3477 m that is 9.74 × 31.29 m.",
+        "it": "Il testo di Muttoni su Santa Lucia chiama la Tav. XXII esterno incompiuto con profilo interno e la Tav. XXIII pianta intera, ma non indica l’unità. Nello stesso tomo la legenda di San Giorgio dà il refettorio dei monaci in 28 per 90 piedi. Muttoni vi misura quindi in piedi gli edifici veneziani; a 0,3477 m fanno 9,74 × 31,29 m."
       },
       "next": {
-        "en": "Identify the unit in this volume or a documented equivalent scale. Fit plate XXIII to 1808 parcel LG and independently compare with Ughi, reporting distances at unfit corners.",
-        "it": "Determinare l’unità nel volume o tramite una scala documentata. Adattare la tav. XXIII alla particella LG e confrontarla con Ughi dichiarando gli scarti ai vertici esclusi dall’adattamento."
+        "en": "Compare San Giorgio’s refectory with a modern survey to confirm the Venetian foot, then fit plate XXIII to parcel LG and Ughi with stated residuals.",
+        "it": "Confrontare il refettorio di San Giorgio con un rilievo moderno per confermare il piede veneziano, poi adattare la Tav. XXIII alla particella LG e a Ughi indicando gli scarti."
       },
       "sources": [
         "https://archive.org/details/gri_33125008638633/page/n384/mode/1up"
@@ -282,18 +282,19 @@
       "research/notes/registers/gaps-east-cannaregio-archive.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Open Library OL1771801M matches the 1991 Concina, Camerino and Calabi book by subtitle and dates the edition. Its catalogue offers no ebook. Concina’s Treccani chapter refers to the book in note 27 for the full urban history, while its own passage describes the land and houses before the ghetto. It does not quote the 1541 or 1633 enlargement acts.",
-        "it": "Open Library OL1771801M identifica il volume del 1991 e non rende disponibile un ebook. La nota 27 del capitolo di Concina rinvia al libro; il passo riguarda il terreno e le case precedenti al ghetto e non trascrive gli atti del 1541 e 1633."
+        "en": "The 1991 book is still not online. Calabi’s 1997 Storia di Venezia chapter gives the shelfmarks it would lead to: the Senate decree of 3 March 1633 for the Ghetto Novissimo (Senato Terra, reg. 109, cc. 6v–7r-v) and the Ghetto property registers of 1661, 1712 and 1749 (X Savi alle Decime, bb. 425, 433, 440). Ravid gives the 1541 enlargement as 20 dwellings with two gates, but no shelfmark.",
+        "it": "Il libro del 1991 non è ancora in rete. Il capitolo di Calabi nella Storia di Venezia del 1997 dà le segnature a cui rinvierebbe: la delibera del Senato del 3 marzo 1633 per il Ghetto Novissimo (Senato Terra, reg. 109, cc. 6v–7r-v) e i catastici del Ghetto del 1661, 1712 e 1749 (X Savi alle Decime, bb. 425, 433, 440). Ravid dà l’allargamento del 1541 come 20 abitazioni con due porte, senza segnatura."
       },
       "next": {
-        "en": "Consult the 1991 volume for the pages and shelfmarks for the two enlargements and the Calle del Ghetto Novo frontage, then check the acts cited there.",
-        "it": "Consultare nel volume del 1991 le pagine e segnature degli ampliamenti e della cortina della calle del Ghetto Novo, poi controllare gli atti citati."
+        "en": "Find the shelfmark of the 1541 act in Ravid 1975 (Proceedings of the Sixth World Congress of Jewish Studies) or the 1991 book, and read both acts.",
+        "it": "Reperire la segnatura dell’atto del 1541 in Ravid 1975 (Proceedings of the Sixth World Congress of Jewish Studies) o nel libro del 1991 e leggere entrambi gli atti."
       },
       "sources": [
-        "https://openlibrary.org/books/OL1771801M",
-        "https://www.treccani.it/enciclopedia/ampliar-la-citta-spazio-urbano-res-publica-e-architettura_(Storia-di-Venezia)/"
+        "https://www.treccani.it/enciclopedia/gli-ebrei-e-la-citta_(altro)/",
+        "https://www.tabletmag.com/sections/arts-letters/articles/the-ghetto",
+        "https://openlibrary.org/books/OL1771801M"
       ]
     }
   },

@@ -1,0 +1,533 @@
+{
+ "from": "2026-11-22",
+ "to": "2026-12-14",
+ "counted": "2026-12-14",
+ "mergedPullRequests": 403,
+ "acceptedAreaEditions": 153,
+ "total": {
+  "cost": 11291,
+  "withoutCaching": 129824,
+  "tokens": 30697283498,
+  "calls": 119609,
+  "sessions": 1734,
+  "threads": 1154,
+  "subagents": 580
+ },
+ "tokenShares": {
+  "cacheReads": 98.22,
+  "cacheWrites": 1.2,
+  "output": 0.33,
+  "input": 0.25
+ },
+ "models": [
+  {
+   "name": "Claude Opus 5.5",
+   "via": "Claude Code",
+   "tokens": 26715272821,
+   "calls": 90682,
+   "cost": 9715
+  },
+  {
+   "name": "GPT-6.2 Astra",
+   "via": "Codex",
+   "tokens": 1518752693,
+   "calls": 10271,
+   "cost": 832
+  },
+  {
+   "name": "GPT-6.2 Sol",
+   "via": "Codex",
+   "tokens": 1916436192,
+   "calls": 14704,
+   "cost": 427
+  },
+  {
+   "name": "GPT-6.3 Astra",
+   "via": "Codex",
+   "tokens": 536866647,
+   "calls": 3814,
+   "cost": 313
+  },
+  {
+   "name": "Claude Sonnet 5.5, GPT-6.1 Sol",
+   "via": "Claude Code, Codex",
+   "tokens": 9955145,
+   "calls": 138,
+   "cost": 4
+  }
+ ],
+ "types": {
+  "building": {
+   "cost": 4620,
+   "tokens": 13748127018,
+   "sessions": 253,
+   "claudeShare": 83,
+   "parts": [
+    {
+     "label": {
+      "en": "Citywide pipelines and bakes",
+      "it": "Pipeline e bake di tutta la città"
+     },
+     "cost": 1553,
+     "sessions": 35
+    },
+    {
+     "label": {
+      "en": "Islands and the lagoon",
+      "it": "Isole e laguna"
+     },
+     "cost": 818,
+     "sessions": 42
+    },
+    {
+     "label": {
+      "en": "Early and new editions",
+      "it": "Edizioni antiche e nuove"
+     },
+     "cost": 642,
+     "sessions": 28
+    },
+    {
+     "label": {
+      "en": "Buildings, roofs and floors",
+      "it": "Edifici, tetti e piani"
+     },
+     "cost": 422,
+     "sessions": 33
+    },
+    {
+     "label": {
+      "en": "Boats and city life",
+      "it": "Barche e vita cittadina"
+     },
+     "cost": 375,
+     "sessions": 19
+    },
+    {
+     "label": {
+      "en": "Churches, towers and landmarks",
+      "it": "Chiese, campanili e monumenti"
+     },
+     "cost": 285,
+     "sessions": 24
+    },
+    {
+     "label": {
+      "en": "Fixes after review",
+      "it": "Correzioni dopo la revisione"
+     },
+     "cost": 233,
+     "sessions": 52
+    },
+    {
+     "label": {
+      "en": "Bridges",
+      "it": "Ponti"
+     },
+     "cost": 170,
+     "sessions": 5
+    },
+    {
+     "label": {
+      "en": "Water, terrain and canals",
+      "it": "Acqua, terreno e canali"
+     },
+     "cost": 121,
+     "sessions": 15
+    }
+   ],
+   "jobs": [
+    {
+     "label": {
+      "en": "Citywide 3D atlas, first full run",
+      "it": "Atlante 3D della città, prima esecuzione completa"
+     },
+     "cost": 573
+    },
+    {
+     "label": {
+      "en": "The c. 1120 edition",
+      "it": "L’edizione del 1120 circa"
+     },
+     "cost": 280
+    },
+    {
+     "label": {
+      "en": "The c. 1600 edition, build and re-bake",
+      "it": "L’edizione del 1600 circa, costruzione e nuovo bake"
+     },
+     "cost": 165
+    }
+   ]
+  },
+  "research": {
+   "cost": 2789,
+   "tokens": 7752192559,
+   "sessions": 173,
+   "claudeShare": 89,
+   "parts": [
+    {
+     "label": {
+      "en": "Research for each edition and topic",
+      "it": "Ricerca per edizione e tema"
+     },
+     "cost": 1005,
+     "sessions": 62
+    },
+    {
+     "label": {
+      "en": "Source registers",
+      "it": "Registri delle fonti"
+     },
+     "cost": 543,
+     "sessions": 27
+    },
+    {
+     "label": {
+      "en": "Evidence, events and citations",
+      "it": "Prove, eventi e citazioni"
+     },
+     "cost": 460,
+     "sessions": 39
+    },
+    {
+     "label": {
+      "en": "Timeline research by district",
+      "it": "Cronologie per sestiere"
+     },
+     "cost": 414,
+     "sessions": 22
+    },
+    {
+     "label": {
+      "en": "Tracing and georeferencing old maps",
+      "it": "Ricalco e georeferenziazione delle mappe"
+     },
+     "cost": 224,
+     "sessions": 12
+    },
+    {
+     "label": {
+      "en": "Research directory",
+      "it": "Indice della ricerca"
+     },
+     "cost": 144,
+     "sessions": 11
+    }
+   ],
+   "jobs": [
+    {
+     "label": {
+      "en": "Sources for Venice before 1000",
+      "it": "Fonti per Venezia prima del 1000"
+     },
+     "cost": 86
+    },
+    {
+     "label": {
+      "en": "Open research questions",
+      "it": "Questioni di ricerca aperte"
+     },
+     "cost": 78
+    },
+    {
+     "label": {
+      "en": "The research directory",
+      "it": "L’indice della ricerca"
+     },
+     "cost": 57
+    }
+   ]
+  },
+  "review": {
+   "cost": 2090,
+   "tokens": 5693428044,
+   "sessions": 453,
+   "claudeShare": 88,
+   "parts": [
+    {
+     "label": {
+      "en": "Re-checks after each bake",
+      "it": "Ricontrolli dopo ogni bake"
+     },
+     "cost": 1739,
+     "sessions": 429
+    },
+    {
+     "label": {
+      "en": "Final reviews by district",
+      "it": "Revisioni finali per sestiere"
+     },
+     "cost": 197,
+     "sessions": 8
+    },
+    {
+     "label": {
+      "en": "Audits of 1997 and Today",
+      "it": "Verifiche del 1997 e di oggi"
+     },
+     "cost": 154,
+     "sessions": 16
+    }
+   ],
+   "jobs": [
+    {
+     "label": {
+      "en": "Review of the 1997 and Today boats",
+      "it": "Revisione delle barche del 1997 e di oggi"
+     },
+     "cost": 39
+    },
+    {
+     "label": {
+      "en": "Final review of San Polo, 10 editions",
+      "it": "Revisione finale di San Polo, 10 edizioni"
+     },
+     "cost": 39
+    },
+    {
+     "label": {
+      "en": "Review of the editions before 1500",
+      "it": "Revisione delle edizioni prima del 1500"
+     },
+     "cost": 32
+    }
+   ]
+  },
+  "coord": {
+   "cost": 1008,
+   "tokens": 1702612424,
+   "sessions": 708,
+   "claudeShare": 88,
+   "parts": [
+    {
+     "label": {
+      "en": "Plans and coordinating threads",
+      "it": "Piani e thread di coordinamento"
+     },
+     "cost": 453,
+     "sessions": 321
+    },
+    {
+     "label": {
+      "en": "Watchdogs",
+      "it": "Sorveglianti"
+     },
+     "cost": 290,
+     "sessions": 372
+    },
+    {
+     "label": {
+      "en": "Status checks and recaps",
+      "it": "Verifiche di stato e riepiloghi"
+     },
+     "cost": 265,
+     "sessions": 15
+    }
+   ],
+   "jobs": [
+    {
+     "label": {
+      "en": "Completing the map across all editions",
+      "it": "Completare la mappa in tutte le edizioni"
+     },
+     "cost": 203
+    },
+    {
+     "label": {
+      "en": "Daily recap of all threads",
+      "it": "Riepilogo giornaliero di tutti i thread"
+     },
+     "cost": 102
+    },
+    {
+     "label": {
+      "en": "Finishing open threads for launch",
+      "it": "Chiudere i thread aperti per il lancio"
+     },
+     "cost": 79
+    }
+   ]
+  },
+  "web": {
+   "cost": 784,
+   "tokens": 1800923453,
+   "sessions": 147,
+   "claudeShare": 91,
+   "parts": [
+    {
+     "label": {
+      "en": "Pages, interface and mockups",
+      "it": "Pagine, interfaccia e mockup"
+     },
+     "cost": 645,
+     "sessions": 118
+    },
+    {
+     "label": {
+      "en": "Deploys, CI and tests",
+      "it": "Rilasci, CI e test"
+     },
+     "cost": 111,
+     "sessions": 25
+    },
+    {
+     "label": {
+      "en": "Sign-in and accounts",
+      "it": "Accesso e account"
+     },
+     "cost": 27,
+     "sessions": 4
+    }
+   ],
+   "jobs": [
+    {
+     "label": {
+      "en": "Evidence registry and inspector",
+      "it": "Registro delle prove e ispettore"
+     },
+     "cost": 38
+    },
+    {
+     "label": {
+      "en": "Deploying the latest code",
+      "it": "Rilascio del codice più recente"
+     },
+     "cost": 36
+    },
+    {
+     "label": {
+      "en": "Event citations and card fixes",
+      "it": "Citazioni degli eventi e correzioni delle schede"
+     },
+     "cost": 34
+    }
+   ]
+  }
+ },
+ "days": {
+  "2026-11-22": {
+   "coord": 4,
+   "building": 16,
+   "web": 89,
+   "review": 1,
+   "research": 0
+  },
+  "2026-11-23": {
+   "building": 262,
+   "coord": 53,
+   "review": 25,
+   "research": 159,
+   "web": 17
+  },
+  "2026-11-24": {
+   "building": 217,
+   "coord": 74,
+   "review": 17,
+   "research": 13,
+   "web": 4
+  },
+  "2026-11-25": {
+   "web": 60,
+   "building": 94,
+   "coord": 123,
+   "review": 7,
+   "research": 2
+  },
+  "2026-11-26": {
+   "review": 12,
+   "web": 17,
+   "coord": 72,
+   "building": 106,
+   "research": 1
+  },
+  "2026-11-27": {
+   "research": 79,
+   "building": 262,
+   "review": 23,
+   "web": 84,
+   "coord": 41
+  },
+  "2026-11-28": {
+   "building": 430,
+   "review": 368,
+   "coord": 104,
+   "research": 146,
+   "web": 1
+  },
+  "2026-11-29": {
+   "research": 121,
+   "building": 371,
+   "web": 49,
+   "review": 170,
+   "coord": 59
+  },
+  "2026-11-30": {
+   "review": 127,
+   "coord": 35,
+   "web": 0,
+   "building": 140,
+   "research": 34
+  },
+  "2026-12-03": {
+   "building": 13
+  },
+  "2026-12-05": {
+   "building": 3
+  },
+  "2026-12-07": {
+   "research": 161,
+   "web": 32,
+   "review": 16,
+   "building": 64
+  },
+  "2026-12-08": {
+   "review": 148,
+   "coord": 8,
+   "web": 13,
+   "building": 3
+  },
+  "2026-12-09": {
+   "research": 108,
+   "building": 135,
+   "web": 32,
+   "coord": 0,
+   "review": 16
+  },
+  "2026-12-10": {
+   "building": 197,
+   "review": 182,
+   "research": 718,
+   "web": 77,
+   "coord": 56
+  },
+  "2026-12-11": {
+   "review": 290,
+   "research": 475,
+   "building": 1308,
+   "web": 211,
+   "coord": 96
+  },
+  "2026-12-12": {
+   "review": 288,
+   "building": 452,
+   "coord": 67,
+   "web": 28,
+   "research": 212
+  },
+  "2026-12-13": {
+   "review": 379,
+   "coord": 112,
+   "research": 390,
+   "building": 303,
+   "web": 41
+  },
+  "2026-12-14": {
+   "research": 170,
+   "web": 30,
+   "coord": 105,
+   "building": 244,
+   "review": 21
+  }
+ }
+}

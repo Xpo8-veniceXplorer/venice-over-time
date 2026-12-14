@@ -16,6 +16,8 @@ La lastra edita da Viero nel 1777 colloca un «Bastion» a sud di Poveglia. L’
 
 ## `minor-islands-reg-battery-dates`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-islands.md](answers-2026-12-14-islands.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 Genio civile inventory 602, pp. 625–626, names the lagoon batteries of Poveglia and Fisolo in the 1877 mowing file, b. 908, and Campalto, Tessera, Carbonera and Tresse in the 1873–77 fortifications lease, b. 909. The inventory lists plans for both. This places those names in military use by 1877. The drawings are needed to distinguish Ex Poveglia from the octagon and to fix the six island positions.
 
 L’inventario del Genio civile 602, pp. 625–626, nomina le batterie di laguna di Poveglia e Fisolo nel fascicolo sullo sfalcio del 1877, b. 908, e Campalto, Tessera, Carbonera e Tresse nell’affittanza dei punti fortificatori del 1873–77, b. 909. Entrambi i fascicoli hanno cartografia. I nomi risultano in uso militare entro il 1877. Servono i disegni per distinguere l’Ex Poveglia dall’ottagono e posizionare le sei isole.

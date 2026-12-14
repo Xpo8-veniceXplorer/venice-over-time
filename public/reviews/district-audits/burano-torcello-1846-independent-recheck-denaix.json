@@ -1,0 +1,41 @@
+{
+  "area": "burano-torcello",
+  "edition": "1846",
+  "key": "burano-torcello/1846",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-1846-independent-recheck-denaix.json",
+  "note": {
+    "en": "The 1837 and 1847 accounts corroborate a crowded settlement at island scale. The Denaix group needs corrections where its rows extend into open or cultivated ground, and the reader should say that later development remains unresolved.",
+    "it": "Le descrizioni del 1837 e del 1847 confermano un abitato fitto alla scala dell’isola. Il gruppo Denaix va corretto dove le file si estendono su terreno libero o coltivato, e la scheda deve indicare che lo sviluppo successivo resta da accertare."
+  },
+  "method": {
+    "en": "Re-ran the fit on a temporary copy, checked 12 SHA-256-sorted readings and all ten mixed blocks against sheet 13, and inspected disputed edges. Read the 1837 and 1847 accounts, compared the bilingual notes and decoded slot 2. The in-app camera views were unverified.",
+    "it": "L’adattamento è stato ricalcolato su una copia temporanea, dodici letture ordinate per SHA-256 e tutti e dieci gli isolati misti sono stati confrontati con il foglio 13 e sono stati esaminati i margini dubbi. Sono state lette le descrizioni del 1837 e del 1847, confrontate le note bilingui e decodificata la fascia 2. Le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "59dbab0b4b877d4daeba9d8fbaa03b353a790ffa",
+  "change": "islands-held-fabric, 1f8dbe984..59dbab0b4",
+  "rechecks": "/reviews/district-audits/burano-torcello-1846-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "canal-rows"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "The replacement occupies slot 2 and no canal rows survive. The two accounts support persistence of the core, while sheet 13 calls for removing the whole-block reading at (6750.9,6309.7), (6609.6,6130.3), (7011.8,6007.5) and (6821.0,5959.9).",
+      "source": "Denaix sheet 13, Phaidra o:329315, Paoletti (1837), Venezia e le sue lagune (1847), and decoded Burano city tiles"
+    }
+  ]
+}

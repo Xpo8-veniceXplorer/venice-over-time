@@ -1,0 +1,41 @@
+{
+  "area": "burano-torcello",
+  "edition": "c1886",
+  "key": "burano-torcello/c1886",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-c1886-independent-recheck-denaix.json",
+  "note": {
+    "en": "The c. 1886 edition repeats the 1846 block group and its unsupported rows at several margins. After correcting those rows, the reader should identify the inferred early core and leave the extent of later development open.",
+    "it": "Il 1886 circa riprende il gruppo di isolati del 1846 e le sue file prive di riscontro in più punti lungo i margini. Dopo aver corretto quelle file, la scheda deve indicare il nucleo originario dedotto e lasciare aperta la questione dell’estensione dello sviluppo successivo."
+  },
+  "method": {
+    "en": "Compared 12 SHA-256-sorted blocks, all ten mixed blocks and disputed edges with sheet 13 using the reproduced fit. Checked the bilingual carry-forward notes and decoded slot 4. The in-app camera views were unverified.",
+    "it": "Con l’adattamento riprodotto sono stati confrontati con il foglio 13 dodici isolati ordinati per SHA-256, tutti e dieci gli isolati misti e i margini dubbi. Sono state verificate le note bilingui sulla continuità del nucleo e decodificata la fascia 4. Le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "59dbab0b4b877d4daeba9d8fbaa03b353a790ffa",
+  "change": "islands-held-fabric, 1f8dbe984..59dbab0b4",
+  "rechecks": "/reviews/district-audits/burano-torcello-c1886-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "canal-rows"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "The replacement occupies slot 4 and no canal rows survive. It inherits the unsupported whole-block readings at (6750.9,6309.7), (6609.6,6130.3), (7011.8,6007.5) and (6821.0,5959.9).",
+      "source": "Denaix sheet 13, Phaidra o:329315, research/data/islands/burano-torcello.json, and decoded Burano city tiles"
+    }
+  ]
+}

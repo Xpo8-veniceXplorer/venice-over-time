@@ -12,6 +12,7 @@ export const rows = [
   ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`, `assets/timeline-*.css`', /^assets\/([^/]+\.js|(app|print|timeline)-[^/]+\.css)$/],
   ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/place-forms.json`, `research/place-histories/*.json`, `research/sources.csv`, `research/note/*.html`',
     /^((it\/)?research\/index\.html|research\/(directory|place-forms)\.json|research\/place-histories\/[^/]+\.json|research\/sources\.csv|research\/note\/[^/]+\.html)$/],
+  ['`about/index.html`, `it/about/index.html`, `assets/about-*.css`', /^((it\/)?about\/index\.html|assets\/about-[^/]+\.css)$/],
   ['Libraries inside `assets/*.js`, and `assets/maplibre-gl-*.css`', /^assets\/maplibre-gl-[^/]+\.css$/],
   ['`assets/roboto-*.woff2`', /^assets\/roboto-[^/]+\.woff2$/],
   ['`assets/plus-jakarta-sans-*.woff2`', /^assets\/plus-jakarta-sans-[^/]+\.woff2$/],

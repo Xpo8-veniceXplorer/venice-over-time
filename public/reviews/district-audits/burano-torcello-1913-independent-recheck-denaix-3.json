@@ -1,0 +1,49 @@
+{
+  "area": "burano-torcello",
+  "edition": "1913",
+  "key": "burano-torcello/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix-3.json",
+  "previous": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix-2.json",
+  "rechecks": "/reviews/district-audits/burano-torcello-1913-island-life.json",
+  "reviewedHead": "abf827b0912445d60591fc04069ee7b485137bc1",
+  "change": "islands-held-fabric, 86e1bdad1..abf827b09",
+  "note": {
+    "en": "The height correction passes: the 1913 walls at the canal end of Corte dei Vigneri now have two or three storeys, consistent with the fronts in Trombini’s photograph published in 1904. The visible roof edges and the placement of doors and windows still need to be matched to the photographed fronts and carried forward to 1913 at grade C.",
+    "it": "La correzione delle altezze è confermata: nel 1913 i muri allo sbocco sul canale della corte dei Vigneri hanno ora due o tre piani, coerenti con i fronti nella fotografia di Trombini pubblicata nel 1904. Il profilo visibile dei tetti e la disposizione di porte e finestre devono ancora essere abbinati ai fronti fotografati e riportati al 1913 con grado C."
+  },
+  "method": {
+    "en": "Re-checked only the Corte dei Vigneri block. Decoded the zoom-16 wall tiles at both commits, compared the walls active in slots 2–5, and inspected Trombini’s photograph and the English and Italian edition, evidence and gap notes. The exact correspondence between each photographed front and a baked unit, the persistence of individual details to 1913, and the in-app camera views remain unverified.",
+    "it": "È stato riverificato solo l’isolato della corte dei Vigneri. Sono stati decodificati i tasselli dei muri al livello di zoom 16 nei due commit, confrontati i muri attivi nelle fasce 2–5 ed esaminati la fotografia di Trombini e i testi inglesi e italiani dell’edizione, della scheda delle fonti e della questione aperta. Restano da verificare la corrispondenza esatta tra ciascun fronte fotografato e una singola unità del modello, la permanenza dei singoli dettagli fino al 1913 e le viste nell’app."
+  },
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "island-block-burano-torcello-corte-dei-vigneri"
+      ],
+      "attributes": [
+        "height",
+        "edition scope"
+      ],
+      "finding": "In slot 5 of tile 16/35028/23449, all 21 walls in the new group have heights of 6.2, 9.3 or 12.4 m, graded C. The canal-end walls near the four former 3.1 m units are 6.2 or 9.3 m. The 68 local walls active in each of slots 2–4 retain their geometry, heights, other wall attributes and evidence IDs. Their shared tile records now end at slot 4.",
+      "source": "public/city/tiles/16/35028/23449.pbf at both commits and Trombini’s photograph, Molmenti and Mantovani (1904), p. 111, https://archive.org/download/leisoledellalagu08molmuoft/page/n116.jpg"
+    },
+    {
+      "ids": [
+        "island-block-burano-torcello-corte-dei-vigneri",
+        "islands-burano-1904-corte-dei-vigneri"
+      ],
+      "attributes": [
+        "roof",
+        "appearance",
+        "bilingual reader"
+      ],
+      "finding": "The English and Italian notes agree on the height inference and the open question. The group input gives roof and appearance grade D, and the baked units give both grade C by row-house type. The accuracy standard requires dated depictions to replace the generic frontage where the real front is identifiable. Match the visible eaves and roof edges, ground-floor doors and upper-floor shuttered windows to the canal-end fronts that can be located. The photograph leaves hidden roof geometry unresolved.",
+      "source": "Citywide 3D delivery plan, Accuracy standard. Block groups in islands-bake.md. Tile evidence i403, the 1913 reader, the bilingual gap entry and Trombini’s photograph."
+    }
+  ]
+}

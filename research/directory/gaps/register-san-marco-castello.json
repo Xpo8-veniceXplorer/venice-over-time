@@ -98,18 +98,19 @@
       "research/notes/registers/gaps-east-castello-register-checks.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Casoni’s 1829 scan text labels the Galeazze as riparto 22 at p. 54 and the Isolotto slips as 31 and 32. The Internet Archive scan exposes no foldout. Google Books QZA1zgEACAAJ returned a bibliographic and page preview for the 142-page Antonelli copy, but its direct PDF route returned HTML and the requested last-page check did not yield the folding plan.",
-        "it": "Nel testo di Casoni (1829) le Galeazze sono il riparto 22 a p. 54 e gli scali dell’Isolotto i riparti 31 e 32. L’esemplare Internet Archive non mostra la tavola; Google Libri QZA1zgEACAAJ dà scheda e anteprima del volume di 142 pagine ma non ha restituito il PDF o la tavola richiesta."
+        "en": "A bookseller’s description of a complete 1829 Antonelli copy (Libreria Scriptorium) confirms the plan: “una carta ripiegata con la pianta dell’edificio” between the Fondamente Nove canal and the San Marco canal, with an engraved frontispiece view and five other plates, in XIII + 142 pages. The Google scan on the Internet Archive lacks it. German Wikipedia’s other Casoni scan, at the Berlin State Library, is La peste di Venezia (1830), not the guide. No scan of the plan was found.",
+        "it": "La scheda di un libraio su una copia completa dell’edizione Antonelli del 1829 (Libreria Scriptorium) conferma la pianta: “una carta ripiegata con la pianta dell’edificio” tra il canale delle Fondamenta nuove e il canale di San Marco, con un’antiporta incisa con veduta e altre cinque tavole, in XIII + 142 pagine. La scansione Google sull’Internet Archive ne è priva. L’altra scansione di Casoni citata da Wikipedia in tedesco, alla Staatsbibliothek di Berlino, è La peste di Venezia (1830), non la guida. Non si è trovata una scansione della pianta."
       },
       "next": {
-        "en": "Check the endpapers of a complete Antonelli 1829 copy or the 2011 facsimile for the folded numbered key and read its ownership and use terms.",
-        "it": "Verificare i risguardi di un esemplare Antonelli 1829 completo o del facsimile 2011 per la tavola numerata e le condizioni d’uso."
+        "en": "Ask a library with a complete copy, or use the 2011 Sommacampagna reprint, for a scan of the folding plan with its numbered key and its reuse terms.",
+        "it": "Chiedere a una biblioteca con una copia completa, o usare la ristampa di Sommacampagna del 2011, la scansione della pianta ripiegata con la legenda numerata e le condizioni di riuso."
       },
       "sources": [
         "https://archive.org/details/guidaperlarsena00casogoog",
-        "https://books.google.com/books?id=QZA1zgEACAAJ"
+        "https://books.google.com/books?id=QZA1zgEACAAJ",
+        "https://libreriascriptorium.it/prodotto/guida-per-larsenale-di-venezia/"
       ]
     }
   }

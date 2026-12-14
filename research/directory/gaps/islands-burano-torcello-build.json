@@ -18,18 +18,18 @@
       "research/notes/registers/gaps-minor-islands-and-torcello.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The Torcello campanile’s national record 0500267159 distinguishes its seven levels, square shaft and hipped tiled roof. It lists a 1997 east-corner photograph SBAPVE93573 and a 2014 graphic record 00267159_c. Neither the open catalogue fields nor the blank contract and date fields of the MASE 2 m and 1 m grid cells at the tower supply a measured ground-to-apex height. Burano’s 53 m survey belongs to San Martino.",
-        "it": "La scheda nazionale 0500267159 del campanile di Torcello distingue sette livelli, canna quadrata e copertura a padiglione in coppi. Elenca una fotografia dell’angolo est del 1997, SBAPVE93573, e un documento grafico del 2014, 00267159_c. Né i campi aperti del catalogo né i campi contratto e data, vuoti nelle celle MASE da 2 m e 1 m sulla torre, forniscono una misura dal terreno al colmo. Il rilievo di 53 m di Burano riguarda San Martino."
+        "en": "No measured height was found. Codello and Lionello’s account of the Soprintendenza’s study of 85 Venetian bell towers says that wall replacements and iron ties were put into the Torcello tower in the late 19th and early 20th centuries, after the fall of San Marco’s tower, but gives no dimensions. Searches for a laser or photogrammetric survey of the tower found only scans of the basilica.",
+        "it": "Non si è trovata un’altezza misurata. Il testo di Codello e Lionello sullo studio della Soprintendenza su 85 campanili veneziani dice che nella torre di Torcello furono fatte sostituzioni murarie e inserite catene metalliche fra fine Ottocento e inizio Novecento, dopo la caduta del campanile di San Marco, ma non dà misure. Le ricerche di un rilievo laser o fotogrammetrico della torre hanno trovato solo scansioni della basilica."
       },
       "next": {
-        "en": "Obtain the tower’s dimensioned elevation or vertical section, starting with 00267159_c and the Torcello survey card in Lionello’s study. Under action 28 request paired values for C45481240_0202 or D45491241_0101 with acquisition date and vertical reference.",
-        "it": "Richiedere un prospetto o una sezione verticale quotata del campanile, partendo da 00267159_c e dalla scheda di Torcello nello studio di Lionello. Con l’azione 28 richiedere i valori DSM e DTM della cella C45481240_0202 o D45491241_0101 con data e riferimento altimetrico."
+        "en": "Obtain the tower’s dimensioned elevation from the Soprintendenza’s study (graphic record 00267159_c or Lionello’s survey card), or paired LiDAR values under action 28.",
+        "it": "Ottenere il prospetto quotato della torre dallo studio della Soprintendenza (documento grafico 00267159_c o scheda di rilievo di Lionello), o valori LiDAR accoppiati tramite l’azione 28."
       },
       "sources": [
-        "https://w3id.org/arco/resource/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
-        "https://gn.mase.gov.it/portale/distribuzione-dati-pst"
+        "http://www.artericerca.com/Testi/S.O.S.%20Venezia/La%20vulnerabilit%C3%A0%20del%20campanile%20di%20Torcello%20-%20Renata%20Codello%20-%20Alberto%20Lionello.htm",
+        "https://w3id.org/arco/resource/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706"
       ]
     }
   },
@@ -116,8 +116,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Burano’s ordinary fabric is held from 1846 to 1913, as individual outlines and at block scale. Paoletti (1837, p. 128) and Venezia e le sue lagune (1847, p. 507) call the tongue of land on which it sits crammed with buildings, but give no boundary; when its built land reached today’s extent is not established; and the 1904 photographs of the Rio di Mezzo, the Piazzetta and the Rio dei Cappuccini show canal fronts whose stretches are not fitted to today’s canals, where no canal is now named Rio di Mezzo.",
-      "it": "Il tessuto ordinario di Burano è sospeso dal 1846 al 1913, come sagome singole e alla scala degli isolati. Paoletti (1837, p. 128) e Venezia e le sue lagune (1847, p. 507) dicono la lingua di terra su cui siede gremita di fabbriche, ma non danno un limite; non è accertato quando il costruito raggiunse l’estensione odierna; e le fotografie del 1904 del Rio di Mezzo, della Piazzetta e del Rio dei Cappuccini mostrano fronti sui canali i cui tratti non sono adattati ai canali odierni, nessuno dei quali si chiama oggi Rio di Mezzo."
+      "en": "From 1846 to 1913 Burano’s ordinary houses are the blocks that Denaix’s survey of 1809–1811 draws built, carried forward, because no dated growth after 1810 is recorded. Twenty blocks where Denaix draws houses beside gardens, yards or open shore that reach a street, canal or the shore, or where an edge is unresolved, are held, because the bake fronts whole blocks and their frontages are not read edge by edge. Which of today’s blocks that Denaix draws as gardens, fields or boatyards were built by 1846, c. 1863, c. 1886 or 1913 is not established, and the 1904 photographs of the Rio di Mezzo, the Piazzetta and the Rio dei Cappuccini are not fitted to today’s canals.",
+      "it": "Dal 1846 al 1913 le case di Burano sono gli isolati che il rilievo di Denaix del 1809–1811 disegna costruiti, riportati avanti, perché nessuna crescita datata dopo il 1810 è registrata. Venti isolati in cui Denaix disegna case accanto a orti, cortili o riva aperta che raggiungono una calle, un canale o la riva, o in cui un margine resta incerto, sono tenuti in sospeso, perché il bake occupa i fronti di isolati interi e i loro fronti non sono letti lato per lato. Quali isolati odierni che Denaix disegna come orti, campi o cantieri fossero costruiti entro il 1846, il 1863 circa, il 1886 circa o il 1913 non è accertato, e le fotografie del 1904 del rio di Mezzo, della piazzetta e del rio dei Cappuccini non sono adattate ai canali odierni."
     },
     "settle": {
       "en": "The Austrian sheets of the Burano group once human-only action 30 clears them; an IGM 1:25,000 sheet of the islands of the 1880s, none of which was found online; or a fit of the 1904 photographs to today’s canals and bridges, which would bound the fronts they show in 1913.",
@@ -125,7 +125,21 @@
     },
     "notes": [
       "research/notes/registers/islands-burano-torcello.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Denaix’s sheet 13 bounds Burano’s built land in 1809–1811 at block scale: 85 of today’s 155 blocks built, 20 mixed or unresolved at an edge, 34 gardens, orchards, fields or convent grounds and 15 open boatyards, battery ground, shore or canal-edge slivers. It is used as a presence check until the owner decides on tracing from its CC BY-NC-SA scan.",
+        "it": "Il foglio 13 di Denaix delimita il costruito di Burano nel 1809–1811 alla scala dell’isolato: 85 isolati odierni su 155 costruiti, 20 misti o incerti a un margine, 34 orti, frutteti, campi o terreni conventuali e 15 cantieri scoperti, terreni di batteria, rive o strisce lungo i canali. Serve come verifica di presenza finché il titolare non decide se ricalcare dalla sua scansione CC BY-NC-SA."
+      },
+      "next": {
+        "en": "Read the twenty mixed blocks edge by edge on the sheet and give their built frontages to the group; then the Austrian sheets of the Burano group once human-only action 30 clears them, for the blocks Denaix draws unbuilt.",
+        "it": "Leggere lato per lato sul foglio i venti isolati misti e dare al gruppo i loro fronti costruiti; poi i fogli austriaci del gruppo di Burano quando l’azione umana 30 li avrà autorizzati, per gli isolati che Denaix disegna non costruiti."
+      },
+      "sources": [
+        "https://phaidra.unipd.it/detail/o:329315"
+      ]
+    }
   },
   {
     "id": "islands-burano-torcello-build-burano-c1729",
@@ -134,16 +148,30 @@
     ],
     "status": "source",
     "text": {
-      "en": "Burano’s ordinary fabric is held about 1729. Paoletti (1837) writes that Burano, though not large, always remained very populous, which supports settlement but gives no boundary, and no view or plan of Burano of that date was found. The convents of San Mauro, San Vito and the Cappuccine stood at positions not established.",
-      "it": "Il tessuto ordinario di Burano è sospeso verso il 1729. Paoletti (1837) scrive che Burano, benché non molto estesa, si conservò sempre popolatissima, il che sostiene l’abitato ma non dà un limite, e non si è trovata alcuna veduta o pianta di Burano di quella data. I monasteri di San Mauro, San Vito e delle Cappuccine sorgevano in posizioni non accertate."
+      "en": "From c. 1729 Burano’s ordinary houses are the blocks that Denaix’s survey of 1809–1811 draws built, carried back. The convents of San Mauro, San Vito and the Cappuccine stood about 1729 at positions not established: the survey draws a barracks and a walled convent garden but names no convent.",
+      "it": "Dal 1729 circa le case di Burano sono gli isolati che il rilievo di Denaix del 1809–1811 disegna costruiti, riportati indietro. I conventi di San Mauro, San Vito e delle Cappuccine sorgevano verso il 1729 in posizioni non accertate: il rilievo disegna una caserma e un orto conventuale murato ma non nomina alcun convento."
     },
     "settle": {
-      "en": "A dated plan or view of Burano between 1700 and 1810, or the Napoleonic sheets of census district 2704219 read for their survey dates, built parcels and the convents’ positions.",
-      "it": "Una pianta o veduta datata di Burano fra il 1700 e il 1810, o i fogli napoleonici del comune censuario 2704219 letti per date di rilievo, particelle costruite e posizioni dei monasteri."
+      "en": "The Napoleonic sheets of census district 2704219 read for the convents’ positions, or a dated plan or view of Burano between 1700 and 1806 that names them.",
+      "it": "I fogli napoleonici del comune censuario 2704219 letti per le posizioni dei conventi, o una pianta o veduta datata di Burano fra il 1700 e il 1806 che li nomini."
     },
     "notes": [
       "research/notes/registers/islands-burano-torcello.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Denaix’s sheet 13 (1809–1811) was fitted to Burano over six points (held out, a median 24.5 m and at most 40.7 m) and each of today’s 155 blocks read on it; the 85 it draws built are the c. 1729 block group, and 20 where gardens, yards or shore reach an edge, or an edge is unresolved, are held (scripts/island-burano-denaix.py). The barracks at the island’s north-west and the walled garden east of the Rio Pontinello are not identified with a convent.",
+        "it": "Il foglio 13 di Denaix (1809–1811) è stato adattato a Burano su sei punti (esclusi, in mediana 24,5 m e al massimo 40,7 m) e vi è letto ogni isolato odierno su 155; gli 85 che disegna costruiti sono il gruppo di isolati del 1729 circa, e i 20 in cui orti, cortili o riva raggiungono un margine, o un margine resta incerto, sono tenuti in sospeso (scripts/island-burano-denaix.py). La caserma a nord-ovest dell’isola e l’orto murato a est del rio Pontinello non sono identificati con un convento."
+      },
+      "next": {
+        "en": "Read the Napoleonic sheets of district 2704219 for the convents’ names and positions.",
+        "it": "Leggere i fogli napoleonici del comune censuario 2704219 per i nomi e le posizioni dei conventi."
+      },
+      "sources": [
+        "https://phaidra.unipd.it/detail/o:329315"
+      ]
+    }
   },
   {
     "id": "islands-burano-torcello-build-mazzorbo-row",
@@ -161,7 +189,22 @@
     },
     "notes": [
       "research/notes/registers/islands-burano-torcello.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The holder’s original of the view is online: Tironi’s drawing “View of Mazzorbo”, Metropolitan Museum 1975.1.541, pen and ink with grey wash, 28 × 41.4 cm, in the public domain with a 4,000-pixel image. It shows the row of low houses on the far bank of the canal, running from the spired bell tower on the left to the walled convent with the domed bell tower on the right, with chimneys and a waterside path. The drawing is sharper than the Commons engraving but still unfitted, so the row’s ends are not resolved.",
+        "it": "L’originale del possessore è in rete: il disegno di Tironi «View of Mazzorbo», Metropolitan Museum 1975.1.541, penna e inchiostro con acquerello grigio, 28 × 41,4 cm, di pubblico dominio con un’immagine di 4.000 pixel. Mostra la fila di case basse sulla riva opposta del canale, dal campanile a cuspide a sinistra al convento murato con il campanile a cupola a destra, con camini e una fondamenta sull’acqua. Il disegno è più nitido dell’incisione su Commons ma non è ancora adattato, quindi gli estremi della fila restano incerti."
+      },
+      "next": {
+        "en": "Fit the Met drawing with held-out points on the two bell towers and the canal banks, then read the Napoleonic sheet of Mazzorbo for the houses along the canal.",
+        "it": "Adattare il disegno del Met con punti di verifica sui due campanili e sulle rive del canale, poi leggere il foglio napoleonico di Mazzorbo per le case lungo il canale."
+      },
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/459944",
+        "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Mazzorbo,_incisione_tratta_da_disegno_di_Francesco_Tironi.jpg"
+      ]
+    }
   },
   {
     "id": "islands-burano-torcello-build-unplaced-houses",
