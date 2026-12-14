@@ -4,6 +4,7 @@ import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import medieval from '../research/data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
 import castello from '../research/data/early-castello-c1346.json' with { type: 'json' }
+import sites1050 from '../research/data/early-c1050-sites.json' with { type: 'json' }
 import sites1100 from '../research/data/early-c1100-sites.json' with { type: 'json' }
 import sites1120 from '../research/data/early-c1120-sites.json' with { type: 'json' }
 import sites1160 from '../research/data/early-c1160-sites.json' with { type: 'json' }
@@ -34,7 +35,7 @@ const medievalPacket = {
   sources: { ...medieval.sources, ...santaCroce.sources },
 }
 const castelloPacket = { sources: { ...medieval.sources, ...castello.sources }, features: castello.features }
-const packets = [north, waterWorks, rivoalto, ducal, sites1100, sites1120, sites1160, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
+const packets = [north, waterWorks, rivoalto, ducal, sites1050, sites1100, sites1120, sites1160, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
   sources: arcadeReferences,
   features: [{
     geometry: {
@@ -73,19 +74,24 @@ const c1000SiteEvidence = { ...north.c1000SiteEvidence, ...rivoalto.c1000SiteEvi
 // The records of other editions that c. 1100 and c. 1120 also draw, with their state in each: its note, grades and further
 // sources, and for the ducal castle a plan clipped by the Contarini church (research/data/early-c1100-sites.json and
 // early-c1120-sites.json). c. 1120 builds on c. 1100, and c. 1160 on c. 1120 (early-c1160-sites.json): a record they list
-// takes the evidence of the latest over that of the editions before it.
+// takes the evidence of the latest over that of the editions before it. c. 1050 builds on c. 1000 (early-c1050-sites.json):
+// a record it lists takes its own evidence over the c. 1000 evidence of the record, if any.
 /** @type {Record<string, Record<string, any>>} */
-const carriedEvidence = { c1100: sites1100.c1100SiteEvidence, c1120: sites1120.c1120SiteEvidence, c1160: sites1160.c1160SiteEvidence }
+const carriedEvidence = { c1050: sites1050.c1050SiteEvidence, c1100: sites1100.c1100SiteEvidence, c1120: sites1120.c1120SiteEvidence,
+  c1160: sites1160.c1160SiteEvidence }
 const carriedOn = /** @type {Record<string, string>} */ ({ c1120: 'c1100', c1160: 'c1120' })
-const carriedSources = { c1100: sites1100.sources, c1120: { ...sites1100.sources, ...sites1120.sources },
+/** @type {Record<string, Record<string, any>>} */
+const carriedBase = { c1050: c1000SiteEvidence }
+const carriedSources = { c1050: sites1050.sources, c1100: sites1100.sources, c1120: { ...sites1100.sources, ...sites1120.sources },
   c1160: { ...sites1100.sources, ...sites1120.sources, ...sites1160.sources } }
 const carried = (/** @type {string} */ era, /** @type {string} */ id) => Object.hasOwn(carriedEvidence[era] ?? {}, id)
 /** A record's evidence in an edition that carries it, over its evidence in the editions that one builds on. */
 function carriedRecord(/** @type {string} */ era, /** @type {string} */ id) {
   const own = carriedEvidence[era][id]
   const earlier = carriedOn[era]
-  const base = earlier && carriedEvidence[earlier][id] ? carriedRecord(earlier, id) : undefined
-  return base ? { ...base, ...own, grades: { ...base.grades, ...own.grades }, sourceIds: [...new Set([...base.sourceIds, ...own.sourceIds])] } : own
+  const base = earlier && carriedEvidence[earlier][id] ? carriedRecord(earlier, id) : carriedBase[era]?.[id]
+  return base ? { ...base, ...own, grades: { ...base.grades, ...own.grades },
+    sourceIds: [...new Set([...base.sourceIds ?? [], ...own.sourceIds])] } : own
 }
 
 function propertiesForEra(properties, era) {
@@ -133,10 +139,11 @@ export const torcelloHouses = 'torcello-north-timber-houses'
 // reading the link carries, and its c. 1000 evidence clears the reading.
 function visible(properties, era, reading, arcades) {
   return (properties.eras.includes(era) || carried(era, properties.id)) &&
-    (!properties.reading || era === 'c1000' || properties.reading === reading) &&
+    (!properties.reading || era === 'c1000' || era === 'c1050' || properties.reading === reading) &&
     (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
     (era !== 'c1120' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
     (era !== 'c1160' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
+    (era !== 'c1050' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
     (!properties.alternative || arcades === undefined || arcades.split(',').includes(properties.alternative))
 }
 

@@ -1,0 +1,801 @@
+{
+  "id": "early-settlement-1050",
+  "title": {
+    "en": "Settlement packet, c. 1050",
+    "it": "Pacchetto degli insediamenti, 1050 circa"
+  },
+  "status": "research",
+  "method": "research/notes/early/settlement-1050.md",
+  "extends": "research/data/early-settlement.json",
+  "inherits": "c1000",
+  "note": {
+    "en": "The c. 1050 entries of the settlement packet, from research/data/early-1050.json (houses.settlement), in a file of their own so that the packet, which the earlier outputs hash, stays as it was. scripts/early-settlement.mjs reads them for c. 1050 only: c. 1050 takes every c. 1000 parameter, nucleus entry and water-and-yards entry it does not give itself (inherits), and adds the parameters below, Rialto Nova’s smaller ground, the San Stin hamlet with the Badoer house of 1038 and the Gradenigo canal front of 1051.",
+    "it": "Le voci del 1050 circa del pacchetto degli insediamenti, da research/data/early-1050.json (houses.settlement), in un file a sé perché il pacchetto, di cui gli esiti precedenti registrano l’impronta, resti com’era. scripts/early-settlement.mjs le legge solo per il 1050 circa: il 1050 circa prende ogni parametro, voce di nucleo e voce su acque e cortili del 1000 circa che non dà da sé (inherits), e aggiunge i parametri qui sotto, il terreno più piccolo di Rialto Nova, l’abitato di San Stin con la casa Badoer del 1038 e il fronte sul canale dei Gradenigo del 1051."
+  },
+  "sources": {
+    "early-1050": {
+      "title": "c. 1050 · The merchants of Rialto",
+      "url": "research/notes/early/early-1050.md",
+      "access": "Repository note. The window, the deeds of 1038 and 1051, the households and the Rialto bank of 1051, as research/data/early-1050.json gives them."
+    },
+    "baracchi-1873": {
+      "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto VI (1873), pp. 293 ff.: doc. I, Badoer division, 24 April 1038, pp. 312–317; doc. II, Gradenigo division, July 1051, pp. 317–319",
+      "url": "https://archive.org/details/ArchivioVeneto6",
+      "access": "Read by the c. 1050 research."
+    },
+    "agazzi-2023": {
+      "title": "Michela Agazzi · The Medieval Rialto: The Transformation of an Area in the Developing City (2023)",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf"
+    },
+    "lagoon-c1050": {
+      "title": "Rivoalto archipelago at c. 1050",
+      "url": "research/data/early-lagoon/rivoalto-archipelago-c1050.json"
+    }
+  },
+  "sharedParameters": {},
+  "parameters": {
+    "c1050": {
+      "method": "research/notes/early/settlement-1050.md",
+      "title": {
+        "en": "Settlement at Rivoalto and in the lagoon, c. 1050",
+        "it": "Insediamenti a Rivoalto e in laguna, 1050 circa"
+      },
+      "terrain": "research/data/early-lagoon/geometry-c1050.json",
+      "archipelagoHouseholds": {
+        "value": 1796,
+        "range": [
+          984,
+          2648
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "No count exists for c. 1050. The working value is the sum of the Rialto nuclei: the 1,805 households of c. 1000, less 15 at Rialto Nova for the market ground of 1051, plus 6 at San Stin. The range is the sum of their ranges.",
+          "it": "Non esiste alcun conteggio per il 1050 circa. Il valore di lavoro è la somma dei nuclei di Rialto: i 1.805 nuclei familiari del 1000 circa, meno 15 a Rialto Nova per l’area del mercato del 1051, più 6 a San Stin. L’intervallo è la somma dei loro intervalli."
+        },
+        "sourceIds": [
+          "early-1050",
+          "baracchi-1873"
+        ]
+      },
+      "masonry": {
+        "sharePct": {
+          "value": 3,
+          "range": [
+            2,
+            5
+          ]
+        },
+        "walls": [
+          "reused-roman-brick"
+        ],
+        "footprintM": [
+          8,
+          15
+        ],
+        "storeys": 2,
+        "drawnEavesM": 5.5,
+        "grade": {
+          "direction": "C",
+          "share": "D",
+          "material": "C"
+        },
+        "reason": {
+          "en": "Masonry first appears in deeds in 1038 and again in 1048, so c. 1050 is the first edition with masonry houses. The share takes the c. 1000 packet's range of 2–5%, which the c. 1000 build could not use because no masonry deed predates 1038. All are two-level domus maiores of 8 × 15 m, as at c. 1100; one stands at San Stin. Walls of reused Roman brick and stone only: Dorigo finds the oldest walls rich in Roman bricks, and the atlas's altinella brick starts in 1100.",
+          "it": "La muratura compare negli atti nel 1038 e di nuovo nel 1048, perciò il 1050 circa è la prima edizione con case in muratura. La quota prende l’intervallo del pacchetto del 1000 circa, 2–5%, che la costruzione del 1000 circa non poteva usare perché nessun atto con muratura è anteriore al 1038. Sono tutte domus maiores su due livelli di 8 × 15 m, come al 1100 circa; una sorge a San Stin. Muri solo di laterizi romani di reimpiego e pietra: Dorigo trova le murature più antiche ricche di laterizi romani, e l’altinella dell’atlante inizia nel 1100."
+        },
+        "sourceIds": [
+          "dorigo-1995",
+          "baracchi-1873",
+          "early-1050"
+        ]
+      },
+      "neverBefore1000": {
+        "file": "research/data/early-lagoon/rivoalto-archipelago-c1050.json",
+        "key": "neverAt1050",
+        "zones": [
+          "north-cannaregio",
+          "biria",
+          "west-dorsoduro",
+          "san-gregorio-marsh",
+          "luprio-dorsoduro-marsh",
+          "san-pietro-marsh",
+          "east-castello",
+          "giudecca"
+        ],
+        "grade": {
+          "presence": "C",
+          "outline": "D"
+        },
+        "reason": {
+          "en": "The discs of c. 1000 where no house stands, less the Frari–San Tomà ponds, where the Badoer had house plots by 1038; the lakes there stay water. archipelago_c1000.py writes the eight that hold for c. 1050 (neverAt1050). c. 1100 keeps only five of these zones.",
+          "it": "I dischi del 1000 circa dove non sorge alcuna casa, meno gli stagni dei Frari e di San Tomà, dove i Badoer avevano lotti con case entro il 1038; i laghi lì restano acqua. archipelago_c1000.py scrive gli otto che valgono al 1050 circa (neverAt1050). Il 1100 circa mantiene solo cinque di queste zone."
+        },
+        "sourceIds": [
+          "lagoon-c1050",
+          "baracchi-1873",
+          "castagnetti-1992"
+        ]
+      },
+      "neverZones": [
+        {
+          "id": "priuli-manfrin",
+          "label": {
+            "en": "The Cannaregio canal bank at Palazzo Priuli Manfrin",
+            "it": "La riva del canale di Cannaregio a Palazzo Priuli Manfrin"
+          },
+          "polygon": [
+            [
+              12.325469,
+              45.4439
+            ],
+            [
+              12.3254624,
+              45.4439704
+            ],
+            [
+              12.3254428,
+              45.4440397
+            ],
+            [
+              12.3254105,
+              45.4441065
+            ],
+            [
+              12.325366,
+              45.4441698
+            ],
+            [
+              12.3253101,
+              45.4442285
+            ],
+            [
+              12.3252438,
+              45.4442815
+            ],
+            [
+              12.3251681,
+              45.4443281
+            ],
+            [
+              12.3250845,
+              45.4443673
+            ],
+            [
+              12.3249943,
+              45.4443985
+            ],
+            [
+              12.324899,
+              45.4444212
+            ],
+            [
+              12.3248004,
+              45.444435
+            ],
+            [
+              12.3247,
+              45.4444396
+            ],
+            [
+              12.3245996,
+              45.444435
+            ],
+            [
+              12.324501,
+              45.4444212
+            ],
+            [
+              12.3244057,
+              45.4443985
+            ],
+            [
+              12.3243155,
+              45.4443673
+            ],
+            [
+              12.3242319,
+              45.4443281
+            ],
+            [
+              12.3241562,
+              45.4442815
+            ],
+            [
+              12.3240899,
+              45.4442285
+            ],
+            [
+              12.324034,
+              45.4441698
+            ],
+            [
+              12.3239895,
+              45.4441065
+            ],
+            [
+              12.3239572,
+              45.4440397
+            ],
+            [
+              12.3239376,
+              45.4439704
+            ],
+            [
+              12.323931,
+              45.4439
+            ],
+            [
+              12.3239376,
+              45.4438296
+            ],
+            [
+              12.3239572,
+              45.4437603
+            ],
+            [
+              12.3239895,
+              45.4436935
+            ],
+            [
+              12.324034,
+              45.4436302
+            ],
+            [
+              12.3240899,
+              45.4435715
+            ],
+            [
+              12.3241562,
+              45.4435185
+            ],
+            [
+              12.3242319,
+              45.4434719
+            ],
+            [
+              12.3243155,
+              45.4434327
+            ],
+            [
+              12.3244057,
+              45.4434015
+            ],
+            [
+              12.324501,
+              45.4433788
+            ],
+            [
+              12.3245996,
+              45.443365
+            ],
+            [
+              12.3247,
+              45.4433604
+            ],
+            [
+              12.3248004,
+              45.443365
+            ],
+            [
+              12.324899,
+              45.4433788
+            ],
+            [
+              12.3249943,
+              45.4434015
+            ],
+            [
+              12.3250845,
+              45.4434327
+            ],
+            [
+              12.3251681,
+              45.4434719
+            ],
+            [
+              12.3252438,
+              45.4435185
+            ],
+            [
+              12.3253101,
+              45.4435715
+            ],
+            [
+              12.325366,
+              45.4436302
+            ],
+            [
+              12.3254105,
+              45.4436935
+            ],
+            [
+              12.3254428,
+              45.4437603
+            ],
+            [
+              12.3254624,
+              45.4438296
+            ],
+            [
+              12.325469,
+              45.4439
+            ]
+          ],
+          "grade": {
+            "presence": "A",
+            "outline": "D"
+          },
+          "reason": {
+            "en": "The excavated plot is pens and gardens at c. 1000, not houses: a reed surface of 893–1155 and a stake pen of 892–1152. The c. 1000 terrain draws a small bank there, which holds the gardens and pen of the bank yards and no house.",
+            "it": "Il lotto scavato è fatto di recinti e orti intorno al 1000, non di case: un piano di canne dell’893–1155 e un recinto di pali dell’892–1152. Il terreno del 1000 circa vi disegna una piccola riva, che accoglie gli orti e il recinto dei lotti senza case e nessuna casa."
+          },
+          "sourceIds": [
+            "pre1000-rialto-archaeology",
+            "rossi-2023"
+          ]
+        },
+        {
+          "id": "rialto-forum",
+          "label": {
+            "en": "The forum of 942–959",
+            "it": "Il foro del 942–959"
+          },
+          "polygon": [
+            [
+              12.337438,
+              45.4387952
+            ],
+            [
+              12.337438,
+              45.4392448
+            ],
+            [
+              12.3369254,
+              45.4392448
+            ],
+            [
+              12.3369254,
+              45.4387952
+            ],
+            [
+              12.337438,
+              45.4387952
+            ]
+          ],
+          "grade": {
+            "presence": "B",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "dorigo-1995",
+            "early-1050"
+          ],
+          "reason": {
+            "en": "The forum of 942–959 stays on the San Bartolomeo bank at c. 1050, where the deed of 1112 still places it. Its extent is unknown, so it is a locator, and houses keep off the 40 × 50 m drawn for it at c. 1000, as at c. 1100.",
+            "it": "Il foro del 942–959 resta sulla riva di San Bartolomeo al 1050 circa, dove lo colloca ancora l’atto del 1112. La sua estensione è ignota, perciò è un indicatore, e le case stanno lontane dai 40 × 50 m disegnati per esso al 1000 circa, come al 1100 circa."
+          }
+        }
+      ],
+      "lapsedZones": {
+        "ids": [
+          "frari-san-toma-ponds"
+        ],
+        "reason": {
+          "en": "The zones without houses of c. 1000 hold at c. 1050, except the Frari–San Tomà ponds, where the Badoer had house plots by 1038. Castagnetti: the marsh between Luprio and Dorsoduro still existed in the 11th century. c. 1100 keeps only five of them.",
+          "it": "Le zone senza case del 1000 circa valgono anche al 1050 circa, tranne gli stagni dei Frari e di San Tomà, dove i Badoer avevano lotti con case entro il 1038. Castagnetti: la palude tra Luprio e Dorsoduro esisteva ancora nell’XI secolo. Il 1100 circa ne mantiene solo cinque."
+        },
+        "sourceIds": [
+          "baracchi-1873",
+          "castagnetti-1992"
+        ]
+      },
+      "laterLand": {
+        "file": "research/data/period-city/medieval-edges.json",
+        "kind": "later-land",
+        "reason": {
+          "en": "The packet leaves out every later-land zone of medieval-edges.json, ground that is water or marsh at c. 1200 and c. 1346, so no house, landing or plot of c. 1050 stands in one.",
+          "it": "Il pacchetto esclude ogni zona di terra successiva di medieval-edges.json, terreni che sono acqua o barena intorno al 1200 e al 1346, perciò nessuna casa, approdo o lotto del 1050 circa vi sorge."
+        },
+        "sourceIds": [
+          "early-1050",
+          "medieval-edges"
+        ]
+      },
+      "firmGround": {
+        "grade": "D",
+        "reason": {
+          "en": "The terrain of c. 1050 leaves slivers of marsh and flat, a few centimetres to a metre wide, between land cells, which the test at points a metre apart can miss. Every house and shed of c. 1050 also keeps its footprint off any cell edge with marsh or flat 2 cm to one side, so each stands wholly on firm ground at the working level, as at c. 1160.",
+          "it": "Il terreno del 1050 circa lascia sottili strisce di barena e di velma, larghe da pochi centimetri a un metro, fra le celle di terra, che la verifica in punti distanti un metro può non cogliere. Ogni casa e tettoia del 1050 circa tiene inoltre la sua impronta lontana da ogni bordo di cella con barena o velma a 2 cm da un lato, così che ciascuna sorga interamente su terreno solido al livello medio, come al 1160 circa."
+        }
+      }
+    }
+  },
+  "nuclei": {
+    "rialto-nova": {
+      "c1050": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum, outside the market ground the Gradenigo divided in 1051.",
+          "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande, fuori dall’area del mercato che i Gradenigo divisero nel 1051."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 65,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The 80 households of c. 1000 (on 3.5 ha) less those on the market block of 1051 (0.63 ha), which the deed shows as stalls, solarii, empty ground and a garden: the hamlet keeps its c. 1000 density of 22.9 per ha on about 2.9 ha, 65 households.",
+            "it": "Gli 80 nuclei familiari del 1000 circa (su 3,5 ha) meno quelli sull’isolato del mercato del 1051 (0,63 ha), che l’atto mostra come botteghe, solari, terreno vacuo e un orto: l’abitato mantiene la densità del 1000 circa di 22,9 per ha su circa 2,9 ha, 65 nuclei."
+          },
+          "sourceIds": [
+            "early-1050",
+            "baracchi-1873"
+          ]
+        },
+        "extentHa": {
+          "value": 2.9,
+          "range": [
+            2,
+            5
+          ],
+          "grade": "D"
+        }
+      }
+    }
+  },
+  "newNuclei": [
+    {
+      "id": "san-stin",
+      "name": {
+        "en": "San Stin",
+        "it": "San Stin"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1050": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Stin, on the plots the Badoer divided in 1038, among them their masonry house with a portico and a court with a well, beside their vineyards and the lake of their water mill.",
+            "it": "Case attorno a San Stin, sui lotti che i Badoer divisero nel 1038, tra cui la loro casa in muratura con portico e corte con pozzo, accanto alle vigne e al lago del loro mulino ad acqua."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 6,
+            "range": [
+              4,
+              8
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "New: the ground of its 60 m disc that no older hamlet holds, at 14 per ha (8–20), the density c. 1100 gives the same hamlet: about 6. The deed of 1038 names seven people with houses or land there (the cousins Orso and Truno Badoer, Truno's father, Marino Heliadi, Leo Mauro, Giovanni de Lino, the priest Domenico Mauro), a check graded C.",
+              "it": "Nuovo: il terreno del suo disco di 60 m che nessun abitato più antico occupa, a 14 per ha (8–20), la densità che il 1100 circa dà allo stesso abitato: circa 6. L’atto del 1038 vi nomina sette persone con case o terre (i cugini Orso e Truno Badoer, il padre di Truno, Marino Heliadi, Leo Mauro, Giovanni de Lino, il prete Domenico Mauro), una verifica di grado C."
+            },
+            "sourceIds": [
+              "early-1050",
+              "baracchi-1873"
+            ]
+          },
+          "extentHa": {
+            "value": 0.4,
+            "range": [
+              0.3,
+              1.1
+            ],
+            "grade": "D"
+          },
+          "fixedBuildings": [
+            {
+              "id": "badoer-house-1038",
+              "count": 1,
+              "replacesHousehold": true,
+              "countsTowardShares": true,
+              "kind": "domus-maior",
+              "masonry": true,
+              "upperFloor": true,
+              "storeys": 2,
+              "footprintM": [
+                8,
+                15
+              ],
+              "drawnEavesM": 5.5,
+              "walls": "reused-roman-brick",
+              "roof": "shingle",
+              "grades": {
+                "position": "C",
+                "footprint": "D",
+                "height": "D",
+                "roof": "D",
+                "appearance": "C",
+                "date": "B"
+              },
+              "reason": {
+                "en": "The deed of 24 April 1038 divides a house with masonry walls (muro), an arch, a portico, a vault with a kitchen and a heated room, and an upper floor with a heated room (solario et caminata de sursum). The hamlet’s six households at the edition’s shares would round to no upper-floor and no masonry house, so this house is fixed: one of the six households has it, whatever the shares give.",
+                "it": "L’atto del 24 aprile 1038 divide una casa con muri (muro), un arco, un portico, una volta con cucina e stanza riscaldata, e un piano superiore con una stanza riscaldata (solario et caminata de sursum). I sei nuclei familiari dell’abitato, alle quote dell’edizione, si arrotonderebbero a nessuna casa con piano superiore e nessuna in muratura, perciò questa casa è fissata: uno dei sei nuclei la possiede, qualunque cosa diano le quote."
+              },
+              "sourceIds": [
+                "baracchi-1873",
+                "dorigo-1995"
+              ]
+            }
+          ],
+          "elite": 1,
+          "masonry": 1,
+          "densityMaxPerHa": 20
+        }
+      },
+      "coordinate": [
+        12.32697,
+        45.438
+      ],
+      "coordinateMethod": "Parish core san-stin of medieval-edges.json, from the OpenStreetMap church (ODbL; © OpenStreetMap contributors).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1038,
+        "latest": 1038,
+        "text": {
+          "en": "The division of the Badoer property at San Stin of 24 April 1038, which names the church of San Stefano, its vineyard and the public rio.",
+          "it": "La divisione della proprietà Badoer a San Stin del 24 aprile 1038, che nomina la chiesa di Santo Stefano, la sua vigna e il rio pubblico."
+        }
+      },
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Stin parish core",
+            "it": "il nucleo parrocchiale di San Stin"
+          },
+          "coordinate": [
+            12.32697,
+            45.438
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "gradenigo-canal-front",
+      "name": {
+        "en": "The Gradenigo canal front",
+        "it": "Il fronte sul canale dei Gradenigo"
+      },
+      "kind": "market",
+      "area": "rivoalto",
+      "editions": {
+        "c1050": {
+          "state": "present",
+          "massing": "default-on",
+          "text": {
+            "en": "The Gradenigo canal front of July 1051: ten stalls with a timber upper floor on the bank of the Grand Canal at the north end of the market block, from the mouth of the rio of San Giovanni, beside the stalls of the Aurio heirs and the butchers’ stalls on open ground running to the canal.",
+            "it": "Il fronte sul canale dei Gradenigo del luglio 1051: dieci botteghe con un piano superiore ligneo sulla riva del Canal Grande all’estremità settentrionale dell’isolato del mercato, dalla foce del rio di San Giovanni, accanto alle botteghe degli eredi Aurio e alle beccherie su terreno aperto fino al canale."
+          },
+          "extentHa": {
+            "value": 0.01,
+            "range": [
+              0.01,
+              0.01
+            ],
+            "grade": "C"
+          },
+          "market": {
+            "blockId": "rialto-market-block",
+            "bank": {
+              "stalls": 10,
+              "zone": "rivoalto-channel",
+              "setbackM": 0.5,
+              "clearM": 6,
+              "mouth": {
+                "end": -1,
+                "side": -1
+              }
+            },
+            "note": {
+              "en": "One straight row on the bank of the Grand Canal, “supra canale de rivoalto” as the deed of 1051 has it, its stalls side by side and facing the canal, each front at least half a metre behind the modelled bank, with no house, landing or boat between them and the water. The row starts at the mouth of the rio of San Giovanni Confessore, against which the deed puts Pietro Gradenigo’s three shares, and runs south-east along the bank: Pietro’s 58½ feet (20.3 m) on the canal, then Gradonico’s 19½ feet (position C).",
+              "it": "Una fila diritta sulla riva del Canal Grande, “supra canale de rivoalto” come dice l’atto del 1051, con le botteghe affiancate e rivolte al canale, ciascuna con il fronte almeno mezzo metro dietro la riva del modello, senza case, approdi o barche tra esse e l’acqua. La fila comincia alla foce del rio di San Giovanni Confessore, contro il quale l’atto pone le tre quote di Pietro Gradenigo, e corre verso sud-est lungo la riva: i 58½ piedi (20,3 m) di Pietro sul canale, poi i 19½ piedi di Gradonico (posizione C)."
+            },
+            "stall": {
+              "widthM": 2.6,
+              "depthM": 3.85,
+              "eavesM": 5.2,
+              "storeys": 2,
+              "wall": "timber",
+              "roof": "shingle",
+              "pitchDeg": 40,
+              "grades": {
+                "footprint": "C",
+                "height": "C",
+                "roof": "C",
+                "appearance": "C",
+                "date": "B",
+                "colour": "C"
+              },
+              "reason": {
+                "position": {
+                  "en": "The deed of 1051 puts Pietro Gradenigo’s three shares against the rio of San Giovanni Confessore, one end on the canal, with 58½ feet on the canal. Dorigo has the rio close his first market quadrangle, which the market block follows; Agazzi has it turn north to the Grand Canal, by the later Beccarie; either way it met the canal at the north end of the market ground. The terrain draws no rio, so the row starts on the modelled bank where the block’s north-west side, carried on past its north corner, meets the Grand Canal, the nearest point of the bank to the rio’s mouth in Dorigo’s reading (C).",
+                  "it": "L’atto del 1051 pone le tre quote di Pietro Gradenigo contro il rio di San Giovanni Confessore, con un’estremità sul canale e 58½ piedi sul canale. Per Dorigo il rio chiudeva il suo primo quadrilatero del mercato, che l’isolato segue; per Agazzi piegava a nord verso il Canal Grande, presso le future Beccarie; in entrambi i casi raggiungeva il canale all’estremità settentrionale dell’area del mercato. Il terreno non disegna il rio, perciò la fila comincia sulla riva del modello dove il lato nord-occidentale dell’isolato, prolungato oltre l’angolo settentrionale, incontra il Canal Grande, il punto della riva più vicino alla foce del rio nella lettura di Dorigo (C)."
+                },
+                "footprint": {
+                  "en": "The deed gives 58½ + 19½ = 78 feet on the canal. In the Venetian foot of 0.3477 m that is 27.1 m, the unit in which c. 1100 draws Dorigo's statio of 7–8 by 10–12 feet as 2.6 × 3.85 m, so the front holds about ten stalls; in the Roman foot it is 23.1 m (Agazzi).",
+                  "it": "L’atto dà 58½ + 19½ = 78 piedi sul canale. Nel piede veneto di 0,3477 m sono 27,1 m, l’unità in cui il 1100 circa disegna la statio di 7–8 per 10–12 piedi di Dorigo come 2,6 × 3,85 m, perciò il fronte accoglie circa dieci botteghe; nel piede romano sono 23,1 m (Agazzi)."
+                },
+                "height": {
+                  "en": "A ground storey with eaves at 2.6 m, as the c. 1100 stalls, and one timber upper floor, the deed's solarii (Agazzi: multi-storey buildings), of the same height, by the type.",
+                  "it": "Un piano terra con gronda a 2,6 m, come le bancarelle del 1100 circa, e un piano superiore ligneo, i solarii dell’atto (Agazzi: edifici a più piani), della stessa altezza, per tipo."
+                },
+                "roof": {
+                  "en": "Shingle, from the deeds' coverings of timber buildings, at 40° as on the c. 1100 stalls.",
+                  "it": "Scandole, dalle coperture degli edifici lignei negli atti, a 40° come sulle bancarelle del 1100 circa."
+                },
+                "appearance": {
+                  "en": "Timber stalls and a timber upper floor, the deed’s stationes and solarii, under shingle (C); their tones are those of weathered timber and shingle, inferred from those materials (C).",
+                  "it": "Botteghe e piano superiore di legno, le stationes e i solarii dell’atto, sotto le scandole (C); le loro tinte sono quelle del legno e delle scandole invecchiati, dedotte da quei materiali (C)."
+                },
+                "date": {
+                  "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114, read in Baracchi’s transcription, doc. II, pp. 317–319) records these stalls with upper floors on the canal (date B). A division shares out what already stands, and Dorigo reads the holding as long in the family.",
+                  "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114, letta nella trascrizione di Baracchi, doc. II, pp. 317–319) registra queste botteghe con piani superiori sul canale (data B). Una divisione spartisce ciò che già esiste, e Dorigo legge il possesso come da lungo tempo nella famiglia."
+                }
+              },
+              "sourceIds": [
+                "baracchi-1873",
+                "dorigo-1995",
+                "agazzi-2023",
+                "early-1050"
+              ]
+            }
+          }
+        }
+      },
+      "coordinate": [
+        12.334988,
+        45.438595
+      ],
+      "coordinateMethod": "Centre of the market block rialto-market-block, as research/data/early-c1050-sites.json carries it from c. 1100, where the c. 1050 packet locates the front.",
+      "coordinateSourceId": "early-1050",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1051,
+        "latest": 1051,
+        "text": {
+          "en": "The Gradenigo division of July 1051 (Codice diplomatico veneziano, nr. 114), read in Baracchi’s transcription.",
+          "it": "La divisione Gradenigo del luglio 1051 (Codice diplomatico veneziano, nr. 114), letta nella trascrizione di Baracchi."
+        }
+      },
+      "sourceIds": [
+        "baracchi-1873",
+        "dorigo-1995",
+        "agazzi-2023",
+        "early-1050"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the market block at San Giovanni Elemosinario",
+            "it": "l’isolato del mercato a San Giovanni Elemosinario"
+          },
+          "coordinate": [
+            12.334988,
+            45.438595
+          ],
+          "sourceId": "early-1050"
+        }
+      ]
+    }
+  ],
+  "waterAndYards": {
+    "underWay": {
+      "c1050": [
+        {
+          "value": 25,
+          "range": [
+            15,
+            40
+          ],
+          "area": "rivoalto",
+          "reason": {
+            "en": "Rialto and the basin at c. 1050: as at c. 1000, 15–40 small boats under way, the land-and-water theme’s count; no count for c. 1050 is known.",
+            "it": "Rialto e il bacino intorno al 1050: come intorno al 1000, 15–40 piccole barche in navigazione, il numero del tema su terre e acque; non si conosce un numero per il 1050 circa."
+          }
+        },
+        {
+          "value": 15,
+          "range": [
+            10,
+            25
+          ],
+          "nuclei": [
+            "torcello"
+          ],
+          "reason": {
+            "en": "Torcello at c. 1050: as at c. 1000, 10–25 small boats under way.",
+            "it": "Torcello intorno al 1050: come intorno al 1000, 10–25 piccole barche in navigazione."
+          }
+        }
+      ]
+    },
+    "ships": {
+      "c1050": {
+        "value": 13,
+        "range": [
+          8,
+          20
+        ],
+        "at": {
+          "civitas-strip": 3,
+          "olivolo": 2,
+          "rialto-rise": 2,
+          "grand-canal-bend": 1,
+          "torcello": 5
+        },
+        "reason": {
+          "en": "At c. 1050, as at c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels; no count for c. 1050 is known. No galleys are drawn: none survives to give their form.",
+          "it": "Intorno al 1050, come intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi; non si conosce un numero per il 1050 circa. Nessuna galea è disegnata: non se ne conserva alcuna che ne dia la forma."
+        }
+      }
+    },
+    "bankYards": {
+      "c1050": [
+        {
+          "setting": "priuli-manfrin",
+          "terrainZone": "priuli-manfrin-bank",
+          "plots": [
+            {
+              "use": "pen",
+              "centre": [
+                12.32445,
+                45.4439
+              ],
+              "bearingDeg": 90,
+              "sizeM": [
+                6,
+                8
+              ]
+            },
+            {
+              "use": "garden",
+              "centre": [
+                12.324305,
+                45.444002
+              ],
+              "bearingDeg": 135,
+              "sizeM": [
+                10,
+                12
+              ]
+            },
+            {
+              "use": "garden",
+              "centre": [
+                12.324595,
+                45.443798
+              ],
+              "bearingDeg": 135,
+              "sizeM": [
+                8,
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

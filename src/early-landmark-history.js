@@ -17,7 +17,7 @@ const hocquet = reference('Jean-Claude Hocquet · The salt pans', 'Jean-Claude H
 const terrain = reference('Ammerman et al. 2017 · Northern Rivoalto islands in the atlas terrain', 'Ammerman et al. 2017 · Isole settentrionali di Rivoalto nel terreno dell’atlante', 'https://doi.org/10.15184/aqy.2017.164')
 
 const before900 = ['421', 'c540', 'c700', 'c840']
-const before1100 = [...before900, 'c1000']
+const before1100 = [...before900, 'c1000', 'c1050']
 const before1200 = [...before1100, 'c1100', 'c1120', 'c1160']
 // The atlas terrain classifies the San Stae point in the Northern Rivoalto islands.
 const earlyMarsh = ['421', 'c540']
@@ -53,6 +53,9 @@ const histories = {
     phase(['c1000'], 'present', bi('Shaft without a bell chamber', 'Canna senza cella campanaria'),
       bi('The Procuratoria dates the order for a watchtower to 888, work above the foundations to 939–942 and further work on the shaft to 979–991. Around 1000 the shaft stands without a bell chamber, which dates from 1156–1172. No source gives its height before it was raised in 1148–1156; it stood below 60 m. No height is modelled.',
         'La Procuratoria data all’888 l’ordine di costruire una torre di guardia, al 939–942 l’avvio dei lavori in elevazione e al 979–991 altri lavori alla canna. Intorno al Mille la canna è priva della cella campanaria, che risale al 1156–1172. Nessuna fonte ne indica l’altezza prima del rialzo del 1148–1156; era inferiore a 60 m. L’altezza non è modellata.'), campanile),
+    phase(['c1050'], 'present', bi('The same shaft without a bell chamber', 'La stessa canna senza cella campanaria'),
+      bi('Around 1050 the campanile is still the shaft of 939–991 beside the first San Marco: no source mentions the tower between 991 and 1148, when the Procuratoria records it raised to 60 m, and the bell chamber dates from 1156–1172. Its height and covering are unknown, so only the base 12 m square is drawn.',
+        'Intorno al 1050 il campanile è ancora la canna del 939–991 accanto al primo San Marco: nessuna fonte nomina la torre tra il 991 e il 1148, quando la Procuratoria ne registra il rialzo a 60 m, e la cella campanaria risale al 1156–1172. Altezza e copertura sono ignote, perciò è disegnato solo il basamento di 12 m di lato.'), campanile),
     phase(['c1100'], 'present', bi('The same shaft beside the new church', 'La stessa canna accanto alla nuova chiesa'),
       bi('Around 1100 the campanile is still the shaft of 939–991 beside the Contarini church: the Procuratoria records it raised to 60 m only in 1148–1156, and the bell chamber dates from 1156–1172. No source gives its height before 1148; it stood below 60 m. No height is modelled.',
         'Intorno al 1100 il campanile è ancora la canna del 939–991 accanto alla chiesa contariniana: la Procuratoria ne registra il rialzo a 60 m solo nel 1148–1156, e la cella campanaria risale al 1156–1172. Nessuna fonte ne indica l’altezza prima del 1148; era inferiore a 60 m. L’altezza non è modellata.'), campanile),
@@ -84,6 +87,9 @@ const histories = {
     phase(['c1000'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
       bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at every water level.',
         'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma a ogni livello d’acqua.'), sanStae),
+    phase(['c1050'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at every water level, as around 1000.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma a ogni livello dell’acqua, come intorno al Mille.'), sanStae, terrain),
     phase(['c1100'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
       bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at low and working water and open water at high water.',
         'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma con acqua bassa e di riferimento e acqua aperta con acqua alta.'), sanStae),

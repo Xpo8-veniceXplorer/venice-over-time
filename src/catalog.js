@@ -85,6 +85,42 @@ const earlyCityAnchors = {
       },
     }),
   },
+  c1050: {
+    'ponte-di-rialto': {
+      ...anchor('Rialto bank of 1051', 'Riva di Rialto del 1051', 'locator', {
+        text: {
+          en: 'In July 1051 the Gradenigo brothers divided stalls with upper floors on the Rialto canal beside the church of San Giovanni, with their moorings and drains, the stalls of the Aurio heirs behind them, butchers’ stalls on empty ground running down to the canal, a common calle and a garden. The scene draws ten two-storey stalls on the bank and labels for the rest; no row of public stalls stands yet, since the Aurio gift is of 1097. No bridge crosses the Grand Canal, and the forum of 942–959 lies on the far bank.',
+          it: 'Nel luglio 1051 i fratelli Gradenigo si divisero botteghe sormontate da un piano sul canale di Rialto accanto alla chiesa di San Giovanni, con i loro approdi e scoli, le botteghe degli eredi Aurio dietro di esse, beccherie su terreno vacuo fino al canale, una calle comune e un orto. La scena disegna dieci botteghe a due piani sulla riva ed etichette per il resto; nessuna fila di botteghe pubbliche sorge ancora, perché il dono degli Aurio è del 1097. Nessun ponte attraversa il Canal Grande, e il foro del 942–959 sta sulla riva opposta.',
+        },
+        source: 'Baracchi · The Gradenigo division of July 1051, Archivio Veneto 6 (1873), doc. II, pp. 317–319',
+        sourceIt: 'Baracchi · La divisione Gradenigo del luglio 1051, Archivio Veneto 6 (1873), doc. II, pp. 317–319',
+        url: 'https://archive.org/details/ArchivioVeneto6',
+      }),
+      // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json, carried to c. 1050 in
+      // early-c1050-sites.json) and opens its record.
+      coordinate: [12.334988, 45.438595],
+      coordinateSource: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      recordId: 'rialto-market-block',
+    },
+    'palazzo-ducale': anchor('Ducal castle', 'Castello ducale', 'structure', {
+      text: {
+        en: 'The castle of the doges on the basin, which Pietro I Orseolo repaired after the fire of 976 and where Otto III lodged in 1001, still stands around 1050: no record of 1009–1051 read changes it. Its walls and towers face the brolo, the later Piazzetta. Its plan is drawn on the ground; its height remains unknown.',
+        it: 'Il castello dei dogi sul bacino, che Pietro I Orseolo restaurò dopo l’incendio del 976 e dove Ottone III alloggiò nel 1001, sorge ancora intorno al 1050: nessuna fonte del 1009–1051 letta lo modifica. Mura e torri guardano verso il brolo, la futura Piazzetta. La pianta è disegnata sul terreno; l’altezza resta ignota.',
+      },
+      source: 'Lorenzoni · Medieval monuments',
+      sourceIt: 'Lorenzoni · Monumenti medievali',
+      url: 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
+    }),
+    'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure', {
+      text: {
+        en: 'The first church of San Marco, repaired by Pietro I Orseolo after the fire of 976, still stands beside the castle: the Procuratoria’s chronology records nothing at San Marco between 978 and 1063, when Domenico Contarini began the new church. Its plan is drawn on the ground in Dorigo’s reading, with the atrium; its height and roof remain unknown.',
+        it: 'La prima chiesa di San Marco, restaurata da Pietro I Orseolo dopo l’incendio del 976, sorge ancora accanto al castello: la cronologia della Procuratoria non registra nulla a San Marco tra il 978 e il 1063, quando Domenico Contarini iniziò la nuova chiesa. La pianta è disegnata sul terreno nella lettura di Dorigo, con l’atrio; altezza e copertura restano ignote.',
+      },
+      source: 'Procuratoria di San Marco · Essential chronology',
+      sourceIt: 'Procuratoria di San Marco · Cronologia essenziale',
+      url: 'https://www.basilicasanmarco.it/en/essential-chronology/',
+    }),
+  },
   c1100: {
     'ponte-di-rialto': {
       ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {

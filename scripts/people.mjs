@@ -30,8 +30,8 @@ export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886',
 // The block-group editions stand their people among the medieval blocks, on flat ground.
 export const blockEditions = ['c1200', 'c1346']
 // The lagoon editions stand theirs on the relief, at the working water.
-export const lagoonEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
-export const settlementEditions = ['c700', 'c840', 'c1000', 'c1100', 'c1120', 'c1160']
+export const lagoonEditions = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160']
+export const settlementEditions = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160']
 export const peopleEditions = [...lagoonEditions, ...blockEditions, ...cityEditions]
 const radians = Math.PI / 180
 // A person keeps this far from walls and the water's edge beyond the reach of their body and load, and this far from
@@ -216,6 +216,8 @@ export function groundContext(id, record) {
   const plots = []
   /** @type {(x: number, y: number) => boolean} */
   let water = () => false
+  /** @type {(x: number, y: number) => boolean} */
+  let marsh = () => false
   const walls = new PolygonIndex()
   let segments = []
   if (cityEditions.includes(id)) {
@@ -244,9 +246,13 @@ export function groundContext(id, record) {
   } else {
     // The lagoon at its working water: the last surface painted at a point says whether it is water.
     const surfaces = new PolygonIndex()
+    // The marsh at working water: a carrier who starts on dry ground does not walk onto it.
+    const marshes = new PolygonIndex()
     for (const { properties, geometry } of earlyLandscape(id, 'working').features) {
       for (const polygon of polygonsOf(geometry)) surfaces.add(localRings(polygon), ['channel', 'mudflat'].includes(properties.classification))
+      for (const polygon of polygonsOf(geometry)) marshes.add(localRings(polygon), properties.classification === 'marsh')
     }
+    marsh = (x, y) => marshes.at(x, y) === true
     for (const { properties, geometry } of earlySiteFeatures(id).features) {
       if (['water', 'land', 'marsh'].includes(properties.kind)) {
         for (const polygon of polygonsOf(geometry)) surfaces.add(localRings(polygon), properties.kind === 'water')
@@ -282,7 +288,7 @@ export function groundContext(id, record) {
       return !segments.some(s => x > s.left - pad && x < s.right + pad && y > s.bottom - pad && y < s.top + pad &&
         segmentDistance([x, y], s.a, s.b) < pad)
     },
-    wells, plots,
+    wells, plots, marsh,
   }
 }
 
@@ -293,7 +299,7 @@ export function groundContext(id, record) {
  * @returns {{people: {id: string, activity: string, x: number, y: number, bearing: number, rule: string, anchor: string,
  *   nudgedM: number, reach: number, walkM?: number}[], stats: Record<string, {anchors: number, target: number, placed: number}>}}
  */
-export function placePeople(record, { open, wells, plots }) {
+export function placePeople(record, { open, wells, plots, marsh = () => false }) {
   const year = editionYear(record.edition)
   for (const [id, activity] of Object.entries(record.activities)) {
     if (year < activity.years[0] || year > activity.years[1]) throw new Error(`${record.edition}: ${id} is dated ${activity.years.join('–')}`)
@@ -408,11 +414,13 @@ export function placePeople(record, { open, wells, plots }) {
     // Only nearby routes can intersect, even if both walkers head straight towards each other.
     const neighbours = placed.filter(other => other !== person && Math.hypot(other.x - person.x, other.y - person.y) <=
       2 * maxWalk + person.reach + other.reach + clearanceM + 0.02)
+    // A carrier at a landing who starts on dry ground keeps to it, as at the Torcello quay beside the marsh.
+    const dry = record.rules[person.rule]?.anchors === 'landings' && !marsh(person.x, person.y)
     const length = direction => {
       let distance = 0
       for (let d = 0.25; d <= maxWalk; d += 0.25) {
         const [x, y] = point(person, direction * d)
-        if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach)) break
+        if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y))) break
         if (neighbours.some(other =>
           segmentDistance([x, y], [other.x, other.y], point(other, other.walkM ?? 0)) < person.reach + other.reach + clearanceM + 0.02)) break
         distance = d

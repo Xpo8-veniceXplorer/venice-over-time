@@ -35,7 +35,7 @@ test('the physical palette and bilingual source catalogue are usable without a r
 })
 
 test('every catalogue edition has independently sourced grade-C house defaults', () => {
-  assert.equal(timeline.length, 19)
+  assert.equal(timeline.length, 20)
   assert.deepEqual(Object.keys(data.editions).sort(), [...years.keys()].sort())
 
   for (const { id } of timeline) {

@@ -13,7 +13,7 @@ import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-site
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { alternativeReading, c1120Readings, c1160Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
+import { alternativeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import north from '../research/data/early-north.json' with { type: 'json' }
 import pact from '../research/data/early-pact.json' with { type: 'json' }
@@ -45,6 +45,7 @@ const northernPlaceRecords = {
     c700: torcello.featureId,
     c840: torcello.featureId,
     c1000: torcello.featureId,
+    c1050: 'torcello-cathedral-orseolo',
     c1100: 'torcello-cathedral-orseolo',
     c1120: 'torcello-cathedral-orseolo',
     c1160: 'torcello-cathedral-orseolo',
@@ -263,6 +264,45 @@ function c1160ReadingControls(key, state, locale) {
   </section>`
 }
 
+// c. 1050's switchable reading at Torcello, with the sources of the record it names, and a line saying which reading the
+// scene shows.
+const c1050ReadingText = {
+  cathedral: {
+    heading: { en: 'The raising of the Torcello cathedral', it: 'La sopraelevazione della cattedrale di Torcello' },
+    note: {
+      en: 'Bishop Orso Orseolo began rebuilding the cathedral in 1008 (John the Deacon). Lorenzoni reads the surviving church as that work, raised with two side apses and a finished crypt by Bishop Vitale, who held the see until about the middle of the century, so by default the scene draws the raised church (date C). No source dates the end of the works; in the other reading they run past 1050, and the scene draws only the church’s plan on the ground.',
+      it: 'Il vescovo Orso Orseolo iniziò a ricostruire la cattedrale nel 1008 (Giovanni Diacono). Lorenzoni legge la chiesa conservata come quell’opera, sopraelevata con due absidi laterali e la cripta compiuta dal vescovo Vitale, che resse la sede fino a circa la metà del secolo, perciò per impostazione la scena disegna la chiesa sopraelevata (data C). Nessuna fonte data la fine dei lavori; nell’altra lettura proseguono oltre il 1050, e la scena disegna solo la pianta della chiesa sul terreno.',
+    },
+    shown: { en: 'The raised church (Lorenzoni)', it: 'La chiesa sopraelevata (Lorenzoni)' },
+    other: { en: 'The works run past 1050: the plan only', it: 'I lavori proseguono oltre il 1050: solo la pianta' },
+    record: 'c1050-torcello-cathedral-works', sources: ['lorenzoni-1992', 'john-deacon-1008'],
+  },
+}
+
+/** The switch for c. 1050's reading. @param {'cathedral'} key */
+function c1050ReadingControls(key, state, locale) {
+  const text = c1050ReadingText[key]
+  const { value } = c1050Readings[key]
+  const it = locale === 'it'
+  const { sources } = earlySiteRecord(text.record, 'c1050')
+  const chosen = state[key] === value
+  return `<section class="model-note" aria-labelledby="c1050-${key}-heading">
+    <h3 id="c1050-${key}-heading">${h(text.heading[locale])}</h3>
+    <p>${h(text.note[locale])}</p>
+    <p class="reading-shown">${h(it ? 'La scena mostra: ' : 'The scene shows: ')}${h((chosen ? text.other : text.shown)[locale])}${h(chosen
+      ? (it ? '. Il testo della scheda qui sopra descrive la lettura predefinita.' : '. The card text above describes the default reading.') : '.')}</p>
+    <div class="early-controls">
+      <label>${it ? 'Lettura del 1050 circa' : 'c. 1050 reading'}
+        <select id="c1050-${key}" data-c1050-${key}>
+          ${option('', text.shown[locale], chosen ? value : '')}
+          ${option(value, text.other[locale], chosen ? value : '')}
+        </select>
+      </label>
+    </div>
+    ${text.sources.map(id => storyCitation(sources[id].url, localized(sources[id].title, locale))).join('')}
+  </section>`
+}
+
 function earlyControls(era, state, locale) {
   const t = copy[locale].early
   const level = earlySeaLevels[state.terrainReference ? '1500' : era.id]
@@ -416,7 +456,7 @@ export function earlyEditionNotes(era, locale) {
     ${legendary ? `<h3>${h(t.early.legend)}</h3>` : ''}<p>${h(depiction)}</p>
     ${legendary ? rivoalto421Notes(locale) : ''}
     ${limits ? `<h3>${h(t.early.limits)}</h3><p>${h(limits)}</p>` : ''}
-    ${['c1000', 'c1100', 'c1120'].includes(era.id) ? `<p>${h(ducalNote)}</p>` : ''}
+    ${['c1000', 'c1050', 'c1100', 'c1120'].includes(era.id) ? `<p>${h(ducalNote)}</p>` : ''}
     ${era.id === 'c1346' ? sanSalvadorAppearance(locale) : ''}
     ${roofs ? `<details data-domestic-roof-notes><summary>${locale === 'it' ? 'Coperture degli edifici' : 'Building roofs'}</summary>
       <p>${h(roofs.note[locale])}</p>${sourceList(roofs.sources, locale)}</details>` : ''}
@@ -447,7 +487,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       : era.id === 'c1120' && place?.id === 'basilica-di-san-marco' ? c1120ReadingControls('narthex', state, locale)
         : era.id === 'c1120' && place?.id === 'early-torcello' ? c1120ReadingControls('fosca', state, locale)
           : era.id === 'c1160' && place?.id === 'basilica-di-san-marco' ? c1160ReadingControls('narthex', state, locale) + c1160ReadingControls('batario', state, locale)
-            : era.id === 'c1160' && place?.id === 'early-torcello' ? c1160ReadingControls('torcello', state, locale) : ''
+            : era.id === 'c1160' && place?.id === 'early-torcello' ? c1160ReadingControls('torcello', state, locale)
+              : era.id === 'c1050' && place?.id === 'early-torcello' ? c1050ReadingControls('cathedral', state, locale) : ''
   if (area) return `<section class="story-card"><div class="story-copy">
     <p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${brief(area.gaps.map(note => note[locale]), locale)}

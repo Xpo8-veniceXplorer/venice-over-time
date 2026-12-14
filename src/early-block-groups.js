@@ -12,6 +12,7 @@ const urls = {
   c700: new URL('../research/data/early-settlement-c700.geojson', import.meta.url),
   c840: new URL('../research/data/early-settlement-c840.geojson', import.meta.url),
   c1000: new URL('../research/data/early-settlement-c1000.geojson', import.meta.url),
+  c1050: new URL('../research/data/early-settlement-c1050.geojson', import.meta.url),
   c1100: new URL('../research/data/early-settlement-c1100.geojson', import.meta.url),
   c1120: new URL('../research/data/early-settlement-c1120.geojson', import.meta.url),
   c1160: new URL('../research/data/early-settlement-c1160.geojson', import.meta.url),

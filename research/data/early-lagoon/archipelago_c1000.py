@@ -36,6 +36,11 @@ a disc at San Giorgio, Murano or the Lido adds nothing. The c. 1000 file is not 
 The five additional neighbourhoods attested with houses in the April 1106 fire are a separate inference for c. 1100.
 Their locators lie on tidal flats. Limit their ground to the later town and keep the surveyed and modelled channels open.
 
+c. 1050 (builtGround.c1050 in research/data/early-1050.json) keeps the c. 1000 ground and writes
+rivoalto-archipelago-c1050.json: a disc of 60 m round each of the packet's 19 churches, on the centre of its c. 1100 disc,
+filling only the archipelago's marsh, clear of the eight zones without houses that hold at c. 1050. The c. 1000 file is
+not changed.
+
 c. 1120 (builtGround.c1120 in research/data/early-1120.json) keeps the c. 1100 ground and writes
 rivoalto-archipelago-c1120.json: a disc round each of the 48 churches the packet selects (selectedIds), centred on the
 packet's locator. The 26 discs of c. 1100 add nothing new. The 22 discs new at c. 1120 fill the archipelago's marsh as at
@@ -64,10 +69,12 @@ from archipelago import (
 )
 
 OUTPUT = Path(__file__).with_name("rivoalto-archipelago-c1000.json")
+OUTPUT_C1050 = Path(__file__).with_name("rivoalto-archipelago-c1050.json")
 OUTPUT_C1100 = Path(__file__).with_name("rivoalto-archipelago-c1100.json")
 OUTPUT_C1120 = Path(__file__).with_name("rivoalto-archipelago-c1120.json")
 OUTPUT_C1160 = Path(__file__).with_name("rivoalto-archipelago-c1160.json")
 PACKET = DATA / "early-1000-1100.json"
+PACKET_C1050 = DATA / "early-1050.json"
 PACKET_C1120 = DATA / "early-1120.json"
 PACKET_C1160 = DATA / "early-1160.json"
 EDGES = DATA / "period-city" / "medieval-edges.json"
@@ -296,9 +303,41 @@ def main():
         "millLakes": multipolygon(mill.simplify(SIMPLIFY_M)),
         "saltPans": {group: multipolygon(pans) for group, pans in salt.items()},
     }, separators=(",", ":")) + "\n")
+    main_c1050(made, islands, firm, lakes, canal, gregorio)
     made_c1100 = main_c1100(made, islands, firm, lakes, canal, gregorio, survey, c840["channels"], axis)
     main_c1120(made_c1100, islands, firm, lakes, canal, gregorio, survey, c840["channels"])
     main_c1160(islands, firm, lakes, canal, gregorio, survey, c840["channels"])
+
+
+def main_c1050(made, islands, firm, lakes, canal, gregorio):
+    """c. 1050: the made ground of c. 1000 and a disc of 60 m round each of the 19 churches of builtGround.c1050 in
+    early-1050.json, on the centre of its c. 1100 disc, filled where it meets the archipelago's marsh. The discs keep off
+    the firm ground, the lakes, the canal, the San Gregorio marsh and the eight zones without houses that hold at c. 1050;
+    the Frari–San Tomà ponds lapse, since the Badoer had house plots there by 1038."""
+    packet = json.loads(PACKET_C1050.read_text(encoding="utf-8"))
+    rule = next(part for part in packet["builtGround"]["c1050"]["parts"] if part["id"] == "church-discs")
+    hold = packet["builtGround"]["c1050"]["neverZones"]["hold"]
+    centres = {church: (centre, where) for church, centre, _, where in church_discs()}
+    discs = [(church, centres[church][0], rule["radiusM"], centres[church][1]) for church in rule["churches"]]
+    never = unary_union([point(lonlat).buffer(radius, quad_segs=16) for name, lonlat, radius in NEVER if name in hold])
+    round_churches = unary_union([point(lonlat).buffer(radius, quad_segs=16) for _, lonlat, radius, _ in discs])
+    fill = round_churches.intersection(islands).difference(firm).difference(lakes).difference(canal).difference(gregorio)
+    # Every piece of the fill is kept, however small, as at c. 1100.
+    added = unary_union([part for part in parts(fill.difference(never).difference(made)) if part.area >= 1])
+    OUTPUT_C1050.write_text(json.dumps({
+        "method": {
+            "inputs": ["research/data/early-lagoon/rivoalto-archipelago-c1000.json (the made ground, lakes and canal of c. 1000)",
+                       "research/data/early-1050.json (builtGround.c1050: the 19 church discs of 60 m and the zones without "
+                       "houses that hold)",
+                       "research/data/early-1000-1100.json and research/data/period-city/medieval-edges.json (the centres "
+                       "of the c. 1100 discs, which the c. 1050 discs share)"],
+            "discs": [[church, list(centre), radius, where] for church, centre, radius, where in discs],
+            "hold": hold,
+        },
+        "neverAt1050": [[name, list(lonlat), radius] for name, lonlat, radius in NEVER if name in hold],
+        "churchDiscs": multipolygon(added),
+        "made": multipolygon(unary_union([made, added])),
+    }, separators=(",", ":")) + "\n")
 
 
 def church_discs():

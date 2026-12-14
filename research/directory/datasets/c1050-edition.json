@@ -1,0 +1,137 @@
+[
+  {
+    "path": "research/data/early-lagoon/rivoalto-archipelago-c1050.json",
+    "title": {
+      "en": "Rivoalto archipelago at c. 1050",
+      "it": "Arcipelago di Rivoalto intorno al 1050"
+    },
+    "summary": {
+      "en": "What archipelago_c1000.py adds to the c. 1000 islands for c. 1050: a disc of 60 m round each of the 19 churches research/data/early-1050.json lists, on the centre of its c. 1100 disc, filling only the archipelago’s marsh with made ground, clear of the firm ground, the lakes, the canal, the San Gregorio marsh and the eight zones without houses that hold at c. 1050. It lists the discs, where each centre comes from, the zones without houses (neverAt1050), the fill they add and the made ground of c. 1050. It inherits ODbL because the parish cores derive from OpenStreetMap.",
+      "it": "Ciò che archipelago_c1000.py aggiunge alle isole del 1000 circa per il 1050 circa: un disco di 60 m attorno a ciascuna delle 19 chiese elencate da research/data/early-1050.json, sul centro del suo disco del 1100 circa, che colma solo le barene dell’arcipelago con terreno di riporto, fuori dal suolo stabile, dai laghi, dal canale, dalla palude di San Gregorio e dalle otto zone senza case che valgono al 1050 circa. Elenca i dischi, l’origine di ciascun centro, le zone senza case (neverAt1050), l’interramento che aggiungono e i terreni di riporto del 1050 circa. È sotto ODbL perché i nuclei parrocchiali derivano da OpenStreetMap."
+    },
+    "editions": [
+      "c1050"
+    ],
+    "areas": [
+      "rivoalto"
+    ],
+    "places": [
+      "basilica-dei-frari",
+      "ponte-di-rialto"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/early-lagoon/geometry-c1050.json",
+    "title": {
+      "en": "Lagoon terrain at c. 1050",
+      "it": "Terreno lagunare intorno al 1050"
+    },
+    "summary": {
+      "en": "The terrain cells of c. 1050 that build.py writes: the c. 1000 landforms at the water of the year 1050 (low −0.93, working −0.68, high −0.44 m), with the made ground of rivoalto-archipelago-c1050.json, the Luprio salt pans kept and no San Nicolò shore or Brenta mouth. A file of its own, so geometry.json stays as it was.",
+      "it": "Le celle di terreno del 1050 circa scritte da build.py: le forme del terreno del 1000 circa all’acqua dell’anno 1050 (bassa −0,93, di riferimento −0,68, alta −0,44 m), con i terreni di riporto di rivoalto-archipelago-c1050.json, le saline di Luprio mantenute e senza la riva di San Nicolò né la foce del Brenta. Un file a sé, perché geometry.json resti com’era."
+    },
+    "editions": [
+      "c1050"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/early-settlement-1050.json",
+    "title": {
+      "en": "Settlement packet, c. 1050",
+      "it": "Pacchetto degli insediamenti, 1050 circa"
+    },
+    "summary": {
+      "en": "The c. 1050 entries of the settlement packet, from houses.settlement in research/data/early-1050.json: c. 1050 inherits every c. 1000 parameter and nucleus entry, and adds a masonry share of 3% in reused Roman brick, the eight zones without houses that hold, the lapse of the Frari–San Tomà ponds, the later land, Rialto Nova’s 65 households on 2.9 ha, the San Stin hamlet with the Badoer house of 1038 and the Gradenigo canal front of July 1051.",
+      "it": "Le voci del 1050 circa del pacchetto degli insediamenti, da houses.settlement in research/data/early-1050.json: il 1050 circa eredita ogni parametro e voce di nucleo del 1000 circa, e aggiunge una quota del 3% di case in muratura di laterizi romani di reimpiego, le otto zone senza case che valgono, la decadenza degli stagni dei Frari e di San Tomà, la terra successiva, i 65 nuclei familiari di Rialto Nova su 2,9 ha, l’abitato di San Stin con la casa Badoer del 1038 e il fronte sul canale dei Gradenigo del luglio 1051."
+    },
+    "editions": [
+      "c1050"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "ponte-di-rialto",
+      "basilica-dei-frari"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-settlement-c1050.geojson",
+    "title": {
+      "en": "Conjectural settlement, c. 1050",
+      "it": "Insediamento congetturale, 1050 circa"
+    },
+    "summary": {
+      "en": "The houses, sheds, landings, boats, ships, fish fences, gardens and pens of c. 1050 that scripts/early-settlement.mjs places, with the block groups, their households and their profiles: 1,796 households in the Rialto archipelago, 7.5% of houses with an upper floor and 3% masonry domus maiores, the Badoer house at San Stin and the ten two-storey stalls of the Gradenigo canal front of 1051.",
+      "it": "Le case, le tettoie, gli approdi, le barche, le navi, le peschiere, gli orti e i recinti del 1050 circa collocati da scripts/early-settlement.mjs, con i gruppi di isolati, i loro nuclei familiari e i loro profili: 1.796 nuclei familiari nell’arcipelago di Rialto, il 7,5% delle case con un piano superiore e il 3% domus maiores in muratura, la casa Badoer a San Stin e le dieci botteghe a due piani del fronte sul canale dei Gradenigo del 1051."
+    },
+    "editions": [
+      "c1050"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-torcello",
+      "early-murano",
+      "early-ammiana",
+      "ponte-di-rialto"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-c1050-sites.json",
+    "title": {
+      "en": "Sites of the c. 1050 edition",
+      "it": "Siti dell’edizione del 1050 circa"
+    },
+    "summary": {
+      "en": "The site records c. 1050 adds, the locators of the Aurio stalls, the butchers’ stalls and Pietro Gradenigo’s garden on the Rialto bank of 1051 and the Torcello cathedral under works of the alternative reading, and the c. 1050 state of each record of c. 1000 or c. 1100 the edition draws: the ducal centre as at c. 1000, the raised Orseolo cathedral, San Stin and San Giovanni Elemosinario, the market ground and the forum as a locator.",
+      "it": "Le schede dei siti che il 1050 circa aggiunge, gli indicatori delle botteghe degli Aurio, delle beccherie e dell’orto di Pietro Gradenigo sulla riva di Rialto del 1051 e la cattedrale di Torcello in cantiere della lettura alternativa, e lo stato intorno al 1050 di ogni scheda del 1000 o del 1100 circa che l’edizione disegna: il centro ducale come intorno al 1000, la cattedrale orseoliana sopraelevata, San Stin e San Giovanni Elemosinario, l’area del mercato e il foro come indicatore."
+    },
+    "editions": [
+      "c1050"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "basilica-di-san-marco",
+      "palazzo-ducale",
+      "campanile-di-san-marco",
+      "early-torcello",
+      "early-murano",
+      "ponte-di-rialto"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/people/c1050.json",
+    "title": {
+      "en": "People at work, c. 1050",
+      "it": "Persone al lavoro, 1050 circa"
+    },
+    "summary": {
+      "en": "The people at work of c. 1050, as at c. 1000: gardeners and herders at the gardens and pens of the conjectural settlement, with the activities, figures and rules of the c. 1000 record. scripts/people.mjs bakes them to public/city/people/c1050.json.",
+      "it": "Le persone al lavoro del 1050 circa, come intorno al 1000: ortolani e pastori presso gli orti e i recinti dell’insediamento congetturale, con le attività, le figure e le regole della scheda del 1000 circa. scripts/people.mjs le converte in public/city/people/c1050.json."
+    },
+    "editions": [
+      "c1050"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  }
+]
