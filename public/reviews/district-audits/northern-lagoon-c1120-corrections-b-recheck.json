@@ -1,0 +1,169 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1120",
+  "key": "northern-lagoon/c1120",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of corrections B (Claude Opus)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/northern-lagoon-c1120-corrections-b-recheck.json",
+  "reviewedHead": "a3669089f",
+  "note": {
+    "en": "Round 3 at a3669089f: corrections B passes at c. 1120. The round-2 failure is fixed: settlement-1120.md now names only San Cipriano as a new site at Murano that the houses keep off, says the campanile, Santa Fosca and San Salvatore have stood since c. 1100, and counts 88 of Murano’s 210 buildings with their c. 1100 footprint, which the settlement files give. early-1120.md and early-1120.json now say c. 1100 draws the Gradenigo canal front since commit 2c4035a21, and the Torcello campanile, Santa Fosca and San Salvatore since corrections B; c. 1100 draws all of them. No “continuity PR” text or stale disc count remains. The drawing, sites in both readings, settlement and people are unchanged from round 2, and the cathedral ground keeps its cited C grades at +0.24 m ZMPS.",
+    "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1120 circa. L’errore del secondo turno è corretto: settlement-1120.md indica ora solo San Cipriano come nuovo sito di Murano che le case evitano, dice che il campanile, Santa Fosca e San Salvatore esistono dal 1100 circa, e conta 88 dei 210 edifici di Murano con l’impronta del 1100 circa, come danno i file dell’insediamento. early-1120.md ed early-1120.json dicono ora che il 1100 circa disegna il fronte sul canale dei Gradenigo dal commit 2c4035a21, e il campanile e Santa Fosca di Torcello e San Salvatore dalle correzioni B; il 1100 circa li disegna tutti. Non resta alcun testo su una “PR di continuità” né conteggi di dischi superati. Rappresentazione, siti nelle due letture, insediamento e persone sono invariati rispetto al secondo turno, e il suolo della cattedrale mantiene i gradi C citati a +0,24 m ZMPS."
+  },
+  "method": {
+    "en": "Re-checked only the features and text corrections B changes at c. 1120. Compared base 2715c743a with head 4836708f9. Evaluated earlySiteFeatures and earlySiteRecord on both commits, in the default reading and with fosca=later. Compared rivoalto-archipelago-c1120.json, early-settlement-c1120.geojson and public/city/people/c1120.json by key. Built the head to a temporary folder and ran a Vite preview on port 5537. Captured headless Chromium views of Torcello and San Salvatore at working water and read the reader text. Searched the head and the built research pages for text that still says c. 1100 leaves these sites out.",
+    "it": "Riverifica dei soli elementi e testi che le correzioni B modificano al 1120 circa. Confronto tra la base 2715c743a e il commit 4836708f9. Sono state valutate earlySiteFeatures ed earlySiteRecord in entrambi i commit, nella lettura predefinita e con fosca=later. rivoalto-archipelago-c1120.json, early-settlement-c1120.geojson e public/city/people/c1120.json sono stati confrontati chiave per chiave. Il commit è stato compilato in una cartella temporanea e servito con l’anteprima di Vite sulla porta 5537. Sono state acquisite in Chromium senza interfaccia viste di Torcello e di San Salvatore con l’acqua di riferimento, ed è stato letto il testo della scheda. Nel commit e nelle pagine di ricerca compilate sono stati cercati i testi che dicono ancora che il 1100 circa esclude questi siti."
+  },
+  "features": [
+    {
+      "id": "torcello-campanile",
+      "sourceFiles": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-1120.json"
+      ],
+      "graded": "The grades are unchanged, all C. The note replaces \"c. 1100 leaves it out; the same dating places it before 1100\" with \"It has been drawn since c. 1100, on the same dating\" in English and Italian. Because c. 1120 carries the c. 1100 record (carriedRecord), the sourceIds could have merged, but they are identical to base.",
+      "rendered": "The geometry, height and finish are identical to base. The tower is drawn whole on the ground at working water.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-santa-fosca",
+      "sourceFiles": [
+        "research/data/early-c1120-sites.json",
+        "research/data/early-1120.json"
+      ],
+      "graded": "The grades are unchanged, all C. The note now says it has been drawn since c. 1100, on the same dating, in both languages. The fosca=later reading still leaves it out, and the contested-reading text now says the alternative is switchable at c. 1120.",
+      "rendered": "Identical to base in both readings.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-cathedral-orseolo",
+      "sourceFiles": [
+        "research/data/early-c1120-sites.json"
+      ],
+      "graded": "The note says \"The campanile and Santa Fosca stand beside it, as at c. 1100\" (\"come intorno al 1100\"), which is now true. Grades are unchanged.",
+      "rendered": "Unchanged.",
+      "decision": "holds"
+    },
+    {
+      "id": "murano-san-salvatore",
+      "sourceFiles": [
+        "research/data/early-1120.json",
+        "research/data/early-lagoon/archipelago_c1000.py",
+        "research/data/early-lagoon/rivoalto-archipelago-c1120.json",
+        "research/notes/early/early-1120.md",
+        "research/notes/early/settlement-1120.md",
+        "research/data/early-lagoon/README.md"
+      ],
+      "graded": "The disc moves from newAtC1120 to carriedToC1100. The builtGround note and the new-discs terrain note now say 21 new discs join the 27 of c. 1100, for 48. archipelago_c1000.py still unions the carried disc into the c. 1120 fill, so the ground is unchanged. In rivoalto-archipelago-c1120.json only method.discs[47][4] differs (true becomes false). The settlement and people outputs are byte-identical. The early-1120.json hash in early-settlement-c1120.geojson changes because the packet text changed. Four texts are still stale: the early-1120.md parish table (line 122), the early-1120.json parish evidence (line 2587), README.md line 76 and settlement-1120.md line 107. Round 3: all stale texts are fixed.",
+      "rendered": "The church, the hamlet of 3 households on 0.21 ha and the terrain are identical to base. The Murano observation is unchanged.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-cathedral-ground",
+      "sourceFiles": [
+        "src/early-landscape.js",
+        "src/early-landscape-sources.js",
+        "research/data/early-lagoon/sources.json",
+        "research/notes/early/settlement-1120.md"
+      ],
+      "graded": "New in round 2. Position, footprint, height, appearance and date are C, roof N, with no D. The note follows the evidence c. 1050 cites: the Orseolo cathedral begun in 1008 (John the Deacon), raised as Lorenzoni reads it, with the campanile (the regional record, 11th century) and Santa Fosca beside it “in the default reading”; two fifth-century walls under the portico (Housley, Ammerman and McClennen) and late Roman finds beside it (Calaon et al.) for position and appearance; the outline of the complex with the first baptistery’s remains (Calaon) and the Santa Fosca of 1011 (Corner) for the footprint; and the rule that floors stood at least 1 m above mean sea, with the modelled level +0.24 m ZMPS stated as a schematic setting, for the height. 0.24 − (−0.65) = 0.89 m above c. 1120’s working water, as the note says. The Italian note matches, with the level written +0,24 m. The qualifier keeps the note true under fosca=later.",
+      "rendered": "Geometry, surface (0.24 m) and land/water classes are identical to round 1 at low, working and high water; the cell is dry land at all three. Opened in the built page in English and Italian: the card shows the note, the six grades (roof “Not applicable” / “Non applicabile”) and 9 sources, each resolving.",
+      "decision": "holds"
+    }
+  ],
+  "failures": [
+    {
+      "feature": "murano-san-salvatore (edition source note)",
+      "attribute": "date and presence text",
+      "finding": "research/notes/early/early-1120.md, line 122, in the parish table (Church | c. 1100 | c. 1120 | Evidence), still gives \"—\" in the c. 1100 column and ends \"c. 1100 lacks it although it stood before 1068\". The built research page early--early-1120.html publishes it. c. 1100 now draws the church at yes-c.",
+      "fix": "Set the c. 1100 cell to \"Yes (C)\". Replace the last sentence with \"Drawn at c. 1100 too since corrections B.\"",
+      "status": "resolved",
+      "resolution": "Round 2: the c. 1100 cell reads “Yes (C)” and the evidence ends “Drawn at c. 1100 too since corrections B”."
+    },
+    {
+      "feature": "murano-san-salvatore (packet row)",
+      "attribute": "evidence text",
+      "finding": "In research/data/early-1120.json, line 2587, the parishes row now has \"c1100\": \"yes-c\", but its evidence still ends \"c. 1100 lacks it although it stood before 1068\", which contradicts the row.",
+      "fix": "Replace the sentence with \"c. 1100 draws it too since corrections B.\"",
+      "status": "resolved",
+      "resolution": "Round 2: the evidence now ends “Drawn at c. 1100 too since corrections B.”, agreeing with \"c1100\": \"yes-c\"."
+    },
+    {
+      "feature": "church discs (terrain method text)",
+      "attribute": "disc counts",
+      "finding": "research/data/early-lagoon/README.md, line 76, published as a research page, still says \"The 26 discs of c. 1100 add nothing new; the 22 new discs fill…\". research/notes/early/settlement-1120.md, line 107, still says \"the 26 discs of c. 1100 are unchanged\", although line 19 of the same note now says 27.",
+      "fix": "Make the c. 1120 counts 27 and 21. Add, as line 19 of settlement-1120.md does, that San Salvatore’s disc is carried from c. 1100 and fills nothing.",
+      "status": "resolved",
+      "resolution": "Round 2: README.md line 76 says the 27 discs of c. 1100 add nothing new, San Salvatore’s among them, and that the 21 new discs fill the marsh; settlement-1120.md line 107 says the 27 discs are unchanged, San Salvatore’s carried from c. 1100 and filling nothing."
+    },
+    {
+      "feature": "northern nuclei (method text)",
+      "attribute": "presence and count text",
+      "finding": "Round 2: research/notes/early/settlement-1120.md, line 114 (“The northern nuclei move”), says that “at Torcello the campanile and Santa Fosca, and at Murano the churches of San Cipriano and San Salvatore, are also new sites the houses keep off”. Since corrections B, c. 1100 draws the campanile, Santa Fosca and San Salvatore; of these four, only San Cipriano is new at c. 1120. The same line says 87 of Murano’s 210 c. 1120 buildings have their c. 1100 footprint; comparing the two settlement files gives 88 now. Torcello (110 of 318) and Ammiana (13 of 23) still match. The built research page publishes it.",
+      "fix": "Say that at Murano the church of San Cipriano is a new site the houses keep off, and drop the campanile, Santa Fosca and San Salvatore from that clause. Change 87 to 88.",
+      "status": "resolved",
+      "resolution": "Round 3: the line names only San Cipriano as new at Murano, says the campanile, Santa Fosca and San Salvatore have stood since c. 1100 by corrections B, and counts 88 of Murano’s 210."
+    }
+  ],
+  "observations": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "attribute": "note under fosca=later",
+      "finding": "This text predates corrections B. In the fosca=later reading, the cathedral note still says that Santa Fosca stands beside it.",
+      "blocking": false,
+      "status": "resolved",
+      "resolution": "Round 2: the cathedral note now begins the sentence “In the default reading the campanile and Santa Fosca stand beside it” (“Nella lettura predefinita accanto sorgono…”), which is true under fosca=later too."
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Site features at base 2715c743a and head 4836708f9, default reading and fosca=later: 60 and 59 features, none added or removed. Geometry, heights, grades and sourceIds are identical. Only the notes of torcello-campanile, torcello-santa-fosca and torcello-cathedral-orseolo differ.",
+    "Key-by-key comparison of rivoalto-archipelago-c1120.json: the only difference is method.discs[47][4], true becoming false for murano-san-salvatore. public/city/people/c1120.json is untouched. early-settlement-c1120.geojson keeps 9,525 features, 1,050 of them northern, byte-identical except the input hash.",
+    "Headless Chromium against a Vite preview of a temporary build on port 5537. Torcello and San Salvatore were captured at working water, and the drawing matched base and the c. 1100 head views. No page or console errors were logged.",
+    "Searched the head and the built research pages for text saying c. 1100 lacks these sites or giving the old counts. The four stale lines above were found.",
+    "Focused suites: early-corrections-b, the c. 1100, c. 1120 and c. 1160 edition, settlement and terrain suites, northern-lagoon-rows and static-reader. 102 passed, 0 failed.",
+    "Round 2: compared head f0671d250 with round 1 (4836708f9) and base (2715c743a). earlyLandscape at c. 1000, c. 1050, c. 1100, c. 1120, c. 1160, c. 1200 and c. 840, at low, working and high water: no geometry, surface or class differs from round 1; only the note, grades and sources of the Torcello cathedral ground change, at c. 1000, c. 1100, c. 1120 and c. 1160 only. c. 1050 is unchanged.",
+    "Round 2: every source id on the cathedral ground (north1983, torcello-excavations, torcello-occupation, housleyFloors, torcelloRenewal1008, lorenzoniTorcello from c. 1100, torcelloBaptistery, cornerSantaFosca1011, torcelloCampanileRecord from c. 1100) resolves in earlyLandscapeSources. The map style colours terrain by grade only in grade review, so the ordinary drawing does not depend on the new grades.",
+    "Round 2: headless Chromium against a Vite preview of a temporary build of f0671d250 on port 5541, now stopped. The cathedral-ground card was opened at c. 1000, c. 1100, c. 1120 and c. 1160, in English at low, working and high water and in Italian at working water. No page or console errors were logged.",
+    "Round 2: npm test 1,708 tests, 1,699 passed, 0 failed (the rest skipped); npm run lint and npm run typecheck clean. Focused suites (c. 1000–c. 1160 edition, settlement and terrain, early-landscape, northern-lagoon-rows, research-directory, static-reader): 159 passed, 0 failed.",
+    "Round 2: earlySiteFeatures at c. 1120 in the default reading and with fosca=later: 60 and 59 features, as in round 1. The only northern change since round 1 is the cathedral note; geometry, heights, grades and sourceIds are identical. early-settlement-c1120.geojson differs from origin/main only in the rivoalto-archipelago-c1120.json input hash; public/city/people/c1120.json is identical to origin/main. No c. 1120 house, landing or plot overlaps a Torcello site or San Salvatore.",
+    "Round 2: searched the head for stale counts and dates (26 or 22 discs, “c. 1100 lacks”, “reading of c. 1100”, San Salvatore from c. 1120) and compared the c. 1100 and c. 1120 roof units of Torcello, Murano and Ammiana by footprint. Only settlement-1120.md line 114 is stale for c. 1120.",
+    "Round 3: compared head a3669089f with round 2 (f0671d250). earlyLandscape at every edition and water level: only the Torcello cathedral ground changes, its note and sources at c. 1000 (adding Venturi) and its grades, note and sources at c. 840; no geometry, surface or class changes. No site, settlement or people output changes. npm run lint and npm run typecheck clean; npm test 1,708 tests, 1,698 passed, 1 failed (the c. 840 polygon-audit test against the previous archaeology record, which passes with the registry pointed at the new c. 840 archaeology record), 9 skipped.",
+    "Round 3: settlement-1120.md line 114, early-1120.md lines 60, 163 and 245, and early-1120.json landmarks[7].note and houses.parameters.c1120.marketCanalFront.atC1120 read as stated, in both languages where bilingual. Commit 2c4035a21 is an ancestor of the head, and early-settlement-c1100.geojson draws the 10 Gradenigo roof units. Searched research/ and src/ for “continuity PR”, “PR di continuità”, “22 new discs”, “26 discs” and “26 churches”: none remain."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of corrections B (Claude Opus)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Round 3 at a3669089f: corrections B passes at c. 1120. The round-2 failure is fixed: settlement-1120.md now names only San Cipriano as a new site at Murano that the houses keep off, says the campanile, Santa Fosca and San Salvatore have stood since c. 1100, and counts 88 of Murano’s 210 buildings with their c. 1100 footprint, which the settlement files give. early-1120.md and early-1120.json now say c. 1100 draws the Gradenigo canal front since commit 2c4035a21, and the Torcello campanile, Santa Fosca and San Salvatore since corrections B; c. 1100 draws all of them. No “continuity PR” text or stale disc count remains. The drawing, sites in both readings, settlement and people are unchanged from round 2, and the cathedral ground keeps its cited C grades at +0.24 m ZMPS.",
+      "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1120 circa. L’errore del secondo turno è corretto: settlement-1120.md indica ora solo San Cipriano come nuovo sito di Murano che le case evitano, dice che il campanile, Santa Fosca e San Salvatore esistono dal 1100 circa, e conta 88 dei 210 edifici di Murano con l’impronta del 1100 circa, come danno i file dell’insediamento. early-1120.md ed early-1120.json dicono ora che il 1100 circa disegna il fronte sul canale dei Gradenigo dal commit 2c4035a21, e il campanile e Santa Fosca di Torcello e San Salvatore dalle correzioni B; il 1100 circa li disegna tutti. Non resta alcun testo su una “PR di continuità” né conteggi di dischi superati. Rappresentazione, siti nelle due letture, insediamento e persone sono invariati rispetto al secondo turno, e il suolo della cattedrale mantiene i gradi C citati a +0,24 m ZMPS."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1120-corrections-b-recheck.json"
+  },
+  "round2": {
+    "reviewedHead": "f0671d250",
+    "comparedWith": "4836708f9",
+    "note": {
+      "en": "Round 2 at f0671d250: the three round-1 failures are fixed. early-1120.md and early-1120.json give San Salvatore yes (C) at c. 1100, drawn since corrections B. The lagoon README and settlement-1120.md count 27 discs of c. 1100 and 21 new, and the directory summary says Torcello keeps the campanile and Santa Fosca it has had since c. 1100. The cathedral note now says “In the default reading”, which also resolves the fosca=later observation. The cathedral ground carries cited C grades and +0.24 m ZMPS, 0.89 m above the working water of −0.65 m, dry at every level. The drawing, site features in both readings, settlement and people equal origin/main except the archipelago input hash. One stale line remains: settlement-1120.md line 114 still calls the campanile, Santa Fosca and San Salvatore new sites at c. 1120, and counts 87 Murano buildings as unchanged where there are now 88.",
+      "it": "Secondo turno su f0671d250: i tre errori del primo turno sono corretti. early-1120.md ed early-1120.json danno San Salvatore sì (C) al 1100 circa, disegnato dalle correzioni B. Il README della laguna e settlement-1120.md contano 27 dischi del 1100 circa e 21 nuovi, e la sintesi della directory dice che Torcello mantiene il campanile e Santa Fosca che ha dal 1100 circa. La nota della cattedrale dice ora “Nella lettura predefinita”, il che risolve anche l’osservazione su fosca=later. Il suolo della cattedrale ha gradi C citati e +0,24 m ZMPS, 0,89 m sopra l’acqua di riferimento di −0,65 m, asciutto a ogni livello. La rappresentazione, i siti nelle due letture, l’insediamento e le persone coincidono con origin/main salvo l’hash dell’arcipelago. Resta una riga superata: settlement-1120.md, riga 114, chiama ancora nuovi siti del 1120 circa il campanile, Santa Fosca e San Salvatore, e conta 87 edifici di Murano invariati dove ora sono 88."
+    }
+  },
+  "round1": {
+    "reviewedHead": "4836708f9",
+    "note": {
+      "en": "The c. 1120 drawing is unchanged. Site geometry, heights, grades and sources are the same as at base in the default and fosca=later readings. The terrain geometry is identical, and only the method flag of San Salvatore’s disc changes, through carriedToC1100, leaving 21 new discs. The settlement features and people are unchanged. The campanile, Santa Fosca and cathedral cards are now true in both languages. Text fixes are required. The edition’s source note early-1120.md still marks San Salvatore absent at c. 1100 and says \"c. 1100 lacks it\". The parish row in early-1120.json, now yes-c at c. 1100, keeps the same sentence. The early-lagoon README and settlement-1120.md still count 26 discs at c. 1100, and the README still counts 22 new discs.",
+      "it": "La rappresentazione del 1120 circa è invariata. Geometrie, altezze, gradi e fonti dei siti sono identici alla base nella lettura predefinita e in fosca=later. La geometria del terreno è identica, e cambia solo l’indicatore di metodo del disco di San Salvatore, tramite carriedToC1100, che lascia 21 nuovi dischi. Gli elementi dell’insediamento e le persone sono invariati. Le schede del campanile, di Santa Fosca e della cattedrale ora sono esatte nelle due lingue. Servono correzioni del testo. La nota delle fonti dell’edizione early-1120.md segna ancora San Salvatore come assente al 1100 circa e dice \"c. 1100 lacks it\". La riga della parrocchia in early-1120.json, ora yes-c al 1100 circa, mantiene la stessa frase. Il README di early-lagoon e settlement-1120.md contano ancora 26 dischi al 1100 circa, e il README conta ancora 22 nuovi dischi."
+    }
+  },
+  "round3": {
+    "reviewedHead": "a3669089f",
+    "comparedWith": "f0671d250",
+    "note": {
+      "en": "Round 3 at a3669089f: corrections B passes at c. 1120. The round-2 failure is fixed: settlement-1120.md now names only San Cipriano as a new site at Murano that the houses keep off, says the campanile, Santa Fosca and San Salvatore have stood since c. 1100, and counts 88 of Murano’s 210 buildings with their c. 1100 footprint, which the settlement files give. early-1120.md and early-1120.json now say c. 1100 draws the Gradenigo canal front since commit 2c4035a21, and the Torcello campanile, Santa Fosca and San Salvatore since corrections B; c. 1100 draws all of them. No “continuity PR” text or stale disc count remains. The drawing, sites in both readings, settlement and people are unchanged from round 2, and the cathedral ground keeps its cited C grades at +0.24 m ZMPS.",
+      "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1120 circa. L’errore del secondo turno è corretto: settlement-1120.md indica ora solo San Cipriano come nuovo sito di Murano che le case evitano, dice che il campanile, Santa Fosca e San Salvatore esistono dal 1100 circa, e conta 88 dei 210 edifici di Murano con l’impronta del 1100 circa, come danno i file dell’insediamento. early-1120.md ed early-1120.json dicono ora che il 1100 circa disegna il fronte sul canale dei Gradenigo dal commit 2c4035a21, e il campanile e Santa Fosca di Torcello e San Salvatore dalle correzioni B; il 1100 circa li disegna tutti. Non resta alcun testo su una “PR di continuità” né conteggi di dischi superati. Rappresentazione, siti nelle due letture, insediamento e persone sono invariati rispetto al secondo turno, e il suolo della cattedrale mantiene i gradi C citati a +0,24 m ZMPS."
+    }
+  }
+}

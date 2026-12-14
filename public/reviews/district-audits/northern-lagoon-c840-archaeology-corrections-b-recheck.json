@@ -1,0 +1,353 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c840",
+  "key": "northern-lagoon/c840",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of corrections B (Claude Opus)",
+  "date": "2026-12-14",
+  "note": {
+    "en": "Corrections B passes the archaeology re-check at c. 840 for the northern lagoon. The only change is the Torcello cathedral ground, a detailed site: footprint, height, appearance and date go from D to C, position stays C and roof N, so no D remains on it. The date rests on the church and baptistery excavated there and dated to the late seventh or early eighth century (Calaon), with the mosaic floor of 864–867 placed after this edition (Venturi). Position and appearance rest on the fifth-century walls under the later portico (Housley, Ammerman and McClennen) and the late Roman finds beside it (Calaon et al.). The footprint rests on the outline of the later complex, whose limits around 840 the note calls unrecorded. The height rests on the rule that floors stood at least 1 m above mean sea, with the level +0.12 m ZMPS, 0.89 m above the working water of −0.77 m, stated as a schematic setting. Geometry, level and water classes are unchanged, and the cell is dry at every water level. No other c. 840 terrain record or site changed. The record lists all 24 northern terrain records with their current grades.",
+    "it": "Le correzioni B superano la riverifica archeologica all’840 circa per la laguna nord. L’unica modifica è il suolo della cattedrale di Torcello, un sito di dettaglio: impronta, altezza, aspetto e data passano da D a C, la posizione resta C e il tetto N, perciò non vi resta alcun D. La data si fonda sulla chiesa e sul battistero scavati sul posto e datati tra la fine del VII e l’inizio dell’VIII secolo (Calaon), mentre il pavimento a mosaico dell’864–867 è posto dopo questa edizione (Venturi). Posizione e aspetto si fondano sui muri del V secolo sotto il portico della futura cattedrale (Housley, Ammerman e McClennen) e sui reperti tardoromani accanto a essa (Calaon et al.). L’impronta si fonda sul perimetro del complesso successivo, i cui limiti intorno all’840 la nota dichiara non documentati. L’altezza si fonda sulla regola per cui i pavimenti stavano almeno 1 m sopra il livello medio del mare, con la quota di +0,12 m ZMPS, 0,89 m sopra l’acqua di riferimento di −0,77 m, dichiarata come resa schematica. Geometria, quota e classi dell’acqua sono invariate, e la cella è asciutta a ogni livello dell’acqua. Nessun altro elemento del terreno o sito dell’840 circa è cambiato. Il documento elenca tutti i 24 elementi del terreno settentrionale con i gradi attuali."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-corrections-b-recheck.json",
+  "method": {
+    "en": "Independent archaeology re-check by Claude Opus, which did not make the change, of what corrections B changes in the northern lagoon at c. 840, against the accuracy standard and the grade-D rule. It compared head a3669089f with round 2 (f0671d250), evaluated earlyLandscape at every edition and water level on both commits, read the new note in both languages against each cited source and against the repository’s accepted records of the first church and baptistery, and produced the terrain-records list with auditEarlyPolygons, as the polygon-audit test computes it.",
+    "it": "Riverifica archeologica indipendente di Claude Opus, che non ha prodotto la modifica, di ciò che le correzioni B cambiano nella laguna nord all’840 circa, secondo il criterio di accuratezza e la regola sul grado D. Ha confrontato il commit a3669089f con il secondo turno (f0671d250), ha valutato earlyLandscape in ogni edizione e a ogni livello dell’acqua nei due commit, ha letto la nuova nota nelle due lingue confrontandola con ogni fonte citata e con le schede già accettate del repository sulla prima chiesa e sul battistero, e ha prodotto l’elenco terrain-records con auditEarlyPolygons, come lo calcola il test della verifica dei poligoni."
+  },
+  "scope": "Re-check of corrections B at c. 840: the Torcello cathedral ground cell, c840-torcello-cathedral-ground-1, regraded from D to cited C for footprint, height, appearance and date with its own note, and confirmation that no other c. 840 terrain record or site changed.",
+  "reviewedHead": "a3669089f",
+  "reviewRounds": 1,
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-pre1000-fill.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [],
+  "checksRun": [
+    "earlyLandscape for 421, c. 540, c. 700, c. 840, c. 1000, c. 1050, c. 1100, c. 1120, c. 1160, c. 1200 and c. 1346 at low, working and high water, head a3669089f against f0671d250: at c. 840 only c840-torcello-cathedral-ground-1 differs, in its grades, note and sources; geometry, surface (+0.12 m) and classes are identical, land at all three levels. c. 700 is unchanged and keeps D there. At c. 1000 only the cathedral ground’s note and sources change, adding Venturi.",
+    "Water: geometry.json gives c. 840 low −0.99, working −0.77 and high −0.56 m ZMPS; 0.12 − (−0.77) = 0.89 m, as the note says.",
+    "Sources: torcello-occupation (two fifth-century walls under the later portico), housleyFloors (floors at least 1 m above mean sea), torcelloChurchSequence (Calaon 2014, § 2.1.2, the first church and baptistery, late seventh or early eighth century), venturiTorcelloPhases (Venturi 2018, the mosaic floor over the first church under Deusdedit II, 864–867) and torcelloBaptistery resolve in earlyLandscapeSources. The Calaon and Venturi readings match the accepted records of torcello-cathedral-first in early-north.json and early-torcello-readings.json and the church-and-elite note; the Venturi link is the existing torcello-cathedral-phases source.",
+    "auditEarlyPolygons at head: 24 northern c. 840 terrain records, 11 water-sensitive, and 2 northern sites. Against the terrain-records list of the previous archaeology record, only c840-torcello-cathedral-ground-1 differs.",
+    "npm run lint and npm run typecheck clean at a3669089f. npm test: 1,708 tests, 1,698 passed, 1 failed (the polygon-audit test, against the previous record’s grades), 9 skipped. With the registry entry temporarily pointed at this record, that test passes."
+  ],
+  "checks": [
+    {
+      "id": "terrain-records",
+      "result": "passed",
+      "records": [
+        {
+          "id": "c840-altinum-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-ammiana-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-ammiana-motta-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-costanziaco-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-costanziaco-la-cura-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-east-barrier-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-lagoon-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-lagoon-channels-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-lagoon-marshes-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-landward-marsh-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-mainland-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-murano-flats-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-northern-margin-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-piave-vecchia-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-san-francesco-marsh-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-sant-erasmo-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-sant-erasmo-inlet-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-sile-inflow-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-torcello-cathedral-ground-1",
+          "grades": {
+            "position": "C",
+            "footprint": "C",
+            "height": "C",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-torcello-channel-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-torcello-delta-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-torcello-port-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": false
+        },
+        {
+          "id": "c840-torcello-shore-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        },
+        {
+          "id": "c840-treporti-flats-1",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sensitive": true
+        }
+      ]
+    },
+    {
+      "id": "torcello-cathedral-ground",
+      "result": "passed",
+      "record": "c840-torcello-cathedral-ground-1",
+      "grades": {
+        "position": "C: unchanged; the fifth-century walls under the later portico and the late Roman finds beside it.",
+        "footprint": "C: the first church and its baptistery put church ground there by the early eighth century; the outline of the later complex, within about 15 m, is said to be that of the later complex, with the precinct’s limits around 840 unrecorded.",
+        "height": "C: the rule that floors stood at least 1 m above mean sea, with +0.12 m ZMPS, 0.89 m above the working water, stated as a schematic setting, not a measured level. D would also be allowed before 900; C is reasoned.",
+        "roof": "N: terrain has no roof.",
+        "appearance": "C: long-raised occupation ground, drawn dry at every water level, as the cell is.",
+        "date": "C: the church and baptistery of the late seventh or early eighth century, still standing before the floor of 864–867, so the ground was in use around 840."
+      }
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of corrections B (Claude Opus)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Corrections B passes the archaeology re-check at c. 840 for the northern lagoon. The only change is the Torcello cathedral ground, a detailed site: footprint, height, appearance and date go from D to C, position stays C and roof N, so no D remains on it. The date rests on the church and baptistery excavated there and dated to the late seventh or early eighth century (Calaon), with the mosaic floor of 864–867 placed after this edition (Venturi). Position and appearance rest on the fifth-century walls under the later portico (Housley, Ammerman and McClennen) and the late Roman finds beside it (Calaon et al.). The footprint rests on the outline of the later complex, whose limits around 840 the note calls unrecorded. The height rests on the rule that floors stood at least 1 m above mean sea, with the level +0.12 m ZMPS, 0.89 m above the working water of −0.77 m, stated as a schematic setting. Geometry, level and water classes are unchanged, and the cell is dry at every water level. No other c. 840 terrain record or site changed. The record lists all 24 northern terrain records with their current grades.",
+      "it": "Le correzioni B superano la riverifica archeologica all’840 circa per la laguna nord. L’unica modifica è il suolo della cattedrale di Torcello, un sito di dettaglio: impronta, altezza, aspetto e data passano da D a C, la posizione resta C e il tetto N, perciò non vi resta alcun D. La data si fonda sulla chiesa e sul battistero scavati sul posto e datati tra la fine del VII e l’inizio dell’VIII secolo (Calaon), mentre il pavimento a mosaico dell’864–867 è posto dopo questa edizione (Venturi). Posizione e aspetto si fondano sui muri del V secolo sotto il portico della futura cattedrale (Housley, Ammerman e McClennen) e sui reperti tardoromani accanto a essa (Calaon et al.). L’impronta si fonda sul perimetro del complesso successivo, i cui limiti intorno all’840 la nota dichiara non documentati. L’altezza si fonda sulla regola per cui i pavimenti stavano almeno 1 m sopra il livello medio del mare, con la quota di +0,12 m ZMPS, 0,89 m sopra l’acqua di riferimento di −0,77 m, dichiarata come resa schematica. Geometria, quota e classi dell’acqua sono invariate, e la cella è asciutta a ogni livello dell’acqua. Nessun altro elemento del terreno o sito dell’840 circa è cambiato. Il documento elenca tutti i 24 elementi del terreno settentrionale con i gradi attuali."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-corrections-b-recheck.json"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "area": "rivoalto",
+  "edition": "c1160",
+  "key": "rivoalto/c1160",
+  "stage": "independent",
+  "status": "passed",
+  "note": {
+    "en": "In English and Italian the hall card inherits both Monticolo citations and the square card’s Procuratoria citation gives the tower and foundation evidence without grades. The Rivoalto drawing, settlement features and people match origin/main.",
+    "it": "In inglese e in italiano la scheda della sala eredita entrambe le citazioni dell’edizione Monticolo e la citazione della Procuratoria nella scheda della piazza riporta i dati sulla torre e sulle fondazioni senza i gradi. Il disegno di Rivoalto, gli elementi dell’abitato e le figure coincidono con origin/main."
+  },
+  "reviewer": "Independent re-check of corrections B (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/rivoalto-c1160-corrections-b-recheck.json",
+  "reviewedHead": "f0671d250",
+  "method": {
+    "en": "Compared origin/main (2715c743a), round one (4836708f9) and round two (f0671d250) using the committed features and people data, the drawing inputs at low, working and high water, and the HTML produced by the reader in English and Italian.",
+    "it": "Confronto tra origin/main (2715c743a), il primo controllo (4836708f9) e il secondo controllo (f0671d250) sui dati pubblicati degli elementi e delle figure, sui dati di disegno ai livelli d’acqua basso, di riferimento e alto e sull’HTML prodotto dal lettore in inglese e in italiano."
+  },
+  "features": [
+    {
+      "id": "san-marco-campanile-ground",
+      "sourceFiles": [
+        "src/early-landscape.js",
+        "src/early-landscape-sources.js",
+        "research/data/early-lagoon/sources.json"
+      ],
+      "graded": "Footprint, height and appearance remain grade C. The Procuratoria documents the tower and its 12 m square stone foundation completed in 912. The square’s outline, level and appearance are model inferences described in the card.",
+      "rendered": "The Procuratoria link and the bilingual foundation evidence appear on the square card. The citation contains no model grades.",
+      "decision": "passed"
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "sourceFiles": [
+        "research/data/early-c1100-sites.json",
+        "research/data/early-ducal.json"
+      ],
+      "graded": "Date remains grade C. John the Deacon documents the fire and works at the palace. The hall’s survival or reconstruction on the earlier plan remains inferred.",
+      "rendered": "The English and Italian cards carry both Monticolo links, to p. 139 and to the edition cited for the 1001 entry. The ground plan matches origin/main.",
+      "decision": "passed"
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Compared the Rivoalto drawing at low, working and high water, the settlement features and the people data with origin/main.",
+    "Compared the English and Italian reader output with round one.",
+    "The focused edition, settlement and terrain tests report 75 passed and zero failed. git diff --check passed for the round-two commit range."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "note": {
+      "en": "In English and Italian the hall card inherits both Monticolo citations and the square card’s Procuratoria citation gives the tower and foundation evidence without grades. The Rivoalto drawing, settlement features and people match origin/main.",
+      "it": "In inglese e in italiano la scheda della sala eredita entrambe le citazioni dell’edizione Monticolo e la citazione della Procuratoria nella scheda della piazza riporta i dati sulla torre e sulle fondazioni senza i gradi. Il disegno di Rivoalto, gli elementi dell’abitato e le figure coincidono con origin/main."
+    },
+    "reviewer": "Independent re-check of corrections B (GPT Sol)",
+    "date": "2026-12-14",
+    "record": "/reviews/district-audits/rivoalto-c1160-corrections-b-recheck.json"
+  }
+}
