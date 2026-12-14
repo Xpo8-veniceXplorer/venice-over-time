@@ -187,7 +187,8 @@ test('c. 1050 adds locators at Burano, Mazzorbo and Poveglia and dated entries a
     for (const id of ['early-burano', 'early-mazzorbo', 'early-poveglia']) {
       assert.equal(card('c1050', id).type, 'locator', id)
       assert.match(card('c1050', id).observations[0].text[locale], locale === 'en' ? /is a locator/ : /è un localizzatore/, id)
-      // The terrain at the point is tidal flat at the working water only: channel or marsh at the other levels.
+      // The terrain at the point is tidal flat at the working water, and each point changes class at one other level
+      // at least (Burano and Mazzorbo to channel at high water, Poveglia to marsh at low water).
       assert.match(card('c1050', id).observations[0].text[locale], locale === 'en' ? /at the working water level/ : /con l’acqua di riferimento/, id)
       for (const other of ['c1000', 'c1100']) assert.equal(card(other, id), undefined, `${other} ${id}`)
     }
