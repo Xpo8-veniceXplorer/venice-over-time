@@ -2,7 +2,7 @@
 
 This note records the second research round on the open questions in the early-lagoon group of the [research directory](../../directory/gaps/). It covers the gap files `early-lagoon`, `pre1000-*` (churches and elite, follow-ups, Rialto archaeology, visual references, written record, comparanda, houses) and the registers of Rivoalto, the northern lagoon and the Lido and mainland edge. Each section is headed by the gap id. It gives the answer, the source with its page, the grade under the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard) and what it changes on the map.
 
-Four questions are settled and their gap entries are removed. Fifteen more are advanced or checked with a specific negative result, and their entries carry the new `work`. The remaining entries in these files were not reached in this round and are unchanged.
+Of the 64 entries with status `source` or `contested` at the start, four are settled and their gap entries are removed. Fourteen are advanced and seventeen were checked with nothing new. Those 31 entries carry the new `work`. The other 29 were not reached in this round and are unchanged.
 
 ## Settled
 
@@ -147,11 +147,11 @@ So by c. 1346 the western bank from the Bottenigo to opposite Boccalama, about f
 
 **Sources.** Paiano, Bergamo and Calaon 2025, *Archeologia Medievale* LII.1, pp. 293–313 ([DOI](https://doi.org/10.36153/am52.2025.12)).
 
-### `early-lagoon-donnici-caranto`
-
-**Checked.** The Ca’ Foscari record of Donnici et al. 2011 carries an open file, but it is a different paper: the Mozzi, Bini, Zilocchi, Becattini and Mariotti Lippi manuscript on four cores between the Dese mouth and Porto Marghera ([record](https://iris.unive.it/handle/10278/27541)). The CNR record has no file, and the journal article ([Wiley](https://doi.org/10.1002/gea.20361), pp. 514–543) is closed.
-
 ## Checked with nothing new
+
+- `early-lagoon-donnici-caranto`: the Ca’ Foscari record of Donnici et al. 2011 carries an open file, but it is a different paper, the Mozzi, Bini, Zilocchi, Becattini and Mariotti Lippi manuscript on four cores between the Dese mouth and Porto Marghera ([record](https://iris.unive.it/handle/10278/27541)). The CNR record has no file, and the journal article ([Wiley](https://doi.org/10.1002/gea.20361), pp. 514–543) is closed.
+- `pre1000-followups-and-recent-area5000-houses`: the open abstract of Paiano, Bergamo and Calaon 2025 gives no house count, size or court size. The text is embargoed.
+- `pre1000-written-record-demography-civitas-897-extent`, `rivoalto-reg-tribuno-wall-remains`: the Soprintendenza reads the Piazzetta walls as probably the old castrum, not Pietro Tribuno’s wall, and reports no burned 10th-century horizon (Bini and Persico 2025, p. 31). Molmenti’s 1912 history does not mention the wall.
 
 - `early-lagoon-benchmark-ties`, `early-lagoon-ammerman-curve`, `early-lagoon-ammerman-1995`, `early-lagoon-serandrei-1997`: the open-access index (Unpaywall) lists no open copy of McClennen and Housley 2004 ([DOI](https://doi.org/10.2112/03-0113.1)), Ammerman et al. 1999 ([DOI](https://doi.org/10.1017/S0003598X00088268)), Ammerman et al. 1995 ([DOI](https://doi.org/10.1017/S0003598X00081898)) or Serandrei Barbero et al. 1997 ([DOI](https://doi.org/10.1016/S0031-0182(97)00090-4)).
 - `rivoalto-reg-cessi-documenti-ii`, `pre1000-written-record-demography-decima-list-994-1008`, `pre1000-written-record-demography-located-residents-c1000`: no open scan of Cessi’s volume II was found in the Internet Archive, HathiTrust, Google Books or the Italian church library catalogue, which lists only the 1991 reprint.
