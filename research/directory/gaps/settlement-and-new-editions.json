@@ -1,39 +1,5 @@
 [
   {
-    "id": "settlement-ca-vendramin-plan-scale",
-    "areaEditions": [
-      "rivoalto/c840"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The 9th-century timber house at Ca’ Vendramin Calergi has a published plan with a scale bar, but its dimensions have not been read, and its date ranges from the 7th to the 9th century. Its c. 840 cluster is drawn at the synthesis working value.",
-      "it": "La casa lignea del IX secolo a Ca’ Vendramin Calergi ha una pianta pubblicata con scala grafica, ma le sue dimensioni non sono state lette e la sua datazione va dal VII al IX secolo. Il suo gruppo dell’840 circa è disegnato al valore di lavoro della sintesi."
-    },
-    "settle": {
-      "en": "Read Gobbo’s plan in Fozzati (ed.), Ca’ Vendramin Calergi (2005), p. 44, measure the house against its scale bar, and read the phase date of the house in the same chapter (pp. 41–57).",
-      "it": "Leggere la pianta di Gobbo in Fozzati (a cura di), Ca’ Vendramin Calergi (2005), p. 44, misurare la casa sulla scala grafica e leggere la datazione della fase della casa nello stesso capitolo (pp. 41–57)."
-    },
-    "notes": [
-      "research/notes/early/settlement-700-840.md",
-      "research/notes/early/gaps-lagoon-medieval-settlement.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "A reproduced excavation photograph and a seventh- to eighth-century attribution are available.",
-        "it": "Sono disponibili una fotografia dello scavo ripubblicata e un’attribuzione al VII–VIII secolo."
-      },
-      "next": {
-        "en": "Read Gobbo pp. 41–57 and measure the phase-matched structure on the scaled plan at p. 44.",
-        "it": "Leggere Gobbo, pp. 41–57, e misurare la struttura della fase pertinente sulla pianta con scala a p. 44."
-      },
-      "sources": [
-        "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
-        "https://doi.org/10.1484/m.scisam-eb.5.109864"
-      ]
-    }
-  },
-  {
     "id": "settlement-roof-covering",
     "areaEditions": [
       "rivoalto/c700",
@@ -56,18 +22,18 @@
       "research/notes/early/gaps-lagoon-medieval-settlement.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The first located instances checked here date from the twelfth century.",
-        "it": "I primi esempi localizzati qui verificati sono del XII secolo."
+        "en": "Searched Baracchi’s transcriptions of the oldest notarial charters (Archivio Veneto VI, 1873) for covering terms (copert-, palea, scandol-, tegul-, cupp-) and the web for a 9th–11th-century deed naming a covering. Nothing earlier than the 12th century was found. Dorigo (Storia di Venezia, 1995) cites deeds with shingles on walled buildings at San Marco in 1161, curved tiles on a timber building at Santa Maria Zobenigo in 1199 and a kiln at San Gregorio paying 12,000 curved tiles a year in 1197. He gives no deed of the 9th–11th century for straw or shingles.",
+        "it": "Cercati nelle trascrizioni di Baracchi delle carte notarili più antiche (Archivio Veneto VI, 1873) i termini della copertura (copert-, palea, scandol-, tegul-, cupp-) e in rete un atto del IX–XI secolo che nomini un manto. Non si è trovato nulla anteriore al XII secolo. Dorigo (Storia di Venezia, 1995) cita atti con scandole su edifici in muratura a San Marco nel 1161, coppi su un edificio ligneo a Santa Maria Zobenigo nel 1199 e una fornace a San Gregorio che nel 1197 pagava 12.000 coppi l’anno. Non indica alcun atto del IX–XI secolo per paglia o scandole."
       },
       "next": {
-        "en": "Find a context from the ninth to eleventh century with a roof deposit or a house deed specifying its covering.",
-        "it": "Cercare un contesto del IX–XI secolo con un deposito di copertura o un atto di casa che ne specifichi il manto."
+        "en": "The later instalments of Baracchi’s transcriptions in Archivio Veneto, read for houses with a named covering.",
+        "it": "Le puntate successive delle trascrizioni di Baracchi nell’Archivio Veneto, lette per case con un manto nominato."
       },
       "sources": [
-        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
-        "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf"
+        "https://archive.org/details/ArchivioVeneto6",
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
       ]
     }
   },
@@ -90,20 +56,19 @@
       "research/notes/early/gaps-lagoon-medieval-settlement.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The named localities give a broad east–west distinction.",
-        "it": "Le località citate danno una distinzione generale fra est e ovest."
+        "en": "The grant of September 1089 (Corner, Ecclesiae Venetae VI, p. 32) bounds a ducal plot in Luprio: one head on the public canal of Luprio and a rio, the other on a vicus of the church, one side on Pietro Foscari’s plot, the other on the property of people living in Cannaregio. Corner (p. 34, note b) places Luprio across from the Cannaregio canal, in Santa Croce. Dorigo (1995) places Gemino in Castello. Neither gives an island edge for massing.",
+        "it": "La concessione del settembre 1089 (Corner, Ecclesiae Venetae VI, p. 32) delimita un fondo ducale in Luprio: un capo sul canale pubblico di Luprio e su un rio, l’altro su un vicus della chiesa, un lato sul fondo di Pietro Foscari, l’altro sulle proprietà di abitanti di Cannaregio. Corner (p. 34, nota b) pone Luprio di fronte al canale di Cannaregio, a Santa Croce. Dorigo (1995) pone Gemino a Castello. Nessuno dà un margine insulare per i volumi."
       },
       "next": {
-        "en": "Compare Dorigo’s 1983 plates and deed bounds to locate the relevant island edges before using them for massing.",
-        "it": "Confrontare tavole di Dorigo del 1983 e confini degli atti per collocare i margini insulari prima di usarli per i volumi."
+        "en": "Dorigo’s 1983 plates, read for the shore of Luprio facing the Cannaregio canal and for Gemino.",
+        "it": "Le tavole di Dorigo del 1983, lette per la riva di Luprio di fronte al canale di Cannaregio e per Gemino."
       },
       "sources": [
-        "https://archive.org/details/rerumitalicarums121card/page/87/mode/1up",
-        "https://archive.org/details/rerumitalicarums121card/page/145/mode/1up",
-        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
-        "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
+        "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n47/mode/1up",
+        "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n50/mode/1up",
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
       ]
     }
   },
@@ -128,18 +93,18 @@
       "research/notes/early/gaps-lagoon-medieval-settlement.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The three-island scenario and later tithe lists cannot anchor household numbers in c. 700 or c. 840.",
-        "it": "Lo scenario per tre isole e gli elenchi successivi delle decime non determinano il numero di famiglie nel 700 o nell’840 circa."
+        "en": "Calaon (2013, pp. 72–73) gives the only published estimate: under 5 ha buildable on Torcello, Mazzorbo and Burano, no more than 600 houses of 80–100 m² and 2,500–3,000 people. It rests on houses of the 10th–11th century, so it does not date to the 8th or 9th. Paiano, Bergamo and Calaon (Archeologia Medievale 52.1, 2025) study Torcello’s houses of the mid-8th to the 10th century, but the article is embargoed until 2029.",
+        "it": "Calaon (2013, pp. 72–73) dà l’unica stima pubblicata: meno di 5 ha edificabili a Torcello, Mazzorbo e Burano, non più di 600 case di 80–100 m² e 2.500–3.000 abitanti. Si basa sulle case del X–XI secolo, perciò non vale per l’VIII o il IX. Paiano, Bergamo e Calaon (Archeologia Medievale 52.1, 2025) studiano le case di Torcello dalla metà dell’VIII al X secolo, ma l’articolo è sotto embargo fino al 2029."
       },
       "next": {
-        "en": "Look for a dated estimate from a bounded excavated settlement or a household list with known coverage for those centuries.",
-        "it": "Cercare una stima datata da un abitato scavato e delimitato o un elenco di fuochi di copertura nota per quei secoli."
+        "en": "Paiano, Bergamo and Calaon (2025), read in a library, for the number of houses of the 8th and 9th century.",
+        "it": "Paiano, Bergamo e Calaon (2025), letto in biblioteca, per il numero di case dell’VIII e IX secolo."
       },
       "sources": [
         "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf",
-        "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
+        "https://iris.unive.it/handle/10278/5112190"
       ]
     }
   },
@@ -162,18 +127,17 @@
       "research/notes/early/gaps-lagoon-medieval-settlement.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The collapse survey gives later shaft thickness and no early phase height.",
-        "it": "Il rilievo del crollo dà lo spessore del fusto nella fase tarda, non la quota delle fasi antiche."
+        "en": "Il campanile di San Marco riedificato (1912), pp. 4–5, gives a first completion under Tribuno Memmo (979–991), a raising to about 60 m under Domenico Morosini (1148–1156) and the bell chamber under Vitale Michiel II, all from chronicles. Boni (pp. 36–37) reads the 1885 survey as showing foundations laid for a tower about two thirds as tall as that of 1902, about 65 m. Neither gives the shaft’s height before 1148.",
+        "it": "Il campanile di San Marco riedificato (1912), pp. 4–5, dà un primo compimento sotto Tribuno Memmo (979–991), un innalzamento a circa 60 m sotto Domenico Morosini (1148–1156) e la cella campanaria sotto Vitale Michiel II, tutto dalle cronache. Boni (pp. 36–37) legge il rilievo del 1885 come fondazioni per una torre alta circa due terzi di quella del 1902, circa 65 m. Nessuno dei due dà l’altezza del fusto prima del 1148."
       },
       "next": {
-        "en": "Compare a 1902–1912 measured elevation with dated masonry or a contemporary description of the early construction break.",
-        "it": "Confrontare un alzato misurato del 1902–1912 con murature datate o con una descrizione coeva della ripresa di cantiere."
+        "en": "Gattinoni, Il campanile di S. Marco (1910), which collects the chronicle entries, or the 1902–1903 survey drawings of the stump.",
+        "it": "Gattinoni, Il campanile di S. Marco (1910), che raccoglie i passi delle cronache, oppure i rilievi del moncone del 1902–1903."
       },
       "sources": [
-        "https://archive.org/details/settantaduegiorn00belt/page/82/mode/1up",
-        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+        "https://elparondecasa.net/wp-content/uploads/2021/10/pdf-il-campanile-di-san-marco-riedificato-studi-ricerche-relazioni-a-cura-del-comune-di-venezia-progetto-el-paron-de-casa-venezia1600.pdf"
       ]
     }
   },
@@ -237,18 +201,19 @@
       "research/notes/early/gaps-lagoon-medieval-settlement.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The investigated scholarship supports ferries before a documentary bridge by 1264.",
-        "it": "Gli studi esaminati indicano traghetti prima del ponte attestato entro il 1264."
+        "en": "Dandolo’s Chronica (RIS XII.1, p. 313), in its account of Ranieri Zeno’s years 1264–1265, says the city, divided until then by the canal, was joined by a new timber bridge, called “de moneta” because people had paid boatmen a quartarolo to cross. The editor notes the same passage in the Chronicon of San Salvatore. Dorigo (1995) takes his date of about 1180 from chronicle reports he does not name. A radiocarbon date of 960 ± 59 AD on one alder pile of the foundations (Bernabei and others, 2018, abstract) fits neither reading.",
+        "it": "La Chronica di Dandolo (RIS XII.1, p. 313), nel racconto degli anni 1264–1265 di Ranieri Zeno, dice che la città, divisa fino ad allora dal canale, fu unita da un nuovo ponte di legno, detto “de moneta” perché prima si pagava ai barcaioli un quartarolo per passare. Il curatore segnala lo stesso passo nel Chronicon di San Salvatore. Dorigo (1995) trae la sua data del 1180 circa da notizie di cronaca che non nomina. Una datazione al radiocarbonio di 960 ± 59 d.C. su un palo di ontano delle fondazioni (Bernabei e altri, 2018, abstract) non si accorda con nessuna delle due letture."
       },
       "next": {
-        "en": "Read the specific Cessi–Alberti documents to identify whether the late chronicle could be describing an earlier pontoon.",
-        "it": "Leggere i documenti specifici di Cessi e Alberti per capire se la cronaca tarda possa descrivere un passaggio galleggiante precedente."
+        "en": "Cessi and Alberti (1934), pp. 163–164, for documents naming the bridge before 1264; and the full paper of Bernabei and others for where the dated pile lay.",
+        "it": "Cessi e Alberti (1934), pp. 163–164, per documenti che nominino il ponte prima del 1264; e l’articolo completo di Bernabei e altri per la posizione del palo datato."
       },
       "sources": [
-        "https://edizionicafoscari.unive.it/en/edizioni4/libri/978-88-6969-670-1/the-medieval-rialto-the-transformation-of-an-area/",
-        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+        "https://archive.org/details/rerumitalicarums121card/page/313/mode/1up",
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+        "https://iris.unisalento.it/handle/11587/432071"
       ]
     }
   },
@@ -272,53 +237,17 @@
       "research/notes/city/gaps-lagoon-medieval-1600.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The Rijksmuseum four-sheet Scolari and the smaller plan with vignettes are distinct objects.",
-        "it": "Il Scolari in quattro fogli del Rijksmuseum e la pianta più piccola con vignette sono oggetti distinti."
+        "en": "No open copy of the 1597 plans of Franco or Salvioni was found. The Marciana holds a 1984 facsimile collection whose contents include ‘Venetia. Giacomo Franco fecit 1597’, with no image online.",
+        "it": "Non si è trovata una copia aperta delle piante del 1597 di Franco o di Salvioni. La Marciana possiede una raccolta in facsimile del 1984 che comprende «Venetia. Giacomo Franco fecit 1597», senza immagine in rete."
       },
       "next": {
-        "en": "Obtain Schulz’s nn. 60–63 and an identifiable early Franco or Salvioni impression, then compare cartouche, size, vignettes and plate state against the two museum objects.",
-        "it": "Reperire Schulz nn. 60–63 e un esemplare antico identificabile di Franco o Salvioni, poi confrontare cartiglio, dimensioni, vignette e stato della lastra con i due oggetti del museo."
+        "en": "Schulz (1970), nn. 60–63, and the Marciana’s impression of Franco’s 1597 plan.",
+        "it": "Schulz (1970), nn. 60–63, e l’esemplare marciano della pianta di Franco del 1597."
       },
       "sources": [
-        "https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621",
-        "https://www.rijksmuseum.nl/en/collection/object/Titelprent-met-plattegrond-van-Venetie--d5bf36a78a041d34adf3a84e1a6d5ceb",
-        "https://www.antiquarius.it/it/cartografia-rara/9928-venetia.html"
-      ]
-    }
-  },
-  {
-    "id": "c1600-procuratie-nuove-bays",
-    "places": [
-      "piazza-san-marco"
-    ],
-    "status": "source",
-    "text": {
-      "en": "Ten arcades of the Procuratie Nuove stood by 1597 and twenty by 1611. How many beyond the first ten stood in 1600 is not dated.",
-      "it": "Dieci arcate delle Procuratie Nuove erano realizzate entro il 1597 e venti entro il 1611. Non è datato quante, oltre alle prime dieci, fossero già realizzate entro il 1600."
-    },
-    "settle": {
-      "en": "The procurators’ building accounts cited by Morolli (1994), or a dated view of about 1600.",
-      "it": "I conti di fabbrica dei procuratori citati da Morolli (1994), o una veduta datata intorno al 1600."
-    },
-    "notes": [
-      "research/notes/city/period-city-1600.md",
-      "research/notes/city/gaps-lagoon-medieval-1600.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "The 1597 design approval and later engraving cannot count standing bays in 1600.",
-        "it": "L’approvazione del progetto nel 1597 e l’incisione successiva non permettono di contare le arcate in piedi nel 1600."
-      },
-      "next": {
-        "en": "Read the Procuratori’s accounts used by Morolli, looking for measurements or payments that name an arcade number and its position relative to the Libreria.",
-        "it": "Leggere i conti dei Procuratori usati da Morolli, cercando misure o pagamenti che indichino il numero delle arcate e la loro posizione rispetto alla Libreria."
-      },
-      "sources": [
-        "https://www.treccani.it/enciclopedia/vincenzo-scamozzi_(Dizionario-Biografico)/",
-        "https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621"
+        "https://www.internetculturale.it/it/16/search/detail?id=mag_GEO0006561"
       ]
     }
   },
@@ -341,19 +270,18 @@
       "research/notes/city/gaps-lagoon-medieval-1600.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The museum dates the bridge to 1614 and the ministry uses 1614 for the prison building’s completion.",
-        "it": "Il museo data il ponte al 1614 e il ministero usa il 1614 per il compimento delle prigioni."
+        "en": "Bonavita built the chronology of the New Prisons and their bridge from the Salt Office’s Libri mandatorum. The abstract and notes of his paper ‘Building the New Prisons of Venice and Their Bridge (1591–1604)’ (2012) were read; they place the bridge within works of 1591–1604, with payments to Antonio Contin from 1601. The full study is in Annali di Architettura 24 (2012), pp. 71–92, not read.",
+        "it": "Bonavita ha ricostruito la cronologia delle Prigioni nuove e del loro ponte dai Libri mandatorum dei Provveditori al Sal. Sono stati letti l’abstract e le note del suo saggio «Building the New Prisons of Venice and Their Bridge (1591–1604)» (2012), che collocano il ponte nei lavori del 1591–1604, con pagamenti ad Antonio Contin dal 1601. Lo studio completo è in Annali di Architettura 24 (2012), pp. 71–92, non letto."
       },
       "next": {
-        "en": "Find orders or payment records naming the crossing above the Rio di Palazzo and distinguish its first stonework, passage connection and use.",
-        "it": "Cercare ordini o pagamenti che nominino il passaggio sopra il Rio di Palazzo, distinguendo opera muraria iniziale, raccordo dei percorsi e uso."
+        "en": "Bonavita, Annali di Architettura 24 (2012), pp. 71–92, for the bridge’s own payment dates.",
+        "it": "Bonavita, Annali di Architettura 24 (2012), pp. 71–92, per le date dei pagamenti del ponte."
       },
       "sources": [
-        "https://palazzoducale.visitmuve.it/percorsi-e-collezioni/le-prigioni/",
-        "https://cultura.gov.it/luogo/palazzo-delle-prigioni",
-        "https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621"
+        "https://www.academia.edu/30028133",
+        "https://www.palladiomuseum.org/it/annali/2012/7"
       ]
     }
   },
@@ -380,19 +308,18 @@
       "research/notes/city/gaps-lagoon-medieval-1600.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The 1599 Crociferi entry quantifies the unfinished embankment at that sacca. The finished extent of both quays in 1600 still needs inspection of Savi records, including reg. 382, cc. 14v–15r, and the dated follow-on works for each reach.",
-        "it": "La voce del 1599 ai Crociferi quantifica l’arginatura mancante di quella sacca. L’estensione finita delle due fondamenta nel 1600 richiede ancora la lettura degli atti dei Savi, compreso il reg. 382, cc. 14v–15r, e il seguito datato dei lavori per ciascun tratto."
+        "en": "Svalduz (Ateneo Veneto 2019, pp. 14 and 21–23) dates the Fondamente Nuove in reaches: an act of the water office of 23 February 1590 (SEA, reg. 347) began the works; the quay of the sacche from Santa Giustina to the rio dei Santi Giovanni e Paolo was largely built by June 1593; the next reach, to the rio dei Crociferi, was worked in 1599–1602, with its lots drawn in 1600. Galeazzo treats the reach to the Misericordia. Nothing new was found for the Zattere.",
+        "it": "Svalduz (Ateneo Veneto 2019, pp. 14 e 21–23) data le Fondamente Nuove per tratti: una parte dell’ufficio delle acque del 23 febbraio 1590 (SEA, reg. 347) avviò i lavori; la fondamenta delle sacche da Santa Giustina al rio dei Santi Giovanni e Paolo era in buona parte eseguita nel giugno 1593; il tratto seguente, fino al rio dei Crociferi, fu lavorato nel 1599–1602, con i lotti disegnati nel 1600. Galeazzo tratta il tratto fino alla Misericordia. Per le Zattere non si è trovato nulla di nuovo."
       },
       "next": {
-        "en": "The Savi ed esecutori alle acque records already cited for both quays, read for works dated before 1600.",
-        "it": "Gli atti dei Savi ed esecutori alle acque già citati per le due fondamenta, letti per i lavori anteriori al 1600."
+        "en": "For the Zattere, the Savi ed esecutori alle acque records of works after the decree of 1519, read for the finished reaches by 1600.",
+        "it": "Per le Zattere, gli atti dei Savi ed esecutori alle acque sui lavori seguiti al decreto del 1519, letti per i tratti finiti entro il 1600."
       },
       "sources": [
-        "https://ateneoveneto.org/wp-content/uploads/2023/06/Galeazzo.pdf",
-        "https://www.insula.it/images/pdf/resource/quadernipdf/Q17-04.pdf",
-        "https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621"
+        "https://www.research.unipd.it/handle/11577/3350211",
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Galeazzo.pdf"
       ]
     }
   },
@@ -415,19 +342,17 @@
       "research/notes/city/gaps-lagoon-medieval-1600.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Beltramini places the façade campaign from 1597 but the first executed work is still unverified.",
-        "it": "Beltramini fa iniziare la campagna della facciata nel 1597, ma resta da verificare il primo lavoro eseguito."
+        "en": "No record of façade work before 1601 was found online. Guerra (2002) re-examined all the archival documents of the building and façade; only its abstract was read.",
+        "it": "In rete non si è trovato alcun documento di lavori alla facciata anteriore al 1601. Guerra (2002) ha riesaminato tutti i documenti d’archivio della fabbrica e della facciata; ne è stato letto solo l’abstract."
       },
       "next": {
-        "en": "Find a monastery account for installation or delivery of façade stone before 1601, or a tightly dated view showing the west front.",
-        "it": "Cercare un conto monastico di posa o consegna delle pietre della facciata prima del 1601 o una veduta datata con precisione del fronte ovest."
+        "en": "Guerra, JSAH 61 (2002), pp. 276 ff., for the first dated work on the façade.",
+        "it": "Guerra, JSAH 61 (2002), pp. 276 ss., per il primo lavoro datato alla facciata."
       },
       "sources": [
-        "https://www.treccani.it/enciclopedia/andrea-palladio_(Dizionario-Biografico)/",
-        "https://archive.org/details/bub_gb_sq5Jp3rZIJYC/page/n185/mode/1up",
-        "https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621"
+        "https://online.ucpress.edu/jsah/article-abstract/61/3/276/59573/Movable-Facades-Palladio-s-Plan-for-the-Church-of"
       ]
     }
   },
@@ -450,18 +375,17 @@
       "research/notes/early/gaps-lagoon-medieval-settlement.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The pact supports both communities and the Conterie samples constrain reclamation.",
-        "it": "Il patto attesta entrambe le comunità e i campioni delle Conterie vincolano la bonifica."
+        "en": "Capulli, D’Agostino and Lezziero (2003), pp. 237–242, date the relaying of a walkway between Burano and Mazzorbo to the 7th–9th centuries by tree rings, with a wide error, and a bank on Burano to the 9th–12th centuries by radiocarbon. Both show use of the island edge, not a located settlement.",
+        "it": "Capulli, D’Agostino e Lezziero (2003), pp. 237–242, datano con la dendrocronologia, con ampio margine d’errore, il rifacimento di una passerella tra Burano e Mazzorbo al VII–IX secolo, e con il radiocarbonio un argine a Burano al IX–XII secolo. Entrambi mostrano l’uso del margine dell’isola, non un abitato localizzato."
       },
       "next": {
-        "en": "Find a ninth-century occupation horizon or dated property clause tying houses to a particular site on either island.",
-        "it": "Cercare un livello di occupazione del IX secolo o una clausola di proprietà datata che collochi le case in un punto di una delle due isole."
+        "en": "A dated occupation layer on either island, or Lezziero’s cores under Burano (Insula Quaderni 10, 2002).",
+        "it": "Un livello d’occupazione datato su una delle due isole, oppure i carotaggi di Lezziero sotto Burano (Insula Quaderni 10, 2002)."
       },
       "sources": [
-        "https://fontesistrie.eu/840_PL",
-        "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf"
+        "https://www.academia.edu/72323872"
       ]
     }
   },
@@ -485,19 +409,17 @@
       "research/notes/early/gaps-lagoon-medieval-settlement.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The chain’s end churches are named, while two readings of the eastern rio remain possible.",
-        "it": "Le chiese agli estremi della catena sono nominate, mentre restano possibili due letture del rio orientale."
+        "en": "Dandolo’s Chronica (RIS XII.1, p. 165) was read again: the wall ran “a capite rivuli de Castelo usque ad ecclesiam sancte Marie Iubanico”, with an iron chain from its end to the bank of San Gregorio. The text and its notes do not place the head of the rio. No remains of the wall and no deed naming the caput rivuli were found online.",
+        "it": "Riletta la Chronica di Dandolo (RIS XII.1, p. 165): il muro andava “a capite rivuli de Castelo usque ad ecclesiam sancte Marie Iubanico”, con una catena di ferro dalla sua estremità alla riva di San Gregorio. Il testo e le note non collocano il capo del rio. In rete non si sono trovati resti del muro né atti che nominino il caput rivuli."
       },
       "next": {
-        "en": "Find a dated property boundary, measured wall remains or a text using caput rivuli with independent neighbours.",
-        "it": "Cercare un confine immobiliare datato, resti murari misurati o un atto con caput rivuli e confini indipendenti."
+        "en": "A deed of the 10th–12th century that bounds a plot on the caput rivuli de Castello, found through the Codice diplomatico veneziano.",
+        "it": "Un atto del X–XII secolo che delimiti un fondo sul caput rivuli de Castello, cercato nel Codice diplomatico veneziano."
       },
       "sources": [
-        "https://archive.org/details/cronachevenezian00mont/page/131/mode/1up",
-        "https://www.treccani.it/enciclopedia/pietro-tribuno_(Dizionario-Biografico)/",
-        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+        "https://archive.org/details/rerumitalicarums121card/page/165/mode/1up"
       ]
     }
   }

@@ -34,12 +34,16 @@ SAAME pubblica i nn. 57–59 del secondo volume di Cessi nelle schede Venezia 22
 
 ## rivoalto-reg-campanile-gattinoni
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-early-lagoon.md](../registers/answers-2026-12-14-early-lagoon.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open.** Open Library identifies Luigi Gattinoni’s *Il campanile di San Marco in Venezia* (1912), without open page images. Internet Archive exact-title searches found other works on the tower and no copy of pp. 7–8. The account by Beltrami concerns the measurements of the existing foundations and shaft, and does not give a height under Selvo. Dorigo’s account, note 42, uses the 22nd *ponte* in his discussion of the mid-twelfth-century works. A scaffold or construction stage does not give an absolute height without a measured relation to the tower fabric. [Gattinoni, bibliographic record](https://openlibrary.org/works/OL7751859W) · [Beltrami, pp. 82–83](https://archive.org/details/settantaduegiorn00belt/page/82/mode/1up) · [Dorigo, n. 42](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/)
 
 - **EN.** The 40 m claim is still traceable only through a citation to Gattinoni. Read pp. 7–8 and identify the source that ties the fifth opening to Selvo’s work.
 - **IT.** I 40 m sono ancora rintracciabili soltanto tramite un rinvio a Gattinoni. Leggere le pp. 7–8 e identificare la fonte che collega a Selvo la quinta apertura.
 
 ## settlement-ca-vendramin-plan-scale
+
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-c1000-c1100.md](../registers/answers-2026-12-14-c1000-c1100.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
 
 **Open.** Bortoletto, “Venezia. La nascita di una città?”, printed p. 115, calls the first building perishable construction of the seventh to eighth century on a natural rise by the Canal Grande. His fig. 5 republishes the p. 40 excavation photograph from Fozzati's volume. It is an image of the trench and lacks the plan scale. Gelichi’s later synthesis uses a ninth-century interpretation. That disagreement can reflect the attribution of a single phase in a long archaeological sequence. Measuring from the trench photograph or treating the period labels as continuous occupation would conceal it. [Bortoletto, text and fig. 5](https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf) · [Gelichi, *Venice in the Early Middle Ages*](https://doi.org/10.1484/m.scisam-eb.5.109864)
 

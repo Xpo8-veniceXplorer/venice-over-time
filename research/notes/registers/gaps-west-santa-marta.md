@@ -80,7 +80,7 @@ De Battisti Besi, p. 122, quotes Fano and Fano's 9 August 1920 note about builde
 
 ## Date and position of the Campo di Marte
 
-`city-west-dorsoduro-campo-di-marte` · Open
+`city-west-dorsoduro-campo-di-marte` · Settled 14 December 2026 / Risolto il 14 dicembre 2026 · [answers-2026-12-14-dorsoduro-giudecca.md](answers-2026-12-14-dorsoduro-giudecca.md)
 
 The 1882 council report locates the parade ground along the Canale di Scomenzera toward the Marittima, separately from the mill's proposed occupation on the Giudecca side. Scalfuroto’s 1784 drawing shows water along the earlier frontage. De Battisti Besi’s fig. 38 reproduces a plan depicting Santa Marta in 1821. It labels the area across the channel from the long Santa Marta settlement “INTERRIMENTO”. Fig. 39, from the same 1931 publication, has “Campo di Marte” on that inner side between the Scomenzera and the head of Rio dei Secchi. These are retrospective illustrations. The date 1928 printed on p. 121 for the Campo’s creation conflicts with the 1882 primary report of the cession of an existing parade ground. The figures and cession narrow the location and suggest an early nineteenth-century lead, while the original reclamation plan, the parcel match and the completion date remain uncertain. [Gazzetta di Venezia, 30 May 1882, no. 143, p. 2](https://archive.org/details/GV1882-05/page/n114/mode/1up) · [De Battisti Besi, La Grande Venezia, Santa Marta chapter and illustrations](https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=141), pp. 121 and 123, figs. 38–39 · [ASVe, Scalfuroto, 3 June 1784, Savi, Disegni b. 62, dis. 1](https://asve.arianna4.cloud/patrimonio/8e37e451-de6f-45d3-9634-4a291138b7fe)
 

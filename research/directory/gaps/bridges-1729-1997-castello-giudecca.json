@@ -85,7 +85,25 @@
     "holder": "Archivio Municipale di Venezia",
     "notes": [
       "research/notes/city/bridges-1729-1997.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Two conflicts are resolved. Conoscere Venezia’s editor, citing Zucchetta, gives the Ponte de Quintavalle as first built in 1910, accepted in 1912 and rebuilt in 1929 and 1964, so “1829” is a misreading of 1929. A transcription of Tassini (1887) gives the Ponte Marco Polo as timber from 1834 and iron from 1860. The Ponte Longo (1893 or 1895), the stone Marco Polo (1912 or 1914) and the Arsenale swing bridge remain open.",
+        "it": "Due conflitti sono risolti. Il curatore di Conoscere Venezia, citando Zucchetta, dà il ponte de Quintavalle costruito nel 1910, collaudato nel 1912 e rifatto nel 1929 e nel 1964, quindi il “1829” è una svista per 1929. Una trascrizione di Tassini (1887) dà il ponte Marco Polo in legno dal 1834 e in ferro dal 1860. Restano aperti il ponte Longo (1893 o 1895), il Marco Polo in pietra (1912 o 1914) e il ponte girevole dell’Arsenale."
+      },
+      "next": {
+        "en": "Read Zucchetta’s Venezia ponte per ponte (1992) for the Ponte Longo, the stone Marco Polo and the Arsenale swing bridge.",
+        "it": "Leggere Venezia ponte per ponte di Zucchetta (1992) per il ponte Longo, il Marco Polo in pietra e il ponte girevole dell’Arsenale."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/?p=36695",
+        "https://www.gpmeneghin.com/ponti/castello/polo.php",
+        "https://sezione-storica.insula.it/interventi/ponte-longo/",
+        "https://www.conoscerevenezia.it/?p=37947",
+        "https://www.conoscerevenezia.it/?p=118890"
+      ]
+    }
   },
   {
     "id": "bridges-giudecca-junghans-crossings",
@@ -103,7 +121,22 @@
     },
     "notes": [
       "research/notes/city/bridges-1729-1997.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "The Ministry of Culture’s atlas of contemporary architecture dates the ex-Junghans scheme 1995–2003 and says it adds a new canal and a new dock. Cino Zucchi’s project page dates the competition and master plan to 1996–1997 and mentions a new canal across the south residential block. Neither names the Rio dei Scorzeri or gives the year the canal was cut. The 1997 data already hold both bridges back and draw the Junghans ground as land.",
+        "it": "L’atlante dell’architettura contemporanea del Ministero della cultura data il piano ex Junghans 1995–2003 e dice che aggiunge un nuovo canale e una nuova darsena. La pagina di progetto di Cino Zucchi data concorso e piano al 1996–1997 e cita un nuovo canale attraverso il blocco residenziale sud. Nessuna delle due nomina il rio dei Scorzeri né dà l’anno dello scavo. I dati del 1997 tengono già fuori i due ponti e disegnano a terra l’area Junghans."
+      },
+      "next": {
+        "en": "Find a dated record of the cut, such as a building permit, a works report or a dated photograph, then add the canal and its two bridges to post-1997.json.",
+        "it": "Trovare un documento datato dello scavo, come una licenza edilizia, una relazione dei lavori o una foto datata, poi aggiungere il canale e i due ponti a post-1997.json."
+      },
+      "sources": [
+        "https://atlantearchitetturacontemporanea.cultura.gov.it/en/edilizia-residenziale-ex-junghans-venezia/",
+        "https://www.zucchiarchitetti.com/projects/urban-design/pu002/"
+      ]
+    }
   },
   {
     "id": "bridges-castello-paludo-parade-ground-surface",

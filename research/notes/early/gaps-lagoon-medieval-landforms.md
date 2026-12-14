@@ -68,6 +68,8 @@ Checked on 11 December 2026 against [the lagoon synthesis](early-lagoon.md), [th
 
 ## early-lagoon-zendrini-plates
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-early-lagoon.md](../registers/answers-2026-12-14-early-lagoon.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open.** Both digitised Google books in Internet Archive contain the 1811 second tome. Its table of contents starts with book VI and its engraved plates follow the topical index. I inspected the fold-outs in the more complete scan (PDF pp. 425–457). Plate XXI (PDF p. 425) is the Taglio Novissimo, labelled 1604–1610. Plate XXXIII (PDF p. 449) shows the 1684 regulation of the Sile, with separate labels for the Piave Vecchia, Lio Maggior and the Porto dei Treporti. The two requested medieval time slices were absent from these plates. As an alternative, I inspected CARG figs. 54–56 (pp. 99–101), which give later reconstructions of changes in the Lido and Cavallino coastal setting. They are useful corroboration of later movement of the spit and mouths, though their time slices cannot stand for the original plates “1350” and “1400.” The Comune endpoint for D’Alpaos returned a short HTML response. [Zendrini 1811, scanned second tome](https://archive.org/details/bub_gb_9Yj24hPjHOMC) · [Second scan](https://archive.org/details/bub_gb_CwjjUjTtRuQC) · [CARG 128 notes, figs. 54–56](https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf)
 
 **Finding (EN).** Two scans duplicate the second tome and do not supply the named plates. The CARG reconstructions cover other dates.

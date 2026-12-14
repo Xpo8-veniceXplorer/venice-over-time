@@ -81,21 +81,23 @@
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/medieval.md",
       "research/notes/early/paolino-registration.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
+      "research/notes/early/gaps-lagoon-medieval-monuments.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The literature distinguishes the fourteenth-century sheet from the possibility of older underlying geography. A specialist collation of c. 7r, its inks and labels against dated parish or convent changes remains necessary.",
-        "it": "Gli studi distinguono il foglio trecentesco dalla possibile base geografica più antica. Resta necessario un confronto specialistico di c. 7r, degli inchiostri e delle iscrizioni con i cambiamenti datati di parrocchie e conventi."
+        "en": "Dale’s Speculum article has been read. It places the plan on fol. 7r of the working manuscript of the Chronologia magna, Marciana lat. Z. 399 (=1610), dated to the 1320s, but does not date the labels. The city’s history of the Arsenale dates the plan to about 1323 and reports that Bellavitis rejected Temanza’s 12th-century reading.",
+        "it": "È stato letto l’articolo di Dale su Speculum. Colloca la pianta alla c. 7r del manoscritto di lavoro della Chronologia magna, Marciana lat. Z. 399 (=1610), datato agli anni Venti del Trecento, ma non data le didascalie. La storia dell’Arsenale del Comune data la pianta al 1323 circa e riferisce che Bellavitis respinse la lettura duecentesca del Temanza."
       },
       "next": {
-        "en": "A specialist dating of the sheet and of its labels.",
-        "it": "Una datazione specialistica del foglio e delle sue scritte."
+        "en": "Read Marcon’s codicological study and Bellavitis’s argument against Temanza, then compare the labels with dated church foundations such as the Servi (1316–1317).",
+        "it": "Leggere lo studio codicologico di Marcon e l’argomento di Bellavitis contro il Temanza, poi confrontare le didascalie con fondazioni datate come i Servi (1316–1317)."
       },
       "sources": [
-        "https://www.cini.it/wp-content/uploads/2026/10/AV-66-2009.pdf",
         "https://www.journals.uchicago.edu/doi/10.1086/722669",
+        "https://web.archive.org/web/20261005133746/https://www.comune.venezia.it/it/content/storia-dellarsenale-venezia",
+        "https://www.cini.it/wp-content/uploads/2026/10/AV-66-2009.pdf",
         "https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro"
       ]
     }
@@ -405,7 +407,7 @@
     "places": [
       "basilica-di-san-marco"
     ],
-    "status": "contested",
+    "status": "source",
     "text": {
       "en": "When were the basilica’s raised timber domes built? The Procuratoria dates the lead-covered shells to the 13th century, Boston College gives 1231 without a primary reference, and the Sant’Alipio mosaic shows them by c. 1265 on the Procuratoria’s dating.",
       "it": "Quando furono costruite le cupole rialzate in legno della basilica? La Procuratoria data i gusci rivestiti di piombo al Duecento, il Boston College indica il 1231 senza riferimento primario, e il mosaico di Sant’Alipio le mostra già verso il 1265 secondo la datazione della Procuratoria."
@@ -417,19 +419,22 @@
     "notes": [
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/ducal.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
+      "research/notes/early/gaps-lagoon-medieval-monuments.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The mosaic anchors the visible raised profile by around 1265.",
-        "it": "Il mosaico attesta il profilo rialzato visibile entro il 1265 circa."
+        "en": "The readings now agree. Fregonese and Taffurelli (ISPRS 2009) bracket the raised shells between a south-transept mosaic of about 1210, which shows low roofs, and the Sant’Alipio mosaic of about 1270. Piana (2019), proto of San Marco, dates them to the first half of the 13th century, over domes first covered in lead, and says they were wholly destroyed in 1419. So c. 1200 has low domes and c. 1346 raised shells. No primary record of the construction is known.",
+        "it": "Le letture ora concordano. Fregonese e Taffurelli (ISPRS 2009) collocano le sovracupole tra un mosaico del transetto sud del 1210 circa, con coperture basse, e il mosaico di Sant’Alipio del 1270 circa. Piana (2019), proto di San Marco, le data alla prima metà del Duecento, su cupole coperte prima di piombo, e scrive che furono distrutte del tutto nel 1419. Dunque cupole basse nel 1200 circa e sovracupole nel 1346 circa. Non si conosce un documento primario della costruzione."
       },
       "next": {
-        "en": "Find a dated building account for the 1231 attribution or a fabric survey with dated timber and an assessment of replacements.",
-        "it": "Cercare il conto di fabbrica che giustifichi il 1231 o un rilievo delle strutture con datazione dei legni e valutazione delle sostituzioni."
+        "en": "Read the full text of Piana (2019) for the archive records he cites, and look for a Procuratoria account of the first timber works between 1210 and 1270.",
+        "it": "Leggere il testo completo di Piana (2019) per i documenti d’archivio citati e cercare un conto della Procuratoria sui primi lavori lignei tra il 1210 e il 1270."
       },
       "sources": [
+        "https://www.isprs.org/proceedings/xxxviii/5-w1/pdf/fregonese_taffurelli.pdf",
+        "https://air.iuav.it/handle/11578/276687",
         "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
         "https://library.bc.edu/venetianart/exhibits/show/byzantine-venice--basilica-of-/plan",
         "https://www.basilicasanmarco.it/wp-content/uploads/2022/03/Cavalli-mosaico-S-Alipio.jpg"
@@ -456,19 +461,21 @@
     "notes": [
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/ducal.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
+      "research/notes/early/gaps-lagoon-medieval-monuments.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The horses stood on the west front by the date of the mosaic.",
-        "it": "I cavalli erano sulla facciata ovest alla data del mosaico."
+        "en": "Martin da Canal’s Estoires de Venise, written about 1267–1275, was searched in Archivio storico italiano 8 (1845) for the copper horses on the portal. No passage names them.",
+        "it": "Le Estoires de Venise di Martino da Canal, scritte verso il 1267–1275, sono state cercate in Archivio storico italiano 8 (1845) per i cavalli di rame sul portale. Nessun passo li nomina."
       },
       "next": {
-        "en": "Find a dated Procuratoria account or late thirteenth-century notice recording placement above the principal portal.",
-        "it": "Cercare un conto datato della Procuratoria o una notizia duecentesca sulla posa sopra il portale maggiore."
+        "en": "Find a dated Procuratoria account or a late 13th-century notice recording the placement above the main portal.",
+        "it": "Cercare un conto datato della Procuratoria o una notizia di fine Duecento sulla posa sopra il portale maggiore."
       },
       "sources": [
+        "https://archive.org/details/archiviostoricoi08depuuoft",
         "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
         "https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/"
       ]
@@ -533,21 +540,22 @@
     "notes": [
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/ducal.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
+      "research/notes/early/gaps-lagoon-medieval-monuments.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The Düsseldorf impression verifies a pointed cap in the 1480s before the 1489 loss.",
-        "it": "L’esemplare di Düsseldorf verifica una cuspide acuta negli anni 1480, prima della perdita del 1489."
+        "en": "The British Museum page for impression 1904,0206.2.2 offers only a 361 × 450 pixel preview of a print 1,620 mm wide, too small to read the spire. No measured record of the medieval tower was found.",
+        "it": "La pagina del British Museum per l’esemplare 1904,0206.2.2 offre solo un’anteprima di 361 × 450 pixel di una stampa larga 1.620 mm, troppo piccola per leggere la cuspide. Non è stato trovato un rilievo della torre medievale."
       },
       "next": {
-        "en": "Compare the British Museum impression and test whether the pyramid documented in the late record can be tied to the twelfth-century works.",
-        "it": "Confrontare l’esemplare del British Museum e verificare se la piramide documentata dalla fonte tarda possa collegarsi ai lavori del XII secolo."
+        "en": "Order a high-resolution image of the British Museum impression, or compare another high-resolution impression of Reuwich’s view with the Düsseldorf one.",
+        "it": "Richiedere un’immagine ad alta risoluzione dell’esemplare del British Museum, o confrontare con quello di Düsseldorf un altro esemplare ad alta risoluzione della veduta di Reuwich."
       },
       "sources": [
-        "https://commons.wikimedia.org/wiki/File:Venedig,_Vedute_Erhard_Reuwichs_in_Peregrinationes_in_terram_sanctam,_Mainz_1486.jpg",
-        "https://www.britishmuseum.org/collection/object/P_1904-0206-2-2"
+        "https://www.britishmuseum.org/collection/object/P_1904-0206-2-2",
+        "https://commons.wikimedia.org/wiki/File:Venedig,_Vedute_Erhard_Reuwichs_in_Peregrinationes_in_terram_sanctam,_Mainz_1486.jpg"
       ]
     }
   },
@@ -648,57 +656,24 @@
     },
     "notes": [
       "research/notes/early/early-1200-1346.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
+      "research/notes/early/gaps-lagoon-medieval-monuments.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "A local late-twelfth-century surface and a later chronicle reporting paving in 1262 both require comparison to the excavation sequence.",
-        "it": "Una pavimentazione locale di fine XII secolo e una cronaca tarda che riferisce la posa nel 1262 vanno confrontate con la sequenza di scavo."
+        "en": "The Insula paper (Benedetti, from Dalle Piane 1992) has been read. It dates the first paving to about 1267 under Ranieri Zeno, in herringbone brick. Istrian stone strips dividing it into squares date from 1392 under Antonio Venier. Miozzi found herringbone brick without stone strips about 80 cm down and attributed it, with caution, to 1267. Boni found brick on edge at 40 cm. The date is a secondary report, and no brick size or course direction is given.",
+        "it": "È stato letto il quaderno Insula (Benedetti, da Dalle Piane 1992). Data la prima pavimentazione al 1267 circa, sotto Ranieri Zeno, in mattoni a spina di pesce. Le liste di pietra d’Istria che la dividono in riquadri risalgono al 1392, sotto Antonio Venier. Miozzi trovò a circa 80 cm un ammattonato a spina senza liste e lo attribuì con cautela al 1267. Boni trovò mattoni in taglio a 40 cm. La data è un resoconto secondario e mancano misure dei mattoni e direzione dei corsi."
       },
       "next": {
-        "en": "Obtain the context register, plan and brick course measurements and identify the cited Insula study.",
-        "it": "Reperire registro stratigrafico, pianta e misure dei corsi di mattoni e identificare lo studio Insula citato."
+        "en": "Read Berchet and Saccardo (1892) and Miozzi’s soundings for brick sizes, levels and extent, and look for the act of about 1267 in the Maggior Consiglio deliberations.",
+        "it": "Leggere Berchet e Saccardo (1892) e i saggi di Miozzi per misure dei mattoni, quote ed estensione, e cercare l’atto del 1267 circa nelle deliberazioni del Maggior Consiglio."
       },
       "sources": [
+        "https://www.insula.it/images/pdf/resource/_imgpdf/290.pdf",
         "https://www.archeomedia.net/venezia-archeologia-in-piazza-san-marco/",
         "https://archive.org/details/gri_33125014620641/page/n250/mode/1up",
         "https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/"
-      ]
-    }
-  },
-  {
-    "id": "early-fondaco-tedeschi-plan",
-    "areaEditions": [
-      "san-marco/c1346"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The German merchants’ fondaco across from the Rialto market is drawn with generic dimensions, and its exact plan before 1505 is open.",
-      "it": "Il fondaco dei mercanti tedeschi di fronte al mercato di Rialto è disegnato con misure generiche, e la sua pianta esatta prima del 1505 resta aperta."
-    },
-    "settle": {
-      "en": "A dated plan or record of the fondaco before 1505.",
-      "it": "Una pianta o un documento datato del fondaco anteriore al 1505."
-    },
-    "notes": [
-      "research/notes/early/medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "Post-fire acquisitions show the boundary changed.",
-        "it": "Gli acquisti dopo l’incendio indicano modifiche dei confini."
-      },
-      "next": {
-        "en": "Locate pre-fire lease or building clauses naming the Grand Canal, side calle and adjoining owners, and reconcile with the 1505–1506 acquisitions.",
-        "it": "Individuare clausole edilizie o locazioni anteriori che nominino Canal Grande, calle laterale e proprietari vicini e confrontarle con gli acquisti del 1505–1506."
-      },
-      "sources": [
-        "https://archive.org/details/derfondacodeited01simouoft/page/n372/mode/1up",
-        "https://archive.org/details/derfondacodeited01simouoft/page/n376/mode/1up",
-        "https://edizionicafoscari.unive.it/en/edizioni4/libri/978-88-6969-670-1/the-medieval-rialto-the-transformation-of-an-area/"
       ]
     }
   },
@@ -723,19 +698,21 @@
     "notes": [
       "research/notes/early/medieval.md",
       "research/notes/early/early-1200-1346.md",
-      "research/notes/early/gaps-lagoon-medieval-sites.md"
+      "research/notes/early/gaps-lagoon-medieval-sites.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The abbey dates the destruction to the 1223 earthquake and locates a presumed early doorway at the Chapel of the Deposition. Its account gives neither the medieval wall circuit nor the claimed 1229 completion date.",
-        "it": "L’abbazia data la distruzione al terremoto del 1223 e colloca un presunto ingresso antico presso la cappella della Deposizione. Il suo resoconto non documenta il perimetro delle murature medievali né il presunto completamento del 1229."
+        "en": "Corner (1758), pp. 467–481, gives no rebuilding after the earthquake of 1223 and no completion in 1229. He records the body of Saint Stephen brought in 1210, Honorius III’s privilege of 6 May 1224 and the consecration of the church in June 1419. The date of 1229 still rests on one source.",
+        "it": "Il Corner (1758), pp. 467–481, non riporta una ricostruzione dopo il terremoto del 1223 né un completamento nel 1229. Registra il corpo di Santo Stefano giunto nel 1210, il privilegio di Onorio III del 6 maggio 1224 e la consacrazione della chiesa nel giugno 1419. La data del 1229 poggia ancora su una sola fonte."
       },
       "next": {
-        "en": "Locate the record Venipedia uses for completion by 1229, then check it against the monastery's archive for the object of the work. Survey the chapel's doorway and the walls below or beside the Palladian church for a plan tied to phases.",
-        "it": "Individuare il documento usato da Venipedia per il termine del 1229 e verificare nell’archivio monastico l’oggetto dei lavori. Rilevare il portale della cappella e le murature sotto o accanto alla chiesa palladiana per una pianta per fasi."
+        "en": "Look for the 1229 completion in Lanfranchi’s edition of the San Giorgio Maggiore documents, and for any excavation plan of the medieval church below the Palladian one.",
+        "it": "Cercare il completamento del 1229 nell’edizione Lanfranchi dei documenti di San Giorgio Maggiore e un’eventuale pianta di scavo della chiesa medievale sotto quella palladiana."
       },
       "sources": [
+        "https://archive.org/details/notiziestoriched00corn",
         "https://www.abbaziasangiorgio.it/comunita-benedettina/",
         "https://www.abbaziasangiorgio.it/visite-guidate/",
         "https://venipedia.it/it/enciclopedia/san-giorgio-maggiore",
@@ -800,19 +777,21 @@
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/early-landmark-history.md",
       "research/notes/early/medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
+      "research/notes/early/gaps-lagoon-medieval-monuments.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "A pedestrian bridge is documented by 1264, while the twelfth-century claims remain chronicle-based.",
-        "it": "Un ponte pedonale è attestato entro il 1264, mentre le date del XII secolo restano cronachistiche."
+        "en": "Agazzi (2022), p. 9 and n. 10, says late chronicles put the bridge in the 12th century, but reliable documents point to the 13th, before 1264. Until then people crossed by ferry and barge. She cites Cessi and Alberti (1934), pp. 163–164, Calabi and Morachiello (1987), pp. 173–175, and Dorigo (2003), pp. 163–165 and 849. The dates of 1173 and c. 1180 rest on chronicles.",
+        "it": "Agazzi (2022), p. 9 e n. 10, scrive che le cronache tarde pongono il ponte nel XII secolo, ma i documenti attendibili indicano il XIII, prima del 1264. Fino ad allora si passava con traghetti e barche. Cita Cessi e Alberti (1934), pp. 163–164, Calabi e Morachiello (1987), pp. 173–175, e Dorigo (2003), pp. 163–165 e 849. Le date del 1173 e del 1180 circa poggiano su cronache."
       },
       "next": {
-        "en": "Read the acts in Cessi–Alberti pp. 163–164 to identify the earliest reference and its type of crossing.",
-        "it": "Leggere gli atti in Cessi–Alberti, pp. 163–164, per individuare la prima menzione e il tipo di passaggio."
+        "en": "Read Cessi and Alberti, pp. 163–164, in a library copy to name the earliest act and the kind of crossing it describes.",
+        "it": "Leggere Cessi e Alberti, pp. 163–164, in una copia di biblioteca per individuare l’atto più antico e il tipo di passaggio che descrive."
       },
       "sources": [
+        "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf",
         "https://edizionicafoscari.unive.it/en/edizioni4/libri/978-88-6969-670-1/the-medieval-rialto-the-transformation-of-an-area/",
         "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
       ]
@@ -839,19 +818,21 @@
     "notes": [
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
+      "research/notes/early/gaps-lagoon-medieval-monuments.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The ramps and shops in the illustrated comparison belong to the later timber bridge.",
-        "it": "Rampe e botteghe nel confronto figurativo appartengono al ponte ligneo più tardo."
+        "en": "Agazzi (2022), p. 9 and n. 11, says the bridge was a timber drawbridge that opened for ships until the 16th century. The ramps lined with shops seen in Carpaccio and de’ Barbari date from the restoration of 1458. Before that the bridge had no shops. So c. 1346 has no shops and a lifting span. The deck profile, span and pile bents are still unrecorded.",
+        "it": "Agazzi (2022), p. 9 e n. 11, scrive che fino al Cinquecento il ponte fu un ponte levatoio di legno che si apriva per le navi. Le rampe con botteghe di Carpaccio e de’ Barbari risalgono al restauro del 1458. Prima il ponte non aveva botteghe. Nel 1346 circa: niente botteghe e campata mobile. Profilo, luce e stilate restano ignoti."
       },
       "next": {
-        "en": "Find a thirteenth- or fourteenth-century repair order or depiction recording deck profile and pile bents.",
-        "it": "Cercare un ordine di riparazione o una raffigurazione del XIII–XIV secolo col profilo dell’impalcato e le file di pali."
+        "en": "Read Cessi and Alberti, pp. 169–170, for the repair acts before 1458 and any measure of the deck or the piles.",
+        "it": "Leggere Cessi e Alberti, pp. 169–170, per gli atti di restauro prima del 1458 e le eventuali misure di impalcato e pali."
       },
       "sources": [
+        "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf",
         "https://edizionicafoscari.unive.it/en/edizioni4/libri/978-88-6969-670-1/the-medieval-rialto-the-transformation-of-an-area/",
         "https://www.conoscerevenezia.it/?p=22584"
       ]
@@ -914,17 +895,18 @@
     },
     "notes": [
       "research/notes/early/medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-sites.md"
+      "research/notes/early/gaps-lagoon-medieval-sites.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The convent dates the second church to 28 April 1250 and describes a building about 50 × 25 m with three apsidal chapels towards the water. Construction of the present, oppositely oriented church began around 1330. The account leaves the extent standing at c. 1346 unresolved.",
-        "it": "Il convento data la seconda chiesa al 28 aprile 1250 e descrive un edificio di circa 50 × 25 m con tre cappelle absidali verso l’acqua. La chiesa attuale, orientata in senso opposto, fu iniziata intorno al 1330. Il resoconto non precisa quali parti fossero in piedi nel 1346 circa."
+        "en": "Searches for a phase plan of the Frari found only the convent’s own page and general histories, which repeat 28 April 1250 and about 1330. No measured phase plan is online.",
+        "it": "Le ricerche di una pianta per fasi dei Frari hanno trovato solo la pagina del convento e storie generali, che ripetono il 28 aprile 1250 e il 1330 circa. Nessuna pianta per fasi è in rete."
       },
       "next": {
-        "en": "Locate the transverse walls and chapels of the 1250 church and the construction break after the covered Gothic crossing on a measured phase plan. Begin with Cavazzana Romanelli's archive and fabric study, pp. 13–32, and the Frari restoration survey.",
-        "it": "Localizzare su un rilievo per fasi i muri trasversali e le cappelle della chiesa del 1250 e la cesura di cantiere dopo la crociera gotica coperta. Partire dallo studio documentario e murario di Cavazzana Romanelli, pp. 13–32, e dai rilievi dei restauri."
+        "en": "Read Cavazzana Romanelli’s archive and fabric study, pp. 13–32, and the Frari restoration surveys in a library.",
+        "it": "Leggere in biblioteca lo studio di Cavazzana Romanelli, pp. 13–32, e i rilievi dei restauri dei Frari."
       },
       "sources": [
         "https://www.basilicadeifrari.it/frati-minori-conventuali/",
@@ -1027,19 +1009,21 @@
     "notes": [
       "research/notes/early/early-1200-1346.md",
       "research/notes/early/arsenale.md",
-      "research/notes/early/gaps-lagoon-medieval-sites.md"
+      "research/notes/early/gaps-lagoon-medieval-sites.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The municipal history treats 1104 as a conventional date. The quoted June 1138 charter locates San Daniele without naming the Arsenal. The grant of 11 April 1220, surviving in a copy authenticated in 1326, names an existing arsena as a boundary.",
-        "it": "La storia comunale considera il 1104 una data convenzionale. Il passo citato dell’atto del giugno 1138 localizza San Daniele senza nominare l’Arsenale. Nella concessione dell’11 aprile 1220, conservata in copia autenticata nel 1326, figura come confine un’arsena già esistente."
+        "en": "Wilson and Favotto (2023) give 1104 without a source. The city’s history calls 1104 a conventional date. Neither adds an earlier act naming the yard.",
+        "it": "Wilson e Favotto (2023) danno il 1104 senza fonte. La storia del Comune lo dice data convenzionale. Nessuno dei due aggiunge un atto anteriore che nomini l’Arsenale."
       },
       "next": {
-        "en": "Look for an earlier public expenditure, concession or boundary act naming the yard and its commissioning. Check ASVe, Codice diplomatico veneziano no. 881 for the complete 1138 charter and any contemporary annotations.",
-        "it": "Cercare una spesa pubblica, concessione o atto confinario anteriore che nomini il cantiere e la sua istituzione. Verificare in ASVe, Codice diplomatico veneziano n. 881 il testo integrale del 1138 e le eventuali annotazioni coeve."
+        "en": "Check Codice diplomatico veneziano no. 881 for the complete charter of 1138, and look for a public act before 1220 naming the yard.",
+        "it": "Controllare il Codice diplomatico veneziano n. 881 per il testo completo del 1138 e cercare un atto pubblico anteriore al 1220 che nomini l’Arsenale."
       },
       "sources": [
+        "https://eprints.gla.ac.uk/294294/",
         "https://web.archive.org/web/20261005133746/https://www.comune.venezia.it/it/content/storia-dellarsenale-venezia",
         "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
         "https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i"
@@ -1065,21 +1049,23 @@
     },
     "notes": [
       "research/notes/early/arsenale.md",
-      "research/notes/early/gaps-lagoon-medieval-sites.md"
+      "research/notes/early/gaps-lagoon-medieval-sites.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Menichelli identifies the surviving Isolotto slip as one of eighteen of the first half of the fourteenth century. The municipality presents the twenty-four open slips as a hypothesis. Dorigo’s roof orders of 2 December 1281 concern Candia and Corone.",
-        "it": "Menichelli identifica lo scalo superstite dell’Isolotto fra i diciotto della prima metà del Trecento. Il Comune presenta i ventiquattro scali scoperti come ipotesi. Gli ordini di copertura del 2 dicembre 1281 citati da Dorigo riguardano Candia e Corone."
+        "en": "The city’s history repeats that the first 24 slips were covered only later, and names new sheds of 1303–1325. Wilson and Favotto start in 1400. No dated record of the first covers was found.",
+        "it": "La storia del Comune ripete che i primi 24 scali furono coperti solo più tardi e cita nuove tettoie del 1303–1325. Wilson e Favotto partono dal 1400. Non si è trovato un documento datato delle prime coperture."
       },
       "next": {
-        "en": "A dated record of the first slip covers.",
-        "it": "Cercare una spesa veneziana per sostegni, legname o tegole che nomini uno scalo del Vecchio, oppure una sequenza datata di incastri o buche di palo nel Vecchio. Le strutture trecentesche localizzate sono del Nuovo."
+        "en": "Read Concina’s L’Arsenale della Repubblica di Venezia on the first tezoni and the patroni’s accounts.",
+        "it": "Leggere L’Arsenale della Repubblica di Venezia di Concina sui primi tezoni e sui conti dei patroni."
       },
       "sources": [
-        "https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf",
         "https://web.archive.org/web/20261005133746/https://www.comune.venezia.it/it/content/storia-dellarsenale-venezia",
+        "https://eprints.gla.ac.uk/294294/",
+        "https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf",
         "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
       ]
     }
@@ -1104,19 +1090,23 @@
     },
     "notes": [
       "research/notes/early/arsenale.md",
-      "research/notes/early/gaps-lagoon-medieval-sites.md"
+      "research/notes/early/gaps-lagoon-medieval-sites.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Concina identifies a landing opposite the towered water gate on the ceremonial route of 1467–68. The Cleveland impression of the 1500 woodcut shows two crenellated towers there. Neither source dates their original construction.",
-        "it": "Concina identifica un approdo di fronte alla porta d’acqua turrita lungo il percorso cerimoniale del 1467–68. Nell’esemplare di Cleveland della xilografia del 1500 si distinguono due torri merlate in quel punto. Nessuna delle due fonti ne data la costruzione originaria."
+        "en": "Both works cited for 1377–1440 have been read, and neither gives that date. Wilson and Favotto cover 1400–1800 and do not mention the towers. The city’s history dates the crenellated walls with square towers to 1569 and gives no date for the water-gate towers. Venezia Museo says the original towers are those of de’ Barbari’s view, pulled down in 1686 and rebuilt taller by Tremignon. The towers stand by 1500; their first construction is undated.",
+        "it": "Entrambe le opere citate per il 1377–1440 sono state lette e nessuna riporta quella data. Wilson e Favotto trattano il 1400–1800 e non citano le torri. La storia del Comune data al 1569 le mura merlate con torri quadrate e non data le torri della porta d’acqua. Venezia Museo scrive che le torri originali sono quelle della veduta di de’ Barbari, demolite nel 1686 e ricostruite più alte da Tremignon. Le torri esistono nel 1500; la prima costruzione non è datata."
       },
       "next": {
-        "en": "The 1467–1468 route and the 1500 impression bound the medieval form. Retrieve the passage in Wilson and Favotto and the municipal entry behind 1377–1440, then verify whether their sources concern original construction or repair.",
-        "it": "Il percorso del 1467–1468 e la veduta del 1500 attestano la forma medievale. Reperire il passo di Wilson e Favotto e la voce comunale alla base del 1377–1440 e verificare se i documenti riguardino costruzione o riparazione."
+        "en": "Drop the 1377–1440 reading, which has no source. Check whether Paolino’s plan of the 1320s shows towers at the water entrance, and read Concina on the gate.",
+        "it": "Lasciar cadere la lettura 1377–1440, priva di fonte. Verificare se la pianta di Paolino degli anni Venti del Trecento mostra torri all’ingresso d’acqua e leggere Concina sulla porta."
       },
       "sources": [
+        "https://eprints.gla.ac.uk/294294/",
+        "https://web.archive.org/web/20261005133746/https://www.comune.venezia.it/it/content/storia-dellarsenale-venezia",
+        "https://www.veneziamuseo.it/ARSENAL/schede_arsenal/porta_mar.htm",
         "https://www.treccani.it/enciclopedia/dal-medioevo-al-primo-rinascimento-l-architettura_(Storia-di-Venezia)/",
         "https://www.clevelandart.org/art/1949.565",
         "https://doi.org/10.1108/JMH-10-2022-0056"
@@ -1182,21 +1172,22 @@
     },
     "notes": [
       "research/notes/early/arsenale.md",
-      "research/notes/early/gaps-lagoon-medieval-sites.md"
+      "research/notes/early/gaps-lagoon-medieval-sites.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Dorigo n. 78 sends the earliest ropewalks on the lake margin back to Concina p. 28 and explicitly calls the underlying sources chronicles. The city's “Fasi Storiche” names cordage stores, oar manufacture and pitch deposits in the 1310–1350 expansion and calls the strip south of the Nuovo the Campagna. Menichelli fig. 2 no. 1 locates the later Corderie in the current exhibition plan. The map position of that building cannot date the earlier workshops' boundaries.",
-        "it": "Dorigo, richiamando Concina (p. 28), attribuisce alle cronache la notizia delle prime corderie sul margine del lago. La storia dell’Arsenale pubblicata dal Comune colloca depositi di cordami, produzione di remi e depositi di pece nell’ampliamento del 1310–1350 e chiama Campagna la fascia a sud dell’Arsenale Nuovo. La pianta di Menichelli localizza le Corderie successive. I confini delle officine medievali restano da individuare."
+        "en": "The city’s history was read again. It names cordage stores, oar works and pitch stores of 1310–1350 south of the Arsenale Nuovo, in the Campagna, without outlines. Nothing new was found.",
+        "it": "È stata riletta la storia del Comune. Cita magazzini di corde, officina dei remi e depositi di pece del 1310–1350 a sud dell’Arsenale Nuovo, nella Campagna, senza contorni. Nulla di nuovo."
       },
       "next": {
-        "en": "Read Concina's chronicles and search the Arsenal patroni's expenditure or property descriptions for corners shared with the Campagna, the basin or the Celestia before tracing the Tana, oarshop or pitch stores.",
-        "it": "Leggere le cronache citate da Concina e cercare nelle spese o descrizioni patrimoniali dei patroni d’Arsenale confini con la Campagna, la darsena o la Celestia prima di tracciare Tana, remèr o depositi di pece."
+        "en": "Read Concina’s chronicles and the patroni’s property records for corners shared with the Campagna or the Celestia.",
+        "it": "Leggere le cronache di Concina e gli atti patrimoniali dei patroni per i confini con la Campagna o la Celestia."
       },
       "sources": [
-        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
         "https://web.archive.org/web/20261005133746/https://www.comune.venezia.it/it/content/storia-dellarsenale-venezia",
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
         "https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf"
       ]
     }
@@ -1220,19 +1211,22 @@
     },
     "notes": [
       "research/notes/early/medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-sites.md"
+      "research/notes/early/gaps-lagoon-medieval-sites.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The Dominicans' “History” names Benvenuto da Bologna and Nicolò da Imola and locates the inscription for completion in 1368 at the first arch to the left of the organ. Crouzet-Pavan nn. 15–16 distinguishes the 1234 inundated grant, ASVe, SS. Giovanni e Paolo, b. B, fasc. 30, c. 1, and three records of building and reclamation in 1278. Moretti p. 642 uses the precinct as a case of growth on filled ground and locates the later convent chronicle in Bertoliana ms. 305 (3456), n. 3. These give an early church precinct and the later completion, with the extent of Gothic masonry in 1346 undocumented.",
-        "it": "La concessione del 1234 riguarda terreno allagato e tre atti del 1278 documentano lavori di costruzione e bonifica. La storia pubblicata dai domenicani colloca sul primo arco a sinistra dell’organo l’iscrizione che data il compimento al 1368. Moretti individua la cronaca conventuale posteriore nel ms. 305 (3456), n. 3, della Bertoliana. Questi riscontri lasciano aperta l’estensione della muratura gotica già in opera nel 1346."
+        "en": "The basilica’s history page gives yearly state grants from 1333 to 1344, worked stone from the Doge’s Palace in 1343, a halt in 1345 and a restart in 1355, the naves complete by the inscription of 1368, and consecration on 14 November 1430. Bisson (2013), pp. 20–46, reads the style moving from the apse area westward and places the transept well advanced by the end of the 1360s. Neither says which walls stood in 1346.",
+        "it": "La pagina storica della basilica dà contributi pubblici annui dal 1333 al 1344, pietre lavorate del Palazzo Ducale nel 1343, la sospensione nel 1345 e la ripresa nel 1355, le navate compiute secondo l’iscrizione del 1368 e la consacrazione il 14 novembre 1430. Bisson (2013), pp. 20–46, legge lo stile che procede dall’area absidale verso ovest e colloca il transetto a buon punto alla fine degli anni Sessanta del Trecento. Nessuno dei due dice quali muri esistessero nel 1346."
       },
       "next": {
-        "en": "Examine the original arch inscription and test its date against dated burials and bonded or abutting masonry at the east end. Read Curti's chronicle against the building accounts to verify the 1333 start and the named campaigns.",
-        "it": "Esaminare l’iscrizione originale dell’arco e confrontarne la data con sepolture datate e ammorsature o accostamenti all’estremità orientale. Confrontare la cronaca del Curti con i conti di fabbrica per verificare l’avvio del 1333 e le campagne nominate."
+        "en": "Read the grants of 1333–1344 in the Maggior Consiglio or Senate registers for the part of the church they fund, and Iacobini’s fabric study cited by Bisson.",
+        "it": "Leggere i contributi del 1333–1344 nei registri del Maggior Consiglio o del Senato per la parte di chiesa finanziata, e lo studio di Iacobini citato da Bisson."
       },
       "sources": [
+        "http://ahs.webngo.net/storia/basilica-esterno/",
+        "https://www.academia.edu/5105670",
         "https://santigiovanniepaolo.it/en/mission-and-history/",
         "https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/",
         "https://www.persee.fr/doc/mefr_1123-9891_2004_num_116_2_10144"
@@ -1257,19 +1251,21 @@
     "notes": [
       "research/notes/city/period-city-medieval.md",
       "research/notes/early/gaps-lagoon-medieval-sites.md",
-      "research/notes/registers/gaps-piazza-and-medieval-evidence.md"
+      "research/notes/registers/gaps-piazza-and-medieval-evidence.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The diocesan inventory of Sant’Elena Imperatrice, record 2138, dates the foundation to 1175, the arrival of the relics to 1211, assignment to the Augustinian canons to 1233 and rebuilding to 1439. The detached complex in the 1500 woodcut therefore postdates the rebuilding. Neither its depiction nor the church inventory identifies a medieval bank or wall tied to the c. 1200 and c. 1346 ground plans.",
-        "it": "La scheda diocesana 2138 di Sant’Elena Imperatrice data la fondazione al 1175, la traslazione delle reliquie al 1211, l’affidamento ai canonici agostiniani al 1233 e la ricostruzione al 1439. Il complesso isolato della xilografia del 1500 è dunque successivo alla ricostruzione. Né la veduta né la scheda individuano una riva o un muro medievali riferibili alle piante del 1200 e del 1346 circa."
+        "en": "Corner (1758), pp. 64–65, repeats the hospital founded about 1175 by Bishop Vitale Michiel, the relics of 1211 and the grant of the hospital and the whole island in 1233. He gives no shoreline or wall.",
+        "it": "Il Corner (1758), pp. 64–65, ripete l’ospizio fondato verso il 1175 dal vescovo Vitale Michiel, le reliquie del 1211 e la concessione di ospizio e isola intera nel 1233. Non dà linee di riva né muri."
       },
       "next": {
-        "en": "Check the Soprintendenza’s archaeological records for trenches at Campo della Chiesa and the former monastery. Locate a section through a bank or wall tied to the standing church, with stratigraphic dating applicable to each medieval edition.",
-        "it": "Controllare nell’archivio archeologico della Soprintendenza le trincee in Campo della Chiesa e nell’ex monastero. Individuare una sezione di riva o di muratura riferita alla chiesa attuale, con datazione stratigrafica pertinente a ciascuna edizione medievale."
+        "en": "Check the Soprintendenza’s records for trenches at Sant’Elena tied to the standing church.",
+        "it": "Controllare negli archivi della Soprintendenza i saggi a Sant’Elena legati alla chiesa esistente."
       },
       "sources": [
+        "https://archive.org/details/notiziestoriched00corn",
         "https://chieseitaliane.chiesacattolica.it/chieseitaliane/AccessoEsterno.do?mode=guest&type=auto&code=2138",
         "https://www.clevelandart.org/art/1949.565"
       ]
@@ -1448,17 +1444,18 @@
     },
     "notes": [
       "research/notes/city/period-city-medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-urban-ground.md"
+      "research/notes/early/gaps-lagoon-medieval-urban-ground.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Malgarotto’s 1926 account dates consolidation to 1350 without an act or boundaries. Cassuto documents the older place-name and the institution of 1516. The dated grants at San Marziale and San Marcuola concern neighbouring land.",
-        "it": "Il resoconto di Malgarotto del 1926 data al 1350 il consolidamento senza indicare un atto o dei confini. Cassuto documenta l’antico toponimo e l’istituzione del 1516. Le concessioni datate a San Marziale e San Marcuola riguardano terreni vicini."
+        "en": "Web and Exa searches for the Ghetto Nuovo island before 1516 found the foundry decree of 29 May 1306 for the old getto, but nothing on a consolidation of the island in 1350.",
+        "it": "Le ricerche in rete sull’isola del Ghetto Nuovo prima del 1516 hanno trovato il decreto sulle fonderie del 29 maggio 1306 per il getto vecchio, ma nulla su un consolidamento dell’isola nel 1350."
       },
       "next": {
-        "en": "Look for a 1340s–1360s licence, foundry lease or property transfer with the water boundaries of the Ghetto Nuovo island. Trace Malgarotto's 1350 claim back to the dated record.",
-        "it": "Cercare una concessione, locazione di fonderia o cessione degli anni 1340–1360 con i confini d’acqua dell’isola del Ghetto Nuovo. Risalire dall’affermazione del Malgarotto al documento datato del 1350."
+        "en": "Read Concina, Camerino and Calabi, La città degli ebrei (1991), for the island’s title history before 1516.",
+        "it": "Leggere Concina, Camerino e Calabi, La città degli ebrei (1991), per la storia dei titoli dell’isola prima del 1516."
       },
       "sources": [
         "https://www.conoscerevenezia.it/?p=120369",
@@ -1486,19 +1483,21 @@
     },
     "notes": [
       "research/notes/city/period-city-medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-urban-ground.md"
+      "research/notes/early/gaps-lagoon-medieval-urban-ground.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The register identifies Santa Lucia in LC.",
-        "it": "Il registro identifica Santa Lucia nella particella LC."
+        "en": "Corner (1758), pp. 251–252, cites a bull of Sixtus IV of 1478 in which the parishioners said their church was over 400 years old, and records the translation of the saint’s body in 1280. He does not place the first church.",
+        "it": "Il Corner (1758), pp. 251–252, cita una bolla di Sisto IV del 1478 in cui i parrocchiani dicono la loro chiesa vecchia di oltre 400 anni, e registra la traslazione del corpo della santa nel 1280. Non colloca la prima chiesa."
       },
       "next": {
-        "en": "Check the original sheet to isolate the church polygon. Locate a pre-1313 parish grant, burial or dedication with the neighbouring sites. Check whether it identifies the earlier church within the later compound or on another bank.",
-        "it": "Verificare la sagoma della chiesa sulla tavola originale. Localizzare una concessione parrocchiale, sepoltura o dedicazione anteriore al 1313 con i siti confinanti. Verificare se collochi la prima chiesa nel complesso successivo o su un’altra riva."
+        "en": "Look for a pre-1313 grant or burial at Santa Lucia that names its neighbours.",
+        "it": "Cercare una concessione o una sepoltura a Santa Lucia anteriore al 1313 che ne nomini i confinanti."
       },
       "sources": [
+        "https://archive.org/details/notiziestoriched00corn",
         "https://www.santuariodilucia.it/project/il-santuario/",
         "https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/",
         "https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717"
@@ -1826,19 +1825,21 @@
     "notes": [
       "research/notes/city/period-city-medieval-blocks.md",
       "research/notes/city/period-city-medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-records.md"
+      "research/notes/early/gaps-lagoon-medieval-records.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Castagnetti, “Rialto,” n. 50, locates documentary use of confinium in Gloria no. 197, 2 April 1067, and Cessi's sequence from 1084. His argument addresses the growth of the parish system. Levi p. 90 dates San Pantalon to a claimed rebuild in 1009 and gives an alternative foundation in 1025, both chronicle traditions. Crouzet-Pavan n. 7 supplies the located record for pievano Angelo Semitecolo in 1222 through Corner II pp. 365–366 and 368. Levi's San Polo church tradition gives 887, while the 1224 record in Dorigo concerns the parish locality. Niero p. 179 n. 376 specifies the original for San Marziale, ASVe, Cancelleria Inferiore Notai b. 138 fasc. 11, August 1236. For the Mendicoli, Crouzet-Pavan nn. 63–65 locates records for the Santa Marta foundation and grants in its parish from the 1310s.",
-        "it": "Castagnetti documenta l’uso di confinium il 2 aprile 1067 (Gloria, n. 197) e dal 1084 nella serie di Cessi. Per San Pantalon le date del 1009 e del 1025 riferite da Levi appartengono alla tradizione cronachistica. Nel 1222 è invece documentato il pievano Angelo Semitecolo. Per San Polo, l’887 è una data tradizionale della chiesa, mentre l’atto del 1224 riguarda la località. Per San Marziale, Niero rinvia a un originale dell’agosto 1236 (ASVe, Cancelleria Inferiore Notai, b. 138, fasc. 11). Per la parrocchia di San Nicolò dei Mendicoli, Crouzet-Pavan individua dagli anni Dieci del Trecento atti sulla fondazione di Santa Marta e sulle concessioni di terreni."
+        "en": "Corner (1758), pp. 421–422, reports that San Trovaso was rebuilt from its foundations in 1028 by the Barbarigo and Caravello, and that in June 1041 the patriarch of Grado and the bishop of Olivolo agreed on their shared rights over it. That gives San Trovaso a first date of 1041, grade C. For the Mendicoli he reports a relic given by Bishop Enrico Contarini about 1100 (pp. 416–417). For San Polo he repeats only Dandolo’s 837 (p. 343). The other cores were not moved.",
+        "it": "Il Corner (1758), pp. 421–422, riferisce che San Trovaso fu rifatto dalle fondamenta nel 1028 dai Barbarigo e dai Caravello e che nel giugno 1041 il patriarca di Grado e il vescovo di Olivolo si accordarono sui diritti comuni su di esso. San Trovaso ha così una prima data al 1041, grado C. Per i Mendicoli riferisce una reliquia donata dal vescovo Enrico Contarini verso il 1100 (pp. 416–417). Per San Polo ripete solo l’837 di Dandolo (p. 343). Gli altri nuclei non si spostano."
       },
       "next": {
-        "en": "For San Polo, San Pantalon, Bragora, Mendicoli and the other late-entered cores, extract priest or church dedications separately from neighbourhood names. For Bragora begin with the Ziani arbitration and its San Zaccaria witness. For San Trovaso seek a church witness before the reg. 13 locality and roof permission.",
-        "it": "Per San Polo, San Pantalon, Bragora, Mendicoli e gli altri nuclei attestati tardi, estrarre le menzioni di sacerdoti o intitolazioni separandole dai toponimi. Per la Bragora partire dall’arbitrato dello Ziani e dal testimone di San Zaccaria. Per San Trovaso cercare una testimonianza della chiesa anteriore al toponimo e alla licenza del reg. 13."
+        "en": "Find the 1041 agreement in Corner’s Ecclesiae Venetae or the Codice diplomatico veneziano. For San Polo, San Pantalon, Bragora and the Mendicoli, look for a priest or church named in a dated act before 1200.",
+        "it": "Trovare l’accordo del 1041 nelle Ecclesiae Venetae del Corner o nel Codice diplomatico veneziano. Per San Polo, San Pantalon, Bragora e Mendicoli cercare un prete o una chiesa nominati in un atto datato anteriore al 1200."
       },
       "sources": [
+        "https://archive.org/details/notiziestoriched00corn",
         "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
         "https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/",
         "https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/",
@@ -1913,19 +1914,21 @@
     },
     "notes": [
       "research/notes/city/period-city-medieval-blocks.md",
-      "research/notes/early/gaps-lagoon-medieval-records.md"
+      "research/notes/early/gaps-lagoon-medieval-records.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Crouzet-Pavan's 1995 account and the 1997 follow-up give specific leads for seven precincts. The Crociferi, already settled before the sale in 1254 to the Sacchini, are cited through Santa Caterina b. 1 cc. 56 and 62r–v, with monastery and hospice terms. Santa Chiara follows 1237, through Corner IX p. 160. Sant’Andrea de Zirada has a 1329 hospital concession and a later convent, ASVe, Sant’Andrea b. 1 cc. 2v–3, 7–8 and 60r–v. At San Lorenzo the April 1106 fire list in Vat. lat. 5273 c. 10v dates an existing dedication, with details of rebuilding still needed. For the Servi the early property dossiers are b. 1 cc. 1–10. For San Francesco della Vigna, Crouzet-Pavan nn. 14 and 57 identifies Marco Ziani's testament in Borsari's edition, Archivio Veneto 110, pp. 27–72. For the Vergini she cites Dandolo p. 290 for the early thirteenth-century complex and records the extension in 1239. The Celestia archive's public description (fondo 3050, 1200–1806) supplies a collection and date range rather than a medieval building record.",
-        "it": "I Crociferi erano insediati prima della vendita del 1254 ai Sacchini (Santa Caterina, b. 1, cc. 56 e 62r–v). Per Santa Chiara, Corner (IX, p. 160) rinvia a una fase successiva al 1237. A Sant’Andrea de Zirada, nel 1329 il vescovo di Castello autorizzò la costruzione di un ospedale e la successiva fondazione di un convento. L’elenco dell’incendio dell’aprile 1106 attesta che San Lorenzo esisteva già. Per i Servi sono individuati i primi atti patrimoniali (b. 1, cc. 1–10), e per San Francesco della Vigna il testamento di Marco Ziani nell’edizione Borsari. Per le Vergini, Crouzet-Pavan rinvia a Dandolo per il complesso del primo Duecento e documenta un ampliamento nel 1239. Per la Celestia è individuato il fondo 3050 (1200–1806), ma resta da datare la costruzione della chiesa."
+        "en": "Corner (1758) gives dated records for six precincts: Crociferi church 1150 or c. 1155, burned 1214 and rebuilt (p. 302); Celestia built 1237 (pp. 154–155); Vergini founded under Pietro Ziani on the site of a small church standing until 1182 (pp. 93–94); Servi oratory licensed 16 June 1316, first stone of the church 24 May 1317 (pp. 290–291); Santa Chiara ground given 1236 (pp. 398–399); Sant’Andrea licence of 18 December 1329 (pp. 393–394). San Francesco della Vigna had a church in the vineyard by Marco Ziani’s will of 1253 (pp. 78–79). San Lorenzo was not read. All dates are C.",
+        "it": "Il Corner (1758) dà atti datati per sei recinti: chiesa dei Crociferi 1150 o 1155 circa, incendiata nel 1214 e ricostruita (p. 302); Celestia eretta nel 1237 (pp. 154–155); Vergini fondate sotto Pietro Ziani sul sito di una chiesetta esistente fino al 1182 (pp. 93–94); oratorio dei Servi autorizzato il 16 giugno 1316, prima pietra della chiesa il 24 maggio 1317 (pp. 290–291); terreno di Santa Chiara donato nel 1236 (pp. 398–399); licenza di Sant’Andrea del 18 dicembre 1329 (pp. 393–394). San Francesco della Vigna aveva una chiesa nella vigna già nel testamento di Marco Ziani del 1253 (pp. 78–79). San Lorenzo non è stato letto. Tutte le date sono C."
       },
       "next": {
-        "en": "Read the cited parish gifts and building accounts for individual church works, and use the earliest Celestia charters to establish the church's construction horizon. Retain separate dates for a community, a donated precinct and a church standing on it.",
-        "it": "Leggere donazioni e conti di fabbrica per gli interventi di ciascuna chiesa e usare le pergamene più antiche della Celestia per stabilire la fase di costruzione. Tenere distinte la data della comunità, della donazione del recinto e della chiesa in opera."
+        "en": "Read Corner on San Lorenzo, then trace the acts he cites in the Latin Ecclesiae Venetae for each church, and look for positions on the 1808 parcels.",
+        "it": "Leggere il Corner su San Lorenzo, poi rintracciare gli atti citati nelle Ecclesiae Venetae latine per ogni chiesa e cercarne la posizione sulle particelle del 1808."
       },
       "sources": [
+        "https://archive.org/details/notiziestoriched00corn",
         "https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/",
         "https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/",
         "https://digi.vatlib.it/view/MSS_Vat.lat.5273/0028"
@@ -1951,19 +1954,21 @@
     },
     "notes": [
       "research/notes/city/period-city-medieval-blocks.md",
-      "research/notes/early/gaps-lagoon-medieval-records.md"
+      "research/notes/early/gaps-lagoon-medieval-records.md",
+      "research/notes/registers/answers-2026-12-14-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Levi records 47 m at San Cassiano and 81 m at San Polo. On p. 90 he transcribes 22 December 1352 from the stone above the San Polo doorway. His descriptions and measurements concern the fabric visible in 1890 and leave the medieval heights open.",
-        "it": "Levi riporta 47 m per San Cassiano e 81 m per San Polo. A p. 90 legge sulla pietra sopra la porta di San Polo la data del 22 dicembre 1352. Descrizioni e misure si riferiscono ai manufatti visibili nel 1890 e lasciano aperte le altezze medievali."
+        "en": "Corner (1758), p. 343, transcribes the same San Polo inscription as Levi: the tower was finished on 22 December 1352 under Filippo Dandolo. It gives no height. Nothing new for San Salvador, San Cassiano or San Moisè.",
+        "it": "Il Corner (1758), p. 343, trascrive la stessa iscrizione di San Polo riportata dal Levi: la torre fu compiuta il 22 dicembre 1352 sotto Filippo Dandolo. Non dà l’altezza. Nulla di nuovo per San Salvador, San Cassiano e San Moisè."
       },
       "next": {
-        "en": "Inspect the San Polo portal inscription and San Cassiano boundary sentence, then compare shaft and belfry masonry with dated repair records. At San Salvador and San Moisè seek documented pre-1346 wall tops or the dimensions of earlier fabric in a measured section.",
-        "it": "Esaminare l’epigrafe del portale di San Polo e la sentenza confinaria di San Cassiano, poi confrontare canne e celle con restauri datati. A San Salvador e San Moisè cercare quote di sommità anteriori al 1346 o misure delle murature antiche in sezioni rilevate."
+        "en": "Compare the shaft and belfry masonry of each tower with dated repair records, starting with San Polo.",
+        "it": "Confrontare muratura del fusto e cella campanaria di ogni torre con restauri datati, iniziando da San Polo."
       },
       "sources": [
+        "https://archive.org/details/notiziestoriched00corn",
         "https://archive.org/details/icampanilidivene00levi",
         "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
       ]

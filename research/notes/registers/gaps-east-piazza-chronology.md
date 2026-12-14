@@ -26,6 +26,8 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-procuratie-vecchie`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-san-marco-citywide.md](answers-2026-12-14-san-marco-citywide.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open, partial evidence.** MUVE’s Clock Tower history explicitly dates demolition of the damaged old range to February 1513 after the 1512 fire. Beltramini’s DBI entry dates the rebuilding from 1513 to 1538. The museum corroborates clearing the site in 1513. It leaves open the difference between demolition and the first contracts or masonry of the new range, the event previously assigned to 1514.
 
 **Aperto, riscontro parziale.** La storia della Torre del MUVE data al febbraio 1513 la demolizione dopo l’incendio del 1512. Beltramini data la ricostruzione al 1513–1538. La demolizione è attestata, mentre resta da distinguere dal primo contratto o dalle prime murature tradizionalmente datate al 1514.

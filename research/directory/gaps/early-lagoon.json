@@ -36,14 +36,14 @@
     "status": "source",
     "work": {
       "priority": 9,
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Nine compiled points need survey ties. The six San Francesco rows checked (595–600) imply a common +0.23 m core top. Row 597 gives OxA-10722 at −1.74 m on unspecified MSL. The ledger records E32-1/OxA-10721 at −1.995 to −1.970 m ZMPS. The comparison is provisional pending the original survey and conversion.",
-        "it": "Nove punti della compilazione richiedono il collegamento ai capisaldi. Le sei righe controllate a San Francesco (595–600) implicano una quota comune di +0,23 m alla testa della carota. La riga 597 dà OxA-10722 a −1,74 m su un livello medio marino non specificato. Il registro riporta E32-1/OxA-10721 fra −1,995 e −1,970 m ZMPS. Il confronto resta provvisorio in attesa del rilievo e della conversione originali."
+        "en": "No open copy of the McClennen and Housley survey paper was found through the open-access index, and no field sheets or conversion sheet are online. The nine compiled points still lack survey ties.",
+        "it": "L’indice dell’accesso aperto non segnala copie aperte dell’articolo di McClennen e Housley, e in rete non ci sono schede di campagna né prospetti di conversione. I nove punti raccolti restano senza collegamento ai capisaldi."
       },
       "next": {
-        "en": "Obtain the survey field sheets keyed to core, profile and laboratory number and the compilation’s altitude conversion sheet. Recompute the three water levels and compare areas by class if the recovered ties change the fit.",
-        "it": "Reperire le schede di campagna con carota, profilo e sigla di laboratorio e il prospetto di conversione delle quote della compilazione. Ricalcolare i tre livelli e confrontare le superfici per classe se i riferimenti recuperati cambiano l’adattamento."
+        "en": "Obtain the survey field sheets keyed to core, profile and laboratory number and the compilation’s altitude conversion sheet. Recompute the three water levels if a tie changes the fit.",
+        "it": "Reperire le schede di campagna con carota, profilo e sigla di laboratorio e il prospetto di conversione delle quote. Ricalcolare i tre livelli se un collegamento cambia l’adattamento."
       },
       "sources": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
@@ -128,70 +128,6 @@
     }
   },
   {
-    "id": "early-lagoon-datum-offset",
-    "areaEditions": [
-      "rivoalto/421",
-      "northern-lagoon/421",
-      "lido-mainland-edge/421",
-      "rivoalto/c540",
-      "northern-lagoon/c540",
-      "lido-mainland-edge/c540",
-      "rivoalto/c700",
-      "northern-lagoon/c700",
-      "lido-mainland-edge/c700",
-      "rivoalto/c840",
-      "northern-lagoon/c840",
-      "lido-mainland-edge/c840",
-      "cannaregio/c1200",
-      "castello/c1200",
-      "dorsoduro/c1200",
-      "giudecca/c1200",
-      "san-marco/c1200",
-      "san-polo/c1200",
-      "santa-croce/c1200",
-      "northern-lagoon/c1200",
-      "lido-mainland-edge/c1200",
-      "cannaregio/c1346",
-      "castello/c1346",
-      "dorsoduro/c1346",
-      "giudecca/c1346",
-      "san-marco/c1346",
-      "san-polo/c1346",
-      "santa-croce/c1346",
-      "northern-lagoon/c1346",
-      "lido-mainland-edge/c1346"
-    ],
-    "status": "source",
-    "text": {
-      "en": "Sarretta et al. §3.2 explicitly anchors the 2002 bathymetry to IGM42 at +0.2356 m on Venice’s 1897 reference. The regional DTM’s vertical reference is still unverified.",
-      "it": "Sarretta et al., §3.2, riferiscono esplicitamente la batimetria del 2002 all’IGM42, a +0,2356 m sul riferimento veneziano del 1897. Il riferimento verticale del DTM regionale resta da verificare."
-    },
-    "settle": {
-      "en": "The vertical survey metadata of each product.",
-      "it": "I metadati altimetrici di ciascun prodotto."
-    },
-    "notes": [
-      "research/notes/early/early-lagoon.md",
-      "research/notes/early/gaps-lagoon-medieval-water.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "Sarretta et al. §3.2 explicitly anchors the 2002 bathymetry to IGM42 at +0.2356 m on Venice’s 1897 reference. The regional DTM’s vertical reference is still unverified.",
-        "it": "Sarretta et al., §3.2, riferiscono esplicitamente la batimetria del 2002 all’IGM42, a +0,2356 m sul riferimento veneziano del 1897. Il riferimento verticale del DTM regionale resta da verificare."
-      },
-      "next": {
-        "en": "Obtain the elevation reference, geoid and levelling documentation for the regional 5 m tiles covering Venice and Murano, then compare a shared levelling benchmark with ZMPS.",
-        "it": "Reperire riferimento altimetrico, geoide e documentazione di livellazione delle tessere regionali a 5 m di Venezia e Murano, poi confrontare un caposaldo comune con lo ZMPS."
-      },
-      "sources": [
-        "https://doi.org/10.6084/m9.figshare.810481",
-        "https://doi.org/10.6084/m9.figshare.1293558",
-        "https://idt2.regione.veneto.it/nuovo-dtm-derivato-da-dati-lidar/"
-      ]
-    }
-  },
-  {
     "id": "early-lagoon-ammerman-curve",
     "areaEditions": [
       "rivoalto/421",
@@ -239,14 +175,14 @@
       "research/notes/early/gaps-lagoon-medieval-water.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The 2017 reappraisal supplies two readings from the earlier curve against the 1897 reference. The original plots and contributing observations remain to be checked.",
-        "it": "Il riesame del 2017 riporta due letture della curva precedente sul riferimento del 1897. Restano da controllare i grafici originali e le osservazioni su cui si basano."
+        "en": "The open-access index lists no open copy of the 1999 article, and no copy of Ammerman 2005 was found online. The plotted points remain unread.",
+        "it": "L’indice dell’accesso aperto non segnala copie aperte dell’articolo del 1999, e in rete non si è trovata copia di Ammerman 2005. I punti del grafico restano da leggere."
       },
       "next": {
-        "en": "Read figs. 2–3 of the 1999 article and fig. 13.2 of Ammerman 2005 alongside the original levelling and context of each plotted point before entering any point in the ledger.",
-        "it": "Leggere le figg. 2–3 dell’articolo del 1999 e la fig. 13.2 di Ammerman 2005 insieme alla livellazione e al contesto originali di ogni punto prima di inserirlo nel registro."
+        "en": "Read figs. 2–3 of the 1999 article and fig. 13.2 of Ammerman 2005 in a library copy, with the levelling and context of each point.",
+        "it": "Leggere le figg. 2–3 dell’articolo del 1999 e la fig. 13.2 di Ammerman 2005 in una copia di biblioteca, con livellazione e contesto di ogni punto."
       },
       "sources": [
         "https://doi.org/10.1017/S0003598X00088268",
@@ -305,19 +241,20 @@
       "research/notes/early/gaps-lagoon-medieval-water.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The workbook gives 1σ for radiocarbon errors. It labels the relative sea-level uncertainty only as “Error (± m),” and rows 616–618 retain an unexplained difference between the reported and reconstructed vertical uncertainty.",
-        "it": "La cartella indica 1σ per gli errori radiocarbonici. Indica l’incertezza del livello relativo del mare solo come «Error (± m)» e nelle righe 616–618 rimane uno scarto inspiegato fra l’incertezza verticale riportata e quella ricostruita."
+        "en": "The article states no confidence level for the vertical error. Its §3.4 adds the errors in quadrature, with the half indicative range as one term, and the worked example in §3.6 gives 0.55 m. Recomputed with that rule, rows 594–600 match (0.65 m; 1.18 m entered as 1.2), but rows 614 and 619 give 0.68 m against 0.6, and rows 616–618 give 1.10 m against 1.0. Beltrame §3.1 ties the Scanello layer at −2.10 to −2.20 m to Punta Salute 1897. The San Francesco comparison and endnote 3 were not in the text retrieved.",
+        "it": "L’articolo non indica un livello di confidenza per l’errore verticale. Il §3.4 somma gli errori in quadratura, con la metà dell’intervallo indicativo come termine, e l’esempio del §3.6 dà 0,55 m. Ricalcolate con questa regola, le righe 594–600 tornano (0,65 m; 1,18 m riportato come 1,2), ma le righe 614 e 619 danno 0,68 m contro 0,6 e le righe 616–618 danno 1,10 m contro 1,0. Beltrame §3.1 riferisce lo strato di Scanello a −2,10/−2,20 m a Punta Salute 1897. Il confronto con San Francesco e la nota 3 non erano nel testo recuperato."
       },
       "next": {
-        "en": "Check the article’s vertical error protocol against cells U/W of those three rows. Read Beltrame §2.1, §3.1 and endnote 3 alongside the survey’s dated table to identify the provenance and datum of each comparison figure.",
-        "it": "Verificare il protocollo dell’errore verticale nell’articolo rispetto alle celle U/W delle tre righe. Leggere Beltrame §§2.1 e 3.1 e nota finale 3 insieme alla tabella datata del rilievo per identificare provenienza e riferimento di ogni valore."
+        "en": "Read Beltrame §2.1 and endnote 3 in the publisher’s full text, and check the San Francesco values against the survey’s dated table.",
+        "it": "Leggere Beltrame §2.1 e la nota 3 nel testo integrale dell’editore e confrontare i valori di San Francesco con la tabella datata del rilievo."
       },
       "sources": [
         "https://doi.org/10.1016/j.earscirev.2016.02.002",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
-        "https://doi.org/10.1002/arp.70004"
+        "https://doi.org/10.1002/arp.70004",
+        "https://arpi.unipi.it/bitstream/11568/965491/7/EARTH2842R2-1-pagine-6-78.pdf"
       ]
     }
   },
@@ -345,14 +282,14 @@
       "research/notes/early/gaps-lagoon-medieval-water.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The 1995 article and pagination are identified. The available text gives no elevation and the 2017 site section belongs to a subsequent campaign.",
-        "it": "L’articolo del 1995 e la sua paginazione sono identificati. Il testo disponibile non riporta la quota e la sezione del 2017 riguarda una campagna successiva."
+        "en": "The open-access index lists no open copy of the 1995 article. Its elevation, measured object and datum remain unread.",
+        "it": "L’indice dell’accesso aperto non segnala copie aperte dell’articolo del 1995. Quota, oggetto misurato e riferimento restano da leggere."
       },
       "next": {
-        "en": "Obtain pp. 501–510 and identify the elevation, measured object, field datum and dating context in the original paper.",
-        "it": "Reperire le pp. 501–510 e identificare nell’articolo originale quota, oggetto misurato, riferimento di rilievo e contesto cronologico."
+        "en": "Read pp. 501–510 in a library copy and record the elevation, the object measured, the field datum and the dating context.",
+        "it": "Leggere le pp. 501–510 in una copia di biblioteca e registrare quota, oggetto misurato, riferimento di campagna e contesto di datazione."
       },
       "sources": [
         "https://doi.org/10.1017/S0003598X00081898",
@@ -384,19 +321,20 @@
       "research/notes/early/gaps-lagoon-medieval-water.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The workbook’s −2.17 m trench points are Bronze Age and cannot verify the late-Roman −2.15 m comparison. The Torcello walking surface in the 1983 paper has no published benchmark tie on p. 95.",
-        "it": "I punti di trincea a −2,17 m nella cartella sono dell’età del bronzo e non verificano il confronto tardo-romano a −2,15 m. Il piano di calpestio di Torcello nell’articolo del 1983 non ha un collegamento pubblicato al caposaldo a p. 95."
+        "en": "The open-access index lists no open copy of the 1997 article. In the text of Beltrame et al. 2025 retrieved here it appears only in the reference list, so it gives no section or levelling.",
+        "it": "L’indice dell’accesso aperto non segnala copie aperte dell’articolo del 1997. Nel testo di Beltrame et al. 2025 qui recuperato compare solo nella bibliografia, quindi non fornisce sezione né livellazione."
       },
       "next": {
-        "en": "Read the 1997 San Francesco section and its samples through the proposed late-Roman contact. For Torcello obtain the 1981 core collar elevations and tide-gauge observation used for the excavation correlation.",
-        "it": "Leggere la sezione del 1997 di San Francesco e i campioni lungo il presunto contatto tardo-romano. Per Torcello reperire le quote di testa delle carote del 1981 e l’osservazione mareografica usata nella correlazione con lo scavo."
+        "en": "Read the 1997 San Francesco section and its samples in a library copy. For Torcello obtain the 1981 core collar elevations and the tide reading used.",
+        "it": "Leggere in una copia di biblioteca la sezione di San Francesco del 1997 e i suoi campioni. Per Torcello reperire le quote di bocca dei carotaggi del 1981 e la lettura di marea usata."
       },
       "sources": [
         "https://doi.org/10.1016/S0031-0182(97)00090-4",
         "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
-        "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf"
+        "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+        "https://doi.org/10.1002/arp.70004"
       ]
     }
   },
@@ -437,14 +375,14 @@
       "research/notes/early/gaps-lagoon-medieval-water.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Station 168 gives +0.255 m ZMPS for 2000. This puts the two fitted 1350 levels at about −0.932 and −0.976 m ZMPS. The original stair and surge lists remain open.",
-        "it": "La stazione 168 dà +0,255 m ZMPS per il 2000. I due livelli interpolati del 1350 risultano circa −0,932 e −0,976 m ZMPS. Restano da consultare gli elenchi originali delle scale d’acqua e delle acque alte."
+        "en": "The open supplement of the 2017 study names the dated stairs behind 1350: only Ca’ Businello and the San Gregorio abbey are 14th-century; the Fondaco dei Turchi (1225) was left out after its 1860 restoration. All depths refer to the 2014 mean sea level and are only plotted (Fig. 4.2). The 1995 surge table and the article remain closed.",
+        "it": "Il supplemento aperto dello studio del 2017 indica le rive datate dietro il 1350: solo Ca’ Businello e l’abbazia di San Gregorio sono del XIV secolo; il Fondaco dei Turchi (1225) è escluso per il restauro del 1860. Tutte le profondità sono riferite al livello medio del mare del 2014 e compaiono solo in grafico (fig. 4.2). La tabella delle mareggiate del 1995 e l’articolo restano chiusi."
       },
       "next": {
-        "en": "Obtain the 2017 inventory and the 1995 event table. Identify which dated stairs constrain 1350 and distinguish each medieval documentary surge from the mean-level proxies.",
-        "it": "Reperire l’inventario del 2017 e la tabella degli eventi del 1995. Individuare quali scale datate vincolano il 1350 e distinguere gli eventi medievali documentati dagli indicatori del livello medio."
+        "en": "Obtain the 1995 event table and the two 14th-century step depths from the article or the authors, and distinguish each medieval surge from the mean-level proxies.",
+        "it": "Reperire la tabella degli eventi del 1995 e le profondità dei gradini delle due rive del XIV secolo dall’articolo o dagli autori, e distinguere ogni mareggiata medievale dagli indicatori del livello medio."
       },
       "sources": [
         "https://psmsl.org/data/obtaining/stations/168.php",
@@ -452,7 +390,8 @@
         "https://psmsl.org/data/obtaining/rlr.diagrams/168.php",
         "https://doi.org/10.21203/rs.3.rs-1073418/v1",
         "https://doi.org/10.1007/s10584-017-1991-3",
-        "https://doi.org/10.1007/BF00596222"
+        "https://doi.org/10.1007/BF00596222",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs10584-017-1991-3/MediaObjects/10584_2017_1991_MOESM1_ESM.pdf"
       ]
     }
   },
@@ -493,18 +432,19 @@
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The provincial atlas reports older city cores placing the caranto at roughly −7 to −5 m against mean sea level. Donnici et al.’s new core data remain to be read.",
-        "it": "L’atlante provinciale riferisce carotaggi urbani precedenti con caranto fra circa −7 e −5 m rispetto al livello medio marino. Restano da leggere i nuovi dati di Donnici et al."
+        "en": "The Ca’ Foscari record of the article carries an open file, but it is a different manuscript by Mozzi, Bini and others on four cores between the Dese mouth and Porto Marghera. The CNR record has no file and the journal copy is closed.",
+        "it": "La scheda Ca’ Foscari dell’articolo ha un file aperto, ma è un altro manoscritto di Mozzi, Bini e altri su quattro carotaggi fra la foce del Dese e Porto Marghera. La scheda CNR non ha file e la copia della rivista è chiusa."
       },
       "next": {
-        "en": "Obtain the 2011 paper’s core logs, location figure and elevation reference and match them to the older city boreholes.",
-        "it": "Reperire le colonne dei carotaggi, la figura di ubicazione e il riferimento altimetrico dell’articolo del 2011 e confrontarli con i sondaggi urbani precedenti."
+        "en": "Obtain the 2011 paper’s core logs, location figure and elevation reference from a library copy and match them to the older city boreholes.",
+        "it": "Reperire in una copia di biblioteca i log dei carotaggi, la figura di ubicazione e il riferimento altimetrico dell’articolo del 2011 e confrontarli con i sondaggi più antichi della città."
       },
       "sources": [
         "https://doi.org/10.1002/gea.20361",
-        "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf"
+        "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf",
+        "https://iris.unive.it/handle/10278/27541"
       ]
     }
   },
@@ -681,43 +621,6 @@
     }
   },
   {
-    "id": "early-lagoon-zendrini-plates",
-    "areaEditions": [
-      "northern-lagoon/c1346",
-      "lido-mainland-edge/c1346"
-    ],
-    "status": "source",
-    "text": {
-      "en": "Zendrini’s Memorie storiche (1811) include reconstructed plates of the northern inlets in 1350 and 1400. They are known here through D’Alpaos and have not been consulted directly.",
-      "it": "Le Memorie storiche di Zendrini (1811) contengono tavole ricostruttive delle bocche settentrionali nel 1350 e nel 1400. Sono note qui attraverso D’Alpaos e non sono state consultate direttamente."
-    },
-    "settle": {
-      "en": "A reading of the plates.",
-      "it": "La consultazione delle tavole."
-    },
-    "holder": "Biblioteca Centrale di Ingegneria, Università di Padova",
-    "notes": [
-      "research/notes/early/early-lagoon.md",
-      "research/notes/early/gaps-lagoon-medieval-landforms.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "Two scans duplicate the second tome and do not supply the named plates. The CARG reconstructions cover other dates.",
-        "it": "Due scansioni riproducono lo stesso secondo tomo e non forniscono le tavole richieste. Le ricostruzioni CARG riguardano altre date."
-      },
-      "next": {
-        "en": "Inspect the first tome or separate plate holdings in Padua for the dates 1350 and 1400, the titles and scale of the maps, and their relationship to the D’Alpaos reproductions.",
-        "it": "Controllare il primo tomo o le tavole conservate a parte a Padova per le date 1350 e 1400, titoli e scale delle carte e rapporto con le riproduzioni di D’Alpaos."
-      },
-      "sources": [
-        "https://archive.org/details/bub_gb_9Yj24hPjHOMC",
-        "https://archive.org/details/bub_gb_CwjjUjTtRuQC",
-        "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf"
-      ]
-    }
-  },
-  {
     "id": "early-lagoon-palaeochannels-1611",
     "areaEditions": [
       "rivoalto/421",
@@ -860,18 +763,19 @@
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The CARG ridge mapping constrains the older coast near Lio Piccolo and Lio Maggiore but leaves the age of parts of the Sant’Erasmo–Cavallino system uncertain.",
-        "it": "I cordoni CARG vincolano il litorale più antico presso Lio Piccolo e Lio Maggiore, ma lasciano incerta l’età di parti del sistema Sant’Erasmo–Cavallino."
+        "en": "Zendrini’s tome I has two 18th-century reconstructions of the central mouths: Tav. II, the ports of Venice and S. Erasmo “del 1350”, and Tav. III, the same “del 1410”. They cover S. Erasmo and S. Nicolò only, not Treporti, the Cavallino spit or any date before 1350. They grade C.",
+        "it": "Il tomo I di Zendrini contiene due ricostruzioni settecentesche delle bocche centrali: la tav. II, i porti di Venezia e S. Erasmo “del 1350”, e la tav. III, gli stessi “del 1410”. Riguardano solo S. Erasmo e S. Nicolò, non Treporti, il Cavallino o date anteriori al 1350. Valgono C."
       },
       "next": {
-        "en": "Date channel-fill and barrier contacts at each candidate inlet and compare the cross sections with the later charts.",
-        "it": "Datare i contatti dei riempimenti di canale e dei cordoni a ogni bocca candidata e confrontare le sezioni trasversali con le carte successive."
+        "en": "Date channel-fill and barrier contacts at each candidate inlet before 1350 and compare the sections with the later charts.",
+        "it": "Datare i contatti fra riempimenti di canale e cordoni a ogni bocca candidata prima del 1350 e confrontare le sezioni con le carte successive."
       },
       "sources": [
         "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
-        "https://doi.org/10.1038/s41598-021-92939-w"
+        "https://doi.org/10.1038/s41598-021-92939-w",
+        "https://www.digitale-sammlungen.de/en/view/bsb10052634"
       ]
     }
   },
@@ -899,18 +803,19 @@
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "A dated Bronze Age palaeochannel at Caposile and a connected Caligo by 1400 bracket evidence of different ages. Neither dates the mouth of the sixth-century course.",
-        "it": "Un paleoalveo dell’età del bronzo a Caposile e il collegamento del Caligo entro il 1400 documentano fasi diverse. Nessuno dei due data la foce del corso formatosi nel VI secolo."
+        "en": "A full-text search of Zendrini’s tome I finds the Piave only in works after 1400, such as the Argine di S. Marco and the Taglio di Re. It gives no mouth of the sixth-century course.",
+        "it": "Una ricerca nel testo del tomo I di Zendrini trova la Piave solo in lavori posteriori al 1400, come l’argine di S. Marco e il Taglio di Re. Non indica la foce del corso del VI secolo."
       },
       "next": {
-        "en": "Date the Caligo sediment tongue and other branching traces where they meet lagoonal deposits, and look for embankment sections or dated changes of flow direction.",
-        "it": "Datare la lingua sedimentaria del Caligo e le altre diramazioni nei contatti con i depositi lagunari e cercare sezioni arginali o cambiamenti datati nella direzione del deflusso."
+        "en": "Date the Caligo sediment tongue and other branching traces where they meet lagoonal deposits.",
+        "it": "Datare la lingua di sedimenti del Caligo e le altre tracce di diramazione dove incontrano i depositi lagunari."
       },
       "sources": [
         "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
-        "https://doi.org/10.4000/geomorphologie.9815"
+        "https://doi.org/10.4000/geomorphologie.9815",
+        "https://www.digitale-sammlungen.de/en/view/bsb10052634"
       ]
     }
   },
@@ -938,18 +843,19 @@
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The CARG map locates proposed continuations of the Sile branches and the Dese delta. The Zero near Altinum is a Roman spatial reference.",
-        "it": "La carta CARG individua le prosecuzioni ipotizzate dei rami del Sile e il delta del Dese. Lo Zero presso Altino è un riferimento spaziale di età romana."
+        "en": "A full-text search of Zendrini’s tome I finds the Sile, Dese and Zero only in decrees after 1400: the Dese and Marzenego to the Treporti, and the Sile and Zero to be led away from Mestre. None gives a course or mouth before 1400.",
+        "it": "Una ricerca nel testo del tomo I di Zendrini trova Sile, Dese e Zero solo in decreti posteriori al 1400: Dese e Marzenego ai Treporti, Sile e Zero da allontanare da Mestre. Nessuno indica un corso o una foce anteriore al 1400."
       },
       "next": {
-        "en": "Tie dated fills to the Dossa, Cenesa, Dese and Zero sections and identify documented outlets for each river in each period.",
-        "it": "Collegare riempimenti datati alle sezioni della Dossa, della Cenesa, del Dese e dello Zero e identificare le foci documentate di ogni fiume per ciascun periodo."
+        "en": "Tie dated fills to the Dossa, Cenesa, Dese and Zero sections and look for 14th-century decrees on these outlets.",
+        "it": "Collegare riempimenti datati alle sezioni di Dossa, Cenesa, Dese e Zero e cercare decreti trecenteschi su questi sbocchi."
       },
       "sources": [
         "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
-        "https://doi.org/10.1126/science.1174206"
+        "https://doi.org/10.1126/science.1174206",
+        "https://www.digitale-sammlungen.de/en/view/bsb10052634"
       ]
     }
   },
@@ -1049,19 +955,20 @@
       "research/notes/early/gaps-lagoon-medieval-water.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The historical algae boundary is a mean-high-water marker. Its elevation alone cannot supply a medieval tidal range or verify a +0.30 m offset from the medieval mean.",
-        "it": "Il limite storico delle alghe indica l’alta marea media. La sua sola quota non dà l’escursione di marea medievale né verifica uno scarto di +0,30 m rispetto alla media medievale."
+        "en": "Camuffo et al. define the modern figures: a modal range of 60 cm, high tide 30 ± 1 cm above mean sea level, and the algae line at 47 cm, 42 cm in the age of rowing boats. They derive no historical tidal range.",
+        "it": "Camuffo e colleghi definiscono i valori attuali: escursione modale di 60 cm, alta marea a 30 ± 1 cm sul livello medio, linea delle alghe a 47 cm, 42 cm all’epoca delle barche a remi. Non ricavano un’escursione storica."
       },
       "next": {
-        "en": "Compare independent high- and low-tide indicators of the same date and locality, or test a dated inlet and friction reconstruction with their elevation intervals.",
-        "it": "Confrontare indicatori indipendenti di alta e bassa marea della stessa data e località, oppure verificare con i loro intervalli di quota una ricostruzione datata delle bocche e dell’attrito."
+        "en": "Compare independent high- and low-tide indicators of the same date and place, or test a dated inlet reconstruction for its tidal range.",
+        "it": "Confrontare indicatori indipendenti di alta e bassa marea della stessa data e luogo, o verificare l’escursione su una ricostruzione datata delle bocche."
       },
       "sources": [
         "https://doi.org/10.5194/nhess-21-2643-2021",
         "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
-        "https://www.gutenberg.org/files/18590/18590-h/18590-h.htm"
+        "https://www.gutenberg.org/files/18590/18590-h/18590-h.htm",
+        "https://static-content.springer.com/esm/art%3A10.1007%2Fs10584-017-1991-3/MediaObjects/10584_2017_1991_MOESM1_ESM.pdf"
       ]
     }
   },
@@ -1089,18 +996,19 @@
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The Montalbano delta and later chart’s Bachion Vechio identify a candidate former terminal reach. The course before the Brenta Nova remains unverified.",
-        "it": "Il delta di Montalbano e il Bachion Vechio della carta successiva individuano un possibile tratto terminale antico. Resta da verificare il corso precedente alla Brenta Nova."
+        "en": "A full-text search of Zendrini’s tome I finds the Bacchiglione only in regulations of the 15th and 16th centuries, such as the proposals of 1540 to separate it from the Brenta Nova (Tav. XI). It gives no earlier course.",
+        "it": "Una ricerca nel testo del tomo I di Zendrini trova il Bacchiglione solo in regolazioni del XV e XVI secolo, come le proposte del 1540 per separarlo dalla Brenta Nova (tav. XI). Non indica un corso anteriore."
       },
       "next": {
-        "en": "Compare the map named at p. 305 with bounds from medieval Fogolana and Conche records and date sediments across the junction and the Montalbano outlet.",
-        "it": "Confrontare la carta citata a p. 305 con i confini degli atti medievali di Fogolana e Conche e datare i sedimenti alla confluenza e alla foce di Montalbano."
+        "en": "Compare the map named at p. 305 of the provincial atlas with bounds from medieval Fogolana and Conche records.",
+        "it": "Confrontare la carta citata a p. 305 dell’atlante provinciale con i confini dei documenti medievali di Fogolana e Conche."
       },
       "sources": [
         "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf",
-        "https://saame.it/fonte/documenti-veneziani-venezia-13/"
+        "https://saame.it/fonte/documenti-veneziani-venezia-13/",
+        "https://www.digitale-sammlungen.de/en/view/bsb10052634"
       ]
     }
   },
@@ -1131,18 +1039,19 @@
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "At Murano’s ex Conterie, dated timber and seeds attest a reclamation bank and fill on the island. The Murano perimeter and the early ground of Burano and Mazzorbo remain unlocated. The offshore basin core gives regional context.",
-        "it": "Alle ex Conterie di Murano legni e semi datati documentano un argine di bonifica e riporti sull’isola. Restano da localizzare il perimetro di Murano e i terreni antichi di Burano e Mazzorbo. La carota di bacino al largo documenta il contesto regionale."
+        "en": "The ex Conterie monograph gives the laboratory codes: a poplar pile (LTL7014A) at AD 420–620, a brushwood bank (LTL7015A) at 550–690, seeds (LTL7018A) at 640–780 and an elm stake (LTL7017A) at 810–1030. Calvelli’s milestone stood upright in the early medieval fill US 800 on the east bank of the north–south canal. The pages read give no surveyed levels. The Burano and Mazzorbo ground is still unlocated.",
+        "it": "La monografia sulle ex Conterie dà le sigle di laboratorio: un palo di pioppo (LTL7014A) al 420–620 d.C., un volparone (LTL7015A) al 550–690, semi (LTL7018A) al 640–780 e un paletto di olmo (LTL7017A) all’810–1030. Il miliario di Calvelli stava ritto nel riporto altomedievale US 800 sulla sponda est del canale nord-sud. Le pagine lette non danno quote rilevate. Il terreno antico di Burano e Mazzorbo resta da localizzare."
       },
       "next": {
-        "en": "Obtain dated sections on and across each island margin with surveyed elevations, distinguishing occupation, imported fill and marsh.",
-        "it": "Reperire sezioni datate sull’isola e presso ciascun margine con quote rilevate, distinguendo occupazione, riporti e barena."
+        "en": "Obtain the ex Conterie trench plans with levels and their benchmark, and dated sections on the Burano and Mazzorbo margins.",
+        "it": "Reperire le piante di scavo delle ex Conterie con quote e caposaldo, e sezioni datate sui margini di Burano e Mazzorbo."
       },
       "sources": [
         "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
-        "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf"
+        "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf",
+        "https://iris.unive.it/retrieve/e4239ddc-1ef0-7180-e053-3705fe0a3322/Calvelli_2016_AV.pdf"
       ]
     }
   },
@@ -1300,8 +1209,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "On the mainland edge the medieval settlement boundaries, the exact river banks and which sections of the embankment begun in 1330 were complete by c. 1346 remain open.",
-      "it": "Sul margine di terraferma restano aperti i confini degli insediamenti medievali, il tracciato esatto delle sponde fluviali e quali tratti dell’argine iniziato nel 1330 fossero completati verso il 1346."
+      "en": "On the mainland edge the medieval settlement boundaries and the exact river banks remain open. The line and dates of the embankment are now documented from the decrees of 1324–1339.",
+      "it": "Sulla gronda restano aperti i limiti degli abitati medievali e il tracciato esatto delle sponde dei fiumi. Il tracciato e le date dell’argine sono ora documentati dai decreti del 1324–1339."
     },
     "settle": {
       "en": "Dated records or maps of the river banks and of the embankment works.",
@@ -1312,18 +1221,19 @@
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Bondesan and Furlanetto give 1324 and the provincial atlas gives 1327. They may refer to different phases. The medieval settlement limits, precise river banks and completion of individual embankment reaches by c. 1346 remain open.",
-        "it": "Bondesan e Furlanetto indicano il 1324 e l’atlante provinciale il 1327. Potrebbero riferirsi a fasi distinte. Restano da accertare i limiti degli abitati medievali, le sponde fluviali esatte e il completamento di singoli tratti arginali entro il 1346 circa."
+        "en": "Zendrini quotes the decrees. A Parte of 1324 ordered a bank from the Bottenigo mouth, between Marghera and Fusina, along the lagoon edge to opposite S. Marco in Boccalama, about five miles (tome I, p. 10). Mouths were closed for it in 1327–1329 (p. 21), and in 1339 the whole bank was raised by two and a half feet (pp. 29–30). On 12 September 1339 a second bank on Treviso land was ordered, its head not yet fixed (Commemoriale III c. 42; pp. 30–31). So the 1330 start is wrong, the western bank stood by c. 1346, and the northern extension is unproven.",
+        "it": "Zendrini riporta i decreti. Una Parte del 1324 ordinò un argine dalla foce del Bottenigo, fra Marghera e Fusina, lungo il margine della laguna fino a fronte di S. Marco in Boccalama, circa cinque miglia (tomo I, p. 10). Le bocche furono chiuse nel 1327–1329 (p. 21) e nel 1339 l’argine fu rialzato ovunque di due piedi e mezzo (pp. 29–30). Il 12 settembre 1339 fu ordinato un secondo argine su terreno trevigiano, con la testa non ancora fissata (Commemoriale III c. 42; pp. 30–31). L’inizio nel 1330 è quindi errato, l’argine occidentale esisteva intorno al 1346 e il prolungamento settentrionale non è provato."
       },
       "next": {
-        "en": "Locate the 1330 authorisation and progress orders or accounts for the mainland embankment, recording termini by watercourse, settlement or surviving bank section.",
-        "it": "Individuare l’autorizzazione del 1330 e ordini o conti di avanzamento dell’argine di gronda, registrando gli estremi per corso d’acqua, abitato o sezione arginale superstite."
+        "en": "Find a dated map or record of the river banks and settlement limits near Mestre, Marghera and Fusina, and any record that the 1339 Treviso bank was completed.",
+        "it": "Trovare una carta o un documento datato delle sponde dei fiumi e dei limiti degli abitati presso Mestre, Marghera e Fusina, e qualsiasi documento che attesti il completamento dell’argine trevigiano del 1339."
       },
       "sources": [
         "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf",
-        "https://doi.org/10.4000/geomorphologie.9815"
+        "https://doi.org/10.4000/geomorphologie.9815",
+        "https://www.digitale-sammlungen.de/en/view/bsb10052634"
       ]
     }
   }

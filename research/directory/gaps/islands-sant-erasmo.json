@@ -38,44 +38,6 @@
     }
   },
   {
-    "id": "sant-erasmo-reg-certosa-monastery-plan",
-    "areaEditions": [
-      "sant-erasmo/1500",
-      "sant-erasmo/c1729"
-    ],
-    "status": "source",
-    "text": {
-      "en": "No plan of the Certosa monastery was found. Where on the island the church and the great cloister stood is unknown; Visentini's plate of 1735–38 shows them from the water only. Busato and Sfameni's book on the Certosa (2009) was not read, and three ruined outlines that OpenStreetMap maps near 12.3737° E are unidentified.",
-      "it": "Non è stata trovata alcuna pianta del monastero della Certosa. Non si sa dove sull'isola sorgessero la chiesa e il chiostro grande; la lastra di Visentini del 1735–38 li mostra solo dall'acqua. Il libro di Busato e Sfameni sulla Certosa (2009) non è stato letto, e tre contorni di ruderi che OpenStreetMap mappa presso 12,3737° E non sono identificati."
-    },
-    "settle": {
-      "en": "A dated plan or survey of the monastery, or an archaeological report on the ruins, that places the church and cloister on the island.",
-      "it": "Una pianta o un rilievo datato del monastero, o una relazione archeologica sui ruderi, che collochi chiesa e chiostro sull'isola."
-    },
-    "notes": [
-      "research/notes/registers/islands-sant-erasmo.md",
-      "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "The original ASVe drawing of 20 November 1578 places a cluster of monastic buildings on the bank facing the channel to the port. It draws them as symbols. The 17 December 1728 drawing labels the cavana and canaletto and leaves the island interior blank. Denaix sheet 29 later locates the large court of cells on the eastern waterfront. The church footprint in relation to that court still lacks a labelled plan.",
-        "it": "Il disegno originale ASVe del 20 novembre 1578 colloca un gruppo di edifici monastici sulla riva verso il canale per il porto e li rappresenta con simboli. Il disegno del 17 dicembre 1728 indica cavana e canaletto e lascia in bianco l’interno dell’isola. Il successivo foglio 29 di Denaix situa il grande cortile delle celle sulla riva orientale. Resta da documentare in pianta il sedime della chiesa rispetto a quel cortile."
-      },
-      "next": {
-        "en": "Consult Miscellanea mappe 18, «Monastero di Sant’Andrea della Certosa e possessioni attigue» (1500–1599, 430 × 385 mm). Its catalogue has no attached image. Compare the church and cloister on that drawing or the original cadastre with Denaix and Visentini.",
-        "it": "Consultare Miscellanea mappe 18, «Monastero di Sant’Andrea della Certosa e possessioni attigue» (1500–1599, 430 × 385 mm), priva di immagine in catalogo. Confrontare la collocazione di chiesa e chiostro sul disegno o sul catasto originale con Denaix e Visentini."
-      },
-      "sources": [
-        "https://asve.arianna4.cloud/patrimonio/7457251d-d4c1-495b-b993-6f24fffeef9d",
-        "https://asve.arianna4.cloud/patrimonio/94a505df-7c18-4f95-bed3-09c2e42a31a4",
-        "https://asve.arianna4.cloud/patrimonio/0025a0c9-05b5-4de9-9c17-e41410cb364c",
-        "https://phaidra.unipd.it/detail/o:329331",
-        "https://e-gs.ethz.ch/de/collection/item/54487/"
-      ]
-    }
-  },
-  {
     "id": "sant-erasmo-reg-igm-sheets",
     "areaEditions": [
       "sant-erasmo/c1886",
@@ -95,18 +57,19 @@
       "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The IUAV index locates 1:25,000 sheet M891 051-II-NE, Venezia. Its analogue object 2851 is edition 4, dated 1966. The regional church record separately lists the 1887, 1908 and 1910 maps at IUAV. The index record supplies no scan or image terms for those earlier editions.",
-        "it": "Il quadro d’unione IUAV individua la tavoletta a 1:25.000 M891 051-II-NE, Venezia. L’oggetto analogico 2851 corrisponde all’edizione 4 del 1966. La scheda regionale della chiesa elenca separatamente presso lo IUAV le carte del 1887, 1908 e 1910. La scheda d’indice non fornisce scansioni o condizioni di riuso per le edizioni storiche."
+        "en": "The IGM editions were not found, but an Austrian derivative is online in the public domain: the 1:75,000 Spezialkarte sheet “Venezia – Porto di Lido”, Zone 24 Col. VII, corrected to 24 October 1908, from the Polish Academy of Sciences library on the Internet Archive. Its neighbour, Venezia–Padova, states that it was drawn from the Italian 1:25,000 map of 1894–1896. On Sant’Erasmo it names F. S. Erasmo, Batt.a S. Erasmo, the Ridotto S. Erasmo nuovo and vecchio, Batt. Garzina, the Ridotto Filippini and a munitions store on the Vignole, and F. S. Andrea. At this scale it gives presence and rough position, not outlines.",
+        "it": "Le edizioni IGM non si sono trovate, ma in rete c’è un derivato austriaco di pubblico dominio: il foglio della Spezialkarte al 75.000 «Venezia – Porto di Lido», Zone 24 Col. VII, aggiornato al 24 ottobre 1908, della biblioteca dell’Accademia polacca delle scienze sull’Internet Archive. Il foglio vicino, Venezia–Padova, dichiara di derivare dalla carta italiana al 25.000 del 1894–1896. Su Sant’Erasmo nomina F. S. Erasmo, Batt.a S. Erasmo, i Ridotti S. Erasmo nuovo e vecchio, Batt. Garzina, il Ridotto Filippini e un deposito di munizioni alle Vignole, e F. S. Andrea. A questa scala dà presenza e posizione approssimata, non contorni."
       },
       "next": {
-        "en": "Ask the IUAV map library and the IGM historical archive for 51 II NE Venezia, 1887 and 1908 or 1910. Check the survey and revision dates in the margins and obtain image-specific reproduction terms.",
-        "it": "Richiedere alla cartoteca IUAV e all’archivio storico IGM la tavoletta 51 II NE Venezia del 1887 e quella del 1908 o 1910. Verificare le date di rilievo e revisione nei margini e ottenere le condizioni di riproduzione delle singole immagini."
+        "en": "Ask the IUAV map library and the IGM for 51 II NE Venezia of 1887 and 1908 or 1910, with their survey dates and reproduction terms. Use the 1908 Spezialkarte to check names.",
+        "it": "Chiedere alla cartoteca IUAV e all’IGM il 51 II NE Venezia del 1887 e del 1908 o 1910, con le date di rilievo e le condizioni di riproduzione. Usare la Spezialkarte del 1908 per controllare i nomi."
       },
       "sources": [
-        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/tavoletteIGM_vista2/FeatureServer/4/2851?f=pjson",
-        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa"
+        "https://archive.org/details/rcin.org.pl.WA51_174916_PANC583-315-r1908_Venezia-Porto-di-Lido_144072",
+        "https://archive.org/details/rcin.org.pl.WA51_174950_PANC583-316-r1908_Venezia-Padova-Zone-24_144071",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/tavoletteIGM_vista2/FeatureServer/4/2851?f=pjson"
       ]
     }
   },
@@ -167,20 +130,18 @@
       "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The 1997 Ca’ Bianca La Vela record attributes the 1552 image to Domenico Gallo through bibliography 10000173 (1995), pp. 154–155. The earlier shore drawing is cited as ASVe, SEA, Lidi, rot. 85, dis. 18, by 1691. The two references by 1777 are distinct: Museo Correr, Mss. Cicogna 3328, photo 41352, for Boaria Vecchia, and ASVe, SEA, Lidi, rot. 35/bis, dis. 68, for Boaria Nuova. The records’ descriptions have yet to be checked on those originals.",
-        "it": "La scheda del 1997 di Ca’ Bianca La Vela attribuisce la veduta del 1552 a Domenico Gallo attraverso la voce bibliografica 10000173 (1995), pp. 154–155. Per il disegno litoraneo anteriore o pari al 1691 cita ASVe, SEA, Lidi, rot. 85, dis. 18. Sono distinti i due riferimenti anteriori o pari al 1777: Museo Correr, Mss. Cicogna 3328, foto 41352, per la Boaria Vecchia, e ASVe, SEA, Lidi, rot. 35/bis, dis. 68, per la Boaria Nuova. Restano da verificare sugli originali le descrizioni delle schede."
+        "en": "The 1552 drawing is Domenico Gallo’s earliest signed map. Lanaro’s entry on Gallo in the Dizionario Biografico degli Italiani (1998) calls “il disegno dell’isola di Sant’Erasmo, datato 1552” a refined coloured drawing, with care for landscape and perspective, and lists his drawings in the ASVe: Savi ed esecutori alle acque, Serie Laguna, n. 19, and Miscellanea mappe nn. 109, 258, 261, 335, 347, 659, 669, 677, 741, 925, 957 and 1207, among others. The entry does not say which of these is the Sant’Erasmo drawing. The regional record cites the drawing from bibliography 10000173, which its own list gives as “laguna Venezia, 1995”: the collective La laguna di Venezia (Verona), which Lanaro also cites. The record describes Punta Vela fenced, divided into a vineyard and a triangular pond, with the main building and its outside cavana on today’s site.",
+        "it": "Il disegno del 1552 è la prima mappa firmata di Domenico Gallo. La voce di Lanaro sul Gallo nel Dizionario Biografico degli Italiani (1998) definisce «il disegno dell’isola di Sant’Erasmo, datato 1552» un disegno a colori raffinato, attento al paesaggio e alla prospettiva, ed elenca i suoi disegni all’ASVe: Savi ed esecutori alle acque, Serie Laguna, n. 19, e Miscellanea mappe nn. 109, 258, 261, 335, 347, 659, 669, 677, 741, 925, 957 e 1207, fra gli altri. La voce non dice quale sia il disegno di Sant’Erasmo. La scheda regionale cita il disegno dalla bibliografia 10000173, che il suo elenco indica come «laguna Venezia, 1995»: il volume collettivo La laguna di Venezia (Verona), citato anche da Lanaro. La scheda descrive Punta Vela recintata, divisa in vigna e laghetto triangolare, con l’edificio principale e la cavana esterna sul sito attuale."
       },
       "next": {
-        "en": "Read the plate credit on pp. 154–155 for Gallo’s original shelfmark. Obtain the three named archive or museum drawings and identify the separate sixteenth-century tower maps before assigning each depicted building to a site.",
-        "it": "Leggere il credito della tavola alle pp. 154–155 per la segnatura dell’originale di Gallo. Ottenere i tre disegni d’archivio o museo citati e identificare separatamente le carte cinquecentesche con torri prima di attribuire a un luogo ciascun edificio raffigurato."
+        "en": "Check the Serie Laguna n. 19 and the listed Miscellanea mappe numbers in the ASVe catalogue for the Sant’Erasmo drawing of 1552, or read the plate credit in La laguna di Venezia, pp. 154–155. Then the 1691 and 1777 drawings already identified.",
+        "it": "Verificare nel catalogo dell’ASVe la Serie Laguna n. 19 e i numeri elencati di Miscellanea mappe per il disegno di Sant’Erasmo del 1552, o leggere la didascalia in La laguna di Venezia, pp. 154–155. Poi i disegni del 1691 e del 1777 già individuati."
       },
       "sources": [
-        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa",
-        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001723%22%29&verbo=queryplain&view=%40completa",
-        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001726%22%29&verbo=queryplain&view=%40completa",
-        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001738%22%29&verbo=queryplain&view=%40completa"
+        "https://www.treccani.it/enciclopedia/domenico-gallo_(Dizionario-Biografico)/",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
       ]
     }
   },
@@ -241,19 +202,19 @@
       "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "ASVe Genio civile inventory 602, p. 626, lists the handover papers for the Vignole forts, Castello, S. Andrea and Batteria Garzin in b. 909, 7/3/1D, 12 O.V. (1868–93). It lists plans, sections, sketches and maps for the combined file without assigning them to individual sites. The Demanio’s 2024 sheet counts 17 buildings. These sources do not date the construction of each or the army’s departure.",
-        "it": "L’inventario ASVe 602 del Genio civile, p. 626, elenca gli atti di consegna dei forti Vignole, Castello, S. Andrea e Batteria Garzin nella b. 909, 7/3/1D, 12 O.V. (1868–93). Indica planimetrie, sezioni, schizzi e mappe per il fascicolo complessivo, senza attribuirli ai singoli siti. La scheda del Demanio del 2024 conta 17 fabbricati. Queste fonti non datano la costruzione di ciascun edificio né la partenza dell’esercito."
+        "en": "The Austrian 1:75,000 sheet corrected to 24 October 1908 still marks F. S. Andrea as a military work, a gun emplacement, so the army had not left by 1908. It shows no buildings at this scale. Nothing dates the 17 buildings.",
+        "it": "Il foglio austriaco al 75.000 aggiornato al 24 ottobre 1908 segna ancora F. S. Andrea come opera militare, una postazione d’artiglieria, quindi l’esercito non l’aveva lasciato nel 1908. A questa scala non mostra edifici. Nulla data i 17 edifici."
       },
       "next": {
-        "en": "Read the S. Andrea handover inventory and any dated site plan in b. 909. Cross-reference its building numbers with the Demanio’s 2024 survey and the later military handback record.",
-        "it": "Consultare il verbale di consegna di S. Andrea e le eventuali planimetrie datate nella b. 909. Confrontarne i numeri di fabbricato con il rilievo del Demanio del 2024 e con il successivo verbale di riconsegna militare."
+        "en": "Read the S. Andrea handover inventory in ASVe Genio civile b. 909 and cross-reference it with the Demanio’s 2024 survey and the later military handback record.",
+        "it": "Leggere l’inventario di consegna di S. Andrea in ASVe Genio civile b. 909 e confrontarlo con il rilievo del Demanio del 2024 e con il successivo verbale di riconsegna militare."
       },
       "sources": [
+        "https://archive.org/details/rcin.org.pl.WA51_174916_PANC583-315-r1908_Venezia-Porto-di-Lido_144072",
         "https://asve.arianna4.cloud/cdn-images/201428.pdf",
-        "https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf",
-        "https://beniabbandonati.cultura.gov.it/beni/isola-ex-forte-di-s-andrea/"
+        "https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf"
       ]
     }
   },

@@ -18,7 +18,7 @@ La tabella segue i 102 quesiti assegnati dal repertorio di ricerca iniziale. Nov
 | `city-west-dorsoduro-rio-dei-sechi` | Open / Aperto | [The retained reach of the Rio dei Sechi](gaps-west-santa-marta.md) |
 | `city-west-dorsoduro-santa-marta-beach` | Open / Aperto | [The measured beach before the reported extension](gaps-west-dorsoduro-churches-and-shore.md) |
 | `city-west-dorsoduro-case-nove-houses` | Open / Aperto | [Railway housing and the six Case Nove bars](gaps-west-santa-marta.md) |
-| `city-west-dorsoduro-campo-di-marte` | Open / Aperto | [Date and position of the Campo di Marte](gaps-west-santa-marta.md) |
+| `city-west-dorsoduro-campo-di-marte` | Settled / Risolto · [answers-2026-12-14-dorsoduro-giudecca.md](answers-2026-12-14-dorsoduro-giudecca.md) | [Date and position of the Campo di Marte](gaps-west-santa-marta.md) |
 | `city-west-dorsoduro-magazzini-generali` | Resolved / Risolto | [The Santa Marta warehouses under construction](gaps-west-santa-marta.md) |
 | `city-west-dorsoduro-sacca-de-la-toleta` | Open / Aperto | [The Toleta toponym and the missing fill order](gaps-west-dorsoduro-churches-and-shore.md) |
 | `city-west-dorsoduro-ca-rezzonico` | Resolved / Risolto | [The Bon and Rezzonico campaigns](gaps-west-dorsoduro-early-works.md) |
@@ -71,7 +71,7 @@ La tabella segue i 102 quesiti assegnati dal repertorio di ricerca iniziale. Nov
 
 | Original ID / ID originario | Outcome / Esito | Research note / Nota |
 | --- | --- | --- |
-| `city-west-san-polo-rio-terra-san-toma` | Open / Aperto | [The terminal San Tomà cut](gaps-west-san-polo-sites.md) |
+| `city-west-san-polo-rio-terra-san-toma` | Settled / Risolto · [answers-2026-12-14-santa-croce-san-polo.md](answers-2026-12-14-santa-croce-san-polo.md) | [The terminal San Tomà cut](gaps-west-san-polo-sites.md) |
 | `city-west-san-polo-san-rocco-1500` | Resolved / Risolto | [San Rocco near the first-state woodcut](gaps-west-san-polo-sites.md) |
 | `city-west-san-polo-san-rocco-c1729` | Open / Aperto | [Milestones in the rebuilding of San Rocco](gaps-west-san-polo-sites.md) |
 | `city-west-san-polo-1846-rio-front-parcels` | Resolved / Risolto | Restricted record / Scheda riservata |

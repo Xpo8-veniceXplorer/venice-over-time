@@ -118,7 +118,7 @@ Volume I holds no document between the will (no. 53) and Lothar’s privilege fo
 | `early-c840-edited-texts` | Cessi I read online (nos. 52, 53, 55, 60); the annals for 810 read (pp. 130, 133). Berto’s edition not read; Urb. lat. 440 and Monticolo can check its readings | Partly |
 | `early-c840-primary-texts` | Witnesses named by Cessi and Weiland; catalogue records for the Pacta, Liber Blancus, Codex Trevisaneus and San Gregorio fond; the seventh indiction bounds the will between September 828 and August 829 (Gloria, p. 12) | No (advances) |
 | `early-san-marco-832-consecration` | Cessi I has no document between 829 and 839. The Annales date the arrival of the body to 31 January of the year they print as 700, which Simonsfeld corrects to 829 | No |
-| `early-churches-before-840` | San Giuliano stood by about 875–876 (Monticolo, p. 122), a chronicle mention, not a document | No |
+| `early-churches-before-840` | San Giuliano stood by about 875–876 (Monticolo, p. 122), a chronicle mention, not a document | No · settled 14 December 2026, [answers-2026-12-14-founding.md](answers-2026-12-14-founding.md) |
 | `early-first-san-marco-plan` | An atrium is attested in 976 (Monticolo, p. 139), not in 840 | No |
 | `settlement-gemine-luprio` | Dandolo, pp. 87 and 145–146, puts San Martino, San Giovanni in Bragora, San Severo and San Lorenzo “in Geminos”, between Rialto and Olivolo; Luprio is named (p. 121) but not placed. Dorigo’s maps and deeds not read | No (advances) |
 | `early-pact-unlocated-places` | Ortalli and Italian Wikipedia put a castrum on Olivolo but not its position on the island | No |
@@ -137,4 +137,4 @@ These are recorded in `research/directory/gaps/register-rivoalto.json`.
 - `rivoalto-reg-c840-further-witnesses`. Cessi names witnesses the event list does not: the Codex Trevisaneus copies of the San Zaccaria diploma, Giustiniano’s will and the pact, the Marciana copies of the pact and a 14th-century San Lorenzo catastico with Orso’s will.
 - `rivoalto-reg-cessi-documenti-ii`. SAAME publishes the full texts of nos. 57–59 and 87 from volume II. The full volume and the place-by-place reading of tithe list no. 70 remain to be checked. [Texts and locators](../early/gaps-lagoon-medieval-settlement.md#rivoalto-reg-cessi-documenti-ii)
 - `rivoalto-reg-tribuno-wall-remains`. Three sources report masonry that might belong to the wall of 897: the foundations between the campanile and the Marciana, the foundation wall south of the campanile in Beltrami’s note and the remains Pozza mentions. None both locates it and dates it to the wall.
-- `rivoalto-reg-campanile-gattinoni`. What does Gattinoni (1912), pp. 7–8, rest on for a shaft of about 40 m under Selvo?
+- `rivoalto-reg-campanile-gattinoni`. What does Gattinoni (1912), pp. 7–8, rest on for a shaft of about 40 m under Selvo? Settled 14 December 2026: [answers-2026-12-14-early-lagoon.md](answers-2026-12-14-early-lagoon.md).

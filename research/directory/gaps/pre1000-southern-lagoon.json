@@ -1,7 +1,10 @@
 [
   {
     "id": "pre1000-southern-lagoon-metamauco-site",
-    "areaEditions": ["lido-mainland-edge/c840", "lido-mainland-edge/c1200"],
+    "areaEditions": [
+      "lido-mainland-edge/c840",
+      "lido-mainland-edge/c1200"
+    ],
     "status": "contested",
     "text": {
       "en": "The site of Metamauco (old Malamocco), ducal seat 742–811 and the largest settlement outside Rialto around 1000, is unknown. John the Deacon puts it on an island girded by a shore; Constantine VII puts it near the mainland; Canal proposed Ca' Bianca on the Lido, Calaon a dispersed site near Fusina; present Malamocco has nothing before the 12th century. Fersuoch 2016, cited as excluding the Fusina area, was not read.",
@@ -11,27 +14,32 @@
       "en": "Fersuoch 2016 and Calaon's GIS results; targeted cores and a magnetometer survey between the old Malamocco port, Poveglia and present Malamocco.",
       "it": "Fersuoch 2016 e i risultati GIS di Calaon; carotaggi mirati e una prospezione magnetometrica tra l'antico porto di Malamocco, Poveglia e la Malamocco attuale."
     },
-    "notes": ["research/notes/early/pre1000/southern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/southern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Calaon's fig. 7 presents the proposal near Fusina. The Sant'Ilario evidence and coastal sources leave other locations possible.",
-        "it": "La fig. 7 di Calaon esplicita la proposta presso Fusina. La lettura del territorio di Sant'Ilario e le fonti sul litorale lasciano aperte alternative."
+        "en": "Fersuoch 2016 was not found online. The tithe lists of 978–979 and 979–991 tag 17 of about 96 payers as of Metamauco, more than any other place, so it was populous around 980. They give no position.",
+        "it": "Fersuoch 2016 non è stato trovato online. Gli elenchi delle decime del 978–979 e del 979–991 attribuiscono a Metamauco 17 di circa 96 contribuenti, più di ogni altro luogo, dunque era popolosa verso il 980. Non ne danno la posizione."
       },
       "next": {
-        "en": "Read Fersuoch 2016 and test the proposed areas with dated cores and geophysics between the former port, Poveglia, present Malamocco and the Fusina water route.",
-        "it": "Leggere Fersuoch 2016 e verificare le aree con carotaggi datati e geofisica fra porto antico, Poveglia, Malamocco attuale e via d'acqua di Fusina."
+        "en": "Read Fersuoch 2016 and test the proposed areas with dated cores and geophysics between the former port, Poveglia, present Malamocco and the Fusina route.",
+        "it": "Leggere Fersuoch 2016 e verificare le aree proposte con carotaggi datati e geofisica tra l'antico porto, Poveglia, l'attuale Malamocco e la via di Fusina."
       },
       "sources": [
-        "https://doi.org/10.4000/books.efr.53825",
-        "http://www.rmoa.unina.it/3166/1/474-1647-2-PB.pdf",
-        "https://unitesi.unive.it/handle/20.500.14247/11922"
+        "https://saame.it/fonte/documenti-veneziani-venezia-23/",
+        "https://saame.it/fonte/documenti-veneziani-venezia-24/"
       ]
     }
   },
   {
     "id": "pre1000-southern-lagoon-fusina-report",
-    "areaEditions": ["lido-mainland-edge/c700", "lido-mainland-edge/c840"],
+    "areaEditions": [
+      "lido-mainland-edge/c700",
+      "lido-mainland-edge/c840"
+    ],
     "status": "archive",
     "text": {
       "en": "The Fusina 1 harbour structure is known only through a thesis summary: no published plan, exact position or laboratory codes for the pile dates of 680–860 and 955–1230.",
@@ -41,7 +49,10 @@
       "en": "The Soprintendenza reports NS2294–NS2295 (2013–2015) and Bressan 1997, with plan, sections and radiocarbon results.",
       "it": "Le relazioni della Soprintendenza NS2294–NS2295 (2013–2015) e Bressan 1997, con pianta, sezioni e datazioni al radiocarbonio."
     },
-    "notes": ["research/notes/early/pre1000/southern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/southern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
       "checked": "2026-12-11",
       "result": {
@@ -59,7 +70,9 @@
   },
   {
     "id": "pre1000-southern-lagoon-sant-ilario-plan",
-    "areaEditions": ["lido-mainland-edge/c840"],
+    "areaEditions": [
+      "lido-mainland-edge/c840"
+    ],
     "status": "source",
     "text": {
       "en": "For c. 1000: the size and plan of the older three-aisled church found at Sant'Ilario in 2023 and of the late-10th-century buildings found in 2024 are unpublished.",
@@ -69,26 +82,31 @@
       "en": "The excavation report or a paper by the Ca' Foscari team with a phased plan and dates.",
       "it": "La relazione di scavo o un articolo del gruppo di Ca' Foscari con pianta per fasi e datazioni."
     },
-    "notes": ["research/notes/early/pre1000/southern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/southern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The late tenth-century church and its burials are distinct from earlier contexts. The plans from the recent campaigns are still needed.",
-        "it": "La chiesa di fine X secolo e le sue sepolture sono distinte dai contesti più antichi. Resta da acquisire il rilievo delle campagne recenti."
+        "en": "Ca' Foscari's report on the 2023 campaign describes an older, smaller three-aisled church on massive foundations of large stone blocks, one a reused Roman stele, beside the piers of the triapsidal basilica. It gives no dimensions or dates.",
+        "it": "Il comunicato di Ca' Foscari sulla campagna 2023 descrive una chiesa più antica e più piccola, a tre navate, su massicce fondazioni in grandi blocchi di pietra, uno dei quali una stele romana di reimpiego, accanto ai pilastri della basilica triabsidata. Non dà misure né date."
       },
       "next": {
-        "en": "Obtain the 2023–26 phased measurements of nave, aisle divisions, graves and adjacent service rooms with construction dates.",
-        "it": "Acquisire misure di fase 2023–26 per navata, divisori, sepolture e vani di servizio, con le datazioni di costruzione."
+        "en": "Obtain the 2023–26 phased plans with nave and aisle widths, graves and service rooms, and their construction dates.",
+        "it": "Acquisire le piante per fasi 2023–26 con larghezze di navata e navatelle, tombe e ambienti di servizio, e le loro date di costruzione."
       },
       "sources": [
-        "https://www.archaeoreporter.com/it/2026/12/08/venezia-delle-origini-a-santilario-di-mira-nuovi-scavi-sullabbazia-scomparsa/",
-        "http://www.rmoa.unina.it/3166/1/474-1647-2-PB.pdf"
+        "https://www.unive.it/pag/14024/?tx_news_pi1=15018",
+        "https://www.archaeoreporter.com/it/2026/12/08/venezia-delle-origini-a-santilario-di-mira-nuovi-scavi-sullabbazia-scomparsa/"
       ]
     }
   },
   {
     "id": "pre1000-southern-lagoon-minor-communities",
-    "areaEditions": ["lido-mainland-edge/c840"],
+    "areaEditions": [
+      "lido-mainland-edge/c840"
+    ],
     "status": "source",
     "text": {
       "en": "For c. 840 and c. 1000: Albiola, Poveglia, Pellestrina and the San Servolo monastery are named in documents, but none has an excavated or located early medieval building, and no source gives their size.",
@@ -98,28 +116,35 @@
       "en": "The tithe documents behind Castagnetti's counts, read place by place; any Soprintendenza reports for Poveglia, San Servolo and Alberoni.",
       "it": "I documenti delle decime su cui si basano i conteggi di Castagnetti, letti località per località; eventuali relazioni della Soprintendenza per Poveglia, San Servolo e Alberoni."
     },
-    "notes": ["research/notes/early/pre1000/southern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/southern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The documents name a monastery, fishing waters and people. Plans and dimensions for the settlements remain unknown.",
-        "it": "Gli atti distinguono il monastero, acque di pesca e nomi di persona. Queste attestazioni non danno piante o dimensioni dei nuclei."
+        "en": "In July [996] three brothers \"de Pupilia\" (Poveglia) leased San Zaccaria's channels and marshes for 29 years, paying 1,000 mullet, 12 pairs of birds and 100 eels a year. The 978–979 tithe list may name an Albiola resident, \"Vitale de Aybolas\". Pellestrina and San Servolo are absent from both tithe lists.",
+        "it": "Nel luglio [996] tre fratelli «de Pupilia» (Poveglia) presero in locazione per 29 anni canali e paludi di San Zaccaria, pagando ogni anno 1.000 muggini, 12 paia di uccelli e 100 anguille. L'elenco delle decime del 978–979 può nominare un abitante di Albiola, «Vitale de Aybolas». Pellestrina e San Servolo mancano in entrambi gli elenchi."
       },
       "next": {
-        "en": "Collate dated residents and households under explicit place tags and match them to excavation contexts at Poveglia, San Servolo, Pellestrina and Alberoni.",
-        "it": "Collazionare residenti e nuclei attestati con toponimi espliciti e confrontarli con contesti scavati a Poveglia, San Servolo, Pellestrina e Alberoni."
+        "en": "Collate dated residents under explicit place tags in the deeds after 1000 and match them to excavated contexts at Poveglia, San Servolo, Pellestrina and Alberoni.",
+        "it": "Collazionare i residenti datati con indicazione esplicita del luogo negli atti dopo il Mille e collegarli a contesti scavati a Poveglia, San Servolo, Pellestrina e Alberoni."
       },
       "sources": [
-        "https://saame.it/fonte/documenti-veneziani-venezia-2/",
-        "https://saame.it/fonte/documenti-veneziani-venezia-23/",
         "https://saame.it/fonte/documenti-veneziani-venezia-30/",
-        "https://archive.org/details/cronachevenezian00mont/page/n108/mode/1up"
+        "https://saame.it/fonte/documenti-veneziani-venezia-23/",
+        "https://saame.it/fonte/documenti-veneziani-venezia-24/"
       ]
     }
   },
   {
     "id": "pre1000-southern-lagoon-sw-margin",
-    "areaEditions": ["lido-mainland-edge/421", "lido-mainland-edge/c540", "lido-mainland-edge/c700", "lido-mainland-edge/c840"],
+    "areaEditions": [
+      "lido-mainland-edge/421",
+      "lido-mainland-edge/c540",
+      "lido-mainland-edge/c700",
+      "lido-mainland-edge/c840"
+    ],
     "status": "source",
     "text": {
       "en": "The Dogaletto cores identify a former channel. The extents of both the alder–ash woodland and the Brenta delta plain west of Fusina before c. 1000 still need dated cores across the area.",
@@ -129,20 +154,22 @@
       "en": "The dated core logs of Marcello and Spada 1968, Pirazzoli et al. 1981 and the CARG Chioggia-Malamocco database, plotted on the scene grid.",
       "it": "I carotaggi datati di Marcello e Spada 1968, di Pirazzoli et al. 1981 e della banca dati CARG Chioggia-Malamocco, riportati sulla griglia della scena."
     },
-    "notes": ["research/notes/early/pre1000/southern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/southern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The Dogaletto cores identify a former channel. The extents of both the alder–ash woodland and the Brenta delta plain west of Fusina before c. 1000 still need dated cores across the area.",
-        "it": "I carotaggi di Dogaletto individuano un antico canale. Per delimitare sia il bosco di ontani e frassini sia la pianura deltizia del Brenta a ovest di Fusina prima del 1000 circa servono carote datate distribuite nell’area."
+        "en": "Searched for dated cores west of Fusina: a Ca' Foscari thesis on the geoarchaeology of Sant'Ilario (Quarta Polesel) came up in its abstract only. No core logs of Marcello and Spada, Pirazzoli or the CARG sheet were found online.",
+        "it": "Ricerca di carotaggi datati a ovest di Fusina: è emersa, solo nell'abstract, una tesi di Ca' Foscari sulla geoarcheologia di Sant'Ilario (Quarta Polesel). Non sono stati trovati online i log di Marcello e Spada, Pirazzoli o del foglio CARG."
       },
       "next": {
-        "en": "Combine the Chioggia–Malamocco CARG core locations, Marcello–Spada and Pirazzoli profiles on the scene grid, using dated facies and palaeobotanical identifications.",
-        "it": "Combinare sulla griglia le posizioni CARG Chioggia–Malamocco e i profili Marcello–Spada e Pirazzoli, con facies datate e identificazioni paleobotaniche."
+        "en": "Read the Quarta Polesel thesis and combine the CARG Chioggia–Malamocco core locations with the Marcello–Spada and Pirazzoli profiles on the scene grid.",
+        "it": "Leggere la tesi di Quarta Polesel e combinare le posizioni dei carotaggi CARG Chioggia–Malamocco con i profili di Marcello–Spada e Pirazzoli sulla griglia della scena."
       },
       "sources": [
-        "http://www.rmoa.unina.it/3166/1/474-1647-2-PB.pdf",
-        "https://iris.unive.it/retrieve/e4239ddc-99b2-7180-e053-3705fe0a3322/mira-libro-cianografica-compressed.pdf"
+        "http://www.rmoa.unina.it/3166/1/474-1647-2-PB.pdf"
       ]
     }
   }
