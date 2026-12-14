@@ -79,6 +79,11 @@
       "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171: the Torcello church renewed in 1008",
       "url": "https://archive.org/details/cronachevenezian00mont/page/171/mode/1up",
       "rights": "Internet Archive scan of the 1890 edition. Historical facts cited."
+    },
+    "lorenzoni-2000-venezia": {
+      "title": "Giovanni Lorenzoni · Venezia, Enciclopedia dell’Arte Medievale (2000)",
+      "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-dell'-Arte-Medievale)/",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -1129,17 +1134,19 @@
       "height": 0,
       "surfaceColour": "rgba(129, 122, 108, 0.55)",
       "note": {
-        "en": "The palace hall at c. 1100: the palace that Pietro II Orseolo finished, with a chapel inside it, still stands within the old castle (John the Deacon; date B). The footprint is the hall of c. 840 (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
-        "it": "La sala del palazzo intorno al 1100: il palazzo completato da Pietro II Orseolo, con una cappella al suo interno, esiste ancora entro il vecchio castello (Giovanni Diacono; data B). L’impronta è la sala dell’840 circa (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+        "en": "The palace hall at c. 1100: the palace that Pietro II Orseolo finished, with a chapel inside it, still stands within the old castle (John the Deacon). The footprint is the hall of c. 840 (C). John the Deacon dates the repairs after the fire of 976 and the works on the palace, not this hall: that it survived the fire, or was rebuilt on its old plan, is inferred, so its date at c. 1100 is C, as c. 1000, c. 1050 and c. 1120 grade it. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "La sala del palazzo intorno al 1100: il palazzo completato da Pietro II Orseolo, con una cappella al suo interno, esiste ancora entro il vecchio castello (Giovanni Diacono). L’impronta è la sala dell’840 circa (C). Giovanni Diacono data i restauri dopo l’incendio del 976 e i lavori del palazzo, non questa sala: che sia sopravvissuta all’incendio, o sia stata ricostruita sulla pianta precedente, è dedotto, perciò la sua data intorno al 1100 è C, come la valutano il 1000, il 1050 e il 1120 circa. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
       },
       "grades": {
         "height": "N",
         "roof": "N",
-        "date": "B"
+        "date": "C"
       },
       "sourceIds": [
         "lorenzoni",
-        "palazzo-muve"
+        "palazzo-muve",
+        "john-deacon-976",
+        "john-deacon-1001"
       ]
     },
     "ducal-basilica": {
@@ -1157,8 +1164,8 @@
     },
     "torcello-cathedral-orseolo": {
       "note": {
-        "en": "Bishop Orso Orseolo began the rebuilding in 1008 (John the Deacon), and Lorenzoni infers a second phase under Bishop Vitale, in the 1020s–1040s, that raised the church and added two side apses and a finished crypt, so by c. 1100 the cathedral stands in the form drawn for c. 1200 (date C). The outline carries back the surviving church as an approximation. The heritage catalogue records a basilica with three aisles, a raised central front and a two-pitched roof of curved tiles. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge; the aisles have lean-to roofs from 10.5 m eaves. These pitches and heights are inferred, not measured (C). The campanile and Santa Fosca are not drawn at c. 1100: no source read dates them before 1100.",
-        "it": "Il vescovo Orso Orseolo avviò la ricostruzione nel 1008 (Giovanni Diacono), e Lorenzoni deduce una seconda fase sotto il vescovo Vitale, negli anni Venti–Quaranta dell’XI secolo, che sopraelevò la chiesa e aggiunse due absidi laterali e una cripta compiuta; perciò intorno al 1100 la cattedrale ha la forma disegnata per il 1200 circa (data C). Il perimetro attuale è usato come approssimazione della chiesa medievale. La scheda del catalogo dei beni culturali descrive una basilica a tre navate con facciata centrale sopraelevata e copertura a due falde in coppi. Il modello assegna alla navata centrale la metà mediana del perimetro, con muri fino alla gronda di 14 m e un tetto a due falde di 22° con colmo a 16,8 m; le navate laterali hanno tetti a una falda dalla gronda di 10,5 m. Pendenze e altezze sono dedotte, non misurate (C). Il campanile e Santa Fosca non sono disegnati intorno al 1100: nessuna fonte letta li data prima del 1100."
+        "en": "Bishop Orso Orseolo began the rebuilding in 1008 (John the Deacon), and Lorenzoni infers a second phase under Bishop Vitale, in the 1020s–1040s, that raised the church and added two side apses and a finished crypt, so by c. 1100 the cathedral stands in the form drawn for c. 1200 (date C). The outline carries back the surviving church as an approximation. The heritage catalogue records a basilica with three aisles, a raised central front and a two-pitched roof of curved tiles. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge; the aisles have lean-to roofs from 10.5 m eaves. These pitches and heights are inferred, not measured (C). The campanile and Santa Fosca stand beside it: the regional record dates the campanile to the 11th century, and Lorenzoni puts Santa Fosca in the Orseolo works of the first half of that century, so both stand by c. 1100 (C).",
+        "it": "Il vescovo Orso Orseolo avviò la ricostruzione nel 1008 (Giovanni Diacono), e Lorenzoni deduce una seconda fase sotto il vescovo Vitale, negli anni Venti–Quaranta dell’XI secolo, che sopraelevò la chiesa e aggiunse due absidi laterali e una cripta compiuta; perciò intorno al 1100 la cattedrale ha la forma disegnata per il 1200 circa (data C). Il perimetro attuale è usato come approssimazione della chiesa medievale. La scheda del catalogo dei beni culturali descrive una basilica a tre navate con facciata centrale sopraelevata e copertura a due falde in coppi. Il modello assegna alla navata centrale la metà mediana del perimetro, con muri fino alla gronda di 14 m e un tetto a due falde di 22° con colmo a 16,8 m; le navate laterali hanno tetti a una falda dalla gronda di 10,5 m. Pendenze e altezze sono dedotte, non misurate (C). Accanto sorgono il campanile e Santa Fosca: la scheda regionale data il campanile all’XI secolo, e Lorenzoni pone Santa Fosca nei lavori orseoliani della prima metà di quel secolo, perciò entrambi esistono intorno al 1100 (C)."
       },
       "grades": {
         "date": "C"
@@ -1178,6 +1185,60 @@
       },
       "sourceIds": [
         "lorenzoni-1992"
+      ]
+    },
+    "torcello-campanile": {
+      "note": {
+        "en": "The bell tower of the cathedral in the form of the c. 1200 edition, as c. 1120 draws it: the modern outline carried back, a 55 m shaft capped by a four-sided pyramid at 22° (position, footprint, height and roof C). The regional record assigns the whole tower to the 11th century after Lorenzetti (1939), and no stage is dated separately, so by c. 1100, when that century has ended, the tower stands (date C). The roof is drawn in reused Roman flanged tiles instead of the curved tiles of the surviving tower, which the atlas dates from 1197 (appearance C).",
+        "it": "Il campanile della cattedrale nella forma dell’edizione del 1200 circa, come lo disegna il 1120 circa: il perimetro attuale riportato, una canna di 55 m chiusa da una piramide a quattro falde di 22° (posizione, impronta, altezza e copertura C). La scheda regionale assegna l’intera torre all’XI secolo dopo Lorenzetti (1939), e nessuna fase è datata a parte, perciò intorno al 1100, finito quel secolo, la torre esiste (data C). Il tetto è reso con tegole romane ad alette di reimpiego invece dei coppi della torre conservata, che l’atlante data dal 1197 (aspetto C)."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "torcello-campanile-iccd",
+        "lorenzoni-1992"
+      ]
+    },
+    "torcello-santa-fosca": {
+      "note": {
+        "en": "The martyrium of Santa Fosca in the form of the c. 1200 edition, as c. 1120 draws it: the standing outline carried back, a 22° gable over the Greek cross and a drum under a low cone (position, footprint, height and roof C). Lorenzoni puts it in the Orseolo works of the first half of the 11th century, before the Contarini San Marco, so by c. 1100 it stands (date C). The alternative is the traditional 12th-century date, which no source read in the atlas supports and from which Lorenzoni moves the martyrium; in that reading the church would not yet stand, as c. 1120’s reading fosca=later draws it, but c. 1100 has no switch. The roofs are drawn in reused Roman flanged tiles instead of curved tiles, which the atlas dates from 1197 (appearance C).",
+        "it": "Il martyrium di Santa Fosca nella forma dell’edizione del 1200 circa, come lo disegna il 1120 circa: il perimetro attuale riportato, un tetto a due falde di 22° sulla croce greca e un tamburo sotto un basso cono (posizione, impronta, altezza e copertura C). Lorenzoni lo colloca nei lavori orseoliani della prima metà dell’XI secolo, prima del San Marco contariniano, perciò intorno al 1100 esiste (data C). L’alternativa è la tradizionale datazione al XII secolo, che nessuna fonte letta nell’atlante sostiene e dalla quale Lorenzoni sposta il martyrium; in quella lettura la chiesa non esisterebbe ancora, come la disegna la lettura fosca=later del 1120 circa, ma il 1100 circa non ha un selettore. I tetti sono resi con tegole romane ad alette di reimpiego invece dei coppi, che l’atlante data dal 1197 (aspetto C)."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni-1992",
+        "lorenzoni-2000-venezia"
+      ]
+    },
+    "murano-san-salvatore-early-church": {
+      "note": {
+        "en": "The judge Domenico Mauro built the church before a sentence of April 1068, known through Castagnetti’s summary (n. 216), so it stands at c. 1100 (date C), as c. 1120 draws it. The church no longer stands, but Rio Terà San Salvador keeps its name: the volume stands at the locator of the medieval packet on that street (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "Il giudice Domenico Mauro costruì la chiesa prima di una sentenza dell’aprile 1068, nota tramite il sunto di Castagnetti (n. 216), perciò esiste intorno al 1100 (data C), come la disegna il 1120 circa. La chiesa non esiste più, ma il Rio Terà San Salvador ne conserva il nome: il volume sorge sul punto del pacchetto medievale su quella strada (posizione C), orientato est–ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "dorigo-1995-equilo"
       ]
     }
   }

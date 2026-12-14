@@ -1,0 +1,166 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1100",
+  "key": "northern-lagoon/c1100",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of corrections B (Claude Opus)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/northern-lagoon-c1100-corrections-b-recheck.json",
+  "reviewedHead": "a3669089f",
+  "note": {
+    "en": "Round 3 at a3669089f: corrections B still passes at c. 1100. The round-2 nit is fixed: the c. 1100 directory summary now counts 27 churches with discs in both languages. Nothing at c. 1100 changed in round 3. Torcello’s campanile and Santa Fosca, San Salvatore di Murano and the cathedral ground, with cited C grades at +0.23 m ZMPS, are as reviewed in round 2. The c. 1100 drawing keeps the Gradenigo canal front of ten stalls, which c. 1120’s texts now say it draws. One nit is non-blocking: settlement-1050.md line 92 still says c. 1000 to c. 1160 grade the cathedral ground D.",
+    "it": "Terzo turno su a3669089f: le correzioni B superano ancora la verifica al 1100 circa. L’osservazione del secondo turno è risolta: la sintesi del 1100 circa nella directory conta ora 27 chiese con disco nelle due lingue. Nel terzo turno nulla è cambiato al 1100 circa. Il campanile e Santa Fosca di Torcello, San Salvatore di Murano e il suolo della cattedrale, con gradi C citati a +0,23 m ZMPS, sono come verificati nel secondo turno. La rappresentazione del 1100 circa mantiene il fronte sul canale dei Gradenigo, di dieci botteghe, che i testi del 1120 circa ora dicono disegnato. Un’osservazione non bloccante: settlement-1050.md, riga 92, dice ancora che dal 1000 al 1160 circa il suolo della cattedrale ha il grado D."
+  },
+  "method": {
+    "en": "Re-checked only the features changed at c. 1100 against the accuracy standard and the grade-D rule. Compared base 2715c743a with head 4836708f9. Evaluated earlySiteFeatures and earlySiteRecord from src/early-sites.js on both commits and compared each c. 1100 record, including geometry, height, grades and sources, with its c. 1120 counterpart. Compared the settlement and terrain outputs by feature. Built the head to a temporary folder and ran a Vite preview on port 5537. Captured headless Chromium views of Torcello at low, working and high water, at a ground-level camera and in roof review, and of San Salvatore at working and high water. Read the reader text in English and Italian.",
+    "it": "Riverifica dei soli elementi modificati al 1100 circa secondo il criterio di accuratezza e la regola sul grado D. Confronto tra la base 2715c743a e il commit 4836708f9. Sono state valutate earlySiteFeatures ed earlySiteRecord di src/early-sites.js in entrambi i commit, e ogni scheda del 1100 circa, con geometria, altezza, gradi e fonti, è stata confrontata con quella del 1120 circa. Gli esiti degli insediamenti e del terreno sono stati confrontati elemento per elemento. Il commit è stato compilato in una cartella temporanea e servito con l’anteprima di Vite sulla porta 5537. Sono state acquisite in Chromium senza interfaccia viste di Torcello con l’acqua bassa, di riferimento e alta, da una camera a livello del suolo e nella revisione delle coperture, e di San Salvatore con l’acqua di riferimento e alta. È stato letto il testo della scheda in inglese e in italiano."
+  },
+  "features": [
+    {
+      "id": "torcello-campanile",
+      "sourceFiles": [
+        "research/data/early-c1100-sites.json",
+        "research/data/period-appearance.json",
+        "src/early-roof-forms.js",
+        "src/early-editions.js",
+        "research/notes/early/settlement-1100.md"
+      ],
+      "graded": "Position, footprint, height, roof, appearance and date are all C, with no D. The record has the c. 1120 geometry and height: the modern outline carried back, a 55 m shaft and a four-sided pyramid at 22°. The regional record (CRV-A_0001706), after Lorenzetti (1939), assigns the whole tower to the 11th century and dates no stage separately, so the tower stands by c. 1100 (date C). Period appearance gives the walls masonry at C and the roof reused Roman flanged tiles at C, since the atlas dates curved tiles from 1197.",
+      "rendered": "The tower is drawn with the cathedral and Santa Fosca, as at c. 1120. towerMeshEditions now includes c. 1100, so the mesh draws the shaft and roof on one ground. At low, working and high water the shaft stands whole on the island’s ground, with no floating base and no gap. The English and Italian cards and the place observation give the 11th-century dating.",
+      "sources": "lorenzoni-1992, osm-torcello-campanile, torcello-campanile-iccd, torcello-campanile-photo-2016 and torcello-cathedral-phases all resolve in the edition’s sources.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-santa-fosca",
+      "sourceFiles": [
+        "research/data/early-c1100-sites.json",
+        "research/data/period-appearance.json",
+        "src/early-roof-forms.js",
+        "src/early-editions.js"
+      ],
+      "graded": "All six attributes are C, with no D. The record has the c. 1120 geometry and height: the standing outline carried back, a 22° gable over the Greek cross and a drum under a low cone. Lorenzoni puts the martyrium in the Orseolo works of the first half of the 11th century (date C). The card names the traditional 12th-century date as the alternative, unsupported by any source the atlas has read, and says the church would not yet stand in that reading. It also says c. 1100 has no switch. The roofs are reused Roman flanged tiles at C.",
+      "rendered": "The martyrium is drawn whole on the ground at all three water levels, with the same massing as at c. 1120. The cards agree in English and Italian.",
+      "sources": "lorenzoni-1992, the newly registered lorenzoni-2000-venezia (Enciclopedia dell’Arte Medievale), osm-torcello-santa-fosca, santa-fosca-monti-1977, torcello-cathedral-phases and torcello-santa-fosca-iccd all resolve.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-cathedral-orseolo",
+      "sourceFiles": [
+        "research/data/early-c1100-sites.json",
+        "scripts/review-cameras.mjs"
+      ],
+      "graded": "The grades and drawing are unchanged. The note no longer says that no source read dates the campanile or Santa Fosca before 1100. It now gives both datings in English and Italian.",
+      "rendered": "Only the note text changed. The fixed-camera note says the view shows the cathedral with its campanile and Santa Fosca.",
+      "decision": "holds"
+    },
+    {
+      "id": "murano-san-salvatore-early-church",
+      "sourceFiles": [
+        "research/data/early-c1100-sites.json",
+        "research/data/early-1000-1100.json",
+        "research/data/early-settlement-corrections.json",
+        "research/data/period-appearance.json",
+        "research/notes/early/settlement-1100.md"
+      ],
+      "graded": "Status yes-c in early-1000-1100.json, at the locator medieval-murano-san-salvatore. The geometry, height and grades are the same as at c. 1120: position, footprint and date C, and height, roof and appearance D. These D grades follow the generic-church rule both editions apply (\"as these churches are not detailed sites\"). The date rests on the April 1068 sentence summarised by Castagnetti, n. 216.",
+      "rendered": "A 13 × 18 m volume, 7 m high, on the Rio Terà San Salvador locator. The block group c1100-settlement-murano-san-salvatore holds 3 households (target 3, range 2–4) on 0.20 ha within the 80 m disc: 3 houses, 3 sheds and 3 gardens, as at c. 1120. The c. 1100 terrain geometry is unchanged from base, so the disc adds no made ground. Like c. 1120, the houses are marsh at high water and hidden there. The Murano place observation names San Salvatore in both languages.",
+      "sources": "castagnetti-1992 and dorigo-1995-equilo resolve. The settlement entry cites castagnetti-1992, early-1050 and early-medieval.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-cathedral-ground",
+      "sourceFiles": [
+        "src/early-landscape.js",
+        "src/early-landscape-sources.js",
+        "research/data/early-lagoon/sources.json",
+        "research/notes/early/settlement-1100.md"
+      ],
+      "graded": "New in round 2. Position, footprint, height, appearance and date are C, roof N, with no D. The note follows the evidence c. 1050 cites: the Orseolo cathedral begun in 1008 (John the Deacon), raised as Lorenzoni reads it, with the campanile (the regional record, 11th century) and Santa Fosca beside it; two fifth-century walls under the portico (Housley, Ammerman and McClennen) and late Roman finds beside it (Calaon et al.) for position and appearance; the outline of the complex with the first baptistery’s remains (Calaon) and the Santa Fosca of 1011 (Corner) for the footprint; and the rule that floors stood at least 1 m above mean sea, with the modelled level +0.23 m ZMPS stated as a schematic setting, for the height. 0.23 − (−0.66) = 0.89 m above c. 1100’s working water, as the note says. The Italian note matches, with the level written +0,23 m.",
+      "rendered": "Geometry, surface (0.23 m) and land/water classes are identical to round 1 at low, working and high water; the cell is dry land at all three. Opened in the built page in English and Italian: the card shows the note, the six grades (roof “Not applicable” / “Non applicabile”) and 9 sources, each resolving.",
+      "decision": "holds"
+    }
+  ],
+  "observations": [
+    {
+      "id": "early-lagoon-method-text",
+      "attribute": "disc count in method text",
+      "finding": "research/data/early-lagoon/README.md, line 72, still describes \"the 26 churches\" that early-1000-1100.json marks at c. 1100. The module docstring of research/data/early-lagoon/archipelago_c1000.py, line 46, still says \"The 26 discs of c. 1100 … The 22 discs new at c. 1120\". The data now give 27 and 21. Neither changes the drawing.",
+      "blocking": false,
+      "status": "resolved",
+      "resolution": "Round 2: README.md line 72 now says 27 churches, among them San Salvatore, carried back by corrections B, whose disc fills nothing; the archipelago_c1000.py docstring says 27 and 21."
+    },
+    {
+      "id": "murano-place-heading",
+      "attribute": "observation title",
+      "finding": "The c. 1100 Murano observation is still titled \"Santa Maria and the salt pans\", although its text now names San Salvatore. The title is accurate but incomplete.",
+      "blocking": false,
+      "status": "resolved",
+      "resolution": "Round 2: src/early-editions.js titles the observation “Santa Maria, San Salvatore and the salt pans” / “Santa Maria, San Salvatore e le saline”."
+    },
+    {
+      "id": "c1100-directory-disc-count",
+      "attribute": "disc count in directory summary",
+      "finding": "Round 2: research/directory/notes/c1100-edition.json, lines 9–10, still say the c. 1000 ground gains a disc round each of 26 churches (“ciascuna delle 26 chiese”). The terrain and the README now give 27. The drawing is unaffected.",
+      "fix": "Make it 27 in both languages, as the c. 1120 summary was corrected.",
+      "blocking": false,
+      "status": "resolved",
+      "resolution": "Round 3: the summary says 27 churches in both languages."
+    },
+    {
+      "id": "settlement-1050-cathedral-ground",
+      "attribute": "grade text in the c. 1050 note",
+      "finding": "Round 3: research/notes/early/settlement-1050.md, line 92, still says c. 1000 to c. 1160 grade the Torcello cathedral ground D; c. 1100 grades it C since round 2. Recorded in full in the c. 1000 record.",
+      "blocking": false,
+      "status": "open"
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Compared site features between base 2715c743a and head 4836708f9. c. 1100 gains torcello-campanile, torcello-santa-fosca and murano-san-salvatore-early-church, each with the same geometry, height, grades and sourceIds as at c. 1120, and no c. 1100 source id is missing. The only other northern-lagoon card change is the Torcello cathedral note.",
+    "Compared research/data/early-lagoon/rivoalto-archipelago-c1100.json outside its method block. The geometry is identical to base. Only the disc list gains San Salvatore.",
+    "In early-settlement-c1100.geojson, the northern features change only at Murano. The San Salvatore hamlet is added, with 3 households on 0.20 ha, and the Murano nucleus is re-placed with 105 of 105 households. Its gardens fall from 59 to 54.",
+    "Headless Chromium against a Vite preview of a temporary build on port 5537. Torcello was captured at low, working and high water, at a 15° ground camera and in roof review, and San Salvatore at working and high water. No page or console errors were logged. The English and Italian reader text for Torcello and Murano was read from the page.",
+    "Focused suites: early-corrections-b, the c. 1100, c. 1120 and c. 1160 edition, settlement and terrain suites, northern-lagoon-rows and static-reader. 102 passed, 0 failed.",
+    "Round 2: compared head f0671d250 with round 1 (4836708f9) and base (2715c743a). earlyLandscape at c. 1000, c. 1050, c. 1100, c. 1120, c. 1160, c. 1200 and c. 840, at low, working and high water: no geometry, surface or class differs from round 1; only the note, grades and sources of the Torcello cathedral ground change, at c. 1000, c. 1100, c. 1120 and c. 1160 only. c. 1050 is unchanged.",
+    "Round 2: every source id on the cathedral ground (north1983, torcello-excavations, torcello-occupation, housleyFloors, torcelloRenewal1008, lorenzoniTorcello from c. 1100, torcelloBaptistery, cornerSantaFosca1011, torcelloCampanileRecord from c. 1100) resolves in earlyLandscapeSources. The map style colours terrain by grade only in grade review, so the ordinary drawing does not depend on the new grades.",
+    "Round 2: headless Chromium against a Vite preview of a temporary build of f0671d250 on port 5541, now stopped. The cathedral-ground card was opened at c. 1000, c. 1100, c. 1120 and c. 1160, in English at low, working and high water and in Italian at working water. No page or console errors were logged.",
+    "Round 2: npm test 1,708 tests, 1,699 passed, 0 failed (the rest skipped); npm run lint and npm run typecheck clean. Focused suites (c. 1000–c. 1160 edition, settlement and terrain, early-landscape, northern-lagoon-rows, research-directory, static-reader): 159 passed, 0 failed.",
+    "Round 2: earlySiteFeatures at c. 1100 match round 1 for every northern site; the only c. 1100 site change is ducal-castrum-hall (Rivoalto). In early-settlement-c1100.geojson the only round-2 changes are three Rivoalto boats under way moved to Olivolo and the corrections hash; every Torcello, Murano and Ammiana feature, including the San Salvatore hamlet, is unchanged. No c. 1100 house, landing or plot at Torcello or Murano overlaps the cathedral, campanile, Santa Fosca or San Salvatore.",
+    "Round 3: compared head a3669089f with round 2 (f0671d250). earlyLandscape at every edition and water level: only the Torcello cathedral ground changes, its note and sources at c. 1000 (adding Venturi) and its grades, note and sources at c. 840; no geometry, surface or class changes. No site, settlement or people output changes. npm run lint and npm run typecheck clean; npm test 1,708 tests, 1,698 passed, 1 failed (the c. 840 polygon-audit test against the previous archaeology record, which passes with the registry pointed at the new c. 840 archaeology record), 9 skipped.",
+    "Round 3: research/directory/notes/c1100-edition.json gives “each of 27 churches” and “ciascuna delle 27 chiese”. early-settlement-c1100.geojson (unchanged since base) draws 10 Gradenigo roof units and their block group, from commit 2c4035a21, an ancestor of the head."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of corrections B (Claude Opus)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Round 3 at a3669089f: corrections B still passes at c. 1100. The round-2 nit is fixed: the c. 1100 directory summary now counts 27 churches with discs in both languages. Nothing at c. 1100 changed in round 3. Torcello’s campanile and Santa Fosca, San Salvatore di Murano and the cathedral ground, with cited C grades at +0.23 m ZMPS, are as reviewed in round 2. The c. 1100 drawing keeps the Gradenigo canal front of ten stalls, which c. 1120’s texts now say it draws. One nit is non-blocking: settlement-1050.md line 92 still says c. 1000 to c. 1160 grade the cathedral ground D.",
+      "it": "Terzo turno su a3669089f: le correzioni B superano ancora la verifica al 1100 circa. L’osservazione del secondo turno è risolta: la sintesi del 1100 circa nella directory conta ora 27 chiese con disco nelle due lingue. Nel terzo turno nulla è cambiato al 1100 circa. Il campanile e Santa Fosca di Torcello, San Salvatore di Murano e il suolo della cattedrale, con gradi C citati a +0,23 m ZMPS, sono come verificati nel secondo turno. La rappresentazione del 1100 circa mantiene il fronte sul canale dei Gradenigo, di dieci botteghe, che i testi del 1120 circa ora dicono disegnato. Un’osservazione non bloccante: settlement-1050.md, riga 92, dice ancora che dal 1000 al 1160 circa il suolo della cattedrale ha il grado D."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1100-corrections-b-recheck.json"
+  },
+  "round2": {
+    "reviewedHead": "f0671d250",
+    "comparedWith": "4836708f9",
+    "note": {
+      "en": "Round 2 at f0671d250: corrections B still passes at c. 1100. Both round-1 nits are fixed: the lagoon README and the archipelago docstring now count 27 c. 1100 discs, and the Murano observation is titled “Santa Maria, San Salvatore and the salt pans” in both languages. New in round 2, the Torcello cathedral ground carries C for position, footprint, height, appearance and date, with roof N. It follows c. 1050’s cited evidence, with the Orseolo cathedral, its campanile and Santa Fosca as the phase, and sits at +0.23 m ZMPS, 0.89 m above the working water of −0.66 m. It is dry at every water level, and all nine sources resolve on the card in both languages. Terrain geometry, site features and the northern settlement are unchanged from round 1. One nit is non-blocking: the c. 1100 directory summary still counts 26 churches with discs.",
+      "it": "Secondo turno su f0671d250: le correzioni B superano ancora la verifica al 1100 circa. Le due osservazioni del primo turno sono risolte: il README della laguna e la docstring dell’arcipelago contano ora 27 dischi del 1100 circa, e l’osservazione su Murano si intitola “Santa Maria, San Salvatore e le saline” nelle due lingue. Novità del secondo turno, il suolo della cattedrale di Torcello ha C per posizione, impronta, altezza, aspetto e data, con tetto N. Segue le prove citate del 1050 circa, con la cattedrale orseoliana, il campanile e Santa Fosca come fase, e sta a +0,23 m ZMPS, 0,89 m sopra l’acqua di riferimento di −0,66 m. È asciutto a ogni livello dell’acqua, e tutte e nove le fonti si risolvono nella scheda nelle due lingue. Geometria del terreno, siti e insediamento settentrionale sono invariati rispetto al primo turno. Un’osservazione non bloccante: la sintesi del 1100 circa nella directory conta ancora 26 chiese con disco."
+    }
+  },
+  "round1": {
+    "reviewedHead": "4836708f9",
+    "note": {
+      "en": "Corrections B passes at c. 1100. Torcello’s campanile and Santa Fosca are drawn with the same geometry, height and grades as at c. 1120. All six attributes are C, with no D, and both are roofed in reused Roman flanged tiles. The cards in both languages date them from the regional record and Lorenzoni’s Orseolo works. The Santa Fosca card states the later date in its text, since c. 1100 has no switch. San Salvatore di Murano is a generic church with status yes-c, dated before April 1068 by Castagnetti, n. 216. It has a hamlet of 3 households on 0.20 ha, and its 80 m disc adds no made ground. Both towers stand whole on the ground at low, working and high water. One nit is non-blocking: two method texts still count 26 c. 1100 discs.",
+      "it": "Le correzioni B superano la verifica al 1100 circa. Il campanile e Santa Fosca di Torcello sono disegnati con la stessa geometria, altezza e gradi del 1120 circa. Tutti e sei gli attributi sono C, senza D, ed entrambi sono coperti con tegole romane ad alette di reimpiego. Le schede nelle due lingue li datano in base alla scheda regionale e ai lavori orseoliani di Lorenzoni. La scheda di Santa Fosca indica nel testo la datazione più tarda, perché il 1100 circa non ha un selettore. San Salvatore di Murano è una chiesa generica con stato yes-c, datata prima dell’aprile 1068 da Castagnetti, n. 216. Ha un abitato di 3 nuclei familiari su 0,20 ha, e il suo disco di 80 m non aggiunge terreno di riporto. Le due torri poggiano intere sul terreno con l’acqua bassa, di riferimento e alta. Resta un rilievo minore, non bloccante: due testi di metodo contano ancora 26 dischi al 1100 circa."
+    }
+  },
+  "round3": {
+    "reviewedHead": "a3669089f",
+    "comparedWith": "f0671d250",
+    "note": {
+      "en": "Round 3 at a3669089f: corrections B still passes at c. 1100. The round-2 nit is fixed: the c. 1100 directory summary now counts 27 churches with discs in both languages. Nothing at c. 1100 changed in round 3. Torcello’s campanile and Santa Fosca, San Salvatore di Murano and the cathedral ground, with cited C grades at +0.23 m ZMPS, are as reviewed in round 2. The c. 1100 drawing keeps the Gradenigo canal front of ten stalls, which c. 1120’s texts now say it draws. One nit is non-blocking: settlement-1050.md line 92 still says c. 1000 to c. 1160 grade the cathedral ground D.",
+      "it": "Terzo turno su a3669089f: le correzioni B superano ancora la verifica al 1100 circa. L’osservazione del secondo turno è risolta: la sintesi del 1100 circa nella directory conta ora 27 chiese con disco nelle due lingue. Nel terzo turno nulla è cambiato al 1100 circa. Il campanile e Santa Fosca di Torcello, San Salvatore di Murano e il suolo della cattedrale, con gradi C citati a +0,23 m ZMPS, sono come verificati nel secondo turno. La rappresentazione del 1100 circa mantiene il fronte sul canale dei Gradenigo, di dieci botteghe, che i testi del 1120 circa ora dicono disegnato. Un’osservazione non bloccante: settlement-1050.md, riga 92, dice ancora che dal 1000 al 1160 circa il suolo della cattedrale ha il grado D."
+    }
+  }
+}

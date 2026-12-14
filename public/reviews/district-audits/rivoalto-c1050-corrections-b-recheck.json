@@ -1,0 +1,48 @@
+{
+  "area": "rivoalto",
+  "edition": "c1050",
+  "key": "rivoalto/c1050",
+  "stage": "independent",
+  "status": "passed",
+  "note": {
+    "en": "The English and Italian square cards give the Procuratoria’s tower and foundation evidence, without model grades. The drawing, settlement features and people match origin/main. The hall card matches round one.",
+    "it": "Le schede della piazza in inglese e in italiano riportano i dati della Procuratoria sulla torre e sulle fondazioni, senza i gradi del modello. Il disegno, gli elementi dell’abitato e le figure coincidono con origin/main. La scheda della sala coincide con quella del primo controllo."
+  },
+  "reviewer": "Independent re-check of corrections B (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/rivoalto-c1050-corrections-b-recheck.json",
+  "reviewedHead": "f0671d250",
+  "method": {
+    "en": "Compared origin/main (2715c743a), round one (4836708f9) and round two (f0671d250) using the committed features and people data, the drawing inputs at low, working and high water, and the HTML produced by the reader in English and Italian.",
+    "it": "Confronto tra origin/main (2715c743a), il primo controllo (4836708f9) e il secondo controllo (f0671d250) sui dati pubblicati degli elementi e delle figure, sui dati di disegno ai livelli d’acqua basso, di riferimento e alto e sull’HTML prodotto dal lettore in inglese e in italiano."
+  },
+  "features": [
+    {
+      "id": "san-marco-campanile-ground",
+      "sourceFiles": [
+        "src/early-landscape.js",
+        "src/early-landscape-sources.js",
+        "research/data/early-lagoon/sources.json"
+      ],
+      "graded": "Footprint, height and appearance remain grade C. The Procuratoria documents the tower and its 12 m square stone foundation completed in 912. The square’s outline, level and appearance are model inferences described in the card.",
+      "rendered": "The Procuratoria link and the bilingual foundation evidence appear on the square card. The citation contains no model grades.",
+      "decision": "passed"
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Compared the Rivoalto drawing at low, working and high water, the settlement features and the people data with origin/main.",
+    "Compared the English and Italian reader output with round one.",
+    "The focused edition, settlement and terrain tests report 75 passed and zero failed. git diff --check passed for the round-two commit range."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "note": {
+      "en": "The English and Italian square cards give the Procuratoria’s tower and foundation evidence, without model grades. The drawing, settlement features and people match origin/main. The hall card matches round one.",
+      "it": "Le schede della piazza in inglese e in italiano riportano i dati della Procuratoria sulla torre e sulle fondazioni, senza i gradi del modello. Il disegno, gli elementi dell’abitato e le figure coincidono con origin/main. La scheda della sala coincide con quella del primo controllo."
+    },
+    "reviewer": "Independent re-check of corrections B (GPT Sol)",
+    "date": "2026-12-14",
+    "record": "/reviews/district-audits/rivoalto-c1050-corrections-b-recheck.json"
+  }
+}

@@ -1102,6 +1102,25 @@
       ]
     },
     {
+      "id": "murano-san-salvatore",
+      "name": "San Salvatore di Murano",
+      "c1000": "unknown",
+      "c1100": "yes-c",
+      "evidence": "Built by the judge Domenico Mauro before a sentence of April 1068 (Castagnetti, n. 216; research/data/early-1050.json). Added at c. 1100 by corrections B; its disc fills no open water.",
+      "locator": {
+        "coordinate": [
+          12.35511,
+          45.45816
+        ],
+        "method": "Feature medieval-murano-san-salvatore in early-medieval.json: a point on today’s Rio Terà San Salvador, which keeps the church’s name; position C.",
+        "sourceId": "early-medieval"
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "early-medieval"
+      ]
+    },
+    {
       "id": "san-stin",
       "name": "San Stin",
       "c1000": "unknown",
@@ -1641,8 +1660,8 @@
       }
     },
     "absentAtBoth": {
-      "en": "North Cannaregio beyond the Misericordia, Giudecca, the San Gregorio marsh, west Dorsoduro beyond the Mendicoli hamlet, east Castello beyond Olivolo, and every later-land zone in medieval-edges.json.",
-      "it": "Cannaregio settentrionale oltre la Misericordia, la Giudecca, la palude di San Gregorio, Dorsoduro occidentale oltre l’abitato dei Mendicoli, Castello orientale oltre Olivolo e tutte le zone di terra successiva in medieval-edges.json."
+      "en": "North Cannaregio beyond the Misericordia, Giudecca, the San Gregorio marsh, west Dorsoduro beyond the Mendicoli hamlet, east Castello beyond Olivolo, and every later-land zone in medieval-edges.json. Corrections B keeps the conjectural houses, landings, plots, boats and ships of both editions off the later land too, as the c. 1050 and c. 1120 settlements do (research/data/early-settlement-corrections.json).",
+      "it": "Cannaregio settentrionale oltre la Misericordia, la Giudecca, la palude di San Gregorio, Dorsoduro occidentale oltre l’abitato dei Mendicoli, Castello orientale oltre Olivolo e tutte le zone di terra successiva in medieval-edges.json. Le correzioni B tengono fuori dalla terra successiva anche le case, gli approdi, i lotti, le barche e le navi ipotetiche di entrambe le edizioni, come fanno gli insediamenti del 1050 e del 1120 circa (research/data/early-settlement-corrections.json)."
     }
   },
   "houses": {

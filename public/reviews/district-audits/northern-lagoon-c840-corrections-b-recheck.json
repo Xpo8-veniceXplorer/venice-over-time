@@ -1,0 +1,65 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c840",
+  "key": "northern-lagoon/c840",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of corrections B (Claude Opus)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/northern-lagoon-c840-corrections-b-recheck.json",
+  "reviewedHead": "a3669089f",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c840-independent-pre1000-fill.json",
+    "status": "passed"
+  },
+  "note": {
+    "en": "Corrections B passes at c. 840 for the northern lagoon. The only change is the Torcello cathedral ground, a detailed site. It now carries C for position, footprint, height, appearance and date, with roof N and no D, which the grade-D rule requires for every attribute but height and roof. The phase is the episcopal church and baptistery excavated there, of the late seventh or early eighth century (Calaon), with the mosaic floor of 864–867 after this edition (Venturi). The level is +0.12 m ZMPS, 0.89 m above c. 840’s working water of −0.77 m, stated as a schematic setting. The note says the outline is that of the later complex and that the precinct’s limits around 840 are unrecorded. The cell is dry at every water level, and its seven sources resolve on the card in both languages. Geometry and every other c. 840 terrain record and site are unchanged. One nit is non-blocking: the open question corrections-b-torcello-ground-other-editions in research/directory/gaps/early-corrections-b.json still says the cell carries D at c. 840 and lists northern-lagoon/c840.",
+    "it": "Le correzioni B superano la verifica all’840 circa per la laguna nord. L’unica modifica è il suolo della cattedrale di Torcello, un sito di dettaglio. Ha ora C per posizione, impronta, altezza, aspetto e data, con tetto N e senza D, come la regola sul grado D richiede per ogni attributo salvo altezza e tetto. La fase è quella della chiesa episcopale e del battistero scavati sul posto, della fine del VII o dell’inizio dell’VIII secolo (Calaon), con il pavimento a mosaico dell’864–867 dopo questa edizione (Venturi). La quota è +0,12 m ZMPS, 0,89 m sopra l’acqua di riferimento dell’840 circa, −0,77 m, dichiarata come resa schematica. La nota dice che il perimetro è quello del complesso successivo e che i limiti del recinto intorno all’840 non sono documentati. La cella è asciutta a ogni livello dell’acqua, e le sue sette fonti si risolvono nella scheda nelle due lingue. La geometria e ogni altro elemento del terreno e sito dell’840 circa sono invariati. Un’osservazione non bloccante: la questione aperta corrections-b-torcello-ground-other-editions in research/directory/gaps/early-corrections-b.json dice ancora che la cella ha il grado D all’840 circa ed elenca northern-lagoon/c840."
+  },
+  "method": {
+    "en": "Re-checked only what corrections B changes in the northern lagoon at c. 840, against the accuracy standard and the grade-D rule. Compared head a3669089f with round 2 (f0671d250). Evaluated earlyLandscape at every edition at low, working and high water on both commits. Checked every source id against earlyLandscapeSources and the repository’s accepted records of the first church and baptistery, and the stated level against the edition’s water levels in geometry.json. Built the head to a temporary folder and ran a Vite preview on port 5544. Opened the cathedral-ground card in headless Chromium in English at three water levels and in Italian.",
+    "it": "Riverifica dei soli cambiamenti delle correzioni B nella laguna nord all’840 circa, secondo il criterio di accuratezza e la regola sul grado D. Confronto tra il commit a3669089f e il secondo turno (f0671d250). È stata valutata earlyLandscape in ogni edizione con acqua bassa, di riferimento e alta nei due commit. Ogni identificativo di fonte è stato verificato in earlyLandscapeSources e nelle schede già accettate del repository sulla prima chiesa e sul battistero, e la quota dichiarata confrontata con i livelli dell’acqua dell’edizione in geometry.json. Il commit è stato compilato in una cartella temporanea e servito con un’anteprima Vite sulla porta 5544. La scheda del suolo della cattedrale è stata aperta in Chromium senza interfaccia, in inglese ai tre livelli dell’acqua e in italiano."
+  },
+  "features": [
+    {
+      "id": "torcello-cathedral-ground",
+      "sourceFiles": [
+        "src/early-landscape.js",
+        "src/early-landscape-sources.js",
+        "research/data/early-lagoon/sources.json",
+        "research/notes/early/settlement-700-840.md",
+        "research/notes/early/north.md"
+      ],
+      "graded": "Footprint, height, appearance and date go from D to C; position stays C and roof N, so no D remains, as the grade-D rule requires on a detailed site. Date C: the church and baptistery excavated there and dated to the late seventh or early eighth century (Calaon, torcelloChurchSequence and torcelloBaptistery), with the mosaic floor raised under Deusdedit II in 864–867 placed after this edition (Venturi, venturiTorcelloPhases). Position and appearance C: two fifth-century walls under the later portico (Housley, Ammerman and McClennen) and late Roman finds beside it (Calaon et al.). Footprint C: the outline of the later complex, with the first baptistery’s remains and the sites of the later Santa Fosca and campanile, said to be the later complex’s, with the precinct’s limits around 840 unrecorded. Height C: the rule that floors stood at least 1 m above mean sea, with +0.12 m ZMPS stated as a schematic setting; 0.12 − (−0.77) = 0.89 m above the working water, as the note says. The Calaon and Venturi readings agree with the accepted records of torcello-cathedral-first. The Italian note matches, with “futura cattedrale”, “futura Santa Fosca” and +0,12 m. settlement-700-840.md and north.md record the change; c. 700 keeps D, which they say.",
+      "rendered": "Geometry, surface (0.12 m) and land/water classes are identical to round 2 at low, working and high water; the cell is dry land at all three. Opened in the built page in English at three water levels and in Italian: the card shows the note, the six grades (roof “Not applicable” / “Non applicabile”) and 7 sources, each resolving.",
+      "decision": "holds"
+    }
+  ],
+  "observations": [
+    {
+      "id": "corrections-b-torcello-ground-other-editions",
+      "attribute": "open-question text",
+      "finding": "research/directory/gaps/early-corrections-b.json, the entry corrections-b-torcello-ground-other-editions, still says “The same cell still carries grade D at c. 700 and c. 840 for footprint, appearance and date” and lists northern-lagoon/c840 in areaEditions, with c. 840 among the editions its settle text would extend. Since this change, c. 840 carries C there. The drawing and grades are unaffected.",
+      "fix": "Drop c. 840 from the text, the settle text and areaEditions in both languages, and say that corrections B gives c. 840 the cited C grades too.",
+      "blocking": false,
+      "status": "open"
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "earlyLandscape for 421 to c. 1346 at low, working and high water, head a3669089f against f0671d250: at c. 840 only c840-torcello-cathedral-ground-1 differs, in grades, note and sources; geometry, surface and classes are identical. No c. 840 site file changed (only src/early-landscape.js and src/early-landscape-sources.js change in src), and no settlement output changed.",
+    "Every source id on the cell (north1983, torcello-excavations, torcello-occupation, housleyFloors, torcelloChurchSequence, venturiTorcelloPhases, torcelloBaptistery) resolves in earlyLandscapeSources; the Venturi URL is the existing torcello-cathedral-phases link.",
+    "Headless Chromium against a Vite preview of a temporary build of a3669089f on port 5544, now stopped. The c. 840 cathedral-ground card was opened by clicking the cell in the flat view, in English at low, working and high water and in Italian at working water. No page or console errors were logged.",
+    "npm run lint and npm run typecheck clean. npm test: 1,708 tests, 1,698 passed, 1 failed, 9 skipped; the failure is the polygon-audit test against the previous archaeology record’s grades, which passes with the registry entry pointed at the new archaeology record."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of corrections B (Claude Opus)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Corrections B passes at c. 840 for the northern lagoon. The only change is the Torcello cathedral ground, a detailed site. It now carries C for position, footprint, height, appearance and date, with roof N and no D, which the grade-D rule requires for every attribute but height and roof. The phase is the episcopal church and baptistery excavated there, of the late seventh or early eighth century (Calaon), with the mosaic floor of 864–867 after this edition (Venturi). The level is +0.12 m ZMPS, 0.89 m above c. 840’s working water of −0.77 m, stated as a schematic setting. The note says the outline is that of the later complex and that the precinct’s limits around 840 are unrecorded. The cell is dry at every water level, and its seven sources resolve on the card in both languages. Geometry and every other c. 840 terrain record and site are unchanged. One nit is non-blocking: the open question corrections-b-torcello-ground-other-editions in research/directory/gaps/early-corrections-b.json still says the cell carries D at c. 840 and lists northern-lagoon/c840.",
+      "it": "Le correzioni B superano la verifica all’840 circa per la laguna nord. L’unica modifica è il suolo della cattedrale di Torcello, un sito di dettaglio. Ha ora C per posizione, impronta, altezza, aspetto e data, con tetto N e senza D, come la regola sul grado D richiede per ogni attributo salvo altezza e tetto. La fase è quella della chiesa episcopale e del battistero scavati sul posto, della fine del VII o dell’inizio dell’VIII secolo (Calaon), con il pavimento a mosaico dell’864–867 dopo questa edizione (Venturi). La quota è +0,12 m ZMPS, 0,89 m sopra l’acqua di riferimento dell’840 circa, −0,77 m, dichiarata come resa schematica. La nota dice che il perimetro è quello del complesso successivo e che i limiti del recinto intorno all’840 non sono documentati. La cella è asciutta a ogni livello dell’acqua, e le sue sette fonti si risolvono nella scheda nelle due lingue. La geometria e ogni altro elemento del terreno e sito dell’840 circa sono invariati. Un’osservazione non bloccante: la questione aperta corrections-b-torcello-ground-other-editions in research/directory/gaps/early-corrections-b.json dice ancora che la cella ha il grado D all’840 circa ed elenca northern-lagoon/c840."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c840-corrections-b-recheck.json"
+  }
+}
