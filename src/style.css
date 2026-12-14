@@ -296,7 +296,7 @@ body:has(#reader:target) #app {
   font-weight: 700;
   box-shadow: 0 1px 3px #0000001f;
 }
-/* Map and Research, the site's two sections, sit beside the brand. The research page repeats them. */
+/* Map, Research and About, the site's three sections, sit beside the brand. The research and About pages repeat them. */
 .sections {
   display: flex;
   align-self: stretch;
