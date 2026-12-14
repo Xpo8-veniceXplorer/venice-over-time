@@ -5,7 +5,7 @@
 // A standing rower rows the Venetian way (voga alla veneta): facing the bow, pushing one long oar that rests in a
 // forcola on the gunwale a little ahead, the blade forward and outboard in the water beside the hull; the push leans
 // the rower into the oar and sweeps the blade aft and out. A seated rower faces aft and pulls one oar or a pair over
-// tholepins.
+// tholepins. A paddler sits low facing the bow and draws a paddle aft beside the hull, with nothing to rest it on.
 import { Color } from 'three'
 import { rgb, rod } from './boat-mesh.js'
 
@@ -60,11 +60,12 @@ export function crewTriangles(builder, form, frame, { detail }) {
   }
   // A motor boat is steered by a wheel; anything with sails or oars, by a tiller.
   const sails = (form.masts ?? []).some(mast => mast.rig !== 'pole')
-  const rowed = form.crew.some(person => person.pose === 'oar' || person.pose === 'oar-seated')
+  const rowed = form.crew.some(person => person.pose === 'oar' || person.pose === 'oar-seated' || person.pose === 'paddle')
   const wheel = Boolean(form.funnels?.length) || (!sails && !rowed)
   for (const person of form.crew) {
     if (person.pose === 'oar') standingRower(builder, form, frame, person, tones)
     else if (person.pose === 'oar-seated') seatedRower(builder, form, frame, person, tones)
+    else if (person.pose === 'paddle') paddler(builder, frame, person, tones)
     else if (person.pose === 'sit') sitter(builder, frame, person, tones)
     else if (person.pose === 'helm') helmsman(builder, frame, person, tones, wheel)
     else stander(builder, frame, person, tones)
@@ -238,6 +239,42 @@ function seatedRower(builder, form, frame, person, tones) {
   const pelvis = [x, y, seated + 0.1]
   drawBody(builder, body({ pelvis, heading: Math.PI, lean: 0.42, feet, hands: hands[0], reach: true, seated: true }),
     body({ pelvis, heading: Math.PI, lean: -0.22, feet, hands: hands[1], reach: true, seated: true }), tones)
+}
+
+/**
+ * A paddler seated low facing the bow, working a single-bladed paddle of 1.4 m on the oar's side with nothing to rest
+ * it on. At the catch the blade dips into the water ahead of the hips, just outboard of the gunwale, the shaft leaning
+ * in to the upper hand over the boat's middle; the pull draws the blade aft past the hips.
+ * @param {Builder} builder @param {HullFrame} frame @param {Person} person @param {Tones} tones
+ */
+function paddler(builder, frame, person, tones) {
+  const side = person.oarSide ?? -1
+  const [x, y] = place(frame, person)
+  const seated = seat(frame, person.at)
+  const [length, blade] = [1.4, { half: 0.08, length: 0.45 }]
+  /** The paddle with its blade's tip at the water `ahead` of the hips. @param {number} ahead @returns {Oar} */
+  const paddle = ahead => {
+    const t = clamp((x + ahead) / frame.length + 0.5, 0, 1)
+    const tip = [x + ahead, side * (frame.half(t, side) + 0.12), 0.02]
+    const along = unit(minus([x + ahead / 2, side * 0.1 * frame.half(t, side), seated + 0.75], tip))
+    return {
+      handle: plus(tip, scale(along, length)), root: plus(tip, scale(along, blade.length)), tip,
+      width: scale(unit(cross(along, [1, 0, 0])), blade.half),
+    }
+  }
+  const [rest, stroke] = [paddle(0.55), paddle(-0.15)]
+  drawOar(builder, rest, stroke, tones.oar, 0.025)
+  // The upper hand on the grip, the lower hand on the shaft above the blade; the lower is the one on the paddle's side.
+  const handsOn = (/** @type {Oar} */ oar) => {
+    const upper = plus(oar.handle, scale(unit(minus(oar.tip, oar.handle)), 0.04))
+    const lower = plus(oar.root, scale(unit(minus(oar.handle, oar.root)), 0.3))
+    return side < 0 ? [upper, lower] : [lower, upper]
+  }
+  const feet = [[x + 0.45, y + 0.12], [x + 0.45, y - 0.12]].map(([fx, fy]) => [fx, fy, sole(frame, fx, person.at) + ankle])
+  const pelvis = [x, y, seated + 0.1]
+  // The catch turns the shoulders to bring the lower hand forward on the paddle's side; the pull turns them back.
+  drawBody(builder, body({ pelvis, heading: 0, lean: 0.3, turn: -side * 0.3, feet, hands: handsOn(rest), reach: true, seated: true }),
+    body({ pelvis, heading: 0, lean: 0.05, turn: side * 0.15, feet, hands: handsOn(stroke), reach: true, seated: true }), tones)
 }
 
 /** A sailor or passenger standing, facing the bow. @param {Builder} builder @param {HullFrame} frame @param {Person} person @param {Tones} tones */

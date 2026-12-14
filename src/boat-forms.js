@@ -9,7 +9,7 @@ import { fittingTriangles } from './boat-fittings.js'
 import { rigTriangles } from './boat-rigs.js'
 
 /** @typedef {'flat' | 'gondola' | 'round' | 'galley' | 'ship'} Hull */
-/** @typedef {'oar' | 'oar-seated' | 'stand' | 'sit' | 'helm'} Pose */
+/** @typedef {'oar' | 'oar-seated' | 'paddle' | 'stand' | 'sit' | 'helm'} Pose */
 /**
  * @typedef {object} BoatForm
  * @property {Hull} hull

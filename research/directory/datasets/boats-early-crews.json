@@ -1,0 +1,16 @@
+[
+  {
+    "path": "research/data/early-boat-crews.json",
+    "title": {
+      "en": "Crews of the early boats under way, c. 700 to c. 1160",
+      "it": "Equipaggi delle barche antiche in navigazione, dal 700 al 1160 circa"
+    },
+    "summary": {
+      "en": "The crew record of the conjectural boats under way of c. 700 to c. 1160, keyed by boat type and edition and never by a boat’s id or place: one paddler seated in each logboat; one rower in each flat plank boat, seated at a single oar over a tholepin in c. 700 and c. 840 and standing at a long oar in a forcola from c. 1000; each crew’s place in the hull, the point of the stroke at which it is drawn, its dress tone and a grade with reasons and sources for its propulsion (C), count, stance, oars, place, dress (D) and date (C); and the moored boats, ships and editions left without a crew, with the reasons.",
+      "it": "Il registro degli equipaggi delle barche congetturali in navigazione dal 700 al 1160 circa, ordinato per tipo di barca ed edizione e mai per identificativo o posizione di una barca: un pagaiatore seduto in ogni piroga; un vogatore in ogni barca piatta in tavole, seduto a un solo remo su uno scalmo nel 700 e nell’840 circa e in piedi a un remo lungo sulla forcola dal 1000 circa; il posto di ciascun equipaggio nello scafo, il momento della palata in cui è disegnato, la tinta dell’abbigliamento e un grado con motivazioni e fonti per la propulsione (C), il numero, la postura, i remi, il posto, l’abbigliamento (D) e la data (C); e le barche ormeggiate, le navi e le edizioni senza equipaggio, con le ragioni."
+    },
+    "editions": ["421", "c540", "c700", "c840", "c1000", "c1050", "c1100", "c1120", "c1160"],
+    "areas": ["rivoalto", "northern-lagoon"],
+    "licence": "CC-BY-4.0"
+  }
+]
