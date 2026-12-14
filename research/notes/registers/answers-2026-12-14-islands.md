@@ -47,6 +47,19 @@ The sheets also name the Batt.a di Laguna Podo and, in the northern lagoon, Batt
 - **Grade.** Presence of each battery by 1908: B, depicted on a dated military map. Presence on the 1894–1896 base: C, since the corrections may have added them. Position: C, at 1:75,000. Start of works: not dated; the Genio civile inventory still gives use by 1873–1877.
 - **Map.** The six battery islands can be drawn in 1913 at C, matched to today's islands by the 1908 names, and in c. 1886 at C from the inventory's 1873–1877 files. Campalto, Tresse and Poveglia were already unmaintained by 1908.
 
+### sant-erasmo-reg-certosa-monastery-plan
+
+A dated plan of the monastery survives and has been georeferenced. Gargioni's master's thesis at Padua, [*The 16th-Century Island of La Certosa in the Venice Lagoon*](https://thesis.unipd.it/retrieve/cd3d37ee-dcd0-4508-b8a6-fda6e212a035/gargioni_matheus.pdf) (2025), reproduces and reads three dated drawings in the ASVe:
+
+- **Miscellanea mappe, dis. 1262** (fig. 10, pp. 32–33): a plan of the whole island and the monastery of the beginning of the 17th century, 750 × 1060 mm, scaled in Venetian feet, with a legend of the rooms' functions.
+- **S. Andrea della Certosa, b. 36, dis. 1** (fig. 11): a 16th-century ground plan of the church, in Venetian feet, with measurements, including heights.
+- **Miscellanea mappe, dis. 825** (fig. 19): a 17th-century bird's-eye view, used for the great cloister.
+
+The thesis georeferences the plan in QGIS with a Helmert transformation on surviving structures (section 4.2, figs. 32–35), and overlays it on a military-period plan of the island (fig. 35). The monastery lay in the south-east part of the island, inside today's boundary walls. The church stood on the north side of the complex, as a single nave running west to east, with the lay brothers' choir under a quincunx of domes, the monks' choir and the sanctuary. The small cloister lay beside it, the great cloister with the monks' cells to the south, and the lay brothers' cloister, whose remains survive, to the west. The thesis also places the monks' hay barn under today's *casa dell'ortolano*, and the enclosed garden under the military storage buildings near the boundary. The church was built about 1490–1510: its foundations were laid by 1502 and Basaiti's altarpiece is dated 1510 (pp. 44–45).
+
+- **Grade.** Footprint of the church and cloisters at c. 1600: B, from a scaled plan of the early 17th century; the church's dimensions from its measured 16th-century plan. Position: C, since the thesis reports no residuals for its fit. Church date: C, about 1490–1510.
+- **Map.** In `research/data/islands/sant-erasmo.json`, the Certosa at c. 1600 and c. 1729 can draw the church, the small and great cloisters and the cells from the georeferenced plan, checked against the surviving lay brothers' cloister and the *casa dell'ortolano*. 1500 keeps the church under construction (C). The builder should trace from the ASVe drawing itself where possible; the thesis's figures guide the placement.
+
 ## Advanced
 
 ### minor-islands-reg-sant-angelo-lightning
@@ -91,6 +104,33 @@ The IGM editions were not found, but the 1908 Porto di Lido sheet is a public-do
 ### sant-erasmo-reg-sant-andrea-later-buildings
 
 The 1908 Porto di Lido sheet still marks F. S. Andrea as a military work, a gun emplacement, so the army had not left by 1908. It shows no buildings at this scale. Nothing found dates the 17 buildings.
+
+### minor-islands-reg-sacca-sessola-phases
+
+The regional heritage record of the sanatorium director's house, [CRV-A_0001417](https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001417%22%29&verbo=queryplain&view=%40completa) (1996), gives the phases with their sources. The fill was begun on 16 September 1860 by the firm of Gerolamo Scarpa and finished about 1866, giving 130,560 m² with a perimeter of 1,450 m (Peloso 1928, p. 5). By 1874 the Comune had built ten masonry sheds for the general petroleum depot around the partly filled central cavana (Farinati and Sanfilippo 1983–84, p. 76). In 1909 the conversion of the sheds into a hospital was finished, and by 1913 the director's house, the covered cavana and the church had been built in a Romanesque style (p. 78). The San Marco hospital for tuberculosis opened on 20 June 1914 (Peloso 1928, p. 5). It was closed during the First World War and reopened in 1920.
+
+The two accounts the entry set against each other both fit this sequence. At c. 1886 the island held the depot's sheds; in 1913 the converted sheds, the director's house, the cavana and the church stood.
+
+- **Grade.** Each phase: date C, a catalogue citing secondary works. Footprints: still held.
+- **Status.** Changed from `contested` to `source`.
+- **Map.** In `research/data/islands/minor-islands.json`, Sacca Sessola carries ten sheds round a central cavana at c. 1886 and the converted hospital with the director's house, cavana and church in 1913, at C, once a dated plan places them.
+
+### minor-islands-reg-la-grazia-1849
+
+Castelli, *Gli ospedali d'Italia* (1941), pp. 451–452, [as transcribed online](https://www.ospedaliditalialalorostoriadalmedioevoadoggi.it/venezia--ospedale-santa-maria-delle-grazie.html), dates the hospital. Under a convention, the Comune, which owned the island, ceded it to the Ospedale Civile, and in May 1924 all the infectious-disease wards moved there. Before that, the Comune kept an isolation station on the island. Castelli lists a central pavilion of four wards, two pavilions for diphtheria and measles in the south-west, four prefabricated Docker pavilions, a disinfection station with its own landing, and staff housing.
+
+- **Grade.** Hospital in use from May 1924: date C. Before 1924, an isolation station of unknown form.
+- **Map.** The 1913 edition does not draw the 1920s hospital; it keeps what stood after 1849, still held.
+
+### lido-build-hotel-heights
+
+The Comune's survey of the Lido's architecture, [record 262](https://web.archive.org/web/20260120160045/http://www2.comune.venezia.it/lidoliberty/descrizione/262.htm) (updated 2009), describes the Excelsior in two ways that disagree. Its summary gives 4 storeys and 12 m. Its room count gives a ground floor of 48 rooms, floors 1–3 with 18 apartments and 60 rooms, floors 4–6 with 120 rooms and a seventh floor of 54 staff rooms. It names no source and does not say which range either figure describes. The Sala Stucchi of June 1914 was built over the first-floor terrace.
+
+- **Grade.** No change: neither figure is dated before 1913.
+
+### islands-burano-torcello-torcello-campanile-height and islands-burano-torcello-campanile-lean
+
+[Codello and Lionello](http://www.artericerca.com/Testi/S.O.S.%20Venezia/La%20vulnerabilit%C3%A0%20del%20campanile%20di%20Torcello%20-%20Renata%20Codello%20-%20Alberto%20Lionello.htm) summarise the Soprintendenza's study of 85 bell towers. Torcello's tower had wall replacements and iron ties put in during the late 19th and early 20th centuries, after the fall of San Marco's tower. San Martino at Burano is among the towers needing attention for their lean. They give no heights or lean values, so both entries record what was searched and stay open.
 
 ### Visentini's island plates (for several entries)
 
@@ -178,3 +218,5 @@ Zanetti (1866), p. 377, lists the Comune's street works. The street along the Ri
 - The Murano events, Sacca San Mattia: a first fill from 1859 (C, Zanetti 1866, p. 377); San Mattia joined to Murano by 1866 (C, p. 168).
 - `research/data/islands/minor-islands-events.json`, Sant'Angelo della Polvere: the lightning and explosion on 29 August 1689, not 1589 (C, Cicogna V, p. 452, quoting Coronelli); powder works from 13 September 1569 (C). c. 1600: walled island with four corner towers and a lowered bell tower (C). c. 1729: ruins, a keeper's hut and a cistern (C).
 - `research/data/islands/minor-islands.json`, the six battery islands (Poveglia, Fisolo, Campalto, Tessera, Carbonera, Tresse): present in 1913, matched to today's islands by their names on the 1908 sheets (presence B, position C); present at c. 1886 from the inventory's 1873–1877 files (C).
+- `research/data/islands/sant-erasmo.json`, the Certosa: church, small cloister, great cloister and cells at c. 1600 and c. 1729 from ASVe Miscellanea mappe 1262 as georeferenced by Gargioni (2025), footprint B, position C; the church about 1490–1510 (C).
+- `research/data/islands/minor-islands.json`, Sacca Sessola: depot sheds round the central cavana at c. 1886; hospital (converted 1909), director's house, covered cavana and church in 1913; all C, footprints held.

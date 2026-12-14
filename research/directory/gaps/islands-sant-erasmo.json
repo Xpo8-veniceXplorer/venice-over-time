@@ -38,44 +38,6 @@
     }
   },
   {
-    "id": "sant-erasmo-reg-certosa-monastery-plan",
-    "areaEditions": [
-      "sant-erasmo/1500",
-      "sant-erasmo/c1729"
-    ],
-    "status": "source",
-    "text": {
-      "en": "No plan of the Certosa monastery was found. Where on the island the church and the great cloister stood is unknown; Visentini's plate of 1735–38 shows them from the water only. Busato and Sfameni's book on the Certosa (2009) was not read, and three ruined outlines that OpenStreetMap maps near 12.3737° E are unidentified.",
-      "it": "Non è stata trovata alcuna pianta del monastero della Certosa. Non si sa dove sull'isola sorgessero la chiesa e il chiostro grande; la lastra di Visentini del 1735–38 li mostra solo dall'acqua. Il libro di Busato e Sfameni sulla Certosa (2009) non è stato letto, e tre contorni di ruderi che OpenStreetMap mappa presso 12,3737° E non sono identificati."
-    },
-    "settle": {
-      "en": "A dated plan or survey of the monastery, or an archaeological report on the ruins, that places the church and cloister on the island.",
-      "it": "Una pianta o un rilievo datato del monastero, o una relazione archeologica sui ruderi, che collochi chiesa e chiostro sull'isola."
-    },
-    "notes": [
-      "research/notes/registers/islands-sant-erasmo.md",
-      "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "The original ASVe drawing of 20 November 1578 places a cluster of monastic buildings on the bank facing the channel to the port. It draws them as symbols. The 17 December 1728 drawing labels the cavana and canaletto and leaves the island interior blank. Denaix sheet 29 later locates the large court of cells on the eastern waterfront. The church footprint in relation to that court still lacks a labelled plan.",
-        "it": "Il disegno originale ASVe del 20 novembre 1578 colloca un gruppo di edifici monastici sulla riva verso il canale per il porto e li rappresenta con simboli. Il disegno del 17 dicembre 1728 indica cavana e canaletto e lascia in bianco l’interno dell’isola. Il successivo foglio 29 di Denaix situa il grande cortile delle celle sulla riva orientale. Resta da documentare in pianta il sedime della chiesa rispetto a quel cortile."
-      },
-      "next": {
-        "en": "Consult Miscellanea mappe 18, «Monastero di Sant’Andrea della Certosa e possessioni attigue» (1500–1599, 430 × 385 mm). Its catalogue has no attached image. Compare the church and cloister on that drawing or the original cadastre with Denaix and Visentini.",
-        "it": "Consultare Miscellanea mappe 18, «Monastero di Sant’Andrea della Certosa e possessioni attigue» (1500–1599, 430 × 385 mm), priva di immagine in catalogo. Confrontare la collocazione di chiesa e chiostro sul disegno o sul catasto originale con Denaix e Visentini."
-      },
-      "sources": [
-        "https://asve.arianna4.cloud/patrimonio/7457251d-d4c1-495b-b993-6f24fffeef9d",
-        "https://asve.arianna4.cloud/patrimonio/94a505df-7c18-4f95-bed3-09c2e42a31a4",
-        "https://asve.arianna4.cloud/patrimonio/0025a0c9-05b5-4de9-9c17-e41410cb364c",
-        "https://phaidra.unipd.it/detail/o:329331",
-        "https://e-gs.ethz.ch/de/collection/item/54487/"
-      ]
-    }
-  },
-  {
     "id": "sant-erasmo-reg-igm-sheets",
     "areaEditions": [
       "sant-erasmo/c1886",

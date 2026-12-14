@@ -18,18 +18,18 @@
       "research/notes/registers/gaps-minor-islands-and-torcello.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The Torcello campanile’s national record 0500267159 distinguishes its seven levels, square shaft and hipped tiled roof. It lists a 1997 east-corner photograph SBAPVE93573 and a 2014 graphic record 00267159_c. Neither the open catalogue fields nor the blank contract and date fields of the MASE 2 m and 1 m grid cells at the tower supply a measured ground-to-apex height. Burano’s 53 m survey belongs to San Martino.",
-        "it": "La scheda nazionale 0500267159 del campanile di Torcello distingue sette livelli, canna quadrata e copertura a padiglione in coppi. Elenca una fotografia dell’angolo est del 1997, SBAPVE93573, e un documento grafico del 2014, 00267159_c. Né i campi aperti del catalogo né i campi contratto e data, vuoti nelle celle MASE da 2 m e 1 m sulla torre, forniscono una misura dal terreno al colmo. Il rilievo di 53 m di Burano riguarda San Martino."
+        "en": "No measured height was found. Codello and Lionello’s account of the Soprintendenza’s study of 85 Venetian bell towers says that wall replacements and iron ties were put into the Torcello tower in the late 19th and early 20th centuries, after the fall of San Marco’s tower, but gives no dimensions. Searches for a laser or photogrammetric survey of the tower found only scans of the basilica.",
+        "it": "Non si è trovata un’altezza misurata. Il testo di Codello e Lionello sullo studio della Soprintendenza su 85 campanili veneziani dice che nella torre di Torcello furono fatte sostituzioni murarie e inserite catene metalliche fra fine Ottocento e inizio Novecento, dopo la caduta del campanile di San Marco, ma non dà misure. Le ricerche di un rilievo laser o fotogrammetrico della torre hanno trovato solo scansioni della basilica."
       },
       "next": {
-        "en": "Obtain the tower’s dimensioned elevation or vertical section, starting with 00267159_c and the Torcello survey card in Lionello’s study. Under action 28 request paired values for C45481240_0202 or D45491241_0101 with acquisition date and vertical reference.",
-        "it": "Richiedere un prospetto o una sezione verticale quotata del campanile, partendo da 00267159_c e dalla scheda di Torcello nello studio di Lionello. Con l’azione 28 richiedere i valori DSM e DTM della cella C45481240_0202 o D45491241_0101 con data e riferimento altimetrico."
+        "en": "Obtain the tower’s dimensioned elevation from the Soprintendenza’s study (graphic record 00267159_c or Lionello’s survey card), or paired LiDAR values under action 28.",
+        "it": "Ottenere il prospetto quotato della torre dallo studio della Soprintendenza (documento grafico 00267159_c o scheda di rilievo di Lionello), o valori LiDAR accoppiati tramite l’azione 28."
       },
       "sources": [
-        "https://w3id.org/arco/resource/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
-        "https://gn.mase.gov.it/portale/distribuzione-dati-pst"
+        "http://www.artericerca.com/Testi/S.O.S.%20Venezia/La%20vulnerabilit%C3%A0%20del%20campanile%20di%20Torcello%20-%20Renata%20Codello%20-%20Alberto%20Lionello.htm",
+        "https://w3id.org/arco/resource/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706"
       ]
     }
   },
