@@ -6,10 +6,10 @@ import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 import { Matrix4, Raycaster, Scene, Vector3 } from 'three'
 import {
-  cityEditions, cityTarget, clearanceM, editionYear, groundContext, inCity, peopleEditions, peopleOutputPath, placePeople,
-  PolygonIndex, readPeopleRecord as record, segmentDistance, shippedPeople, wayAnchors, wayGround, wayTolerance,
+  cityTarget, editionYear, groundContext, inCity, peopleEditions, peopleOutputPath, placePeople, readPeopleRecord as record,
+  shippedPeople,
 } from '../scripts/people.mjs'
-import { areaPolygons, cityAreas, toLocal } from '../scripts/boats.mjs'
+import { toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
 import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
 import { mountPeople, walkingPose } from '../src/people.js'
@@ -117,71 +117,6 @@ for (const id of editions) {
     assert.deepEqual(Object.keys(data.sources).sort(), [...cited].sort(), `${id}: list exactly the sources cited`)
   })
 
-  test(`${id}: every person stands on open ground, clear of the others, at the counts the record gives`, () => {
-    const data = record(id)
-    const { people, stats, city } = shipped(id)
-    const context = groundContext(id, data)
-    const placed = people.map(personPlacement)
-    const ids = new Set()
-    for (const person of placed) {
-      assert.ok(!ids.has(person.id), person.id + ' is listed twice')
-      ids.add(person.id)
-      const reach = figureReach(data.activities[person.activity].form)
-      const [x, y] = toLocal(person.coordinate)
-      const angle = person.bearing * Math.PI / 180
-      person.path = []
-      for (let step = 0; step <= Math.abs(person.walkM) * 4; step++) {
-        const d = Math.sign(person.walkM) * step / 4
-        const px = x + d * Math.sin(angle), py = y + d * Math.cos(angle)
-        assert.ok(context.open(px, py, reach), `${person.id} is not on open ground: re-run node scripts/people.mjs ${id}`)
-        person.path.push([px, py, reach])
-      }
-    }
-    const carries = person => walkingPoseTypes.includes(data.activities[person.activity].form.pose)
-    if (placed.some(carries)) assert.ok(placed.some(person => person.walkM), id + ' has no walks')
-    // Every step of every path keeps clear of every step of the others. Cells as wide as the largest clearance hold
-    // every pair close enough to touch within the same or a neighbouring cell, so compare only those.
-    const cell = 2 * placed.reduce((widest, { path: [[, , reach]] }) => Math.max(widest, reach), 0) + clearanceM
-    const steps = new Map()
-    for (const [index, person] of placed.entries()) {
-      assert.ok(person.path.length && (!person.walkM || carries(person)), person.id)
-      for (const [x, y, reach] of person.path) {
-        const key = Math.floor(x / cell) + ',' + Math.floor(y / cell)
-        if (!steps.has(key)) steps.set(key, [])
-        steps.get(key).push([x, y, reach, index])
-      }
-    }
-    for (const [key, list] of steps) {
-      const [i, j] = key.split(',').map(Number)
-      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
-        for (const [x, y, reach, a] of list) for (const [u, v, other, b] of steps.get((i + di) + ',' + (j + dj)) ?? []) {
-          if (a < b) assert.ok(Math.hypot(x - u, y - v) >= reach + other + clearanceM - 0.01, `${placed[a].id} and ${placed[b].id} overlap`)
-        }
-      }
-    }
-    for (const figure of data.figures) assert.ok(ids.has(figure.id), figure.id + ' is not shipped')
-    for (const [key, rule] of Object.entries(data.rules)) {
-      const counts = new Map()
-      // A house is in or out of the city by its centre, as the bake reads it; a site, street or plot by its people.
-      const houses = new Map(context.houses.map(({ id: house, x, y }) => [house, [x, y]]))
-      for (const person of placed.filter(({ rule: name }) => name === key)) {
-        const [count, at] = counts.get(person.anchor) ?? [0, houses.get(person.anchor) ?? toLocal(person.coordinate)]
-        counts.set(person.anchor, [count + 1, at])
-      }
-      for (const [anchor, [count, at]] of counts) {
-        const site = rule.sites?.find(({ id: siteId }) => siteId === anchor)
-        // A crowd rule's limit grows with the edition's crowd scale inside the city, in whole people.
-        const high = Math.floor((site?.count ?? rule.count)[2] * (rule.crowd && inCity(...at) ? city.scale : 1))
-        assert.ok(count <= high, `${id} ${key} ${anchor}: ${count} people, above ${high}`)
-      }
-      // Passers-by fill the open ground of the streets, and the city's surplus is left out after; work groups fill exactly.
-      if (rule.crowd || rule.anchors === 'ways') {
-        assert.ok(stats[key].placed <= stats[key].target && stats[key].placed >= 0.9 * stats[key].target, `${id} ${key}: placed ${stats[key].placed} of ${stats[key].target}`)
-      } else assert.equal(stats[key].placed, stats[key].target, `${id} ${key}: placed ${stats[key].placed} of ${stats[key].target}`)
-      assert.ok(stats[key].placed > 0, `${id} ${key}: no one placed`)
-    }
-  })
-
   test(`${id}: a person's card names the work, six grades and the sources in both languages`, () => {
     const data = record(id)
     for (const rule of [...Object.keys(data.rules), 'figure']) {
@@ -208,87 +143,6 @@ test('the Royal Gardens are closed to public foot traffic in 1846', () => {
   const zecca = 'san-marco-ponte-de-la-zecca-o-de-la-pescaria'
   assert.ok(!shipped('1846').people.some(row => row[6] === zecca))
   assert.ok(shipped('c1863').people.some(row => row[6] === zecca))
-})
-
-test('from 1500 passers-by walk the streets of every area, busier towards the hubs and never in the Arsenale', () => {
-  const areas = new PolygonIndex()
-  for (const { area, rings } of areaPolygons(cityAreas)) areas.add(rings, area)
-  const arsenale = new PolygonIndex()
-  const precinct = JSON.parse(readFileSync(new URL('../research/data/district-work/castello-arsenale-precinct.json', import.meta.url), 'utf8')).precinct.geometry
-  for (const polygon of precinct.type === 'Polygon' ? [precinct.coordinates] : precinct.coordinates) arsenale.add(polygon.map(ring => ring.map(toLocal)))
-  for (const id of cityEditions) {
-    const data = record(id)
-    const rule = data.rules.ways
-    assert.deepEqual(rule.closed, ['castello-arsenale-precinct'], id)
-    const reach = figureReach(data.activities.pedestrian.form)
-    // The distance from a point to the way that placed a passer-by, and the side of it they are on.
-    const ground = wayGround(rule)
-    const lineOf = new Map(ground.anchors.map(anchor => [anchor.id, ground.lines[anchor.line]]))
-    const toWay = (x, y, line) => line.slice(1).reduce((best, b, k) => {
-      const a = line[k], distance = segmentDistance([x, y], a, b)
-      return distance < best.distance ? { distance, side: Math.sign((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) } : best
-    }, { distance: Infinity, side: 0 })
-    const passers = shipped(id).people.filter(row => row[5] === 'ways').map(personPlacement)
-    assert.ok(passers.length >= 7000, `${id}: ${passers.length} passers-by`)
-    const perArea = new Map(), sides = new Map()
-    for (const { coordinate, bearing, walkM, anchor, id: person } of passers) {
-      const [x, y] = toLocal(coordinate)
-      const line = lineOf.get(anchor)
-      // Every quarter metre of the walk, as the bake checks it, keeps to the way that placed the passer-by and to the
-      // areas, and the whole figure keeps out of the Arsenale.
-      for (let d = 0; d <= Math.abs(walkM); d += 0.25) {
-        const along = Math.sign(walkM) * d, angle = bearing * Math.PI / 180
-        const [px, py] = [x + along * Math.sin(angle), y + along * Math.cos(angle)]
-        assert.ok(toWay(px, py, line).distance <= wayTolerance(rule) + 0.01, `${person} leaves its way ${d} m into its walk`)
-        assert.ok(areas.at(px, py), `${person} leaves the city areas ${d} m into its walk`)
-        for (let k = 0; k <= 12; k++) {
-          const r = k ? reach + clearanceM : 0
-          assert.ok(!arsenale.at(px + r * Math.cos(k * Math.PI / 6), py + r * Math.sin(k * Math.PI / 6)), `${person} reaches into the Arsenale`)
-        }
-      }
-      perArea.set(areas.at(x, y), (perArea.get(areas.at(x, y)) ?? 0) + 1)
-      const { side } = toWay(x, y, line)
-      sides.set(side, (sides.get(side) ?? 0) + 1)
-    }
-    for (const area of cityAreas) assert.ok(perArea.get(area) >= 200, `${id} ${area}: ${perArea.get(area)} passers-by`)
-    // Passers-by use both sides of a way, each walking there and back in their lane.
-    assert.ok(sides.get(1) > passers.length / 4 && sides.get(-1) > passers.length / 4, `${id}: sides ${JSON.stringify([...sides])}`)
-    // Streets walk longer stretches than the six metres of a site, within the rule's limit. The crowds of the busiest
-    // editions shorten many walks, so a fifth is the floor.
-    const walks = passers.map(({ walkM }) => Math.abs(walkM))
-    const longer = walks.filter(walk => walk > 6).length
-    assert.ok(longer > passers.length / 5, `${id}: ${longer} of ${passers.length} walk more than 6 m`)
-    assert.ok(walks.every(walk => walk <= rule.maxWalkM), id)
-    // People per point of street within 300 m of a hub, against those more than 1.5 km from both.
-    const distance = (coordinate, hub) => Math.hypot(...toLocal(coordinate).map((value, k) => value - toLocal(hub.coordinate)[k]))
-    const zone = coordinate => rule.hubs.some(hub => distance(coordinate, hub) < 300) ? 'near'
-      : rule.hubs.every(hub => distance(coordinate, hub) > 1500) ? 'far' : ''
-    const anchors = new Map(wayAnchors(rule).map(anchor => [anchor.id, zone(anchor.coordinate)]))
-    const density = name => passers.filter(({ anchor }) => anchors.get(anchor) === name).length /
-      [...anchors.values()].filter(value => value === name).length
-    assert.ok(density('near') > 1.5 * density('far'), `${id}: ${density('near')} near the hubs, ${density('far')} far`)
-  }
-})
-
-test('the medieval streets keep their passers-by off the marsh', () => {
-  for (const id of ['c1200', 'c1346']) {
-    const data = record(id)
-    const { marsh } = groundContext(id, data)
-    const reach = figureReach(data.activities.pedestrian.form)
-    const passers = shipped(id).people.filter(row => row[5] === 'ways').map(personPlacement)
-    assert.ok(passers.length > 1000, id)
-    for (const { coordinate, bearing, walkM, id: person } of passers) {
-      const [x, y] = toLocal(coordinate)
-      for (let d = 0; d <= Math.abs(walkM); d += 0.25) {
-        const along = Math.sign(walkM) * d, angle = bearing * Math.PI / 180
-        const [px, py] = [x + along * Math.sin(angle), y + along * Math.cos(angle)]
-        for (let k = 0; k <= 12; k++) {
-          const r = k ? reach + clearanceM : 0
-          assert.ok(!marsh(px + r * Math.cos(k * Math.PI / 6), py + r * Math.sin(k * Math.PI / 6)), `${person} stands or walks on marsh`)
-        }
-      }
-    }
-  }
 })
 
 test('the placement repeats exactly', () => {

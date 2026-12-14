@@ -410,19 +410,48 @@ export function groundContext(id, record) {
       }
     }
   }
+  // The wellheads and the bridges, found by the cells around a point, so a check costs the same however wide the
+  // edition's crowd spreads. A bridge is listed in every cell within the widest pad of its segment.
+  const step = campoFixtureForms.wellhead.step[0] / 2
+  const wellCells = new Map()
+  for (const well of wells) {
+    const key = Math.floor(well.x / 4) + ',' + Math.floor(well.y / 4)
+    if (!wellCells.has(key)) wellCells.set(key, [])
+    wellCells.get(key).push(well)
+  }
+  const widestPad = bridgeClearanceM + 2
+  const bridgeCells = new Map()
+  for (const s of segments) {
+    for (let i = Math.floor((s.left - widestPad) / 25); i <= Math.floor((s.right + widestPad) / 25); i++) {
+      for (let j = Math.floor((s.bottom - widestPad) / 25); j <= Math.floor((s.top + widestPad) / 25); j++) {
+        const key = i + ',' + j
+        if (!bridgeCells.has(key)) bridgeCells.set(key, [])
+        bridgeCells.get(key).push(s)
+      }
+    }
+  }
   const blocked = (/** @type {number} */ x, /** @type {number} */ y) => {
     if (walls.at(x, y)) return true
-    const step = campoFixtureForms.wellhead.step[0] / 2
-    return wells.some(well => Math.abs(well.x - x) < step && Math.abs(well.y - y) < step)
+    for (let i = Math.floor((x - step) / 4); i <= Math.floor((x + step) / 4); i++) {
+      for (let j = Math.floor((y - step) / 4); j <= Math.floor((y + step) / 4); j++) {
+        if ((wellCells.get(i + ',' + j) ?? []).some(well => Math.abs(well.x - x) < step && Math.abs(well.y - y) < step)) return true
+      }
+    }
+    return false
   }
+  /** @type {Map<number, number[][]>} */
+  const rings = new Map()
   return {
     open(x, y, reach) {
-      const r = reach + clearanceM
-      const samples = [[0, 0], ...Array.from({ length: 12 }, (_, k) => [Math.cos(k * Math.PI / 6) * r, Math.sin(k * Math.PI / 6) * r])]
-      if (samples.some(([dx, dy]) => water(x + dx, y + dy) || blocked(x + dx, y + dy))) return false
+      if (reach + bridgeClearanceM > widestPad) throw new Error(`a reach of ${reach} m is wider than the bridge index allows`)
+      if (!rings.has(reach)) {
+        const r = reach + clearanceM
+        rings.set(reach, [[0, 0], ...Array.from({ length: 12 }, (_, k) => [Math.cos(k * Math.PI / 6) * r, Math.sin(k * Math.PI / 6) * r])])
+      }
+      if (rings.get(reach).some(([dx, dy]) => water(x + dx, y + dy) || blocked(x + dx, y + dy))) return false
       const pad = bridgeClearanceM + reach
-      return !segments.some(s => x > s.left - pad && x < s.right + pad && y > s.bottom - pad && y < s.top + pad &&
-        segmentDistance([x, y], s.a, s.b) < pad)
+      return !(bridgeCells.get(Math.floor(x / 25) + ',' + Math.floor(y / 25)) ?? []).some(s => x > s.left - pad && x < s.right + pad &&
+        y > s.bottom - pad && y < s.top + pad && segmentDistance([x, y], s.a, s.b) < pad)
     },
     wells, plots, houses, marsh,
   }
