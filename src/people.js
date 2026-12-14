@@ -96,7 +96,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       return { x: anchor.x, y: anchor.y, z: ground?.(placement.coordinate) ?? 0, anchor, placement,
         matrix: /** @type {import('three').Matrix4 | undefined} */ (undefined),
         heights: /** @type {number[]} */ ([]), phase: placement.bearing / 360, evidence,
-        stepClock: -1, stepElements: new Float64Array(placement.walkM ? 16 : 0), stride: 0, dot: dotCount++, slot: -1,
+        stepClock: -1, stepElements: new Float64Array(placement.walkM ? 16 : 0), stride: 0, dot: dotCount++, slot: -1, posedClock: -1,
         colour: grade ? new Color(gradeColors[personGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
     })
     const material = new MeshStandardMaterial({ vertexColors: !grade, roughness: 1, flatShading: true })
@@ -120,7 +120,8 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       }
     }
     mesh.name = `people/${activity}`
-    // The people nearby change as the map moves, so draw the whole batch and work out its bounds only for a pick.
+    // The people nearby change as the map moves, so draw the whole batch. Its bounds are dropped when it changes, and the
+    // renderer works them out again for sorting, or a pick for its first test, when next needed.
     mesh.frustumCulled = false
     mesh.count = 0
     mesh.visible = false
@@ -180,6 +181,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   /** @param {(typeof batches)[number]} batch @param {number} i */
   function pose({ mesh, stroke, visible, carrier }, i) {
     const item = visible[i]
+    item.posedClock = clock
     const { placement: { walkM }, phase, evidence } = item
     const kind = evidence.form.pose
     if (motionPreference.matches) {
@@ -375,6 +377,10 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
         const figure = near && (anchor.x - item.x) ** 2 + (anchor.y - item.y) ** 2 <= reach * reach
         if (figure && item.slot < 0) {
           show(batch, item)
+          changed = true
+        } else if (figure && motionPreference && item.posedClock !== clock) {
+          // A figure the animation left out of view since the clock last moved catches up as the map moves.
+          pose(batch, item.slot)
           changed = true
         } else if (!figure && item.slot >= 0) {
           hide(batch, item)

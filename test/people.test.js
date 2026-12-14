@@ -311,6 +311,62 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   assert.equal(events.size, 0)
 })
 
+test('a walker who pans into view after the clock moved takes its current step, and keeps it as a dot', t => {
+  const media = Object.assign(new EventTarget(), { matches: false })
+  globalThis.matchMedia = () => media
+  globalThis.document = Object.assign(new EventTarget(), { hidden: false })
+  t.after(() => {
+    delete globalThis.matchMedia
+    delete globalThis.document
+  })
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let now = 0, away = false
+  t.mock.method(performance, 'now', () => now)
+  const baked = shipped('421')
+  const [row] = baked.people
+  const [lng, lat] = row.slice(2, 4)
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
+  const east = metres => new maplibregl.MercatorCoordinate(origin.x + metres * origin.meterInMercatorCoordinateUnits(), origin.y).toLngLat()
+  let center = east(0)
+  const scene = new Scene()
+  const events = new Map()
+  // The porter alone can leave the view; everyone else stays in it and keeps the clock running.
+  const map = {
+    getCenter: () => center, getZoom: () => 18, getPixelRatio: () => 1,
+    project: ([x, y]) => ({ x: away && x === lng && y === lat ? -500 : 100, y: 100 }),
+    getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
+    on: (event, handler) => events.set(event, handler), off: event => events.delete(event),
+    triggerRepaint: () => {},
+  }
+  const remove = mountPeople(/** @type {any} */ (map), scene, baked, origin, origin.meterInMercatorCoordinateUnits(), { settlement: true, ground: () => 2 })
+  const mesh = /** @type {import('three').InstancedMesh} */ (scene.children[0])
+  const slot = () => mesh.userData.people.findIndex(({ id }) => id === row[0])
+  const position = () => new Vector3().setFromMatrixPosition(mesh.getMatrixAt(slot(), new Matrix4()))
+  const frame = () => {
+    events.get('idle')()
+    t.mock.timers.tick(100)
+    now += 150
+    scene.onBeforeRender()
+  }
+  frame()
+  // The porter leaves the view while the others walk on.
+  away = true
+  center = east(1)
+  events.get('move')()
+  for (let i = 0; i < 4; i++) frame()
+  // It pans back into view, still a figure, then on past 600 m into a dot: the dot takes the figure's step.
+  away = false
+  center = east(2)
+  events.get('move')()
+  const figure = position()
+  center = east(601)
+  events.get('move')()
+  const dots = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
+  const dot = new Vector3().fromBufferAttribute(dots.geometry.getAttribute('position'), 0).setZ(figure.z)
+  assert.ok(dot.distanceTo(figure) < 0.001, `the dot jumps ${dot.distanceTo(figure).toFixed(2)} from the figure`)
+  remove()
+})
+
 test('every graded attribute but the roof names the sources its reasoning rests on', () => {
   for (const id of editions) {
     const data = record(id)
