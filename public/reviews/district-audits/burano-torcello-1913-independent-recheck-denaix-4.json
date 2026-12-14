@@ -1,0 +1,64 @@
+{
+  "area": "burano-torcello",
+  "edition": "1913",
+  "key": "burano-torcello/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix-4.json",
+  "previous": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix-3.json",
+  "rechecks": "/reviews/district-audits/burano-torcello-1913-island-life.json",
+  "reviewedHead": "d53b26c3ae5df8fb89fdc00b4edbdf0665bbe18c",
+  "change": "burano-vigneri-fronts, 72e91cae9..d53b26c3a",
+  "note": {
+    "en": "The hold on individual eaves, doors and windows is justified because the survey outlines do not identify the houses and the 1913 model uses typological row units. In Trombini’s photograph, the two-storey frontage with the tall exterior chimney turns the west corner of the court, and the frontage with three visible storeys is farther left. Correct the corner attribution in both languages and limit the descriptions of plaster, shutters and pitched tiled roofs to the parts visible in the photograph.",
+    "it": "È giustificato lasciare in sospeso le gronde, le porte e le finestre dei singoli fronti perché le sagome del rilievo non distinguono le case e il modello del 1913 usa unità tipologiche a schiera. Nella fotografia di Trombini, il fronte di due piani con l’alto camino esterno fa angolo sul lato ovest della corte, mentre il fronte con tre piani visibili è più a sinistra. Si corregga in entrambe le lingue l’attribuzione del fronte d’angolo e si limitino le descrizioni dell’intonaco, delle imposte e dei tetti a falde in coppi alle parti visibili nella fotografia."
+  },
+  "method": {
+    "en": "Re-checked only Corte dei Vigneri in 1913. Compared the published photograph with the named court and canal in the modern map tile, measured the two CTRN outlines along the court axis, reviewed the English and Italian evidence notes against the accuracy standard, and checked the Git trees and the zoom-16 wall tile. The match from each photographed house to an individual 1913 footprint, the persistence of its details to 1913, the parts of the roofs outside the view, the suitability of the Austrian sheet for resolving the hold and the in-app camera views remain unverified.",
+    "it": "È stata riverificata soltanto la corte dei Vigneri nel 1913. La fotografia pubblicata è stata confrontata con la corte identificata per nome e con il canale nel tassello della mappa odierna. Sono state misurate le due sagome CTRN lungo l’asse della corte, confrontate con il criterio di accuratezza le note delle fonti in inglese e in italiano e verificati gli alberi Git e il tassello dei muri al livello di zoom 16. Restano da verificare la corrispondenza tra ogni casa fotografata e una singola sagoma del 1913, la permanenza dei suoi dettagli fino al 1913, le parti dei tetti fuori campo, l’idoneità del foglio austriaco a risolvere la questione e le viste nell’app."
+  },
+  "checked": [
+    {
+      "ids": [
+        "island-block-burano-torcello-corte-dei-vigneri",
+        "islands-burano-1904-corte-dei-vigneri"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "bilingual reader"
+      ],
+      "finding": "The mapped approach runs north-northeast from the canal, so the photographed left frontage is on the west. At the west opening of the court, the two-storey front with the external stack turns into the court and shows a ground-floor door and an upper shuttered window on its canal face. Three levels are visible farther left. The photograph shows chimneys and ground-floor doors on the east, where some upper walls and roof surfaces are cropped or obscured. Both languages repeat the unsupported three-storey corner attribution. The broader register statement about two and three storeys is supported.",
+      "source": "F. Trombini’s Corte dei Vigneri photograph in Molmenti and Mantovani (1904), p. 111, https://archive.org/download/leisoledellalagu08molmuoft/page/n116.jpg. Modern map tile public/modern/14/8757/5862.pbf."
+    },
+    {
+      "ids": [
+        "island-ctrn-62f91aa6-bd9e-4622-9834-87d842ed0634",
+        "island-ctrn-f4ab2edf-30ac-4749-bc81-3b5f26c12e6b"
+      ],
+      "attributes": [
+        "footprint",
+        "frontage correspondence"
+      ],
+      "finding": "Projected along the canal-end court axis, the CTRN polygons span 70.3 m on the west and 45.3 m on the east, with one outline per side and no internal house divisions in either. The photograph locates visible details relative to the court entrance, while the combined polygons and generated 1913 row units provide no reliable individual wall match. The published hold and its call for house-level survey evidence are sound.",
+      "source": "research/data/period-city/island-stock.geojson.gz, docs/citywide-3d-delivery-plan.md, research/notes/city/islands-bake.md and src/domestic-facades.js."
+    },
+    {
+      "ids": [
+        "island-block-burano-torcello-corte-dei-vigneri",
+        "i403"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "edition scope"
+      ],
+      "finding": "The committed city tile and roofscape trees have identical Git object IDs at both heads. Tile 16/35028/23449 has 21 Corte dei Vigneri walls in 1913 only, at 6.2, 9.3 or 12.4 m, with height, roof and appearance at C. The tile evidence change affects only the English and Italian note on i403. The remaining corrections are to the source descriptions.",
+      "source": "Git diff and tree comparison for 72e91cae9..d53b26c3a, public/city/tiles/16/35028/23449.pbf and research/data/period-city/tile-evidence.json."
+    }
+  ]
+}
