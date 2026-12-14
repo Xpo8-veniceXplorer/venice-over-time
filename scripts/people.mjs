@@ -14,7 +14,7 @@ import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { Box3 } from 'three'
-import { areaPolygons, exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
+import { areaPolygons, cityAreas, exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
 import { bridges1500 } from '../src/bridges-1500.js'
 import { periodBridgeEditions } from '../src/bridges-period.js'
 import { addIslandPeople, islandClearances } from './island-people.mjs'
@@ -334,6 +334,8 @@ export function groundContext(id, record) {
   const wells = []
   /** @type {{id: string, use: string, rings: number[][][]}[]} */
   const plots = []
+  /** @type {{id: string, x: number, y: number}[]} */
+  const houses = []
   /** @type {(x: number, y: number) => boolean} */
   let water = () => false
   /** @type {(x: number, y: number) => boolean} */
@@ -388,6 +390,11 @@ export function groundContext(id, record) {
         if (properties.kind === 'roof-unit' || properties.kind === 'landing') {
           for (const polygon of polygonsOf(geometry)) walls.add(localRings(polygon))
         }
+        // Each roof unit with a household is a house its people can stand outside.
+        if (properties.kind === 'roof-unit' && properties.household > 0) {
+          const ring = localRings(polygonsOf(geometry)[0])[0]
+          houses.push({ id: properties.id, x: ring.reduce((sum, [x]) => sum + x, 0) / ring.length, y: ring.reduce((sum, [, y]) => sum + y, 0) / ring.length })
+        }
         if (properties.kind === 'open-plot') {
           for (const polygon of polygonsOf(geometry)) plots.push({ id: properties.id, use: properties.use ?? properties.item, rings: localRings(polygon) })
         }
@@ -408,8 +415,24 @@ export function groundContext(id, record) {
       return !segments.some(s => x > s.left - pad && x < s.right + pad && y > s.bottom - pad && y < s.top + pad &&
         segmentDistance([x, y], s.a, s.b) < pad)
     },
-    wells, plots, marsh,
+    wells, plots, houses, marsh,
   }
+}
+
+const cityPopulation = JSON.parse(readFileSync(join(root, 'research/data/city-population.json'), 'utf8'))
+// Today draws 13,000 people in the historic city, the owner's choice of 14 December 2026. Every other edition draws in
+// proportion to the city's residents at its date (research/data/city-population.json).
+export const todayFigures = 13000
+/** The number of people an edition draws in the historic city. @param {string} id */
+export const cityTarget = id => Math.round(todayFigures * cityPopulation.editions[id].population / cityPopulation.editions.today.population)
+let cityIndex
+/** Whether a point in local metres lies in the historic city, the seven city areas. */
+export const inCity = (x, y) => {
+  if (!cityIndex) {
+    cityIndex = new PolygonIndex()
+    for (const { rings } of areaPolygons(cityAreas)) cityIndex.add(rings)
+  }
+  return Boolean(cityIndex.at(x, y))
 }
 
 /**
@@ -417,9 +440,11 @@ export function groundContext(id, record) {
  * @param {any} record The edition's people record.
  * @param {ReturnType<typeof groundContext>} context
  * @returns {{people: {id: string, activity: string, x: number, y: number, bearing: number, rule: string, anchor: string,
- *   nudgedM: number, reach: number, walkM?: number}[], stats: Record<string, {anchors: number, target: number, placed: number}>}}
+ *   nudgedM: number, reach: number, walkM?: number}[], stats: Record<string, {anchors: number, target: number, placed: number}>,
+ *   city: {target: number, scale: number, placed: number}}} `city` gives the historic city's target, the crowd rules' scale
+ *   and the people placed there.
  */
-export function placePeople(record, { open, wells, plots, marsh = () => false }) {
+export function placePeople(record, { open, wells, plots, houses = [], marsh = () => false }) {
   const year = editionYear(record.edition)
   for (const [id, activity] of Object.entries(record.activities)) {
     if (year < activity.years[0] || year > activity.years[1]) throw new Error(`${record.edition}: ${id} is dated ${activity.years.join('–')}`)
@@ -472,8 +497,9 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
       return [ruleId, (anchor, x, y, reach) => lineDistance([x, y], lines[anchor.line]) <= tolerance && Boolean(areas.at(x, y)) &&
         !reachSamples(reach).some(([dx, dy]) => closed.at(x + dx, y + dy))]
     }))
-  for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
-    const anchors = rule.anchors === 'wellheads' ? wells.map(({ id, x, y }) => ({ id, x, y, radius: rule.radiusM }))
+  const anchorsOf = Object.fromEntries(Object.entries(record.rules ?? {}).map(([ruleId, rule]) => [ruleId,
+    rule.anchors === 'wellheads' ? wells.map(({ id, x, y }) => ({ id, x, y, radius: rule.radiusM }))
+      : rule.anchors === 'houses' ? houses.map(({ id, x, y }) => ({ id, x, y, radius: rule.radiusM }))
       : rule.anchors === 'plots' ? plots.filter(({ use }) => rule.uses.includes(use)).map(plot => {
         const xs = plot.rings[0].map(([x]) => x)
         const ys = plot.rings[0].map(([, y]) => y)
@@ -484,10 +510,25 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
           return { id: site.id, x, y, radius: site.radiusM ?? rule.radiusM, count: site.count ?? busier(rule, x, y), along: site.along,
             line: site.line }
         // A modern way counts only where it crosses the edition's own open ground, not its water or buildings.
-        }).filter(anchor => !anchor.along || open(anchor.x, anchor.y, 0))
+        }).filter(anchor => !anchor.along || open(anchor.x, anchor.y, 0))]))
+  // The crowd rules, the passers-by, scale together so that the historic city holds the edition's target on average.
+  // The work and the figures keep their own samples.
+  const target = cityTarget(record.edition)
+  let fixed = (record.figures ?? []).filter(({ coordinate }) => inCity(...toLocal(coordinate))).length, crowding = 0
+  for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
+    for (const anchor of anchorsOf[ruleId].filter(({ x, y }) => inCity(x, y))) {
+      const [low, working, high] = anchor.count ?? rule.count
+      if (rule.crowd) crowding += working
+      else fixed += Math.max(low, Math.min(high, working))
+    }
+  }
+  const scale = crowding ? Math.max(0, (target - fixed) / crowding) : 1
+  for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
+    const anchors = anchorsOf[ruleId]
     const stat = stats[ruleId] = { anchors: anchors.length, target: 0, placed: 0 }
     for (const anchor of anchors) {
-      const [low, working, high] = anchor.count ?? rule.count
+      const [low, base, top] = anchor.count ?? rule.count
+      const [working, high] = rule.crowd ? [base * scale, top * scale] : [base, top]
       // Each anchor takes the working number on average: a share of one more person, by its own seeded value.
       const want = Math.max(low, Math.min(high, Math.floor(working + unitHash(record.edition + ruleId + anchor.id))))
       stat.target += want
@@ -590,7 +631,7 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
     const forward = length(1), back = length(-1)
     if (Math.max(forward, back) >= 2) person.walkM = forward >= back ? forward : -back
   }
-  return { people: placed, stats }
+  return { people: placed, stats, city: { target, scale: +scale.toFixed(4), placed: placed.filter(({ x, y }) => inCity(x, y)).length } }
 }
 
 /** The edition's people in the shipped form, [id, activity, lng, lat, bearing, rule, anchor, nudge in metres, walk?], which
@@ -614,8 +655,8 @@ if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
   mkdirSync(join(root, 'public/city/people'), { recursive: true })
   for (const id of ids) {
     const record = readPeopleRecord(id)
-    const { people, stats } = placePeople(record, groundContext(id, record))
-    writeFileSync(peopleOutputPath(id), JSON.stringify({ edition: id, stats, record, people: shippedPeople(people) }) + '\n')
-    log(id, people.length, 'people', JSON.stringify(stats))
+    const { people, stats, city } = placePeople(record, groundContext(id, record))
+    writeFileSync(peopleOutputPath(id), JSON.stringify({ edition: id, city, stats, record, people: shippedPeople(people) }) + '\n')
+    log(id, people.length, 'people', JSON.stringify(city), JSON.stringify(stats))
   }
 }

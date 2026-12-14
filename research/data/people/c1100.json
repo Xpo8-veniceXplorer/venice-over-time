@@ -35,6 +35,20 @@
         "it": "NCD Risk Factor Collaboration, un secolo di andamenti della statura adulta, eLife, 2016"
       },
       "url": "https://elifesciences.org/articles/13410"
+    },
+    "castagnetti-insediamenti": {
+      "title": {
+        "en": "Andrea Castagnetti, Insediamenti e populi, Storia di Venezia",
+        "it": "Andrea Castagnetti, Insediamenti e populi, Storia di Venezia"
+      },
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
+    },
+    "enciclopedia-italiana": {
+      "title": {
+        "en": "Venezia, Enciclopedia Italiana, 1937",
+        "it": "Venezia, Enciclopedia Italiana, 1937"
+      },
+      "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-Italiana)/"
     }
   },
   "activities": {
@@ -321,6 +335,80 @@
           ]
         }
       }
+    },
+    "resident": {
+      "name": {
+        "en": "resident",
+        "it": "abitante"
+      },
+      "description": {
+        "en": "A resident walking or pausing outside a house. The route and the number of people are illustrative.",
+        "it": "Un abitante che cammina o si ferma fuori da una casa. Il percorso e il numero delle persone sono indicativi."
+      },
+      "years": [
+        1100,
+        1100
+      ],
+      "form": {
+        "pose": "walk",
+        "dressTones": [
+          "#564838",
+          "#b8a88c",
+          "#6e6155"
+        ],
+        "heightM": 1.67,
+        "dress": "hose",
+        "coatShare": 0.25,
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#3b2a1e",
+          "top": "#8a7356",
+          "bottom": "#6b5a45"
+        }
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The model allows space for a stride and swinging arms, sized from the stature of the date. No record measures a person of this date.",
+            "it": "Il modello riserva lo spazio per il passo e il movimento delle braccia, in proporzione alla statura della data. Nessuna fonte misura una persona di questa data."
+          },
+          "sourceIds": [
+            "stature-medieval"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.67 m for a man. Medieval men of central Italy measure 166.9 cm on average (Giannecchini and Moggi-Cecchi 2008). No skeletons from the lagoon of this date have been measured for stature here. C.",
+            "it": "Circa 1,67 m per un uomo. Gli uomini medievali dell’Italia centrale misurano in media 166,9 cm (Giannecchini e Moggi-Cecchi 2008). Nessuno scheletro della laguna di questa data è stato misurato qui per la statura. C."
+          },
+          "sourceIds": [
+            "stature-medieval"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
+            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+          },
+          "sourceIds": [
+            "fecchio-2023"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "People lived in the Rialto archipelago at this date; research/data/city-population.json estimates them. The model infers their presence outdoors and makes no claim about any individual.",
+            "it": "A questa data l’arcipelago realtino era abitato; research/data/city-population.json ne stima gli abitanti. Il modello ne deduce la presenza all’aperto senza identificare singole persone."
+          },
+          "sourceIds": [
+            "castagnetti-insediamenti",
+            "enciclopedia-italiana"
+          ]
+        }
+      }
     }
   },
   "rules": {
@@ -454,7 +542,38 @@
           ],
           "radiusM": 50
         }
-      ]
+      ],
+      "crowd": true
+    },
+    "houses": {
+      "anchors": "houses",
+      "radiusM": 8,
+      "count": [
+        0,
+        1,
+        4
+      ],
+      "mix": {
+        "resident": 1
+      },
+      "facing": "any",
+      "conjectural": true,
+      "crowd": true,
+      "where": {
+        "en": "Outside a house of the conjectural settlement.",
+        "it": "Fuori da una casa dell’insediamento congetturale."
+      },
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Within 8 m of a house the conjectural settlement draws. The houses are conjectural, so their people go with the settlement when it is switched off. How many stand outside follows the city’s estimated residents at this date, as in every edition; that estimate is itself D. C.",
+          "it": "Entro 8 m da una casa che l’insediamento congetturale disegna. Le case sono congetturali, perciò le loro persone scompaiono con l’insediamento quando è spento. Quante persone stanno fuori segue la stima degli abitanti della città a questa data, come in ogni edizione; la stima stessa è D. C."
+        },
+        "sourceIds": [
+          "castagnetti-insediamenti",
+          "enciclopedia-italiana"
+        ]
+      }
     }
   },
   "figures": [],

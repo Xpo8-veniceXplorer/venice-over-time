@@ -6,8 +6,8 @@ import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 import { Matrix4, Raycaster, Scene, Vector3 } from 'three'
 import {
-  cityEditions, clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, placePeople, PolygonIndex,
-  readPeopleRecord as record, segmentDistance, shippedPeople, wayAnchors, wayGround, wayTolerance,
+  cityEditions, cityTarget, clearanceM, editionYear, groundContext, inCity, peopleEditions, peopleOutputPath, placePeople,
+  PolygonIndex, readPeopleRecord as record, segmentDistance, shippedPeople, wayAnchors, wayGround, wayTolerance,
 } from '../scripts/people.mjs'
 import { areaPolygons, cityAreas, toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
@@ -34,13 +34,34 @@ test('the switch, the bake and the renderer name the same editions, and each has
   }
 })
 
-test('each edition has a crowd and the medieval and later markets have walkers', () => {
-  // Minimum samples by period, including the smaller port and settlement editions.
+test('the population table gives every edition a graded, sourced number of residents', () => {
+  const table = JSON.parse(readFileSync(new URL('../research/data/city-population.json', import.meta.url), 'utf8'))
+  assert.ok(bilingual(table.definition))
+  assert.deepEqual(Object.keys(table.editions).sort(), [...peopleEditions].sort())
+  for (const [id, row] of Object.entries(table.editions)) {
+    assert.ok(Number.isInteger(row.population) && row.population >= 0, id)
+    assert.ok(['A', 'B', 'C', 'D'].includes(row.grade) && bilingual(row.reason), id)
+    if (row.range) assert.ok(row.range[0] <= row.population && row.population <= row.range[1], id + ': outside its range')
+    // A count read for the edition is at most a decade off its date; an estimate or interpolation names its own year.
+    assert.ok(Math.abs(row.year - editionYear(id)) <= 10, `${id}: counted in ${row.year}`)
+    assert.ok(row.sourceIds.length, id)
+    for (const source of row.sourceIds) assert.ok(bilingual(table.sources[source]?.title) && /^https:\/\//.test(table.sources[source].url), `${id} ${source}`)
+  }
+  // Today draws 13,000, and every other edition in proportion to its residents.
+  assert.equal(cityTarget('today'), 13000)
+  for (const id of peopleEditions) {
+    assert.ok(Math.abs(cityTarget(id) - 13000 * table.editions[id].population / table.editions.today.population) <= 0.5, id)
+  }
+})
+
+test('each edition draws its share of the city’s residents, and the medieval and later markets have walkers', () => {
   for (const id of editions) {
-    const { people } = shipped(id)
-    const minimum = { '421': 20, c540: 50, c700: 40, c840: 300, c1000: 900, c1100: 900, c1200: 100, c1346: 150 }[id] ??
-      (cityEditions.includes(id) ? 8000 : 400)
-    assert.ok(people.length >= minimum, id + ': ' + people.length)
+    const { people, city } = shipped(id)
+    assert.equal(city.target, cityTarget(id), id + ': the shipped target is stale, run node scripts/people.mjs ' + id)
+    const inside = people.filter(row => inCity(...toLocal([row[2], row[3]]))).length
+    assert.equal(inside, city.placed, id)
+    // Within 3%, or ten people for the smallest crowds, of the target.
+    assert.ok(Math.abs(inside - city.target) <= Math.max(10, 0.03 * city.target), `${id}: ${inside} people in the city against ${city.target}`)
     if (editionYear(id) >= 1200) {
       assert.ok(people.filter(row => row[1] === 'pedestrian' && row[8]).length >= 40, id + ': walking pedestrians')
     }
@@ -91,7 +112,7 @@ for (const id of editions) {
 
   test(`${id}: every person stands on open ground, clear of the others, at the counts the record gives`, () => {
     const data = record(id)
-    const { people, stats } = shipped(id)
+    const { people, stats, city } = shipped(id)
     const context = groundContext(id, data)
     const placed = people.map(personPlacement)
     const ids = new Set()
@@ -137,7 +158,8 @@ for (const id of editions) {
       for (const person of placed.filter(({ rule: name }) => name === key)) counts.set(person.anchor, (counts.get(person.anchor) ?? 0) + 1)
       for (const [anchor, count] of counts) {
         const site = rule.sites?.find(({ id: siteId }) => siteId === anchor)
-        const [, , high] = site?.count ?? rule.count
+        // A crowd rule's limit grows with the edition's crowd scale.
+        const high = (site?.count ?? rule.count)[2] * (rule.crowd ? city.scale : 1)
         assert.ok(count <= high, `${id} ${key} ${anchor}: ${count} people, above ${high}`)
       }
       // Passers-by fill the open ground of the streets; where a stretch is already full a few are left out.
@@ -218,9 +240,12 @@ test('from 1500 passers-by walk the streets of every area, busier towards the hu
     for (const area of cityAreas) assert.ok(perArea.get(area) >= 200, `${id} ${area}: ${perArea.get(area)} passers-by`)
     // Passers-by use both sides of a way, each walking there and back in their lane.
     assert.ok(sides.get(1) > passers.length / 4 && sides.get(-1) > passers.length / 4, `${id}: sides ${JSON.stringify([...sides])}`)
-    // Streets walk longer stretches than the six metres of a site, within the rule's limit.
+    // Streets walk longer stretches than the six metres of a site, within the rule's limit. The crowds of the busiest
+    // editions shorten many walks, so a fifth is the floor.
     const walks = passers.map(({ walkM }) => Math.abs(walkM))
-    assert.ok(walks.filter(walk => walk > 6).length > passers.length / 3 && Math.max(...walks) <= rule.maxWalkM, id)
+    const longer = walks.filter(walk => walk > 6).length
+    assert.ok(longer > passers.length / 5, `${id}: ${longer} of ${passers.length} walk more than 6 m`)
+    assert.ok(walks.every(walk => walk <= rule.maxWalkM), id)
     // People per point of street within 300 m of a hub, against those more than 1.5 km from both.
     const distance = (coordinate, hub) => Math.hypot(...toLocal(coordinate).map((value, k) => value - toLocal(hub.coordinate)[k]))
     const zone = coordinate => rule.hubs.some(hub => distance(coordinate, hub) < 300) ? 'near'
