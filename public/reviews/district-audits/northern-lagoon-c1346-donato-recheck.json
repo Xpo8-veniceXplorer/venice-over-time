@@ -1,0 +1,74 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1346",
+  "key": "northern-lagoon/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the c. 1000–c. 1346 corrections (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/northern-lagoon-c1346-donato-recheck.json",
+  "reviewedHead": "b09b19dd8",
+  "note": {
+    "en": "Round 2. Material and Colour review failure resolved. Material review shows B blue on the documented apse brick and marble and C ochre on the inferred nave and aisle walls and roof. Colour review shows C ochre on every part. The bilingual card gives wall B with the nave and aisle walls C, trim B, colour C and covering C, and cites Dorigo for the 1197 tile rent. The normal-view mesh geometry and finishes agree with round 1.",
+    "it": "Secondo passaggio. Errore nelle revisioni Materiale e Colore risolto. Nella revisione Materiale, i laterizi e i marmi documentati dell’abside sono in blu B, mentre i muri dedotti della navata e delle navatelle e il manto sono in ocra C. Nella revisione Colore, tutte le parti sono in ocra C. La scheda bilingue indica B per la muratura, C per i muri della navata e delle navatelle, B per le finiture, C per il colore e C per il manto, e cita Dorigo per il canone in coppi del 1197. La geometria e le finiture nella vista normale coincidono con quelle del primo passaggio."
+  },
+  "round1Note": {
+    "en": "The bilingual apse and ground records contain no D. The apse and roof evidence supports C for the modelled forms, and the ground correctly uses C for appearance and N for height and roof. The church mesh still gives every part the D colour in Material and Colour review.",
+    "it": "Le schede bilingui dell’abside e della riva non contengono gradi D. Le fonti sostengono il grado C per le forme modellate dell’abside e delle coperture, e la riva usa correttamente C per l’aspetto e N per altezza e copertura. Nelle modalità di revisione Materiale e Colore tutte le parti della mesh della chiesa appaiono ancora nel colore del grado D."
+  },
+  "method": {
+    "en": "Re-checked only the named features against the accuracy standard. Compared base 1350f807e and head b29bd4d5f using the rendered feature-card HTML in both languages, MapLibre style inputs and the actual Three.js material finish function on the head and base meshes. Made no browser capture.",
+    "it": "Riverifica dei soli elementi indicati secondo il criterio di accuratezza. Confronto tra la base 1350f807e e il commit b29bd4d5f tramite l’HTML delle schede nelle due lingue, i dati di stile di MapLibre e la funzione Three.js che applica le finiture alle mesh. La verifica non ha prodotto schermate del browser."
+  },
+  "features": [
+    {
+      "id": "medieval-murano-donato-apse",
+      "sourceFiles": [
+        "src/murano-donato.js",
+        "src/early-donato.js",
+        "src/early-reconstruction.js",
+        "src/early-sites.js",
+        "src/early-reader.js",
+        "research/notes/early/early-1200-1346.md"
+      ],
+      "graded": "Ruskin, The Stones of Venice II, ch. III, §§ XIII–XIX and plate I, records the nave and aisles, seven plinth faces, roughly 1.68 m lower shafts, the two orders and the yellow structural and red decorative brick with marble shafts and inlay. The surviving church fixes the alignment and supports the conical apse roof, nave gable and aisle lean-tos by continuity. Ponti’s c. 1860–70 photograph is the cited later scale reference for the gallery and cornice. Dorigo assigns the free central apse to the Romanesque rebuilding and the inscription dates the pavement to September 1141. The later plan and evidence support C for alignment, footprint, model height, roof shape and persistence to the edition. Ruskin’s material descriptions support B for the apse brick and marble. The model’s colours and simplified nave and aisle walls remain C.",
+      "rendered": "Both card languages carry the same six C grades for the church. Roof and Appearance review render the whole mesh C ochre (#c69338). In Material and Colour review every mesh part comes out D magenta (#a74661), including the documented apse fabric. The ground’s review treatments are correct.",
+      "decision": "corrections-required"
+    },
+    {
+      "id": "medieval-murano-donato-ground",
+      "sourceFiles": [
+        "research/data/early-medieval.json",
+        "research/data/early-c1160-sites.json",
+        "src/early-style.js"
+      ],
+      "graded": "The surviving church and dated pavement support an inferred settled bank in approximate position and extent and make trodden open ground and yards plausible. Both languages state the limits of the evidence for the extent, precinct boundary, ground level and finish. The land polygon takes the standard settled-ground treatment, with C for position, footprint, appearance and date, and N for structural height and roofing.",
+      "rendered": "Appearance review now gives C ochre (#c69338). Height and roof review use the neutral N fill (#dedcd4). Material and Colour reviews use the natural ground fill.",
+      "decision": "holds"
+    }
+  ],
+  "observations": [
+    {
+      "id": "medieval-murano-donato-apse",
+      "attribute": "material and colour review",
+      "finding": "The per-part Donato branch runs only for c. 1200. At c. 1346 the grade lookup reads material_grade or colour_grade from earlySiteFeatures, which provides neither, and the renderer falls back to D for every mesh part. The existing no-D test enumerates only explicit material fields, and their list for c. 1346 is empty.",
+      "fix": "Define and expose the c. 1346 Donato finish grades and apply them to the mesh in Material and Colour review. Distinguish the inferred nave and roof and approximate colours from the documented apse material. Verify the rendered colours and the corresponding grades in both cards.",
+      "blocking": true
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Compared 1350f807e with b29bd4d5f. No generated settlement, terrain, people, boat, tile or roof outputs differ. Compared the English and Italian feature-card HTML, MapLibre styles and Three.js review finishes across the early editions at low, working and high water. The only card changes are the c. 1100 market card and the c. 1200 and c. 1346 Donato apse and ground cards. Only the two Donato editions have review colour changes. The focused Donato, northern lagoon, c. 1100 edition, c. 1100 settlement and terrain, reader, roof form, material, medieval edge, research directory, people and boat suites report 254 passed, 9 skipped and 0 failures.",
+    "Round 2 at b09b19dd8. Compared the English and Italian feature-card HTML, MapLibre style inputs and Three.js landmark geometry and production mesh finishes across the ten early editions at low, working and high water against b29bd4d5f and 1350f807e. The round-2 differences are confined to the market and Donato cards and Donato c. 1346 review colours. No committed generated output differs. Focused suites: 227 passed, 9 skipped, 0 failed. No browser capture."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the c. 1000–c. 1346 corrections (GPT Sol)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Round 2. Material and Colour review failure resolved. Material review shows B blue on the documented apse brick and marble and C ochre on the inferred nave and aisle walls and roof. Colour review shows C ochre on every part. The bilingual card gives wall B with the nave and aisle walls C, trim B, colour C and covering C, and cites Dorigo for the 1197 tile rent. The normal-view mesh geometry and finishes agree with round 1.",
+      "it": "Secondo passaggio. Errore nelle revisioni Materiale e Colore risolto. Nella revisione Materiale, i laterizi e i marmi documentati dell’abside sono in blu B, mentre i muri dedotti della navata e delle navatelle e il manto sono in ocra C. Nella revisione Colore, tutte le parti sono in ocra C. La scheda bilingue indica B per la muratura, C per i muri della navata e delle navatelle, B per le finiture, C per il colore e C per il manto, e cita Dorigo per il canone in coppi del 1197. La geometria e le finiture nella vista normale coincidono con quelle del primo passaggio."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1346-donato-recheck.json"
+  }
+}
