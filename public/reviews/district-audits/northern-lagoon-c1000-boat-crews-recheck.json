@@ -1,0 +1,72 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1000",
+  "key": "northern-lagoon/c1000",
+  "stage": "independent",
+  "status": "passed",
+  "note": {
+    "en": "In the northern lagoon at c. 1000, each of the 15 boats under way now carries its crew: one seated paddler in each of the 7 logboats and one standing rower at a long oar in a forcola in each of the 8 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
+    "it": "In la laguna settentrionale intorno al 1000, ciascuna delle 15 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 7 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 8 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+  },
+  "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/northern-lagoon-c1000-boat-crews-recheck.json",
+  "previousReviewedHead": "a3669089f",
+  "reviewedHead": "44768cd16",
+  "method": {
+    "en": "Read the crew record, the note, the directory entries and the gaps in English and Italian against each other. Read the cited sources online: Medas 2017, pp. 154–157; Pezzo 2010, pp. 91–93; the two Aquileia photographs and Carpaccio’s Rialto, with their Commons licences; and John the Deacon in Monticolo’s edition, pp. 144, 156 and 161. Built 44768cd16 and served it with Vite preview. Captured the fixed overview and boundary cameras of scripts/review-cameras.mjs in headless Chrome, plus close-ups beside c1000-torcello-under-way-001 and c1000-torcello-under-way-002. For the close-ups only, the maximum zoom was raised to about 20 in the review session. Built the roof group in Node for every water level and inspection, compared the boats each crew names with the drawn hulls, and checked that each crew lies on its own boat.",
+    "it": "Lettura a confronto, in inglese e in italiano, del registro degli equipaggi, della nota, delle voci di repertorio e delle lacune. Lettura online delle fonti citate: Medas 2017, pp. 154–157; Pezzo 2010, pp. 91–93; le due fotografie di Aquileia e il Rialto di Carpaccio, con le licenze di Commons; Giovanni Diacono nell’edizione Monticolo, pp. 144, 156 e 161. Compilazione di 44768cd16 e servizio con Vite preview. Acquisizione in Chrome headless delle inquadrature fisse d’insieme e di confine di scripts/review-cameras.mjs, più riprese ravvicinate accanto a c1000-torcello-under-way-001 e c1000-torcello-under-way-002. Solo per le riprese ravvicinate lo zoom massimo è stato alzato a circa 20 nella sessione di verifica. Costruzione in Node del gruppo dei tetti a ogni livello d’acqua e in ogni ispezione, confronto delle barche indicate da ciascun equipaggio con gli scafi disegnati e verifica che ogni equipaggio stia sulla propria barca."
+  },
+  "features": [
+    {
+      "id": "c1000-early-boat-crews-logboat-paddler",
+      "sourceFiles": [
+        "research/data/early-boat-crews.json",
+        "research/notes/early/boats-early-crews.md",
+        "research/directory/gaps/boats-early-crews.json",
+        "research/directory/sources/boats-early-crews.json",
+        "src/early-boat-crews.js",
+        "src/boat-crew.js",
+        "src/early-block-roofs.js",
+        "research/data/early-settlement-c1000.geojson"
+      ],
+      "graded": "7 logboats under way. Propulsion C: Medas pp. 156–157 has logboats and carabi going by paddle alone. The record's added remark that the Ponte di Piave hull shows no fitting for an oar is weak, because only about half of its sides survive (Pezzo pp. 91–92); this is a nit on the PR and the grade stands on Medas. Count, stance, paddle and place are D: no source counts or shows a lagoon paddler, and the place follows Pezzo's stepped end blocks. Dress is D in the settlement figures' tone #8a7356. Date is C from Medas's laboratory-dated logboats (6th–12th century, p. 154) and the 9th-century Ponte di Piave boat.",
+      "rendered": "Close-up of c1000-torcello-under-way-001: the paddler sits low inside the hull facing the bow, the paddle outboard to starboard with its blade at the water. Position inspection: the crew stays with its hull. In Node, 7 of 7 logboats under way carry a paddler, with no crew on any boat not drawn.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1000-early-boat-crews-plank-boat-standing-rower",
+      "sourceFiles": [
+        "research/data/early-boat-crews.json",
+        "research/notes/early/boats-early-crews.md",
+        "research/directory/gaps/boats-early-crews.json",
+        "research/directory/sources/boats-early-crews.json",
+        "src/early-boat-crews.js",
+        "src/boat-crew.js",
+        "src/early-block-roofs.js",
+        "research/data/early-settlement-c1000.geojson"
+      ],
+      "graded": "8 plank boats under way. Propulsion C: Medas pp. 156–157; John the Deacon p. 144 has a small boat (parva lintre) under way but does not say how it moved. Stance, oar, forcola and place are D after Carpaccio's Rialto of c. 1494–1496, 3.3–5 centuries later. This is the same carry the c. 1200 standing rower already makes, and the forcola is not on the list of dated forms that must not appear early. Count D, dress D, date C.",
+      "rendered": "Close-up of c1000-torcello-under-way-002: the rower stands inside the hull aft of the forcola on the starboard gunwale, the oar running over the forcola to the water. Position inspection: crew and hull both D. In Node, 8 of 8 plank boats under way carry a rower.",
+      "decision": "passed"
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Hashed boatGeometry for all 552 c. 1200 and later type, state and detail combinations on main 1f8dbe984 and on 44768cd16: byte-identical.",
+    "Built earlyBlockRoofGroup for c1000 at low, working and high water, plain and in the six inspections. The crewed boats equal the drawn boats under way, the face count equals the triangle count, and every crew face lies within 4.5 m of its own boat.",
+    "Checked the relief under every boat under way at the three water levels: none stands on ground (at most 2 cm under one corner at low water, c. 1100 and c. 1120).",
+    "node --test test/boat-crews-early.test.js: 8 pass, 0 fail. ci-ok is green on 44768cd16. A mutation run found three changes the tests miss, raised as a nit.",
+    "Headless Chrome on the built PR: fixed overview and boundary cameras, plus close-ups of one logboat and one plank boat, plain and inspected."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "note": {
+      "en": "In the northern lagoon at c. 1000, each of the 15 boats under way now carries its crew: one seated paddler in each of the 7 logboats and one standing rower at a long oar in a forcola in each of the 8 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
+      "it": "In la laguna settentrionale intorno al 1000, ciascuna delle 15 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 7 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 8 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+    },
+    "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
+    "date": "2026-12-14",
+    "record": "/reviews/district-audits/northern-lagoon-c1000-boat-crews-recheck.json"
+  }
+}
