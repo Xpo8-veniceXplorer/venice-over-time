@@ -7,16 +7,31 @@
     ],
     "status": "source",
     "text": {
-      "en": "The de’ Barbari woodcut has not been fitted to Murano with held-out points, so 1500 places estimated rows (D) on the bank strips also used for c. 1729. The woodcut and the plan of about 1880 support the general pattern. The districts the woodcut shows and the nineteenth century lost (San Bernardo, San Salvatore, San Cipriano, the monastery of Santa Maria degli Angeli) are held.",
-      "it": "La xilografia di de’ Barbari non è stata adattata a Murano con punti di controllo, perciò il 1500 colloca file ipotetiche (D) lungo le rive usate anche per il 1729 circa. La xilografia e la pianta del 1880 circa documentano lo schema generale. Le contrade che la xilografia mostra e che l’Ottocento perse (San Bernardo, San Salvatore, San Cipriano, il monastero di Santa Maria degli Angeli) restano in sospeso."
+      "en": "The de’ Barbari woodcut cannot be fitted to Murano at block scale: over nine points held out in turn, the best transform misses by a median 88 m and up to 563 m, against 20 m and 47 m for the plan of about 1880. So 1500 places estimated rows (D) on the bank strips also used for c. 1729, and the districts the woodcut shows and the nineteenth century lost (San Bernardo, San Salvatore, San Cipriano, the monastery of Santa Maria degli Angeli) are held.",
+      "it": "La xilografia di de’ Barbari non si può adattare a Murano alla scala dell’isolato: su nove punti esclusi uno alla volta, la trasformazione migliore sbaglia in mediana di 88 m e fino a 563 m, contro 20 m e 47 m della pianta del 1880 circa. Perciò il 1500 colloca file ipotetiche (D) lungo le rive usate anche per il 1729 circa, e le contrade che la xilografia mostra e che l’Ottocento perse (San Bernardo, San Salvatore, San Cipriano, il monastero di Santa Maria degli Angeli) restano in sospeso."
     },
     "settle": {
-      "en": "A projective fit of the Murano section on standing churches and canal junctions, with held-out points and their residuals recorded, then the woodcut’s built blocks traced through it.",
-      "it": "Un adattamento proiettivo della sezione di Murano su chiese esistenti e incroci di canali, con punti di controllo esclusi e i loro scarti registrati, e poi i blocchi costruiti della xilografia ricalcati attraverso di esso."
+      "en": "A dated plan of Murano from the sixteenth century, such as Sabbadino’s lagoon surveys (human-only action 2), fitted to today’s canals with held-out points.",
+      "it": "Una pianta datata di Murano del Cinquecento, come i rilievi lagunari di Sabbadino (azione umana 2), adattata ai canali odierni con punti di controllo esclusi."
     },
     "notes": [
       "research/notes/city/islands-murano.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Nine points standing on the Cleveland impression’s full-resolution scan and on today’s map were fitted by projective, affine and thin-plate-spline transforms (scripts/murano-woodcut-fit.py). Held out in turn they fall a median 128, 199 and 88 m and at most 879, 508 and 563 m from their place; Santa Maria degli Angeli misses by about 500 m under every transform. The woodcut squeezes Murano’s west end at the horizon, so no fit to it supports tracing blocks.",
+        "it": "Nove punti esistenti sulla scansione a piena risoluzione dell’esemplare di Cleveland e sulla mappa odierna sono stati adattati con trasformazioni proiettiva, affine e a spline (scripts/murano-woodcut-fit.py). Esclusi uno alla volta cadono in mediana a 128, 199 e 88 m e al massimo a 879, 508 e 563 m dalla loro posizione; Santa Maria degli Angeli sbaglia di circa 500 m con ogni trasformazione. La xilografia schiaccia all’orizzonte l’estremità ovest di Murano, perciò nessun adattamento consente di ricalcarne gli isolati."
+      },
+      "next": {
+        "en": "Look for a sixteenth-century plan of Murano; meanwhile read Denaix’s plan of Murano of 1809–1811 (sheet 15) for c. 1729, as Burano’s sheet is read.",
+        "it": "Cercare una pianta di Murano del Cinquecento; intanto leggere la pianta di Murano di Denaix del 1809–1811 (foglio 15) per il 1729 circa, come si legge quella di Burano."
+      },
+      "sources": [
+        "https://www.clevelandart.org/art/1949.565",
+        "https://phaidra.unipd.it/detail/o:329317"
+      ]
+    }
   },
   {
     "id": "islands-murano-build-1997-frames",
