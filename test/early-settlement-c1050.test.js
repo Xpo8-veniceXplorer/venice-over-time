@@ -118,6 +118,31 @@ test('7.5% of the houses have an upper floor and 3% are masonry domus maiores in
   const stin = houses.filter(({ properties }) => properties.setting === 'san-stin')
   assert.equal(stin.length, 6)
   assert.deepEqual(stin.filter(house => masonry.includes(house)).map(({ properties }) => properties.building), ['elite'])
+  assert.deepEqual(buildings.filter(({ properties }) => properties.fixed).map(({ properties }) => [properties.id, properties.fixed]),
+    [['c1050-san-stin-elite-001', 'badoer-house-1038']])
+})
+
+test('the Badoer house’s card and review view take the deed’s appearance and date, and its modelled form stays D', async () => {
+  const { prepareEarlyBlocks } = await import('../src/early-block-groups.js')
+  const { earlyBlockCard } = await import('../src/early-reader.js')
+  const { editions } = await import('../src/catalog.js')
+  const { attributeName } = await import('../src/review-common.js')
+  const { parts } = prepareEarlyBlocks(output)
+  const grade = (id, attribute) => parts.find(({ properties }) => properties.id === id).properties[attribute + '_grade']
+  const expected = { appearance: 'C', date: 'B', footprint: 'D', height: 'D', roof: 'D' }
+  for (const [attribute, value] of Object.entries(expected)) {
+    assert.equal(grade('c1050-san-stin-elite-001', attribute), value, attribute)
+  }
+  // The hamlet's other houses keep the nucleus's grades.
+  assert.deepEqual(['appearance', 'date'].map(attribute => grade('c1050-san-stin-house-001', attribute)), ['D', 'C'])
+  for (const [locale, deed] of [['en', /24 April 1038[\s\S]*arch[\s\S]*vault[\s\S]*heated room/], ['it', /24 aprile 1038[\s\S]*arco[\s\S]*volta[\s\S]*stanza riscaldata/]]) {
+    const card = earlyBlockCard('c1050-san-stin-elite-001', editions(locale).find(({ id }) => id === 'c1050'), locale)
+    const row = attribute => card.split(`<dt>${attributeName(attribute, locale)}</dt>`)[1].split('</dd>')[0]
+    for (const [attribute, value] of Object.entries(expected)) assert.match(row(attribute), new RegExp(`<b>${value}</b>`), `${locale} ${attribute}`)
+    assert.match(row('appearance'), deed, locale)
+    assert.match(row('date'), /1038/, locale)
+    assert.match(card, /Archivio Veneto VI/, locale)
+  }
 })
 
 test('the Gradenigo front of 1051 stands on the canal bank as at c. 1100, and no house stands on the market ground or the forum', () => {

@@ -49,7 +49,7 @@ const tone = (material, conjectural) => conjectural ? conjecturalTone(periodMate
 /** @typedef {{id: string, kind: 'roof-unit' | 'open-plot' | 'landmark-part' | 'canal' | 'landing' | 'boat' | 'ship' | 'fence', block_id?: string,
  *   area?: string, setting?: string, item?: string, use?: string, mast?: number,
  *   wall?: string, roof?: string, storeys?: number, height?: number, base?: number, ridge?: number,
- *   source_storeys?: number, documented?: string, events?: string[], landmark?: string, part?: string,
+ *   source_storeys?: number, documented?: string, fixed?: string, events?: string[], landmark?: string, part?: string,
  *   roof_form?: 'gable' | 'shed' | 'cone', shed?: number, apex?: [number, number], rise?: number, pitch?: number,
  *   reach?: string, event?: string, conjectural?: boolean, marsh_at_high?: boolean, overhang?: number}} BlockProperties */
 /** @typedef {{id: string, kind: 'church' | 'palace', name: {en: string, it: string}, description: {en: string, it: string},
@@ -106,7 +106,9 @@ export function prepareEarlyBlocks(collection, canals = { features: [], sources:
     // A conjectural boat, fence, garden or pen takes the grades its kind shares across the nuclei.
     const record = properties.item ? waterYards[properties.item] : undefined
     const plot = properties.kind === 'open-plot' && !record
-    const grades = record?.grades ?? (plot ? profile.plotGrades : properties.kind === 'landing' ? profile.landingGrades : profile.grades)
+    // A house a deed records takes its own grades.
+    const grades = record?.grades ?? (properties.fixed ? profile.fixed[properties.fixed].grades
+      : plot ? profile.plotGrades : properties.kind === 'landing' ? profile.landingGrades : profile.grades)
     parts.push({
       type: 'Feature', geometry: feature.geometry,
       properties: {

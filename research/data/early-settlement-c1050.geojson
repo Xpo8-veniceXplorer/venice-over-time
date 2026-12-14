@@ -5,7 +5,7 @@
   "generator": "scripts/early-settlement.mjs",
   "inputs": {
     "research/data/early-settlement.json": "d4b9a04f1006de027edb48734f2714f1588e7507d9f9b44df22a11753217ebcd",
-    "research/data/early-settlement-1050.json": "6011bfbb742e4ffb6d85ec863878e45c5943e6ae70d7248a25ef0d2a54ee152a",
+    "research/data/early-settlement-1050.json": "8332ab021267055850bdd6e985b8d6bf8f3be4329de632dae9606bb420d1d85d",
     "research/data/early-lagoon/geometry-c1050.json": "cbe1857235055dacf720e5603807f2df2337776620f0f96b46a0d6ac12ec4c14",
     "research/data/early-lagoon/rivoalto-archipelago-c1050.json": "5b8b25d81c62ab1a1a485a6a5f52ea4a6c0bbda02d4de3ff45e4ffb98af6f5dc",
     "earlySites": "da50a294bee10ecd48294fe2bdd161cc8ffb1f7e1bc2caa9c6fbab4494485d1b"
@@ -2793,6 +2793,34 @@
         "date": {
           "en": "The division of the Badoer property at San Stin of 24 April 1038, which names the church of San Stefano, its vineyard and the public rio. Houses round San Stin, on the plots the Badoer divided in 1038, among them their masonry house with a portico and a court with a well, beside their vineyards and the lake of their water mill. The settlement or its works are dated (B); the individual buildings drawn are inferred, so their date is C.",
           "it": "La divisione della proprietà Badoer a San Stin del 24 aprile 1038, che nomina la chiesa di Santo Stefano, la sua vigna e il rio pubblico. Case attorno a San Stin, sui lotti che i Badoer divisero nel 1038, tra cui la loro casa in muratura con portico e corte con pozzo, accanto alle vigne e al lago del loro mulino ad acqua. L’insediamento o le sue opere sono datati (B); i singoli edifici disegnati sono dedotti, perciò la loro data ha grado C."
+        }
+      },
+      "fixed": {
+        "badoer-house-1038": {
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D",
+            "appearance": "C",
+            "date": "B",
+            "material": "C",
+            "colour": "D"
+          },
+          "reasoning": {
+            "appearance": {
+              "en": "The deed of 24 April 1038 (Baracchi, doc. I, pp. 312–316) divides this house between Orso Badoer and his cousin Truno: a masonry wall (muro), an arch (arco) and a portico, a vault with a kitchen and a heated room (volta cum colina et caminata), and an upper floor with a heated room (solario et caminata de sursum), with a court, well, oven and flour store behind. So it is drawn in masonry, in the reused Roman brick of the edition, on two levels (C). The arch, portico, vault, court and well are not modelled, and its brick, finish and colour are unknown.",
+              "it": "L’atto del 24 aprile 1038 (Baracchi, doc. I, pp. 312–316) divide questa casa tra Orso Badoer e il cugino Truno: un muro (muro), un arco (arco) e un portico, una volta con cucina e stanza riscaldata (volta cum colina et caminata), e un piano superiore con stanza riscaldata (solario et caminata de sursum), con dietro una corte con pozzo, forno e farinaio. Perciò è disegnata in muratura, nei mattoni romani di reimpiego dell’edizione, su due livelli (C). Arco, portico, volta, corte e pozzo non sono modellati, e mattoni, finitura e tinta restano ignoti."
+            },
+            "date": {
+              "en": "The deed of 24 April 1038 (Codice diplomatico veneziano, nr. 83, read in Baracchi’s transcription, doc. I) divides the house as already standing, so it stands at c. 1050 (B). The deed survives in a copy dated February 1104 in the Venetian style.",
+              "it": "L’atto del 24 aprile 1038 (Codice diplomatico veneziano, nr. 83, letto nella trascrizione di Baracchi, doc. I) divide la casa come già esistente, perciò esiste al 1050 circa (B). L’atto si conserva in una copia datata febbraio 1104 secondo lo stile veneto."
+            }
+          },
+          "sources": [
+            "baracchi-1873",
+            "dorigo-1995"
+          ]
         }
       },
       "landingGrades": {
@@ -7624,7 +7652,7 @@
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4615055,45.5035487],[12.4615253,45.5034966],[12.4615686,45.5035046],[12.4615489,45.5035568],[12.4615055,45.5035487]]]},"properties":{"id":"c1050-ammiana-shed-010","kind":"roof-unit","block_id":"c1050-settlement-ammiana","setting":"ammiana","building":"shed","household":10,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":165.1,"width":3.5,"length":6,"row":2,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4621045,45.5033812],[12.462002,45.5033818],[12.4620015,45.5033413],[12.462104,45.5033407],[12.4621045,45.5033812]]]},"properties":{"id":"c1050-ammiana-house-010","kind":"roof-unit","block_id":"c1050-settlement-ammiana","setting":"ammiana","building":"house","household":11,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":90.5,"width":4.5,"length":8,"row":1,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4617853,45.503665],[12.4617545,45.5035777],[12.4618229,45.5035658],[12.4618537,45.5036531],[12.4617853,45.503665]]]},"properties":{"id":"c1050-ammiana-house-011","kind":"roof-unit","block_id":"c1050-settlement-ammiana","setting":"ammiana","building":"house","household":12,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":13.9,"width":5.5,"length":10,"row":1,"conjectural":true}},
-    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.326996,45.4377304],[12.3270271,45.4378635],[12.326926,45.4378752],[12.3268948,45.4377421],[12.326996,45.4377304]]]},"properties":{"id":"c1050-san-stin-elite-001","kind":"roof-unit","block_id":"c1050-settlement-san-stin","setting":"san-stin","building":"elite","household":1,"wall":"reused-roman-brick","roof":"shingle","pitch":40,"overhang":0.4,"storeys":2,"height":5.5,"ridge":9.3,"width":8,"length":15,"row":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.326996,45.4377304],[12.3270271,45.4378635],[12.326926,45.4378752],[12.3268948,45.4377421],[12.326996,45.4377304]]]},"properties":{"id":"c1050-san-stin-elite-001","kind":"roof-unit","block_id":"c1050-settlement-san-stin","setting":"san-stin","building":"elite","fixed":"badoer-house-1038","household":1,"wall":"reused-roman-brick","roof":"shingle","pitch":40,"overhang":0.4,"storeys":2,"height":5.5,"ridge":9.3,"width":8,"length":15,"row":1,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.326811,45.4378163],[12.3267925,45.4378686],[12.326749,45.4378611],[12.3267675,45.4378087],[12.326811,45.4378163]]]},"properties":{"id":"c1050-san-stin-shed-001","kind":"roof-unit","block_id":"c1050-settlement-san-stin","setting":"san-stin","building":"shed","household":1,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":166.1,"width":3.5,"length":6,"row":2,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3266099,45.4381691],[12.3266876,45.4380976],[12.3267335,45.4381222],[12.3266557,45.4381936],[12.3266099,45.4381691]]]},"properties":{"id":"c1050-san-stin-house-001","kind":"roof-unit","block_id":"c1050-settlement-san-stin","setting":"san-stin","building":"house","household":2,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":142.6,"width":4.5,"length":10,"row":1,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3266088,45.4380441],[12.3266555,45.4380012],[12.3266912,45.4380203],[12.3266445,45.4380632],[12.3266088,45.4380441]]]},"properties":{"id":"c1050-san-stin-shed-002","kind":"roof-unit","block_id":"c1050-settlement-san-stin","setting":"san-stin","building":"shed","household":2,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":142.6,"width":3.5,"length":6,"row":2,"conjectural":true}},

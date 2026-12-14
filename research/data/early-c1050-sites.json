@@ -44,6 +44,19 @@
       "title": "Procuratoria di San Marco · Il campanile",
       "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
       "rights": "Procuratoria di San Marco. Chronology and dimensions cited."
+    },
+    "torcello-campanile-iccd": {
+      "title": "Catalogo generale dei beni culturali, campanile, Torcello (record CRV-A_0001706, Regione Veneto)",
+      "url": "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
+      "rights": {
+        "en": "Regional record of the eleventh-century tower behind the cathedral. Cited for the “cella campanaria a quadrifora su ciascun lato” and the “copertura a padiglione in coppi”. The catalogue page refuses automated reading, so the text was read from a search engine’s copy of the record. It describes the present tower, not the medieval roof.",
+        "it": "Scheda regionale del campanile dell’XI secolo dietro la cattedrale. Citata per la “cella campanaria a quadrifora su ciascun lato” e la “copertura a padiglione in coppi”. La pagina del catalogo non consente la lettura automatica, perciò il testo è stato letto dalla copia della scheda in un motore di ricerca. Descrive la torre attuale, non il tetto medievale."
+      }
+    },
+    "corner-1758-santa-fosca": {
+      "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572: Santa Fosca and the deed of 1011",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up",
+      "rights": "Internet Archive scan of the 1758 edition. Historical facts cited."
     }
   },
   "features": [
@@ -462,10 +475,12 @@
     },
     "ducal-castrum-hall": {
       "note": {
-        "en": "The palace hall at c. 1000. Pietro II Orseolo finished the palace works and built a chapel inside it, clad in marble and gold (John the Deacon; date B). The footprint is the hall of c. 840 (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof. At c. 1050 it is drawn as at c. 1000: no record of 1009–1051 read changes it.",
-        "it": "La sala del palazzo intorno al 1000. Pietro II Orseolo completò i lavori del palazzo e vi costruì una cappella rivestita di marmo e d’oro (Giovanni Diacono; data B). L’impronta è la sala dell’840 circa (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura. Intorno al 1050 il disegno è quello del 1000 circa: nessuna fonte del 1009–1051 letta lo modifica."
+        "en": "The palace hall at c. 1050. In 976 the fire the rebels set took the palace, and Pietro I Orseolo repaired it; Pietro II Orseolo finished the palace works and built a chapel inside it, clad in marble and gold (John the Deacon). The footprint is the hall of c. 840 (C). John the Deacon dates the works on the palace, not this hall: that it survived the fire of 976, or was rebuilt on its old plan, is inferred, and no record of 1009–1051 read describes it, so its date at c. 1050 is C, as at c. 1120. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "La sala del palazzo intorno al 1050. Nel 976 l’incendio appiccato dai ribelli prese il palazzo, e Pietro I Orseolo lo restaurò; Pietro II Orseolo completò i lavori del palazzo e vi costruì una cappella rivestita di marmo e d’oro (Giovanni Diacono). L’impronta è la sala dell’840 circa (C). Giovanni Diacono data i lavori del palazzo, non questa sala: che sia sopravvissuta all’incendio del 976, o sia stata ricostruita sulla pianta precedente, è dedotto, e nessuna fonte del 1009–1051 letta la descrive, perciò la sua data intorno al 1050 è C, come intorno al 1120. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnata come una pianta a terra senza altezza né copertura."
       },
-      "grades": {},
+      "grades": {
+        "date": "C"
+      },
       "sourceIds": []
     },
     "ducal-first-dorigo": {
@@ -528,8 +543,8 @@
     },
     "torcello-cathedral-orseolo": {
       "note": {
-        "en": "Bishop Orso Orseolo began rebuilding the decayed church of Santa Maria in 1008 (John the Deacon). Lorenzoni reads the surviving church as that work, carried on above all by Bishop Vitale, who held the see until about the middle of the 11th century: the two side apses, the crypt finished with its small dome and the whole church raised, a change of plan he dates to Poppo’s patriarchate at Aquileia in the 1020s and 1030s; Dorigo dates the three-apsed church to the beginning of the century. So by c. 1050 the raised church stands, in the form drawn for c. 1100 and c. 1200 (date C). No source dates the end of the works: in the alternative reading they run past 1050, and the scene draws only the church’s plan. The outline carries back the surviving church as an approximation. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge; the aisles have lean-to roofs from 10.5 m eaves, in reused Roman flanged tiles. These pitches and heights are inferred, not measured (C). The first church floor of c. 1000 is no longer drawn. The campanile and Santa Fosca are not drawn: no source read dates them before 1100.",
-        "it": "Il vescovo Orso Orseolo iniziò nel 1008 a ricostruire la chiesa di Santa Maria, ormai fatiscente (Giovanni Diacono). Lorenzoni legge la chiesa conservata come quell’opera, portata avanti soprattutto dal vescovo Vitale, che resse la sede fino a circa la metà dell’XI secolo: le due absidi laterali, la cripta compiuta con la sua piccola cupola e tutta la chiesa sopraelevata, un cambiamento di progetto che data al patriarcato di Poppone ad Aquileia, negli anni ’20 e ’30; Dorigo data la chiesa a tre absidi all’inizio del secolo. Perciò intorno al 1050 la chiesa sopraelevata esiste, nella forma disegnata per il 1100 e il 1200 circa (data C). Nessuna fonte data la fine dei lavori: nella lettura alternativa proseguono oltre il 1050, e la scena disegna solo la pianta della chiesa. Il perimetro riporta indietro la chiesa conservata come approssimazione. Il modello prende la metà centrale del perimetro come navata, con muri fino a una gronda di 14 m e un tetto a due falde di 22° fino a un colmo di 16,8 m; le navatelle hanno tetti a uno spiovente da una gronda di 10,5 m, in tegole romane ad alette di reimpiego. Queste pendenze e altezze sono dedotte, non misurate (C). Il pavimento della prima chiesa del 1000 circa non è più disegnato. Il campanile e Santa Fosca non sono disegnati: nessuna fonte letta li data prima del 1100."
+        "en": "Bishop Orso Orseolo began rebuilding the decayed church of Santa Maria in 1008 (John the Deacon). Lorenzoni reads the surviving church as that work, carried on above all by Bishop Vitale, who held the see until about the middle of the 11th century: the two side apses, the crypt finished with its small dome and the whole church raised, a change of plan he dates to Poppo’s patriarchate at Aquileia in the 1020s and 1030s; Dorigo dates the three-apsed church to the beginning of the century. So by c. 1050 the raised church stands, in the form drawn for c. 1100 and c. 1200 (date C). No source dates the end of the works: in the alternative reading they run past 1050, and the scene draws only the church’s plan. The outline carries back the surviving church as an approximation. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge; the aisles have lean-to roofs from 10.5 m eaves, in reused Roman flanged tiles. These pitches and heights are inferred, not measured (C). The first church floor of c. 1000 is no longer drawn. The campanile and Santa Fosca are not drawn, as the c. 1050 packet requires. The heritage record dates the standing campanile only to the 11th century, and no source read dates its stages, so it may postdate 1050. Corner’s deed of 1011 finds a church of Santa Fosca already built, but it may be an earlier church of unknown form on the site, not the standing Greek-cross church, so it cannot be drawn.",
+        "it": "Il vescovo Orso Orseolo iniziò nel 1008 a ricostruire la chiesa di Santa Maria, ormai fatiscente (Giovanni Diacono). Lorenzoni legge la chiesa conservata come quell’opera, portata avanti soprattutto dal vescovo Vitale, che resse la sede fino a circa la metà dell’XI secolo: le due absidi laterali, la cripta compiuta con la sua piccola cupola e tutta la chiesa sopraelevata, un cambiamento di progetto che data al patriarcato di Poppone ad Aquileia, negli anni ’20 e ’30; Dorigo data la chiesa a tre absidi all’inizio del secolo. Perciò intorno al 1050 la chiesa sopraelevata esiste, nella forma disegnata per il 1100 e il 1200 circa (data C). Nessuna fonte data la fine dei lavori: nella lettura alternativa proseguono oltre il 1050, e la scena disegna solo la pianta della chiesa. Il perimetro riporta indietro la chiesa conservata come approssimazione. Il modello prende la metà centrale del perimetro come navata, con muri fino a una gronda di 14 m e un tetto a due falde di 22° fino a un colmo di 16,8 m; le navatelle hanno tetti a uno spiovente da una gronda di 10,5 m, in tegole romane ad alette di reimpiego. Queste pendenze e altezze sono dedotte, non misurate (C). Il pavimento della prima chiesa del 1000 circa non è più disegnato. Il campanile e Santa Fosca non sono disegnati, come richiede il pacchetto del 1050 circa. La scheda del patrimonio data il campanile conservato soltanto all’XI secolo, e nessuna fonte letta ne data le fasi, perciò può essere posteriore al 1050. L’atto del 1011 citato da Corner trova una chiesa di Santa Fosca già costruita, ma può essere una chiesa più antica di forma ignota sullo stesso luogo, non la chiesa a croce greca conservata, perciò non si può disegnare."
       },
       "grades": {
         "position": "C",
@@ -542,7 +557,9 @@
       "sourceIds": [
         "lorenzoni-1992",
         "john-deacon-1008",
-        "dorigo-1995-buildings"
+        "dorigo-1995-buildings",
+        "torcello-campanile-iccd",
+        "corner-1758-santa-fosca"
       ]
     }
   }

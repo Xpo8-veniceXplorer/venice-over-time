@@ -43,6 +43,22 @@ export const earlyLandscapeSources = {
       it: 'La prima menzione scritta del taglio del Brenta in laguna a Sant’Ilario è un documento del 1143–1146.',
     },
   },
+  torcelloRenewal1008: {
+    title: 'John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171',
+    url: 'https://archive.org/details/cronachevenezian00mont/page/171/mode/1up',
+    note: {
+      en: 'Bishop Orso Orseolo began renewing the decayed church of Santa Maria at Torcello in 1008.',
+      it: 'Il vescovo Orso Orseolo iniziò nel 1008 a rinnovare la chiesa fatiscente di Santa Maria a Torcello.',
+    },
+  },
+  lorenzoniTorcello: {
+    title: 'Lorenzoni, I principali monumenti architettonici, Storia di Venezia (1992), section Torcello',
+    url: 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
+    note: {
+      en: 'Lorenzoni reads the standing cathedral as the Orseolo work of 1008, carried on and raised under Bishop Vitale, who held the see until about the middle of the 11th century.',
+      it: 'Lorenzoni legge la cattedrale conservata come l’opera orseoliana del 1008, proseguita e sopraelevata sotto il vescovo Vitale, che resse la sede fino a circa la metà dell’XI secolo.',
+    },
+  },
 }
 
 export const rivoalto540Limit = {

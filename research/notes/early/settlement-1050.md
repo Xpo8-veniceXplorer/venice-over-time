@@ -41,7 +41,7 @@ No count exists for c. 1050. The c. 1000 densities stand, and only the two chang
 
 - **Type, upper floors and roofs** as at c. 1000: houses of 4.5–5.5 × 8–10 m with eaves of 2.0–2.8 m; 7.5% of the households in a two-level house of 5 × 9 m; reed thatch at 50° and shingle at 40°, no curved clay tile.
 - **Masonry.** 3% of the households (2–5%), as the packet sets it, have a two-level *domus maior* of 8 × 15 m with eaves at 5.5 m, among the two-level houses, walled in reused Roman brick only: the atlas’s altinella brick starts in 1100. Masonry first appears in deeds in 1038 and 1048.
-- **The Badoer house of 1038.** San Stin’s six households would round to no two-level or masonry house, so the hamlet sets its own counts (elite 1, masonry 1): one household has a masonry *domus maior* with an upper floor (position C, form D). The deed’s walls, arch, portico, vault, heated rooms, boathouse and court with a well go in the record (`fixedBuildings`), not the model.
+- **The Badoer house of 1038.** San Stin’s six households would round to no two-level or masonry house, so the hamlet sets its own counts (elite 1, masonry 1): one household has a masonry *domus maior* with an upper floor (position C, form D). The deed’s walls, arch, portico, vault, heated rooms, boathouse and court with a well go in the record (`fixedBuildings`), not the model. That house, `c1050-san-stin-elite-001`, carries the record (`fixed: badoer-house-1038`), so its card and the review view give appearance C, from the deed’s masonry wall, arch, vault and heated rooms, and date B, from the deed of 24 April 1038; its footprint, height and roof stay D, and the hamlet’s other houses keep the nucleus’s grades.
 - **Drawn.** 2,073 houses, 157 (7.6%) with an upper floor and 62 (3.0%) masonry; 4,023 buildings in all, against 4,043 at c. 1000, and 1,108 landings. Every house and shed stands wholly on firm ground at the working level.
 
 ## The Rialto bank in July 1051
@@ -52,9 +52,11 @@ The Gradenigo canal front of 1051 stands as c. 1100 and c. 1120 draw it: ten tim
 
 The scene draws the 22 churches the packet marks yes, yes (C) or probable, without the held Santo Stefano di Murano: the 19 churches of c. 1000, Santa Maria di Murano, San Stin and San Giovanni Elemosinario, each with a c. 1050 note. San Stin is dated by the Badoer division of 1038 and San Giovanni Elemosinario by the Gradenigo division of 1051 (date B each); both are the generic church of 13 × 18 m and 7 m of c. 1100 on the axis of their 1808 parcels. San Paternian stays a locator.
 
-**The ducal centre** carries no D, as at c. 1000: the first San Marco in Dorigo’s plan with its atrium, the castle, its towers and hall as plans on the ground (height and roof N), and the campanile base only, 12 m square, without height or roof. The Procuratoria’s chronology records nothing at San Marco between 978 and 1063.
+**The ducal centre** carries no D, as at c. 1000: the first San Marco in Dorigo’s plan with its atrium, the castle, its towers and hall as plans on the ground (height and roof N), and the campanile base only, 12 m square, without height or roof. The Procuratoria’s chronology records nothing at San Marco between 978 and 1063. The hall’s date is C: John the Deacon dates the repairs and works on the palace after 976, not the hall, so its survival is inferred, as c. 1120 grades it.
 
-**Torcello**: the Orseolo cathedral begun in 1008, raised with two side apses and a finished crypt by about the middle of the century (Lorenzoni), in the form drawn at c. 1100, every attribute C, roofed in reused Roman flanged tiles. No campanile and no Santa Fosca. **Murano**: Santa Maria of 999 as at c. 1000.
+**Torcello**: the Orseolo cathedral begun in 1008, raised with two side apses and a finished crypt by about the middle of the century (Lorenzoni), in the form drawn at c. 1100, every attribute C, in masonry under reused Roman flanged tiles, colour #9b7966, each C with its own c. 1050 note in period-appearance.json. The ground it stands on, `torcello-cathedral-ground`, takes cited C grades at c. 1050 (position, footprint, appearance and date C, height N) from the works of 1008 (John the Deacon), Lorenzoni’s reading and the fifth-century walls under the portico (Housley, Ammerman and McClennen). No campanile and no Santa Fosca: see the contested readings below. **Murano**: Santa Maria of 999 as at c. 1000.
+
+**Locators.** Burano, Mazzorbo and Poveglia are locators at c. 1050 only, as geographic labels with no church: Burano from its tithe payers of about 1000 and Mazzorbo from the Capello family there from 960, both from their pievi named in 1064 (Castagnetti, n. 200), Poveglia from John the Deacon’s list of about 1000 and the lease of its fishing waters in 996 (SAAME, Venezia 30), each date C. The terrain draws tidal flat at all three points, so no house is drawn. The cards of Malamocco, Fusina and Sant’Ilario have c. 1050 entries: old Metamauco still inhabited and unlocated, with the tithe lists, the twelve pievani of 1044 and the decree of April 1110; the later Brenta outflow south of Fusina and the Una at Sant’Ilario, with the cut of 1143 (Bondesan and Furlanetto) and its first written mention of 1143–1146 (Moine, Corrò and Primon).
 
 ## Readings
 
@@ -62,7 +64,12 @@ The scene draws the 22 churches the packet marks yes, yes (C) or probable, witho
 | --- | --- | --- | --- | --- |
 | The raising of the Torcello cathedral | The raised church by about 1050 | The works run past 1050: the scene draws only the church’s plan on the ground, `c1050-torcello-cathedral-works`, without height or roof (N) | `cathedral=works`, at Torcello | Lorenzoni, John the Deacon |
 
-The switch follows the c. 1160 pattern (`c1050Readings` in state.js): the reading folds into the edition’s alternative-reading argument as the site it leaves out and the alternative it draws, which the site packets, the map style, the 3D meshes and the relief take. It restores from a shared link, also when c. 1050 is compared with today, and the Torcello card says which reading the scene shows.
+The switch follows the c. 1160 pattern (`c1050Readings` in state.js): the reading folds into the edition’s alternative-reading argument as the site it leaves out and the alternative it draws, which the site packets, the map style, the 3D meshes and the relief take. It restores from a shared link, also when c. 1050 is compared with today, and the Torcello card says which reading the scene shows. Its evidence button opens the record the active reading draws: the raised cathedral by default, the plan under `cathedral=works`.
+
+**Contested readings without a switch:**
+
+- **The Torcello campanile’s date.** The Veneto heritage record (CRV-A_0001706, after Lorenzetti) dates the standing campanile only to the 11th century; the Dizionario Biografico counts a bell tower among Orso Orseolo’s additions after 1008, and Save Venice puts the square campanile in the final 11th-century phase. No source read dates its stages, so it may stand before or after 1050. The packet keeps it absent, and the scene does not draw it.
+- **The Santa Fosca of 1011.** Corner’s deed of 1011 (p. 572) finds a church of Santa Fosca already built, but the Enciclopedia Italiana places the standing Greek-cross church at the end of the 12th century, so the church of 1011 may be an earlier one of unknown form on the site. It is not drawn.
 
 ## People at work
 
@@ -82,6 +89,9 @@ No Contarini church, low brick dome, marble skin or horses; no bell chamber or c
 - **The small square is C.** c. 1000 grades its footprint, height and appearance D; on a detailed site after 900 c. 1050 gives them cited C inferences, as c. 1160 does.
 - **The campanile base’s note.** The c. 1000 note says a patch of ground over the tidal basin holds the base; since #449 the small square does, so the c. 1050 note leaves that sentence out.
 - **Method and source ids.** The settlement cites this note as its method, where the packet’s parameters name the packet’s own note, which becomes a source. The packet’s `archipelago-c1000`, `early-settlement` and `period-appearance` ids are given as the settlement file’s `lagoon-c1050` and `early-1050`.
+- **The Torcello cathedral ground is C.** c. 1000 to c. 1160 grade the cell D for footprint, height, appearance and date with a schematic note; on a detailed site after 900 c. 1050 gives it cited C grades and its own note, and height N, since ground has no height of its own.
+- **The ducal hall’s date is C, not the B of c. 1000.** The packet keeps the ducal centre as at c. 1000; c. 1050 grades the hall’s date as c. 1120 does, since its survival after 976 is inferred.
+- **Why the campanile and Santa Fosca are absent.** The packet says no source read dates either before 1100; the card and site note give the reason the place history shows instead: the campanile is dated only to the 11th century, and the Santa Fosca of 1011 may be an earlier church of unknown form. Both stay absent.
 - **A place history moves a year.** The 11th-century entry for the Torcello campanile in place-histories.json, dated 1050 only as the middle of the century, moves to 1051 so that the c. 1050 card entry keeps its year.
 
 ## Generator features added
@@ -91,6 +101,7 @@ All are read only from c. 1050’s own entries, so the outputs of the other edit
 - A nucleus entry may give its own `masonry` count, as it gives its own `elite` (scripts/early-settlement.mjs).
 - c. 1050 carries a record over its c. 1000 evidence (`carriedBase` in src/early-sites.js), and its reading hides the sites it lists, as c. 1160’s do.
 - A carrier at a landing who starts on dry ground does not walk onto the marsh (scripts/people.mjs); no other edition’s people change.
+- A nucleus entry’s `fixedBuildings` mark the first of its two-level houses with the record’s walls (`fixed`), and the profile carries the record’s grades, reasoning and sources (`fixed`), which the card and review view take for that house (scripts/early-settlement.mjs, src/early-block-groups.js, src/early-reader.js).
 
 ## Regenerating
 

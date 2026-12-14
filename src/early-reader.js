@@ -507,7 +507,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const rivoalto421 = era.id === '421' && rivoaltoAnchor
   const apostoli1200 = era.id === 'c1200' && place.id === 'santi-apostoli'
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
-  const id = place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
+  // Under c. 1050's other reading the raised cathedral is hidden, so the evidence button opens the plan's record.
+  const c1050Works = era.id === 'c1050' && place.id === 'early-torcello' && state.cathedral === c1050Readings.cathedral.value
+  const id = c1050Works ? c1050ReadingText.cathedral.record : place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
   // The inscription readings date the first church, so they apply only to the editions they cover.
   const inscription = id === torcello.featureId && record && torcello.eras.includes(era.id) ? inscriptionControls(state, locale, record.sources) : ''
@@ -947,14 +949,16 @@ function settlementCard(f, blocks, era, locale) {
   const landing = f.kind === 'landing'
   // Boats, fences, gardens and pens share their grades, reasoning and sources across the nuclei.
   const item = f.item ? blocks.waterYards[f.item] : undefined
-  const grades = item?.grades ?? (landing ? profile.landingGrades : profile.grades)
-  const reasoning = item?.reasoning ?? (landing ? profile.landingReasoning : profile.reasoning)
+  // A house a deed records takes the deed's grades, reasoning and sources.
+  const fixed = f.fixed ? profile.fixed[f.fixed] : undefined
+  const grades = item?.grades ?? fixed?.grades ?? (landing ? profile.landingGrades : profile.grades)
+  const reasoning = item?.reasoning ?? (fixed ? { ...profile.reasoning, ...fixed.reasoning } : landing ? profile.landingReasoning : profile.reasoning)
   const n = value => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)
   const material = key => blockMaterials[key][locale]
   // A boat at a landing that faces marsh lies drawn up on the marsh rather than moored.
   const itemKind = f.drawn_up ? 'boat-drawn-up' : f.item
   const title = isGroup ? t.group : item ? t.items[itemKind] : landing ? t.landing : t[f.building]
-  const sourceIds = item ? item.sources : [...new Set(Object.values(profile.sources).flat())]
+  const sourceIds = item ? item.sources : [...new Set([...Object.values(profile.sources).flat(), ...(fixed?.sources ?? [])])]
   const water = isGroup ? t.water(g) : ''
   return `<div class="review-panel"><h2>${h(rt.record)}</h2><section>
     <h3 tabindex="-1">${h(title)} · ${h(profile.label[locale])}</h3>

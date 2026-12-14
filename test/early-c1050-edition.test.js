@@ -4,15 +4,18 @@ import test from 'node:test'
 import appearance from '../research/data/period-appearance.json' with { type: 'json' }
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { editionIds } from '../scripts/research-directory.mjs'
-import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
+import { allPlaces, editions, nearestObservation, placeForEra, placesForEra } from '../src/catalog.js'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
 import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
-import { earlyStory } from '../src/early-reader.js'
+import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
+import { earlyReview, earlyStory } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { terraces } from '../src/early-relief.js'
+import { earlyRoofLandmarks } from '../src/early-roof-meshes.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
-import { appearanceFor } from '../src/period-materials.js'
+import { finishLandmarkMesh } from '../src/engraving.js'
+import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 import { peopleEditionIds } from '../src/people-switch.js'
 import { alternativeReading, c1050Readings, readState, settlementEditions, stateURL } from '../src/state.js'
 
@@ -72,6 +75,12 @@ test('the c. 1050 reading switches at Torcello, says which reading the scene sho
     assert.equal(stateURL({ ...reopen, era: 'c1100' }, url).searchParams.has('cathedral'), false)
     const today = stateURL({ ...reopen, era: 'today', view: 'today', compareFrom: 'c1050', compareView: '3d' }, url)
     assert.equal(readState(today.search, eras, allPlaces).cathedral, value)
+    // The card's evidence button opens the feature the active reading draws, and the review panel selects it.
+    for (const [state, target] of [[start, 'torcello-cathedral-orseolo'], [reopen, 'c1050-torcello-cathedral-works']]) {
+      const buttons = [...story(state).matchAll(/data-review-feature="([^"]+)"/g)].map(([, id]) => id)
+      assert.deepEqual(buttons, [target], state.cathedral)
+      assert.ok(earlyReview(era, state, locale, target).includes(`value="${target}" selected`), state.cathedral)
+    }
   }
 })
 
@@ -97,16 +106,22 @@ test('the c. 1050 reading leaves out the raised cathedral and draws its plan in 
 
 test('the ducal centre stands as at c. 1000, the Torcello cathedral raised, and no detailed site carries a D', () => {
   assert.deepEqual(earlyDucalLandmarks('c1050'), [])
-  const ducal = ids => [...ids].filter(id => sites.get(id)?.properties.site === 'ducal-centre').toSorted()
-  const c1000 = new Set(earlySiteFeatures('c1000').features.map(({ properties }) => properties.id))
-  assert.deepEqual(ducal(sites.keys()), ducal(c1000))
-  for (const id of ducal(sites.keys())) {
+  // Each edition's own ducal features, so a c. 1000 feature missing at c. 1050 fails.
+  const ducal = features => features.filter(({ properties }) => properties.site === 'ducal-centre').map(({ properties }) => properties.id).toSorted()
+  const ducal1050 = ducal([...sites.values()])
+  assert.deepEqual(ducal1050, ducal(earlySiteFeatures('c1000').features))
+  for (const id of ducal1050) {
     const { kind, height, grades } = earlySiteRecord(id, 'c1050').properties
     assert.deepEqual([kind, height, grades.height, grades.roof], ['surface', 0, 'N', 'N'], id)
   }
   assert.ok(sites.has('ducal-first-dorigo') && sites.has('ducal-first-dorigo-atrium') && !sites.has('ducal-basilica'))
   const torcello = earlySiteRecord('torcello-cathedral-orseolo', 'c1050').properties
   assert.ok(Object.values(torcello.grades).every(grade => grade === 'C'))
+  // The ground the cathedral stands on is dated and cited from the same works; ground has no height of its own.
+  const ground = earlyLandscape('c1050').features.find(({ properties }) => properties.zone === 'torcello-cathedral-ground').properties
+  assert.deepEqual(ground.grades, { ...torcello.grades, height: 'N', roof: 'N' })
+  for (const id of ['torcelloRenewal1008', 'lorenzoniTorcello', 'torcello-occupation']) assert.ok(earlyLandscapeSources[id] && ground.sourceIds.includes(id), id)
+  for (const locale of ['en', 'it']) assert.match(ground.note[locale], /1008/)
   assert.ok(!sites.has('torcello-cathedral-first'))
   for (const { properties } of sites.values()) {
     if (!detailed.includes(properties.site)) continue
@@ -122,6 +137,62 @@ test('the ducal centre stands as at c. 1000, the Torcello cathedral raised, and 
     const record = earlySiteRecord(id, 'c1050')
     assert.equal(record.properties.kind, 'locator', id)
     for (const locale of ['en', 'it']) assert.match(record.properties.note[locale], /pp\. 317–319/, id)
+  }
+})
+
+test('the raised Torcello cathedral renders in masonry under reused Roman flanged tiles, each graded C', () => {
+  const id = 'torcello-cathedral-orseolo'
+  const { wall, roof, colour } = appearanceFor('c1050', id)
+  assert.deepEqual([wall.value, roof.value, colour.value], ['masonry', 'roman-flanged-roof-tile', '#9b7966'])
+  for (const field of [wall, roof, colour]) {
+    assert.equal(field.grade, 'C')
+    assert.match(field.note.en, /1050/)
+    assert.match(field.note.it, /1050/)
+  }
+  const landmark = earlyRoofLandmarks('c1050', earlySiteFeatures('c1050').features).find(roof => roof.id === id)
+  const colours = Object.fromEntries(landmark.build(false).children.map(mesh => {
+    finishLandmarkMesh(mesh, 'c1050', id)
+    return [mesh.material.name, '#' + mesh.material.color.getHexString()]
+  }))
+  assert.deepEqual(colours, { 'landmark-wall': '#9b7966', 'landmark-roof': periodMaterials['roman-flanged-roof-tile'].baseColor })
+})
+
+test('the hall’s survival after 976 is inferred, and the Torcello notes give the campanile’s and Santa Fosca’s real dating', () => {
+  const hall = earlySiteRecord('ducal-castrum-hall', 'c1050').properties
+  assert.equal(hall.grades.date, 'C')
+  assert.match(hall.note.en, /survived the fire of 976[\s\S]*inferred/)
+  assert.match(hall.note.it, /sopravvissuta all’incendio del 976[\s\S]*dedotto/)
+  const torcello = placeForEra(editions('en').find(({ id }) => id === 'c1050'), 'early-torcello', 'en').observations[0]
+  for (const [note, century] of [[earlySiteRecord('torcello-cathedral-orseolo', 'c1050').properties.note.en, /11th century/],
+    [earlySiteRecord('torcello-cathedral-orseolo', 'c1050').properties.note.it, /XI secolo/], [torcello.text.en, /11th century/], [torcello.text.it, /XI secolo/]]) {
+    assert.doesNotMatch(note, /before 1100|prima del 1100/)
+    assert.match(note, century)
+    assert.match(note, /1011/)
+  }
+})
+
+test('c. 1050 adds locators at Burano, Mazzorbo and Poveglia and dated entries at Malamocco, Fusina and Sant’Ilario', () => {
+  for (const locale of ['en', 'it']) {
+    const at = id => placesForEra(editions(locale).find(era => era.id === id), locale)
+    const card = (id, placeId) => at(id).find(place => place.id === placeId)
+    for (const id of ['early-burano', 'early-mazzorbo', 'early-poveglia']) {
+      assert.equal(card('c1050', id).type, 'locator', id)
+      assert.match(card('c1050', id).observations[0].text[locale], locale === 'en' ? /is a locator/ : /è un localizzatore/, id)
+      for (const other of ['c1000', 'c1100']) assert.equal(card(other, id), undefined, `${other} ${id}`)
+    }
+    const urls = observation => [observation.url, ...(observation.citations ?? []).map(({ url }) => url)]
+    const malamocco = card('c1050', 'early-malamocco').observations[0]
+    assert.match(malamocco.text[locale], locale === 'en' ? /still inhabited[\s\S]*No excavation, core or survey locates[\s\S]*April 1110/ : /ancora abitata[\s\S]*Nessuno scavo, carotaggio o indagine localizza[\s\S]*aprile 1110/)
+    assert.ok(urls(malamocco).some(url => url.includes('bub_gb_jVY1AK4B_sgC')), 'the decree of 1110')
+    const fusina = card('c1050', 'early-fusina').observations[0]
+    assert.match(fusina.text[locale], locale === 'en' ? /south of Fusina/ : /a sud di Fusina/)
+    assert.doesNotMatch(fusina.text[locale], /here only after|qui la laguna solo/)
+    const ilario = card('c1050', 'early-sant-ilario').observations[0]
+    assert.match(ilario.text[locale], /819[\s\S]*Una[\s\S]*1143/)
+    assert.equal(ilario.url, 'https://saame.it/fonte/documenti-veneziani-venezia-2/')
+    for (const observation of [fusina, ilario]) {
+      for (const study of ['geomorphologie.9815', 'mira-libro-cianografica']) assert.ok(urls(observation).some(url => url.includes(study)), study)
+    }
   }
 })
 

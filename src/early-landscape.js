@@ -340,10 +340,21 @@ const terrain1050Notes = {
     en: 'The small square in front of the first San Marco, round the campanile base. Lorenzoni has it close “all’incirca subito ad occidente del campanile” until Ziani enlarged it, and di Lenardo et al. (§3.1) have the Rio Batario cross it about 60 m from the basilica, so the model draws about 0.38 ha from the church front to the bank of the rio, round the tower’s base of 912, 12 m square (Procuratoria) (position and footprint C). It lies level with the ducal ground, at 0.9 m in the model: the church repaired after 976 and the tower’s foundations of 912 stand on that ground, and the square between them is taken at their level (height C). It is trodden earth: no source dates paving in the square before Ziani’s works of 1172–1178 (appearance C). Its exact banks and level are unknown.',
     it: 'La piccola piazza davanti al primo San Marco, attorno al basamento del campanile. Per Lorenzoni essa “si chiudeva all’incirca subito ad occidente del campanile” fino all’ampliamento di Ziani, e per di Lenardo et al. (§3.1) il rio Batario la attraversava a circa 60 m dalla basilica, perciò il modello disegna circa 0,38 ha dalla fronte della chiesa alla riva del rio, attorno al basamento della torre del 912, di 12 m di lato (Procuratoria) (posizione e impronta C). Sta alla quota del terreno ducale, 0,9 m nel modello: la chiesa restaurata dopo il 976 e le fondazioni della torre del 912 poggiano su quel terreno, e la piazza fra di esse è presa alla loro quota (altezza C). È terra battuta: nessuna fonte data una pavimentazione della piazza prima dei lavori di Ziani del 1172–1178 (aspetto C). Rive e quota esatte restano ignote.',
   },
+  'torcello-cathedral-ground': {
+    en: 'The ground of the cathedral around 1050. Bishop Orso Orseolo began renewing the church of Santa Maria in 1008 (John the Deacon), and Lorenzoni reads the standing cathedral as that work, raised under Bishop Vitale, who held the see until about 1050, so the ground under it was in use then (date C). Two fifth-century walls lie beneath the cathedral portico (Housley, Ammerman and McClennen) and late Roman finds beside it (Calaon et al.), so the place is long-built ground, drawn dry at every water level (position and appearance C). The outline is drawn round the standing cathedral, which lies wholly inside it, with up to about 40 m of ground round it; the limits of the precinct around 1050 are unrecorded (footprint C). Ground carries no height of its own (N); its level in the model is schematic.',
+    it: 'Il suolo della cattedrale intorno al 1050. Il vescovo Orso Orseolo iniziò nel 1008 a rinnovare la chiesa di Santa Maria (Giovanni Diacono), e Lorenzoni legge la cattedrale conservata come quell’opera, sopraelevata sotto il vescovo Vitale, che resse la sede fino a circa il 1050, perciò il suolo sotto di essa era allora in uso (data C). Due muri del V secolo si trovano sotto il portico della cattedrale (Housley, Ammerman e McClennen) e reperti tardoromani accanto a essa (Calaon et al.), perciò il luogo è un suolo edificato da lungo tempo, disegnato asciutto a ogni livello dell’acqua (posizione e aspetto C). Il perimetro è tracciato attorno alla cattedrale conservata, che vi sta interamente dentro, con fino a circa 40 m di suolo attorno; i limiti del recinto intorno al 1050 non sono documentati (impronta C). Il suolo non ha un’altezza propria (N); la sua quota nel modello è schematica.',
+  },
 }
-// c. 1050 grades and cites the square round the campanile base from the records its note gives, as c. 1160 does.
-const terrain1050Grades = { 'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' } }
-const terrain1050Sources = { 'san-marco-campanile-ground': ['san-marco-phases'] }
+// c. 1050 grades and cites the square round the campanile base from the records its note gives, as c. 1160 does, and
+// the ground of the Torcello cathedral, which stands raised at c. 1050, from the records of the church on it.
+const terrain1050Grades = {
+  'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' },
+  'torcello-cathedral-ground': { position: 'C', footprint: 'C', height: 'N', appearance: 'C', date: 'C' },
+}
+const terrain1050Sources = {
+  'san-marco-campanile-ground': ['san-marco-phases'],
+  'torcello-cathedral-ground': ['torcello-occupation', 'torcelloRenewal1008', 'lorenzoniTorcello'],
+}
 // What c. 1100 changes in the c. 1000 ground (archipelago_c1000.py). Its other cells keep their c. 1000 notes.
 const terrain1100Notes = {
   'rivoalto-made-ground': {
@@ -554,7 +565,9 @@ export function earlyLandscape(eraId, water = 'working') {
       const channelLabel = rivoalto && rivoaltoEarlyChannelLabels[properties.zone]
       const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
-      const northScenario = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160'].includes(eraId) && northScenarioZones.has(properties.zone)
+      // At c. 1050 the cathedral ground has its own dated note and grades.
+      const northScenario = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160'].includes(eraId) && northScenarioZones.has(properties.zone) &&
+        !(eraId === 'c1050' && terrain1050Notes[properties.zone])
       const reviewed = reviewedId(eraId, properties.id)
       const own1000 = eraId === 'c1000' ? terrain1000Notes[properties.zone]
         : eraId === 'c1050' ? terrain1050Notes[properties.zone] ?? terrain1000Notes[properties.zone]

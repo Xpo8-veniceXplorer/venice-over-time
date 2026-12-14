@@ -153,6 +153,12 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
     note: join(entry.text, households?.basis ?? entry.hutBasis, huts),
     grades: { ...grades, material: P.walls.grade.material, colour: P.walls.grade.colour },
     reasoning,
+    // A house a deed records keeps the grades and reasoning the deed gives it; its modelled form keeps the nucleus's.
+    ...(entry.fixedBuildings && { fixed: Object.fromEntries(entry.fixedBuildings.map(building => [building.id, {
+      grades: { ...grades, material: P.walls.grade.material, colour: P.walls.grade.colour, ...building.grades },
+      reasoning: building.reasoning,
+      sources: known(building.sourceIds),
+    }])) }),
     landingGrades: { ...grades, footprint: P.landing.grade.size, height: P.landing.grade.size, roof: 'N', appearance: P.walls.grade.material },
     landingReasoning: { ...reasoning, footprint: P.landing.reason, height: P.landing.reason, appearance: P.walls.reason },
     sources: {
@@ -501,11 +507,22 @@ export function buildEditions() {
         },
       })
     }
+    // A house a deed records is the first of its nucleus's two-level houses with the deed's walls.
+    const fixed = new Map()
+    for (const { nucleus, entry } of ordered) {
+      for (const record of entry.fixedBuildings ?? []) {
+        const houses = placement.buildings.filter(building => building.nucleus === nucleus.id && building.type === 'elite' &&
+          building.wall === record.walls && !fixed.has(building.id)).slice(0, record.count)
+        if (houses.length < record.count) throw new Error(`${nucleus.id}: no two-level house of ${record.walls} for ${record.id}`)
+        for (const house of houses) fixed.set(house.id, record.id)
+      }
+    }
     for (const building of placement.buildings) {
       features.push({
         type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring(building.quad)] },
         properties: {
           id: building.id, kind: 'roof-unit', block_id: group(building.nucleus), setting: building.nucleus, building: building.type,
+          ...(fixed.has(building.id) && { fixed: fixed.get(building.id) }),
           ...(building.household !== null && { household: building.household + 1 }),
           wall: building.wall, roof: building.roof, pitch: building.pitch, overhang: P.roof.overhangM, storeys: building.storeys, height: building.eaves,
           ridge: bearing(building.rect.u), width: Math.round(building.rect.halfWidth * 20) / 10,
