@@ -76,7 +76,9 @@ Ruggini interprets the Polish excavations' repeated alluvial layers as a fifth�
 
 **Next / Prossima verifica.** Compare the sediment and pottery contexts in the Polish section with measured quay and warehouse sections, including separate dates for the Period VI surface and Period V foundation fill. / Confrontare sedimenti e ceramiche della sezione polacca con sezioni quotate di banchina e magazzino, con date distinte per piano del Periodo VI e riempimento di fondazione del Periodo V.
 
-### `early-torcello-639-inscription` · Open
+### `early-torcello-639-inscription` · Settled
+
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-founding.md](../registers/answers-2026-12-14-founding.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
 
 The diplomatic transcription marks supplied letters in the building formula and provincial title. “In hunc locum suum” supplies no toponym. The stone's 1895 findspot in a wall by the sanctuary is its reuse context. Gelichi's p. 13 n. 55 distinguishes Lazzarini and Pertusi's attribution from his own doubts. The excavation chronology of the separate baptistery provides a late seventh to early eighth-century comparison, while the new Altinum church and the Cessi suggestion of Cittanova provide distinct alternative provenances. The public record of Pertusi's argument was not recovered in full. [Diplomatic transcription](https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello) · [Gelichi, p. 13](https://iris.unive.it/bitstream/10278/25964/1/venezia%20reti%20medievali%20gelichi_10_2.pdf) · [Baptistery and first church](early-700-840.md#torcello-cathedral-454982-n-124193-e-50-m)
 

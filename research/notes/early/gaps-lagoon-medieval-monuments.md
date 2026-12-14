@@ -116,6 +116,8 @@ Checked 11 December 2026 against [the medieval editions](early-1200-1346.md), [t
 
 ## early-fondaco-tedeschi-plan
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-medieval.md](../registers/answers-2026-12-14-medieval.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open.** Simonsfeld nos. 628 and 636–638 supply records after the 1505 fire. The 28 July 1505 estimate paid for adjoining structures, and the 1506 exchange under no. 638 identifies a 220-square-foot shop, half a warehouse and provision for a new calle adjoining the old property. These changes rule out assuming a direct correspondence of the later footprint to the thirteenth-century fondaco. Agazzi’s chapter pp. 6–11 places the mercantile site on the San Bartolomeo side and identifies the rivo Curtis and other local waterways. The property clauses give contacts for an extents check. [Simonsfeld, p. 345, doc. 628](https://archive.org/details/derfondacodeited01simouoft/page/n372/mode/1up) · [Simonsfeld, pp. 349–350](https://archive.org/details/derfondacodeited01simouoft/page/n376/mode/1up) · [Agazzi, medieval Rialto](https://edizionicafoscari.unive.it/en/edizioni4/libri/978-88-6969-670-1/the-medieval-rialto-the-transformation-of-an-area/)
 
 - **EN.** Post-fire acquisitions show the boundary changed. Locate pre-fire lease or building clauses naming the Grand Canal, side calle and adjoining owners, and reconcile with the 1505–1506 acquisitions.

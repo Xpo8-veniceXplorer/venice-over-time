@@ -4,7 +4,7 @@ Checked 11 December 2026.
 
 ## The terminal San Tomà cut
 
-`city-west-san-polo-rio-terra-san-toma` · Open
+`city-west-san-polo-rio-terra-san-toma` · Settled 14 December 2026 / Risolto il 14 dicembre 2026 · [answers-2026-12-14-santa-croce-san-polo.md](answers-2026-12-14-santa-croce-san-polo.md)
 
 Conoscere Venezia derives the original course from Coronelli (1697) and Ughi, names the alternate Rio de Ca’ Badoer and cites Tassini for the parish name in note 2. Its account gives 1801 for the conversion of the last reach. Ughi depicts both banks west of the Frari junction, where the 1846 BPL plan shows a street. The two maps bracket the infill visible on that alignment. The 1801 date and the exact western limit still require a works record.
 

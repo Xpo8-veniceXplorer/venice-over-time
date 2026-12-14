@@ -10,6 +10,8 @@ Cinque verifiche sul privilegio e il campanile di Torcello, le carte di Ammiana,
 
 ### `northern-lagoon-reg-1064-privilege`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-early-lagoon.md](answers-2026-12-14-early-lagoon.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open · Aperta**
 
 Rando’s discussion and notes give seven pievi by name in a privilege of 1064, with the list repeated in 1106 and 1187. Her 1064 references are Kehr, Italia pontificia VII/2, p. 90 no. 9 and Papsturkunden in Italien V, pp. 524–526 no. 1. Both 1961 reprint copies of Italia pontificia VII examined in the Internet Archive metadata are marked access restricted. Neither yielded p. 90 in public access. The MGH interface did not yield an open edition under that title. The 999 charter excerpt quoted by Monticolo, p. 171 n. 3, independently attests Murano’s pieve decades earlier. It gives no equivalent early date for both Burano pievi or for Mazzorbo, and does not identify the holder of the 1064 witness.

@@ -42,6 +42,8 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-arsenale-isolotto-report`
 
+**Settled 14 December 2026 / Risolto il 14 dicembre 2026:** [answers-2026-12-14-castello-cannaregio.md](answers-2026-12-14-castello-cannaregio.md). The text below is the earlier record. / Il testo seguente è la registrazione precedente.
+
 **Open, partial evidence.** The Internet Archive full-title catalogue search for La Società Veneta per Imprese e Costruzioni Pubbliche returned no item. Menichelli, pp. 146–147 and 150–151, records first demolition in 1875, ongoing work at the end of 1878 and the completed state in fig. 16 in 1881. On p. 144 n. 34 he cites p. 61 of the 1881 publication. The original pp. 56–78 remain uninspected.
 
 **Aperto, riscontro parziale.** La ricerca del titolo nell’Internet Archive non ha restituito il volume. Menichelli, pp. 146–147 e 150–151, documenta primi abbattimenti nel 1875, prosecuzione nel 1878 e compimento nella fig. 16 del 1881. Cita il p. 61 della pubblicazione del 1881; le pp. 56–78 restano da leggere.

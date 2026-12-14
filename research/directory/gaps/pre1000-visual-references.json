@@ -148,7 +148,7 @@
     "areaEditions": [
       "northern-lagoon/c840"
     ],
-    "status": "contested",
+    "status": "archive",
     "text": {
       "en": "The treatise was prepared in 1521–1522. Dating the physical drawing and testing the claim of a medieval exemplar require evidence specific to each. The reported fifteenth-century caption still needs verification.",
       "it": "Il trattato fu redatto nel 1521–1522. Per datare materialmente il disegno e verificare l’ipotesi di un modello medievale servono riscontri distinti. Resta da verificare la didascalia che indicherebbe il XV secolo."
@@ -162,18 +162,20 @@
       "research/notes/early/gaps-archaeology-water-and-images.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The treatise was prepared in 1521–1522. Dating the physical drawing and testing the claim of a medieval exemplar require evidence specific to each. The reported fifteenth-century caption still needs verification.",
-        "it": "Il trattato fu redatto nel 1521–1522. Per datare materialmente il disegno e verificare l’ipotesi di un modello medievale servono riscontri distinti. Resta da verificare la didascalia che indicherebbe il XV secolo."
+        "en": "Besta (1903, pp. 305–306) dates the treatise to 1521–1523 and describes its paper original, 160 leaves of 460 × 265 mm, with “a rough picture of ancient Venice” at c. 22. Kehr calls cl. XIV c. 77 the autograph. The leaf number matches Calaon’s cc. 22v–23r, so the drawing sits in Diplovatazio’s working manuscript of 1521–1523. Besta mentions no 15th-century caption or older model. Only an inspection of the leaf can show whether it was inserted.",
+        "it": "Besta (1903, pp. 305–306) data il trattato al 1521–1523 e ne descrive l’originale cartaceo, 160 carte di 460 × 265 mm, con “una rozza figurazione di Venezia antica” a c. 22. Kehr indica cl. XIV c. 77 come autografo. Il numero di carta coincide con le cc. 22v–23r di Calaon, quindi il disegno si trova nel manoscritto di lavoro di Diplovatazio del 1521–1523. Besta non menziona didascalie del Quattrocento né modelli più antichi. Solo l’esame della carta può dire se fu inserita."
       },
       "next": {
-        "en": "Identify the Insula issue and page and compare its wording to codicological evidence and the 1977 reproduction's caption.",
-        "it": "Identificare fascicolo e pagina di Insula e confrontarne la didascalia con il codice e la riproduzione del 1977."
+        "en": "Inspect cc. 22–23 of Marciana Lat. XIV 77 (= 2991) for the hand, the paper and whether the leaf is inserted.",
+        "it": "Esaminare le cc. 22–23 del Marciano Lat. XIV 77 (= 2991) per mano, carta ed eventuale inserimento del foglio."
       },
       "sources": [
         "https://engramma.it/eOS/index.php?id_articolo=3385",
-        "https://www.treccani.it/enciclopedia/tommaso-diplovatazio_(Dizionario-Biografico)/"
+        "https://www.treccani.it/enciclopedia/tommaso-diplovatazio_(Dizionario-Biografico)/",
+        "https://archive.org/details/NuovoArchivioVenetoNs6",
+        "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788"
       ]
     }
   }

@@ -37,7 +37,18 @@
       "research/notes/city/period-city-1600.md",
       "research/notes/city/bridges-1500.md",
       "research/notes/city/bridges-1729-1997.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Nothing new. The Exa bridge searches of this round found no list of timber-to-stone changes for 1500–1729. Arzenti’s view of 1620–1630, read at 3,840 px, is too schematic to show the material of small bridges.",
+        "it": "Nessuna novità. Le ricerche su Exa di questo giro non hanno trovato un elenco dei passaggi dal legno alla pietra per il 1500–1729. La veduta di Arzenti del 1620–1630, letta a 3.840 px, è troppo schematica per mostrare il materiale dei ponticelli."
+      },
+      "next": {
+        "en": "Read the Provveditori de Comun bridge records for 1597–1630, crossing by crossing, as the settle test asks.",
+        "it": "Leggere i documenti dei Provveditori de Comun sui ponti del 1597–1630, ponte per ponte, come chiede la prova."
+      }
+    }
   },
   {
     "id": "c1600-ca-vendramin-wing",
@@ -54,8 +65,25 @@
       "it": "Una pianta o un rilievo datati che distinguano l’ampliamento di Scamozzi del 1614 dal palazzo del 1481–1509, e una riga di evento per l’ampliamento con il suo documento primario."
     },
     "notes": [
-      "research/notes/city/period-city-1600.md"
-    ]
+      "research/notes/city/period-city-1600.md",
+      "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Scamozzi’s Idea (1615), end of Part I, book III, chapter XI, lists designs made “ultimamente” for the Grimani at Casa Calergi at San Marcuola. That is his own account calling the design recent. The 1847 guide cites the same passage for the garden wing. The regional catalogue adds that Grimani added the “ala bianca” on Scamozzi’s design after 1594, and that it was pulled down in 1658 and rebuilt within two years. In 1600 there was no wing (C). No dated plan that separates the phases was found.",
+        "it": "L’Idea di Scamozzi (1615), fine del cap. XI del libro III, parte I, elenca disegni fatti «ultimamente» per i Grimani a Casa Calergi a San Marcuola: è il suo racconto e dice recente il progetto. La guida del 1847 cita lo stesso passo per l’ala sul giardino. Il catalogo regionale aggiunge che Grimani aggiunse l’«ala bianca» su disegno di Scamozzi dopo il 1594, abbattuta nel 1658 e rifatta entro due anni. Nel 1600 l’ala non c’era (C). Nessuna pianta datata separa le fasi."
+      },
+      "next": {
+        "en": "Add event rows for the wing (after 1594, before 1615), its demolition in 1658 and its rebuilding, and leave the wing out of c. 1600. A dated plan is still needed for the footprint.",
+        "it": "Aggiungere eventi per l’ala (dopo il 1594 e prima del 1615), la demolizione del 1658 e la ricostruzione, e togliere l’ala dal 1600. Per la sagoma serve ancora una pianta datata."
+      },
+      "sources": [
+        "https://archive.org/details/dellideadellaarc00scam",
+        "https://archive.org/details/veneziaelesuelag22corr",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0000949%22%29&verbo=queryplain&view=%40completa"
+      ]
+    }
   },
   {
     "id": "c1600-san-stae-event",
@@ -72,8 +100,27 @@
       "it": "Una riga di evento per la ricostruzione di San Stae con un documento primario per il 1678 e il 1709."
     },
     "notes": [
-      "research/notes/city/period-city-1600.md"
-    ]
+      "research/notes/city/period-city-1600.md",
+      "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Oechslin (1974, p. 227) dates Grassi’s new hall to 1678 and Rossi’s façade commission to 1710, after the Doge’s will of 1709. Bassi (DBI) gives the Doge’s death as 6 May 1709 and Coronelli’s prints as 1710. Lenzo (DBI) gives the façade as 1709–13, and Chorus says it was finished in 1710. A 2023–24 thesis read the works account books at San Giacomo dall’Orio, but it is not open. The dates are ready for an event row; the completion year is contested.",
+        "it": "Oechslin (1974, p. 227) data l’aula di Grassi al 1678 e l’incarico della facciata a Rossi al 1710, dopo il testamento del doge del 1709. Bassi (DBI) dà la morte del doge al 6 maggio 1709 e le stampe di Coronelli al 1710. Lenzo (DBI) data la facciata 1709–13, Chorus la dice compiuta nel 1710. Una tesi del 2023–24 ha letto i libri cassa a San Giacomo dall’Orio, ma non è aperta. Le date bastano per un evento; l’anno di fine è controverso."
+      },
+      "next": {
+        "en": "Add the event row with 1678 and 1709–1710/1713 at grade C. Read the San Giacomo dall’Orio account books, or Cantarini’s thesis, for the primary dates.",
+        "it": "Aggiungere l’evento con 1678 e 1709–1710/1713 al grado C. Leggere i libri cassa di San Giacomo dall’Orio, o la tesi di Cantarini, per le date primarie."
+      },
+      "sources": [
+        "https://doi.org/10.5169/seals-393165",
+        "https://www.treccani.it/enciclopedia/lorenzo-boschetti_(Dizionario-Biografico)/",
+        "https://www.treccani.it/enciclopedia/domenico-rossi_(Dizionario-Biografico)/",
+        "https://chorusvenezia.org/visita/facciata-4/",
+        "https://unitesi.unive.it/handle/20.500.14247/18021"
+      ]
+    }
   },
   {
     "id": "c1600-colour",
@@ -93,7 +140,21 @@
     "notes": [
       "research/notes/city/period-city-1600.md",
       "research/notes/city/period-appearance.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "No samples entered. Arzenti’s view (Commons, public domain, 3,840 px) was tested with box means at the Library, the Zecca, the Doge’s Palace and two Grand Canal houses. At that size each box mixes windows, shadow and wall, so the means are not lit-plaster values. Sampling needs the 9,625-pixel original.",
+        "it": "Nessun campione registrato. La veduta di Arzenti (Commons, pubblico dominio, 3.840 px) è stata provata con medie di riquadri su Libreria, Zecca, Palazzo Ducale e due case sul Canal Grande. A quella risoluzione ogni riquadro mescola finestre, ombra e muro, quindi le medie non sono valori di intonaco in luce. Serve l’originale da 9.625 pixel."
+      },
+      "next": {
+        "en": "Measure small lit-wall boxes between windows on the 9,625-pixel file and enter them in research/data/period-palette-samples.json at grade C for 1600.",
+        "it": "Misurare piccoli riquadri di muro in luce tra le finestre sul file da 9.625 pixel e registrarli in research/data/period-palette-samples.json al grado C per il 1600."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:(Venice)_Veduta_di_Venezia_-_Gian_Battista_Arzenti_-_Museo_Correr.jpg"
+      ]
+    }
   },
   {
     "id": "c1600-site-edges",
@@ -113,7 +174,18 @@
     },
     "notes": [
       "research/notes/city/period-city-1600.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Not a source question. The gap and overlap come from how the bake cuts the 1808 parcels for two editions, so no outside search applies. No dated plan of these sites in about 1600 was found in this round.",
+        "it": "Non è una questione di fonti. Lo scarto e la sovrapposizione nascono da come la cottura taglia le particelle del 1808 per due edizioni, quindi non serve una ricerca esterna. In questo giro non si è trovata una pianta datata di questi siti verso il 1600."
+      },
+      "next": {
+        "en": "Export a c. 1600 block layer that cuts the 1808 parcels once for the edition.",
+        "it": "Esportare uno strato di isolati del 1600 che tagli una sola volta le particelle del 1808 per l’edizione."
+      }
+    }
   },
   {
     "id": "c1600-scolari-impression-state",
@@ -132,8 +204,23 @@
       "it": "Un esemplare di uno stato antico della lastra, o della pianta di Salvioni o di Franco del 1597, confrontato negli stessi siti."
     },
     "notes": [
-      "research/notes/city/period-city-1600.md"
-    ]
+      "research/notes/city/period-city-1600.md",
+      "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "A first state of Scolari’s smaller Venetia, without the address and after Salvioni’s plan of 1597, is online as a dealer’s image (Schulz 1970 p. 61 nos. 60–63). At 2,048 px the Dogana point shows its tower and no Salute. San Giorgio’s front and the Procuratie Nuove cannot be read at this size. One of the three sites is confirmed for an early state.",
+        "it": "Una prima tiratura della pianta minore di Scolari, senza indirizzo e tratta da Salvioni (1597), è in rete come immagine di un mercante (Schulz 1970 p. 61 nn. 60–63). A 2.048 px la punta della Dogana mostra la torre e nessuna Salute. La facciata di San Giorgio e le Procuratie Nuove non si leggono a questa risoluzione. Uno dei tre siti è confermato per una tiratura antica."
+      },
+      "next": {
+        "en": "Find a full-resolution impression of this early state, or of Salvioni’s plan, in a public collection. Read San Giorgio’s front and the south side of the Piazza.",
+        "it": "Cercare in una collezione pubblica una tiratura ad alta risoluzione di questo stato, o della pianta di Salvioni, e leggere la facciata di San Giorgio e il lato sud della Piazza."
+      },
+      "sources": [
+        "https://www.swaen.com/listing/venetia/23189"
+      ]
+    }
   },
   {
     "id": "c1600-boats-ships",
@@ -171,8 +258,23 @@
     },
     "notes": [
       "research/notes/city/period-city-1600.md",
-      "research/notes/city/boats-method.md"
-    ]
+      "research/notes/city/boats-method.md",
+      "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Arzenti’s view (1620–1630) was read on the 3,840-px Commons file. It shows red galleys with oars off the Molo and the Riva, a dark galley hull, a large round ship mid-basin and an oversized Bucintoro east of San Giorgio. Three or four sailing ships lie in the Giudecca canal, and three-masted ships ride toward the Lido. Ships are moored in the Arsenale basin. B for 1620–1630, C for c. 1600. The vessels are not yet placed.",
+        "it": "La veduta di Arzenti (1620–1630) è stata letta sul file Commons da 3.840 px: galee rosse con remi davanti al Molo e alla Riva, uno scafo scuro di galea, una nave tonda nel bacino e un Bucintoro fuori scala a est di San Giorgio. Tre o quattro velieri stanno nel canale della Giudecca e navi a tre alberi verso il Lido. Navi ormeggiate nella darsena dell’Arsenale. B per il 1620–1630, C per il 1600. Le imbarcazioni non sono ancora collocate."
+      },
+      "next": {
+        "en": "Add the galley and round-ship types of about 1600 with their grades, and place them where Arzenti shows them.",
+        "it": "Aggiungere i tipi di galea e di nave tonda del 1600 circa con i loro gradi e collocarli dove li mostra Arzenti."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:(Venice)_Veduta_di_Venezia_-_Gian_Battista_Arzenti_-_Museo_Correr.jpg"
+      ]
+    }
   },
   {
     "id": "c1600-torcello-baptistery-water",
@@ -191,8 +293,23 @@
     "notes": [
       "research/notes/city/period-city-1600.md",
       "research/notes/early/north.md",
-      "research/notes/registers/islands-burano-torcello.md"
-    ]
+      "research/notes/registers/islands-burano-torcello.md",
+      "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Fozzati (ed.), Torcello scavata (2014), p. 29: an octagonal baptistery built in 1839 stood on the site. After excavations in 1892, the ministry authorised its demolition in January 1893, and the medieval remains were protected from December 1893. Cattaneo’s replacement was never built. P. 35: in the early 1990s brackish tidal water had damaged the baptistery foundations, and consolidation began in 1993. The remains lie open from 1893. No source gives standing water before the 1990s.",
+        "it": "Fozzati (a cura di), Torcello scavata (2014), p. 29: sul sito sorgeva un battistero ottagonale del 1839. Dopo gli scavi del 1892 il ministero ne autorizzò la demolizione nel gennaio 1893, e i resti medievali furono protetti dal dicembre 1893. Il battistero di Cattaneo non fu mai costruito. P. 35: nei primi anni Novanta l’acqua salmastra di marea aveva danneggiato le fondazioni, e il consolidamento iniziò nel 1993. I resti sono a vista dal 1893. Nessuna fonte dà acqua stagnante prima degli anni Novanta."
+      },
+      "next": {
+        "en": "Draw the 1839 octagonal baptistery in 1846, c. 1863 and c. 1886, and an open excavation from 1913. Read De Min (2000; 2006) for when water first stood in it.",
+        "it": "Disegnare il battistero ottagonale del 1839 nel 1846, 1863 e 1886 e lo scavo aperto dal 1913. Leggere De Min (2000; 2006) per sapere quando vi stette l’acqua."
+      },
+      "sources": [
+        "https://repository.regione.veneto.it/public/0cda777720153164734b21c6347cccca.php?dl=true&lang=it"
+      ]
+    }
   },
   {
     "id": "c1600-battery-islands",
@@ -213,7 +330,21 @@
       "research/notes/city/period-city-1600.md",
       "research/notes/registers/islands-minor.md",
       "research/notes/city/minor-islands-build.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Nothing new. The von Zach Kriegskarte of 1798–1805 is the right source for the batteries of the first Austrian rule. Only five of its sheets are online, on a local history site (XI-14 to XII-15, inland of Mestre), and none covers the lagoon. Exa searches found no other dated plan of these batteries.",
+        "it": "Nessuna novità. La Kriegskarte di von Zach del 1798–1805 è la fonte adatta per le batterie del primo dominio austriaco. Solo cinque fogli sono in rete, su un sito di storia locale (da XI-14 a XII-15, nell’entroterra di Mestre), e nessuno copre la laguna. Le ricerche su Exa non hanno trovato altre piante datate di queste batterie."
+      },
+      "next": {
+        "en": "Read sheets XIII-15 and XIII-16 of the Kriegskarte in the 2005 Benetton edition, then the Genio civile plans in b. 908–909.",
+        "it": "Leggere i fogli XIII-15 e XIII-16 della Kriegskarte nell’edizione Benetton del 2005, poi le piante del Genio civile in b. 908–909."
+      },
+      "sources": [
+        "https://fbsr.it/pubblicazione/kriegskarte-1798-1805/"
+      ]
+    }
   },
   {
     "id": "c1600-arsenale-slips",
@@ -231,8 +362,24 @@
       "it": "Tracciare i tezoni di San Cristoforo, della Novissima Granda, di Loreto e della Novissimetta sulla pianta di Maffioletti del 1798 o su un rilievo datato, dare all’evento le loro sagome e trovare un documento datato dei tetti della Novissimetta prima del 1680."
     },
     "notes": [
-      "research/notes/city/period-city-1600.md"
-    ]
+      "research/notes/city/period-city-1600.md",
+      "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Maffioletti’s 1798 plan is on Commons at 13,976 × 9,882 px, in the public domain, so the slips can be traced. Veneziamuseo says the ship sheds’ roofs were raised from 1680, starting with the Novissima Granda. The campaign ended in 1745 with the four Novissimetta sheds, nos. 4–7. If so, the Novissimetta roofs of c. 1729 were still at their 1545 height (C). The page cites no record.",
+        "it": "La pianta di Maffioletti del 1798 è su Commons a 13.976 × 9.882 px, in pubblico dominio, quindi i tezoni si possono ricalcare. Veneziamuseo dice che i tetti dei tezoni da nave furono rialzati dal 1680, iniziando dalla Novissima Granda. La campagna finì nel 1745 con i quattro tezoni della Novissimetta, nn. 4–7. In tal caso nel 1729 i tetti della Novissimetta avevano ancora l’altezza del 1545 (C). La pagina non cita documenti."
+      },
+      "next": {
+        "en": "Trace the four groups of slips on Maffioletti and give them the event. Find the 1745 raising in the Patroni all’Arsenal records.",
+        "it": "Ricalcare i quattro gruppi di tezoni su Maffioletti e assegnare loro l’evento. Cercare il rialzo del 1745 nei documenti dei Patroni all’Arsenal."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:(Venice)_Mappe_dell%27Arsenale_di_Venezia,di_Gian_Maria_Maffioletti_1798.jpg",
+        "https://www.veneziamuseo.it/ARSENAL/schede_arsenal/novissimetta.htm"
+      ]
+    }
   },
   {
     "id": "c1600-zecca-event",
@@ -252,7 +399,18 @@
     },
     "notes": [
       "research/notes/city/period-city-1600.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Not a source question. The fix is to give zecca-rebuilt the Zecca’s outline and re-bake, so no outside search applies.",
+        "it": "Non è una questione di fonti. La correzione consiste nel dare a zecca-rebuilt la sagoma della Zecca e rifare la cottura, quindi non serve una ricerca esterna."
+      },
+      "next": {
+        "en": "Give zecca-rebuilt the Zecca’s outline in the next San Marco re-bake.",
+        "it": "Dare a zecca-rebuilt la sagoma della Zecca nella prossima cottura di San Marco."
+      }
+    }
   },
   {
     "id": "c1600-gaggiandre-slips",
@@ -270,8 +428,24 @@
       "it": "Disegnare le tettoie come capannoni aperti sui loro pilastri, o dare all’aspetto il grado D con la ragione, in ogni edizione dal 1600 circa; ciò modifica il Castello del 1729 circa già accettato."
     },
     "notes": [
-      "research/notes/city/period-city-1600.md"
-    ]
+      "research/notes/city/period-city-1600.md",
+      "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Arzenti’s view (1620–1630) shows the Arsenale’s slip sheds with open arched fronts on the water, though the Gaggiandre cannot be picked out at 3,840 px. Maffioletti’s 1798 plan, now on Commons, can show them. Both support open-fronted sheds. The build change remains.",
+        "it": "La veduta di Arzenti (1620–1630) mostra i tezoni dell’Arsenale con fronti ad arco aperti sull’acqua, anche se a 3.840 px le Gaggiandre non si distinguono. La pianta di Maffioletti del 1798, ora su Commons, le può mostrare. Entrambe sostengono tettoie aperte. Resta la modifica da costruire."
+      },
+      "next": {
+        "en": "Draw the Gaggiandre as open sheds on piers from c. 1600, checking their outline on Maffioletti.",
+        "it": "Disegnare le Gaggiandre come tettoie aperte su pilastri dal 1600, controllandone la sagoma su Maffioletti."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:(Venice)_Veduta_di_Venezia_-_Gian_Battista_Arzenti_-_Museo_Correr.jpg",
+        "https://commons.wikimedia.org/wiki/File:(Venice)_Mappe_dell%27Arsenale_di_Venezia,di_Gian_Maria_Maffioletti_1798.jpg"
+      ]
+    }
   },
   {
     "id": "c1600-san-giorgio-harbour-towers",
@@ -289,7 +463,24 @@
       "it": "Datare le torri con la diga e farle partire dalla prima edizione successiva, il 1846, in ogni edizione; ciò modifica il San Marco del 1500 e del 1729 circa già accettato."
     },
     "notes": [
-      "research/notes/city/period-city-1600.md"
-    ]
+      "research/notes/city/period-city-1600.md",
+      "research/notes/registers/answers-2026-12-14-santa-croce-san-polo.md"
+    ],
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Turner’s watercolour of 1819 (Tate D15254) shows the two towers at the harbour mouth. The free port on San Giorgio was set up by decree on 25 April 1806, and an ICCD record of a print gives the tower to the architect Mezzani’s free-port design. The towers belong to the harbour of 1806–1819, not to 1729. Presence is B in 1819 and the start C. The re-bake remains.",
+        "it": "L’acquerello di Turner del 1819 (Tate D15254) mostra le due torrette all’imboccatura della darsena. Il porto franco di San Giorgio fu istituito con decreto del 25 aprile 1806, e una scheda ICCD di una stampa attribuisce la torretta al progetto di Mezzani per il porto franco. Le torrette appartengono alla darsena del 1806–1819, non al 1729. Presenza B nel 1819, inizio C. Resta la cottura."
+      },
+      "next": {
+        "en": "Date san-giorgio-harbour-wall 1806–1819 and start the two towers in 1846 in every edition.",
+        "it": "Datare san-giorgio-harbour-wall al 1806–1819 e far iniziare le due torrette nel 1846 in ogni edizione."
+      },
+      "sources": [
+        "https://www.tate.org.uk/art/artworks/turner-venice-san-giorgio-maggiore-early-morning-d15254",
+        "http://www.guidageneralearchivistato.beniculturali.it/document.aspx?uri=%2Frepertori%2FSP036290",
+        "https://sigecweb.beniculturali.it/sigec/item/print/ICCD10469804"
+      ]
+    }
   }
 ]

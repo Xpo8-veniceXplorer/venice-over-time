@@ -88,24 +88,24 @@ Rights are “cleared” only for public-domain scans whose status the Internet 
 | --- | --- | --- |
 | `city-east-riva-dell-impero` | Inaugurated 23 March 1937 (Donadon 2019, p. 71, n. 11, citing the *Gazzetta di Venezia* of 20 and 24 March 1937 and Giornale Luce B1068). The 1941 date has no support here. | Partly; yes once the newsreel or the press is read |
 | `city-east-fondaco-tedeschi-1500` | Fire on the night of 27–28 January 1505; rebuilding funded on 29 January (Simonsfeld doc. 628, p. 345); design decree of 19 June 1505, with the works passed to Scarpagnino on 13 October 1505 (DBI Spavento); new rooms assigned from 19 January 1508 (doc. 653, p. 359). | Partly: the rebuilding is dated; the 1500 plan is not |
-| `early-fondaco-tedeschi-plan` | Properties bordering the Fondaco were bought for 2,500 ducats (doc. 636, p. 349), and a property of Tron’s in San Bartolomeo parish bordering the Fondaco, a shop and half a warehouse, was ceded (doc. 638, p. 350). Doc. 638 also cuts a new calle, so a smaller earlier fondaco is an inference. | Partly |
+| `early-fondaco-tedeschi-plan` | Properties bordering the Fondaco were bought for 2,500 ducats (doc. 636, p. 349), and a property of Tron’s in San Bartolomeo parish bordering the Fondaco, a shop and half a warehouse, was ceded (doc. 638, p. 350). Doc. 638 also cuts a new calle, so a smaller earlier fondaco is an inference. | Partly · settled 14 December 2026, [answers-2026-12-14-medieval.md](answers-2026-12-14-medieval.md) |
 | `early-campanile-spire` | The tower was finished “usque ad capellam” by January 1151 (doc. 79). The apex burned before 28 October 1405 and was repaired, with timber and ironwork bought, by 1406 (*Leona*, pp. 148, 155). Lightning destroyed a timber spire in August 1489 (DBI Spavento). All of this falls outside 1172–1388, and none gives the profile or height. | No |
 | `city-east-campanile-before-1902` | 40 feet per face and 230 feet to the pyramid’s last cornice, from a 17th-century chronicle (doc. 77). | Partly |
 | `early-piazza-paving` | A 15th-century chronicle dates the first paving to 1262 (doc. 827, p. 211); the doge’s name is the editor’s gloss. | Partly |
 | `early-raised-domes-date` | The domes’ timber and lead shells burned in March 1419 and were rebuilt stronger. | No |
 | `city-east-zecca` | Decided December 1535, designed March 1536, works closed in 1548, third storey after 1558 (DBI Tatti). No separate start of works is given. | Partly: design 1536 and close 1548 from one source; 1536 or 1537 stays open, and 1548 contests 1545 |
 | `city-east-libreria` | Decided March 1537; the north-east corner was reached in 1539 (DBI Tatti). | Partly: start only |
-| `city-east-procuratie-vecchie` | Second source for completion in 1538, but it starts the works in 1513 (DBI Tatti). | Partly; the start year is now contested, 1513 or 1514 |
+| `city-east-procuratie-vecchie` | Second source for completion in 1538, but it starts the works in 1513 (DBI Tatti). | Partly; the start year is now contested, 1513 or 1514 · settled 14 December 2026, [answers-2026-12-14-san-marco-citywide.md](answers-2026-12-14-san-marco-citywide.md) |
 | `city-east-procuratie-nuove` | Longhena finished them after he became proto on 16 December 1640 (DBI Longhena). | Partly |
 | `city-east-clock-tower-wings` | Wings built 1500–1506 (DBI Codussi). | Partly |
 | `city-east-san-giorgio-campanile-chronology` | Fell in 1774; rebuilt by 1791 to repeat the earlier tower (DBI Buratti). | Partly |
-| `city-east-fenice-early-dates` | Works began in 1790; opened 16 May 1792 (DBI Selva). | Partly: 1790 only |
+| `city-east-fenice-early-dates` | Works began in 1790; opened 16 May 1792 (DBI Selva). | Partly: 1790 only · settled 14 December 2026, [answers-2026-12-14-san-marco-citywide.md](answers-2026-12-14-san-marco-citywide.md) |
 | `city-east-ala-napoleonica-date` | Works stalled in 1810 and still unfinished when Soli left in 1814 (DBI Soli). The question asks for the completion. | No |
 | `city-east-giardini-clearances` | Decree n. 261 of 7 December 1807 located, not read (Filipponi 2013, who cites Prefettura b. 308, while the question names b. 307, fasc. 1); Selva’s third design planned the demolition of the area (DBI Selva); the Prefettura fondo spans 1806–1814. | Partly |
 | `vpc-cartography-santi-filippo-e-giacomo` | Closed 1807 and converted, not demolished (Italian Wikipedia, citing Tassini 1885). | Partly |
 | `city-east-sant-elena-reclamation` | Still the parade ground in the 1920 TCI plan; southern Sacca built and a sports ground on the enlarged island in the 1933 ENIT plan. | Partly: two dated depictions, dated by the reproducing site |
 | `city-east-sant-elena-housing` | Blocks stood by 1933. | Partly |
-| `city-east-arsenale-isolotto-report` | The Isolotto slips, nos. 31–32, stood in 1829 (Casoni). The question asks for the 1881 volume. | No |
+| `city-east-arsenale-isolotto-report` | The Isolotto slips, nos. 31–32, stood in 1829 (Casoni). The question asks for the 1881 volume. | No · settled 14 December 2026, [answers-2026-12-14-castello-cannaregio.md](answers-2026-12-14-castello-cannaregio.md) |
 | `city-east-napoleonic-sheets-canal-banks` | The ASVe’s own digital copies are seen only in the reading room; whether another copy is online is not established. | No |
 | `early-arsenale-surveys` | Casoni’s manuscripts, coins and papers went to Cicogna (DBI Casoni), but the entry cites cod. Cicogna 3659/I, not 3629 or 3660. | No |
 | `city-east-earlier-churches` | The Celestia’s 1500 church is the one before the stalled rebuilding of 1581 and the rebuilding of 1606–1611, but no source gives its form. | No |

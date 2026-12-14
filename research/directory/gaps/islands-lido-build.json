@@ -34,7 +34,21 @@
   },
   "notes": [
    "research/notes/city/lido-dated-input.md"
-  ]
+  ],
+  "work": {
+   "checked": "2026-12-14",
+   "result": {
+    "en": "The Comune’s survey of the Lido’s architecture, record 262 (updated 2009, read in an archived copy), describes the Excelsior in two ways that do not agree. Its summary gives 4 storeys and a height of 12 m. Its room count gives a ground floor with 48 rooms, floors 1–3 with 18 apartments and 60 rooms, floors 4–6 with 120 rooms and a seventh floor of 54 staff rooms. Neither part says which range it describes or what source it uses, and neither is dated before 1913. The 1914 Sala Stucchi was built over the first-floor terrace.",
+    "it": "Il censimento comunale dell’architettura del Lido, scheda 262 (aggiornata nel 2009, letta in copia d’archivio), descrive l’Excelsior in due modi non concordi. Il riassunto dà 4 piani e 12 m di altezza. Il conteggio delle stanze dà un piano terra con 48 stanze, i piani 1–3 con 18 appartamenti e 60 stanze, i piani 4–6 con 120 stanze e un settimo piano con 54 stanze per il personale. Nessuna delle due parti dice a quale corpo si riferisce né quale fonte usa, e nessuna è datata prima del 1913. La Sala Stucchi del 1914 fu costruita sulla terrazza del primo piano."
+   },
+   "next": {
+    "en": "Find the source of the room count, probably the opening reports of July 1908 in the Gazzetta di Venezia, and a dated photograph before 1913 of the guest range and the public rooms to count storeys.",
+    "it": "Trovare la fonte del conteggio delle stanze, probabilmente le cronache dell’inaugurazione del luglio 1908 sulla Gazzetta di Venezia, e una fotografia datata anteriore al 1913 del corpo delle camere e delle sale pubbliche per contare i piani."
+   },
+   "sources": [
+    "https://web.archive.org/web/20260120160045/http://www2.comune.venezia.it/lidoliberty/descrizione/262.htm"
+   ]
+  }
  },
  {
   "id": "lido-build-1913-traced",

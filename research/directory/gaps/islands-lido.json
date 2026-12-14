@@ -36,40 +36,6 @@
     }
   },
   {
-    "id": "islands-lido-c1863-bathing",
-    "places": [
-      "early-malamocco"
-    ],
-    "status": "contested",
-    "text": {
-      "en": "Whether a bathing establishment stood on the Lido in c. 1863 is uncertain. Nicoletto has Fisola’s establishment of 1857 closed from 1859, for the war, and rebuilt from 1867. Murray’s handbook of 1863 says the Lido is much frequented in the bathing season and the bathing excellent, without naming an establishment.",
-      "it": "Non è certo che nel 1863 circa sul Lido esistesse uno stabilimento balneare. Per Nicoletto lo stabilimento di Fisola del 1857 fu chiuso dal 1859, per la guerra, e ricostruito dal 1867. La guida di Murray del 1863 dice il Lido molto frequentato nella stagione dei bagni e i bagni eccellenti, senza nominare uno stabilimento."
-    },
-    "settle": {
-      "en": "A dated record of 1859–1866, such as a newspaper, a concession or a view, that shows the establishment standing or removed.",
-      "it": "Un documento datato del 1859–1866, come un giornale, una concessione o una veduta, che mostri lo stabilimento in piedi o rimosso."
-    },
-    "notes": [
-      "research/notes/registers/islands-lido.md",
-      "research/notes/registers/gaps-cartography-lido.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "The July 1857 Gazzetta text contains a notice explicitly naming Fisola’s bathing establishment at Lido. The July–September 1863 OCR search turns up Chitarin’s establishments at the Salute, San Cassiano and San Moisè, which are city addresses. Murray 1863 p. 397 confirms seasonal bathing and steamer service, without identifying an operating beach structure. Nicoletto’s closure and 1867 rebuilding leave the possibility of a dormant 1857 structure still open.",
-        "it": "Il testo della Gazzetta del luglio 1857 contiene una notizia che nomina esplicitamente lo stabilimento di Fisola al Lido. La ricerca OCR da luglio a settembre 1863 trova gli stabilimenti di Chitarin alla Salute, a San Cassiano e a San Moisè, tutti indirizzi cittadini. Murray 1863 p. 397 attesta bagni stagionali e vaporetti senza individuare una struttura balneare in esercizio. La chiusura e ricostruzione dal 1867 riferite da Nicoletto lasciano aperta la sopravvivenza da inattivo dell’impianto del 1857."
-      },
-      "next": {
-        "en": "Find the 1859–1866 concession file, a photograph of the shore, or a dated report describing removal or occupation of the Fisola piles. Read the 1867 rebuilding notice for references to retained fabric.",
-        "it": "Reperire la concessione del 1859–1866, una fotografia della riva o un resoconto datato che descriva demolizione o occupazione dei pali di Fisola. Leggere l’avviso di ricostruzione del 1867 per eventuali parti conservate."
-      },
-      "sources": [
-        "https://archive.org/download/GUV1857-07/GUV1857-07_djvu.txt",
-        "https://archive.org/details/handbookfortrav24firgoog/page/397/mode/1up"
-      ]
-    }
-  },
-  {
     "id": "islands-lido-jetty-dates",
     "places": [
       "early-malamocco"
@@ -88,19 +54,20 @@
       "research/notes/registers/gaps-cartography-lido.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The previously cited MOSE plates show modern dashed overlays over the two jetty arms in 1878 and solid depictions of both works in 1897–1901, with the southern arm rooted at San Nicolò. D’Alpaos gives 1892 for the jetties and Baedeker 1913 p. 416 dates one unnamed mole to 1894. The starts, yearly lengths and completion dates of the individual arms remain open.",
-        "it": "Le tavole MOSE già citate mostrano tratteggi moderni sui due bracci dei moli nel 1878 e raffigurano entrambe le opere con linee continue nel 1897–1901, con il braccio meridionale innestato a San Nicolò. D’Alpaos dà il 1892 per i moli e Baedeker 1913, p. 416, data un molo senza nome al 1894. Restano aperti l’inizio, le lunghezze annue e l’ultimazione dei singoli bracci dei moli."
+        "en": "Muraca’s paper in the Coastal Engineering Proceedings (1982) dates the Lido jetties to 1882–1910, the north one 3,635 m long and the south one 3,155 m. A local history newsletter, citing Pecorari’s Lido di Venezia, oggi e nella storia, p. 40, has the north jetty begun in 1882 and the south jetty, at San Nicolò, begun in 1888 after it and finished in 1895. If that holds, the San Nicolò jetty had not been started at c. 1886. The Austrian 1:75,000 sheet corrected to 1908 draws both arms. No works record by year was found.",
+        "it": "La relazione di Muraca nei Coastal Engineering Proceedings (1982) data le dighe del Lido al 1882–1910, la nord lunga 3.635 m e la sud 3.155 m. Un notiziario di storia locale, che cita Pecorari, Lido di Venezia, oggi e nella storia, p. 40, dà la diga nord iniziata nel 1882 e la diga sud, a San Nicolò, iniziata dopo, nel 1888, e finita nel 1895. Se è così, la diga di San Nicolò non era ancora iniziata verso il 1886. Il foglio austriaco al 75.000 aggiornato al 1908 disegna entrambi i bracci. Non si è trovato un registro dei lavori anno per anno."
       },
       "next": {
-        "en": "Find Genio Civile/Magistrato alle Acque plans or works accounts between 1878 and 1901 that label north and south separately and give a surveyed length or completion status by year.",
-        "it": "Individuare piante o conti del Genio Civile/Magistrato alle Acque tra 1878 e 1901 che distinguano nord e sud e diano lunghezze rilevate o stato di ultimazione per anno."
+        "en": "Read Pecorari’s p. 40 and its source, then the Genio Civile or Ministry of Public Works reports of 1882–1895, to confirm the 1888 start of the south jetty and give each arm’s length by year.",
+        "it": "Leggere Pecorari, p. 40, e la sua fonte, poi le relazioni del Genio Civile o del Ministero dei Lavori Pubblici del 1882–1895, per confermare l’inizio della diga sud nel 1888 e dare la lunghezza di ogni braccio anno per anno."
       },
       "sources": [
-        "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg",
-        "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg",
-        "https://archive.org/details/northernitalyi00karl/page/416/mode/1up"
+        "https://icce-ojs-tamu.tdl.org/icce/index.php/icce/article/download/3682/3365/",
+        "https://www.restovenezia.it/395Mail.pdf",
+        "https://archive.org/details/rcin.org.pl.WA51_174916_PANC583-315-r1908_Venezia-Porto-di-Lido_144072",
+        "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg"
       ]
     }
   },
@@ -192,19 +159,19 @@
       "research/notes/registers/gaps-cartography-lido.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Baedeker 1913 p. 412 calls Quattro Fontane dismantled while still using it as a landmark. On pp. 412–413 the large new fort is passed between Malamocco and Alberoni, before the guide mentions the two forts of the inlet and three new forts on Pellestrina. The itinerary alone does not identify it as the Rocchetta battery. Denaix sheet 29 shows the San Nicolò enclosure by 1811; Bernardello and Merlo p. 68 n. 41 cite the 1715 fortification plan ISCAG X A 634, a different construction phase.",
-        "it": "Baedeker 1913 p. 412 chiama Quattro Fontane smantellato e lo usa ancora come caposaldo. Alle pp. 412–413 il grande forte nuovo è superato tra Malamocco e Alberoni, prima dei due forti della bocca e dei tre forti nuovi di Pellestrina. L’itinerario da solo non lo identifica con la batteria Rocchetta. Denaix foglio 29 mostra la cinta di San Nicolò entro il 1811; Bernardello e Merlo p. 68 n. 41 citano la pianta delle fortificazioni del 1715 ISCAG X A 634, di altra fase costruttiva."
+        "en": "The Austrian 1:75,000 sheets corrected to 24 October 1908 classify each work. On the Porto di Lido sheet, F. S. Niccolò is an armoured work, F. Quattro Fontane and Batt.a Casabianca masonry works with open ramparts, Batt.a S. M. Elisabetta a gun emplacement, and F. di Malamocco is named. On the Venezia–Padova sheet, the Alberoni has the star-shaped F. Alberoni, the masonry Batt.a Rocchetta and the unmaintained Ottagono; between Malamocco and the Alberoni the only work named is Batt.a S. Leonardo, whose symbol is not legible. So Quattro Fontane was still listed in 1908, and Baedeker’s large new fort is either San Leonardo or a work built after the 1908 corrections.",
+        "it": "I fogli austriaci al 75.000 aggiornati al 24 ottobre 1908 classificano ogni opera. Sul foglio Porto di Lido, F. S. Niccolò è un’opera corazzata, F. Quattro Fontane e Batt.a Casabianca opere in muratura con terrapieno aperto, Batt.a S. M. Elisabetta una postazione d’artiglieria, e F. di Malamocco è nominato. Sul foglio Venezia–Padova, agli Alberoni ci sono il F. Alberoni a stella, la Batt.a Rocchetta in muratura e l’Ottagono non mantenuto; fra Malamocco e gli Alberoni l’unica opera nominata è la Batt.a S. Leonardo, il cui segno non è leggibile. Quattro Fontane era quindi ancora in elenco nel 1908, e il grande forte nuovo di Baedeker è San Leonardo o un’opera costruita dopo gli aggiornamenti del 1908."
       },
       "next": {
-        "en": "Read dated Austrian and Italian military plans for the forts, including San Nicolò’s Napoleonic phase, and identify Baedeker’s large new fort from a route or works plan. Seek records for the 1924 Malamocco adaptation or demolition, the Alberoni golf concession and opening, and any 1936 runway demolition at San Nicolò.",
-        "it": "Leggere piante militari austriache e italiane datate, anche per la fase napoleonica di San Nicolò, e identificare il grande forte nuovo di Baedeker mediante una pianta del percorso o delle opere. Cercare gli atti sull’adattamento o la demolizione del forte di Malamocco nel 1924, sulla concessione e apertura del golf agli Alberoni e sugli eventuali abbattimenti per la pista di San Nicolò nel 1936."
+        "en": "Find a dated plan or works record of the San Leonardo battery and check it against Baedeker’s itinerary. Seek records for the 1924 Malamocco adaptation, the Alberoni golf concession and any 1936 runway demolition at San Nicolò.",
+        "it": "Trovare una pianta datata o un fascicolo dei lavori della batteria San Leonardo e confrontarla con l’itinerario di Baedeker. Cercare i documenti dell’adattamento di Malamocco del 1924, della concessione del golf agli Alberoni e di un’eventuale demolizione del 1936 a San Nicolò per la pista."
       },
       "sources": [
-        "https://archive.org/details/northernitalyi00karl/page/412/mode/1up",
-        "https://phaidra.unipd.it/detail/o:329331",
-        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf"
+        "https://archive.org/details/rcin.org.pl.WA51_174916_PANC583-315-r1908_Venezia-Porto-di-Lido_144072",
+        "https://archive.org/details/rcin.org.pl.WA51_174950_PANC583-316-r1908_Venezia-Padova-Zone-24_144071",
+        "https://archive.org/details/northernitalyi00karl/page/412/mode/1up"
       ]
     }
   },

@@ -70,15 +70,15 @@ async function withStage(files, run) {
 
 test('the CloudFront function redirects and serves each path as the staging server does', async () => {
   const handler = viewerRequest({ access: 'public', current: version })
-  const pages = ['index.html', 'it/index.html', 'research/index.html', 'it/research/index.html']
+  const pages = ['index.html', 'it/index.html', 'research/index.html', 'it/research/index.html', 'about/index.html', 'it/about/index.html']
   const files = Object.fromEntries([...pages, 'collection-manifest.json', 'assets/app.js'].map(path => [path, path]))
   const release = '/releases/' + version
   const urls = [
     '/', '/index.html', '/it', '/it/', '/it/index.html', '/research', '/research/', '/research/index.html',
-    '/it/research', '/it/research/index.html', '/collection-manifest.json',
+    '/it/research', '/it/research/index.html', '/about', '/about/', '/it/about', '/it/about/index.html', '/collection-manifest.json',
     '/?era=c1729&view=3d&cam=12.32712%2C45.43494%2C18.00%2C60.0%2C349.0', '/it/?place=san-marco&a=1&a=2',
     release, release + '/', release + '/index.html', release + '/it', release + '/it/', release + '/research',
-    release + '/it/research/index.html', release + '/?era=1500', release + '/assets/app.js',
+    release + '/it/research/index.html', release + '/about', release + '/it/about/', release + '/?era=1500', release + '/assets/app.js',
     '/assets/app.js', '/releases/abc/app.js', '/current/index.html',
   ]
   await withStage(files, async (stage, origin) => {
