@@ -1,0 +1,105 @@
+[
+  {
+    "id": "medieval-edges-carita-1109",
+    "areaEditions": [
+      "dorsoduro/c1200",
+      "dorsoduro/c1346"
+    ],
+    "places": [
+      "ponte-dell-accademia"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "medieval-edges.json, a bake input for the c. 1200 and c. 1346 block groups, gives Santa Maria della Carità a first secure date of 1109, a monastic foundation, at date B. The record of 1109 is the Badoer gift of Santa Croce in Luprio to the Cluniac abbot of Sancta Maria de Caritate, La Charité-sur-Loire, not the Venetian Carità. Corner (p. 445) dates the Venetian Carità to about 1120–1124: Marco Giuliani gave his goods and Calixtus II sent a blessed first stone (date C, secondary only). The bake input is unchanged until a re-bake takes the correction.",
+      "it": "medieval-edges.json, dato di ingresso della cottura dei gruppi di isolati del 1200 e del 1346 circa, dà a Santa Maria della Carità come prima data certa il 1109, una fondazione monastica, con data B. L’atto del 1109 è la donazione Badoer di Santa Croce in Luprio all’abate cluniacense di Sancta Maria de Caritate, La Charité-sur-Loire, non la Carità veneziana. Corner (p. 445) data la Carità veneziana al 1120–1124 circa: Marco Giuliani donò i suoi beni e Callisto II mandò una prima pietra benedetta (data C, solo fonti secondarie). Il dato di ingresso resta invariato finché una nuova cottura non accoglie la correzione."
+    },
+    "settle": {
+      "en": "A PR that changes the Carità’s firstSecureDate in medieval-edges.json to about 1120–1124 (Corner, p. 445; date C) and merges with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups, or a primary record of the foundation, such as the papal letters to Marco Giuliani and to the canons of Santa Maria in Porto in Italia Pontificia VII.",
+      "it": "Una PR che porti la firstSecureDate della Carità in medieval-edges.json al 1120–1124 circa (Corner, p. 445; data C) e che si unisca alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore, oppure un documento primario della fondazione, come le lettere papali a Marco Giuliani e ai canonici di Santa Maria in Porto in Italia Pontificia VII."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md",
+      "research/notes/early/early-1160.md"
+    ]
+  },
+  {
+    "id": "medieval-edges-san-marcuola-first-record",
+    "areaEditions": [
+      "cannaregio/c1200",
+      "cannaregio/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "medieval-edges.json, a bake input for the c. 1200 and c. 1346 block groups, gives San Marcuola a first secure date of 1341, the grazia to its vicini. The Annales Venetici breves (MGH SS 14, p. 71) have the church of Sant’Ermagora, San Marcuola (identification C), burn in the earthquake fire of 3 January 1117, so it stood before 1117 (date B), and the c. 1120 and c. 1160 editions draw it. The c. 1200 block groups leave it out as first dated after 1200. The bake input is unchanged until a re-bake takes the correction.",
+      "it": "medieval-edges.json, dato di ingresso della cottura dei gruppi di isolati del 1200 e del 1346 circa, dà a San Marcuola come prima data certa il 1341, la grazia ai suoi vicini. Gli Annales Venetici breves (MGH SS 14, p. 71) fanno bruciare la chiesa di Sant’Ermagora, San Marcuola (identificazione C), nell’incendio del terremoto del 3 gennaio 1117, perciò esisteva prima del 1117 (data B), e le edizioni del 1120 e del 1160 circa la disegnano. I gruppi di isolati del 1200 circa la omettono come datata solo dopo il 1200. Il dato di ingresso resta invariato finché una nuova cottura non accoglie la correzione."
+    },
+    "settle": {
+      "en": "A PR that sets San Marcuola’s firstSecureDate in medieval-edges.json to before 3 January 1117 from the Annales (p. 71; date B, identification C) and merges with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups.",
+      "it": "Una PR che porti la firstSecureDate di San Marcuola in medieval-edges.json a prima del 3 gennaio 1117 sulla base degli Annales (p. 71; data B, identificazione C) e che si unisca alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md",
+      "research/notes/early/early-1160.md"
+    ]
+  },
+  {
+    "id": "medieval-edges-mendicoli-first-record",
+    "areaEditions": [
+      "dorsoduro/c1200",
+      "dorsoduro/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "medieval-edges.json, a bake input for the c. 1200 and c. 1346 block groups, gives San Nicolò dei Mendicoli a first secure date of 1316, the foundation of Santa Marta in the parish. The Annales Venetici breves (MGH SS 14, p. 70) name “sancti Nicolay de Dorsoduro” among the churches burned on 5 April 1106 (identification C: no other San Nicolò stood in Dorsoduro), so it stood before 1117 (date B), and the c. 1120 and c. 1160 editions draw it. The c. 1200 block groups leave it out as first dated after 1200. The bake input is unchanged until a re-bake takes the correction.",
+      "it": "medieval-edges.json, dato di ingresso della cottura dei gruppi di isolati del 1200 e del 1346 circa, dà a San Nicolò dei Mendicoli come prima data certa il 1316, la fondazione di Santa Marta nella parrocchia. Gli Annales Venetici breves (MGH SS 14, p. 70) nominano «sancti Nicolay de Dorsoduro» tra le chiese bruciate il 5 aprile 1106 (identificazione C: nessun altro San Nicolò sorgeva a Dorsoduro), perciò esisteva prima del 1117 (data B), e le edizioni del 1120 e del 1160 circa la disegnano. I gruppi di isolati del 1200 circa la omettono come datata solo dopo il 1200. Il dato di ingresso resta invariato finché una nuova cottura non accoglie la correzione."
+    },
+    "settle": {
+      "en": "A PR that sets the Mendicoli’s firstSecureDate in medieval-edges.json to 5 April 1106 from the Annales (p. 70; date B, identification C) and merges with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups.",
+      "it": "Una PR che porti la firstSecureDate dei Mendicoli in medieval-edges.json al 5 aprile 1106 sulla base degli Annales (p. 70; data B, identificazione C) e che si unisca alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md",
+      "research/notes/early/early-1160.md"
+    ]
+  },
+  {
+    "id": "medieval-edges-angelo-raffaele-first-record",
+    "areaEditions": [
+      "dorsoduro/c1200",
+      "dorsoduro/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "medieval-edges.json, a bake input for the c. 1200 and c. 1346 block groups, gives Angelo Raffaele a first secure date of 1330, the grazie for draining the parish lake. The Annales Venetici breves (MGH SS 14, p. 70) name “sancti Raphaelis” among the churches burned on 5 April 1106, so it stood before 1117 (date B), and the c. 1120 and c. 1160 editions draw it. The bake input is unchanged until a re-bake takes the correction.",
+      "it": "medieval-edges.json, dato di ingresso della cottura dei gruppi di isolati del 1200 e del 1346 circa, dà all’Angelo Raffaele come prima data certa il 1330, le grazie per prosciugare il lago della parrocchia. Gli Annales Venetici breves (MGH SS 14, p. 70) nominano «sancti Raphaelis» tra le chiese bruciate il 5 aprile 1106, perciò esisteva prima del 1117 (data B), e le edizioni del 1120 e del 1160 circa la disegnano. Il dato di ingresso resta invariato finché una nuova cottura non accoglie la correzione."
+    },
+    "settle": {
+      "en": "A PR that sets Angelo Raffaele’s firstSecureDate in medieval-edges.json to 5 April 1106 from the Annales (p. 70; date B) and merges with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups.",
+      "it": "Una PR che porti la firstSecureDate dell’Angelo Raffaele in medieval-edges.json al 5 aprile 1106 sulla base degli Annales (p. 70; data B) e che si unisca alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md",
+      "research/notes/early/early-1160.md"
+    ]
+  },
+  {
+    "id": "medieval-edges-san-trovaso-first-record",
+    "areaEditions": [
+      "dorsoduro/c1200",
+      "dorsoduro/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "medieval-edges.json, a bake input for the c. 1200 and c. 1346 block groups, leaves San Trovaso’s first secure date unresolved, grades it D and lists the parish for c. 1346 only. The Annales Venetici breves (MGH SS 14, p. 70) name “sancti Iervasii”, San Gervasio, San Trovaso (identification C), among the churches burned on 5 April 1106, so it stood before 1117 (date B), and the c. 1120 and c. 1160 editions draw it. The c. 1200 block groups leave it out as undated. The bake input is unchanged until a re-bake takes the correction.",
+      "it": "medieval-edges.json, dato di ingresso della cottura dei gruppi di isolati del 1200 e del 1346 circa, lascia irrisolta la prima data certa di San Trovaso, la valuta D ed elenca la parrocchia solo per il 1346 circa. Gli Annales Venetici breves (MGH SS 14, p. 70) nominano «sancti Iervasii», San Gervasio, San Trovaso (identificazione C), tra le chiese bruciate il 5 aprile 1106, perciò esisteva prima del 1117 (data B), e le edizioni del 1120 e del 1160 circa la disegnano. I gruppi di isolati del 1200 circa la omettono perché senza data. Il dato di ingresso resta invariato finché una nuova cottura non accoglie la correzione."
+    },
+    "settle": {
+      "en": "A PR that sets San Trovaso’s firstSecureDate in medieval-edges.json to 5 April 1106 from the Annales (p. 70; date B, identification C), adds c. 1200 to its editions and merges with the coordinator’s re-bake of the c. 1200 and c. 1346 block groups.",
+      "it": "Una PR che porti la firstSecureDate di San Trovaso in medieval-edges.json al 5 aprile 1106 sulla base degli Annales (p. 70; data B, identificazione C), aggiunga il 1200 circa alle sue edizioni e si unisca alla nuova cottura dei gruppi di isolati del 1200 e del 1346 circa decisa dal coordinatore."
+    },
+    "notes": [
+      "research/notes/early/early-1120.md",
+      "research/notes/early/early-1160.md"
+    ]
+  }
+]

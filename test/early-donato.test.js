@@ -5,10 +5,11 @@ import { Raycaster, Vector3 } from 'three'
 import { earlyEditions, earlyPlaces } from '../src/early-editions.js'
 import { earlyFeatureCard, earlyStory } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
+import { earlyRoofForm } from '../src/early-roof-forms.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { donatoId, donatoPlinth } from '../src/murano-donato.js'
-import { appearanceFor } from '../src/period-materials.js'
+import { appearanceFieldsFor, appearanceFor } from '../src/period-materials.js'
 import { reviewCamera } from '../src/review-cameras.js'
 
 const channel = 'medieval-murano-donato-channel'
@@ -110,11 +111,24 @@ test('Murano offers the canal approach in both languages for the three modeled e
 test('c. 1200 distinguishes apse fabric from nearby housing and the schematic ground', () => {
   const era = 'c1200'
   const { wall, trim, colour, roof } = appearanceFor(era, donatoId)
-  assert.deepEqual([wall.grade, trim.grade, colour.grade, roof.grade], ['B', 'B', 'C', 'D'])
+  assert.deepEqual([wall.grade, trim.grade, colour.grade, roof.grade], ['B', 'B', 'C', 'C'])
+  // The apse cone, nave gable and aisle lean-tos are carried back from the standing church and Ruskin's plan, as at
+  // c. 1160, and drawn by the church's own model. From 1197 the lagoon's kilns make the curved tiles that cover them.
+  assert.equal(roof.value, 'clay-roof-tile')
+  for (const edition of medieval) {
+    assert.equal(earlySiteRecord(donatoId, edition).properties.grades.roof, 'C', edition)
+    assert.equal(earlyRoofForm(edition, donatoId)?.form, 'mesh', edition)
+  }
+  // Santi Maria e Donato is a detailed site after 900, so neither the church nor its ground keeps a grade D.
+  for (const edition of medieval) for (const id of [donatoId, ground]) {
+    assert.ok(!Object.values(earlySiteRecord(id, edition).properties.grades).includes('D'), `${edition}/${id}`)
+    const fields = appearanceFor(edition, id)
+    for (const field of appearanceFieldsFor(edition, id)) assert.notEqual(fields[field].grade, 'D', `${edition}/${id}/${field}`)
+  }
   const style = earlyStyle(era, { grade: 'appearance' })
   const properties = id => style.sources['early-sites'].data.features.find(f => f.properties.id === id).properties
   assert.equal(properties(donatoId).material_grade, 'B')
-  assert.deepEqual([properties(ground).height_grade, properties(ground).roof_grade, properties(ground).appearance_grade], ['D', 'N', 'D'])
+  assert.deepEqual([properties(ground).height_grade, properties(ground).roof_grade, properties(ground).appearance_grade], ['N', 'N', 'C'])
   assert.deepEqual([properties(stock).height, properties(stock).roof_grade, properties(stock).appearance_grade, properties(stock).wall_colour],
     [4.5, 'D', 'D', '#8b8277'])
   for (const field of ['wall', 'trim', 'colour', 'roof', 'facade']) assert.equal(appearanceFor(era, stock)[field].grade, 'D', field)

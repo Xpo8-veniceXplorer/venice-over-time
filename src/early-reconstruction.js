@@ -190,7 +190,9 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
   const donatoAppearance = eraId === 'c1200' && grades?.has(donatoId) ? appearanceFor(eraId, donatoId) : undefined
   return renderLandmarks(landmarks, grades ? (id, tone) => {
     if (id === donatoId && donatoAppearance && ['appearance', 'material', 'colour'].includes(grade)) {
-      if (tone === 'donato-roof' || tone === 'donato-nave') return 'D'
+      // The plain nave and aisle walls are graded with the façade, and the roofs with their covering (period-materials.js).
+      if (tone === 'donato-nave') return donatoAppearance.facade.grade
+      if (tone === 'donato-roof') return donatoAppearance.roof.grade
       if (grade !== 'material') return donatoAppearance.colour.grade
       return (tone === 'donato-marble' ? donatoAppearance.trim : donatoAppearance.wall).grade
     }
