@@ -71,7 +71,7 @@ The scene draws the 58 churches the packet selects: the 48 of c. 1120, each with
 | --- | --- | --- | --- | --- |
 | San Marco’s west narthex | The bare brick narthex (date C) | No narthex, as at c. 1100 | `narthex=absent`, at San Marco | Dandolo, Lorenzoni, the Procuratoria |
 | The Rio Batario | Open until Ziani’s works | Filled in 1156: the filled ground `c1160-rio-batario-filled`, the rio’s gap in the terrain up to its mouth, about 1,770 m², raised in the relief to the San Geminiano ground beside it (`raisesTo`), only at the pixels inside it; the square, the basin beyond the mouth and the dock keep their levels | `batario=filled`, at San Marco | Associazione Piazza San Marco, di Lenardo et al., Italian Wikipedia |
-| Torcello | Cathedral, campanile and Santa Fosca | The cathedral alone, as at c. 1100 | `torcello=cathedral-only`, at Torcello | Lorenzoni (1992, 2000) |
+| Torcello | Cathedral, campanile and Santa Fosca | The cathedral alone, as at c. 1050 | `torcello=cathedral-only`, at Torcello | Lorenzoni (1992, 2000) |
 
 Each switch follows the c. 1120 pattern (`c1160Readings` in state.js): the readings fold into the one alternative-reading argument as the sites they leave out or the alternative they draw, which the site packets, the map style, the 3D meshes and the relief take. Each reading restores from a shared link, also when c. 1160 is compared with today, and each switch says which reading the scene shows. The houses keep off every reading’s sites.
 

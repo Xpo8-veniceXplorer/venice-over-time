@@ -182,7 +182,8 @@ test('the records the c. 1160 review corrected say what their sources support', 
   assert.deepEqual([dock.kind, dock.grades.position, dock.grades.footprint, dock.grades.date], ['locator', 'C', 'N', 'C'])
   const square = era => /** @type {any} */ (earlyLandscape(era).features.find(({ properties }) => properties.zone === 'san-marco-campanile-ground')).properties
   assert.deepEqual(['footprint', 'height', 'appearance'].map(key => square('c1160').grades[key]), ['C', 'C', 'C'])
-  assert.deepEqual(['footprint', 'height', 'appearance'].map(key => square('c1120').grades[key]), ['D', 'D', 'D'])
+  // Corrections B gives c. 1000, c. 1100 and c. 1120 the same cited grades.
+  for (const era of ['c1000', 'c1100', 'c1120']) assert.deepEqual(['footprint', 'height', 'appearance'].map(key => square(era).grades[key]), ['C', 'C', 'C'], era)
   for (const field of ['wall', 'trim', 'facade']) assert.ok(!appearanceFor('c1160', 'ducal-campanile')[field].sourceIds.includes('campanile-cap'), field)
   const nicolo = /** @type {any} */ (earlySiteRecord('medieval-lido-san-nicolo-church', 'c1160'))
   assert.match(nicolo.sources['translatio-nicolai-278'].url, /ldpd_10824499_000\/page\/n435/)

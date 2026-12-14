@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { editionInputs, outputPath } from '../scripts/early-settlement.mjs'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
-import { drawsEarlyRoof, earlyRoofForm, roofMeshVolumes } from '../src/early-roof-forms.js'
+import { drawsEarlyRoof, earlyRoofForm, roofMeshVolumes, towerMeshVolumes } from '../src/early-roof-forms.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { toLocal } from '../src/early-settlement-placement.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
@@ -56,7 +56,7 @@ test('the Rialto archipelago draws every household of its nuclei at c. 1100, mor
   assert.equal(output.method, 'research/notes/early/settlement-1100.md')
   // c. 1100 reads its packet and terrain from files of its own.
   assert.deepEqual(Object.keys(output.inputs), ['research/data/early-settlement.json', 'research/data/early-settlement-1100.json',
-    'research/data/early-lagoon/geometry-c1100.json', 'research/data/early-lagoon/rivoalto-archipelago-c1100.json', 'earlySites'])
+    'research/data/early-settlement-corrections.json#c1100', 'research/data/early-lagoon/geometry-c1100.json', 'research/data/early-lagoon/rivoalto-archipelago-c1100.json', 'earlySites'])
 })
 
 test('the civitas stands at 25–40 households per ha in its planned rows, grown with the packet’s civitas density', () => {
@@ -233,7 +233,7 @@ const churchFeatures = {
   'san-zaccaria': 'san-zaccaria-early-church', 'san-lorenzo': 'san-lorenzo-early-church', 'san-severo': 'san-severo-early-church',
   'san-pietro-di-castello': 'olivolo-early-cathedral', 'san-bartolomeo': 'san-bartolomeo-early-church', 'santi-apostoli': 'santi-apostoli-early-church',
   'san-giorgio-maggiore': 'san-giorgio-maggiore-early-church', 'san-zan-degola': 'san-zan-degola-early-church',
-  'murano-santa-maria': 'murano-santa-maria-early-church', 'san-stin': 'san-stin-early-church',
+  'murano-santa-maria': 'murano-santa-maria-early-church', 'murano-san-salvatore': 'murano-san-salvatore-early-church', 'san-stin': 'san-stin-early-church',
   'san-giovanni-elemosinario': 'san-giovanni-elemosinario-early-church', 'san-nicolo-al-lido': 'medieval-lido-san-nicolo-church',
   'san-benetto': 'san-benetto-early-church', 'san-silvestro': 'san-silvestro-early-church', 'sant-agostin': 'sant-agostin-early-church',
   'santa-maria-formosa': 'santa-maria-formosa-early-church', 'san-giacomo-di-rialto': 'san-giacomo-di-rialto-early-church',
@@ -315,10 +315,10 @@ test('the Contarini church of 1094 stands with low brick domes beside the old ca
       }
     }
   }
-  // The campanile is the shaft's base alone; no bell tower anywhere, and no Arsenale.
+  // The campanile is the shaft's base alone; no bell tower but Torcello's, and no Arsenale.
   const base = sites.get('ducal-campanile-base').properties
   assert.deepEqual([base.kind, base.height, base.grades.height, base.grades.roof], ['surface', 0, 'N', 'N'])
-  assert.deepEqual([...sites.keys()].filter(id => /campanile|belfry|bell|arsenale/.test(id)), ['ducal-campanile-base'])
+  assert.deepEqual([...sites.keys()].filter(id => /campanile|belfry|bell|arsenale/.test(id)), ['torcello-campanile', 'ducal-campanile-base'])
   // Every attribute of the ducal centre and Torcello at c. 1100 is A, B, C or N.
   for (const { properties } of sites.values()) {
     if (!['ducal-centre', 'torcello'].includes(properties.site)) continue
@@ -327,9 +327,21 @@ test('the Contarini church of 1094 stands with low brick domes beside the old ca
   }
 })
 
-test('Torcello shows the Orseolo cathedral of 1008 at c. 1100, without its first church, campanile or Santa Fosca, roofed in reused Roman tile', () => {
+test('Torcello shows the Orseolo cathedral of 1008 at c. 1100 with the campanile and Santa Fosca, without its first church, roofed in reused Roman tile', () => {
   assert.ok(sites.has('torcello-cathedral-orseolo'))
-  for (const id of ['torcello-cathedral-first', 'torcello-campanile', 'torcello-santa-fosca']) assert.ok(!sites.has(id), id)
+  assert.ok(!sites.has('torcello-cathedral-first'))
+  // Corrections B: both stand by 1100 on their 11th-century datings, in the forms, grades and sources c. 1120 gives them.
+  for (const [id, form] of [['torcello-campanile', 'pyramid'], ['torcello-santa-fosca', 'drum']]) {
+    const record = /** @type {any} */ (earlySiteRecord(id, 'c1100')).properties
+    const later = /** @type {any} */ (earlySiteRecord(id, 'c1120')).properties
+    assert.deepEqual([record.grades, record.sourceIds, record.height], [later.grades, later.sourceIds, later.height], id)
+    assert.ok(Object.values(record.grades).every(grade => grade === 'C'), id)
+    for (const locale of ['en', 'it']) assert.match(record.note[locale], /1100/, id)
+    assert.equal(appearanceFor('c1100', id).roof.value, 'roman-flanged-roof-tile', id)
+    assert.equal(earlyRoofForm('c1100', id)?.form, form, id)
+    assert.ok(towerMeshVolumes('c1100').includes(id), id)
+  }
+  for (const locale of ['en', 'it']) assert.doesNotMatch(sites.get('torcello-cathedral-orseolo').properties.note[locale], /before 1100|prima del 1100/)
   const { properties } = sites.get('torcello-cathedral-orseolo')
   assert.equal(properties.grades.date, 'C')
   assert.match(properties.note.en, /second phase/)

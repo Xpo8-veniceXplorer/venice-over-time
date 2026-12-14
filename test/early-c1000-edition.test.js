@@ -185,9 +185,11 @@ test('the c. 1000 Rialto forum pin stands on the forum’s ground and opens its 
 test('at c. 1000 only the directly attested parts of the ducal centre take date B', () => {
   const grade = id => earlySiteRecord(id, 'c1000').properties.grades.date
   // John the Deacon: the palace and San Marco burned in 976 and were restored; Otto III lodged in the eastern tower in 1001.
-  for (const id of ['ducal-castrum', 'ducal-castrum-hall', 'ducal-first-dorigo']) assert.equal(grade(id), 'B', id)
-  // He names one tower of the three drawn, and the atrium only before the fire.
-  for (const id of ['ducal-castrum-towers', 'ducal-first-dorigo-atrium']) assert.equal(grade(id), 'C', id)
+  for (const id of ['ducal-castrum', 'ducal-first-dorigo']) assert.equal(grade(id), 'B', id)
+  // He names one tower of the three drawn, the atrium only before the fire, and the palace works, not the hall.
+  for (const id of ['ducal-castrum-towers', 'ducal-first-dorigo-atrium', 'ducal-castrum-hall']) assert.equal(grade(id), 'C', id)
+  assert.match(earlySiteRecord('ducal-castrum-hall', 'c1000').properties.note.en, /survived the fire of 976[\s\S]*inferred/)
+  assert.match(earlySiteRecord('ducal-castrum-hall', 'c1000').properties.note.it, /sopravvissuta all’incendio del 976[\s\S]*dedotto/)
   assert.match(earlySiteRecord('ducal-castrum-towers', 'c1000').properties.note.en, /names only the eastern tower/)
   assert.match(earlySiteRecord('ducal-castrum-towers', 'c1000').properties.note.it, /nomina solo la torre orientale/)
   assert.match(earlySiteRecord('ducal-first-dorigo-atrium', 'c1000').properties.note.en, /still stood around 1000 is inferred \(date C\)/)

@@ -53,7 +53,7 @@ test('c. 1120 has the water of the same fit at the year 1120, its working level 
 test('the 48 discs of c. 1120 are the packet’s selectedIds, 80 m round each locator, 22 of them new', () => {
   assert.equal(rule.selectBy, 'selectedIds')
   assert.equal(rule.selectedIds.length, 48)
-  assert.equal(rule.newAtC1120.length, 22)
+  assert.equal(rule.newAtC1120.length, 21)
   const discs = new Map(archipelago.method.discs.map(([id, centre, radius, where, fresh]) => [id, { centre, radius, where, fresh }]))
   assert.deepEqual([...discs.keys()], rule.selectedIds)
   for (const id of rule.selectedIds) {
@@ -63,11 +63,12 @@ test('the 48 discs of c. 1120 are the packet’s selectedIds, 80 m round each lo
     assert.equal(where, rows.get(id).locator.method, id)
     assert.equal(fresh, rule.newAtC1120.includes(id), id)
   }
-  // The 26 discs of c. 1100 stand where they stood.
+  // The 27 discs of c. 1100 stand where they stood, among them those corrections B carried back to c. 1100.
   const old = new Map(before.method.discs.map(([id, centre]) => [id, centre]))
-  assert.equal(old.size, 26)
+  assert.equal(old.size, 27)
   for (const [id, centre] of old) assert.deepEqual(discs.get(id).centre, centre, id)
   assert.deepEqual(rule.selectedIds.filter(id => !old.has(id)).toSorted(), rule.newAtC1120.toSorted())
+  for (const id of rule.carriedToC1100) assert.ok(old.has(id) && !rule.newAtC1120.includes(id), id)
   // The held rows have no disc: Santa Scolastica, San Secondo and San Giacomo in Paludo.
   for (const id of rule.notSelected) assert.ok(!discs.has(id), id)
   for (const id of ['santa-maria-della-carita', 'san-stae', 'santa-ternita']) assert.ok(!discs.has(id), id)
@@ -196,12 +197,12 @@ const pinned = {
   'early-lagoon/geometry.json': 'ed8c462ddce5b53a8b2b80e3f3ecb4031d8c92a909efa35012bad84c5df89991',
   'early-lagoon/geometry-c1100.json': '1a9779d457c07ba21e20c9e1d7cacca07f33c56d5d7e2aa8c7182bdc1932531b',
   'early-lagoon/rivoalto-archipelago-c1000.json': '7826554cb5da9fa56e43d5e9c90662c17282361c3476546eae8c34ba7d6b9ec9',
-  'early-lagoon/rivoalto-archipelago-c1100.json': 'e3095f39365a3f7d9e42b948f5d1ab017311a375afff1cacbd47ba5a6362024e',
+  'early-lagoon/rivoalto-archipelago-c1100.json': 'b6f154d4331ba561c4fae5ea3922c05cefd4ba868fc99de5f509df7f9fbef6e9',
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
   'early-settlement-c700.geojson': 'b1b32bd8abef3cfa2228ecee8624a47c646996e2ce4dadcc3f2a48288e848824',
-  'early-settlement-c840.geojson': '9194f700c3bc31c06e49cc8b7581fab9b4b70d0c5232efad428d55446239ebe4',
-  'early-settlement-c1000.geojson': '6853a68ddff1268e9e2e58955eb7152a1e72eb7ad44704c891cd8fe88f3b9a5a',
-  'early-settlement-c1100.geojson': 'bb8b4c5794300b95986c5e2411c4f2627aed2b3a4b5f809e51fa55da437b9890',
+  'early-settlement-c840.geojson': '6645ab9db6bebf22cac00833f0d9b8e90a8b5ba0cdaa33e252041b9eb834e456',
+  'early-settlement-c1000.geojson': '298c20a3f8de040be8b6a0589f1bae047c717b197a5701c4d9073b7c00946cc6',
+  'early-settlement-c1100.geojson': '9b8ac8ec42c0ce34fb517232e8d1b329c98b807d36b0aaa41397e08d0e1ad9d2',
 }
 
 test('adding c. 1120 leaves the earlier terrain and settlement outputs byte for byte, and writes c. 1120 to files of its own', () => {

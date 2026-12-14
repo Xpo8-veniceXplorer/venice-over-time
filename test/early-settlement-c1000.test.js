@@ -44,16 +44,18 @@ const probes = feature => {
 const sides = ring => ring.slice(1).map((point, i) => Math.hypot(point[0] - ring[i][0], point[1] - ring[i][1]))
 
 test('c. 700 and c. 840 retain their own household groups, yards and site footprints', () => {
-  // The outputs of c. 700 and c. 840 without their input hashes, after checking the distances across the yards.
+  // The outputs of c. 700 and c. 840 without their input hashes, after checking the distances across the yards. c. 840
+  // keeps off the later land since corrections B, which it reads from a file of its own.
   const pinned = {
     c700: ['25435a90d95d7c2399ef2796f03a9446ea27f563924e4fe310b6b9cc28ab4114', '80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e'],
-    c840: ['a874ceaa14e1fe04d9a8377149ba158a8537a812c2a80e0c23b653e892ef47ac', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
+    c840: ['318f8a1535d0a198e05e00fab9b4dcc7095c737c291bd771112514c97df493d0', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
   }
   for (const [edition, [content, sites]] of Object.entries(pinned)) {
     const { inputs, ...rest } = JSON.parse(read(outputPath(edition)))
     assert.equal(createHash('sha256').update(JSON.stringify(rest)).digest('hex'), content, edition)
     assert.equal(inputs.earlySites, sites, `${edition}: the site footprints`)
-    assert.deepEqual(Object.keys(inputs), ['research/data/early-settlement.json', 'research/data/early-lagoon/geometry.json', 'earlySites'])
+    assert.deepEqual(Object.keys(inputs), ['research/data/early-settlement.json',
+      ...(edition === 'c840' ? ['research/data/early-settlement-corrections.json#c840'] : []), 'research/data/early-lagoon/geometry.json', 'earlySites'])
   }
 })
 

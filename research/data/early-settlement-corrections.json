@@ -1,0 +1,156 @@
+{
+  "id": "early-settlement-corrections",
+  "title": {
+    "en": "Settlement corrections to c. 840, c. 1000 and c. 1100",
+    "it": "Correzioni agli insediamenti del 840, 1000 e 1100 circa"
+  },
+  "status": "research",
+  "method": "research/notes/early/settlement-1100.md",
+  "extends": "research/data/early-settlement.json",
+  "note": {
+    "en": "Corrections B to editions whose packets the outputs of later editions hash: the shared packet for c. 840 and c. 1000 and research/data/early-settlement-1100.json for c. 1100, which c. 1120 and c. 1160 read. scripts/early-settlement.mjs reads an edition’s entry here after its own packets, and no edition inherits it, so c. 1050, c. 1120 and c. 1160 stay as they were. Each entry adds parameters, sources and new nuclei to its edition only.",
+    "it": "Correzioni B alle edizioni i cui pacchetti sono registrati negli esiti delle edizioni successive: il pacchetto comune per l’840 e il 1000 circa e research/data/early-settlement-1100.json per il 1100 circa, che il 1120 e il 1160 circa leggono. scripts/early-settlement.mjs legge la voce di un’edizione dopo i suoi pacchetti, e nessuna edizione la eredita, perciò il 1050, il 1120 e il 1160 circa restano com’erano. Ogni voce aggiunge parametri, fonti e nuovi nuclei solo alla propria edizione."
+  },
+  "editions": {
+    "c840": {
+      "parameters": {
+        "laterLand": {
+          "file": "research/data/period-city/medieval-edges.json",
+          "kind": "later-land",
+          "reason": {
+            "en": "Corrections B: c. 840 leaves out every later-land zone of medieval-edges.json, ground that is water or marsh at c. 1200 and c. 1346, such as the water before the Arsenale dry docks east of Olivolo, so no house, landing, plot, boat or ship stands in one, as at c. 1050 and from c. 1120.",
+            "it": "Correzioni B: l’840 circa esclude ogni zona di terra successiva di medieval-edges.json, terreni che sono acqua o barena intorno al 1200 e al 1346, come le acque prima dei bacini di carenaggio dell’Arsenale a est di Olivolo, perciò nessuna casa, approdo, lotto, barca o nave vi sorge, come al 1050 circa e dal 1120 circa."
+          },
+          "sourceIds": [
+            "medieval-edges"
+          ]
+        }
+      }
+    },
+    "c1000": {
+      "parameters": {
+        "laterLand": {
+          "file": "research/data/period-city/medieval-edges.json",
+          "kind": "later-land",
+          "reason": {
+            "en": "Corrections B: c. 1000 leaves out every later-land zone of medieval-edges.json, ground that is water or marsh at c. 1200 and c. 1346, such as the water before the Arsenale dry docks east of Olivolo, so no house, landing, plot, boat or ship stands in one, as at c. 1050 and from c. 1120.",
+            "it": "Correzioni B: il 1000 circa esclude ogni zona di terra successiva di medieval-edges.json, terreni che sono acqua o barena intorno al 1200 e al 1346, come le acque prima dei bacini di carenaggio dell’Arsenale a est di Olivolo, perciò nessuna casa, approdo, lotto, barca o nave vi sorge, come al 1050 circa e dal 1120 circa."
+          },
+          "sourceIds": [
+            "medieval-edges"
+          ]
+        }
+      }
+    },
+    "c1100": {
+      "sources": {
+        "early-medieval": {
+          "title": "Medieval detailed sites",
+          "url": "research/data/early-medieval.json",
+          "access": "Repository file. The Murano locators of San Salvatore and San Cipriano."
+        }
+      },
+      "parameters": {
+        "laterLand": {
+          "file": "research/data/period-city/medieval-edges.json",
+          "kind": "later-land",
+          "reason": {
+            "en": "Corrections B: c. 1100 leaves out every later-land zone of medieval-edges.json, ground that is water or marsh at c. 1200 and c. 1346, such as the water before the Arsenale dry docks east of Olivolo, so no house, landing, plot, boat or ship stands in one, as at c. 1050 and from c. 1120.",
+            "it": "Correzioni B: il 1100 circa esclude ogni zona di terra successiva di medieval-edges.json, terreni che sono acqua o barena intorno al 1200 e al 1346, come le acque prima dei bacini di carenaggio dell’Arsenale a est di Olivolo, perciò nessuna casa, approdo, lotto, barca o nave vi sorge, come al 1050 circa e dal 1120 circa."
+          },
+          "sourceIds": [
+            "medieval-edges"
+          ]
+        }
+      },
+      "newNuclei": [
+        {
+          "id": "murano-san-salvatore",
+          "name": {
+            "en": "San Salvatore di Murano",
+            "it": "San Salvatore di Murano"
+          },
+          "kind": "house-cluster",
+          "area": "northern-lagoon",
+          "editions": {
+            "c1100": {
+              "state": "present",
+              "text": {
+                "en": "Houses round San Salvatore di Murano, whose church the judge Domenico Mauro built before April 1068 (Castagnetti, n. 216), as at c. 1120.",
+                "it": "Case attorno a San Salvatore di Murano, la cui chiesa il giudice Domenico Mauro costruì prima dell’aprile 1068 (Castagnetti, n. 216), come intorno al 1120."
+              },
+              "massing": "default-on",
+              "households": {
+                "value": 3,
+                "range": [
+                  2,
+                  4
+                ],
+                "grade": "D",
+                "basis": {
+                  "en": "The model assigns 14 households per hectare to 0.20 ha of available ground within 80 m of the church, as c. 1120 does to its 0.21 ha. This gives 3 households, with a range of 2–4 at 8–20 per hectare.",
+                  "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,20 ha disponibili entro 80 m dalla chiesa, come il 1120 circa ai suoi 0,21 ha. Ne risultano 3 nuclei, con un intervallo di 2–4 alla densità di 8–20 per ettaro."
+                },
+                "sourceIds": [
+                  "early-1050",
+                  "synthesis-pre1000"
+                ]
+              },
+              "extentHa": {
+                "value": 0.2,
+                "range": [
+                  0.15,
+                  8
+                ],
+                "grade": "D"
+              },
+              "yields": {
+                "discM": 80
+              }
+            }
+          },
+          "coordinate": [
+            12.35511,
+            45.45816
+          ],
+          "coordinateMethod": "Feature medieval-murano-san-salvatore in early-medieval.json: a point on today’s Rio Terà San Salvador, which keeps the church’s name; position C. The same locator as the c. 1120 and c. 1160 packets.",
+          "coordinateSourceId": "early-medieval",
+          "radiusM": 60,
+          "firstSecureDate": {
+            "earliest": 1068,
+            "latest": 1068,
+            "text": {
+              "en": "The church the judge Domenico Mauro built before a sentence of April 1068 (Castagnetti’s summary).",
+              "it": "La chiesa che il giudice Domenico Mauro costruì prima di una sentenza dell’aprile 1068 (sunto di Castagnetti)."
+            }
+          },
+          "sourceIds": [
+            "castagnetti-1992",
+            "early-1050",
+            "early-medieval"
+          ],
+          "grades": {
+            "position": "C",
+            "date": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "D"
+          },
+          "anchors": [
+            {
+              "name": {
+                "en": "the San Salvatore di Murano church site",
+                "it": "il sito della chiesa di San Salvatore di Murano"
+              },
+              "coordinate": [
+                12.35511,
+                45.45816
+              ],
+              "sourceId": "early-medieval"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

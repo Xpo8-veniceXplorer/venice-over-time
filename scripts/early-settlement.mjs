@@ -34,6 +34,8 @@ export const editions = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1
 const editionPackets = { c1050: 'research/data/early-settlement-1050.json', c1100: 'research/data/early-settlement-1100.json',
   c1120: 'research/data/early-settlement-1120.json',
   c1160: 'research/data/early-settlement-1160.json' }
+// Corrections to c. 840, c. 1000 and c. 1100, whose packets the outputs of later editions hash (corrections B).
+const correctionsPath = 'research/data/early-settlement-corrections.json'
 export const outputPath = (/** @type {string} */ edition) => `research/data/early-settlement-${edition}.geojson`
 const repoPage = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 const water = ['channel', 'mudflat']
@@ -275,7 +277,16 @@ export function editionInputs(edition) {
     own.unshift({ edition: at, path: editionPackets[at], text })
     at = JSON.parse(text).inherits
   }
-  const data = own.reduce((packet, { edition: at, text }) => editionData(packet, JSON.parse(text), at), JSON.parse(settlementText))
+  const packet = own.reduce((packet, { edition: at, text }) => editionData(packet, JSON.parse(text), at), JSON.parse(settlementText))
+  // Corrections to an edition whose packet the outputs of later editions hash: the edition reads its entry last, no
+  // edition inherits it, and the output hashes only that entry, so the later outputs stay as they were.
+  const fix = JSON.parse(read(correctionsPath)).editions[edition]
+  if (fix) own.push({ edition, path: `${correctionsPath}#${edition}`, text: JSON.stringify(fix) })
+  const data = fix ? {
+    ...packet, sources: { ...packet.sources, ...fix.sources },
+    parameters: { ...packet.parameters, [edition]: { ...packet.parameters[edition], ...fix.parameters } },
+    nuclei: [...packet.nuclei, ...(fix.newNuclei ?? []).map(nucleus => ({ ...nucleus, introducedIn: edition }))],
+  } : packet
   const terrainFile = data.parameters[edition].terrain ?? terrainPath
   const terrainText = read(terrainFile)
   return { data, terrain: JSON.parse(terrainText), settlementText, own, terrainFile, terrainText }

@@ -407,11 +407,16 @@ def church_discs_c1120():
 
 
 def main_c1120(made_c1100, islands, firm, lakes, canal, gregorio, survey, channels):
-    """c. 1120: the ground of c. 1100 and the 22 new church discs, which fill the archipelago's marsh and, inside the
+    """c. 1120: the ground of c. 1100 and the 21 new church discs, which fill the archipelago's marsh and, inside the
     later town, its tidal flats; the Luprio salt pans removed and the Castello complex of 1106 added."""
     discs = church_discs_c1120()
     absent = unary_union([point(lonlat).buffer(radius, quad_segs=16) for name, lonlat, radius in NEVER if name in ABSENT_AT_BOTH])
-    new = unary_union([point(lonlat).buffer(radius, quad_segs=16) for _, lonlat, radius, _, fresh in discs if fresh])
+    # The discs c. 1120 fills from: its new discs, and those that corrections B carried back to c. 1100 (carriedToC1100),
+    # which fill nothing at either date and keep the union, and so the ground, as they were.
+    rule = next(part for part in json.loads(PACKET_C1120.read_text(encoding="utf-8"))["builtGround"]["c1120"]["parts"]
+                if part["id"] == "church-discs")
+    new = unary_union([point(lonlat).buffer(radius, quad_segs=16) for church, lonlat, radius, _, fresh in discs
+                       if fresh or church in rule.get("carriedToC1100", [])])
     # The salt pans of the Luprio margin are gone, and their ground returns to the flats and marsh of c. 840.
     luprio = unary_union([rectangle(*entry[1:]) for entry in SALT_PANS["rivoalto"] if entry[0] in REMOVED_C1120])
     ground = unary_union([islands, later_town()])

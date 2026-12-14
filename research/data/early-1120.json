@@ -1144,8 +1144,8 @@
         "it": "Campanile di Torcello"
       },
       "c1100": {
-        "en": "Left out: settlement-1100.md found no source dating it before 1100.",
-        "it": "Escluso: settlement-1100.md non trovò fonti che lo datassero prima del 1100."
+        "en": "Drawn since corrections B in its c. 1120 form and grades (all C): the regional record assigns the whole tower to the 11th century, which has ended by c. 1100.",
+        "it": "Disegnato dalle correzioni B nella forma e con i gradi del 1120 circa (tutti C): la scheda regionale assegna l’intera torre all’XI secolo, finito intorno al 1100."
       },
       "c1120": {
         "en": "Drawn in the form and grades of the c. 1200 record torcello-campanile (all C, no D), its roof in reused Roman flanged tiles instead of curved tiles, which the atlas dates from 1197. The regional record assigns the whole tower to the 11th century after Lorenzetti (1939).",
@@ -1176,8 +1176,8 @@
         }
       },
       "note": {
-        "en": "The same 11th-century dating places it before 1100. A later continuity PR adds it to c. 1100, so the default is the same in every early edition from c. 1100.",
-        "it": "La stessa datazione all’XI secolo lo colloca prima del 1100. Una successiva PR di continuità lo aggiunge al 1100 circa, perciò il predefinito è lo stesso in ogni edizione antica dal 1100."
+        "en": "The same 11th-century dating places it before 1100. Corrections B adds it to c. 1100, so the default is the same in every early edition from c. 1100.",
+        "it": "La stessa datazione all’XI secolo lo colloca prima del 1100. Le correzioni B lo aggiungono al 1100 circa, perciò il predefinito è lo stesso in ogni edizione antica dal 1100."
       }
     },
     {
@@ -1187,8 +1187,8 @@
         "it": "Santa Fosca, Torcello"
       },
       "c1100": {
-        "en": "Left out: settlement-1100.md found no source dating it before 1100.",
-        "it": "Esclusa: settlement-1100.md non trovò fonti che la datassero prima del 1100."
+        "en": "Drawn since corrections B in its c. 1120 form and grades (all C): Lorenzoni puts the martyrium in the Orseolo works of the first half of the 11th century. c. 1100 has no switch for the traditional 12th-century date.",
+        "it": "Disegnata dalle correzioni B nella forma e con i gradi del 1120 circa (tutti C): Lorenzoni colloca il martyrium nel cantiere orseoliano della prima metà dell’XI secolo. Il 1100 circa non ha un selettore per la tradizionale datazione al XII secolo."
       },
       "c1120": {
         "en": "Drawn in the form and grades of the c. 1200 record torcello-santa-fosca (all C, no D), its roofs in reused Roman flanged tiles. Lorenzoni puts the martyrium in the Orseolo works of the first half of the 11th century.",
@@ -1220,8 +1220,8 @@
         }
       },
       "note": {
-        "en": "The traditional 12th-century date, unsourced in the atlas, stays the switchable alternative. As for the campanile, a later continuity PR adds it to c. 1100.",
-        "it": "La datazione tradizionale al XII secolo, senza fonte nell’atlante, resta l’alternativa selezionabile. Come per il campanile, una successiva PR di continuità la aggiunge al 1100 circa."
+        "en": "The traditional 12th-century date, unsourced in the atlas, stays the switchable alternative at c. 1120. As for the campanile, corrections B adds it to c. 1100.",
+        "it": "La datazione tradizionale al XII secolo, senza fonte nell’atlante, resta l’alternativa selezionabile al 1120 circa. Come per il campanile, le correzioni B la aggiungono al 1100 circa."
       }
     },
     {
@@ -1314,8 +1314,8 @@
         "it": "San Salvatore, Murano"
       },
       "c1100": {
-        "en": "Not drawn, although the church stood before 1068; a later continuity PR corrects c. 1100.",
-        "it": "Non disegnata, benché la chiesa esistesse prima del 1068; una successiva PR di continuità corregge il 1100."
+        "en": "Drawn since corrections B as at c. 1120: the church the judge Domenico Mauro built before April 1068 (Castagnetti, n. 216), a generic church with an 80 m disc that fills no open water and a hamlet of 3 households.",
+        "it": "Disegnata dalle correzioni B come intorno al 1120: la chiesa fatta costruire dal giudice Domenico Mauro prima dell’aprile 1068 (Castagnetti, n. 216), una chiesa generica con un disco di 80 m che non colma acque aperte e un abitato di 3 nuclei familiari."
       },
       "c1120": {
         "en": "The church the judge Domenico Mauro built before April 1068 (Castagnetti, n. 216). Generic church with an 80 m disc at the locator medieval-murano-san-salvatore; the disc fills no open water.",
@@ -2582,7 +2582,7 @@
     {
       "id": "murano-san-salvatore",
       "name": "San Salvatore, Murano",
-      "c1100": null,
+      "c1100": "yes-c",
       "c1120": "yes-c",
       "evidence": "Built by the judge Domenico Mauro before the sentence of April 1068 (Ughelli V, coll. 1374–1375), known through Castagnetti’s summary (n. 216). c. 1100 lacks it although it stood before 1068.",
       "sourceIds": [
@@ -2750,12 +2750,14 @@
             "santa-croce-di-luprio",
             "san-toma",
             "san-cipriano-di-murano",
-            "san-servolo",
+            "san-servolo"
+          ],
+          "carriedToC1100": [
             "murano-san-salvatore"
           ],
           "note": {
-            "en": "22 rows join the 26 discs of c. 1100, for 48. San Geminiano and San Servolo were already drawn as churches from c. 1000. The Murano discs of San Cipriano and San Salvatore fill no open water. The Mendicoli, Raffaele and San Basilio discs lie outside the west-Dorsoduro zone without houses (centre 386 m or more from its centre, radius 300 m), and San Tomà’s overlaps only the Frari–San Tomà ponds zone, which holds for c. 1000 only.",
-            "it": "22 righe si aggiungono ai 26 dischi del 1100 circa, per 48. San Geminiano e San Servolo erano già disegnate come chiese dal 1000 circa. I dischi di Murano, San Cipriano e San Salvatore, non colmano acque aperte. I dischi dei Mendicoli, del Raffaele e di San Basilio restano fuori dalla zona senza case di Dorsoduro occidentale (centro a 386 m o più dal suo centro, raggio 300 m), e quello di San Tomà tocca solo la zona degli stagni dei Frari e di San Tomà, valida solo per il 1000 circa."
+            "en": "21 rows join the 27 discs of c. 1100, for 48: San Salvatore di Murano’s disc is carried from c. 1100 since corrections B. San Geminiano and San Servolo were already drawn as churches from c. 1000. The Murano discs of San Cipriano and San Salvatore fill no open water. The Mendicoli, Raffaele and San Basilio discs lie outside the west-Dorsoduro zone without houses (centre 386 m or more from its centre, radius 300 m), and San Tomà’s overlaps only the Frari–San Tomà ponds zone, which holds for c. 1000 only.",
+            "it": "21 righe si aggiungono ai 27 dischi del 1100 circa, per 48: il disco di San Salvatore di Murano è riportato dal 1100 circa dalle correzioni B. San Geminiano e San Servolo erano già disegnate come chiese dal 1000 circa. I dischi di Murano, San Cipriano e San Salvatore, non colmano acque aperte. I dischi dei Mendicoli, del Raffaele e di San Basilio restano fuori dalla zona senza case di Dorsoduro occidentale (centro a 386 m o più dal suo centro, raggio 300 m), e quello di San Tomà tocca solo la zona degli stagni dei Frari e di San Tomà, valida solo per il 1000 circa."
           }
         },
         {
@@ -3110,8 +3112,8 @@
       {
         "id": "new-discs",
         "text": {
-          "en": "The 22 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and fill no open water.",
-          "it": "I 22 nuovi dischi colmano le barene dell’arcipelago con terreno di riporto a +0,45 m, come nel 1100, e non colmano acque aperte."
+          "en": "The 21 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and fill no open water.",
+          "it": "I 21 nuovi dischi colmano le barene dell’arcipelago con terreno di riporto a +0,45 m, come nel 1100, e non colmano acque aperte."
         },
         "grades": {
           "position": "C",
@@ -3276,8 +3278,8 @@
     {
       "id": "torcello-campanile-santa-fosca",
       "text": {
-        "en": "The campanile’s 11th-century date rests on the regional record after Lorenzetti (1939); Santa Fosca’s on Lorenzoni’s proposal, against a traditional 12th-century date. Default: both drawn at c. 1120, date C; a later continuity PR adds both to c. 1100, so the default is the same from c. 1100 on. Alternative, switchable: the later date, with Santa Fosca absent until a 12th-century date is fixed.",
-        "it": "La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti (1939); quella di Santa Fosca sulla proposta di Lorenzoni, contro una datazione tradizionale al XII secolo. Predefinito: entrambi disegnati nel 1120 circa, data C; una successiva PR di continuità li aggiunge al 1100 circa, perciò il predefinito è lo stesso dal 1100 in poi. Alternativa selezionabile: la datazione più tarda, con Santa Fosca assente finché non si fissa una data nel XII secolo."
+        "en": "The campanile’s 11th-century date rests on the regional record after Lorenzetti (1939); Santa Fosca’s on Lorenzoni’s proposal, against a traditional 12th-century date. Default: both drawn at c. 1120, date C; corrections B adds both to c. 1100, so the default is the same from c. 1100 on. Alternative, switchable: the later date, with Santa Fosca absent until a 12th-century date is fixed.",
+        "it": "La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti (1939); quella di Santa Fosca sulla proposta di Lorenzoni, contro una datazione tradizionale al XII secolo. Predefinito: entrambi disegnati nel 1120 circa, data C; le correzioni B li aggiungono al 1100 circa, perciò il predefinito è lo stesso dal 1100 in poi. Alternativa selezionabile: la datazione più tarda, con Santa Fosca assente finché non si fissa una data nel XII secolo."
       }
     },
     {

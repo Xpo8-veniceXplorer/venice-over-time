@@ -101,7 +101,8 @@ test('a church hamlet assessed at c. 1120 stands at 14 households per ha on the 
   const fresh = groups.filter(group => group.disc_ground_ha !== undefined)
   assert.equal(fresh.length, 14)
   for (const hamlet of fresh) {
-    assert.ok(rule.newAtC1120.includes(hamlet.setting), hamlet.setting)
+    // Each sits on a church disc of c. 1120: new there, or carried back to c. 1100 by corrections B.
+    assert.ok([...rule.newAtC1120, ...rule.carriedToC1100].includes(hamlet.setting), hamlet.setting)
     // The households follow the ground the generator reports for the hamlet: its disc, less the ground older nuclei hold.
     assert.equal(hamlet.households_target, Math.round(hamlet.disc_ground_ha * 14), hamlet.setting)
     assert.equal(hamlet.households, hamlet.households_target, hamlet.setting)
@@ -377,7 +378,7 @@ test('c. 1120 draws each of the 48 selected churches, with its fire date in its 
     }
   }
   // The new churches are the generic early church: 13 × 18 m, 7 m high, footprint C, height and roof D.
-  for (const id of rule.newAtC1120.map(featureOf).filter(id => sites.get(id).properties.kind === 'building')) {
+  for (const id of [...rule.newAtC1120, ...rule.carriedToC1100].map(featureOf).filter(id => sites.get(id).properties.kind === 'building')) {
     const { properties } = sites.get(id)
     assert.deepEqual([properties.height, properties.grades.footprint, properties.grades.height, properties.grades.roof], [7, 'C', 'D', 'D'], id)
     const [width, length] = sides(ringOf(sites.get(id))).slice(0, 2).toSorted((a, b) => a - b)
@@ -387,7 +388,7 @@ test('c. 1120 draws each of the 48 selected churches, with its fire date in its 
   for (const id of [...rule.notSelected, 'santa-maria-della-carita']) assert.ok(![...sites.keys()].some(key => key.startsWith(id)), id)
   // No two church volumes overlap one another or the detailed sites.
   const volumes = [...sites.values()].filter(({ properties, geometry }) => properties.kind === 'building' && geometry.type === 'Polygon')
-  for (const id of rule.newAtC1120.map(featureOf).filter(id => sites.get(id).properties.kind === 'building')) {
+  for (const id of [...rule.newAtC1120, ...rule.carriedToC1100].map(featureOf).filter(id => sites.get(id).properties.kind === 'building')) {
     for (const other of volumes) {
       if (other.properties.id === id) continue
       assert.ok(!probes(sites.get(id)).some(point => inGeometry(point, other.geometry)), `${id} meets ${other.properties.id}`)

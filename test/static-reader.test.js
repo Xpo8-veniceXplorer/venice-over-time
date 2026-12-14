@@ -11,8 +11,8 @@ const editions = [
 ]
 
 for (const [locale, prePort, port, transition, episcopal, before1008, raised, orseolo, campanile, cathedral] of [
-  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'The ninth-century cathedral before 1008', 'The Orseolo cathedral raised', 'The Orseolo cathedral', 'The cathedral, campanile and Santa Fosca', 'The cathedral complex after 1008'],
-  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del IX secolo prima del 1008', 'La cattedrale orseoliana sopraelevata', 'La cattedrale orseoliana', 'La cattedrale, il campanile e Santa Fosca', 'Il complesso della cattedrale dopo il 1008'],
+  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'The ninth-century cathedral before 1008', 'The Orseolo cathedral raised', 'The cathedral, campanile and Santa Fosca', 'The cathedral, campanile and Santa Fosca', 'The cathedral complex after 1008'],
+  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del IX secolo prima del 1008', 'La cattedrale orseoliana sopraelevata', 'La cattedrale, il campanile e Santa Fosca', 'La cattedrale, il campanile e Santa Fosca', 'Il complesso della cattedrale dopo il 1008'],
 ]) {
   test(`the static ${locale} reader includes the dated Torcello phases and citations`, () => {
     const html = reader(locale)

@@ -95,7 +95,8 @@ test('c. 1100 has the water of the same fit at the year 1100, its working level 
 
 test('the packet’s c. 1100 discs: 80 m round each church marked yes, yes-c or probable, on its parish core or locator', () => {
   assert.deepEqual([rule.radiusM, rule.eligibleStatuses], [80, ['yes', 'yes-c', 'probable']])
-  assert.equal(churches.length, 26)
+  // Corrections B adds San Salvatore di Murano, built before April 1068, whose disc fills no open water.
+  assert.equal(churches.length, 27)
   const discs = new Map(archipelago.method.discs.map(([id, centre, radius]) => [id, { centre, radius }]))
   assert.deepEqual([...discs.keys()], churches.map(({ id }) => id))
   for (const church of churches) {
@@ -233,8 +234,8 @@ const pinned = {
   'early-lagoon/geometry.json': 'ed8c462ddce5b53a8b2b80e3f3ecb4031d8c92a909efa35012bad84c5df89991',
   'early-lagoon/rivoalto-archipelago-c1000.json': '7826554cb5da9fa56e43d5e9c90662c17282361c3476546eae8c34ba7d6b9ec9',
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
-  'early-settlement-c1000.geojson': '6853a68ddff1268e9e2e58955eb7152a1e72eb7ad44704c891cd8fe88f3b9a5a',
-  'early-settlement-c840.geojson': '9194f700c3bc31c06e49cc8b7581fab9b4b70d0c5232efad428d55446239ebe4',
+  'early-settlement-c1000.geojson': '298c20a3f8de040be8b6a0589f1bae047c717b197a5701c4d9073b7c00946cc6',
+  'early-settlement-c840.geojson': '6645ab9db6bebf22cac00833f0d9b8e90a8b5ba0cdaa33e252041b9eb834e456',
   'early-settlement-c700.geojson': 'b1b32bd8abef3cfa2228ecee8624a47c646996e2ce4dadcc3f2a48288e848824',
 }
 
