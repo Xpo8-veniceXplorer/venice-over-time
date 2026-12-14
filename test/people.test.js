@@ -7,7 +7,7 @@ import maplibregl from 'maplibre-gl'
 import { Matrix4, Raycaster, Scene, Vector3 } from 'three'
 import {
   cityEditions, clearanceM, editionYear, groundContext, peopleEditions, peopleOutputPath, placePeople, PolygonIndex,
-  readPeopleRecord as record, shippedPeople, wayAnchors,
+  readPeopleRecord as record, segmentDistance, shippedPeople, wayAnchors, wayGround, wayTolerance,
 } from '../scripts/people.mjs'
 import { areaPolygons, cityAreas, toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
@@ -182,21 +182,55 @@ test('from 1500 passers-by walk the streets of every area, busier towards the hu
   const precinct = JSON.parse(readFileSync(new URL('../research/data/district-work/castello-arsenale-precinct.json', import.meta.url), 'utf8')).precinct.geometry
   for (const polygon of precinct.type === 'Polygon' ? [precinct.coordinates] : precinct.coordinates) arsenale.add(polygon.map(ring => ring.map(toLocal)))
   for (const id of cityEditions) {
-    const rule = record(id).rules.ways
+    const data = record(id)
+    const rule = data.rules.ways
     assert.deepEqual(rule.closed, ['castello-arsenale-precinct'], id)
+    const reach = figureReach(data.activities.pedestrian.form)
+    // The segments of the public ways, found by the 10 m cells they cross.
+    const segments = new Map()
+    for (const line of wayGround(rule).lines) for (const [k, b] of line.slice(1).entries()) {
+      const a = line[k]
+      for (let i = Math.floor(Math.min(a[0], b[0]) / 10); i <= Math.floor(Math.max(a[0], b[0]) / 10); i++) {
+        for (let j = Math.floor(Math.min(a[1], b[1]) / 10); j <= Math.floor(Math.max(a[1], b[1]) / 10); j++) {
+          if (!segments.has(i + ',' + j)) segments.set(i + ',' + j, [])
+          segments.get(i + ',' + j).push([a, b])
+        }
+      }
+    }
+    const nearest = (x, y) => {
+      let best = { distance: Infinity, side: 0 }
+      for (let i = Math.floor(x / 10) - 1; i <= Math.floor(x / 10) + 1; i++) for (let j = Math.floor(y / 10) - 1; j <= Math.floor(y / 10) + 1; j++) {
+        for (const [a, b] of segments.get(i + ',' + j) ?? []) {
+          const distance = segmentDistance([x, y], a, b)
+          if (distance < best.distance) best = { distance, side: Math.sign((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) }
+        }
+      }
+      return best
+    }
     const passers = shipped(id).people.filter(row => row[5] === 'ways').map(personPlacement)
     assert.ok(passers.length >= 7000, `${id}: ${passers.length} passers-by`)
-    const perArea = new Map()
+    const perArea = new Map(), sides = new Map()
     for (const { coordinate, bearing, walkM, id: person } of passers) {
       const [x, y] = toLocal(coordinate)
-      // Every quarter metre of the walk, as the bake checks it.
+      // Every quarter metre of the walk, as the bake checks it, keeps to a public way and to the areas, and the whole
+      // figure keeps out of the Arsenale.
       for (let d = 0; d <= Math.abs(walkM); d += 0.25) {
         const along = Math.sign(walkM) * d, angle = bearing * Math.PI / 180
-        assert.ok(!arsenale.at(x + along * Math.sin(angle), y + along * Math.cos(angle)), `${person} walks in the Arsenale`)
+        const [px, py] = [x + along * Math.sin(angle), y + along * Math.cos(angle)]
+        assert.ok(nearest(px, py).distance <= wayTolerance(rule) + 0.01, `${person} leaves the way ${d} m into its walk`)
+        assert.ok(areas.at(px, py), `${person} leaves the city areas ${d} m into its walk`)
+        for (let k = 0; k <= 12; k++) {
+          const r = k ? reach + clearanceM : 0
+          assert.ok(!arsenale.at(px + r * Math.cos(k * Math.PI / 6), py + r * Math.sin(k * Math.PI / 6)), `${person} reaches into the Arsenale`)
+        }
       }
       perArea.set(areas.at(x, y), (perArea.get(areas.at(x, y)) ?? 0) + 1)
+      const { side } = nearest(x, y)
+      sides.set(side, (sides.get(side) ?? 0) + 1)
     }
     for (const area of cityAreas) assert.ok(perArea.get(area) >= 200, `${id} ${area}: ${perArea.get(area)} passers-by`)
+    // Passers-by use both sides of a way, each walking there and back in their lane.
+    assert.ok(sides.get(1) > passers.length / 4 && sides.get(-1) > passers.length / 4, `${id}: sides ${JSON.stringify([...sides])}`)
     // Streets walk longer stretches than the six metres of a site, within the rule's limit.
     const walks = passers.map(({ walkM }) => Math.abs(walkM))
     assert.ok(walks.filter(walk => walk > 6).length > passers.length / 3 && Math.max(...walks) <= rule.maxWalkM, id)

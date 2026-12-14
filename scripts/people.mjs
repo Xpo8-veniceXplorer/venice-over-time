@@ -198,20 +198,23 @@ function closedGround(rule) {
 }
 
 /**
- * Points along the public ways of the pinned modern map inside the rule's areas, one every `spacingM`, each with the
- * way's direction there. Bridges, covered passages and the closed precincts the rule names (district-work records) are
+ * The public ways of the pinned modern map that a rule walks: their lines in local metres, the rule's areas and closed
+ * precincts, and points along the lines inside the areas, one every `spacingM`, each with the way's direction there and
+ * the line it lies on. Bridges, covered passages and the closed precincts the rule names (district-work records) are
  * left out. Each tile keeps only the points inside its own extent, so a way that runs into the next tile's margin is not
  * counted twice.
  * @param {{areas: string[], ways: string[], spacingM: number, closed?: string[]}} rule
- * @returns {{id: string, coordinate: number[], along: number[]}[]}
+ * @returns {{anchors: {id: string, coordinate: number[], along: number[], line: number}[], lines: number[][][],
+ *   areas: PolygonIndex, closed: PolygonIndex}}
  */
-export function wayAnchors(rule) {
+export function wayGround(rule) {
   const key = JSON.stringify([rule.areas, rule.ways, rule.spacingM, rule.closed])
   if (wayCache.has(key)) return wayCache.get(key)
   const areas = new PolygonIndex()
   for (const { rings } of areaPolygons(rule.areas)) areas.add(rings)
   const closed = closedGround(rule)
   const anchors = []
+  const lines = []
   const folder = join(root, 'public/modern/14')
   const numbers = names => names.map(name => Number(name.replace(/\.pbf$/, ''))).sort((a, b) => a - b)
   for (const tx of numbers(readdirSync(folder))) for (const ty of numbers(readdirSync(join(folder, String(tx))))) {
@@ -222,12 +225,13 @@ export function wayAnchors(rule) {
       const { class: kind, subclass, brunnel } = feature.properties
       if (kind !== 'path' || !rule.ways.includes(String(subclass)) || brunnel) continue
       const geometry = feature.toGeoJSON(tx, ty, 14).geometry
-      const lines = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.type === 'MultiLineString'
+      const paths = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.type === 'MultiLineString'
         ? geometry.coordinates : polygonsOf(geometry).flat()
-      for (const line of lines) {
+      for (const coordinates of paths) {
+        const line = coordinates.map(toLocal)
         let next = rule.spacingM / 2, walked = 0
         for (let k = 1; k < line.length; k++) {
-          const [ax, ay] = toLocal(line[k - 1]), [bx, by] = toLocal(line[k])
+          const [ax, ay] = line[k - 1], [bx, by] = line[k]
           const length = Math.hypot(bx - ax, by - ay)
           for (; length && next <= walked + length; next += rule.spacingM) {
             const t = (next - walked) / length
@@ -235,16 +239,28 @@ export function wayAnchors(rule) {
             const [lng, lat] = toLngLat([x, y])
             if (lng < west || lng >= east || lat < south || lat >= north || !areas.at(x, y) || closed.at(x, y)) continue
             anchors.push({ id: 'w' + anchors.length.toString(36), coordinate: [+lng.toFixed(7), +lat.toFixed(7)],
-              along: [(bx - ax) / length, (by - ay) / length] })
+              along: [(bx - ax) / length, (by - ay) / length], line: lines.length })
           }
           walked += length
         }
+        lines.push(line)
       }
     }
   }
-  wayCache.set(key, anchors)
-  return anchors
+  const ground = { anchors, lines, areas, closed }
+  wayCache.set(key, ground)
+  return ground
 }
+/** The points along a rule's public ways. @param {Parameters<typeof wayGround>[0]} rule */
+export const wayAnchors = rule => wayGround(rule).anchors
+
+/** The distance from a point to a line of local metres. @param {number[][]} line */
+export const lineDistance = ([x, y], line) => line.slice(1).reduce((nearest, b, k) => Math.min(nearest, segmentDistance([x, y], line[k], b)), Infinity)
+/** How far from its way a passer-by may stand: the outermost lane, with a quarter metre for a walk's rounded bearing. */
+export const wayTolerance = rule => Math.max(...rule.lanesM.map(Math.abs)) + 0.25
+/** Points round a figure's reach, as the open-ground test samples them. @param {number} reach */
+const reachSamples = reach => [[0, 0], ...Array.from({ length: 12 }, (_, k) =>
+  [Math.cos(k * Math.PI / 6) * (reach + clearanceM), Math.sin(k * Math.PI / 6) * (reach + clearanceM)])]
 
 /** The people placed so far, found by the 4 m cells around a point. */
 class Crowd {
@@ -284,7 +300,7 @@ function busier(rule, x, y) {
 
 /** Use the same anchors when loading nearby obstacles and when placing the people. */
 function sitesFor(id, rule) {
-  if (rule.anchors === 'ways') return wayAnchors(rule)
+  if (rule.anchors === 'ways') return wayGround(rule).anchors
   if (rule.anchors === 'campi') {
     // The public spaces survive the removal of the wellheads themselves.
     return campoFixturesFor('1500').map(({ id, coordinate }) => ({ id, coordinate }))
@@ -447,9 +463,15 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
 
   /** @type {Record<string, {anchors: number, target: number, placed: number}>} */
   const stats = {}
-  // Where each rule's people may not stand or walk, such as the Arsenale for passers-by.
-  const closedFor = Object.fromEntries(Object.entries(record.rules ?? {}).filter(([, rule]) => rule.closed)
-    .map(([ruleId, rule]) => [ruleId, closedGround(rule)]))
+  // A passer-by keeps to the way that supplied their point: near its line, inside the rule's areas and with their whole
+  // reach outside its closed precincts, both where they stand and at every step of their walk.
+  const keepsTo = Object.fromEntries(Object.entries(record.rules ?? {}).filter(([, rule]) => rule.anchors === 'ways')
+    .map(([ruleId, rule]) => {
+      const { lines, areas, closed } = wayGround(rule)
+      const tolerance = wayTolerance(rule)
+      return [ruleId, (anchor, x, y, reach) => lineDistance([x, y], lines[anchor.line]) <= tolerance && Boolean(areas.at(x, y)) &&
+        !reachSamples(reach).some(([dx, dy]) => closed.at(x + dx, y + dy))]
+    }))
   for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
     const anchors = rule.anchors === 'wellheads' ? wells.map(({ id, x, y }) => ({ id, x, y, radius: rule.radiusM }))
       : rule.anchors === 'plots' ? plots.filter(({ use }) => rule.uses.includes(use)).map(plot => {
@@ -459,7 +481,8 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
       })
         : sitesFor(record.edition, rule).map(site => {
           const [x, y] = toLocal(site.coordinate)
-          return { id: site.id, x, y, radius: site.radiusM ?? rule.radiusM, count: site.count ?? busier(rule, x, y), along: site.along }
+          return { id: site.id, x, y, radius: site.radiusM ?? rule.radiusM, count: site.count ?? busier(rule, x, y), along: site.along,
+            line: site.line }
         // A modern way counts only where it crosses the edition's own open ground, not its water or buildings.
         }).filter(anchor => !anchor.along || open(anchor.x, anchor.y, 0))
     const stat = stats[ruleId] = { anchors: anchors.length, target: 0, placed: 0 }
@@ -474,8 +497,8 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
         const reach = reaches[activity]
         let spot
         if (anchor.along) {
-          // On the way: at a seeded step along it, in a lane to the right of the direction of travel, or else at the
-          // stretch's other steps and in its other lanes, so passers-by spread along the street and keep to their side.
+          // On the way: at a seeded step along it and on a seeded side of it, or else at the stretch's other steps and
+          // lanes, so passers-by spread along and across the street.
           const [ux, uy] = anchor.along
           const half = rule.spacingM / 2
           const first = Math.floor(unitHash(key + 'start') * (4 * half + 1)) / 2 - half
@@ -485,8 +508,9 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
           for (const along of steps) {
             for (const lane of rule.lanesM) {
               const [x, y] = rounded(anchor.x + along * ux + side * lane * uy, anchor.y + along * uy - side * lane * ux)
-              if (!closedFor[ruleId]?.at(x, y) && clear(x, y, reach)) {
-                // The right-hand lane walks with the way's direction, the left-hand one against it.
+              if (keepsTo[ruleId](anchor, x, y, reach) && clear(x, y, reach)) {
+                // Face along the way's direction on its right-hand side and against it on the left. Every walk then goes
+                // there and back along the same lane.
                 spot = [x, y, Math.atan2(ux, uy) / radians + (side * lane < 0 || (!lane && side < 0) ? 180 : 0)]
                 break
               }
@@ -556,7 +580,7 @@ export function placePeople(record, { open, wells, plots, marsh = () => false })
       for (let d = 0.25; d <= maxWalk; d += 0.25) {
         const [x, y] = point(person, direction * d)
         if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y)) ||
-          closedFor[person.rule]?.at(x, y)) break
+          (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach))) break
         if (neighbours.some(other =>
           segmentDistance([x, y], [other.x, other.y], point(other, other.walkM ?? 0)) < person.reach + other.reach + clearanceM + 0.02)) break
         distance = d
