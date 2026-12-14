@@ -18,6 +18,12 @@ const documents = new Map([
   ['/it/research', '/it/research/'],
   ['/it/research/', '/it/research/'],
   ['/it/research/index.html', '/it/research/'],
+  ['/about', '/about/'],
+  ['/about/', '/about/'],
+  ['/about/index.html', '/about/'],
+  ['/it/about', '/it/about/'],
+  ['/it/about/', '/it/about/'],
+  ['/it/about/index.html', '/it/about/'],
 ])
 const manifest = '/collection-manifest.json'
 export const lagoon = '/modern/lagoon-context.geojson'

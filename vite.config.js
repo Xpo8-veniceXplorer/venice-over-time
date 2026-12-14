@@ -9,6 +9,7 @@ import { thirdPartyNoticesPlugin } from './scripts/third-party-notices.mjs'
 import { writeManifest } from './scripts/release/collection.mjs'
 import { defineConfig } from 'vite'
 import { reader, shell } from './src/template.js'
+import { aboutPage } from './src/about/page.js'
 import { validateCatalog } from './scripts/validate.js'
 import { places, editions } from './src/catalog.js'
 
@@ -34,14 +35,13 @@ export default defineConfig({
       transformIndexHtml(html, context) {
         const locale = context.path.startsWith('/it/') ? 'it' : 'en'
         const prefix = locale === 'it' ? '..' : '.'
-        return html.replace(
-          '<!--pocket-->',
-          () => shell(locale, prefix) + reader(locale, prefix),
-        )
+        return html
+          .replace('<!--pocket-->', () => shell(locale, prefix) + reader(locale, prefix))
+          .replace('<!--about-->', () => aboutPage(locale, locale === 'it' ? '../..' : '..'))
       },
     },
   ],
   build: {
-    rollupOptions: { input: { en: 'index.html', it: 'it/index.html', research: 'research/index.html', 'research-it': 'it/research/index.html' } },
+    rollupOptions: { input: { en: 'index.html', it: 'it/index.html', research: 'research/index.html', 'research-it': 'it/research/index.html', about: 'about/index.html', 'about-it': 'it/about/index.html' } },
   },
 })

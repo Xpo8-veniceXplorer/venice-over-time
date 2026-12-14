@@ -15,7 +15,8 @@ export const gapStatuses = ['archive', 'rights', 'source', 'contested']
 
 const binary = /\.(gz|png|jpe?g|pbf|woff2?)$/
 const gzippedJson = /\.(geo)?json\.gz$/
-const ignoredLinks = /^https?:\/\/(?:www\.w3\.org\/|localhost[:/]|127\.0\.0\.1[:/])/
+// Checkout links on the About page (src/about/support.js) are payments, not sources.
+const ignoredLinks = /^https?:\/\/(?:www\.w3\.org\/|localhost[:/]|127\.0\.0\.1[:/]|buy\.stripe\.com\/)/
 
 const walk = (root, dir) => {
   const full = join(root, dir)

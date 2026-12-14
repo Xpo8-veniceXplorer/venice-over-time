@@ -63,7 +63,7 @@ p { margin: 0; }
 code, .mono { font-family: var(--mono); font-size: .86em; }
 
 /* ---------- Header ---------- */
-/* The map's header (.mast in src/style.css): the brand, the Map and Research tabs and the same buttons. */
+/* The map's header (.mast in src/style.css): the brand, the Map, Research and About tabs and the same buttons. */
 
 .site-header {
   position: sticky;
@@ -138,8 +138,14 @@ code, .mono { font-family: var(--mono); font-size: .86em; }
   .more-menu { position: static; }
   .more-menu nav { left: 8px; right: 8px; width: auto; }
 }
+/* With the About tab, a phone keeps one row by dropping the Contribute button, which the More menu repeats. */
+@media (max-width: 440px) {
+  .mast-btn--contribute { display: none; }
+  .section-tab { padding: 0 6px; }
+}
 @media (max-width: 365px) {
   .brand { display: none; }
+  .section-tab { font-size: .8125rem; }
 }
 
 /* ---------- Page ---------- */
