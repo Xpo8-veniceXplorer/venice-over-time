@@ -1,0 +1,72 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1200",
+  "key": "northern-lagoon/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the c. 1000–c. 1346 corrections (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/northern-lagoon-c1200-donato-recheck.json",
+  "reviewedHead": "b09b19dd8",
+  "note": {
+    "en": "Round 2. Roof citation resolved. Both cards cite Dorigo, whose note 97 records the San Gregorio kiln’s 1197 rent of 12,000 curved tiles. The covering remains an inference at C. The shared nave tone preserves the c. 1200 drawing and review colours. Material review shows B on the apse brick and marble and C on the nave walls and roof. Colour review shows C throughout.",
+    "it": "Secondo passaggio. Citazione del manto risolta. Entrambe le schede citano Dorigo, la cui nota 97 documenta il canone di 12.000 coppi della fornace di San Gregorio nel 1197. Il manto resta un’inferenza di grado C. La tinta condivisa della navata conserva la rappresentazione del 1200 circa e i colori di revisione. Nella revisione Materiale, i laterizi e i marmi dell’abside sono B, mentre i muri della navata e il manto sono C. Nella revisione Colore, tutte le parti sono C."
+  },
+  "round1Note": {
+    "en": "The apse and ground cards agree in English and Italian. The roof shape and covering and the simplified nave and aisle fabric hold at C. The church and ground have no D in their records or review colours. The ground is C for appearance and N for height and roof.",
+    "it": "Le schede dell’abside e della riva concordano in inglese e in italiano. La forma e il manto delle coperture e la muratura schematica della navata e delle navatelle sono sostenuti al grado C. La chiesa e la riva non presentano gradi D nelle schede o nei colori di revisione. La riva ha grado C per l’aspetto e N per altezza e copertura."
+  },
+  "method": {
+    "en": "Re-checked only the named features against the accuracy standard. Compared base 1350f807e and head b29bd4d5f using the rendered feature-card HTML in both languages, MapLibre style inputs and the actual Three.js material finish function on the head and base meshes. Made no browser capture.",
+    "it": "Riverifica dei soli elementi indicati secondo il criterio di accuratezza. Confronto tra la base 1350f807e e il commit b29bd4d5f tramite l’HTML delle schede nelle due lingue, i dati di stile di MapLibre e la funzione Three.js che applica le finiture alle mesh. La verifica non ha prodotto schermate del browser."
+  },
+  "features": [
+    {
+      "id": "medieval-murano-donato-apse",
+      "sourceFiles": [
+        "src/murano-donato.js",
+        "src/period-materials.js",
+        "research/notes/early/early-1200-1346.md",
+        "research/data/early-c1160-sites.json"
+      ],
+      "graded": "Ruskin, The Stones of Venice II, ch. III, §§ XIII–XIX and plate I, records the nave and aisles, seven plinth faces, roughly 1.68 m lower shafts, the two orders and the yellow structural and red decorative brick with marble shafts and inlay. The surviving church fixes the alignment and supports the conical apse roof, nave gable and aisle lean-tos by continuity. Ponti’s c. 1860–70 photograph is the cited later scale reference for the gallery and cornice. Dorigo assigns the free central apse to the Romanesque rebuilding and the inscription dates the pavement to September 1141. The later plan and evidence support C for alignment, footprint, model height, roof shape and persistence to the edition. Ruskin’s material descriptions support B for the apse brick and marble. The model’s colours and simplified nave and aisle walls remain C.",
+      "rendered": "All six primary grades are C. In Roof, Appearance and Colour review the mesh is C ochre (#c69338). In Material review the apse brick and marble are B blue (#5477ad), with the roof and plain nave and aisle walls C ochre. Both cards show C for the curved clay covering and distinguish the inferred plain walls from the attested apse material. The plain mesh keeps the earlier geometry and roof tone (#857267), the same tone as c. 1346.",
+      "dated": "Dorigo, note 97, cites a December 1197 rent of 12,000 coppi from a San Gregorio kiln already in operation. It establishes local availability by 1197. The standing lagoon church comparison and the recorded availability support curved tile as an inference at c. 1200. The cited Torcello catalogue record is summarized in the project evidence register and returned HTTP 401 during direct verification.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-murano-donato-ground",
+      "sourceFiles": [
+        "research/data/early-medieval.json",
+        "research/data/early-c1160-sites.json",
+        "src/early-style.js"
+      ],
+      "graded": "The surviving church and dated pavement support an inferred settled bank in approximate position and extent and make trodden open ground and yards plausible. Both languages state the limits of the evidence for the extent, precinct boundary, ground level and finish. The land polygon takes the standard settled-ground treatment, with C for position, footprint, appearance and date, and N for structural height and roofing.",
+      "rendered": "Appearance review now gives C ochre (#c69338). Height and roof review use the neutral N fill (#dedcd4). Material and Colour reviews use the natural ground fill.",
+      "decision": "holds"
+    }
+  ],
+  "observations": [
+    {
+      "id": "medieval-murano-donato-apse",
+      "attribute": "roof covering citation",
+      "finding": "The bilingual material note can say that curved tiles are attested by 1197. Dorigo describes an already operating kiln. The material note’s source list can also cite Dorigo directly.",
+      "blocking": false
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Compared 1350f807e with b29bd4d5f. No generated settlement, terrain, people, boat, tile or roof outputs differ. Compared the English and Italian feature-card HTML, MapLibre styles and Three.js review finishes across the early editions at low, working and high water. The only card changes are the c. 1100 market card and the c. 1200 and c. 1346 Donato apse and ground cards. Only the two Donato editions have review colour changes. The focused Donato, northern lagoon, c. 1100 edition, c. 1100 settlement and terrain, reader, roof form, material, medieval edge, research directory, people and boat suites report 254 passed, 9 skipped and 0 failures.",
+    "Round 2 at b09b19dd8. Compared the English and Italian feature-card HTML, MapLibre style inputs and Three.js landmark geometry and production mesh finishes across the ten early editions at low, working and high water against b29bd4d5f and 1350f807e. The round-2 differences are confined to the market and Donato cards and Donato c. 1346 review colours. No committed generated output differs. Focused suites: 227 passed, 9 skipped, 0 failed. No browser capture."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the c. 1000–c. 1346 corrections (GPT Sol)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Round 2. Roof citation resolved. Both cards cite Dorigo, whose note 97 records the San Gregorio kiln’s 1197 rent of 12,000 curved tiles. The covering remains an inference at C. The shared nave tone preserves the c. 1200 drawing and review colours. Material review shows B on the apse brick and marble and C on the nave walls and roof. Colour review shows C throughout.",
+      "it": "Secondo passaggio. Citazione del manto risolta. Entrambe le schede citano Dorigo, la cui nota 97 documenta il canone di 12.000 coppi della fornace di San Gregorio nel 1197. Il manto resta un’inferenza di grado C. La tinta condivisa della navata conserva la rappresentazione del 1200 circa e i colori di revisione. Nella revisione Materiale, i laterizi e i marmi dell’abside sono B, mentre i muri della navata e il manto sono C. Nella revisione Colore, tutte le parti sono C."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1200-donato-recheck.json"
+  }
+}

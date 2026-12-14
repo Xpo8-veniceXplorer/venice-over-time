@@ -24,7 +24,7 @@ The San Marco core table locates BS4 under the basilica and B5 before it, with d
 
 ### `pre1000-land-and-water-use-land-shares` · Open
 
-Agazzi reproduces Dorigo's sheets for the main Rialto market (figs. 3–4). The 1051 property division explicitly includes dwellings, shops, a vineyard, a vegetable plot and vacant land, demonstrating local mixed uses. Hocquet's review interprets the wider mapped urbanization at a later date. The early core and excavation windows date local conversion of tidal surfaces; a medieval parish area is an unsuitable denominator when its water edge and phase differ. [Agazzi, figs. 3–4](https://doi.org/10.30687/978-88-6969-729-6/002) · [Hocquet's review](https://doi.org/10.3917/rhis.042.0413i)
+Agazzi reproduces Dorigo's sheets for the main Rialto market (figs. 3–4). The 1051 property division explicitly includes dwellings, shops, a vegetable plot and vacant land on the Rialto bank, demonstrating local mixed uses. The vineyard it also records lay on Murano, “una vinea quod nos habemus in murianas”, and was left undivided ([Baracchi, doc. II, p. 319](https://archive.org/details/ArchivioVeneto6)). Hocquet's review interprets the wider mapped urbanization at a later date. The early core and excavation windows date local conversion of tidal surfaces; a medieval parish area is an unsuitable denominator when its water edge and phase differ. [Agazzi, figs. 3–4](https://doi.org/10.30687/978-88-6969-729-6/002) · [Hocquet's review](https://doi.org/10.3917/rhis.042.0413i)
 
 **Proposed text.** Local maps and deeds attest mixed land uses with different geographic coverage and dates. Pre-1000 percentages remain estimates.
 

@@ -103,7 +103,7 @@ The generic church is the 13 × 18 m volume of c. 1000, 7 m high: position and f
 
 **The ducal centre is a detailed site** and carries no D:
 
-- **The Contarini church**, consecrated in 1094, survives as the core of today’s basilica. It is drawn with the body and low brick domes of the c. 1200 edition: the same surviving fabric and measured surveys give its plan (position A, footprint C) and its walls and low domes (height C, roof C, appearance C, Lorenzoni’s low domes and exposed brick). Its date is C: the Procuratoria’s chronology, the consecration record not read. The marble skin, the raised lead domes, the horses and the marble and bronze west front are later. The west narthex drawn for c. 1200 is left out, because no source read dates it to 1094.
+- **The Contarini church**, consecrated in 1094, survives as the core of today’s basilica. It is drawn with the body and low brick domes of the c. 1200 edition: the same surviving fabric and measured surveys give its plan (position A, footprint C) and its walls and low domes (height C, roof C, appearance C, Lorenzoni’s low domes and exposed brick). Its date is C in the drawn record, from the Procuratoria’s chronology. The *Annales Venetici breves* give the day, 8 October 1094 ([MGH SS 14, p. 70](https://archive.org/details/gri_33125006186684/page/70/mode/1up)), read for [c. 1120](early-1120.md#written-anchors), which grades the date B. The marble skin, the raised lead domes, the horses and the marble and bronze west front are later. The west narthex drawn for c. 1200 is left out, because no source read dates it to 1094.
 - **The old castle** stands beside it as at c. 1000: the enclosure, towers and hall as plans on the ground without height (height and roof N), clipped where the Contarini church stands (52 m² of the enclosure, 6 m² of a tower). Date B for the enclosure and hall, C for the three towers.
 - **The campanile** is the shaft of c. 1000: only its base, without height or roof, since no source gives its height before 1148.
 - **The first San Marco** is gone.
@@ -133,6 +133,6 @@ node scripts/early-settlement.mjs
 - **Population.** None is known for c. 1100; the counts follow the packet’s densities on the ground each hamlet holds, and several hamlets draw fewer households than at c. 1000.
 - **The market block’s corners and bearing.** Dorigo gives its size; Agazzi’s chapter could not be read for its plan.
 - **The San Silvestro vineyard’s place and size** beside the church, and the deed behind Agazzi’s date of 1098.
-- **San Marco’s west narthex** in 1094, and the day of the consecration and a primary record for 1063.
+- **San Marco’s west narthex** in 1094, and a primary record for 1063.
 - **Torcello’s campanile and Santa Fosca** before 1100, and the cathedral’s roof covering in 1100.
 - **The parishes marked unknown**, whose first records before 1100 the *Codice diplomatico veneziano* holds (ASVe).

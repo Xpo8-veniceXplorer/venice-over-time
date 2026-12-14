@@ -180,7 +180,8 @@ test('northern and Lido terrain and open ground in c. 1200 and c. 1346 grade the
 
 test('the Murano and Malamocco village records keep the same grades in c. 1200 and c. 1346', () => {
   for (const [id, grades] of [
-    ['medieval-murano-donato-ground', ['C', 'C', 'D', 'N', 'D', 'C']],
+    // Santi Maria e Donato's ground lies in a detailed site after 900: it has no height, and its surface is inferred.
+    ['medieval-murano-donato-ground', ['C', 'C', 'N', 'N', 'C', 'C']],
     ['medieval-murano-donato-blocks', ['C', 'D', 'D', 'D', 'D', 'C']],
     ['medieval-new-malamocco-ground', ['C', 'D', 'D', 'N', 'D', 'C']],
     ['medieval-new-malamocco-blocks', ['C', 'D', 'D', 'D', 'D', 'C']],

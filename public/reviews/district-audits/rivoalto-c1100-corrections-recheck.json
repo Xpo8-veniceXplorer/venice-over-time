@@ -1,0 +1,80 @@
+{
+  "area": "rivoalto",
+  "edition": "c1100",
+  "key": "rivoalto/c1100",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the c. 1000–c. 1346 corrections (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/rivoalto-c1100-corrections-recheck.json",
+  "reviewedHead": "5fffd75553d41406ffb22dfb41e5860a19cd0266",
+  "note": {
+    "en": "Round 2. Both market card notes cite Baracchi, doc. II, p. 319 for the undivided Murano vineyard. The card lists baracchi-1873, which is defined in the same data file.",
+    "it": "Secondo passaggio. Entrambe le versioni della scheda del mercato citano Baracchi, doc. II, p. 319 per la vigna di Murano rimasta indivisa. La scheda indica la fonte baracchi-1873, definita nello stesso file."
+  },
+  "round1Note": {
+    "en": "The two market cards remove the vineyard from the Rialto inventory. Both still omit Murano. Baracchi’s transcription places the vineyard on Murano and explicitly lists it among the holdings left undivided. The market drawing, its grades, the other Rivoalto cards and review colours agree with the base.",
+    "it": "Le due versioni della scheda del mercato tolgono la vigna dall’elenco dei beni di Rialto. In entrambe manca ancora l’indicazione di Murano. La trascrizione di Baracchi colloca la vigna a Murano e la elenca espressamente tra i beni rimasti indivisi. La rappresentazione e i gradi del mercato, le altre schede di Rivoalto e i colori di revisione corrispondono alla base."
+  },
+  "method": {
+    "en": "Re-checked only the named features against the accuracy standard. Compared base 1350f807e and head b29bd4d5f using the rendered feature-card HTML in both languages, MapLibre style inputs and the actual Three.js material finish function on the head and base meshes. Made no browser capture.",
+    "it": "Riverifica dei soli elementi indicati secondo il criterio di accuratezza. Confronto tra la base 1350f807e e il commit b29bd4d5f tramite l’HTML delle schede nelle due lingue, i dati di stile di MapLibre e la funzione Three.js che applica le finiture alle mesh. La verifica non ha prodotto schermate del browser."
+  },
+  "features": [
+    {
+      "id": "rialto-market-block",
+      "sourceFiles": [
+        "research/data/early-c1100-sites.json",
+        "research/data/early-1000-1100.json",
+        "research/notes/early/early-1000-1100.md",
+        "research/notes/early/settlement-1100.md"
+      ],
+      "graded": "The market card retains C for position, footprint and appearance, N for height and roof, and B for date. Baracchi’s 1051 transcription, doc. II, pp. 317–319, gives shops, upper rooms, dwellings, empty land and a garden in the market holding. Dorigo gives the 300 × 240 Roman-foot parcels and names the Aurio in 1097. The alignment follows the reported 1808 parcels and the unpaved ground is an inference from the documented uses. This text correction changes none of those attributes.",
+      "rendered": "Both market card notes cite Baracchi, doc. II, p. 319 for the undivided Murano vineyard. The card lists baracchi-1873, which is defined in the same data file.",
+      "decision": "passed"
+    },
+    {
+      "id": "san-teodoro-early-church",
+      "sourceFiles": [
+        "research/data/early-rivoalto.json",
+        "research/data/early-c1100-sites.json",
+        "research/notes/early/settlement-1100.md",
+        "public/reviews/district-audits/rivoalto-c1100-independent.json"
+      ],
+      "graded": "The atlas gives San Teodoro its own site ID, san-teodoro, and draws it as the generic 7 m early church volume. The c. 1100 detailed ducal centre in the settlement note lists the Contarini church, old castle and campanile. The ordinary-volume classification permits the inherited D height, roof and appearance. Lorenzoni treats its earlier ducal role as hypothetical, so this is a statement about the scope of the detailed model.",
+      "decision": "holds"
+    }
+  ],
+  "observations": [
+    {
+      "id": "rialto-market-block",
+      "attribute": "bilingual vineyard text",
+      "finding": "The c. 1100 card omits the explicit location in both languages. The nearby San Silvestro vineyard mentioned elsewhere is a different holding.",
+      "fix": "Say in both market cards that the 1051 deed lists a vineyard on Murano, with Baracchi doc. II as the source.",
+      "blocking": false
+    },
+    {
+      "id": "gradenigo-1051",
+      "attribute": "disposition of the vineyard in the deed",
+      "finding": "Baracchi, doc. II, p. 319 places “una vinea quod nos habemus in murianas” under “excepto hoc quod inter nos indivisum remanet”. The new notes in several places say the deed divides or shares out that vineyard.",
+      "fix": "Change the relevant data and notes to say the deed records the vineyard on Murano among the holdings left undivided.",
+      "blocking": false
+    }
+  ],
+  "writtenAnchors": "The Annales Venetici breves, MGH SS 14, p. 70, explicitly give the eighth day of October and the year 1094. Baracchi doc. I gives die vigesimaquarta, indiction 6, for 24 April 1038. Castagnetti’s note 50 cites Gloria I, no. 197, for 2 April 1067, earlier than Dorigo’s 8 June 1077. The Agazzi PDF returned HTTP 403. Baracchi and Dorigo provide the source readings used here. The separate medieval-edges.json file is identical to base.",
+  "verdict": "passed",
+  "checksRun": [
+    "Compared 1350f807e with b29bd4d5f. No generated settlement, terrain, people, boat, tile or roof outputs differ. Compared the English and Italian feature-card HTML, MapLibre styles and Three.js review finishes across the early editions at low, working and high water. The only card changes are the c. 1100 market card and the c. 1200 and c. 1346 Donato apse and ground cards. Only the two Donato editions have review colour changes. The focused Donato, northern lagoon, c. 1100 edition, c. 1100 settlement and terrain, reader, roof form, material, medieval edge, research directory, people and boat suites report 254 passed, 9 skipped and 0 failures.",
+    "Round 2 at b09b19dd8. Compared the English and Italian feature-card HTML, MapLibre style inputs and Three.js landmark geometry and production mesh finishes across the ten early editions at low, working and high water against b29bd4d5f and 1350f807e. The round-2 differences are confined to the market and Donato cards and Donato c. 1346 review colours. No committed generated output differs. Focused suites: 227 passed, 9 skipped, 0 failed. No browser capture. Checked Baracchi’s edition directly. The vineyard on Murano follows “excepto hoc quod inter nos indivisum remanet” in doc. II, p. 319."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the c. 1000–c. 1346 corrections (GPT Sol)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Round 2. Both market card notes cite Baracchi, doc. II, p. 319 for the undivided Murano vineyard. The card lists baracchi-1873, which is defined in the same data file.",
+      "it": "Secondo passaggio. Entrambe le versioni della scheda del mercato citano Baracchi, doc. II, p. 319 per la vigna di Murano rimasta indivisa. La scheda indica la fonte baracchi-1873, definita nello stesso file."
+    },
+    "record": "/reviews/district-audits/rivoalto-c1100-corrections-recheck.json"
+  }
+}

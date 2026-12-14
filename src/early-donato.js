@@ -114,7 +114,7 @@ export function earlyDonatoLandmarks(eraId, features) {
   if (!features.some(({ properties }) => properties.id === donatoId)) return []
   return [{
     id: donatoId, coordinate: donatoAnchor, bearing: donatoBearing, pickable: true, checkExtrusions: true,
-    build: overview => buildDonato(overview, ['c1160', 'c1200'].includes(eraId) ? 'donato-nave' : brick,
+    build: overview => buildDonato(overview, 'donato-nave',
       eraId === 'c1160' ? 'donato-flanged-roof' : roof),
   }]
 }
