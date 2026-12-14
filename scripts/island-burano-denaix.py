@@ -4,11 +4,11 @@ Sheet 13 of Augusto Denaix's military survey of the lagoon (Università di Padov
 Burano, Mazzorbo and Torcello. Its scan states CC BY-NC-SA 4.0 and the owner has not decided whether the atlas may trace
 from it, so it is a presence check only, as on the Lido: nothing of the sheet's own geometry is copied. Each of today's
 blocks of Burano, between its streets and canals, is read on the sheet through an affine fit to the canals and San
-Martino, as built (house parcels), mixed (house parcels, with gardens or fields reaching an edge), garden (gardens,
+Martino, as built (house parcels), mixed (house parcels beside ground that reaches an edge, or unresolved), garden (gardens,
 orchards, fields and convent grounds) or open (boatyards, battery ground and bare shore). The built blocks form one
 block group, which replaces the conjectural canal rows in c. 1729, carried back, and in 1846, c. 1863, c. 1886 and 1913,
-carried forward. The mixed blocks are held open, because the bake fronts a whole block. c. 1600 is built back from
-c. 1729 by the bake.
+carried forward. The mixed blocks are held open, because the bake fronts a whole block. c. 1600 reverts the group to
+1500's conjectural rows (research/data/period-city/c1600-build.json).
 
 uv run --python 3.13 --with 'shapely==2.2.0' --with numpy --with mapbox-vector-tile --with pyproj==3.8.0 \
   python scripts/island-burano-denaix.py
@@ -48,41 +48,43 @@ SMALLEST = 40
 # The reading of each of today's blocks on the sheet, by a point inside the block (its representative point).
 READING = {
     'built': [
-        (6827.7, 6358.1), (6845.0, 6357.2), (6967.0, 6335.5), (6953.0, 6333.3), (6849.4, 6328.1), (6829.8, 6328.0),
-        (6860.1, 6325.8), (6803.8, 6317.3), (6893.0, 6315.6), (6941.1, 6314.5), (6970.6, 6312.3), (6730.9, 6309.8),
-        (6750.9, 6309.7), (6921.7, 6308.5), (6895.0, 6301.9), (7005.6, 6297.5), (6990.6, 6296.7), (6970.9, 6294.1),
-        (6900.9, 6286.3), (6943.9, 6285.9), (7030.2, 6279.6), (6965.1, 6276.2), (6891.4, 6272.9), (6913.4, 6268.4),
-        (6737.8, 6268.3), (6996.3, 6266.9), (7038.0, 6266.0), (6828.7, 6265.2), (6856.7, 6264.8), (6965.0, 6256.2),
-        (6701.2, 6251.1), (6681.1, 6246.7), (6837.8, 6229.2), (6668.9, 6221.9), (6802.5, 6220.0), (6655.5, 6203.5),
-        (6758.3, 6203.3), (6706.1, 6202.8), (6722.3, 6197.6), (6897.1, 6195.1), (6738.9, 6193.8), (6869.0, 6191.0),
-        (6662.7, 6189.2), (6678.0, 6185.4), (6698.9, 6183.8), (6699.9, 6167.1), (6898.1, 6163.0), (6689.9, 6161.5),
-        (6770.5, 6156.1), (6721.3, 6146.9), (6694.9, 6138.0), (7073.3, 6135.3), (6735.2, 6133.2), (6715.1, 6132.7),
-        (6609.6, 6130.3), (6626.5, 6125.8), (6650.0, 6125.8), (6700.2, 6119.5), (6830.1, 6118.9), (6711.3, 6111.7),
-        (6690.1, 6108.4), (7088.6, 6081.2), (7038.6, 6077.5), (6739.7, 6076.4), (7048.1, 6075.2), (6786.6, 6074.6),
-        (7004.6, 6074.1), (7073.6, 6069.8), (6841.4, 6069.3), (7060.6, 6068.2), (6991.8, 6064.9), (6749.0, 6064.1),
+        (6827.7, 6358.1), (6967.0, 6335.5), (6953.0, 6333.3), (6849.4, 6328.1), (6829.8, 6328.0), (6803.8, 6317.3),
+        (6970.6, 6312.3), (6730.9, 6309.8), (6921.7, 6308.5), (6895.0, 6301.9), (6990.6, 6296.7), (6970.9, 6294.1),
+        (6900.9, 6286.3), (6943.9, 6285.9), (6965.1, 6276.2), (6891.4, 6272.9), (6913.4, 6268.4), (6737.8, 6268.3),
+        (6996.3, 6266.9), (7038.0, 6266.0), (6856.7, 6264.8), (6965.0, 6256.2), (6701.2, 6251.1), (6681.1, 6246.7),
+        (6837.8, 6229.2), (6668.9, 6221.9), (6802.5, 6220.0), (6655.5, 6203.5), (6758.3, 6203.3), (6706.1, 6202.8),
+        (6722.3, 6197.6), (6897.1, 6195.1), (6738.9, 6193.8), (6869.0, 6191.0), (6662.7, 6189.2), (6678.0, 6185.4),
+        (6698.9, 6183.8), (6699.9, 6167.1), (6898.1, 6163.0), (6689.9, 6161.5), (6770.5, 6156.1), (6721.3, 6146.9),
+        (6694.9, 6138.0), (6715.1, 6132.7), (6626.5, 6125.8), (6650.0, 6125.8), (6700.2, 6119.5), (6830.1, 6118.9),
+        (6711.3, 6111.7), (6690.1, 6108.4), (7088.6, 6081.2), (7038.6, 6077.5), (6739.7, 6076.4), (7048.1, 6075.2),
+        (6786.6, 6074.6), (7004.6, 6074.1), (7073.6, 6069.8), (7060.6, 6068.2), (6991.8, 6064.9), (6749.0, 6064.1),
         (7044.9, 6062.6), (6768.1, 6059.8), (6722.8, 6054.2), (7053.0, 6051.0), (6733.8, 6048.9), (7033.8, 6046.1),
         (6750.8, 6044.9), (7005.1, 6035.6), (6728.3, 6030.6), (7039.9, 6029.3), (7018.2, 6028.4), (6997.5, 6028.2),
         (6775.3, 6026.5), (6749.7, 6024.5), (6827.9, 6020.9), (7016.8, 6018.2), (6734.8, 6012.3), (6844.1, 6010.3),
-        (6988.7, 6008.5), (7011.8, 6007.5), (6864.7, 6006.8), (6844.5, 5992.6), (6872.6, 5988.6), (6738.0, 5986.4),
-        (6861.7, 5964.8), (6883.6, 5963.7), (6821.0, 5959.9), (6908.7, 5935.6), (6877.1, 5933.9),
+        (6864.7, 6006.8), (6844.5, 5992.6), (6872.6, 5988.6), (6738.0, 5986.4), (6861.7, 5964.8), (6883.6, 5963.7),
+        (6908.7, 5935.6),
     ],
-    # Blocks where the sheet draws houses and also gardens, fields or the convent garden reaching a street, canal or the
-    # shore. The bake fronts a whole block, so these are held open until their frontages are read edge by edge.
+    # Blocks where the sheet draws houses beside gardens, fields, the convent garden, yards or open shore that reach a
+    # street, canal or the shore, or where the reading at an edge is unresolved within the fit's error. The bake fronts a
+    # whole block, so these are held open until their frontages are read edge by edge.
     'mixed': [
-        (6776.5, 6314.5), (6779.6, 6263.8), (6657.0, 6254.1), (6795.5, 6183.1), (6636.0, 6151.9),
-        (6802.2, 6149.3), (6946.7, 6134.9), (6773.4, 6115.9), (6689.9, 6088.5), (6803.1, 5943.9),
+        (6845.0, 6357.2), (6893.0, 6315.6), (6776.5, 6314.5), (6941.1, 6314.5), (7005.6, 6297.5), (7030.2, 6279.6),
+        (6828.7, 6265.2), (6779.6, 6263.8), (6657.0, 6254.1), (6795.5, 6183.1), (6636.0, 6151.9), (6802.2, 6149.3),
+        (6946.7, 6134.9), (6735.2, 6133.2), (6773.4, 6115.9), (6689.9, 6088.5), (6841.4, 6069.3), (7011.8, 6007.5),
+        (6821.0, 5959.9), (6803.1, 5943.9),
     ],
     'garden': [
-        (6590.4, 6355.7), (6786.0, 6354.1), (6733.6, 6350.2), (6582.2, 6321.9), (6657.6, 6318.5), (6548.7, 6291.9),
-        (7046.7, 6286.5), (6588.7, 6284.5), (6509.0, 6249.0), (6618.5, 6247.1), (6947.3, 6229.9), (7081.7, 6217.4),
-        (7061.4, 6212.3), (7100.5, 6209.4), (6976.1, 6207.8), (7110.8, 6151.1), (7132.5, 6133.5), (7043.0, 6131.4),
-        (7099.0, 6130.6), (7097.0, 6112.3), (7110.6, 6090.1), (6633.1, 6080.2), (7099.9, 6039.2), (7081.6, 6037.1),
-        (7070.1, 6034.3), (6661.9, 6033.6), (7058.9, 6025.3), (6710.3, 6018.4), (7049.8, 6010.4), (6982.0, 5984.7),
-        (6752.2, 5971.3), (6954.8, 5943.2), (6958.9, 5925.7),
+        (6590.4, 6355.7), (6786.0, 6354.1), (6733.6, 6350.2), (6582.2, 6321.9), (6657.6, 6318.5), (6750.9, 6309.7),
+        (6548.7, 6291.9), (7046.7, 6286.5), (6588.7, 6284.5), (6509.0, 6249.0), (6618.5, 6247.1), (6947.3, 6229.9),
+        (7081.7, 6217.4), (7061.4, 6212.3), (7100.5, 6209.4), (6976.1, 6207.8), (7110.8, 6151.1), (7132.5, 6133.5),
+        (7043.0, 6131.4), (7099.0, 6130.6), (7097.0, 6112.3), (7110.6, 6090.1), (6633.1, 6080.2), (7099.9, 6039.2),
+        (7081.6, 6037.1), (7070.1, 6034.3), (6661.9, 6033.6), (7058.9, 6025.3), (6710.3, 6018.4), (7049.8, 6010.4),
+        (6982.0, 5984.7), (6752.2, 5971.3), (6954.8, 5943.2), (6958.9, 5925.7),
     ],
     'open': [
-        (6661.2, 6388.2), (6613.4, 6380.6), (6606.8, 6373.8), (6693.9, 6355.2), (6903.2, 6341.0), (7132.8, 6094.2),
-        (7125.5, 6073.4), (7109.3, 6063.8), (7102.0, 6022.4), (6736.5, 5970.4),
+        (6661.2, 6388.2), (6613.4, 6380.6), (6606.8, 6373.8), (6693.9, 6355.2), (6903.2, 6341.0), (6860.1, 6325.8),
+        (7073.3, 6135.3), (6609.6, 6130.3), (7132.8, 6094.2), (7125.5, 6073.4), (7109.3, 6063.8), (7102.0, 6022.4),
+        (6988.7, 6008.5), (6736.5, 5970.4), (6877.1, 5933.9),
     ],
     # San Martino's block, which the landmark model and its site clearance hold.
     'site': [(6924.6, 5997.8)],
@@ -118,8 +120,8 @@ def note(direction, fit):
     if direction == 'back':
         return {'en': f'{method} No dated change between about 1729 and 1810 is recorded in these blocks, so they are carried back at C. Paoletti calls the island always very populous. The two storeys are nominal.',
                 'it': f'{metodo} Nessun cambiamento datato fra il 1729 circa e il 1810 è registrato in questi isolati, perciò sono riportati indietro con grado C. Paoletti dice l’isola sempre popolatissima. I due piani sono nominali.'}
-    return {'en': f'{method} No dated growth after 1810 is recorded, so the blocks of 1809–1811 are carried forward at C, as the 1837 and 1847 accounts of a crowded island allow; houses added after 1810 are not drawn. The two storeys are nominal.',
-            'it': f'{metodo} Nessuna crescita datata dopo il 1810 è registrata, perciò gli isolati del 1809–1811 sono riportati avanti con grado C, come consentono le descrizioni del 1837 e del 1847 di un’isola gremita; le case aggiunte dopo il 1810 non sono disegnate. I due piani sono nominali.'}
+    return {'en': f'{method} No dated growth after 1810 is recorded, so the evidenced core of 1809–1811 is carried forward at C, as the 1837 and 1847 accounts of a crowded island allow; how far building spread after 1810 is unresolved, and the blocks the sheet draws unbuilt stay open. The two storeys are nominal.',
+            'it': f'{metodo} Nessuna crescita datata dopo il 1810 è registrata, perciò il nucleo documentato del 1809–1811 è riportato avanti con grado C, come consentono le descrizioni del 1837 e del 1847 di un’isola gremita; quanto l’abitato si estese dopo il 1810 non è accertato, e gli isolati che il foglio disegna non costruiti restano liberi. I due piani sono nominali.'}
 
 
 def fit():

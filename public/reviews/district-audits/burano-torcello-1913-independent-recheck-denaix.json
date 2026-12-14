@@ -1,0 +1,41 @@
+{
+  "area": "burano-torcello",
+  "edition": "1913",
+  "key": "burano-torcello/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix.json",
+  "note": {
+    "en": "The 1913 edition carries forward the early core, including several unsupported rows at its margins. The photograph published in 1904 gives evidence for the visible frontages at Corte dei Vigneri, where the bake uses nominal house units.",
+    "it": "L’edizione del 1913 riprende il nucleo originario, comprese diverse file prive di riscontro lungo i margini. La fotografia pubblicata nel 1904 documenta i fronti visibili di Corte dei Vigneri, dove la generazione usa unità abitative indicative."
+  },
+  "method": {
+    "en": "Compared 12 SHA-256-sorted blocks, all ten mixed blocks and disputed edges with sheet 13 using the reproduced fit. Checked both languages, decoded slot 5 and compared the 1904 Corte dei Vigneri and Rio di Mezzo photographs with the evidence carried by the edition. The in-app camera views were unverified.",
+    "it": "Con l’adattamento riprodotto sono stati confrontati con il foglio 13 dodici isolati ordinati per SHA-256, tutti e dieci gli isolati misti e i margini dubbi. Sono state verificate entrambe le lingue, decodificata la fascia 5 e confrontate le fotografie del 1904 di Corte dei Vigneri e del Rio di Mezzo con le fonti usate nell’edizione. Le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "59dbab0b4b877d4daeba9d8fbaa03b353a790ffa",
+  "change": "islands-held-fabric, 1f8dbe984..59dbab0b4",
+  "rechecks": "/reviews/district-audits/burano-torcello-1913-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "canal-rows"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "The replacement occupies slot 5 and no canal rows survive. Correct the shared whole-block readings at (6750.9,6309.7), (6609.6,6130.3), (7011.8,6007.5) and (6821.0,5959.9). Use the Corte dei Vigneri photograph for the elevations and roof forms that can be matched to the depicted fronts, with C for the carry to 1913.",
+      "source": "Denaix sheet 13, Phaidra o:329315, Molmenti and Mantovani (1904), Internet Archive leaf n116, and decoded Burano city tiles"
+    }
+  ]
+}
