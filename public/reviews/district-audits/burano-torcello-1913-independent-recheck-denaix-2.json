@@ -1,0 +1,54 @@
+{
+  "area": "burano-torcello",
+  "edition": "1913",
+  "key": "burano-torcello/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix-2.json",
+  "previous": "/reviews/district-audits/burano-torcello-1913-independent-recheck-denaix.json",
+  "note": {
+    "en": "The corrected 1913 group carries forward the evidenced early core, and both languages explain that later development remains unresolved. At the canal end of Corte dei Vigneri, the new bake draws one-storey walls along the west frontage, where the photograph published in 1904 shows upper-storey windows.",
+    "it": "Il gruppo corretto del 1913 riprende il nucleo originario documentato, ed entrambe le lingue spiegano che lo sviluppo successivo resta da accertare. Allo sbocco sul canale della corte dei Vigneri, la nuova generazione disegna muri di un solo piano lungo il fronte occidentale, dove la fotografia pubblicata nel 1904 mostra finestre ai piani superiori."
+  },
+  "method": {
+    "en": "Re-read the four corrected blocks, eight held edges and four canal-edge strips on sheet 13, checked both languages and decoded slot 5. Located the court from its named course and canal approach, then compared Trombini’s photograph with the regenerated walls and their heights at the previous head. Exact matches for every photographed opening and the in-app camera views remain unverified.",
+    "it": "Sul foglio 13 sono stati riletti i quattro isolati corretti, gli otto margini tenuti in sospeso e le quattro fasce lungo i canali, quindi sono state verificate entrambe le lingue ed è stata decodificata la fascia 5. La corte è stata individuata dal tracciato con il suo nome e dallo sbocco sul canale, quindi la fotografia di Trombini è stata confrontata con i muri rigenerati e con le loro altezze nella versione precedente. La corrispondenza esatta di ogni apertura fotografata e le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "86e1bdad11d3614fcd7006d6f81d12506bfdb350",
+  "change": "islands-held-fabric, 59dbab0b4..86e1bdad1",
+  "rechecks": "/reviews/district-audits/burano-torcello-1913-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "canal-rows"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "Slot 5 has 712 Denaix wall IDs and zero canal-row wall IDs. Denaix walls occupy 77 of the 85 selected blocks and respect the corrected exclusions within tile precision. The other eight selected blocks were also empty at the previous head.",
+      "source": "Denaix sheet 13, Phaidra o:329315, the bilingual 1913 group and edition notes, and decoded Burano city tiles"
+    },
+    {
+      "ids": [
+        "island-block-burano-torcello-denaix-blocks-7-u9",
+        "island-block-burano-torcello-denaix-blocks-7-u10",
+        "island-block-burano-torcello-denaix-blocks-7-u11",
+        "island-block-burano-torcello-denaix-blocks-7-u12"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The objection fails for height. These regenerated west-side walls are 3.1 m high. Their outlines overlap walls previously drawn at 6.2 or 9.3 m, and Trombini’s view from across the canal shows upper floors on the west frontage at the entrance. Match the depicted frontages, correct their storey counts and use the roof forms and openings visible on the matched fronts, with C for the carry to 1913. The photograph is on leaf n117. Leaf n116 shows the Rio dei Cappuccini.",
+      "source": "F. Trombini’s Corte dei Vigneri photograph in Molmenti and Mantovani (1904), p. 111, Internet Archive leaf n117, OpenStreetMap way 180173727, and decoded z16 slot 5 walls at both heads"
+    }
+  ]
+}

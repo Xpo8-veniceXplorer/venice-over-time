@@ -1,0 +1,40 @@
+{
+  "area": "burano-torcello",
+  "edition": "c1600",
+  "key": "burano-torcello/c1600",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-c1600-independent-recheck-denaix-2.json",
+  "previous": "/reviews/district-audits/burano-torcello-c1600-independent-recheck-denaix.json",
+  "note": {
+    "en": "Around 1600, Burano shows the conjectural parish rows from 1500 within the area considered for the Denaix group. The bilingual reader explains that the settlement’s extent in 1600 is unknown and the Denaix group is held.",
+    "it": "Intorno al 1600 Burano mostra le file parrocchiali ipotetiche del 1500 entro l’area considerata per il gruppo Denaix. La scheda bilingue spiega che l’estensione dell’abitato nel 1600 è ignota e che il gruppo Denaix resta in sospeso."
+  },
+  "method": {
+    "en": "Re-read the four corrected blocks, eight held edges and four canal-edge strips on the fitted sheet 13. Compared the bilingual decision and reader, and decoded the changed tiles at zooms 12–16 to compare slots 0 and 0.5. In-app camera views remain unverified.",
+    "it": "Sul foglio 13 georeferenziato sono stati riletti i quattro isolati corretti, gli otto margini tenuti in sospeso e le quattro fasce lungo i canali. Sono state confrontate la decisione e la scheda bilingui e sono state decodificate le tessere modificate ai livelli di zoom 12–16 per confrontare le fasce temporali 0 e 0,5. Le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "86e1bdad11d3614fcd7006d6f81d12506bfdb350",
+  "change": "islands-held-fabric, 59dbab0b4..86e1bdad1",
+  "rechecks": "/reviews/district-audits/burano-torcello-c1600-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "parish-rows",
+        "burano-denaix-blocks"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "Slot 0.5 has 150 distinct parish-row wall IDs inside the reverted site and zero Denaix wall IDs. Burano and Torcello’s decoded slot 0 walls have identical geometry and active properties across the changed tiles at both heads.",
+      "source": "Denaix sheet 13, Phaidra o:329315, research/data/period-city/c1600-build.json, src/island-evidence.js, and decoded city tiles at zooms 12–16"
+    }
+  ]
+}

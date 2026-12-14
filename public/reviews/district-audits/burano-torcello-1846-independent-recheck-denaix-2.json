@@ -1,0 +1,39 @@
+{
+  "area": "burano-torcello",
+  "edition": "1846",
+  "key": "burano-torcello/1846",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after Denaix's blocks · Burano e Torcello (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/burano-torcello-1846-independent-recheck-denaix-2.json",
+  "previous": "/reviews/district-audits/burano-torcello-1846-independent-recheck-denaix.json",
+  "note": {
+    "en": "The 1846 edition carries forward the evidenced core of 1809–1811. The corrected orchard, boatyard and disputed margins stay outside the house rows, and the reader says the extent of later development is unresolved.",
+    "it": "L’edizione del 1846 riprende il nucleo documentato nel 1809–1811. Il frutteto, il cantiere e i margini dubbi riclassificati restano fuori dalle file di case, e la scheda indica che l’estensione dello sviluppo successivo resta da accertare."
+  },
+  "method": {
+    "en": "Re-read the four corrected blocks, eight held edges and four canal-edge strips on the fitted sheet 13. Compared the English and Italian group and edition notes, and decoded slot 2 against the classified blocks. In-app camera views remain unverified.",
+    "it": "Sul foglio 13 georeferenziato sono stati riletti i quattro isolati corretti, gli otto margini tenuti in sospeso e le quattro fasce lungo i canali. Sono state confrontate le note inglesi e italiane del gruppo e dell’edizione e sono stati verificati i muri decodificati della fascia 2 rispetto agli isolati classificati. Le viste nell’app restano da verificare."
+  },
+  "reviewedHead": "86e1bdad11d3614fcd7006d6f81d12506bfdb350",
+  "change": "islands-held-fabric, 59dbab0b4..86e1bdad1",
+  "rechecks": "/reviews/district-audits/burano-torcello-1846-island-life.json",
+  "checked": [
+    {
+      "ids": [
+        "denaix-blocks",
+        "canal-rows"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date",
+        "bilingual reader",
+        "edition scope"
+      ],
+      "finding": "Slot 2 has 712 Denaix wall IDs and zero canal-row wall IDs. Denaix walls occupy 77 of the 85 selected blocks and respect the corrected exclusions within tile precision. The other eight selected blocks were also empty at the previous head.",
+      "source": "Denaix sheet 13, Phaidra o:329315, the bilingual 1846 group and edition notes, and decoded Burano city tiles"
+    }
+  ]
+}
