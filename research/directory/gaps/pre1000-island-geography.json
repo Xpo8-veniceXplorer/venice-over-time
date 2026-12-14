@@ -1,7 +1,10 @@
 [
   {
     "id": "pre1000-island-geography-ammerman-map",
-    "areaEditions": ["rivoalto/c700", "rivoalto/c840"],
+    "areaEditions": [
+      "rivoalto/c700",
+      "rivoalto/c840"
+    ],
     "status": "source",
     "text": {
       "en": "Ammerman's map of the early archipelago was measured only from a small reproduction in Gelichi 2015. The article itself (Memoirs of the American Academy in Rome 48, 2003), its method and the full-size map with its soil, marsh and lake classes were not read.",
@@ -11,16 +14,19 @@
       "en": "Read Ammerman 2003 and trace the full-size map against the c. 1200 edges, keeping the soil, marsh and lake classes.",
       "it": "Leggere Ammerman 2003 e ricalcare la carta a piena scala sui margini del 1200 circa, mantenendo le classi suolo, barena e lago."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "notes": [
+      "research/notes/early/pre1000/island-geography.md",
+      "research/notes/early/gaps-archaeology-ground-and-buildings.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The original edition is identified. The available area measurements come from a reduced reproduction.",
-        "it": "L'edizione originale è identificata, ma le superfici sono state misurate da una riproduzione ridotta."
+        "en": "Searched for Ammerman 2003 in open copies: only the JSTOR record and a ResearchGate request page exist. The full-size map was not found.",
+        "it": "Ricerca di copie aperte di Ammerman 2003: esistono solo il record JSTOR e una pagina di richiesta su ResearchGate. La carta a piena scala non è stata trovata."
       },
       "next": {
-        "en": "Read the complete text and full-size figure, document class and control methods, and trace firm ground, marsh and lakes against dated terrain.",
-        "it": "Leggere testo e figura in scala originale, documentare metodo e controlli e tracciare terreno, barena e laghi sul paesaggio datato."
+        "en": "Read the article and full-size figure through JSTOR or a library, and trace its classes against dated terrain.",
+        "it": "Leggere l'articolo e la figura a piena scala tramite JSTOR o in biblioteca e ricalcarne le classi sul terreno datato."
       },
       "sources": [
         "https://www.jstor.org/stable/4238806"
@@ -29,7 +35,13 @@
   },
   {
     "id": "pre1000-island-geography-dorigo-maps",
-    "areaEditions": ["rivoalto/c840", "cannaregio/c1200", "dorsoduro/c1200", "san-polo/c1200", "santa-croce/c1200"],
+    "areaEditions": [
+      "rivoalto/c840",
+      "cannaregio/c1200",
+      "dorsoduro/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200"
+    ],
     "status": "rights",
     "text": {
       "en": "Dorigo's maps of the city's natural setting (Venezia origini, 1983) and of its physiognomy to the end of the 12th century (Venezia romanica, 2003), with his essays on the drying of the lakes of Luprio and Badoer, are known only through reviews. For c. 1000 the evidence is extrapolated back from them.",
@@ -39,7 +51,10 @@
       "en": "Consult the cartographic supplement of Venezia romanica in a library, trace the lakes, marshes and built ground of the late 12th century, and clear the reuse terms with the publisher.",
       "it": "Consultare in biblioteca il supplemento cartografico di Venezia romanica, ricalcare laghi, paludi e aree edificate della fine del XII secolo e definire con l'editore le condizioni di riuso."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "notes": [
+      "research/notes/early/pre1000/island-geography.md",
+      "research/notes/early/gaps-archaeology-ground-and-buildings.md"
+    ],
     "work": {
       "checked": "2026-12-11",
       "result": {
@@ -58,7 +73,10 @@
   },
   {
     "id": "pre1000-island-geography-sea-level-low-stand",
-    "areaEditions": ["rivoalto/c700", "rivoalto/c840"],
+    "areaEditions": [
+      "rivoalto/c700",
+      "rivoalto/c840"
+    ],
     "status": "contested",
     "text": {
       "en": "Zezza's model, followed by Gelichi's map of emerged deposits, needs a 9th-century low stand (−1.38 m against present sea level) that the repo's index-point fit does not show; Dorigo argues for a 9th–10th-century transgression and Hocquet for a rise. The size of the c. 840 islands depends on which is right.",
@@ -68,26 +86,32 @@
       "en": "Obtain Zezza's borehole surfaces (Venezia città d'acqua, 2014) and re-run the emerged-area model with the repo's sea levels and their low and high bounds; test it against dated early medieval surfaces such as Sant'Agostin.",
       "it": "Acquisire le superfici ricavate dai sondaggi di Zezza (Venezia città d'acqua, 2014) e ricalcolare le aree emerse con i livelli marini del progetto e i rispettivi limiti inferiore e superiore; verificarle sulle superfici altomedievali datate, come quella di Sant'Agostin."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/early-lagoon.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "notes": [
+      "research/notes/early/pre1000/island-geography.md",
+      "research/notes/early/early-lagoon.md",
+      "research/notes/early/gaps-archaeology-ground-and-buildings.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Zezza's model proposes a ninth-century low sea stand. The Sant'Agostin elevation measures a human-made surface attributed to around 1000. A datum-tied indicator is needed to distinguish the curves.",
-        "it": "Il modello di Zezza ipotizza una fase di mare basso nel IX secolo. La quota di Sant'Agostin riguarda un piano antropico attribuito circa al Mille e non discrimina le due curve."
+        "en": "Two new datum-tied indicators both show water rising to the 5th–6th century. At Cittanova, channels with bases about −1.45 m below present sea level carry lagoon fills of the 3rd–5th/6th century (Salvatori 1990, p. 304). At Passaora, shipworm bores at −1.79 m in 2nd–6th-century timbers fit a 5th-century sea level of about −1.80 m (Medas et al. 2025, pp. 117–118). Neither reaches the 9th century or lies in the Rialto group.",
+        "it": "Due nuovi indicatori riferiti a un datum mostrano entrambi l'acqua in crescita fino al V–VI secolo. A Cittanova, canalette con il fondo a circa −1,45 m sotto il livello attuale hanno riempimenti lagunari del III–V/VI secolo (Salvatori 1990, p. 304). A Passaora, fori di teredine a −1,79 m in legni del II–VI secolo concordano con un livello del mare del V secolo di circa −1,80 m (Medas et al. 2025, pp. 117–118). Nessuno dei due arriva al IX secolo né si trova nel gruppo di Rialto."
       },
       "next": {
-        "en": "Obtain Zezza's core control points and datum, run the open model at fixed alternative high and low waters, and validate against multiple dated natural intertidal surfaces and dated made ground separately.",
-        "it": "Acquisire controlli e datum di Zezza, ricalcolare scenari di acque alte e basse e validarli su superfici intertidali naturali e riporti datati distintamente."
+        "en": "Obtain Zezza's core control points and datum, and validate any 9th-century low stand against dated natural intertidal surfaces inside the Rialto group.",
+        "it": "Acquisire i punti di controllo e il datum dei carotaggi di Zezza e verificare un eventuale minimo del IX secolo su superfici intertidali naturali datate nel gruppo di Rialto."
       },
       "sources": [
-        "http://www.senecio.it/sag/Zezza%20F_Venezia.pdf",
-        "https://www.insula.it/images/pdf/resource/quadernipdf/Q05-03.pdf"
+        "https://locusglobus.it/documenti/venezia-origini/Sandro-Salvadori-Civitas-Nova-Eracliana-campagne-1987-1988.pdf",
+        "https://www.academia.edu/167419063/S_Medas_A_Asta_B_Mikac_P_Mozzi_S_Primon_Indagini_archeologiche_subacquee_nel_Canale_Passaora_Laguna_di_Venezia"
       ]
     }
   },
   {
     "id": "pre1000-island-geography-city-cores",
-    "areaEditions": ["rivoalto/c840"],
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
     "status": "source",
     "text": {
       "en": "The 500-core stratigraphy of the city and the levels of early medieval trampling surfaces (Primon, Mozzi et al.) are published only as an abstract, and several cores (Ponte Moro, the Molo, Molino Stucky, Corte Vicenza) are not located. Without them the natural ground at c. 840 cannot be mapped point by point.",
@@ -97,16 +121,19 @@
       "en": "Obtain the full study or its core database from the University of Padua, with core positions and the base of the made ground, and map the natural surface against the c. 840 water.",
       "it": "Ottenere lo studio completo o la banca dati dei carotaggi dall'Università di Padova, con la posizione dei sondaggi e la base dei riporti, e cartografare la superficie naturale rispetto al livello dell'acqua dell'840 circa."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "notes": [
+      "research/notes/early/pre1000/island-geography.md",
+      "research/notes/early/gaps-archaeology-ground-and-buildings.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Published profiles show that facies vary by sector. The database of about 500 cores is still needed for their locations and natural-surface elevations.",
-        "it": "I profili pubblicati mostrano facies diverse fra settori. Il database di circa 500 carotaggi, con posizioni e livelli naturali, resta necessario."
+        "en": "Searched for the full Primon–Mozzi study or its core database: no published paper or dataset beyond the abstract was found.",
+        "it": "Ricerca dello studio completo di Primon e Mozzi o del suo database di carotaggi: non è stato trovato alcun articolo o dataset oltre l'abstract."
       },
       "next": {
-        "en": "Get the coordinates, collar heights and natural/made-ground contacts for Ponte Moro, Molo, Stucky and Corte Vicenza and the comparable survey coverage.",
-        "it": "Acquisire coordinate, quote di testa e contatti naturale/riporto per Ponte Moro, Molo, Stucky e Corte Vicenza e una copertura confrontabile."
+        "en": "Get the coordinates, collar heights and natural/made-ground contacts for Ponte Moro, the Molo, Stucky and Corte Vicenza from the University of Padua.",
+        "it": "Ottenere dall'Università di Padova coordinate, quote di bocca pozzo e contatti tra suolo naturale e riporto per Ponte Moro, Molo, Stucky e Corte Vicenza."
       },
       "sources": [
         "https://amq.aiqua.it/index.php/amq/article/view/657"
@@ -115,7 +142,9 @@
   },
   {
     "id": "pre1000-island-geography-toponyms",
-    "areaEditions": ["rivoalto/c840"],
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
     "status": "source",
     "text": {
       "en": "The first charter mentions of Mendigola, Canaleclo, Biria, Luprio and the Gemine were not found in the sources read; c. 1000 positions rest on 19th-century toponymy and on Castagnetti.",
@@ -125,20 +154,23 @@
       "en": "Search the Codice diplomatico veneziano (Lanfranchi) and Lanfranchi and Zille 1958 for the earliest dated mention of each name and its parish.",
       "it": "Cercare nel Codice diplomatico veneziano (Lanfranchi) e in Lanfranchi e Zille 1958 la più antica menzione datata di ciascun nome e la relativa parrocchia."
     },
-    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"],
+    "notes": [
+      "research/notes/early/pre1000/island-geography.md",
+      "research/notes/early/gaps-archaeology-ground-and-buildings.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The chronicle places Gemine and Luprio in its account of the origins. The earliest dated attestations and corresponding parishes still need to be tabulated.",
-        "it": "La cronaca colloca Gemine e Luprio nel quadro delle origini. Manca una tabella con le prime attestazioni datate e le loro parrocchie."
+        "en": "The earliest dated mention of Luprio and the Gemine is the pact of January 880: \"Armatus tribunus de Luprius et Vigilius tribunus de Geminis\", with \"Lubiano Aulibado, primato de Lubrius\". It gives no parish. Mendigola, Canaleclo and Biria appear in none of the 36 deeds before 1000, so their first mention lies later, in the Codice diplomatico veneziano.",
+        "it": "La più antica menzione datata di Luprio e delle Gemine è il patto del gennaio 880: «Armatus tribunus de Luprius et Vigilius tribunus de Geminis», con «Lubiano Aulibado, primato de Lubrius». Non indica la parrocchia. Mendigola, Canaleclo e Biria non compaiono in nessuno dei 36 atti anteriori al Mille, quindi la loro prima menzione è più tarda, nel Codice diplomatico veneziano."
       },
       "next": {
-        "en": "Collate names and spelling variants in the CDV and Lanfranchi–Zille, preserving the distinction between a narrator's place name and a deed boundary.",
-        "it": "Collazionare nomi e varianti nel CDV e in Lanfranchi–Zille, distinguendo toponimi del narratore e confini documentari."
+        "en": "Search the Codice diplomatico veneziano and Lanfranchi and Zille 1958 for the first dated mention and parish of Mendigola, Canaleclo and Biria.",
+        "it": "Cercare nel Codice diplomatico veneziano e in Lanfranchi e Zille 1958 la prima menzione datata e la parrocchia di Mendigola, Canaleclo e Biria."
       },
       "sources": [
-        "https://archive.org/details/rerumitalicarums121card/page/87/mode/1up",
-        "https://doi.org/10.30687/978-88-6969-729-6/002"
+        "https://saame.it/fonte/documenti-veneziani-venezia-6/",
+        "https://saame.it/fonte/documenti-veneziani/"
       ]
     }
   }

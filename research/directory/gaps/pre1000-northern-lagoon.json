@@ -1,7 +1,9 @@
 [
   {
     "id": "pre1000-northern-lagoon-torcello-well-court-extent",
-    "areaEditions": ["northern-lagoon/c840"],
+    "areaEditions": [
+      "northern-lagoon/c840"
+    ],
     "status": "source",
     "text": {
       "en": "For c. 1000: how far the planned well-court district of Torcello extended beyond the 20 × 15 m Area 1000 trench, and whether its open court was the 300–500 m² campiello of the guide or the 25 × 40 m cistern pit of the excavation report. The house count for Torcello depends on it.",
@@ -11,25 +13,31 @@
       "en": "The full plans of Torcello scavata 2 (Area 1000 plan and sections), or a new trench or geophysical survey in the field east of the basilica.",
       "it": "Le piante complete di Torcello scavata 2 (pianta e sezioni dell'Area 1000), oppure un nuovo saggio o una prospezione geofisica nel campo a est della basilica."
     },
-    "notes": ["research/notes/early/pre1000/northern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/northern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Posts and a cistern attest the neighbourhood. The published dimensions cover a proposed campiello module and the cistern excavation.",
-        "it": "Il quartiere è attestato da pali e cisterna. Le misure pubblicate riguardano il modulo ipotetico del campiello e lo scavo della cisterna."
+        "en": "A new study re-reads Torcello's houses and the episcopal area's topography for the 7th–10th century: Paiano, Bergamo and Calaon 2025, Archeologia Medievale 52.1, pp. 293–313. It is sold and embargoed in IRIS to 2029, so the Area 1000 plans were not read. No geophysics east of the basilica was found.",
+        "it": "Un nuovo studio rilegge le case di Torcello e la topografia dell'area episcopale per il VII–X secolo: Paiano, Bergamo e Calaon 2025, Archeologia Medievale 52.1, pp. 293–313. È a pagamento e sotto embargo in IRIS fino al 2029, quindi le piante dell'Area 1000 non sono state lette. Non sono state trovate indagini geofisiche a est della basilica."
       },
       "next": {
-        "en": "Use the complete phase plan to mark the observed pit, walls, outlying houses and excavation limits, with geophysics east of the basilica to test the open area.",
-        "it": "Distinguere sulla pianta integrale fossa osservata, muri, case periferiche e limiti di scavo, con geofisica a est della basilica."
+        "en": "Read Paiano, Bergamo and Calaon 2025 for the phase plan of the well-court district, the cistern pit and the excavation limits.",
+        "it": "Leggere Paiano, Bergamo e Calaon 2025 per la pianta di fase del quartiere del pozzo, la fossa della cisterna e i limiti di scavo."
       },
       "sources": [
-        "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf"
+        "https://iris.unive.it/handle/10278/5112190",
+        "https://doi.org/10.36153/am52.2025.12"
       ]
     }
   },
   {
     "id": "pre1000-northern-lagoon-calaon-area-split",
-    "areaEditions": ["northern-lagoon/c840"],
+    "areaEditions": [
+      "northern-lagoon/c840"
+    ],
     "status": "archive",
     "text": {
       "en": "Calaon’s 32 ha of emerged land and 8 ha of usable ground refer to the Torcello–Mazzorbo–Burano group. Neither category has been measured per island, so their contributions to the proposed ceiling of 600 houses remain unknown.",
@@ -39,7 +47,10 @@
       "en": "Registering the 16th–17th-century Savi ed Esecutori alle Acque map of the archipelago (ASVe, busta 525) and the 1809 cadastre, and measuring the dry ground of each island.",
       "it": "Georeferenziare la mappa dell'arcipelago dei Savi ed Esecutori alle Acque del Cinque-Seicento (ASVe, busta 525) e il catasto del 1809, misurando le terre emerse di ciascuna isola."
     },
-    "notes": ["research/notes/early/pre1000/northern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/northern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
       "checked": "2026-12-11",
       "result": {
@@ -57,7 +68,10 @@
   },
   {
     "id": "pre1000-northern-lagoon-murano-conterie",
-    "areaEditions": ["northern-lagoon/c700", "northern-lagoon/c840"],
+    "areaEditions": [
+      "northern-lagoon/c700",
+      "northern-lagoon/c840"
+    ],
     "status": "source",
     "text": {
       "en": "The phases, plans and exact position of the early medieval reclamation at the ex Conterie site on Murano. Only the epigraphic section and the radiocarbon table were read, so it is unknown whether houses were found.",
@@ -67,27 +81,30 @@
       "en": "The excavation chapters of Archeologia Veneta XXXVII (2014), pp. 1–100, with the site plan.",
       "it": "I capitoli di scavo di Archeologia Veneta XXXVII (2014), pp. 1-100, con la pianta dell'area."
     },
-    "notes": ["research/notes/early/pre1000/northern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/northern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The samples and reused milestone concern fill and a bank. The Duomo and former Conterie campaigns require separate stratigraphic correlations.",
-        "it": "I campioni e il miliare reimpiegato riguardano riporto e sponda. Le campagne del Duomo e delle ex Conterie devono restare distinte."
+        "en": "Searched for Archeologia Veneta XXXVII (2014): the volume is sold by the Società Archeologica Veneta, and only Calvelli's epigraphic chapter and an archaeobotany abstract are online. The excavation chapters and site plan were not found.",
+        "it": "Ricerca di Archeologia Veneta XXXVII (2014): il volume è in vendita presso la Società Archeologica Veneta, e online ci sono solo il capitolo epigrafico di Calvelli e un abstract archeobotanico. I capitoli di scavo e la pianta non sono stati trovati."
       },
       "next": {
-        "en": "Retrieve Archeologia Veneta XXXVII pp. 1–100 and identify the bank, canal, dated sample locations, and any domestic surfaces on the ex Conterie plan.",
-        "it": "Reperire Archeologia Veneta XXXVII pp. 1–100 e individuare sulla pianta delle ex Conterie argine, canale, campioni ed eventuali superfici domestiche."
+        "en": "Read Archeologia Veneta XXXVII, pp. 1–100, in a library for the bank, canal, sample positions and any domestic surfaces at the ex Conterie.",
+        "it": "Leggere in biblioteca Archeologia Veneta XXXVII, pp. 1–100, per argine, canale, posizione dei campioni ed eventuali piani domestici all'ex Conterie."
       },
       "sources": [
-        "https://iris.unive.it/retrieve/e4239ddc-1ef0-7180-e053-3705fe0a3322/Calvelli_2016_AV.pdf",
-        "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
-        "https://doi.org/10.23858/apol70.2025.12"
+        "https://iris.unive.it/retrieve/e4239ddc-1ef0-7180-e053-3705fe0a3322/Calvelli_2016_AV.pdf"
       ]
     }
   },
   {
     "id": "pre1000-northern-lagoon-burano-mazzorbo",
-    "areaEditions": ["northern-lagoon/c840"],
+    "areaEditions": [
+      "northern-lagoon/c840"
+    ],
     "status": "source",
     "text": {
       "en": "No early medieval excavation of Burano or Mazzorbo was found. Their house counts at c. 840 and c. 1000 rest only on documents and on Calaon's three-island ceiling.",
@@ -97,26 +114,30 @@
       "en": "Bortoletto, 'Murano, Mazzorbo e Torcello: tre siti a confronto' (Archeologia delle Acque 1, 1999), and the Soprintendenza's records of works on both islands.",
       "it": "Bortoletto, 'Murano, Mazzorbo e Torcello: tre siti a confronto' (Archeologia delle Acque 1, 1999), e la documentazione della Soprintendenza sui lavori nelle due isole."
     },
-    "notes": ["research/notes/early/pre1000/northern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/northern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The pact names Burano in 840 and the 1064 privilege names churches on Burano and Mazzorbo. A bank behind San Michele at Mazzorbo is reported as seventh-century. The early medieval house sites remain unlocated.",
-        "it": "Il patto attesta Burano nell'840 e il privilegio del 1064 dà attestazioni ecclesiastiche per Burano e Mazzorbo. A Mazzorbo si segnala inoltre una sponda datata al VII secolo dietro San Michele. Manca la posizione delle abitazioni altomedievali."
+        "en": "Searched for Bortoletto 1999 and any dated excavation on Burano or Mazzorbo: only general surveys of lagoon archaeology came up. No early medieval house site was found.",
+        "it": "Ricerca di Bortoletto 1999 e di scavi datati a Burano o Mazzorbo: sono emerse solo rassegne generali di archeologia lagunare. Non è stato trovato alcun sito abitativo altomedievale."
       },
       "next": {
-        "en": "Read Bortoletto 1999 and the Soprintendenza intervention register for a dated floor, reclamation bank or structural timber at each island.",
-        "it": "Leggere Bortoletto 1999 e il registro degli interventi per un piano, argine di bonifica o legno strutturale datato in ciascuna isola."
+        "en": "Read Bortoletto 1999 and the Soprintendenza's register of works for a dated floor, bank or structural timber on each island.",
+        "it": "Leggere Bortoletto 1999 e il registro degli interventi della Soprintendenza per un piano, un argine o un legno strutturale datato su ciascuna isola."
       },
       "sources": [
-        "https://fontesistrie.eu/840_PL",
         "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf"
       ]
     }
   },
   {
     "id": "pre1000-northern-lagoon-torcello-peak",
-    "areaEditions": ["northern-lagoon/c840"],
+    "areaEditions": [
+      "northern-lagoon/c840"
+    ],
     "status": "contested",
     "text": {
       "en": "The excavators report dense tenth- to eleventh-century occupation beside the basilica. Crouzet-Pavan places the start of Torcello’s decline before 1000. Whether the settlement was at its peak or declining around 1000 remains open. Different geographic coverage is one explanation to test.",
@@ -126,26 +147,32 @@
       "en": "Reading Crouzet-Pavan's La mort lente de Torcello (1995) for the 10th–11th-century evidence, and dated house phases outside the church area.",
       "it": "Leggere La mort lente de Torcello di Crouzet-Pavan (1995) per le testimonianze di X-XI secolo e datare fasi abitative fuori dall'area delle chiese."
     },
-    "notes": ["research/notes/early/pre1000/northern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/northern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The excavators report dense tenth- to eleventh-century occupation beside the basilica. Crouzet-Pavan places the start of Torcello’s decline before 1000. Whether the settlement was at its peak or declining around 1000 remains open. Different geographic coverage is one explanation to test.",
-        "it": "Gli scavatori segnalano un’occupazione densa fra X e XI secolo accanto alla basilica. Crouzet-Pavan colloca prima del 1000 l’inizio del declino di Torcello. Resta da stabilire se attorno al 1000 l’abitato fosse al culmine o in declino. La diversa copertura geografica è un’ipotesi da verificare."
+        "en": "Searched for Crouzet-Pavan's book and newer studies: only reviews of the book and a 2016 comparison with Pisa are online. A 2023 popular note on the 2018 burial puts Torcello's population growth in the 8th–9th century, not around 1000. Paiano et al. 2025 covers houses to the 10th century but is embargoed.",
+        "it": "Ricerca del libro di Crouzet-Pavan e di studi più recenti: online ci sono solo recensioni e un confronto del 2016 con Pisa. Una nota divulgativa del 2023 sulla sepoltura del 2018 colloca la crescita di Torcello nell'VIII–IX secolo, non intorno al Mille. Paiano et al. 2025 tratta le case fino al X secolo ma è sotto embargo."
       },
       "next": {
-        "en": "Read Crouzet-Pavan's dated tenth–eleventh-century documents and compare occupation and abandonment phases outside the church and cistern district.",
-        "it": "Leggere i documenti di X–XI secolo di Crouzet-Pavan e confrontare occupazione e abbandono al di fuori della chiesa e del quartiere della cisterna."
+        "en": "Read Crouzet-Pavan 1995 for her 10th–11th-century documents and Paiano et al. 2025 for house phases outside the church area.",
+        "it": "Leggere Crouzet-Pavan 1995 per i suoi documenti del X–XI secolo e Paiano et al. 2025 per le fasi delle case fuori dall'area della chiesa."
       },
       "sources": [
-        "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf",
-        "https://www.persee.fr/doc/hsr_1254-728x_1996_num_5_1_986_t1_0275_0000_2"
+        "https://www.persee.fr/doc/hsr_1254-728x_1996_num_5_1_986_t1_0275_0000_2",
+        "https://iris.uniroma1.it/handle/11573/1697991",
+        "https://iris.unive.it/handle/10278/5112190"
       ]
     }
   },
   {
     "id": "pre1000-northern-lagoon-de-min-houses",
-    "areaEditions": ["northern-lagoon/c540"],
+    "areaEditions": [
+      "northern-lagoon/c540"
+    ],
     "status": "contested",
     "text": {
       "en": "Whether the 5th–6th-century structures under the narthex and beside the fourth nave at Torcello were small houses on masonry plinths along a paved path (De Min, Bortoletto) or part of a reused-brick warehouse (Calaon).",
@@ -155,7 +182,10 @@
       "en": "De Min's reports in Tra due elementi sospesa (2000), compared with the Area 5000 matrix of Torcello scavata 2.",
       "it": "I rapporti di De Min in Tra due elementi sospesa (2000), confrontati con il diagramma stratigrafico dell'Area 5000 in Torcello scavata 2."
     },
-    "notes": ["research/notes/early/pre1000/northern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/northern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
       "checked": "2026-12-11",
       "result": {
@@ -173,7 +203,10 @@
   },
   {
     "id": "pre1000-northern-lagoon-cittanova-strip",
-    "areaEditions": ["lido-mainland-edge/c700", "lido-mainland-edge/c840"],
+    "areaEditions": [
+      "lido-mainland-edge/c700",
+      "lido-mainland-edge/c840"
+    ],
     "status": "source",
     "text": {
       "en": "The length of Cittanova's canal-side strip of timber houses, the width of its ditched plots and the number of houses at c. 700 and c. 840.",
@@ -183,25 +216,33 @@
       "en": "Salvatori's reports on the 1987–89 campaigns (Quaderni di Archeologia del Veneto V) and Calaon's GIS plan of Cittanova.",
       "it": "I rapporti di Salvatori sulle campagne 1987-89 (Quaderni di Archeologia del Veneto V) e la pianta GIS di Cittanova di Calaon."
     },
-    "notes": ["research/notes/early/pre1000/northern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/northern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "Survey and trenches document a strip along the canal. Late antique and early medieval finds concentrate in different parts of the strip.",
-        "it": "Ricognizioni e saggi documentano una fascia lungo il canale. Gli addensamenti tardoantichi e quelli altomedievali hanno distribuzioni diverse."
+        "en": "Salvatori 1990 confines early medieval pottery and stone to the northern zone, from the canale Ramo to the Moizzi farm by the baptistery; the southern zone has none (p. 303). He describes a small early medieval village of mainly timber houses (pp. 305–306). He gives no plot widths or house counts.",
+        "it": "Salvatori 1990 limita ceramica e pietre altomedievali alla zona settentrionale, dal canale Ramo all'Agenzia Moizzi presso il battistero; la zona meridionale non ne ha (p. 303). Descrive un piccolo borgo altomedievale di case soprattutto in legno (pp. 305–306). Non dà larghezze dei lotti né numero di case."
       },
       "next": {
-        "en": "Overlay Salvatori's trench and aerial plans in Calaon's GIS, date each ditch return and test its occupation before assigning plot widths or house counts.",
-        "it": "Sovrapporre piante di saggio e aeree di Salvatori nel GIS di Calaon, datando i fossi e verificando l'occupazione prima di stimare lotti e case."
+        "en": "Overlay the trench and aerial plans of Salvatori 1989 on Calaon's GIS, date each ditch return and test occupation before assigning plot widths or house counts.",
+        "it": "Sovrapporre le piante di trincea e aeree di Salvatori 1989 al GIS di Calaon, datare ogni ritorno di fossato e verificare l'occupazione prima di assegnare larghezze dei lotti o numero di case."
       },
       "sources": [
+        "https://locusglobus.it/documenti/venezia-origini/Sandro-Salvadori-Civitas-Nova-Eracliana-campagne-1987-1988.pdf",
         "http://www.rmoa.unina.it/3167/1/472-1645-2-PB.pdf"
       ]
     }
   },
   {
     "id": "pre1000-northern-lagoon-equilo-extent",
-    "areaEditions": ["lido-mainland-edge/c540", "lido-mainland-edge/c700", "lido-mainland-edge/c840"],
+    "areaEditions": [
+      "lido-mainland-edge/c540",
+      "lido-mainland-edge/c700",
+      "lido-mainland-edge/c840"
+    ],
     "status": "source",
     "text": {
       "en": "The built extent of Equilo after the 7th century: where its houses stood once the Le Mure site became a cemetery, and how large the San Mauro nucleus was.",
@@ -211,20 +252,23 @@
       "en": "The Equilo chapter of Venice and Its Neighbors from the 8th to 11th Century (Brill 2018) and the reconstruction maps in Primon and Mozzi, Antichi paesaggi a Jesolo (2023).",
       "it": "Il capitolo su Equilo di Venice and Its Neighbors from the 8th to 11th Century (Brill 2018) e le carte ricostruttive di Primon e Mozzi, Antichi paesaggi a Jesolo (2023)."
     },
-    "notes": ["research/notes/early/pre1000/northern-lagoon.md", "research/notes/early/gaps-archaeology-lagoon-settlements.md"],
+    "notes": [
+      "research/notes/early/pre1000/northern-lagoon.md",
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+    ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-14",
       "result": {
-        "en": "The location of Le Mure is verified. The extent of habitation following the establishment of the cemetery and San Mauro still needs dating and delineation.",
-        "it": "La località di Le Mure è verificata. L'estensione delle abitazioni dopo l'impianto della necropoli e del nucleo di San Mauro resta aperta."
+        "en": "The Brill chapter (Cadamuro, Cianciosi and Negrelli, pp. 90–115) has no file in IRIS. The 2018 catalogue In limine has sections on a cemetery above houses (pp. 69–74), but only its introduction is free, and that gives no extent.",
+        "it": "Il capitolo Brill (Cadamuro, Cianciosi e Negrelli, pp. 90–115) non ha file in IRIS. Il catalogo In limine del 2018 ha sezioni su un cimitero sopra le case (pp. 69–74), ma solo l'introduzione è libera e non dà l'estensione."
       },
       "next": {
-        "en": "Read the 2018 Equilo chapter and Primon–Mozzi reconstruction sheets for dated post-seventh-century activity at San Mauro and around the central insula.",
-        "it": "Leggere il capitolo su Equilo del 2018 e le carte di Primon–Mozzi per attività datate dopo il VII secolo a San Mauro e intorno all'isola principale."
+        "en": "Read the Brill chapter, In limine, pp. 69–74, and the Primon–Mozzi 2023 sheets for dated post-7th-century activity at San Mauro and around the central insula.",
+        "it": "Leggere il capitolo Brill, In limine, pp. 69–74, e le tavole di Primon–Mozzi 2023 per attività datate dopo il VII secolo a San Mauro e attorno all'insula centrale."
       },
       "sources": [
-        "http://www.rmoa.unina.it/3167/1/472-1645-2-PB.pdf",
-        "https://www.insegnadelgiglio.it/wp-content/uploads/2023/12/anteprima_MONOARC-145-Iesolo.pdf"
+        "https://iris.unive.it/handle/10278/3695374",
+        "https://iris.unive.it/retrieve/e4239ddc-ce27-7180-e053-3705fe0a3322/estratto_in%20limine-gelichi-intro.pdf"
       ]
     }
   }

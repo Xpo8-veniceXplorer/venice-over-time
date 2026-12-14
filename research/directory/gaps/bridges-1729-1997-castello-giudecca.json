@@ -85,25 +85,25 @@
     "holder": "Archivio Municipale di Venezia",
     "notes": [
       "research/notes/city/bridges-1729-1997.md"
-    ]
-  },
-  {
-    "id": "bridges-giudecca-junghans-crossings",
-    "areaEditions": [
-      "giudecca/1997"
     ],
-    "status": "source",
-    "text": {
-      "en": "The Ponte dei Scorzeri and the Ponte dei Bolzeri cross the Rio dei Scorzeri on the former Junghans site, where the August 1996 orthophoto shows built ground and no canal. They are held in 1997, but the list of changes after 17 September 1997 does not record the canal or its bridges.",
-      "it": "Il ponte dei Scorzeri e il ponte dei Bolzeri attraversano il rio dei Scorzeri nell’area dell’ex Junghans, dove l’ortofoto dell’agosto 1996 mostra terreno costruito e nessun canale. Restano sospesi nel 1997, ma l’elenco delle modifiche successive al 17 settembre 1997 non registra il canale né i suoi ponti."
-    },
-    "settle": {
-      "en": "A dated record of the Junghans redevelopment that cut the Rio dei Scorzeri, then an entry in research/data/period-city/post-1997.json.",
-      "it": "Un documento datato della riqualificazione dell’ex Junghans che aprì il rio dei Scorzeri, poi una voce in research/data/period-city/post-1997.json."
-    },
-    "notes": [
-      "research/notes/city/bridges-1729-1997.md"
-    ]
+    "work": {
+      "checked": "2026-12-14",
+      "result": {
+        "en": "Two conflicts are resolved. Conoscere Venezia’s editor, citing Zucchetta, gives the Ponte de Quintavalle as first built in 1910, accepted in 1912 and rebuilt in 1929 and 1964, so “1829” is a misreading of 1929. A transcription of Tassini (1887) gives the Ponte Marco Polo as timber from 1834 and iron from 1860. The Ponte Longo (1893 or 1895), the stone Marco Polo (1912 or 1914) and the Arsenale swing bridge remain open.",
+        "it": "Due conflitti sono risolti. Il curatore di Conoscere Venezia, citando Zucchetta, dà il ponte de Quintavalle costruito nel 1910, collaudato nel 1912 e rifatto nel 1929 e nel 1964, quindi il “1829” è una svista per 1929. Una trascrizione di Tassini (1887) dà il ponte Marco Polo in legno dal 1834 e in ferro dal 1860. Restano aperti il ponte Longo (1893 o 1895), il Marco Polo in pietra (1912 o 1914) e il ponte girevole dell’Arsenale."
+      },
+      "next": {
+        "en": "Read Zucchetta’s Venezia ponte per ponte (1992) for the Ponte Longo, the stone Marco Polo and the Arsenale swing bridge.",
+        "it": "Leggere Venezia ponte per ponte di Zucchetta (1992) per il ponte Longo, il Marco Polo in pietra e il ponte girevole dell’Arsenale."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/?p=36695",
+        "https://www.gpmeneghin.com/ponti/castello/polo.php",
+        "https://sezione-storica.insula.it/interventi/ponte-longo/",
+        "https://www.conoscerevenezia.it/?p=37947",
+        "https://www.conoscerevenezia.it/?p=118890"
+      ]
+    }
   },
   {
     "id": "bridges-castello-paludo-parade-ground-surface",
