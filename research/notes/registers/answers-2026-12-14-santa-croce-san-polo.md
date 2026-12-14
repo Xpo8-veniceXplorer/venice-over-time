@@ -16,7 +16,7 @@ Questo giro ha lavorato i quesiti con stato `source` o `contested` in sei file. 
 
 **Map change.** The 1846 to 1913 street on this line stays. The canal is open in c. 1729 and before, as far as the sacca by the Scuola di San Giovanni Evangelista. Date the fill 1801.
 
-**Risposta.** L’ultimo tratto del rio di San Stin, o di Ca’ Badoer, fu interrato nel 1801. Nel luglio 1801 il tenente ingegnere Saverio Garofoli firmò la «Polizza d’Incanto» per il «Tronco del Pubblico Rivo di San Stin detto di Cà Badoer». La ditta Pellegrini eseguì l’interramento e il nuovo condotto per 1.003 lire. Il tratto misura circa 84 m e finiva in una sacca presso la Scuola di San Giovanni Evangelista, che ne è il limite occidentale. Data A, sagoma C.
+**Risposta.** L’ultimo tratto del rio di San Stin, o di Ca’ Badoer, fu interrato nel 1801. Nel luglio 1801 il tenente ingegnere Saverio Garofoli firmò la «Polizza d’Incanto» per il «Tronco del Pubblico Rivo di San Stin detto di Cà Badoer». La ditta Pellegrini eseguì l’interramento e il nuovo condotto per 1.003 lire. Il tratto misura circa 84 m e finiva in una sacca presso la Scuola di San Giovanni Evangelista, che ne è il limite occidentale. Data B, sagoma C.
 
 ### `vpc-cartography-rio-terra-saoneri`
 
@@ -26,7 +26,7 @@ Questo giro ha lavorato i quesiti con stato `source` o `contested` in sei file. 
 
 **Map change.** The Saoneri is open in 1500 and c. 1729. In 1846 and later, the land runs from the Frari end to within about 25 m of the Rio di San Polo. If VPC 315 turns out to be the Nomboli branch, use c. 1818 for it instead.
 
-**Risposta.** Il rio dei Saoneri andava dal ponte dei Frari al rio di San Polo. Un decreto del Senato del 29 luglio 1779 approvò l’otturazione del primo tratto, con lavori dall’11 agosto 1779. Nel 1824 la Congregazione Municipale avviò l’interramento di un altro breve tratto, lasciando solo un moncone di circa 25 m verso il rio di San Polo, l’attuale rio Amalteo. Il rio dei Nomboli è distinto: supplica del maggio 1801, interramento verso il 1818. Data A per il 1779, B per il 1824, sagoma C.
+**Risposta.** Il rio dei Saoneri andava dal ponte dei Frari al rio di San Polo. Un decreto del Senato del 29 luglio 1779 approvò l’otturazione del primo tratto, con lavori dall’11 agosto 1779. Nel 1824 la Congregazione Municipale avviò l’interramento di un altro breve tratto, lasciando solo un moncone di circa 25 m verso il rio di San Polo, l’attuale rio Amalteo. Il rio dei Nomboli è distinto: supplica del maggio 1801, interramento verso il 1818. Data B per il 1779 e per il 1824, sagoma C.
 
 ## Advanced / Approfonditi
 

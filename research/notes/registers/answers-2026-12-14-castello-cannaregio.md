@@ -1,8 +1,8 @@
 # Answers of 14 December 2026: Castello and Cannaregio open questions
 
-Research round 2 for the gap files `city-east-castello`, `city-east-cannaregio`, `register-cannaregio`, `bridges-1729-1997-castello-giudecca` and `bridges-1729-1997-san-marco-cannaregio`. Each section below is headed by a gap id. It gives what was found, the source with its page, the grade under the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard) and what it would change on the map. Five entries are settled and removed from their gap files. The others are advanced and stay open with a new `work` record. Every source was read directly. Nothing here rests on a search snippet.
+Research round 2 for the gap files `city-east-castello`, `city-east-cannaregio`, `register-cannaregio`, `bridges-1729-1997-castello-giudecca` and `bridges-1729-1997-san-marco-cannaregio`. Each section below is headed by a gap id. It gives what was found, the source with its page, the grade under the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard) and what it would change on the map. Four entries are settled and removed from their gap files; a fifth, the Junghans canal, was returned to its gap file after review. The others are advanced and stay open with a new `work` record. Every source was read directly. Nothing here rests on a search snippet.
 
-*Secondo turno di ricerca sui file di lacune di Castello e Cannaregio. Ogni sezione riporta la risposta, la fonte con la pagina, il grado secondo lo standard di accuratezza e la modifica che comporterebbe sulla mappa. Cinque voci sono risolte e tolte dai file; le altre restano aperte con un nuovo resoconto.*
+*Secondo turno di ricerca sui file di lacune di Castello e Cannaregio. Ogni sezione riporta la risposta, la fonte con la pagina, il grado secondo lo standard di accuratezza e la modifica che comporterebbe sulla mappa. Quattro voci sono risolte e tolte dai file, e una quinta, il canale Junghans, è tornata aperta dopo la revisione; le altre restano aperte con un nuovo resoconto.*
 
 ## Settled
 
