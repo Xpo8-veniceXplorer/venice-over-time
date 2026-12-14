@@ -234,7 +234,9 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
     settlement: true, ground: () => { readings++; return 2 },
   })
   const mesh = scene.children[0]
-  const position = () => new Vector3().setFromMatrixPosition(mesh.getMatrixAt(0, new Matrix4()))
+  // The porter's figure slot: the first figure placed, and a new slot each time it comes back from a dot.
+  const slot = () => mesh.userData.people.findIndex(({ id }) => id === row[0])
+  const position = () => new Vector3().setFromMatrixPosition(mesh.getMatrixAt(slot(), new Matrix4()))
   const start = position()
   const samples = readings
   frames = 0
@@ -253,7 +255,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   const [hit] = ray.intersectObject(mesh)
   assert.equal(mesh.userData.people[hit.instanceId].id, row[0])
   // A side view of the forward shin misses both legs of the resting pose.
-  const matrix = mesh.getMatrixAt(0, new Matrix4())
+  const matrix = mesh.getMatrixAt(slot(), new Matrix4())
   const shin = new Raycaster(new Vector3(2, 0.16, 0.13).applyMatrix4(matrix),
     new Vector3(-1, 0, 0).transformDirection(matrix))
   assert.equal(shin.intersectObject(mesh)[0]?.instanceId, 0)
@@ -278,7 +280,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   assert.ok(point.distanceTo(moved) > 0.05, 'the dot moves with the nearby figures')
   center = east(599)
   events.get('move')()
-  assert.equal(mesh.userData.people[0].id, row[0])
+  assert.ok(slot() >= 0, 'the porter is a figure again')
   assert.ok(point.distanceTo(position()) < 0.001, 'the figure keeps the step across the 600 m boundary')
   events.get('idle')()
   for (let i = 0; i < 8; i++) {
@@ -307,6 +309,65 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   assert.equal(frames, 0)
   remove()
   assert.equal(events.size, 0)
+})
+
+for (const edge of [undefined, 5]) test(`a walker who pans into view after the clock moved takes its current step, and keeps it as a dot${edge ? `, its anchor ${edge} m outside the view` : ''}`, t => {
+  const media = Object.assign(new EventTarget(), { matches: false })
+  globalThis.matchMedia = () => media
+  globalThis.document = Object.assign(new EventTarget(), { hidden: false })
+  t.after(() => {
+    delete globalThis.matchMedia
+    delete globalThis.document
+  })
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let now = 0, away = false
+  t.mock.method(performance, 'now', () => now)
+  const baked = shipped('421')
+  const [row] = baked.people
+  const [lng, lat] = row.slice(2, 4)
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
+  const east = metres => new maplibregl.MercatorCoordinate(origin.x + metres * origin.meterInMercatorCoordinateUnits(), origin.y).toLngLat()
+  let center = east(0)
+  const scene = new Scene()
+  const events = new Map()
+  // The porter alone can leave the view; everyone else stays in it and keeps the clock running. With an edge, the view's
+  // bounds stop that many metres east of the porter's anchor, though its walk reaches into them.
+  const edgeLng = edge && east(edge).lng
+  const map = {
+    getCenter: () => center, getZoom: () => 18, getPixelRatio: () => 1,
+    ...edge ? { getBounds: () => ({ toArray: () => [[edgeLng, lat - 0.01], [lng + 0.01, lat + 0.01]] }) } : {},
+    project: ([x, y]) => ({ x: away && x === lng && y === lat ? -500 : 100, y: 100 }),
+    getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
+    on: (event, handler) => events.set(event, handler), off: event => events.delete(event),
+    triggerRepaint: () => {},
+  }
+  const remove = mountPeople(/** @type {any} */ (map), scene, baked, origin, origin.meterInMercatorCoordinateUnits(), { settlement: true, ground: () => 2 })
+  const mesh = /** @type {import('three').InstancedMesh} */ (scene.children[0])
+  const slot = () => mesh.userData.people.findIndex(({ id }) => id === row[0])
+  const position = () => new Vector3().setFromMatrixPosition(mesh.getMatrixAt(slot(), new Matrix4()))
+  const frame = () => {
+    events.get('idle')()
+    t.mock.timers.tick(100)
+    now += 150
+    scene.onBeforeRender()
+  }
+  frame()
+  // The porter leaves the view while the others walk on.
+  away = true
+  center = east(1)
+  events.get('move')()
+  for (let i = 0; i < 4; i++) frame()
+  // It pans back into view, still a figure, then on past 600 m into a dot: the dot takes the figure's step.
+  away = false
+  center = east(2)
+  events.get('move')()
+  const figure = position()
+  center = east(601)
+  events.get('move')()
+  const dots = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
+  const dot = new Vector3().fromBufferAttribute(dots.geometry.getAttribute('position'), 0).setZ(figure.z)
+  assert.ok(dot.distanceTo(figure) < 0.001, `the dot jumps ${dot.distanceTo(figure).toFixed(2)} from the figure`)
+  remove()
 })
 
 test('every graded attribute but the roof names the sources its reasoning rests on', () => {
@@ -342,7 +403,9 @@ test('people show at every zoom, with dots beyond the detailed figures and no du
   assert.ok(dots?.isPoints)
   const figures = scene.children.filter(child => child !== dots)
   const detailed = () => figures.reduce((sum, mesh) => sum + /** @type {any} */ (mesh).count, 0)
-  const total = () => detailed() + (dots.visible ? dots.geometry.drawRange.count : 0)
+  // Each person keeps a dot slot, drawn only while they are not a figure.
+  const shown = points => points.geometry.getAttribute('shown').array.reduce((sum, value) => sum + value, 0)
+  const total = () => detailed() + (dots.visible ? shown(dots) : 0)
   for (zoom = 9; zoom <= 18; zoom += 0.25) {
     handlers.get('move')()
     assert.equal(total(), baked.people.length, 'zoom ' + zoom)
@@ -365,7 +428,7 @@ test('people show at every zoom, with dots beyond the detailed figures and no du
   const settlement = shipped('c1100')
   const clear = mountPeople(/** @type {any} */ (map), scene, settlement, origin, scale, { settlement: false, grade: 'position' })
   const market = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots'))
-  assert.equal(market.geometry.drawRange.count, settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed +
+  assert.equal(shown(market), settlement.stats['rialto-market'].placed + settlement.stats.marketgoers.placed +
     settlement.stats['island-nicolo'].placed)
   assert.ok(market.geometry.getAttribute('color').getX(0) > 0, 'inspection dots use grade colours')
   clear()
