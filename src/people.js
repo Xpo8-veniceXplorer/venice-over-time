@@ -18,7 +18,8 @@ export { hasPeople, peopleEditionIds } from './people-switch.js'
 const peopleDetailZoom = 16.5
 export const peopleReach = 600
 
-/** @typedef {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'getPixelRatio' | 'on' | 'off' | 'triggerRepaint' | 'project' | 'getCanvas'>} PeopleMap */
+/** @typedef {Pick<import('maplibre-gl').Map, 'getCenter' | 'getZoom' | 'getPixelRatio' | 'on' | 'off' | 'triggerRepaint' | 'project' | 'getCanvas'> &
+ *   Partial<Pick<import('maplibre-gl').Map, 'getBounds'>>} PeopleMap */
 
 /** Walk the checked line both ways, turning on the spot at each end. A full stride covers one metre.
  * @param {number} walkM Signed distance along the figure's bearing. @param {number} time @param {boolean} cart */
@@ -178,13 +179,14 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     return stride
   }
 
-  /** @param {(typeof batches)[number]} batch @param {number} i */
-  function pose({ mesh, stroke, visible, carrier }, i) {
+  /** Reading the motion setting is slow, so a loop passes it in.
+   * @param {(typeof batches)[number]} batch @param {number} i @param {boolean} [motion] */
+  function pose({ mesh, stroke, visible, carrier }, i, motion = moving()) {
     const item = visible[i]
     item.posedClock = clock
     const { placement: { walkM }, phase, evidence } = item
     const kind = evidence.form.pose
-    if (motionPreference.matches) {
+    if (!motion) {
       if (carrier) mesh.setMatrixAt(i, matrixOf(item))
       stroke.morphTargetInfluences[0] = 0
     } else if (walkM) {
@@ -225,7 +227,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     for (const batch of batches) {
       const { mesh, active } = batch
       if (!active.length) continue
-      for (const i of active) pose(batch, i)
+      for (const i of active) pose(batch, i, true)
       mesh.morphTexture.needsUpdate = true
       if (batch.carrier) {
         mesh.instanceMatrix.needsUpdate = true
@@ -320,27 +322,28 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   scene.add(dots)
   let dotsShown = 0
 
-  /** Write a figure into its slot. @param {(typeof batches)[number]} batch @param {number} i */
-  function place(batch, i) {
+  /** Write a figure into its slot. @param {(typeof batches)[number]} batch @param {number} i @param {boolean} motion */
+  function place(batch, i, motion) {
     const item = batch.visible[i]
     if (!motionPreference || !batch.carrier) batch.mesh.setMatrixAt(i, matrixOf(item))
     if (item.colour) batch.mesh.setColorAt(i, item.colour)
-    if (motionPreference) pose(batch, i)
+    if (motionPreference) pose(batch, i, motion)
     batch.mesh.userData.people[i] = item.evidence
   }
-  /** @param {(typeof batches)[number]} batch @param {(typeof batches)[number]['records'][number]} item */
-  function show(batch, item) {
+  /** @param {(typeof batches)[number]} batch @param {(typeof batches)[number]['records'][number]} item @param {boolean} motion */
+  function show(batch, item, motion) {
     item.slot = batch.visible.push(item) - 1
-    place(batch, item.slot)
+    place(batch, item.slot, motion)
   }
-  /** Fill the leaving figure's slot with the last one. @param {(typeof batches)[number]} batch @param {(typeof batches)[number]['records'][number]} item */
-  function hide(batch, item) {
+  /** Fill the leaving figure's slot with the last one.
+   * @param {(typeof batches)[number]} batch @param {(typeof batches)[number]['records'][number]} item @param {boolean} motion */
+  function hide(batch, item, motion) {
     const last = batch.visible.pop()
     batch.mesh.userData.people.pop()
     if (last !== item) {
       batch.visible[item.slot] = last
       last.slot = item.slot
-      place(batch, last.slot)
+      place(batch, last.slot, motion)
     }
     item.slot = -1
   }
@@ -363,6 +366,9 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     const reach = peopleReach * anchor.meterInMercatorCoordinateUnits()
     let dotsChanged = false
     const motion = moving()
+    // The part of the map in view, where a figure the animation left behind catches up; one beyond it waits for the move
+    // that brings it in. Without bounds, every figure counts as in view.
+    const [[west, south], [east, north]] = map.getBounds?.().toArray() ?? [[-180, -90], [180, 90]]
     walkingDots.clear()
     for (const batch of batches) {
       const { mesh, records } = batch
@@ -376,14 +382,17 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       for (const item of records) {
         const figure = near && (anchor.x - item.x) ** 2 + (anchor.y - item.y) ** 2 <= reach * reach
         if (figure && item.slot < 0) {
-          show(batch, item)
+          show(batch, item, motion)
           changed = true
         } else if (figure && motionPreference && item.posedClock !== clock) {
-          // A figure the animation left out of view since the clock last moved catches up as the map moves.
-          pose(batch, item.slot)
-          changed = true
+          // A figure the animation left out of view since the clock last moved catches up as it comes into view.
+          const [lng, lat] = item.placement.coordinate
+          if (lng >= west && lng <= east && lat >= south && lat <= north) {
+            pose(batch, item.slot, motion)
+            changed = true
+          }
         } else if (!figure && item.slot >= 0) {
-          hide(batch, item)
+          hide(batch, item, motion)
           changed = true
         }
         const dot = enabled && !figure ? 1 : 0
