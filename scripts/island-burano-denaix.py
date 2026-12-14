@@ -99,6 +99,16 @@ PAOLETTI = {'id': 'burano-torcello-il-fiore-di-venezia-vol-i-pp-127-128-mazzorbo
 GUIDE = {'id': 'burano-torcello-venezia-e-le-sue-lagune-vol-ii-part-2-pp-507-509-burano-mazzorbo-torcello', 'title': 'Venezia e le sue lagune, vol. II, part 2, pp. 507–509 (Burano, Mazzorbo, Torcello)',
          'url': 'https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up'}
 OSM = {'id': 'osm-copyright', 'title': 'OpenStreetMap contributors, ODbL 1.0', 'url': 'https://www.openstreetmap.org/copyright'}
+MOLMENTI = {'id': 'burano-torcello-le-isole-della-laguna-veneta-chapter-mazzorbo-burano',
+            'title': 'Molmenti e Mantovani, Le isole della laguna veneta (1904), chapter “Mazzorbo – Burano”',
+            'url': 'https://archive.org/details/leisoledellalagu08molmuoft/page/n113/mode/2up'}
+# In 1913 the block at the canal end of the Corte dei Vigneri, whose fronts F. Trombini's photograph of 1904 shows with two
+# and three storeys (Molmenti and Mantovani, p. 111), is a group of its own at three storeys, so no unit there has one.
+VIGNERI = (6722.3, 6197.6)
+VIGNERI_GROUP = 'corte-dei-vigneri'
+VIGNERI_NOTE = {
+    'en': 'The block at the canal end of the Corte dei Vigneri, one of the blocks Denaix’s survey of 1809–1811 draws built. F. Trombini’s photograph of the court, published in 1904 (Molmenti and Mantovani, p. 111), shows its house fronts with two and three storeys, so its rows take three storeys, one more or one fewer, carried to 1913 at C. Their roofs and openings follow the row-house type; matching each photographed front is an open question.',
+    'it': 'L’isolato allo sbocco sul canale della corte dei Vigneri, uno di quelli che il rilievo di Denaix del 1809–1811 disegna costruiti. La fotografia della corte di F. Trombini, pubblicata nel 1904 (Molmenti e Mantovani, p. 111), ne mostra i fronti con due e tre piani, perciò le sue file hanno tre piani, uno in più o in meno, riportati al 1913 con grado C. Tetti e aperture seguono il tipo della casa a schiera; abbinare ogni fronte fotografato è una questione aperta.'}
 
 
 def note(direction, fit):
@@ -208,19 +218,34 @@ def splice(text, era, old, new):
     return text[:head + 1] + group_text(new) + text[tail:]
 
 
+def insert_after(text, era, after, new):
+    """The input text with block group `new` placed after edition `era`'s group `after`, or replacing its earlier copy."""
+    if any(row['id'] == new['id'] for row in json.loads(text)['editions'][era]['blockGroups']):
+        return splice(text, era, new['id'], new)
+    start = text.index(f'\n    "{era}": {{')
+    head = text.index(f'\n        {{\n          "id": "{after}",', start)
+    tail = text.index('\n        }', head + 1) + len('\n        }')
+    return text[:tail] + ',\n' + group_text(new) + text[tail:]
+
+
 def main():
     record = fit()
     blocks = burano_blocks()
     readings = read(blocks)
     built = union_all([block for block, reading in zip(blocks, readings) if reading == 'built']).simplify(0.3)
+    vigneri = next(block for block, reading in zip(blocks, readings) if reading == 'built' and block.covers(Point(VIGNERI)))
+    rest = union_all([block for block, reading in zip(blocks, readings) if reading == 'built' and block is not vigneri]).simplify(0.3)
     text = INPUT.read_text()
     for era, old in REPLACES.items():
         back = era == 'c1729'
-        group = {'id': GROUP, 'geometry': geojson(built), 'storeys': 2, 'type': 'casa-a-schiera', 'grades': GRADES,
+        group = {'id': GROUP, 'geometry': geojson(rest if era == '1913' else built), 'storeys': 2, 'type': 'casa-a-schiera', 'grades': GRADES,
                  'sources': [DENAIX, PAOLETTI, OSM] if back else [DENAIX, PAOLETTI, GUIDE, OSM],
                  'note': note('back' if back else 'forward', record), 'depth': 9}
         current = json.loads(text)['editions'][era]['blockGroups']
         text = splice(text, era, GROUP if any(row['id'] == GROUP for row in current) else old, group)
+    text = insert_after(text, '1913', GROUP, {'id': VIGNERI_GROUP, 'geometry': geojson(vigneri.simplify(0.3)), 'storeys': 3, 'type': 'casa-a-schiera',
+                                              'grades': {**GRADES, 'height': 'C'}, 'sources': [DENAIX, MOLMENTI, OSM],
+                                              'note': VIGNERI_NOTE, 'depth': 9})
     json.loads(text)
     INPUT.write_text(text)
     counts = {kind: sum(reading == kind for reading in readings) for kind in READING}
