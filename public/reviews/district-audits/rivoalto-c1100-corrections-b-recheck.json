@@ -1,0 +1,115 @@
+{
+  "area": "rivoalto",
+  "edition": "c1100",
+  "key": "rivoalto/c1100",
+  "stage": "independent",
+  "status": "passed",
+  "note": {
+    "en": "All 34 moving boats outside Olivolo match origin/main. Olivolo keeps six moving boats, with three refitted and none dropped. The refits clear the later-land mask by the configured 2 m margin and pass the 2 m low-water clearance check. Sant’Antonin keeps five conjectural fish fences, with four footprints retained and the fence that crossed later land replaced. The hall card links both Monticolo citations and the square card’s Procuratoria citation gives the tower and foundation evidence without grades, in English and Italian. The Rivoalto terrain, site drawing and people match round one.",
+    "it": "Tutte le 34 imbarcazioni in navigazione fuori da Olivolo coincidono con origin/main. Olivolo conserva sei imbarcazioni in navigazione, tre ricollocate e nessuna rimossa. Le nuove posizioni rispettano il margine di 2 m dalla terra successiva e la distanza di 2 m dal limite delle acque al livello basso. Sant’Antonin conserva cinque peschiere congetturali, di cui quattro nella stessa posizione e una in sostituzione di quella che attraversava la terra successiva. In inglese e in italiano la scheda della sala collega entrambe le citazioni dell’edizione Monticolo e la citazione della Procuratoria nella scheda della piazza riporta i dati sulla torre e sulle fondazioni senza i gradi. Il terreno, il disegno dei siti e le figure di Rivoalto coincidono con quelli del primo controllo."
+  },
+  "reviewer": "Independent re-check of corrections B (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/rivoalto-c1100-corrections-b-recheck.json",
+  "previousReviewedHead": "4836708f9",
+  "reviewedHead": "f0671d250",
+  "round2Note": {
+    "en": "All 34 moving boats outside Olivolo match origin/main. Olivolo keeps six moving boats, with three refitted and none dropped. The refits clear the later-land mask by the configured 2 m margin and pass the 2 m low-water clearance check. Sant’Antonin keeps five conjectural fish fences, with four footprints retained and the fence that crossed later land replaced. The hall card links both Monticolo citations and the square card’s Procuratoria citation gives the tower and foundation evidence without grades, in English and Italian. The Rivoalto terrain, site drawing and people match round one.",
+    "it": "Tutte le 34 imbarcazioni in navigazione fuori da Olivolo coincidono con origin/main. Olivolo conserva sei imbarcazioni in navigazione, tre ricollocate e nessuna rimossa. Le nuove posizioni rispettano il margine di 2 m dalla terra successiva e la distanza di 2 m dal limite delle acque al livello basso. Sant’Antonin conserva cinque peschiere congetturali, di cui quattro nella stessa posizione e una in sostituzione di quella che attraversava la terra successiva. In inglese e in italiano la scheda della sala collega entrambe le citazioni dell’edizione Monticolo e la citazione della Procuratoria nella scheda della piazza riporta i dati sulla torre e sulle fondazioni senza i gradi. Il terreno, il disegno dei siti e le figure di Rivoalto coincidono con quelli del primo controllo."
+  },
+  "method": {
+    "en": "Compared 2715c743a and 4836708f9 by feature ID and geometry, including the three published water levels. Checked the atlas’s English and Italian card output directly from the reader and compared the evidence with the cited texts. No browser capture.",
+    "it": "Confronto tra 2715c743a e 4836708f9 per identificativo e geometria, ai tre livelli d’acqua pubblicati. Verifica delle schede inglesi e italiane prodotte dal lettore e riscontro con i testi citati. Nessuna acquisizione dal browser."
+  },
+  "features": [
+    {
+      "id": "c1100-settlement-olivolo",
+      "sourceFiles": [
+        "research/data/period-city/medieval-edges.json",
+        "research/data/early-settlement-corrections.json",
+        "research/data/early-settlement-c1100.geojson",
+        "public/city/people/c1100.json",
+        "research/notes/early/settlement-1100.md"
+      ],
+      "graded": "The bilingual settlement correction uses the city bake’s 1500 water surface traced on Ughi’s bank to exclude later land. The edge packet’s B position applies to that trace, with C footprint and date. The Olivolo placement remains conjectural and its settlement and waterfront grades are unchanged.",
+      "rendered": "No generated settlement feature intersects the later-land mask. Six boats remain under way at Olivolo, with three refitted inside Olivolo’s waters. Each refit passes the later-land and low-water clearance checks.",
+      "decision": "passed"
+    },
+    {
+      "id": "san-marco-campanile-ground",
+      "sourceFiles": [
+        "src/early-landscape.js",
+        "research/data/early-lagoon/sources.json",
+        "research/notes/early/settlement-1160.md"
+      ],
+      "graded": "Footprint, height and appearance change from D to C. Lorenzoni places the old square’s limit just west of the campanile. Di Lenardo et al., §3.1, gives the inferred Batario crossing about 60 m from the present basilica. The Procuratoria gives a 12 m square foundation finished in 912. The approximately 0.38 ha outline, the level shared with the ducal ground at 0.90 m above working water, and trodden earth before the documented enlargement are all inferences.",
+      "rendered": "Both cards link all three sources, explain the inferences, and acknowledge that the exact banks and level are unknown. The terrain geometry, level and water classifications match the base. The evidence grades used in review views change as intended.",
+      "decision": "passed"
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "sourceFiles": [
+        "research/data/early-c1100-sites.json",
+        "research/data/early-ducal.json",
+        "research/notes/early/settlement-1000.md",
+        "research/notes/early/settlement-1100.md"
+      ],
+      "graded": "Date changes from B to C. John the Deacon (Monticolo, pp. 139–141 and 169) describes the fire, restoration of the palace, completion of palace works and a new chapel. Survival of the hall or reconstruction on its earlier plan is inferred.",
+      "rendered": "The English and Italian cards carry both Monticolo links, to p. 139 and to the edition cited for the 1001 entry. The ground plan matches origin/main.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1100-sant-antonin-fence-001",
+      "sourceFiles": [
+        "research/data/period-city/medieval-edges.json",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "graded": "Same later-land exclusion as at Olivolo. The base fence crossed arsenale-north-marsh.",
+      "rendered": "All five fences match round one and lie on the working-water tidal flats. Four footprints match origin/main under reassigned IDs. The fence whose footprint crossed arsenale-north-marsh was replaced outside the exclusion and its margin. This change to conjectural waterfront placement is acceptable.",
+      "decision": "passed"
+    }
+  ],
+  "observations": [
+    {
+      "id": "boat-under-way",
+      "attribute": "Rivoalto placement",
+      "finding": "Ca’ Foscari, Ca’ Vendramin and Rialto Nova each gain one moving boat. Olivolo goes from six to three and the edition total stays at 40. Two of the changed base Olivolo hulls intersect later land. Three other changed hulls were already outside the mask.",
+      "fix": "Keep boat placements in the unaffected neighbourhoods. Refit the affected Olivolo hulls within Olivolo, preserving valid positions and checking the later-land exclusion and water clearance before regenerating.",
+      "blocking": true,
+      "status": "resolved"
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "attribute": "date citation in the reader",
+      "finding": "Both notes name John the Deacon. The card links Lorenzoni, the Palazzo Ducale guide and the relic translation. Its links omit Monticolo, who is the direct source for the repairs and completion of palace works.",
+      "fix": "Add the existing John the Deacon source IDs for pp. 139–141 and 169 to the c. 1100 override and verify that both cards link them.",
+      "blocking": false,
+      "status": "resolved"
+    },
+    {
+      "id": "c1100-rivoalto-made-ground-1",
+      "attribute": "bilingual terrain note",
+      "finding": "Both versions update the atlas-wide church-disc count from 26 to 27 and state that the added San Salvatore di Murano disc contributes no fill. The Rivoalto geometry, level and grades are unchanged.",
+      "blocking": false
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Compared generated GeoJSON and people data by feature ID. Tested vertices, edge crossings and polygon containment against the later-land zones.",
+    "Compared terrain geometry and attributes at low, working and high water. Compared site records for all four first-church reading inputs and checked the English and Italian reader output.",
+    "The focused corrections, detailed-site grades, settlement and terrain test files report 62 passed, zero failed. git diff --check passed for the reviewed commit range.",
+    "Round two compared the drawing at low, working and high water, the committed settlement features and people, and the English and Italian reader output against round one.",
+    "The focused edition, settlement and terrain tests report 75 passed and zero failed. git diff --check passed for the round-two commit range.",
+    "Compared all 40 moving boats with origin/main by hull and position. Reconstructed the six Olivolo hull rectangles, tested both 2 m clearances and compared the five Sant’Antonin fences across all three revisions."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "note": {
+      "en": "All 34 moving boats outside Olivolo match origin/main. Olivolo keeps six moving boats, with three refitted and none dropped. The refits clear the later-land mask by the configured 2 m margin and pass the 2 m low-water clearance check. Sant’Antonin keeps five conjectural fish fences, with four footprints retained and the fence that crossed later land replaced. The hall card links both Monticolo citations and the square card’s Procuratoria citation gives the tower and foundation evidence without grades, in English and Italian. The Rivoalto terrain, site drawing and people match round one.",
+      "it": "Tutte le 34 imbarcazioni in navigazione fuori da Olivolo coincidono con origin/main. Olivolo conserva sei imbarcazioni in navigazione, tre ricollocate e nessuna rimossa. Le nuove posizioni rispettano il margine di 2 m dalla terra successiva e la distanza di 2 m dal limite delle acque al livello basso. Sant’Antonin conserva cinque peschiere congetturali, di cui quattro nella stessa posizione e una in sostituzione di quella che attraversava la terra successiva. In inglese e in italiano la scheda della sala collega entrambe le citazioni dell’edizione Monticolo e la citazione della Procuratoria nella scheda della piazza riporta i dati sulla torre e sulle fondazioni senza i gradi. Il terreno, il disegno dei siti e le figure di Rivoalto coincidono con quelli del primo controllo."
+    },
+    "reviewer": "Independent re-check of corrections B (GPT Sol)",
+    "date": "2026-12-14",
+    "record": "/reviews/district-audits/rivoalto-c1100-corrections-b-recheck.json"
+  }
+}

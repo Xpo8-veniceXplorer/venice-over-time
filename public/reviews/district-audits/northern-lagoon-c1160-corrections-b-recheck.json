@@ -1,0 +1,159 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1160",
+  "key": "northern-lagoon/c1160",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of corrections B (Claude Opus)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/northern-lagoon-c1160-corrections-b-recheck.json",
+  "reviewedHead": "a3669089f",
+  "note": {
+    "en": "Round 3 at a3669089f: corrections B passes at c. 1160. The round-2 failure is fixed: early-1160.md says San Salvatore’s disc stands from c. 1100, and the c. 1160 household estimates in early-1160.md and early-1160.json count 21 new c. 1120 discs in both languages. They add that San Salvatore’s disc lies on Murano, outside the Rialto archipelago whose households they count, so the range does not change, which holds. The c1120 row note now says it draws the c. 1100 nuclei, San Salvatore’s hamlet among them, plus the hamlets on 21 new discs. The drawing, sites in both readings, settlement and people are unchanged, and the cathedral ground keeps its cited C grades at +0.25 m ZMPS. One pre-existing nit is non-blocking: the same estimate gives c. 1100 1,837 Rialto households, where the c. 1100 build now draws 1,916.",
+    "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1160 circa. L’errore del secondo turno è corretto: early-1160.md dice che il disco di San Salvatore esiste dal 1100 circa, e le stime dei nuclei del 1160 circa in early-1160.md ed early-1160.json contano 21 nuovi dischi del 1120 circa nelle due lingue. Aggiungono che il disco di San Salvatore sta a Murano, fuori dall’arcipelago di Rialto di cui contano i nuclei, perciò l’intervallo non cambia, il che è esatto. La nota della riga c1120 dice ora che disegna i nuclei del 1100 circa, tra cui l’abitato di San Salvatore, più gli abitati dei 21 nuovi dischi. Rappresentazione, siti nelle due letture, insediamento e persone sono invariati, e il suolo della cattedrale mantiene i gradi C citati a +0,25 m ZMPS. Un’osservazione preesistente e non bloccante: la stessa stima attribuisce al 1100 circa 1.837 nuclei a Rialto, mentre l’edizione del 1100 circa ne disegna ora 1.916."
+  },
+  "method": {
+    "en": "Re-checked only the text corrections B changes at c. 1160. Compared base 2715c743a with head 4836708f9. Evaluated earlySiteFeatures and earlySiteRecord on both commits, in the default reading and with torcello-campanile and torcello-santa-fosca left out (torcello=cathedral-only). Compared early-settlement-c1160.geojson by feature. Built the head to a temporary folder and ran a Vite preview on port 5537. Captured headless Chromium views of Torcello in both readings and read the English and Italian reader text. Searched the head and the built research pages for the old label.",
+    "it": "Riverifica dei soli testi che le correzioni B modificano al 1160 circa. Confronto tra la base 2715c743a e il commit 4836708f9. Sono state valutate earlySiteFeatures ed earlySiteRecord in entrambi i commit, nella lettura predefinita e senza torcello-campanile e torcello-santa-fosca (torcello=cathedral-only). early-settlement-c1160.geojson è stato confrontato elemento per elemento. Il commit è stato compilato in una cartella temporanea e servito con l’anteprima di Vite sulla porta 5537. Sono state acquisite in Chromium senza interfaccia viste di Torcello nelle due letture, ed è stato letto il testo della scheda in inglese e in italiano. Nel commit e nelle pagine di ricerca compilate è stata cercata la vecchia etichetta."
+  },
+  "features": [
+    {
+      "id": "torcello-campanile",
+      "sourceFiles": [
+        "research/data/early-c1160-sites.json"
+      ],
+      "graded": "The grades are unchanged, all C. The note now says \"It has been drawn since c. 1100, on the same dating\" and \"The cathedral alone, as at c. 1050, is the alternative\", and the Italian matches.",
+      "rendered": "Identical to base. It is drawn in the default reading and left out under torcello=cathedral-only.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-santa-fosca",
+      "sourceFiles": [
+        "research/data/early-c1160-sites.json"
+      ],
+      "graded": "The grades are unchanged, all C. The same two corrections appear in both languages.",
+      "rendered": "Identical to base in both readings.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-cathedral-orseolo",
+      "sourceFiles": [
+        "research/data/early-c1160-sites.json"
+      ],
+      "graded": "The note says \"The campanile and Santa Fosca stand beside it, as at c. 1100\", which is now true for the default reading. Grades are unchanged.",
+      "rendered": "Unchanged.",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello=cathedral-only reading",
+      "sourceFiles": [
+        "research/data/early-1160.json",
+        "src/early-reader.js",
+        "src/early-editions.js",
+        "src/state.js",
+        "research/notes/early/settlement-1160.md",
+        "research/notes/early/early-1160.md"
+      ],
+      "graded": "The packet option, the reader heading, note and option label, the place observation and the northern phase note now say \"as at c. 1050\" (\"come intorno al 1050\"). This is true: c. 1050 draws the Orseolo cathedral without the campanile or Santa Fosca, and c. 1100 now draws all three. The table in settlement-1160.md is corrected. The source note early-1160.md, line 217, is not.",
+      "rendered": "Under torcello=cathedral-only the page shows \"The scene shows: The cathedral alone, as at c. 1050\" and draws only the cathedral. The Italian page reads \"La sola cattedrale, come intorno al 1050\".",
+      "decision": "holds"
+    },
+    {
+      "id": "torcello-cathedral-ground",
+      "sourceFiles": [
+        "src/early-landscape.js",
+        "src/early-landscape-sources.js",
+        "research/data/early-lagoon/sources.json",
+        "research/notes/early/settlement-1160.md"
+      ],
+      "graded": "New in round 2. Position, footprint, height, appearance and date are C, roof N, with no D. The note follows the evidence c. 1050 cites: the Orseolo cathedral begun in 1008 (John the Deacon), raised as Lorenzoni reads it, with the campanile (the regional record, 11th century) and Santa Fosca beside it “in the default reading”; two fifth-century walls under the portico (Housley, Ammerman and McClennen) and late Roman finds beside it (Calaon et al.) for position and appearance; the outline of the complex with the first baptistery’s remains (Calaon) and the Santa Fosca of 1011 (Corner) for the footprint; and the rule that floors stood at least 1 m above mean sea, with the modelled level +0.25 m ZMPS stated as a schematic setting, for the height. 0.25 − (−0.64) = 0.89 m above c. 1160’s working water, as the note says. The Italian note matches, with the level written +0,25 m. The qualifier keeps the note true under torcello=cathedral-only.",
+      "rendered": "Geometry, surface (0.25 m) and land/water classes are identical to round 1 at low, working and high water; the cell is dry land at all three. Opened in the built page in English and Italian: the card shows the note, the six grades (roof “Not applicable” / “Non applicabile”) and 9 sources, each resolving.",
+      "decision": "holds"
+    }
+  ],
+  "failures": [
+    {
+      "feature": "torcello=cathedral-only reading (edition source note)",
+      "attribute": "reading label",
+      "finding": "research/notes/early/early-1160.md, line 217, under Contested readings, says \"Shown at C on the 11th-century dating; the cathedral-only reading of c. 1100 stays switchable.\" The built research page early--early-1160.html publishes it. c. 1100 now draws the campanile and Santa Fosca, so the reading is that of c. 1050.",
+      "fix": "Replace the line with \"the cathedral alone, as at c. 1050, stays switchable.\"",
+      "status": "resolved",
+      "resolution": "Round 2: line 217 reads “Shown at C on the 11th-century dating; the cathedral alone, as at c. 1050, stays switchable.”"
+    },
+    {
+      "feature": "San Salvatore di Murano and the c. 1120 discs (c. 1160 packet)",
+      "attribute": "date and count text",
+      "finding": "Round 2: research/notes/early/early-1160.md, line 138 (“The lagoon”), still says “San Salvatore’s disc stands from c. 1120”. The packet row this note publishes, in early-1160.json, was corrected in round 2 to “from c. 1100, where corrections B carried it”. The c. 1160 household estimates still count “the 22 new discs” of c. 1120: early-1160.json lines 3894 (en), 3895 (it, “22 nuovi dischi”) and 3906 (the c1120 note), and early-1160.md line 198. c. 1120 now has 21 new discs. The built research page early--early-1160.html publishes the note.",
+      "fix": "Line 138: “San Salvatore’s disc stands from c. 1100, where corrections B carried it”. Change 22 to 21 in the four places.",
+      "status": "resolved",
+      "resolution": "Round 3: line 138 says the disc stands from c. 1100; early-1160.json lines 3894–3895 and the c1120 note and early-1160.md line 198 count 21 new discs."
+    }
+  ],
+  "observations": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "attribute": "note under torcello=cathedral-only",
+      "finding": "This text predates corrections B. Under the cathedral-only reading, the cathedral note still says that the campanile and Santa Fosca stand beside it.",
+      "blocking": false,
+      "status": "resolved",
+      "resolution": "Round 2: the cathedral note now says “In the default reading the campanile and Santa Fosca stand beside it”, true under torcello=cathedral-only."
+    },
+    {
+      "id": "c1160-household-estimate-base",
+      "attribute": "c. 1100 household count in the estimate",
+      "finding": "Pre-existing, outside corrections B: early-1160.md line 198 and early-1160.json c1160Indicative give the c. 1100 base as 1,837 Rialto households. The c. 1100 build’s summary, and settlement-1100.md line 69, give 1,916 since the five inferred settlements of the 1106 fire were added. The estimate is graded D and its range is unaffected.",
+      "fix": "Use 1,916 for the c. 1100 base.",
+      "blocking": false,
+      "status": "open"
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Site features at base 2715c743a and head 4836708f9, default and cathedral-only readings: 77 and 74 features, none added or removed. Geometry, heights, grades and sourceIds are identical. Only the notes of the cathedral, the campanile and Santa Fosca differ.",
+    "early-settlement-c1160.geojson keeps 9,597 features, 1,062 of them northern, byte-identical except the rivoalto-archipelago-c1120.json input hash. The c. 1160 people file is untouched.",
+    "Headless Chromium against a Vite preview of a temporary build on port 5537. Torcello was captured in the default reading and under torcello=cathedral-only, with the English and Italian pages. No page or console errors were logged.",
+    "Searched the head and the built research pages for \"reading of c. 1100\" and \"lettura del 1100\". Only early-1160.md line 217 remains.",
+    "Focused suites: early-corrections-b, the c. 1100, c. 1120 and c. 1160 edition, settlement and terrain suites, northern-lagoon-rows and static-reader. 102 passed, 0 failed.",
+    "Round 2: compared head f0671d250 with round 1 (4836708f9) and base (2715c743a). earlyLandscape at c. 1000, c. 1050, c. 1100, c. 1120, c. 1160, c. 1200 and c. 840, at low, working and high water: no geometry, surface or class differs from round 1; only the note, grades and sources of the Torcello cathedral ground change, at c. 1000, c. 1100, c. 1120 and c. 1160 only. c. 1050 is unchanged.",
+    "Round 2: every source id on the cathedral ground (north1983, torcello-excavations, torcello-occupation, housleyFloors, torcelloRenewal1008, lorenzoniTorcello from c. 1100, torcelloBaptistery, cornerSantaFosca1011, torcelloCampanileRecord from c. 1100) resolves in earlyLandscapeSources. The map style colours terrain by grade only in grade review, so the ordinary drawing does not depend on the new grades.",
+    "Round 2: headless Chromium against a Vite preview of a temporary build of f0671d250 on port 5541, now stopped. The cathedral-ground card was opened at c. 1000, c. 1100, c. 1120 and c. 1160, in English at low, working and high water and in Italian at working water. No page or console errors were logged.",
+    "Round 2: npm test 1,708 tests, 1,699 passed, 0 failed (the rest skipped); npm run lint and npm run typecheck clean. Focused suites (c. 1000–c. 1160 edition, settlement and terrain, early-landscape, northern-lagoon-rows, research-directory, static-reader): 159 passed, 0 failed.",
+    "Round 2: earlySiteFeatures at c. 1160 in the default and cathedral-only readings: 77 and 74 features, as in round 1. The only northern change since round 1 is the cathedral note. early-settlement-c1160.geojson differs from origin/main only in the rivoalto-archipelago-c1120.json input hash; public/city/people/c1160.json is identical to origin/main. No c. 1160 house, landing or plot overlaps a Torcello site or San Salvatore.",
+    "Round 2: searched the head for stale counts and dates. Besides the fixed lines, early-1160.md lines 138 and 198 and early-1160.json lines 3894, 3895 and 3906 remain stale.",
+    "Round 3: compared head a3669089f with round 2 (f0671d250). earlyLandscape at every edition and water level: only the Torcello cathedral ground changes, its note and sources at c. 1000 (adding Venturi) and its grades, note and sources at c. 840; no geometry, surface or class changes. No site, settlement or people output changes. npm run lint and npm run typecheck clean; npm test 1,708 tests, 1,698 passed, 1 failed (the c. 840 polygon-audit test against the previous archaeology record, which passes with the registry pointed at the new c. 840 archaeology record), 9 skipped.",
+    "Round 3: early-1160.md lines 138 and 198 and early-1160.json c1160Indicative (en, it) and the c1120 note read as stated. The c. 1100 settlement summary gives rivoaltoHouseholds 1,916, which counts the Rialto archipelago only; San Salvatore’s hamlet is a Murano nucleus outside it."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of corrections B (Claude Opus)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Round 3 at a3669089f: corrections B passes at c. 1160. The round-2 failure is fixed: early-1160.md says San Salvatore’s disc stands from c. 1100, and the c. 1160 household estimates in early-1160.md and early-1160.json count 21 new c. 1120 discs in both languages. They add that San Salvatore’s disc lies on Murano, outside the Rialto archipelago whose households they count, so the range does not change, which holds. The c1120 row note now says it draws the c. 1100 nuclei, San Salvatore’s hamlet among them, plus the hamlets on 21 new discs. The drawing, sites in both readings, settlement and people are unchanged, and the cathedral ground keeps its cited C grades at +0.25 m ZMPS. One pre-existing nit is non-blocking: the same estimate gives c. 1100 1,837 Rialto households, where the c. 1100 build now draws 1,916.",
+      "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1160 circa. L’errore del secondo turno è corretto: early-1160.md dice che il disco di San Salvatore esiste dal 1100 circa, e le stime dei nuclei del 1160 circa in early-1160.md ed early-1160.json contano 21 nuovi dischi del 1120 circa nelle due lingue. Aggiungono che il disco di San Salvatore sta a Murano, fuori dall’arcipelago di Rialto di cui contano i nuclei, perciò l’intervallo non cambia, il che è esatto. La nota della riga c1120 dice ora che disegna i nuclei del 1100 circa, tra cui l’abitato di San Salvatore, più gli abitati dei 21 nuovi dischi. Rappresentazione, siti nelle due letture, insediamento e persone sono invariati, e il suolo della cattedrale mantiene i gradi C citati a +0,25 m ZMPS. Un’osservazione preesistente e non bloccante: la stessa stima attribuisce al 1100 circa 1.837 nuclei a Rialto, mentre l’edizione del 1100 circa ne disegna ora 1.916."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1160-corrections-b-recheck.json"
+  },
+  "round2": {
+    "reviewedHead": "f0671d250",
+    "comparedWith": "4836708f9",
+    "note": {
+      "en": "Round 2 at f0671d250: the round-1 failure is fixed. early-1160.md now says “the cathedral alone, as at c. 1050, stays switchable”. The cathedral note says “In the default reading”, which also resolves the cathedral-only observation, and early-1160.json starts San Salvatore’s disc at c. 1100 in both languages. The cathedral ground carries cited C grades and +0.25 m ZMPS, 0.89 m above the working water of −0.64 m, dry at every level. The drawing, site features in both readings, settlement and people equal origin/main except the archipelago input hash. One stale passage remains in the c. 1160 packet: early-1160.md line 138, the twin of the corrected JSON text, still says San Salvatore’s disc stands from c. 1120. Its household estimates still count 22 new c. 1120 discs where there are now 21: early-1160.json lines 3894, 3895 and 3906, and early-1160.md line 198.",
+      "it": "Secondo turno su f0671d250: l’errore del primo turno è corretto. early-1160.md dice ora “the cathedral alone, as at c. 1050, stays switchable”. La nota della cattedrale dice “Nella lettura predefinita”, il che risolve anche l’osservazione sulla sola cattedrale, ed early-1160.json fa iniziare il disco di San Salvatore al 1100 circa nelle due lingue. Il suolo della cattedrale ha gradi C citati e +0,25 m ZMPS, 0,89 m sopra l’acqua di riferimento di −0,64 m, asciutto a ogni livello. La rappresentazione, i siti nelle due letture, l’insediamento e le persone coincidono con origin/main salvo l’hash dell’arcipelago. Resta un passo superato nel pacchetto del 1160 circa: early-1160.md, riga 138, gemella del testo JSON corretto, dice ancora che il disco di San Salvatore esiste dal 1120 circa. Le sue stime dei nuclei contano ancora 22 nuovi dischi del 1120 circa dove ora sono 21: early-1160.json, righe 3894, 3895 e 3906, ed early-1160.md, riga 198."
+    }
+  },
+  "round1": {
+    "reviewedHead": "4836708f9",
+    "note": {
+      "en": "The c. 1160 drawing is unchanged. Site geometry, heights, grades and sources are the same as at base in the default and torcello=cathedral-only readings, and the settlement output matches except for an input hash. In both languages the campanile and Santa Fosca notes now say both have been drawn since c. 1100. The cathedral note says \"as at c. 1100\". The torcello=cathedral-only reading is labelled \"the cathedral alone, as at c. 1050\" in the packet, the reader, the place observation and the phase note. That label is true, since c. 1050 draws the cathedral alone. One text fix is required. The edition’s source note early-1160.md, line 217, published as a research page, still calls the switchable reading \"the cathedral-only reading of c. 1100\".",
+      "it": "La rappresentazione del 1160 circa è invariata. Geometrie, altezze, gradi e fonti dei siti sono identici alla base nella lettura predefinita e in torcello=cathedral-only, e l’esito dell’insediamento coincide salvo un hash di input. Nelle due lingue le note del campanile e di Santa Fosca dicono ora che entrambi sono disegnati dal 1100 circa. La nota della cattedrale dice \"come intorno al 1100\". La lettura torcello=cathedral-only si chiama \"la sola cattedrale, come intorno al 1050\" nel pacchetto, nella scheda, nell’osservazione del luogo e nella nota di fase. L’etichetta è esatta, perché il 1050 circa disegna solo la cattedrale. Serve una correzione del testo. La nota delle fonti dell’edizione early-1160.md, riga 217, pubblicata come pagina di ricerca, chiama ancora la lettura selezionabile \"the cathedral-only reading of c. 1100\"."
+    }
+  },
+  "round3": {
+    "reviewedHead": "a3669089f",
+    "comparedWith": "f0671d250",
+    "note": {
+      "en": "Round 3 at a3669089f: corrections B passes at c. 1160. The round-2 failure is fixed: early-1160.md says San Salvatore’s disc stands from c. 1100, and the c. 1160 household estimates in early-1160.md and early-1160.json count 21 new c. 1120 discs in both languages. They add that San Salvatore’s disc lies on Murano, outside the Rialto archipelago whose households they count, so the range does not change, which holds. The c1120 row note now says it draws the c. 1100 nuclei, San Salvatore’s hamlet among them, plus the hamlets on 21 new discs. The drawing, sites in both readings, settlement and people are unchanged, and the cathedral ground keeps its cited C grades at +0.25 m ZMPS. One pre-existing nit is non-blocking: the same estimate gives c. 1100 1,837 Rialto households, where the c. 1100 build now draws 1,916.",
+      "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1160 circa. L’errore del secondo turno è corretto: early-1160.md dice che il disco di San Salvatore esiste dal 1100 circa, e le stime dei nuclei del 1160 circa in early-1160.md ed early-1160.json contano 21 nuovi dischi del 1120 circa nelle due lingue. Aggiungono che il disco di San Salvatore sta a Murano, fuori dall’arcipelago di Rialto di cui contano i nuclei, perciò l’intervallo non cambia, il che è esatto. La nota della riga c1120 dice ora che disegna i nuclei del 1100 circa, tra cui l’abitato di San Salvatore, più gli abitati dei 21 nuovi dischi. Rappresentazione, siti nelle due letture, insediamento e persone sono invariati, e il suolo della cattedrale mantiene i gradi C citati a +0,25 m ZMPS. Un’osservazione preesistente e non bloccante: la stessa stima attribuisce al 1100 circa 1.837 nuclei a Rialto, mentre l’edizione del 1100 circa ne disegna ora 1.916."
+    }
+  }
+}

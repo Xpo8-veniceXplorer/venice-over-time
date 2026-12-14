@@ -41,9 +41,10 @@ export const earlyRoofForms = {
   c1050: {
     'torcello-cathedral-orseolo': torcello['torcello-cathedral-orseolo'],
   },
-  // c. 1100 draws the Orseolo cathedral, the Contarini church and San Nicolò in the forms of c. 1200.
+  // c. 1100 draws the Torcello cathedral, campanile and Santa Fosca, the Contarini church and San Nicolò in the forms of
+  // c. 1200.
   c1100: {
-    'torcello-cathedral-orseolo': torcello['torcello-cathedral-orseolo'],
+    ...torcello,
     'ducal-basilica': ducal['ducal-basilica'],
     'medieval-lido-san-nicolo-church': { form: 'mesh' },
   },
@@ -132,8 +133,8 @@ export const roofMeshVolumes = [...new Set(Object.values(earlyRoofForms).flatMap
 
 // Where the relief is drawn, MapLibre would stand a tower's extruded shaft on each zoom's relief and its roof mesh stands
 // on zoom 14's (early-relief.js), so the mesh draws the walls too, and shaft and roof share one ground at every zoom.
-// c. 1120 is the only edition with the relief and a tower under a pyramid or drum roof.
-const towerMeshEditions = ['c1120', 'c1160']
+// c. 1100, c. 1120 and c. 1160 are the editions with the relief and a tower under a pyramid or drum roof.
+const towerMeshEditions = ['c1100', 'c1120', 'c1160']
 
 /** The towers of an edition whose mesh draws their walls under the roof. @param {string} eraId */
 export const towerMeshVolumes = eraId => towerMeshEditions.includes(eraId) ? Object.entries(earlyRoofForms[eraId])

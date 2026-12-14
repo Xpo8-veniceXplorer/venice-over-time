@@ -175,7 +175,7 @@ function earlyRecord(row, era) {
       c840: 'The early church floor and baptistery site mark the episcopal phase. The later church floor attributed to 864–867 follows this view.',
       c1000: 'The fixed view shows Torcello before the cathedral rebuilding begun in 1008.',
       c1050: 'The fixed view shows the Orseolo cathedral begun in 1008, raised by about 1050 in the default reading, without the campanile or Santa Fosca.',
-      c1100: 'The fixed view shows the Orseolo cathedral begun in 1008, before the campanile and Santa Fosca were drawn.',
+      c1100: 'The fixed view shows the Orseolo cathedral begun in 1008 with its campanile and Santa Fosca, roofed in reused Roman tiles.',
       c1120: 'The fixed view shows the Orseolo cathedral with its campanile and Santa Fosca, roofed in reused Roman tiles.',
       c1160: 'The fixed view shows the Orseolo cathedral with its campanile and Santa Fosca, as at c. 1120, in the default reading.',
     }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })

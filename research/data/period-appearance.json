@@ -1512,6 +1512,11 @@
       ],
       "torcello-campanile": [
         {
+          "eraIds": ["c1100"],
+          "wall": { "value": "masonry", "grade": "C", "sourceIds": ["torcello-orseolo-phases", "torcello-complex-phases"], "note": { "en": "The mass uses masonry as an inference from the standing medieval complex. The fabric, finish and colour of individual walls at this date remain unresolved.", "it": "Il volume usa la muratura per confronto con il complesso medievale conservato. Restano ignoti tessitura, finitura e tinta delle singole pareti alla data rappresentata." } },
+          "roof": { "value": "roman-flanged-roof-tile", "grade": "C", "sourceIds": ["torcello-campanile-iccd", "torcello-orseolo-phases", "altinum-late-church"], "note": { "en": "The surviving tower has curved clay tiles, but the atlas dates the curved tiles of the lagoon’s kilns from 1197, so at c. 1100 the roof is drawn in the reused Roman flanged tiles of the lagoon’s early churches, as on the cathedral. The covering of 1100 is inferred (C).", "it": "Il campanile conservato ha coppi, ma l’atlante data i coppi delle fornaci lagunari dal 1197, perciò intorno al 1100 il tetto è reso con le tegole romane ad alette di reimpiego delle prime chiese lagunari, come sulla cattedrale. Il manto del 1100 è dedotto (C)." } }
+        },
+        {
           "eraIds": ["c1120", "c1160"],
           "wall": { "value": "masonry", "grade": "C", "sourceIds": ["torcello-orseolo-phases", "torcello-complex-phases"], "note": { "en": "The mass uses masonry as an inference from the standing medieval complex. The fabric, finish and colour of individual walls at this date remain unresolved.", "it": "Il volume usa la muratura per confronto con il complesso medievale conservato. Restano ignoti tessitura, finitura e tinta delle singole pareti alla data rappresentata." } },
           "roof": { "value": "roman-flanged-roof-tile", "grade": "C", "sourceIds": ["torcello-campanile-iccd", "torcello-orseolo-phases", "altinum-late-church"], "note": { "en": "The surviving tower has curved clay tiles, but the atlas dates the curved tiles of the lagoon’s kilns from 1197, so at c. 1120 the roof is drawn in the reused Roman flanged tiles of the lagoon’s early churches, as on the cathedral. The covering of 1120 is inferred (C).", "it": "Il campanile conservato ha coppi, ma l’atlante data i coppi delle fornaci lagunari dal 1197, perciò intorno al 1120 il tetto è reso con le tegole romane ad alette di reimpiego delle prime chiese lagunari, come sulla cattedrale. Il manto del 1120 è dedotto (C)." } }
@@ -1547,6 +1552,11 @@
         }
       ],
       "torcello-santa-fosca": [
+        {
+          "eraIds": ["c1100"],
+          "wall": { "value": "masonry", "grade": "C", "sourceIds": ["torcello-orseolo-phases", "torcello-complex-phases"], "note": { "en": "The mass uses masonry as an inference from the standing medieval complex. The fabric, finish and colour of individual walls at this date remain unresolved.", "it": "Il volume usa la muratura per confronto con il complesso medievale conservato. Restano ignoti tessitura, finitura e tinta delle singole pareti alla data rappresentata." } },
+          "roof": { "value": "roman-flanged-roof-tile", "grade": "C", "sourceIds": ["torcello-santa-fosca-iccd", "torcello-orseolo-phases", "altinum-late-church"], "note": { "en": "The surviving church has curved clay tiles, but the atlas dates the curved tiles of the lagoon’s kilns from 1197, so at c. 1100 the roof is drawn in the reused Roman flanged tiles of the lagoon’s early churches, as on the cathedral. The covering of 1100 is inferred (C).", "it": "La chiesa conservata ha coppi, ma l’atlante data i coppi delle fornaci lagunari dal 1197, perciò intorno al 1100 il tetto è reso con le tegole romane ad alette di reimpiego delle prime chiese lagunari, come sulla cattedrale. Il manto del 1100 è dedotto (C)." } }
+        },
         {
           "eraIds": ["c1120", "c1160"],
           "wall": { "value": "masonry", "grade": "C", "sourceIds": ["torcello-orseolo-phases", "torcello-complex-phases"], "note": { "en": "The mass uses masonry as an inference from the standing medieval complex. The fabric, finish and colour of individual walls at this date remain unresolved.", "it": "Il volume usa la muratura per confronto con il complesso medievale conservato. Restano ignoti tessitura, finitura e tinta delle singole pareti alla data rappresentata." } },
@@ -2596,7 +2606,7 @@
     ],
     "murano-san-salvatore-early-church": [
       {
-        "eraIds": ["c1120", "c1160"],
+        "eraIds": ["c1100", "c1120", "c1160"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },

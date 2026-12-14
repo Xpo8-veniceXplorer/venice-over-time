@@ -75,6 +75,30 @@ export const earlyLandscapeSources = {
       it: 'Gli scavi datano alla fine del VII o all’inizio dell’VIII secolo il primo battistero, i cui resti si trovano davanti alla cattedrale.',
     },
   },
+  torcelloChurchSequence: {
+    title: 'Calaon, Torcello Scavata 2 (2014), § 2.1.2, pp. 36–37',
+    url: 'https://iris.unive.it/handle/10278/43962',
+    note: {
+      en: 'Excavations found the cocciopesto floor of the first church and date it and the first baptistery to the late seventh or early eighth century.',
+      it: 'Gli scavi hanno trovato il pavimento in cocciopesto della prima chiesa e la datano, con il primo battistero, alla fine del VII o all’inizio dell’VIII secolo.',
+    },
+  },
+  venturiTorcelloPhases: {
+    title: 'Venturi, Opus sectile pavimentale, medieval building phases of Santa Maria Assunta (2018), pp. 6–9',
+    url: 'https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf',
+    note: {
+      en: 'Venturi summarizes the excavated cocciopesto floor of the first church, the mosaic floor raised over it under Bishop Deusdedit II (864–867) and the later medieval rebuilding.',
+      it: 'Venturi riassume i dati di scavo sul pavimento in cocciopesto della prima chiesa, sul pavimento a mosaico rialzato sopra di esso sotto il vescovo Deusdedit II (864–867) e sulla successiva ricostruzione medievale.',
+    },
+  },
+  torcelloCampanileRecord: {
+    title: 'Catalogo generale dei beni culturali, campanile, Torcello (record CRV-A_0001706, Regione Veneto)',
+    url: 'https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706',
+    note: {
+      en: 'The regional record assigns the construction of the whole tower to the 11th century, after Lorenzetti (1939); no stage is dated separately.',
+      it: 'La scheda regionale assegna la costruzione dell’intera torre all’XI secolo, dopo Lorenzetti (1939); nessuna fase è datata a parte.',
+    },
+  },
   cornerSantaFosca1011: {
     title: 'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572',
     url: 'https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up',

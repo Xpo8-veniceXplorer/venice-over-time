@@ -231,11 +231,11 @@ const c1160ReadingText = {
   torcello: {
     heading: { en: 'Torcello’s campanile and Santa Fosca', it: 'Il campanile di Torcello e Santa Fosca' },
     note: {
-      en: 'The campanile’s 11th-century date rests on the regional record after Lorenzetti, and Santa Fosca’s on Lorenzoni’s proposal that it belongs to the Orseolo works, so by default both stand at c. 1160 (date C). The other reading keeps the cathedral alone, as c. 1100 draws it.',
-      it: 'La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti, e quella di Santa Fosca sulla proposta di Lorenzoni che la pone nei lavori orseoliani, perciò per impostazione entrambi sorgono intorno al 1160 (data C). L’altra lettura tiene la sola cattedrale, come la disegna il 1100 circa.',
+      en: 'The campanile’s 11th-century date rests on the regional record after Lorenzetti, and Santa Fosca’s on Lorenzoni’s proposal that it belongs to the Orseolo works, so by default both stand at c. 1160 (date C). The other reading keeps the cathedral alone, as c. 1050 draws it.',
+      it: 'La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti, e quella di Santa Fosca sulla proposta di Lorenzoni che la pone nei lavori orseoliani, perciò per impostazione entrambi sorgono intorno al 1160 (data C). L’altra lettura tiene la sola cattedrale, come la disegna il 1050 circa.',
     },
     shown: { en: 'Cathedral, campanile and Santa Fosca (Lorenzoni)', it: 'Cattedrale, campanile e Santa Fosca (Lorenzoni)' },
-    other: { en: 'The cathedral alone, as at c. 1100', it: 'La sola cattedrale, come nel 1100 circa' },
+    other: { en: 'The cathedral alone, as at c. 1050', it: 'La sola cattedrale, come nel 1050 circa' },
     record: 'torcello-santa-fosca', sources: ['lorenzoni-1992', 'lorenzoni-2000-venezia'],
   },
 }

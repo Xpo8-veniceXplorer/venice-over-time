@@ -142,7 +142,8 @@ for (const [era, levels] of Object.entries(editions)) {
       assert.ok(properties.label.en && properties.label.it)
       assert.ok(properties.sourceIds.length && properties.sourceIds.every(id => earlyLandscapeSources[id]))
       assert.deepEqual(Object.keys(properties.grades), gradeKeys)
-      assert.equal(properties.grades.footprint, 'D')
+      // The Torcello cathedral ground, a detailed site, takes a cited footprint at c. 840 since corrections B.
+      assert.equal(properties.grades.footprint, era === 'c840' && properties.zone === 'torcello-cathedral-ground' ? 'C' : 'D')
       assert.equal(properties.basis, 'schematic')
       assert.ok(Number.isFinite(properties.surfaceM))
       assert.ok(kinds.includes(lower.properties.kind) && kinds.includes(higher.properties.kind))

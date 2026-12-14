@@ -219,6 +219,21 @@ test('Torcello at c. 1120: the Orseolo cathedral with the campanile and Santa Fo
   assert.equal(appearanceFor('c1120', 'medieval-lido-san-nicolo-church').roof.value, 'roman-flanged-roof-tile')
   assert.ok(![...sites.keys()].some(id => /san-nicolo.*tower/.test(id)))
   assert.ok(!sites.has('medieval-lido-san-nicolo-church-ground'))
+  // Corrections B: both have been drawn since c. 1100 on the same datings, the cathedral note qualifies them by the default
+  // reading, and the cathedral's ground carries cited C grades and the modelled level.
+  for (const id of ['torcello-campanile', 'torcello-santa-fosca']) {
+    const { note } = /** @type {any} */ (earlySiteRecord(id, 'c1120')).properties
+    assert.match(note.en, /drawn since c\. 1100, on the same dating/, id)
+    assert.match(note.it, /dal 1100 circa, sulla stessa datazione/, id)
+    assert.doesNotMatch(note.en + note.it, /leaves it out|tralascia|reading of c\. 1100|lettura del 1100/, id)
+  }
+  assert.match(/** @type {any} */ (earlySiteRecord('torcello-cathedral-orseolo', 'c1120')).properties.note.en, /In the default reading the campanile/)
+  assert.equal(/** @type {any} */ (earlySiteRecord('ducal-castrum-hall', 'c1120')).properties.grades.date, 'C')
+  const ground = /** @type {any} */ (earlyLandscape('c1120').features.find(({ properties }) => properties.zone === 'torcello-cathedral-ground')).properties
+  assert.deepEqual(ground.grades, { position: 'C', footprint: 'C', height: 'C', roof: 'N', appearance: 'C', date: 'C' })
+  for (const locale of ['en', 'it']) {
+    assert.ok(ground.note[locale].includes(`+${ground.surfaceM.toFixed(2).replace('.', locale === 'it' ? ',' : '.')} m ZMPS`), locale)
+  }
 })
 
 test('what must not appear at c. 1120', () => {

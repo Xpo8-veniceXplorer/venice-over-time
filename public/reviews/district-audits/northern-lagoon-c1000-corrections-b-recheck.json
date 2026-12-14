@@ -1,0 +1,81 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1000",
+  "key": "northern-lagoon/c1000",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of corrections B (Claude Opus)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/northern-lagoon-c1000-corrections-b-recheck.json",
+  "reviewedHead": "a3669089f",
+  "note": {
+    "en": "Round 3 at a3669089f: corrections B passes at c. 1000 for the northern lagoon. The round-2 nit is fixed: the Torcello cathedral ground’s note now dates the ninth-century church by its mosaic floor, raised over the first church’s cocciopesto under Bishop Deusdedit II in 864–867 (Venturi), and the cell cites venturiTorcelloPhases. Its grades stay C for position, footprint, height, appearance and date, with roof N and no D, at +0.19 m ZMPS, 0.89 m above the working water of −0.70 m, dry at every level. Terrain geometry, site features and the northern settlement are unchanged. One nit is non-blocking: settlement-1050.md line 92 still says c. 1000 to c. 1160 grade the cell D.",
+    "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1000 circa per la laguna nord. L’osservazione del secondo turno è risolta: la nota del suolo della cattedrale di Torcello data ora la chiesa del IX secolo con il pavimento a mosaico, rialzato sul cocciopesto della prima chiesa sotto il vescovo Deusdedit II nell’864–867 (Venturi), e la cella cita venturiTorcelloPhases. I gradi restano C per posizione, impronta, altezza, aspetto e data, con tetto N e senza D, a +0,19 m ZMPS, 0,89 m sopra l’acqua di riferimento di −0,70 m, asciutta a ogni livello. Geometria del terreno, siti e insediamento settentrionale sono invariati. Un’osservazione non bloccante: settlement-1050.md, riga 92, dice ancora che dal 1000 al 1160 circa la cella ha il grado D."
+  },
+  "method": {
+    "en": "Re-checked only what corrections B changes in the northern lagoon at c. 1000, against the accuracy standard and the grade-D rule. Compared head f0671d250 with round 1 (4836708f9) and base 2715c743a. Evaluated earlyLandscape at low, working and high water, and earlySiteFeatures, on all three commits. Compared early-settlement-c1000.geojson by feature. Checked every source id against earlyLandscapeSources, and the stated level against the edition’s water levels in geometry.json. Built the head to a temporary folder and ran a Vite preview on port 5541. Opened the cathedral-ground card in headless Chromium in English at three water levels and in Italian.",
+    "it": "Riverifica dei soli cambiamenti delle correzioni B nella laguna nord al 1000 circa, secondo il criterio di accuratezza e la regola sul grado D. Confronto tra il commit f0671d250, il primo turno (4836708f9) e la base 2715c743a. Sono state valutate earlyLandscape con acqua bassa, di riferimento e alta ed earlySiteFeatures nei tre commit. early-settlement-c1000.geojson è stato confrontato elemento per elemento. Ogni identificativo di fonte è stato verificato in earlyLandscapeSources, e la quota dichiarata confrontata con i livelli dell’acqua dell’edizione in geometry.json. Il commit è stato compilato in una cartella temporanea e servito con un’anteprima Vite sulla porta 5541. La scheda del suolo della cattedrale è stata aperta in Chromium senza interfaccia, in inglese ai tre livelli dell’acqua e in italiano."
+  },
+  "features": [
+    {
+      "id": "torcello-cathedral-ground",
+      "sourceFiles": [
+        "src/early-landscape.js",
+        "src/early-landscape-sources.js",
+        "research/data/early-lagoon/sources.json",
+        "research/notes/early/settlement-1000.md"
+      ],
+      "graded": "New in round 2. Position, footprint, height, appearance and date are C, roof N, with no D. The note follows the evidence c. 1050 cites: the ninth-century church still in use, which John the Deacon has Bishop Orso Orseolo renew from 1008, almost worn out with age; two fifth-century walls under the portico (Housley, Ammerman and McClennen) and late Roman finds beside it (Calaon et al.) for position and appearance; the outline of the complex with the first baptistery’s remains (Calaon) and the Santa Fosca of 1011 (Corner) for the footprint; and the rule that floors stood at least 1 m above mean sea, with the modelled level +0.19 m ZMPS stated as a schematic setting, for the height. 0.19 − (−0.70) = 0.89 m above c. 1000’s working water, as the note says. The Italian note matches, with the level written +0,19 m. The phase is right for c. 1000: the cell cites torcelloRenewal1008 and leaves out lorenzoniTorcello and the campanile record, which date later phases. The footprint takes in the campanile site, which is later than 1000. The note says so (“the ground of the later complex”), rests the C on the first church and its baptistery, and says the precinct’s limits around 1000 are unrecorded.",
+      "rendered": "Geometry, surface (0.19 m) and land/water classes are identical to round 1 at low, working and high water; the cell is dry land at all three. Opened in the built page in English and Italian: the card shows the note, the six grades (roof “Not applicable” / “Non applicabile”) and 7 sources, each resolving.",
+      "decision": "holds"
+    }
+  ],
+  "observations": [
+    {
+      "id": "torcello-cathedral-ground",
+      "attribute": "phase wording",
+      "finding": "The note opens “The church is still that of the ninth century”, but none of the cell’s sources dates a ninth-century church. torcelloRenewal1008 only calls the church decayed in 1008. The c. 1000 site card torcello-cathedral-first gives the date, the floor raised under Bishop Deusdedit II (864–867), from torcello-cathedral-phases. The date C rests on the cited 1008 renewal, so the grade holds.",
+      "fix": "Cite the ninth-century phase in the cell’s note, as the site card does, or say “the earlier church”.",
+      "blocking": false,
+      "status": "resolved",
+      "resolution": "Round 3: the note cites Venturi for the ninth-century church, its mosaic floor raised under Deusdedit II in 864–867, and the cell cites venturiTorcelloPhases."
+    },
+    {
+      "id": "settlement-1050-cathedral-ground",
+      "attribute": "grade text in the c. 1050 note",
+      "finding": "Round 3 (missed in round 2): research/notes/early/settlement-1050.md, line 92, says “c. 1000 to c. 1160 grade the cell D for footprint, height, appearance and date with a schematic note”. Since round 2 of corrections B they grade it C with their own notes, and c. 840 does too since round 3. The drawing and grades are unaffected.",
+      "fix": "Say that c. 840 and c. 1000 to c. 1160 now take the same cited C grades with each edition’s phase and level.",
+      "blocking": false,
+      "status": "open"
+    }
+  ],
+  "verdict": "passed",
+  "checksRun": [
+    "Round 2: compared head f0671d250 with round 1 (4836708f9) and base (2715c743a). earlyLandscape at c. 1000, c. 1050, c. 1100, c. 1120, c. 1160, c. 1200 and c. 840, at low, working and high water: no geometry, surface or class differs from round 1; only the note, grades and sources of the Torcello cathedral ground change, at c. 1000, c. 1100, c. 1120 and c. 1160 only. c. 1050 is unchanged.",
+    "Round 2: every source id on the cathedral ground (north1983, torcello-excavations, torcello-occupation, housleyFloors, torcelloRenewal1008, lorenzoniTorcello from c. 1100, torcelloBaptistery, cornerSantaFosca1011, torcelloCampanileRecord from c. 1100) resolves in earlyLandscapeSources. The map style colours terrain by grade only in grade review, so the ordinary drawing does not depend on the new grades.",
+    "Round 2: headless Chromium against a Vite preview of a temporary build of f0671d250 on port 5541, now stopped. The cathedral-ground card was opened at c. 1000, c. 1100, c. 1120 and c. 1160, in English at low, working and high water and in Italian at working water. No page or console errors were logged.",
+    "Round 2: npm test 1,708 tests, 1,699 passed, 0 failed (the rest skipped); npm run lint and npm run typecheck clean. Focused suites (c. 1000–c. 1160 edition, settlement and terrain, early-landscape, northern-lagoon-rows, research-directory, static-reader): 159 passed, 0 failed.",
+    "earlySiteFeatures at c. 1000: 27 features at head, round 1 and base; no northern site differs (the only change is ducal-castrum-hall, Rivoalto). early-settlement-c1000.geojson is identical to round 1, and every non-Rivoalto feature, including the Torcello, Murano and Ammiana block groups, is identical to origin/main.",
+    "Against base, c. 1000 terrain changes only in the notes, grades and sources of the San Marco campanile square (Rivoalto) and the Torcello cathedral ground; no geometry differs.",
+    "Round 3: compared head a3669089f with round 2 (f0671d250). earlyLandscape at every edition and water level: only the Torcello cathedral ground changes, its note and sources at c. 1000 (adding Venturi) and its grades, note and sources at c. 840; no geometry, surface or class changes. No site, settlement or people output changes. npm run lint and npm run typecheck clean; npm test 1,708 tests, 1,698 passed, 1 failed (the c. 840 polygon-audit test against the previous archaeology record, which passes with the registry pointed at the new c. 840 archaeology record), 9 skipped.",
+    "Round 3: the c. 1000 cathedral-ground note reads “The church is still that of the ninth century, its mosaic floor raised over the first church’s cocciopesto under Bishop Deusdedit II in 864–867 (Venturi)”, in Italian “con il pavimento a mosaico rialzato sul cocciopesto della prima chiesa sotto il vescovo Deusdedit II nell’864–867 (Venturi)”; sourceIds add venturiTorcelloPhases, which resolves."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of corrections B (Claude Opus)",
+    "date": "2026-12-14",
+    "note": {
+      "en": "Round 3 at a3669089f: corrections B passes at c. 1000 for the northern lagoon. The round-2 nit is fixed: the Torcello cathedral ground’s note now dates the ninth-century church by its mosaic floor, raised over the first church’s cocciopesto under Bishop Deusdedit II in 864–867 (Venturi), and the cell cites venturiTorcelloPhases. Its grades stay C for position, footprint, height, appearance and date, with roof N and no D, at +0.19 m ZMPS, 0.89 m above the working water of −0.70 m, dry at every level. Terrain geometry, site features and the northern settlement are unchanged. One nit is non-blocking: settlement-1050.md line 92 still says c. 1000 to c. 1160 grade the cell D.",
+      "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1000 circa per la laguna nord. L’osservazione del secondo turno è risolta: la nota del suolo della cattedrale di Torcello data ora la chiesa del IX secolo con il pavimento a mosaico, rialzato sul cocciopesto della prima chiesa sotto il vescovo Deusdedit II nell’864–867 (Venturi), e la cella cita venturiTorcelloPhases. I gradi restano C per posizione, impronta, altezza, aspetto e data, con tetto N e senza D, a +0,19 m ZMPS, 0,89 m sopra l’acqua di riferimento di −0,70 m, asciutta a ogni livello. Geometria del terreno, siti e insediamento settentrionale sono invariati. Un’osservazione non bloccante: settlement-1050.md, riga 92, dice ancora che dal 1000 al 1160 circa la cella ha il grado D."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1000-corrections-b-recheck.json"
+  },
+  "round3": {
+    "reviewedHead": "a3669089f",
+    "comparedWith": "f0671d250",
+    "note": {
+      "en": "Round 3 at a3669089f: corrections B passes at c. 1000 for the northern lagoon. The round-2 nit is fixed: the Torcello cathedral ground’s note now dates the ninth-century church by its mosaic floor, raised over the first church’s cocciopesto under Bishop Deusdedit II in 864–867 (Venturi), and the cell cites venturiTorcelloPhases. Its grades stay C for position, footprint, height, appearance and date, with roof N and no D, at +0.19 m ZMPS, 0.89 m above the working water of −0.70 m, dry at every level. Terrain geometry, site features and the northern settlement are unchanged. One nit is non-blocking: settlement-1050.md line 92 still says c. 1000 to c. 1160 grade the cell D.",
+      "it": "Terzo turno su a3669089f: le correzioni B superano la verifica al 1000 circa per la laguna nord. L’osservazione del secondo turno è risolta: la nota del suolo della cattedrale di Torcello data ora la chiesa del IX secolo con il pavimento a mosaico, rialzato sul cocciopesto della prima chiesa sotto il vescovo Deusdedit II nell’864–867 (Venturi), e la cella cita venturiTorcelloPhases. I gradi restano C per posizione, impronta, altezza, aspetto e data, con tetto N e senza D, a +0,19 m ZMPS, 0,89 m sopra l’acqua di riferimento di −0,70 m, asciutta a ogni livello. Geometria del terreno, siti e insediamento settentrionale sono invariati. Un’osservazione non bloccante: settlement-1050.md, riga 92, dice ancora che dal 1000 al 1160 circa la cella ha il grado D."
+    }
+  }
+}

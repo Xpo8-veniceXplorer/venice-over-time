@@ -1,0 +1,67 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "independent",
+  "status": "passed",
+  "note": {
+    "en": "The Arsenale later-land zone is clear. Olivolo has 39 landings, down from 41, and retains 60 households, 120 buildings, 40 small boats and two ships. All settlement and people changes are confined to Olivolo. The dated sites and terrain are unchanged, so the archaeology stage still passes. In the detailed ducal centre, D occurs only on pre-900 heights and roofs.",
+    "it": "Nessun elemento ricade nella zona di terra successiva dell’Arsenale. A Olivolo gli approdi passano da 41 a 39, con 60 nuclei familiari, 120 edifici, 40 barche e due navi. Le modifiche all’abitato e alle figure sono circoscritte a Olivolo. I siti datati e il terreno sono invariati, quindi l’esito della verifica archeologica resta positivo. Nel centro ducale di dettaglio il grado D compare soltanto per altezze e coperture anteriori al 900."
+  },
+  "reviewer": "Independent re-check of corrections B (GPT Sol)",
+  "date": "2026-12-14",
+  "record": "/reviews/district-audits/rivoalto-c840-corrections-b-recheck.json",
+  "previousReviewedHead": "4836708f9",
+  "reviewedHead": "f0671d250",
+  "round2Note": {
+    "en": "Round two leaves Rivoalto’s terrain at all three water levels, dated sites in all four readings, settlement features, and people identical to round one. The independent and archaeology passes stand.",
+    "it": "Al secondo controllo il terreno di Rivoalto ai tre livelli d’acqua, i siti datati nelle quattro letture, gli elementi dell’abitato e le figure coincidono con quelli del primo controllo. Restano positivi gli esiti della verifica indipendente e di quella archeologica."
+  },
+  "method": {
+    "en": "Compared 2715c743a and 4836708f9 by feature ID and geometry, including the three published water levels. Checked the atlas’s English and Italian card output directly from the reader and compared the evidence with the cited texts. No browser capture.",
+    "it": "Confronto tra 2715c743a e 4836708f9 per identificativo e geometria, ai tre livelli d’acqua pubblicati. Verifica delle schede inglesi e italiane prodotte dal lettore e riscontro con i testi citati. Nessuna acquisizione dal browser."
+  },
+  "features": [
+    {
+      "id": "c840-settlement-olivolo",
+      "sourceFiles": [
+        "research/data/period-city/medieval-edges.json",
+        "research/data/early-settlement-corrections.json",
+        "research/data/early-settlement-c840.geojson",
+        "public/city/people/c840.json",
+        "research/notes/early/settlement-700-840.md"
+      ],
+      "graded": "The bilingual settlement correction uses the city bake’s 1500 water surface traced on Ughi’s bank to exclude later land. The edge packet’s B position applies to that trace, with C footprint and date. The Olivolo placement remains conjectural and its settlement and waterfront grades are unchanged.",
+      "rendered": "The old Arsenale polygon intersected four building footprints, five landings, one open plot, five boats and two ships. The head intersects none. The Olivolo block-group count and the associated figures agree with the regenerated placement.",
+      "decision": "passed"
+    }
+  ],
+  "archaeology": {
+    "affected": false,
+    "status": "passed",
+    "record": "/reviews/district-audits/rivoalto-c840-archaeology-pre1000-fill.json",
+    "reason": {
+      "en": "The recheck moves conjectural settlement and waterfront features only. The dated site records, the four readings of the first San Marco and all land and water polygons match the base.",
+      "it": "La riverifica riguarda lo spostamento di elementi congetturali dell’abitato e della riva. I siti datati, le quattro letture del primo San Marco e tutti i poligoni di terra e acqua coincidono con la base."
+    }
+  },
+  "verdict": "passed",
+  "checksRun": [
+    "Compared generated GeoJSON and people data by feature ID. Tested vertices, edge crossings and polygon containment against the later-land zones.",
+    "Compared terrain geometry and attributes at low, working and high water. Compared site records for all four first-church reading inputs and checked the English and Italian reader output.",
+    "The focused corrections, detailed-site grades, settlement and terrain test files report 62 passed, zero failed. git diff --check passed for the reviewed commit range.",
+    "Round two compared the drawing at low, working and high water, the committed settlement features and people, and the English and Italian reader output against round one.",
+    "The focused edition, settlement and terrain tests report 75 passed and zero failed. git diff --check passed for the round-two commit range.",
+    "The site comparison included all four first-church readings."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "note": {
+      "en": "The Arsenale later-land zone is clear. Olivolo has 39 landings, down from 41, and retains 60 households, 120 buildings, 40 small boats and two ships. All settlement and people changes are confined to Olivolo. The dated sites and terrain are unchanged, so the archaeology stage still passes. In the detailed ducal centre, D occurs only on pre-900 heights and roofs.",
+      "it": "Nessun elemento ricade nella zona di terra successiva dell’Arsenale. A Olivolo gli approdi passano da 41 a 39, con 60 nuclei familiari, 120 edifici, 40 barche e due navi. Le modifiche all’abitato e alle figure sono circoscritte a Olivolo. I siti datati e il terreno sono invariati, quindi l’esito della verifica archeologica resta positivo. Nel centro ducale di dettaglio il grado D compare soltanto per altezze e coperture anteriori al 900."
+    },
+    "reviewer": "Independent re-check of corrections B (GPT Sol)",
+    "date": "2026-12-14",
+    "record": "/reviews/district-audits/rivoalto-c840-corrections-b-recheck.json"
+  }
+}

@@ -34,6 +34,8 @@ export const editions = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1
 const editionPackets = { c1050: 'research/data/early-settlement-1050.json', c1100: 'research/data/early-settlement-1100.json',
   c1120: 'research/data/early-settlement-1120.json',
   c1160: 'research/data/early-settlement-1160.json' }
+// Corrections to c. 840, c. 1000 and c. 1100, whose packets the outputs of later editions hash (corrections B).
+const correctionsPath = 'research/data/early-settlement-corrections.json'
 export const outputPath = (/** @type {string} */ edition) => `research/data/early-settlement-${edition}.geojson`
 const repoPage = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 const water = ['channel', 'mudflat']
@@ -275,7 +277,16 @@ export function editionInputs(edition) {
     own.unshift({ edition: at, path: editionPackets[at], text })
     at = JSON.parse(text).inherits
   }
-  const data = own.reduce((packet, { edition: at, text }) => editionData(packet, JSON.parse(text), at), JSON.parse(settlementText))
+  const packet = own.reduce((packet, { edition: at, text }) => editionData(packet, JSON.parse(text), at), JSON.parse(settlementText))
+  // Corrections to an edition whose packet the outputs of later editions hash: the edition reads its entry last, no
+  // edition inherits it, and the output hashes only that entry, so the later outputs stay as they were.
+  const fix = JSON.parse(read(correctionsPath)).editions[edition]
+  if (fix) own.push({ edition, path: `${correctionsPath}#${edition}`, text: JSON.stringify(fix) })
+  const data = fix ? {
+    ...packet, sources: { ...packet.sources, ...fix.sources },
+    parameters: { ...packet.parameters, [edition]: { ...packet.parameters[edition], ...fix.parameters } },
+    nuclei: [...packet.nuclei, ...(fix.newNuclei ?? []).map(nucleus => ({ ...nucleus, introducedIn: edition }))],
+  } : packet
   const terrainFile = data.parameters[edition].terrain ?? terrainPath
   const terrainText = read(terrainFile)
   return { data, terrain: JSON.parse(terrainText), settlementText, own, terrainFile, terrainText }
@@ -323,6 +334,7 @@ export function buildEditions() {
     // The discs where the lagoon model puts no house before 1000, read from the file that drew its made ground round them.
     const discsText = E.neverBefore1000 && read(E.neverBefore1000.file)
     const discs = discsText ? JSON.parse(discsText)[E.neverBefore1000.key] : []
+    const laterLand = E.laterLand ? JSON.parse(read(E.laterLand.file)).zones.filter(({ kind }) => kind === E.laterLand.kind) : []
     const exclusions = [
       // A site's court is part of the site, so only the outer ring counts: no shed or garden in the castrum's court.
       ...[...footprints].flatMap(([id, geometry]) => localPolygons(geometry).map(([outer]) => ({ id, polygon: [outer] }))),
@@ -332,8 +344,7 @@ export function buildEditions() {
       ...discs.map(([id, centre, radius]) => ({ id, polygon: [disc(centre, radius).map(toLocal)] })),
       ...cells.filter(({ zone }) => excludedZones.has(zone)).flatMap(({ id, geometry }) => localPolygons(geometry).map(polygon => ({ id, polygon }))),
       // The later land of the c. 1200 and c. 1346 edges, water or marsh at both dates, where the edition keeps houses off.
-      ...(E.laterLand ? JSON.parse(read(E.laterLand.file)).zones.filter(({ kind }) => kind === E.laterLand.kind)
-        .flatMap(({ id, geometry }) => localPolygons(geometry).map(([outer]) => ({ id, polygon: [outer] }))) : []),
+      ...laterLand.flatMap(({ id, geometry }) => localPolygons(geometry).map(([outer]) => ({ id, polygon: [outer] }))),
     ]
     // A market row on a bank, such as the Gradenigo stalls of 1051 on the Grand Canal at c. 1120, claims its stalls and
     // their frontage to the water before the houses are placed, so nothing stands between the row and the water. It
@@ -471,6 +482,8 @@ export function buildEditions() {
         ships: { count: W.ships[edition]?.at ?? {}, types: W.ships.types, ...W.ships.placement },
         underWay: underWay.map(({ value, nuclei: listed, area }) => ({ count: value, nuclei: listed ?? nuclei.filter(({ nucleus }) => nucleus.area === area)
           .map(({ nucleus }) => nucleus.id), ...W.underWay.placement })),
+        // The boats under way the later land displaces stay with their own nucleus, where the edition asks (corrections B).
+        ...(E.laterLand?.keepsUnderWay && { underWayLaterLand: laterLand.map(({ id }) => id) }),
         fences: { householdsPerFence: W.fishFences.householdsPerFence.value, lengthsM: W.fishFences.lengthsM, offshoreM: W.fishFences.offshoreM,
           ...W.fishFences.placement },
         gardens: { perHousehold: W.gardens.perHousehold.value, widthsM: W.gardens.widthsM, lengthsM: W.gardens.lengthsM },
@@ -709,7 +722,8 @@ export function reportText(edition, { collection, report }) {
     `(working value ${rivoaltoHouseholds.workingValue}, range ${range(rivoaltoHouseholds.range, 'en')})`)
   const W = collection.summary.waterAndYards
   lines.push(`  ${keys.map(key => `${key} ${W[key].placed}/${W[key].target}`).join(', ')}, ships range ${range(W.shipsRange, 'en')}, ` +
-    `under way ${W.underWay.placed}/${W.underWay.target} (range ${range(W.underWay.range, 'en')}), salt pans ${W.saltPans}`)
+    `under way ${W.underWay.placed}/${W.underWay.target} (range ${range(W.underWay.range, 'en')})` +
+    (W.underWay.dropped ? `, ${W.underWay.dropped} dropped off the later land` : '') + `, salt pans ${W.saltPans}`)
   return lines.join('\n') + '\n'
 }
 

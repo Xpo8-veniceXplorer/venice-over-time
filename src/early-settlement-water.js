@@ -19,6 +19,7 @@ import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region
  *   boats: {householdsPerBoat: number, perLandingMax: number, offBankM: number, gapM: number, types: HullType[]},
  *   ships: {count: Record<string, number>, types: HullType[], offBankM: number[], gapM: number, sampleM: number, reachM: number},
  *   underWay: {count: number, nuclei: string[], offshoreM: number[], clearM: number, spacingM: number, sampleM: number, reachM: number}[],
+ *   underWayLaterLand?: string[],
  *   fences: {householdsPerFence: number, lengthsM: number[], offshoreM: number[], spacingM: number, keepClearM: number,
  *     beyondReachM: number, sampleM: number},
  *   gardens: {perHousehold: number, widthsM: number[], lengthsM: number[]},
@@ -53,13 +54,14 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
   // Boats under way keep to water that the low level leaves wet.
   const lowWater = region(lowWaterPolygons)
   const shore = region(shorePolygons)
-  const blocked = exclusions.map(({ polygon }) => ({ polygon, box: bounds(polygon[0]) }))
-  const clear = rect => {
+  const blocked = exclusions.map(({ id, polygon }) => ({ id, polygon, box: bounds(polygon[0]) }))
+  const meets = (rect, items) => {
     const quad = corners(rect, rules.siteMarginM)
     const box = bounds(quad)
-    return !blocked.some(item => item.box[0] <= box[2] && box[0] <= item.box[2] && item.box[1] <= box[3] && box[1] <= item.box[3] &&
+    return items.some(item => item.box[0] <= box[2] && box[0] <= item.box[2] && item.box[1] <= box[3] && box[1] <= item.box[3] &&
       polygonMeetsQuad(item.polygon, quad))
   }
+  const clear = rect => !meets(rect, blocked)
   // Everything placed so far, with what it is, so each kind keeps its own distance from the others.
   /** @type {ReturnType<typeof spatialIndex>} */
   const placed = spatialIndex()
@@ -273,7 +275,13 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
   }
 
   // Boats under way on the channels and flats near the named nuclei of each group, off the banks and apart.
+  // An edition that names its later land here (underWayLaterLand, corrections B) chooses the places as if that land were
+  // open, so the boats of the other nuclei stand where they stood before it was excluded. A boat whose place falls on it
+  // keeps the place reserved and is refitted at its own nucleus's next free place in the group, or dropped.
+  const later = blocked.filter(({ id }) => rules.underWayLaterLand?.includes(id))
+  const beforeLater = blocked.filter(item => !later.includes(item))
   const underWay = { placed: 0, target: 0 }
+  let dropped = 0
   const moving = []
   for (const group of rules.underWay) {
     underWay.target += group.count
@@ -288,24 +296,54 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
       .filter(({ faces, distance: d }) => faces === 'water' && d <= group.reachM)
       .sort((a, b) => a.rank - b.rank || a.order - b.order)
     let placed = 0
-    for (const { point: [px, py], inward: [ux, uy], order, nucleus } of candidates) {
-      if (placed >= group.count) break
+    const held = []
+    const used = new Set()
+    /** The boat a candidate would carry, or undefined where it cannot lie.
+     * @param {{point: number[], inward: number[], order: number}} candidate @param {typeof blocked} open */
+    const boatAt = ({ point: [px, py], inward: [ux, uy], order }, open) => {
       const key = `${edition}|under-way|${order}`
       const type = boatType(key + '|type')
       const away = pick(group.offshoreM, key + '|offshore') + type.beamM / 2
       const centre = [px - ux * away, py - uy * away]
-      if (moving.some(other => Math.hypot(other[0] - centre[0], other[1] - centre[1]) < group.spacingM)) continue
+      if (moving.some(other => Math.hypot(other[0] - centre[0], other[1] - centre[1]) < group.spacingM)) return
       const heading = draw(key + '|heading') < 0.5 ? 1 : -1
       /** @type {Rect} */
       const rect = { centre, u: [-uy * heading, ux * heading], halfLength: type.lengthM / 2, halfWidth: type.beamM / 2 }
-      if (!lowWater.containsQuad(corners(rect, group.clearM)) || !clear(rect) || !free(rect, 3)) continue
+      if (!lowWater.containsQuad(corners(rect, group.clearM)) || meets(rect, open) || !free(rect, 3)) return
+      return { type, rect, centre }
+    }
+    const launch = (nucleus, { type, rect, centre }) => {
       occupy(rect, 'boat')
       moving.push(centre)
       boats.push({ id: nextId(nucleus.id, 'under-way'), nucleus: nucleus.id, kind: 'boat', mooring: 'under-way', type, rect, marshAtHigh: false })
       rows.get(nucleus.id).underWay++
-      placed++
       underWay.placed++
     }
+    for (const candidate of candidates) {
+      if (placed >= group.count) break
+      const boat = boatAt(candidate, later.length ? beforeLater : blocked)
+      if (!boat) continue
+      used.add(candidate.order)
+      placed++
+      if (later.length && meets(boat.rect, later)) {
+        occupy(boat.rect, 'boat')
+        moving.push(boat.centre)
+        held.push(candidate.nucleus)
+        continue
+      }
+      launch(candidate.nucleus, boat)
+    }
+    for (const nucleus of held) {
+      const refit = candidates.filter(candidate => candidate.nucleus === nucleus && !used.has(candidate.order))
+        .map(candidate => ({ candidate, boat: boatAt(candidate, blocked) })).find(({ boat }) => boat)
+      if (!refit) {
+        dropped++
+        continue
+      }
+      used.add(refit.candidate.order)
+      launch(nucleus, refit.boat)
+    }
   }
-  return { boats, fences, plots, underWay, report: [...rows.values()] }
+  // Only an edition that names its later land reports the boats it drops.
+  return { boats, fences, plots, underWay: later.length ? { ...underWay, dropped } : underWay, report: [...rows.values()] }
 }

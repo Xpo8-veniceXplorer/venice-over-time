@@ -23,7 +23,7 @@ export const c1120Readings = /** @type {const} */ ({
   fosca: { value: 'later', site: 'torcello-santa-fosca' },
 })
 // c. 1160 has three switchable readings: San Marco without its west narthex (narthex=absent), Torcello with the cathedral
-// alone, as at c. 1100 (torcello=cathedral-only), which leaves out the campanile and Santa Fosca, and the Rio Batario
+// alone, as at c. 1050 (torcello=cathedral-only), which leaves out the campanile and Santa Fosca, and the Rio Batario
 // filled in 1156 (batario=filled), which draws the filled ground. Each lists the sites it leaves out or the alternative
 // it draws.
 export const c1160Readings = /** @type {const} */ ({

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "research/data/early-settlement-corrections.json",
+    "title": {
+      "en": "Settlement corrections to c. 840, c. 1000 and c. 1100",
+      "it": "Correzioni agli insediamenti dell’840, del 1000 e del 1100 circa"
+    },
+    "summary": {
+      "en": "Corrections B to the conjectural settlement of editions whose packets later outputs hash. scripts/early-settlement.mjs reads an edition’s entry after its own packets, and no edition inherits it. c. 840, c. 1000 and c. 1100 keep their houses, landings, plots, boats and ships off the later land of medieval-edges.json, such as the water before the Arsenale dry docks east of Olivolo, as c. 1050 and c. 1120 do; c. 1100 adds the hamlet of San Salvatore di Murano, whose church stood before April 1068 (Castagnetti, n. 216), with the 3 households c. 1120 gives it.",
+      "it": "Correzioni B all’insediamento ipotetico delle edizioni i cui pacchetti sono registrati negli esiti successivi. scripts/early-settlement.mjs legge la voce di un’edizione dopo i suoi pacchetti, e nessuna edizione la eredita. L’840, il 1000 e il 1100 circa tengono case, approdi, lotti, barche e navi fuori dalla terra successiva di medieval-edges.json, come le acque prima dei bacini di carenaggio dell’Arsenale a est di Olivolo, come fanno il 1050 e il 1120 circa; il 1100 circa aggiunge l’abitato di San Salvatore di Murano, la cui chiesa esisteva prima dell’aprile 1068 (Castagnetti, n. 216), con i 3 nuclei familiari che gli dà il 1120 circa."
+    },
+    "editions": [
+      "c840",
+      "c1000",
+      "c1100"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-olivolo",
+      "early-murano"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]
