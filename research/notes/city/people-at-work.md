@@ -1,6 +1,6 @@
 # People at work
 
-Each edition draws a sample of outdoor workers, including water carriers at the wellheads, porters on the market banks, sellers in the Rialto markets, masons on dated building sites, street cleaners, and before 1200 the gardeners and herders of the conjectural settlement. The work follows the edition’s dated sources. Pedestrians join them from c. 1100. The people aboard boats belong to the boats of each edition ([boats method](boats-method.md)) and are not drawn here. The layer is on by default, and the **People** switch in the map's tools hides or shows it. A link with `people=hidden` keeps it off.
+Each edition draws a sample of outdoor workers, including water carriers at the wellheads, porters on the market banks, sellers in the Rialto markets, masons on dated building sites, street cleaners, and before 1200 the gardeners and herders of the conjectural settlement. The work follows the edition’s dated sources. Pedestrians join them from c. 1100, and from 1500 passers-by walk the streets and quays of the whole city. The people aboard boats belong to the boats of each edition ([boats method](boats-method.md)) and are not drawn here. The layer is on by default, and the **People** switch in the map's tools hides or shows it. A link with `people=hidden` keeps it off.
 
 Crowd sizes illustrate a busy moment. They cannot be used to compare populations or reconstruct footfall. The cards explain this in both languages. Indoor work is omitted.
 
@@ -13,7 +13,7 @@ At the map's closest zoom, 18, the map draws about 0.21 m per screen pixel at Ve
 Each edition's record is `research/data/people/<edition>.json`. It names:
 
 - **Activities.** Each kind of work with its name and description, the years it is recorded in Venice, its form (pose, height, dress and colours) and a grade with its reason and sources for footprint, height, appearance and date. A person has no roof, so the roof is graded N.
-- **Rules.** Where people stand: at the wellheads the edition draws, at the sites it lists, such as the market banks or a building site of its event register, near crossings and public squares, or in the gardens and pens of the conjectural settlement. Each rule gives the number of people at each anchor as a low, working and high value, the mix of activities, and the grade of the position it gives, with the reason.
+- **Rules.** Where people stand: at the wellheads the edition draws, at the sites it lists, such as the market banks or a building site of its event register, near crossings and public squares, along the public ways of the modern map from 1500, or in the gardens and pens of the conjectural settlement. Each rule gives the number of people at each anchor as a low, working and high value, the mix of activities, and the grade of the position it gives, with the reason.
 - **Figures.** People placed one by one where a dated view shows them, each with a graded reason.
 - **Exclusions.** What the layer leaves out, with the reason.
 
@@ -49,7 +49,8 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 - **Bridges and wellheads.** A person keeps 3 m clear of the line of every bridge of the pinned modern map, so no one stands on a bridge's steps, and stands outside the step of every wellhead.
 - **Anchors.** Each anchor takes the working number of people on average: a seeded share of one more person, between the low and high values. Around a wellhead people stand just beyond its step, half facing it and half walking away. At a site each person searches out from a seeded distance within its radius, and then back towards its centre, so a site's people spread over it. In a garden or pen they stand wholly inside the plot.
 - **Pedestrians.** From c. 1100 the market supports an inference of foot traffic. From c. 1200 the model adds the Piazzetta. From 1500 it also uses Piazza San Marco, the campi located by the [fixtures](campo-fixtures-1500.md) even after wells disappear, and nearby ground at the [1500](bridges-1500.md) and [later crossings](bridges-1729-1997.md) that have a mapped outline. For c. 1600 only crossings common to 1500 and c. 1729 are used. Today uses surviving mapped crossings from 1997. The position of a pedestrian within a site is illustrative. From 1846 through 1913 the model avoids the mapped Royal and Papadopoli gardens because it has no public paths inside them. It also omits the Ponte de la Zecca approach in 1846, before the waterfront avenue opened to the public in 1857. A square or crossing can attract people without placing them directly on its steps.
-- **Each other.** Walkers try both directions along a bearing and turn at the ends of a clear two to six metre path. The bake checks the path every quarter metre against the ground and reserves its full length against other paths. Two people keep their reaches and 0.15 m apart. Where there is no clear walk they pause or work in place.
+- **Streets.** From 1500 the `ways` rule adds passers-by along the pedestrian streets and footways of the pinned modern map ([OpenStreetMap](https://www.openstreetmap.org/copyright)) in the seven city areas. It takes a point every 10 m, leaves out bridges and covered passages, and keeps a point only where it lies on the edition's own open ground. Where a modern way crosses the edition's water, buildings or closed gardens, its points there drop out. Each point takes 0.45 people on average. The number rises towards Rialto and San Marco, up to three times the base within 700 m of either, and never exceeds three. A passer-by stands within 5 m of the point, on either side of the way and within 1.75 m of its line, and walks a stretch of up to 20 m there and back. Every quarter metre of the walk stays within 1.75 m of the line that supplied the point and inside the city areas, so a walk ends at a bend or at the end of the way. No passer-by of this rule stands or walks with any part of the figure inside the Arsenale precinct of the 1808 register ([district record](../../data/district-work/castello-arsenale-precinct.json)), a closed state yard at every city date. Where a stretch is already full, a passer-by is left out. Each edition places at least 98% of its target.
+- **Each other.** Walkers try both directions along a bearing and turn at the ends of a clear path, two to six metres long at a site and up to 20 m on a street. The bake checks the path every quarter metre against the ground and reserves its full length against other paths. Two people keep their reaches and 0.15 m apart. Where there is no clear walk they pause or work in place.
 
 [`test/people.test.js`](../../../test/people.test.js) re-checks every shipped person against the edition's open ground, every count against the record, every date against the edition's year and every grade against its sources. Re-run the script whenever an edition's ground, walls or wellheads change.
 
@@ -59,7 +60,7 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 
 ## Editions
 
-The totals include pedestrians from c. 1100. The last column lists the trades.
+The totals include pedestrians from c. 1100, and from 1500 the passers-by on the streets. The last column lists the trades.
 
 | Edition | People | Kinds of work |
 | --- | ---: | --- |
@@ -72,13 +73,13 @@ The totals include pedestrians from c. 1100. The last column lists the trades.
 | c. 1120 | 1386 | Gardeners, herders and workers at the Rialto market |
 | c. 1200 | 166 | Porters at the Rialto market |
 | c. 1346 | 260 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
-| 1500 | 1033 | Water carriers, Rialto porters, vegetable sellers and fishmongers |
-| c. 1600 | 1038 | As 1500, with masons at the Prigioni Nuove and the Procuratie Nuove |
-| c. 1729 | 1344 | As 1500, with porters at the Dogana da Mar and masons at the Gesuati, San Simeon Piccolo and Campo San Vidal |
-| 1846, c. 1863, c. 1886 | 1386, 1395, 1402 | Water carriers, porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
-| 1913 | 1351 | Porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
-| 1997 | 2158 | Porters with hand carts at Rialto, vegetable sellers and fishmongers |
-| Today | 2171 | As 1997, with Veritas street cleaners in six campi |
+| 1500 | 9070 | Water carriers, Rialto porters, vegetable sellers and fishmongers |
+| c. 1600 | 9442 | As 1500, with masons at the Prigioni Nuove and the Procuratie Nuove |
+| c. 1729 | 9544 | As 1500, with porters at the Dogana da Mar and masons at the Gesuati, San Simeon Piccolo and Campo San Vidal |
+| 1846, c. 1863, c. 1886 | 9831, 9915, 10428 | Water carriers, porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
+| 1913 | 10293 | Porters at Rialto and the Dogana da Mar, vegetable sellers and fishmongers |
+| 1997 | 13865 | Porters with hand carts at Rialto, vegetable sellers and fishmongers |
+| Today | 13979 | As 1997, with Veritas street cleaners in six campi |
 
 ### 421 and c. 540
 
@@ -123,3 +124,4 @@ Porters push hand carts at Rialto, as licensed porters with numbered carts do ([
 - The counts are a working sample, not a census. The numbers at each anchor are chosen to read as work in progress, and the reader says so.
 - Dress and colours are illustrative everywhere. No colour source of working dress has been read for any edition, and from 1846 no source of the dress at all, so its appearance is D.
 - Work done indoors, such as weaving, glassmaking and the Arsenale's yards, and work on the water are left out.
+- The streets are today's public ways. A way that crosses the edition's water or buildings drops out, but no stretch is checked against a dated plan. A modern way through a courtyard or garden that the edition does not draw as closed can still carry passers-by.

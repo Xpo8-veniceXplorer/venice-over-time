@@ -12,6 +12,7 @@ import {
   BufferGeometry, DoubleSide, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, ShapeUtils, Vector2,
 } from 'three'
 import { conjecturalTone, loadEarlyBlocks, notApplicableColour } from './early-block-groups.js'
+import { earlyCrewBatch } from './early-boat-crews.js'
 import { centroid, fenceTriangles, hullTriangles, rigTriangles } from './early-boats.js'
 import { gradeColors } from './grade-colors.js'
 import { shadowFade, shadowMaterial, shadowOpacity } from './ground-relief.js'
@@ -301,6 +302,8 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
   const craft = new Map()
   /** @type {Map<string, Batch>} */
   const fences = new Map()
+  // The rowers and paddlers of the boats under way (early-boat-crews.js).
+  const crews = earlyCrewBatch(blocks.edition, grade)
   /** @type {number[]} */
   const ink = []
   /** @type {number[]} */
@@ -410,6 +413,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       const hull = drape(split(shape.hull, hullStep, points => points.every(([x, y]) => groundAt(x, y) === 0)))
       if (properties.kind === 'ship') hull.push(...lift(rigTriangles(outline, Number(properties.height), Number(properties.mast)), groundAt(cx, cy)))
       add(craft, key, hull, owner)
+      crews.add(properties, outline, owner, groundAt(cx, cy))
       if (!graded) ink.push(...drape(splitLines(shape.lines, hullStep)))
       continue
     }
@@ -480,6 +484,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       group.add(mesh(batch, ids, colour, roughness, `early-${part}-${key}`))
     }
   }
+  if (crews.positions.length) group.add(crews.mesh(ids))
   if (ink.length) {
     // The ridge, eaves and verges of the conjectural roofs and the gunwales of the boats, drawn as a sketch model is.
     const geometry = new BufferGeometry()
