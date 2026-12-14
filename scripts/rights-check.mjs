@@ -17,7 +17,7 @@ export const rows = [
   ['`assets/plus-jakarta-sans-*.woff2`', /^assets\/plus-jakarta-sans-[^/]+\.woff2$/],
   ['`third-party-notices.txt`', /^third-party-notices\.txt$/],
   ['`modern/font/*.pbf`, `modern/font/OFL.txt`', /^modern\/font\/(?:[^/]+\.pbf|OFL\.txt)$/],
-  ['`assets/icon-*.svg`, `pocket.svg`', /^(assets\/icon-[^/]+\.svg|pocket\.svg)$/],
+  ['`pocket.svg`', /^pocket\.svg$/],
   ['`vx-logo.png`, `vx-pin.svg`', /^vx-(logo\.png|pin\.svg)$/],
   ['`engraving/sprite*.json`, `engraving/sprite*.png`', /^engraving\/sprite[^/]*\.(json|png)$/],
   ['`assets/blocks-c1200.geojson-*.gz`, `assets/blocks-c1346.geojson-*.gz`', /^assets\/blocks-c1(200|346)\.geojson-[^/]+\.gz$/],
