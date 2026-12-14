@@ -127,6 +127,8 @@ A measured survey of the contemporary gondola exists. Penzo's [catalogue of cons
 ## Searched, nothing found
 
 - **boats-medieval-speeds-and-crews.** Wikimedia Commons was searched for the Cappella Zen mosaic of St Mark in a boat. No photograph of that scene was found.
+- **boats-1500-1600-speeds-and-crews.** Coryat's [*Crudities*, vol. II of the 1776 reprint](https://archive.org/details/india.history.resource.72525) was searched for timed passages. It has a gondola to Murano, "about a little mile from the citie" (p. 18), but no time.
+- **boats-1500-1600-felze-and-ferro.** Eton College's [catalogue entry for Fialetti's view of 1611](https://catalogue.etoncollege.com/object-fda-p-166-2010), FDA-P.166-2010, publishes the painting only as five images 600 pixels wide. They are too small to show a gondola's ends. McBurney's monograph on the painting (2014) is the next place to look for detail plates.
 - **boats-1846-speeds-and-crews.** Murray's [*Handbook for travellers in Northern Italy* (1843)](https://archive.org/details/india.history.resource.53625) was searched for gondola times to Mestre, Fusina and Chioggia. The Internet Archive's OCR of this copy is too poor to find them.
 
 The other open boat entries were not reached in this round.
