@@ -118,6 +118,16 @@
       "title": "San Nicolò al Lido · c. 1200 and c. 1346",
       "url": "research/notes/early/san-nicolo.md",
       "access": "Repository note."
+    },
+    "baracchi-1873": {
+      "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto VI (1873): doc. I, Badoer division, 24 April 1038, pp. 312–317; doc. II, Gradenigo division, July 1051, pp. 317–319",
+      "url": "https://archive.org/details/ArchivioVeneto6",
+      "access": "Read in full for the c. 1050 packet (early-1050.json), 12 December 2026: “die vigesimaquarta”, indiction 6, for the Badoer division, and “una vinea quod nos habemus in murianas” among the holdings the Gradenigo division leaves undivided (p. 319). Primary."
+    },
+    "annales-venetici-breves": {
+      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70",
+      "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+      "access": "Read for the c. 1120 and c. 1160 packets (early-1120.json, early-1160.json), 12 December 2026, in the Internet Archive scan and its OCR, and checked against the page image: “mensem Octubris introeunte die octavo fuit dedicatio ecclesie beati Marci”. Simonsfeld (p. 69) dates the annals soon after 1200."
     }
   },
   "anchors": [
@@ -350,12 +360,14 @@
       },
       "earliest": 1038,
       "latest": 1038,
-      "primaryRecord": "CDV nr. 83",
+      "primaryRecord": "CDV nr. 83, 24 April 1038",
       "sourceIds": [
+        "baracchi-1873",
         "dorigo-1995"
       ],
       "grade": "B",
-      "secondaryOnly": false
+      "secondaryOnly": false,
+      "note": "Baracchi’s transcription reads “die vigesimaquarta”, indiction 6; Dorigo’s note 6 prints “2 (4) aprile”."
     },
     {
       "id": "gradenigo-1051",
@@ -367,11 +379,13 @@
       "latest": 1051,
       "primaryRecord": "CDV nr. 114",
       "sourceIds": [
+        "baracchi-1873",
         "dorigo-1995",
         "agazzi-2023"
       ],
       "grade": "B",
-      "secondaryOnly": false
+      "secondaryOnly": false,
+      "note": "The vineyard the deed records is on Murano, “una vinea quod nos habemus in murianas”, and it is left undivided (Baracchi, p. 319); it was not on the Rialto ground."
     },
     {
       "id": "san-nicolo-lido",
@@ -452,20 +466,21 @@
       "secondaryOnly": true
     },
     {
-      "id": "confinia-1077",
+      "id": "confinia-1067",
       "label": {
         "en": "First mention of confinia",
         "it": "Prima menzione dei confinia"
       },
-      "earliest": 1077,
-      "latest": 1084,
-      "primaryRecord": "CDV nr. 204, 8 June 1077",
+      "earliest": 1067,
+      "latest": 1077,
+      "primaryRecord": "Gloria, Codice diplomatico padovano I, nr. 197, 2 April 1067",
       "sourceIds": [
         "dorigo-1995",
         "castagnetti-1992"
       ],
       "grade": "B",
-      "secondaryOnly": false
+      "secondaryOnly": false,
+      "note": "Castagnetti, n. 50, gives 2 April 1067; Dorigo’s first is 8 June 1077 (CDV nr. 204)."
     },
     {
       "id": "consecration-1094",
@@ -475,12 +490,14 @@
       },
       "earliest": 1094,
       "latest": 1094,
-      "primaryRecord": null,
+      "primaryRecord": "Annales Venetici breves, p. 70 (“mensem Octubris introeunte die octavo fuit dedicatio ecclesie beati Marci”): 8 October 1094",
       "sourceIds": [
+        "annales-venetici-breves",
         "procuratoria-chronology"
       ],
-      "grade": "C",
-      "secondaryOnly": false
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "The day was read for the c. 1120 packet (early-1120.json, consecration-day-1094)."
     },
     {
       "id": "aurio-1097",

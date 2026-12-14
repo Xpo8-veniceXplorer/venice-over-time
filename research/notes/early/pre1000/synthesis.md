@@ -27,7 +27,7 @@ Reasons 1–5 argue for more in the scene; reason 6 argues for less land.
 - **Empty or unbuilt sites.** The Olivolo trench is empty of buildings from the 8th century to the late Middle Ages, and the Priuli Manfrin plot on the Cannaregio canal is pens and gardens at c. 1000 (same).
 - **Villages, not a town.** The Ca' Vendramin animal bones show sheep and goats kept by the house, and Fecchio reads the 7th–8th-century Grand Canal as villages, not a town ([follow-ups](followups-and-recent.md)).
 - **Few churches, far apart.** Ninth-century churches stand only round the San Marco basin and at Olivolo ([churches and elite](churches-and-elite.md)).
-- **A discontinuous fabric.** The Rialto plots of 1051 still held empty land, a garden and a vineyard, and the fabric was discontinuous ([Rialto archaeology](rialto-archaeology.md)).
+- **A discontinuous fabric.** The Rialto plots of 1051 still held empty land and a garden, and the fabric was discontinuous ([Rialto archaeology](rialto-archaeology.md)). The vineyard of the same deed lay on Murano, “una vinea quod nos habemus in murianas” ([Baracchi, doc. II, pp. 317–319](https://archive.org/details/ArchivioVeneto6)).
 - **Growth came later.** Gelichi warns that reclamation does not mean population growth, and Gasparri and Gelichi put Rialto's growth after its political rise (same).
 
 The research therefore does not support a continuous city before 1000. The fuller scene is one of **clusters packed on the firm ground and busy water round them**, with gardens, ponds and marsh still between the clusters.

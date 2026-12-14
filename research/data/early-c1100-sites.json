@@ -15,6 +15,11 @@
       "url": "https://doi.org/10.5281/zenodo.16761169",
       "rights": "CC BY 4.0. Parcel outlines locate and orient the later churches."
     },
+    "baracchi-1873": {
+      "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto VI (1873): doc. II, Gradenigo division, July 1051, pp. 317–319",
+      "url": "https://archive.org/details/ArchivioVeneto6",
+      "rights": "Citation only."
+    },
     "dorigo-1995-buildings": {
       "title": "Wladimiro Dorigo · Le espressioni d’arte: gli edifici, Storia di Venezia II (1995)",
       "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
@@ -602,8 +607,8 @@
           "it": "Rialto · l’isolato del mercato"
         },
         "note": {
-          "en": "By 1100 a market of shops (stationes) stood on the Rialto bank on Gradenigo and Aurio land: the Gradenigo division of July 1051 lists shops, upper rooms, houses, empty plots, a garden and a vineyard, and in May 1097 the Aurio brothers gave a row of shops to the doge and people (Codice diplomatico veneziano, nr. 114 and 354, read by Dorigo and Agazzi; date B). Dorigo gives the first market block as 300 × 240 Roman feet, about 89 × 71 m (footprint C). It is drawn at San Giovanni Elemosinario, centred between that church and San Giacomo di Rialto, a metre off so that both stand inside it, with its length along their 1808 church parcels (position C); the deeds give neither its corners nor its bearing. The rows of one-storey timber stalls inside it are drawn from Dorigo’s stationes; the open ground between them is the market square. The 1051 division lists empty plots and a garden on the market ground and no paving, so the block is drawn as the unpaved, settled ground of the edition (appearance C). Ground has no height or roof.",
-          "it": "Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe (stationes) su terre Gradenigo e Aurio: la divisione Gradenigo del luglio 1051 elenca botteghe, vani ai piani superiori, case, lotti vuoti, un orto e una vigna, e nel maggio 1097 i fratelli Aurio donarono una fila di botteghe al doge e al popolo (Codice diplomatico veneziano, nr. 114 e 354, letti da Dorigo e Agazzi; data B). Dorigo indica per il primo isolato del mercato 300 × 240 piedi romani, circa 89 × 71 m (impronta C). È disegnato a San Giovanni Elemosinario, centrato tra quella chiesa e San Giacomo di Rialto, spostato di un metro perché entrambe vi sorgano dentro, con il lato lungo secondo le particelle delle due chiese nel 1808 (posizione C); gli atti non ne danno gli spigoli né l’orientamento. Le file di bancarelle lignee a un piano al suo interno seguono le stationes di Dorigo; il terreno aperto tra loro è la piazza del mercato. La divisione del 1051 elenca sull’area del mercato lotti vuoti e un orto e nessuna pavimentazione, perciò l’isolato è reso come il terreno abitato e non pavimentato dell’edizione (aspetto C). Un terreno non ha altezza né copertura."
+          "en": "By 1100 a market of shops (stationes) stood on the Rialto bank on Gradenigo and Aurio land: the Gradenigo division of July 1051 lists shops, upper rooms, houses, empty plots and a garden there (the vineyard it records was on Murano and left undivided: Baracchi, doc. II, p. 319), and in May 1097 the Aurio brothers gave a row of shops to the doge and people (Codice diplomatico veneziano, nr. 114 and 354, read by Dorigo and Agazzi; date B). Dorigo gives the first market block as 300 × 240 Roman feet, about 89 × 71 m (footprint C). It is drawn at San Giovanni Elemosinario, centred between that church and San Giacomo di Rialto, a metre off so that both stand inside it, with its length along their 1808 church parcels (position C); the deeds give neither its corners nor its bearing. The rows of one-storey timber stalls inside it are drawn from Dorigo’s stationes; the open ground between them is the market square. The 1051 division lists empty plots and a garden on the market ground and no paving, so the block is drawn as the unpaved, settled ground of the edition (appearance C). Ground has no height or roof.",
+          "it": "Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe (stationes) su terre Gradenigo e Aurio: la divisione Gradenigo del luglio 1051 vi elenca botteghe, vani ai piani superiori, case, lotti vuoti e un orto (la vigna che registra era a Murano e restò indivisa: Baracchi, doc. II, p. 319), e nel maggio 1097 i fratelli Aurio donarono una fila di botteghe al doge e al popolo (Codice diplomatico veneziano, nr. 114 e 354, letti da Dorigo e Agazzi; data B). Dorigo indica per il primo isolato del mercato 300 × 240 piedi romani, circa 89 × 71 m (impronta C). È disegnato a San Giovanni Elemosinario, centrato tra quella chiesa e San Giacomo di Rialto, spostato di un metro perché entrambe vi sorgano dentro, con il lato lungo secondo le particelle delle due chiese nel 1808 (posizione C); gli atti non ne danno gli spigoli né l’orientamento. Le file di bancarelle lignee a un piano al suo interno seguono le stationes di Dorigo; il terreno aperto tra loro è la piazza del mercato. La divisione del 1051 elenca sull’area del mercato lotti vuoti e un orto e nessuna pavimentazione, perciò l’isolato è reso come il terreno abitato e non pavimentato dell’edizione (aspetto C). Un terreno non ha altezza né copertura."
         },
         "grades": {
           "position": "C",
@@ -616,6 +621,7 @@
         "sourceIds": [
           "dorigo-1995-buildings",
           "agazzi-2023",
+          "baracchi-1873",
           "cadastre-1808-c1100"
         ],
         "site": "rialto-market"

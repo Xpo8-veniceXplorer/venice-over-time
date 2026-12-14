@@ -22,7 +22,7 @@ export const periodAppearanceSources = {
   'murano-donato-ruskin': {
     ...donatoPacket.sources.ruskin,
     kind: 'survey',
-    scope: { buildingId: donatoId, eraIds: ['c1160', 'c1200'], fields: ['wall', 'trim', 'colour'] },
+    scope: { buildingId: donatoId, eraIds: ['c1160', 'c1200', 'c1346'], fields: ['wall', 'trim', 'colour'] },
   },
 }
 
@@ -118,11 +118,17 @@ const timberArcadeAppearance = {
   } },
 }
 
+// c. 1160 keeps this note on the apse's walls.
+const donatoApseWall = /** @type {Appearance['wall']} */ ({ value: 'masonry', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
+  en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The modeled nave walls are schematic.',
+  it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata nel modello sono schematici.',
+} })
+
 /** @type {Partial<Appearance>} */
 const donatoApseAppearance = {
-  wall: { value: 'masonry', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
-    en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The modeled nave walls are schematic.',
-    it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata nel modello sono schematici.',
+  wall: { ...donatoApseWall, note: {
+    en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The nave and aisle walls behind it are plain masses in the same brick, inferred from the apse, since no record gives their doors and windows in 1141 or by 1200 (C).',
+    it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata e delle navatelle alle sue spalle sono masse lisce dello stesso laterizio, dedotto dall’abside, perché nessuna fonte ne dà porte e finestre nel 1141 o entro il 1200 (C).',
   } },
   trim: { value: 'marble', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
     en: 'The apse has marble shafts and inlay. The model simplifies their colours and carving.',
@@ -132,11 +138,14 @@ const donatoApseAppearance = {
     en: 'The ochre, red and pale tones are approximate display colours for the apse.',
     it: 'I toni ocra, rossi e chiari sono tinte indicative per rappresentare l’abside.',
   } },
-  roof: { value: 'unspecified', grade: 'D', sourceIds: ['murano-donato-ruskin'], note: {
-    en: 'The modeled roof is schematic. The covering and its colour around 1200 are unknown.',
-    it: 'Il tetto nel modello è schematico. Il manto e la sua tinta intorno al 1200 sono ignoti.',
+  roof: { value: 'clay-roof-tile', grade: 'C', sourceIds: ['murano-donato-ruskin', 'dorigo-buildings', 'torcello-cathedral-iccd'], note: {
+    en: 'No source read names the covering. The rent paid in curved clay tiles in 1197 that Dorigo reads shows local supply from that year, and the surviving medieval churches of the lagoon carry such tiles, as the heritage catalogue records at Torcello, so the apse cone, the nave gable and the aisle lean-tos are taken as tiled in them, as on Torcello and San Nicolò at c. 1200. They are drawn in the tile tone of the later editions of the church.',
+    it: 'Nessuna fonte letta nomina il manto. Il canone in coppi del 1197 letto da Dorigo documenta la disponibilità locale da quell’anno, e le chiese medievali superstiti della laguna portano coppi, come il catalogo dei beni culturali registra a Torcello, perciò il cono dell’abside, il tetto a due falde della navata e gli spioventi delle navatelle sono considerati coperti di coppi, come a Torcello e a San Nicolò intorno al 1200. Sono resi nella tinta dei coppi delle edizioni successive della chiesa.',
   } },
-  facade: { value: 'none', grade: 'D', sourceIds: ['murano-donato-ruskin'] },
+  facade: { value: 'none', grade: 'C', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'Ruskin measured the apse and its arcades, which the model draws; the nave and aisles behind it are plain masses, since no record gives their doors and windows in 1141 or by 1200.',
+    it: 'Ruskin misurò l’abside e le sue arcate, che il modello disegna; navata e navatelle alle sue spalle sono masse lisce, perché nessuna fonte ne dà porte e finestre nel 1141 o entro il 1200.',
+  } },
 }
 
 // c. 1160 draws the apse of c. 1200, carried back to the church of 1141: no curved tile before 1197, and no grade D on a
@@ -144,6 +153,7 @@ const donatoApseAppearance = {
 /** @type {Partial<Appearance>} */
 const donatoApse1160 = {
   ...donatoApseAppearance,
+  wall: donatoApseWall,
   trim: { ...donatoApseAppearance.trim, grade: /** @type {const} */ ('C'), note: {
     en: 'The marble shafts and inlay of the standing apse are carried back to the church of 1141. The model simplifies their colours and carving.',
     it: 'I fusti e gli intarsi marmorei dell’abside conservata sono riportati alla chiesa del 1141. Il modello ne semplifica tinte e intagli.',
@@ -155,6 +165,24 @@ const donatoApse1160 = {
   facade: { value: 'none', grade: 'C', sourceIds: ['murano-donato-ruskin'], note: {
     en: 'Ruskin measured the apse and its arcades, which the model draws; the nave and aisles behind it are plain masses, since no record gives their doors and windows in 1141.',
     it: 'Ruskin misurò l’abside e le sue arcate, che il modello disegna; navata e navatelle alle sue spalle sono masse lisce, perché nessuna fonte ne dà porte e finestre nel 1141.',
+  } },
+}
+
+// c. 1346 draws the church of c. 1200 (early-donato.js), with the same evidence carried to its date.
+/** @type {Partial<Appearance>} */
+const donatoApse1346 = {
+  ...donatoApseAppearance,
+  wall: { ...donatoApseWall, note: {
+    en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The nave and aisle walls behind it are plain masses in the same brick, inferred from the apse, since no record gives their doors and windows in 1141 or by 1346 (C).',
+    it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata e delle navatelle alle sue spalle sono masse lisce dello stesso laterizio, dedotto dall’abside, perché nessuna fonte ne dà porte e finestre nel 1141 o entro il 1346 (C).',
+  } },
+  roof: { ...donatoApseAppearance.roof, note: {
+    en: 'No source read names the covering. The rent paid in curved clay tiles in 1197 that Dorigo reads shows local supply from that year, and the surviving medieval churches of the lagoon carry such tiles, as the heritage catalogue records at Torcello, so the apse cone, the nave gable and the aisle lean-tos are taken as tiled in them, as on Torcello and San Nicolò at c. 1346. They are drawn in the tile tone of the later editions of the church.',
+    it: 'Nessuna fonte letta nomina il manto. Il canone in coppi del 1197 letto da Dorigo documenta la disponibilità locale da quell’anno, e le chiese medievali superstiti della laguna portano coppi, come il catalogo dei beni culturali registra a Torcello, perciò il cono dell’abside, il tetto a due falde della navata e gli spioventi delle navatelle sono considerati coperti di coppi, come a Torcello e a San Nicolò intorno al 1346. Sono resi nella tinta dei coppi delle edizioni successive della chiesa.',
+  } },
+  facade: { ...donatoApseAppearance.facade, note: {
+    en: 'Ruskin measured the apse and its arcades, which the model draws; the nave and aisles behind it are plain masses, since no record gives their doors and windows in 1141 or by 1346.',
+    it: 'Ruskin misurò l’abside e le sue arcate, che il modello disegna; navata e navatelle alle sue spalle sono masse lisce, perché nessuna fonte ne dà porte e finestre nel 1141 o entro il 1346.',
   } },
 }
 
@@ -177,6 +205,7 @@ function overrideFor(eraId, buildingId) {
     return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance
   if (eraId === 'c1200' && buildingId === donatoId) return donatoApseAppearance
   if (eraId === 'c1160' && buildingId === donatoId) return donatoApse1160
+  if (eraId === 'c1346' && buildingId === donatoId) return donatoApse1346
   const observed = buildingId && Object.hasOwn(overrides, buildingId)
     ? overrides[buildingId].find(record => record.eraIds.includes(eraId))
     : undefined

@@ -623,7 +623,7 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '', inscr
     // Recorded roof fields also describe placeholder caps and representative samples.
     if (field === 'roof') return true
     if (field === 'trim') return donato1200 || donatoBlocks1200 ||
-      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble' || id === palmieriHouse))
+      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble' || id === palmieriHouse || id === donatoId))
     if (field === 'facade') return donatoBlocks1200
     return false
   })
