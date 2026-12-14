@@ -118,7 +118,7 @@ Volume I holds no document between the will (no. 53) and Lothar’s privilege fo
 | `early-c840-edited-texts` | Cessi I read online (nos. 52, 53, 55, 60); the annals for 810 read (pp. 130, 133). Berto’s edition not read; Urb. lat. 440 and Monticolo can check its readings | Partly |
 | `early-c840-primary-texts` | Witnesses named by Cessi and Weiland; catalogue records for the Pacta, Liber Blancus, Codex Trevisaneus and San Gregorio fond; the seventh indiction bounds the will between September 828 and August 829 (Gloria, p. 12) | No (advances) |
 | `early-san-marco-832-consecration` | Cessi I has no document between 829 and 839. The Annales date the arrival of the body to 31 January of the year they print as 700, which Simonsfeld corrects to 829 | No |
-| `early-churches-before-840` | San Giuliano stood by about 875–876 (Monticolo, p. 122), a chronicle mention, not a document | No |
+| `early-churches-before-840` | San Giuliano stood by about 875–876 (Monticolo, p. 122), a chronicle mention, not a document | No · settled 14 December 2026, [answers-2026-12-14-founding.md](answers-2026-12-14-founding.md) |
 | `early-first-san-marco-plan` | An atrium is attested in 976 (Monticolo, p. 139), not in 840 | No |
 | `settlement-gemine-luprio` | Dandolo, pp. 87 and 145–146, puts San Martino, San Giovanni in Bragora, San Severo and San Lorenzo “in Geminos”, between Rialto and Olivolo; Luprio is named (p. 121) but not placed. Dorigo’s maps and deeds not read | No (advances) |
 | `early-pact-unlocated-places` | Ortalli and Italian Wikipedia put a castrum on Olivolo but not its position on the island | No |
