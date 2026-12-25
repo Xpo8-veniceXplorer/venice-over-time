@@ -90,13 +90,24 @@ export function reliefHeight(eraId, water, [lng, lat], readings = {}) {
   const scale = 2 ** maxzoom * tileSize
   const fx = mercatorX(lng) * scale
   const fy = mercatorY(lat) * scale
+  const scene = `${eraId}/${water}/${readingKey(readings)}`
+  // The four pixels nearly always share a tile, so its key is built once.
+  let column = NaN
+  let row = NaN
+  /** @type {Float32Array} */
+  let tile
   const pixel = (/** @type {number} */ px, /** @type {number} */ py) => {
-    const key = `${eraId}/${water}/${readingKey(readings)}/${Math.floor(px / tileSize)}/${Math.floor(py / tileSize)}`
-    if (!drawn.has(key)) {
-      drawn.set(key, reliefTile(eraId, water, maxzoom, Math.floor(px / tileSize), Math.floor(py / tileSize), tileSize, readings))
-      if (drawn.size > 16) drawn.delete(drawn.keys().next().value)
+    if (Math.floor(px / tileSize) !== column || Math.floor(py / tileSize) !== row) {
+      column = Math.floor(px / tileSize)
+      row = Math.floor(py / tileSize)
+      const key = `${scene}/${column}/${row}`
+      if (!drawn.has(key)) {
+        drawn.set(key, reliefTile(eraId, water, maxzoom, column, row, tileSize, readings))
+        if (drawn.size > 16) drawn.delete(drawn.keys().next().value)
+      }
+      tile = drawn.get(key)
     }
-    return drawn.get(key)[(py % tileSize) * tileSize + px % tileSize]
+    return tile[(py % tileSize) * tileSize + px % tileSize]
   }
   const x = Math.floor(fx)
   const y = Math.floor(fy)
