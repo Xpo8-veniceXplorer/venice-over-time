@@ -10,7 +10,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test --test-concurrency=4 test/*.test.js",
     "test:quick": "node scripts/test-quick.mjs",
-    "lint": "eslint src scripts test e2e *.js",
+    "lint": "eslint --cache --cache-strategy content --cache-location .cache/eslint/ src scripts test e2e *.js",
     "test:e2e": "playwright test",
     "check:links": "node scripts/check-links.mjs",
     "typecheck": "tsc -p jsconfig.json"
