@@ -234,7 +234,7 @@ Last run: ${new Date().toISOString().slice(0, 10)}, on a checkout based on \`${b
 | Broken: 404, 410 or an unknown host | ${count('broken')} |
 | Refused the automated request: 401, 403 or 429. Check these in a browser | ${count('refused')} |
 | Other failures: another status, a server error, a timeout or a certificate error | ${count('failed')} |
-| The atlas's own GitHub repository, private until [row 26](human-actions.md#actions) | ${count('own')} |
+| The atlas's own GitHub repository | ${count('own')} |
 
 ## Broken
 
@@ -252,7 +252,7 @@ ${table(groups.failed)}
 
 ## The atlas's own repository
 
-These links point into this repository, which is private, so they are counted apart from the others. ${ownStatuses.join(', ') || 'None were found'}. Owner action [row 26](human-actions.md#actions) makes them public.
+These links point into this repository, so they are counted apart from the others. ${ownStatuses.join(', ') || 'None were found'}.
 
 ## Not checked
 
