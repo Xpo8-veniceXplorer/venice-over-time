@@ -16,7 +16,8 @@ const perHostDelay = 1000
 const hostsAtOnce = 8
 const timeout = 30000
 const userAgent = 'Mozilla/5.0 (compatible; source-link-check/1.0)'
-const ownRepository = /^https:\/\/github\.com\/AuvreyDurelle\/vx-interactive-old-map(?:[/#?]|$)/i
+// The dated records cite the address before the move of 25 December 2026, which GitHub redirects.
+const ownRepository = /^https:\/\/github\.com\/(?:Xpo8-veniceXplorer\/venice-over-time|AuvreyDurelle\/vx-interactive-old-map)(?:[/#?]|$)/i
 // Modules resolve paths against the page location.
 globalThis.location ??= new URL('https://example.org/')
 
