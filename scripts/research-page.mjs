@@ -14,7 +14,7 @@ import { inspectorLinks } from './research-inspector-links.mjs'
 import { sampledEavesSummary } from './check-sampled-eaves.mjs'
 import { indexSourceUses } from './research-source-uses.mjs'
 
-export const githubBase = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
+export const githubBase = 'https://github.com/Xpo8-veniceXplorer/venice-over-time/blob/main/'
 export const indexFile = 'research/directory.json'
 export const sourcesFile = 'research/sources.csv'
 // The map's place panel reads this small file rather than the whole index or the evidence code behind it.

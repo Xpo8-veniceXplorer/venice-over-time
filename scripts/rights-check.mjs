@@ -9,12 +9,12 @@ import { pathToFileURL } from 'node:url'
 // The first cell of each table row, and the files it covers.
 export const rows = [
   ['`index.html`, `it/index.html`', /^(it\/)?index\.html$/],
-  ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`, `assets/timeline-*.css`', /^assets\/([^/]+\.js|(app|print|timeline)-[^/]+\.css)$/],
+  ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`, `assets/timeline-*.css`, `assets/research-*.css`', /^assets\/([^/]+\.js|(app|print|timeline|research)-[^/]+\.css)$/],
   ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/place-forms.json`, `research/place-histories/*.json`, `research/sources.csv`, `research/note/*.html`',
     /^((it\/)?research\/index\.html|research\/(directory|place-forms)\.json|research\/place-histories\/[^/]+\.json|research\/sources\.csv|research\/note\/[^/]+\.html)$/],
   ['`about/index.html`, `it/about/index.html`, `assets/about-*.css`', /^((it\/)?about\/index\.html|assets\/about-[^/]+\.css)$/],
   ['Libraries inside `assets/*.js`, and `assets/maplibre-gl-*.css`', /^assets\/maplibre-gl-[^/]+\.css$/],
-  ['`assets/roboto-*.woff2`', /^assets\/roboto-[^/]+\.woff2$/],
+  ['`assets/roboto-*.woff2`, `assets/index-*.css`', /^assets\/(roboto-[^/]+\.woff2|index-[^/]+\.css)$/],
   ['`assets/plus-jakarta-sans-*.woff2`', /^assets\/plus-jakarta-sans-[^/]+\.woff2$/],
   ['`third-party-notices.txt`', /^third-party-notices\.txt$/],
   ['`modern/font/*.pbf`, `modern/font/OFL.txt`', /^modern\/font\/(?:[^/]+\.pbf|OFL\.txt)$/],

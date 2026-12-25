@@ -1,6 +1,6 @@
 // Where the open-source project lives, and the pre-filled corrections behind "Suggest an edit":
 // a GitHub issue form, or an email for people without a GitHub account.
-export const repository = 'https://github.com/AuvreyDurelle/vx-interactive-old-map'
+export const repository = 'https://github.com/Xpo8-veniceXplorer/venice-over-time'
 export const contributingGuides = {
   en: repository + '/blob/main/CONTRIBUTING.md',
   it: repository + '/blob/main/CONTRIBUTING.it.md',

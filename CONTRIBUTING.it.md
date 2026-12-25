@@ -37,8 +37,8 @@ Non serve eseguire il bake. Se la tua pull request cambia uno dei suoi dati di p
 Usa Node.js 22.12 o successivo. La cronologia contiene ogni tile rigenerato, circa 1 GiB, quindi è più rapido un clone parziale che scarica solo i file che usi:
 
 ```sh
-git clone --filter=blob:none https://github.com/AuvreyDurelle/vx-interactive-old-map.git
-cd vx-interactive-old-map
+git clone --filter=blob:none https://github.com/Xpo8-veniceXplorer/venice-over-time.git
+cd venice-over-time
 npm ci
 npm run dev
 ```

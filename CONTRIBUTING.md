@@ -37,8 +37,8 @@ You don't need to run the bake. If your pull request changes an input to it, the
 Use Node.js 22.12 or later. The history holds every re-baked tile, about 1 GiB, so a partial clone that downloads only the files you check out is quicker:
 
 ```sh
-git clone --filter=blob:none https://github.com/AuvreyDurelle/vx-interactive-old-map.git
-cd vx-interactive-old-map
+git clone --filter=blob:none https://github.com/Xpo8-veniceXplorer/venice-over-time.git
+cd venice-over-time
 npm ci
 npm run dev
 ```
