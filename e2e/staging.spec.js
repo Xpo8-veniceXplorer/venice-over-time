@@ -146,8 +146,9 @@ test('a running atlas keeps its own imports and assets across publish and restor
     await page.locator('#trace-chooser summary').click()
     await traces
 
-    expect(aPaths.filter(path => path !== '/' && !path.startsWith(prefixA + '/'))).toEqual([])
-    expect(bPaths.filter(path => path !== '/it/' && !path.startsWith(prefixB + '/'))).toEqual([])
+    // The favicon keeps one address across releases.
+    expect(aPaths.filter(path => !['/', '/favicon.png'].includes(path) && !path.startsWith(prefixA + '/'))).toEqual([])
+    expect(bPaths.filter(path => !['/it/', '/favicon.png'].includes(path) && !path.startsWith(prefixB + '/'))).toEqual([])
   } finally {
     await new Promise(resolve => {
       server.close(resolve)

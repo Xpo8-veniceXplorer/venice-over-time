@@ -1,4 +1,4 @@
-// The public research directory at /research/ and /it/research/. It reads research/directory.json, built from
+// The public research directory at /research/ and /it/research/. It reads the parts of the index in research/directory/, built from
 // research/directory/ by scripts/research-page.mjs, and renders each view from the query string.
 import '@fontsource-variable/roboto'
 import './research.css'
@@ -63,7 +63,7 @@ function header(route) {
   const out = ' target="_blank" rel="noopener"'
   return `<header class="site-header"><div class="site-header__inner">
     <div class="brand"><a class="brand__mark" href="https://venicexplorer.com/"><picture><source media="(max-width: 1040px)" srcset="${h(root)}/vx-pin.svg"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"></picture></a>
-      <span class="brand__divider" aria-hidden="true"></span><span class="brand__text"><b>${h(t.brand)}</b><small>${h(t.releaseStatus)} · ${h(index.editions[0].year)}–${h(t.today)}</small></span></div>
+      <span class="brand__divider" aria-hidden="true"></span><span class="brand__text"><b>${h(t.brand)}</b><small>${h(t.releaseStatus)} · ${h(early[0])}–${h(t.today)}</small></span></div>
     <nav class="sections" aria-label="${h(t.mainNav)}"><a class="section-tab" href="${h(mapPath)}">${icon('map', root)}${h(t.mapTab)}</a><a class="section-tab" href="?" aria-current="page">${icon('book', root)}${h(t.research)}</a><a class="section-tab" href="${h(pages + (locale === 'it' ? '/it' : '') + '/about/')}">${icon('info', root)}${h(t.about)}</a></nav>
     ${route.page === 'browse' && route.tab !== 'areas' ? `<form class="search" role="search">${searchIcon}
       <input class="search__input" type="search" name="q" value="${h(route.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>` : ''}
@@ -280,11 +280,11 @@ function browse(typed) {
 }
 
 function masthead() {
-  const source = index.sources.find(item => item.url === featuredSource)
+  const source = index?.sources.find(item => item.url === featuredSource)
   return `<section class="hero"><div class="landing__wrap">
     <h1>${h(t.title)}</h1><p>${h(t.intro)}</p>
     <div class="tries">${h(t.try)} ${['rialto 1500', 'de barbari', 'campanile', 'ASVE_MA_001971'].map(q => `<a href="${h(routeHref({ tab: 'sources', q }))}">${h(q)}</a>`).join('')}</div>
-    ${source ? `<a class="hero__print" aria-label="${h(source.title + ' · ' + source.creator + ' · ' + source.date)}" href="${h(routeHref({ source: source.url }))}"><span>${h(source.creator)} · ${h(source.date)} ${arrow}</span></a>` : ''}
+    ${source ? `<a class="hero__print" aria-label="${h(source.title + ' · ' + source.creator + ' · ' + source.date)}" href="${h(routeHref({ source: source.url }))}"><span>${h(source.creator)} · ${h(source.date)} ${arrow}</span></a>` : '<div class="hero__print"></div>'}
   </div></section>`
 }
 
@@ -631,9 +631,9 @@ async function loadNote() {
   if (!(holder instanceof HTMLElement)) return
   const path = holder.dataset.note ?? ''
   try {
-    const response = await fetch(root + '/research/note/' + path.replace(/^research\/notes\//, '').replace(/\.md$/, '').replace(/\//g, '--') + '.html')
+    const response = await fetch(root + '/research/note/' + path.replace(/^research\/notes\//, '').replace(/\.md$/, '').replace(/\//g, '--') + '.json')
     if (!response.ok) throw new Error(String(response.status))
-    holder.innerHTML = await response.text()
+    holder.innerHTML = await response.json()
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
   } catch {
     holder.innerHTML = `<p class="notice">${h(t.noteFailed)}</p>`
@@ -659,11 +659,15 @@ function describe({ page, id }) {
 function updateHead(route) {
   document.head.querySelectorAll('link[rel="canonical"], link[hreflang], meta[name="robots"]').forEach(node => node.remove())
   const query = canonicalQuery(index, location.search)
-  document.head.insertAdjacentHTML('beforeend', query === null ? '<meta name="robots" content="noindex" />' : addressTags('research/', locale, query))
+  // A place's own page (src/places/page.js) holds its history as plain HTML, so search engines list that one.
+  document.head.insertAdjacentHTML('beforeend', query === null ? '<meta name="robots" content="noindex" />'
+    : route.page === 'place' ? addressTags(`places/${route.id}/`, locale) : addressTags('research/', locale, query))
   metaDescription?.setAttribute('content', excerpt((query === null ? '' : describe(route)) || frontDescription))
 }
 
 function render() {
+  // A link followed on the front page before the index has loaded shows once it has.
+  if (!index) return
   const route = parseRoute(location.search)
   copyTexts.clear()
   document.title = t.research + ' · ' + t.brand
@@ -768,7 +772,24 @@ document.addEventListener('click', event => {
   if (menu instanceof HTMLDetailsElement && (!menu.contains(target) || target.closest('.more-menu a'))) menu.open = false
 })
 
-fetch(root + '/research/directory.json')
-  .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json() })
-  .then(data => { index = data; render() })
+// The front page's heading and picture need no data, so they show first. The index then has the connection to itself.
+let shown = Promise.resolve()
+if (isLanding(location.search)) {
+  const picture = new Image()
+  shown = new Promise(resolve => { picture.onload = picture.onerror = () => resolve() })
+  picture.src = root + '/prints/1500-v1/10/0_0.webp'
+  mount.innerHTML = `${header(parseRoute(location.search))}<main class="landing">${masthead()}<div class="landing__wrap">${mount.innerHTML}</div></main>`
+}
+
+// The parts hold successive items of the index's lists (indexParts in scripts/research-page.mjs).
+shown.then(() => Promise.all(Array.from({ length: Number(mount.dataset.parts) }, async (_, n) => {
+  const response = await fetch(`${root}/research/directory/${n}.json`)
+  if (!response.ok) throw new Error(String(response.status))
+  return response.json()
+})))
+  .then(parts => {
+    index = {}
+    for (const part of parts) for (const [key, value] of Object.entries(part)) index[key] = Array.isArray(value) ? [...index[key] ?? [], ...value] : value
+    render()
+  })
   .catch(() => { mount.innerHTML = `<p class="loading">${h(t.loadFailed)}</p>` })

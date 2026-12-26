@@ -7,7 +7,7 @@ import { escape as h } from './markup.js'
 // public address.
 export const origin = 'https://venicethroughtime.venicexplorer.com'
 
-/** @typedef {'' | 'research/' | 'about/'} Page */
+/** @typedef {string} Page A page's address below its language's root: '', 'about/' or 'places/ponte-di-rialto/' */
 
 /** The public address of a page. @param {Page} page @param {string} locale */
 export const pageURL = (page, locale, query = '') => origin + (locale === 'it' ? '/it/' : '/') + page + query
@@ -37,8 +37,14 @@ function written(html) {
   return { title, description }
 }
 
-/** The tags for an entry page. @param {string} html @param {Page} page @param {string} locale */
-export function seoTags(html, page, locale) {
+const jsonLd = data => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>`
+
+/**
+ * The tags for an entry page.
+ * @param {string} html @param {Page} page @param {string} locale
+ * @param {[string, Page][]} trail the pages above this one and itself, by name
+ */
+export function seoTags(html, page, locale, trail = []) {
   const { title, description } = written(html)
   const other = locale === 'it' ? 'en' : 'it'
   const territory = { en: 'en_GB', it: 'it_IT' }
@@ -54,11 +60,15 @@ export function seoTags(html, page, locale) {
   if (page !== 'research/') tags.unshift(addressTags(page, locale), `<meta property="og:url" content="${pageURL(page, locale)}" />`)
   if (!page) {
     const website = {
-      '@context': 'https://schema.org', '@type': 'WebSite', name: site[locale], alternateName: site[other],
+      '@type': 'WebSite', name: site[locale], alternateName: ['Venice Through Time', site[other], new URL(origin).hostname],
       url: pageURL('', locale), inLanguage: locale,
-      publisher: { '@type': 'Organization', name: 'VeniceXplorer', url: 'https://venicexplorer.com/' },
+      publisher: { '@type': 'Organization', name: 'VeniceXplorer', url: 'https://venicexplorer.com/', logo: origin + '/favicon.png' },
     }
-    tags.push(`<script type="application/ld+json">${JSON.stringify(website)}</script>`)
+    tags.push(jsonLd(website))
   }
+  if (trail.length) tags.push(jsonLd({
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: pageURL(item, locale) })),
+  }))
   return tags.join('\n    ')
 }

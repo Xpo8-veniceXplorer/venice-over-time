@@ -11,7 +11,7 @@ export const copy = {
     brand: 'Venice Over Time', research: 'Research', about: 'About', mapTab: 'Map', more: 'More', releaseStatus: 'Research preview', today: 'Today',
     landmarkIndex: 'Read the landmark index', projectDocs: 'Project documents', projectDocsNote: 'Rights, plans and release status',
     contribute: 'Contribute', contributingGuide: 'Contributing guide', githubNote: 'Source code, issues and changes', directory: 'Research directory', mainNav: 'Main', breadcrumb: 'Breadcrumb', sections: 'Directory sections',
-    title: 'Venice through time',
+    title: 'Venice over time',
     search: 'Search places, sources, notes…', try: 'Try',
     intro: 'Explore the evidence behind each reconstruction of Venice.',
     byDate: { sources: 'Sources by map date', notes: 'Notes and data by map date', questions: 'Open questions by map date' },

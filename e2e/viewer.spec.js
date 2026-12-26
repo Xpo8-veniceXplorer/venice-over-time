@@ -341,7 +341,7 @@ test('the Italian index preserves historic places, dates, and sources without Ja
     expect(await page.locator('link[rel="alternate"][hreflang="en"]').evaluate(link => new URL(link.href).pathname)).toBe('/')
     expect(await page.locator('link[rel="alternate"][hreflang="it"]').evaluate(link => new URL(link.href).pathname)).toBe('/it/')
     await expect(page.locator('#app')).toBeHidden()
-    await expect(reader.getByRole('heading', { level: 1 })).toHaveText('Indice dei luoghi')
+    await expect(reader.getByRole('heading', { level: 2, name: 'Indice dei luoghi' })).toBeVisible()
 
     const expectedIds = [...originalPlaceIds, 'ponte-degli-scalzi', ...earlyPlaces.map(([id]) => id)]
     const articles = reader.getByRole('article')

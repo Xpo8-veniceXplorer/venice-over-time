@@ -42,10 +42,11 @@ export function reader(locale, prefix = '') {
       for (const observation of place.observations) earlyObservations.get(place.id).add(observation)
     }
   }
-  return `<section id="reader" tabindex="-1"><header><div><h1>${t.all}</h1><p>${t.indexNote}</p></div><a href="#app">${t.return}</a></header>
+  return `<section id="reader" tabindex="-1"><header><div><h2>${t.all}</h2><p>${t.indexNote}</p></div><a href="#app">${t.return}</a></header>
     <nav aria-labelledby="reader-timeline"><h2 id="reader-timeline">${t.timeline}</h2><ol>${eras.map(era =>
       `<li><a href="${escape(atlasPath)}?era=${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</a>
-      · <a href="${escape(era.url)}" aria-label="${t.source} · ${escape(era.label)}">${t.source}</a></li>`
+      · <a href="${escape(era.url)}" aria-label="${t.source} · ${escape(era.label)}">${t.source}</a>
+      · <a href="${escape(atlasPath)}dates/${escape(era.id)}/" aria-label="${t.aboutDate} · ${escape(era.label)}">${t.aboutDate}</a></li>`
     ).join('')}</ol></nav>
     <div class="reader-grid">${allPlaces.map(record => {
       const first = firstEra.get(record.id)
@@ -55,7 +56,7 @@ export function reader(locale, prefix = '') {
         ? [...earlyObservations.get(place.id)].sort((a, b) => a.year - b.year)
         : place.observations
       const link = era ? atlasPath + '?view=flat&amp;era=' + era.id + '&amp;place=' + place.id : ''
-      return `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2>${escape(place.name)}</h2>
+      return `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2><a href="${escape(atlasPath)}places/${escape(place.id)}/">${escape(place.name)}</a></h2>
     <p>${link ? `<a href="${link}">${escape(t.map)} · ${escape(era.label)}</a> · ` : ''}${researchLink('place', { place: place.id }, locale)}</p>
     ${observations.map((o) => `<section><h3>${escape(o.dateLabel?.[locale] ?? o.year)} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(locale === 'it' ? o.sourceIt ?? o.source : o.source)}</a>${(o.citations ?? []).map(source => ` <a href="${escape(source.url)}">${escape(source.title[locale])}</a>`).join('')}</section>`).join('')}${datedForms(place, locale, prefix)}</article>`
     }).join('')}</div>

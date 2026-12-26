@@ -11,7 +11,7 @@ import { dirname, extname, join } from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { verifyCollection } from './collection.mjs'
-import { pageCache, pages, publicPage } from './pages.mjs'
+import { documentPage, pageCache, publicPage } from './pages.mjs'
 import { cacheControl, lagoon, types } from './serve.mjs'
 
 const stack = 'vx-old-map'
@@ -54,12 +54,14 @@ async function upload(copy, scratch, paths, prefix) {
       ...(headers.encoding ? ['--content-encoding', headers.encoding] : []))
 }
 
+/** The files among a release's paths that are its pages. */
+export const pagePaths = paths => paths.filter(path => path.endsWith('index.html') && documentPage('/' + path))
+
 /** Write the pages at their plain addresses, or none for a release from before them. */
-export async function writePages(copy, directory, version) {
+export async function writePages(copy, directory, version, paths) {
   const written = []
-  for (const page of pages) {
-    const path = page.slice(1) + 'index.html'
-    const html = publicPage(await readFile(join(copy, path), 'utf8'), version, page)
+  for (const path of pagePaths(paths)) {
+    const html = publicPage(await readFile(join(copy, path), 'utf8'), version, documentPage('/' + path))
     if (!html) return []
     await mkdir(dirname(join(directory, path)), { recursive: true })
     await writeFile(join(directory, path), html)
@@ -100,7 +102,7 @@ export async function publish(input) {
       await upload(copy, scratch, paths, prefix)
     if (!restoring) {
       const plain = join(scratch, 'pages')
-      const written = await writePages(copy, plain, version)
+      const written = await writePages(copy, plain, version, paths)
       if (written.length)
         aws('s3', 'cp', plain, `s3://${bucket}/pages/${version}/`, '--recursive', '--only-show-errors',
           '--content-type', types['.html'], '--cache-control', pageCache)
@@ -119,7 +121,7 @@ export async function publish(input) {
     // from "current", as for a release from before them, the function redirects to the release.
     const puts = [{ Key: 'current', Value: version }]
     const plainPages = list(bucket, `pages/${version}/`)
-    if (pages.every(page => plainPages.has(`pages/${version}${page}index.html`))) puts.push({ Key: 'pages', Value: version })
+    if (pagePaths(paths).every(path => plainPages.has(`pages/${version}/${path}`))) puts.push({ Key: 'pages', Value: version })
     aws('cloudfront-keyvaluestore', 'update-keys', '--kvs-arn', store,
       '--puts', JSON.stringify(puts), '--if-match', ETag)
     return version
