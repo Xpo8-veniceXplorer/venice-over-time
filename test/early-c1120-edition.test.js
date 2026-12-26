@@ -137,17 +137,17 @@ test('the reader and the catalogue open every c. 1120 place, terrain cell and re
     assert.ok(story.includes('bsb10004153?page=85'))
     assert.ok(story.includes(h(locale === 'en' ? 'Vianelli · The decree of 1110' : 'Vianelli · Il decreto del 1110')))
     // The Fusina card cites Dandolo for the battle of 1110 and Bondesan and Furlanetto for the Brenta's cut of 1143, and
-    // the Sant’Ilario card keeps Lorenzoni beside Corner.
+    // the Sant’Ilario card cites the grant, the dating note and both ends of Henry V’s privilege.
     const cited = id => {
       const [entry] = placeForEra(era, id, locale).observations
       return [entry.url, ...(entry.citations ?? []).map(({ url }) => url)]
     }
     for (const url of ['https://archive.org/details/rerumitalicarums121card/page/227/mode/1up', 'https://doi.org/10.4000/geomorphologie.9815']) assert.ok(cited('early-fusina').includes(url), url)
     assert.deepEqual(cited('early-sant-ilario'), [
-      'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
-      'https://archive.org/details/notiziestoriched00corn',
       'https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up',
       'https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up',
+      'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=383',
+      'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=385',
     ])
   }
 })

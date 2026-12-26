@@ -98,6 +98,23 @@ test('a card entry’s long account takes its place in the list, under its title
   assert.deepEqual(withHistory(card), card)
 })
 
+test('Sant’Ilario separates the disputed double dedication from dated sales and privileges', () => {
+  const items = histories['early-sant-ilario'].filter(item => [853, 883, 1028, 1052, 1110, 1136].includes(item.year))
+  const [pepper, charter, farms, dispute, king, emperor] = items
+  assert.deepEqual(items.map(item => item.grade), ['A', 'C', 'A', 'A', 'A', 'A'])
+  assert.ok(charter.url.includes('page/n178/'))
+  for (const page of [240, 264]) assert.ok(charter.citations.some(c => c.url.includes('page/n' + page + '/')))
+  assert.ok(king.citations.some(c => c.url.includes('bsb10004165?page=400')))
+  for (const locale of ['en', 'it']) {
+    assert.match(pepper.text[locale], /Orso.*Olivolo.*pep.*San Servolo/s)
+    assert.match(charter.text[locale], /Vitale.*San Benedetto.*Ortalli.*839.*883.*981.*1008/s)
+    assert.match(farms.text[locale], /Adviche.*Ingelperto.*Bono.*44.*Pedraga.*Gloria/s)
+    assert.match(dispute.text[locale], /Treviso.*Altino.*Pladano.*Vitale.*Torcello.*Martino.*1047.*1065/s)
+    assert.match(king.text[locale], /king of the Romans|re dei Romani/)
+    assert.match(emperor.text[locale], /Ugerio.*Una.*1382.*1110.*Lorenzoni/s)
+  }
+})
+
 test('Sant’Ilario distinguishes the mandate, rebuilding bequest and documented move to San Gregorio', () => {
   const items = histories['early-sant-ilario'].filter(item => item.year >= 1177 && item.year <= 1346)
   assert.deepEqual(items.map(item => item.year), [1177, 1191, 1205, 1216, 1247, 1249, 1305, 1313])

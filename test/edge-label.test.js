@@ -18,7 +18,7 @@ test('directions use the true place anchor and rotate with the map', () => {
   const places = placesForEra('c840').filter(isEarlyEdgePlace)
   const center = [12.38, 45.445]
   assert.deepEqual(places.map(place => place.coordinate), [
-    [12.6586, 45.6383], [12.6386, 45.5428], [12.198, 45.417],
+    [12.6586, 45.6383], [12.6386, 45.5428], [12.2013, 45.4178],
   ])
   const directions = places.map(place => edgeLabelDirection(place.coordinate, center, 0))
   assert.deepEqual(directions.map(direction => direction.side), ['right', 'right', 'left'])

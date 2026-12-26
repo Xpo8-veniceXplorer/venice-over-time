@@ -246,11 +246,10 @@ test('c. 1050 keeps locators at Burano, Mazzorbo and Poveglia and dated entries 
     assert.match(fusina.text[locale], locale === 'en' ? /south of Fusina/ : /a sud di Fusina/)
     assert.doesNotMatch(fusina.text[locale], /here only after|qui la laguna solo/)
     const ilario = card('c1050', 'early-sant-ilario').observations[0]
-    assert.match(ilario.text[locale], /819[\s\S]*Una[\s\S]*1143/)
-    assert.equal(ilario.url, 'https://saame.it/fonte/documenti-veneziani-venezia-2/')
-    for (const observation of [fusina, ilario]) {
-      for (const study of ['geomorphologie.9815', 'mira-libro-cianografica']) assert.ok(urls(observation).some(url => url.includes(study)), study)
-    }
+    assert.match(ilario.text[locale], /1028.*Adviche.*Bono.*44.*Perarolo.*24.*Pedraga.*Dogaletto.*Una/s)
+    assert.doesNotMatch(ilario.text[locale], /883|1143/)
+    for (const link of ['page/n303/', 'page/n304/', 'venezia-2/', 'comune.mira.ve.it']) assert.ok(urls(ilario).some(url => url.includes(link)), link)
+    for (const study of ['geomorphologie.9815', 'mira-libro-cianografica']) assert.ok(urls(fusina).some(url => url.includes(study)), study)
   }
 })
 

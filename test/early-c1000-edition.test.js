@@ -98,9 +98,21 @@ test('southern lagoon locators separate the people of 996 and the tithe lists fr
     assert.ok(see.includes('codicediplomati00glorgoog/page/n495'))
     assert.ok(see.includes('bsb10004161?page=195'))
     assert.ok(see.includes('bsb10004161?page=196'))
+    const chapel = card('c840', 'early-sant-ilario', 'edge')
+    assert.match(chapel, /819.*San Servolo.*Una.*829.*Equilo.*853.*Orso.*Dogaletto/s)
+    for (const n of [2, 4, 5]) assert.ok(chapel.includes('documenti-veneziani-venezia-' + n))
+    const cemetery = card('c1000', 'early-sant-ilario', 'edge')
+    assert.match(cemetery, locale === 'en' ? /tenth century.*cemetery.*Roman.*disputed charter dated 883/s
+      : /X secolo.*cimitero.*romana.*dubbia autenticità datato 883/s)
+    for (const link of ['comune.mira.ve.it', 'unive.it', 'archaeoreporter.com', 'page/n178', 'ducato-e-la-civitas']) assert.ok(cemetery.includes(link))
     const fishery = card('c1100', 'early-sant-ilario', 'edge')
-    assert.match(fishery, /1098.*Sant’Ilario.*Cornium.*San Cipriano.*883/s)
+    assert.match(fishery, /1098.*Sant’Ilario.*Cornium.*San Cipriano.*Dogaletto/s)
     assert.ok(fishery.includes('codicediplomati00glorgoog/page/n496'))
+    const abbot = card('c1120', 'early-sant-ilario', 'edge')
+    assert.match(abbot, /1109.*1110.*Pietro.*Metamauco.*(King Henry V|re Enrico V).*Una/s)
+    const churches = card('c1160', 'early-sant-ilario', 'edge')
+    assert.match(churches, /1136.*Ugerio.*San Benedetto.*Una.*Dogaletto.*1160.*Brenta/s)
+    for (const entry of [fishery, abbot, churches]) assert.doesNotMatch(entry, /883/)
     const cloister = card('c1200', 'early-sant-ilario', 'edge')
     assert.match(cloister, /1191.*1205.*Vitale.*Dogaletto/s)
     assert.ok(cloister.includes('bsb10004159?page=394') && cloister.includes('bsb10004165?page=290'))
@@ -299,7 +311,7 @@ test('the c. 1000 texts draw no vineyard and read the Sant’Agostin level as a 
 })
 
 test('the Fusina and Sant’Ilario pins open observations of their own at c. 1000', () => {
-  for (const [id, title] of [['early-fusina', /uncertain locality/], ['early-sant-ilario', /documented abbey/]]) {
+  for (const [id, title] of [['early-fusina', /uncertain locality/], ['early-sant-ilario', /cemetery at Dogaletto/]]) {
     const observation = placeForEra('c1000', id).observations[0]
     assert.equal(observation.year, 1000, id)
     assert.match(observation.title.en, title)

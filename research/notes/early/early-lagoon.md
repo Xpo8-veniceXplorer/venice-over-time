@@ -326,7 +326,7 @@ Sabbadino's surveys of 1546–1557 are the earliest lagoon-wide maps, but their 
 | Malamocco | 45.3717 N, 12.3383 E ([Wikipedia](https://en.wikipedia.org/wiki/Malamocco)) | 7.4 km |
 | Burano | 45.486 N, 12.417 E ([Wikipedia](https://en.wikipedia.org/wiki/Burano)) | 8.3 km |
 | Torcello | 45.4966 N, 12.4173 E ([Wikipedia](https://en.wikipedia.org/wiki/Torcello)) | 9.1 km |
-| Sant'Ilario abbey | 45.4170 N, 12.1980 E ([Italian Wikipedia](https://it.wikipedia.org/wiki/Abbazia_di_Sant%27Ilario)) | 11.0 km |
+| Sant'Ilario abbey | 45.4178 N, 12.2013 E ([Comune di Mira](https://www.comune.mira.ve.it/vivere-il-comune/luoghi/sito-archeologico-abbazia-dei-ss-ilario-e-benedetto/), rounded site marker) | 10.7 km |
 | Ammiana | 45.51 N, 12.45 E, coarse ([Wikipedia](https://en.wikipedia.org/wiki/Ammiana)) | 12.0 km |
 | Lio Piccolo | 45.4903 N, 12.4900 E, the hamlet ([Italian Wikipedia](https://it.wikipedia.org/wiki/Lio_Piccolo)) | 13.4 km |
 | Altino | 45.5464 N, 12.3989 E ([Wikipedia](https://it.wikipedia.org/wiki/Altino_(Quarto_d%27Altino))) | 13.0 km |
