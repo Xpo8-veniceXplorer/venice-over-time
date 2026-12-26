@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { allPlaces, earlyEditionIds, editions } from '../src/catalog.js'
-import { readState, stateURL } from '../src/state.js'
+import { alternativeReading, readState, stateURL } from '../src/state.js'
 const eras = [
   { id: '1500', year: 1500, mode: 'print' },
   { id: '1729', year: 1729, mode: 'survey' },
@@ -174,6 +174,63 @@ test('Torcello inscription readings round-trip in c. 700, c. 840 and their Today
   const state = readState(new URL(url).search, en, allPlaces)
   assert.equal(state.inscription, 'lazzarini-pertusi')
   assert.equal(stateURL(state, url).searchParams.has('inscription'), false)
+})
+
+test('the c. 1200 boat bridge is shared independently of Ca’ Loredan, in the edition and its Today comparison', () => {
+  const query = '?era=c1200&place=ponte-di-rialto&view=3d&cam=12.33600,45.43800,17.00,45.0,45.0'
+  for (const [arcades, crossing, tokens] of [
+    ['', '', ''],
+    ['possible-loredan', '', 'possible-loredan'],
+    ['', 'boat-bridge', 'boat-bridge'],
+    ['possible-loredan', 'boat-bridge', 'possible-loredan,boat-bridge'],
+  ]) {
+    const state = readState(`${query}&arcades=${arcades}&crossing=${crossing}`, en, allPlaces)
+    assert.deepEqual([state.arcades, state.crossing], [arcades, crossing])
+    assert.equal(alternativeReading('c1200', state), tokens)
+    const today = { ...state, era: 'today', view: 'today', compareFrom: 'c1200', compareView: state.view }
+    for (const shown of [state, today]) {
+      // Both locale paths carry the canonical parameter, and the default ferry leaves it out.
+      for (const path of ['', 'it/']) {
+        const url = stateURL(shown, `https://example.org/${path}?crossing=stale&arcades=stale`)
+        assert.equal(url.pathname, `/${path}`)
+        assert.equal(url.searchParams.get('crossing'), crossing || null)
+        assert.equal(url.searchParams.get('arcades'), arcades || null)
+        assert.deepEqual(readState(url.search, en, allPlaces), shown)
+      }
+    }
+  }
+})
+
+test('an invalid crossing falls back to the ferry and leaves the URL', () => {
+  for (const value of ['', 'ferry', 'Boat-Bridge', 'constructor', 'boat-bridge,possible-loredan']) {
+    const url = `https://example.org/?era=c1200&crossing=${value}`
+    const state = readState(new URL(url).search, en, allPlaces)
+    assert.equal(state.crossing, '', value)
+    assert.equal(stateURL(state, url).searchParams.has('crossing'), false, value)
+    assert.equal(stateURL({ ...state, crossing: value }, url).searchParams.has('crossing'), false, value)
+  }
+})
+
+test('the boat bridge belongs to c. 1200 alone and returns with it after a change of era', () => {
+  const url = 'https://example.org/?era=c1200&crossing=boat-bridge'
+  const chosen = readState(new URL(url).search, en, allPlaces)
+  for (const { id } of en.filter(({ id }) => id !== 'c1200')) {
+    const link = `https://example.org/?era=${id}&crossing=boat-bridge`
+    assert.equal(readState(new URL(link).search, en, allPlaces).crossing, '', id)
+    // The app keeps the choice in memory while another era is open.
+    const elsewhere = { ...chosen, era: id }
+    assert.equal(stateURL(elsewhere, url).searchParams.has('crossing'), false, id)
+    assert.ok(!alternativeReading(id, elsewhere).includes('boat-bridge'), id)
+    assert.equal(stateURL({ ...elsewhere, era: 'c1200' }, link).searchParams.get('crossing'), 'boat-bridge', id)
+  }
+  for (const from of ['c1160', 'c840']) {
+    const link = `https://example.org/?era=today&view=today&from=${from}&crossing=boat-bridge`
+    const state = readState(new URL(link).search, en, allPlaces)
+    assert.equal(state.compareFrom, from)
+    assert.equal(state.crossing, '')
+    assert.equal(stateURL({ ...state, crossing: 'boat-bridge' }, link).searchParams.has('crossing'), false)
+  }
+  assert.equal(readState('?era=today&view=3d&from=c1200&crossing=boat-bridge', en, allPlaces).crossing, '')
 })
 
 test('Today comparison URLs retain the edition view independently of pitch', () => {

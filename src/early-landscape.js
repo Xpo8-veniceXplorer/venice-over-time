@@ -458,8 +458,8 @@ const terrain1160Notes = {
     it: 'Intorno al 1160 il modello conserva circa 63 ha di barena nelle isole di Rivoalto. La disposizione segue la ricostruzione di Ammerman (posizione C). L’estensione degli interramenti successivi attorno alle chiese, la loro data e la quota delle barene sono schematiche (D).',
   },
   'rivoalto-channel': {
-    en: 'The Grand Canal at c. 1160 is drawn as at c. 1000: the course of c. 840 between banks advanced by fill, about 58–84 m wide north of Rialto and 116–122 m to the south. No source dates a change to its banks between 1000 and 1160, and no bridge crosses it before 1173 or about 1180. Its course, widths and depth are schematic (D).',
-    it: 'Intorno al 1160 il Canal Grande è disegnato come intorno al 1000: il corso dell’840 circa tra rive avanzate con interramenti, largo circa 58–84 m a nord di Rialto e 116–122 m più a sud. Nessuna fonte data un cambiamento delle sue rive tra il 1000 e il 1160, e nessun ponte lo attraversa prima del 1173 o del 1180 circa. Corso, larghezze e profondità sono schematici (D).',
+    en: 'The Grand Canal at c. 1160 is drawn as at c. 1000: the course of c. 840 between banks advanced by fill, about 58–84 m wide north of Rialto and 116–122 m to the south. No source dates a change to its banks between 1000 and 1160. No bridge is recorded at Rialto by 1160. Its course, widths and depth are schematic (D).',
+    it: 'Intorno al 1160 il Canal Grande è disegnato come intorno al 1000: il corso dell’840 circa tra rive avanzate con interramenti, largo circa 58–84 m a nord di Rialto e 116–122 m più a sud. Nessuna fonte data un cambiamento delle sue rive tra il 1000 e il 1160. Entro il 1160 non è attestato alcun ponte a Rialto. Corso, larghezze e profondità sono schematici (D).',
   },
   'brenta-sant-ilario': {
     en: 'Simonetti dates Padua’s diversion above Noventa to 1142. Bondesan and Furlanetto give 1143. The peace agreement already mentions damage from the cut. The band shows one possible inflow near Sant’Ilario, as around 1200. A separate outlet south of Fusina is omitted. The exact course, width and banks are uncertain.',

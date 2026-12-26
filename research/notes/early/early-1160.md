@@ -6,7 +6,7 @@ The atlas’s edition list in `scripts/research-directory.mjs` has no id for thi
 
 ## The window
 
-The scene shows the state of about 1160, inside a window of 1156–1164. It follows the raising of the campanile, finished up to its *capella* by January 1152, and the founding of San Matteo di Rialto in February 1156. It precedes the first record of the patriarch’s *palatium* at San Silvestro (15 July 1164), the fire of December 1167, Sebastiano Ziani’s works of 1172–1178 and the first Rialto crossing (1173 or c. 1180). Dorigo fixes the take-off of truly urban building in the last decades of the century and discusses the Arsenale “a parità di date”, so c. 1160 falls before that change. Three things straddle 1160 and are left out by default: the belfry (1156–1172), the patriarch’s palace (1156–1164) and the marble ornament Magno dates to 1159.
+The scene shows the state of about 1160, inside a window of 1156–1164. It follows the raising of the campanile, finished up to its *capella* by January 1152, and the founding of San Matteo di Rialto in February 1156. It precedes the first record of the patriarch’s *palatium* at San Silvestro (15 July 1164), the fire of December 1167, Sebastiano Ziani’s works of 1172–1178 and even the earliest proposed dates for a Rialto bridge (1173 or c. 1180). Dorigo fixes the take-off of truly urban building in the last decades of the century and discusses the Arsenale “a parità di date”, so c. 1160 falls before that change. Three things straddle 1160 and are left out by default: the belfry (1156–1172), the patriarch’s palace (1156–1164) and the marble ornament Magno dates to 1159.
 
 ## What a visitor sees
 
@@ -84,7 +84,7 @@ The c. 1120 column is the baseline ([c. 1120 note](early-1120.md#landmarks)).
 | Campanile | Base only; height unresolved, below 60 m | The finished shaft, 12 m square, 60 m high, flat top, no belfry or spire | Shaft, belfry and gilded spire | Position A, footprint C, height C (Procuratoria’s 60 m, the shaft height of `ducal-campanile`), roof N (no covering asserted), date B (charter of January 1152). Draw the shaft without `campanileHead` in `src/early-ducal.js` |
 | Square west of San Marco | Small; the Rio Batario gap | Same. The Rio Batario crosses about 60 m from the basilica; the dock lies before the palace; no columns, Procuratie or paving | Ziani’s Piazza, more than doubled | C. Lorenzoni: the square “si chiudeva all’incirca subito ad occidente del campanile”. Di Lenardo et al. §3.1: the rio “crossed the square approximately 60 m from the current basilica”, “probably buried in 1172” |
 | Old San Geminiano | A generic church at the `early-settlement.json` locator, drawn since c. 1000 | Same; burned 1106; demolished later in the century and rebuilt at the west end in 1173 | Rebuilt at the west end | As at c. 1120. The c. 1120 note calls it the church east of the rio Batario; `landforms.py`, Italian Wikipedia and di Lenardo et al. put it beyond the rio, to the west, which this note follows. The locator is the same either way ([Contested readings](#contested-readings)) |
-| Rialto crossing | None | None; ferries | Boats, 1173 or c. 1180 | Position C, date C |
+| Rialto crossing | No bridge | No bridge | Paid crossing inferred. Only the [alternative](early-1200-1346.md#rialto-crossing) draws a boat bridge | Position C, date C |
 | Rialto market | The c. 1100 block and stall rows, with the Gradenigo canal front of 1051 | The same block, not moved, with the c. 1100 stall layout and the Gradenigo canal front. More stalls by 1156, stated in text only. San Giacomo. San Matteo at its own locator about 84 m north-west of the block | Market rows | Block position and footprint C, date B. Dorigo: San Matteo was founded “su una minuscola area libera fra il moltiplicarsi delle stationes”, and the market area was recognised in the 12th century between the rio di San Silvestro and the *rivus Magadessus*. The market had spread beyond the block towards the *rivus Magadessus* by 1156, over an extent no source gives; no source gives the number or rows of the stalls |
 | Gradenigo canal front | Ten stalls with a timber upper floor, 27 m on the canal at the north end of the block | Same | — | As the [c. 1050 note](early-1050.md#the-rialto-bank-in-july-1051) defines it (`early-1050.json`, `houses.parameters.c1050.marketCanalFront`), record `gradenigo-canal-front`: position, footprint, height, roof and appearance C, date B. No record before 1160 dates its removal |
 | Mint | Recorded by 1112; a locator | Same | Same place | Position C, date B, footprint N |
@@ -190,7 +190,7 @@ There is no plan for c. 1160. The ground extends the c. 1120 ground by the same 
 - No belfry, cornice or spire on the campanile.
 - No Ziani palace, Procuratie, enlarged Piazza, filled Rio Batario or dock, columns, rebuilt San Geminiano at the west end, or Piazza paving.
 - No marble skin, raised dome or horses on San Marco.
-- No Rialto bridge or crossing on boats.
+- No fixed or floating bridge at Rialto.
 - No Arsenale.
 - No patriarch’s palace, no Ca’ Farsetti or Ca’ Loredan as drawn for c. 1200, no Ca’ Palmieri-Pesaro and no *domus a statio*.
 - No curved clay tile on any house, and no continuous Merceria.
@@ -204,7 +204,7 @@ There is no plan for c. 1160. The ground extends the c. 1120 ground by the same 
 
 **Held at c. 1160, as at c. 1120.** The c. 1200 groups beside Murano’s churches have no earlier location evidence. Santa Scolastica, San Secondo, San Giacomo in Paludo and San Clemente remain off the map.
 
-**Drawn at c. 1200 and dated 1160–1200, so c. 1160 leaves them out:** Ziani’s palace wings and towers; the belfry and spire; the enlarged Piazza; the Rialto boats; the patriarch’s palace; Ca’ Loredan and, by default, Ca’ Farsetti; every Arsenale feature; the schematic ground and house groups at New Malamocco, whose earlier layout is unknown; Santa Maria degli Angeli; the Ammiana nunnery; Santi Biagio e Cataldo; the Crociferi islet; the Santa Lucia church; the c. 1200 block groups, their tile and masonry shares, and the San Samuele campanile, which Italian Wikipedia gives only to the 12th century.
+**Drawn at c. 1200 and dated 1160–1200, so c. 1160 leaves them out:** Ziani’s palace wings and towers; the belfry and spire; the enlarged Piazza; the optional Rialto boat bridge; the patriarch’s palace; Ca’ Loredan and, by default, Ca’ Farsetti; every Arsenale feature; the schematic ground and house groups at New Malamocco, whose earlier layout is unknown; Santa Maria degli Angeli; the Ammiana nunnery; Santi Biagio e Cataldo; the Crociferi islet; the Santa Lucia church; the c. 1200 block groups, their tile and masonry shares, and the San Samuele campanile, which Italian Wikipedia gives only to the 12th century.
 
 The c. 1200 blocks leave out San Marcuola and San Nicolò dei Mendicoli as first dated after 1200, and San Trovaso as undated. The *Annales* place all three before 1118, and c. 1120 already draws them.
 
@@ -232,7 +232,7 @@ The title follows the house style of naming the edition’s new landmark after t
 - **Torcello’s campanile and Santa Fosca.** The campanile is dated to the 11th century as a whole. The deed of January 1011/12 names Santa Fosca without describing it. Lorenzoni’s early date for the Greek-cross church is the default. A later reading follows Forlati and Brunetti (1937) and omits this form in c. 1100, c. 1120 and c. 1160. Both readings show it by c. 1200 (C). The cathedral-only option at c. 1160 omits both tower and church.
 - **The Crociferi.** “A century before” the sale of 1254 gives about 1154, which cannot be placed on either side of 1160. Not drawn by default.
 - **Fra Paolino’s plan.** Temanza titled it a plan of about the middle of the 12th century, and Schulz reads it as a copy of a plan of the 1140s ([c. 1200 note](early-1200-1346.md#fra-paolinos-plan)). It is not used for c. 1160: each church is dated by its own record.
-- **First Rialto bridge.** 1173 or c. 1180; neither falls in this edition.
+- **First Rialto bridge.** The dates of 1173 and c. 1180 from later accounts and the 13th-century date supported by Agazzi all fall after this edition.
 - **Which side of the rio Batario the old San Geminiano stood on.** The [c. 1120 note](early-1120.md) and this note both read it as west of the rio. `landforms.py` leaves the rio’s gap between San Geminiano’s ground and the ducal ground to its east, Italian Wikipedia puts the church beyond the rio from the square, and di Lenardo et al. place it in the middle of the later Piazza. No source read puts it east of the rio. The locator, and so the scene, is the same either way.
 
 ## Gaps

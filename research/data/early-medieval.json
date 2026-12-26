@@ -70,6 +70,21 @@
       "url": "https://www.conoscerevenezia.it/?p=22584",
       "rights": "Citation only. Text and images retain their original rights."
     },
+    "med-rialto-dandolo": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, RIS² XII/1, p. 313 (the timber bridge at Rialto and the earlier paid crossing, under 1264–1265)",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/313/mode/1up",
+      "rights": "Public-domain printed edition. Citation only."
+    },
+    "med-rialto-letter": {
+      "title": "Pietro Gradenigo, letter of 27 June 1310, Collegio, Lettere, c. 90 B, in Monticolo, I capitolari delle arti veneziane, I, no. 92, p. 313",
+      "url": "https://archive.org/details/icapitolaridelle01veni/page/313/mode/1up",
+      "rights": "Published transcription. Citation only."
+    },
+    "med-rialto-agazzi": {
+      "title": "Michela Agazzi, The Medieval Rialto: The Transformation of an Area in the Developing City (2023), p. 11 and notes 10–11",
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf",
+      "rights": "Texts CC BY 4.0; figures CC BY-NC-ND 4.0. Citation only."
+    },
     "med-commemoriali": {
       "title": "Archivio di Stato di Venezia, Commemoriali II, acts 1, 454, 462–463 (1220, 1325–1326), public-domain regesta ed. Predelli (1876)",
       "url": "https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i",
@@ -1453,10 +1468,11 @@
         "eras": ["c1200"],
         "kind": "building",
         "height": 1.3,
-        "label": {"en": "Rialto crossing on boats", "it": "Passaggio di Rialto su barche"},
-        "note": {"en": "Dorigo reports a bridge around 1180. Malgarotto’s account implies 1173, four months after the December 1172 accident, and describes a crossing on large boats (burchi) and timber piles. The chronicle attributed to Tiepolo that he quotes describes the wider 1255 rebuild on piles and places the earlier crossing on boats (burchielle). This model follows the boat-supported reading. The open crossing has no roof, so the roof attribute does not apply (N). The modeled height of 1.3 m, deck width and profile, number and shape of the boats, landing ramps and clearance are conjectural. The 46 m length follows the later stone bridge; the sources consulted give no measured dimension of this crossing.", "it": "Dorigo riferisce di un ponte intorno al 1180. Il racconto di Malgarotto implica una data nel 1173, quattro mesi dopo l’incidente del dicembre 1172, e lo descrive su grossi burchi e pali di legno. La cronaca attribuita al Tiepolo che egli cita descrive il rifacimento più largo su pali del 1255 e colloca il passaggio precedente su barche (burchielle). Il modello segue la lettura del passaggio su barche. Il passaggio è scoperto, perciò la copertura non è pertinente (N). L’altezza di 1,3 m, la larghezza e il profilo dell’impalcato, il numero e la forma delle barche, le rampe e la luce libera sono congetturali. La lunghezza di 46 m segue quella del successivo ponte in pietra; le fonti consultate non danno alcuna misura di questo passaggio."},
+        "alternative": "boat-bridge",
+        "label": {"en": "Possible 12th-century boat bridge", "it": "Possibile ponte di barche del XII secolo"},
+        "note": {"en": "This optional reading shows a bridge on boats that later tradition places in the 12th century. By default, c. 1200 has no bridge here and people pay boatmen to cross. Andrea Dandolo’s 14th-century chronicle places the timber bridge that joined the two banks under 1264–1265, and says that people had until then paid the boatmen a quartarolo, a quarter of a denaro. Agazzi writes that late chronicles date a bridge to the 12th century, while reliable documents point to the 13th, before 1264. The earlier dates vary. Dorigo cites chronicle reports of about 1180 without naming them. Malgarotto’s modern account implies 1173, four months after an accident in December 1172, and describes a bridge partly on large boats (burchi) and partly on timber piles. The chronicle attributed to Tiepolo that he quotes says the bridge stood on large boats (burchielle) until it was rebuilt on piles in 1255. The model follows this last description. Its 1.3 m height, deck width and profile, number and shape of boats, landing ramps and clearance are conjectural. The 46 m length follows the later stone bridge, as the sources consulted give no measurement. The crossing is open, so the roof attribute does not apply (N).", "it": "Questa lettura facoltativa mostra un ponte su barche che la tradizione più tarda colloca nel XII secolo. Per impostazione, nel 1200 circa qui non c’è alcun ponte e si paga un barcaiolo per attraversare. La cronaca trecentesca di Andrea Dandolo colloca negli anni 1264–1265 il ponte di legno che unì le due rive e dice che fino ad allora si pagava ai barcaioli un quartarolo, un quarto di denaro. Agazzi scrive che le cronache tarde datano un ponte al XII secolo, mentre i documenti attendibili indicano il XIII, prima del 1264. Le date anteriori non concordano. Dorigo cita notizie di cronaca del 1180 circa senza nominarne le fonti. Il racconto moderno di Malgarotto implica il 1173, quattro mesi dopo un incidente del dicembre 1172, e descrive un ponte in parte su grossi burchi e in parte su pali di legno. La cronaca attribuita al Tiepolo che egli cita dice che il ponte poggiava su grandi burchielle fino al rifacimento su pali del 1255. Il modello segue quest’ultima descrizione. L’altezza di 1,3 m, la larghezza e il profilo dell’impalcato, il numero e la forma delle barche, le rampe e la luce libera sono congetturali. La lunghezza di 46 m segue quella del successivo ponte in pietra, perché le fonti consultate non danno alcuna misura. Il passaggio è scoperto, perciò la copertura non è pertinente (N)."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto", "med-dorigo", "med-modern-map"],
+        "sourceIds": ["med-rialto-dandolo", "med-rialto-agazzi", "med-rialto", "med-dorigo", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber"
       }
@@ -1480,9 +1496,9 @@
         "kind": "building",
         "height": 2.7,
         "label": {"en": "Rialto bridge on piles", "it": "Ponte di Rialto su pali"},
-        "note": {"en": "Malgarotto cites the chronicle for the rebuild on piles in 1255 and recounts the interruption in 1310. The fixed decks infer the rebuilt crossing around 1346. Its completion, width and height at that date are uncertain. The open crossing has no roof, so the roof attribute does not apply (N). The 46 m length follows the later stone bridge; the sources consulted give no measured dimension of this crossing.", "it": "Malgarotto cita la cronaca per la ricostruzione su pali del 1255 e ricorda l’interruzione del 1310. Gli impalcati fissi propongono l’aspetto del ponte ricostruito intorno al 1346. A quella data sono incerti il grado di completamento, la larghezza e l’altezza. Il passaggio è scoperto, perciò la copertura non è pertinente (N). La lunghezza di 46 m segue quella del successivo ponte in pietra; le fonti consultate non danno alcuna misura di questo passaggio."},
+        "note": {"en": "The date of the first timber bridge is disputed. Andrea Dandolo’s 14th-century chronicle places its building under 1264–1265, after a time when people paid boatmen to cross. Agazzi dates it to the 13th century, before 1264. The chronicle attributed to Tiepolo, quoted by Malgarotto, describes 1255 as a rebuild on piles of an earlier bridge on boats. In all three accounts a timber bridge stood well before 1346. A letter of 27 June 1310 says the conspirators raised the bridge. The width, height and condition of the fixed decks around 1346 are uncertain. The open crossing has no roof, so the roof attribute does not apply (N). The 46 m length follows the later stone bridge; the sources consulted give no measured dimension of this crossing.", "it": "La data del primo ponte di legno è discussa. La cronaca trecentesca di Andrea Dandolo ne colloca la costruzione negli anni 1264–1265, dopo un periodo in cui si pagavano i barcaioli per attraversare. Agazzi lo data al XIII secolo, prima del 1264. La cronaca attribuita al Tiepolo, citata da Malgarotto, descrive il 1255 come un rifacimento su pali di un precedente ponte su barche. In tutti e tre i racconti un ponte di legno esisteva ben prima del 1346. Secondo una lettera del 27 giugno 1310 i congiurati alzarono il ponte. Larghezza, altezza e stato degli impalcati fissi intorno al 1346 restano incerti. Il passaggio è scoperto, perciò la copertura non è pertinente (N). La lunghezza di 46 m segue quella del successivo ponte in pietra; le fonti consultate non danno alcuna misura di questo passaggio."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto", "med-dorigo", "med-modern-map"],
+        "sourceIds": ["med-rialto-letter", "med-rialto-dandolo", "med-rialto-agazzi", "med-rialto", "med-dorigo", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber",
         "base": 1.9
@@ -1507,9 +1523,9 @@
         "kind": "building",
         "height": 4.8,
         "label": {"en": "Rialto movable centre, open", "it": "Parte mobile di Rialto, aperta"},
-        "note": {"en": "Two short raised volumes mark the movable centre in its open position. The gap denotes navigation. The profile, hinge and deck clearance are unknown. The leaves belong to an open crossing with no roof (N).", "it": "Due brevi volumi rialzati indicano la parte mobile in posizione aperta. Il varco indica il passaggio delle imbarcazioni. Profilo, cerniere e luce libera restano ignoti. Le parti mobili appartengono a un passaggio scoperto, senza copertura (N)."},
+        "note": {"en": "A letter of 27 June 1310 reports that the conspirators raised the bridge. Two short raised volumes suggest the movable centre in its open position. The gap denotes navigation. The profile, hinge and deck clearance are unknown. The leaves belong to an open crossing with no roof (N).", "it": "Una lettera del 27 giugno 1310 riferisce che i congiurati alzarono il ponte. Due brevi volumi rialzati suggeriscono la parte mobile in posizione aperta. Il varco indica il passaggio delle imbarcazioni. Profilo, cerniere e luce libera restano ignoti. Le parti mobili appartengono a un passaggio scoperto, senza copertura (N)."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto", "med-modern-map"],
+        "sourceIds": ["med-rialto-letter", "med-rialto", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber",
         "base": 2.3

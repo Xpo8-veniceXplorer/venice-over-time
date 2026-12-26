@@ -15,8 +15,8 @@
     "earliest": 1156,
     "latest": 1164,
     "text": {
-      "en": "The scene shows the state of about 1160. It follows the raising of the campanile (finished to its capella by January 1152; Procuratoria 1148–1156) and the founding of San Matteo di Rialto (February 1156), and precedes the first record of the patriarch’s palatium (15 July 1164), the fire of December 1167, Ziani’s works of 1172–1178 and the first Rialto crossing (1173 or c. 1180). Features whose dates straddle 1160 (the belfry of 1156–1172, the patriarch’s palace of 1156–1164, Magno’s marble of 1159) are not drawn by default.",
-      "it": "La scena mostra lo stato intorno al 1160. Segue la sopraelevazione del campanile (compiuto fino alla capella entro il gennaio 1152; Procuratoria 1148–1156) e la fondazione di San Matteo di Rialto (febbraio 1156), e precede la prima attestazione del palatium del patriarca (15 luglio 1164), l’incendio del dicembre 1167, i lavori di Ziani del 1172–1178 e il primo passaggio di Rialto (1173 o 1180 circa). Gli elementi la cui data scavalca il 1160 (la cella campanaria del 1156–1172, il palazzo del patriarca del 1156–1164, i marmi del 1159 secondo Magno) non sono disegnati in via predefinita."
+      "en": "The scene shows the state of about 1160. It follows the raising of the campanile (finished to its capella by January 1152; Procuratoria 1148–1156) and the founding of San Matteo di Rialto (February 1156), and precedes the first record of the patriarch’s palatium (15 July 1164), the fire of December 1167, Ziani’s works of 1172–1178 and even the earliest proposed dates for a Rialto bridge (1173 or c. 1180). Features whose dates straddle 1160 (the belfry of 1156–1172, the patriarch’s palace of 1156–1164, Magno’s marble of 1159) are not drawn by default.",
+      "it": "La scena mostra lo stato intorno al 1160. Segue la sopraelevazione del campanile (compiuto fino alla capella entro il gennaio 1152; Procuratoria 1148–1156) e la fondazione di San Matteo di Rialto (febbraio 1156), e precede la prima attestazione del palatium del patriarca (15 luglio 1164), l’incendio del dicembre 1167, i lavori di Ziani del 1172–1178 e anche le prime date proposte per un ponte a Rialto (1173 o 1180 circa). Gli elementi la cui data scavalca il 1160 (la cella campanaria del 1156–1172, il palazzo del patriarca del 1156–1164, i marmi del 1159 secondo Magno) non sono disegnati in via predefinita."
     }
   },
   "statusLegend": {
@@ -1554,8 +1554,8 @@
         "it": "Nessuno; traghetti."
       },
       "c1200": {
-        "en": "A crossing on boats (1173 or c. 1180).",
-        "it": "Un passaggio su barche (1173 o 1180 circa)."
+        "en": "Paid ferry inferred. No bridge or ferry drawn by default. A bridge on boats (1173 or c. 1180 in later accounts) is an alternative.",
+        "it": "Si ipotizza un traghetto a pagamento. Nella lettura predefinita non sono disegnati né ponte né traghetto. Il ponte di barche (1173 o 1180 circa secondo fonti tarde) è una lettura alternativa."
       },
       "grades": {
         "position": "C",
@@ -1615,8 +1615,8 @@
         "it": "Attestata prima del 1112 presso il foro sulla riva di San Bartolomeo, la successiva riva della moneta. Un localizzatore: la forma è ignota."
       },
       "c1200": {
-        "en": "Same place; the crossing of c. 1180 started from the riva della moneta.",
-        "it": "Stesso luogo; il passaggio del 1180 circa partiva dalla riva della moneta."
+        "en": "Same place. Dorigo places the start of a possible early bridge on the riva della moneta.",
+        "it": "Stesso luogo. Dorigo colloca sulla riva della moneta l’imbocco di un possibile primo ponte."
       },
       "grades": {
         "position": "C",
@@ -4166,8 +4166,8 @@
       "it": "Rivestimento marmoreo, cupole rialzate in piombo o cavalli su San Marco."
     },
     {
-      "en": "Any Rialto bridge or crossing on boats.",
-      "it": "Qualsiasi ponte o passaggio su barche a Rialto."
+      "en": "Any fixed or floating bridge at Rialto.",
+      "it": "Qualsiasi ponte fisso o galleggiante a Rialto."
     },
     {
       "en": "The Arsenale yard, walls, towers or slips.",
@@ -4218,7 +4218,7 @@
       "ducal-ziani-piazzetta, ducal-ziani-basin, ducal-ziani-towers (1172–1178)",
       "the campanile belfry and spire (1156–1172)",
       "the enlarged Piazza and filled Rio Batario (1172–1178)",
-      "medieval-rialto-boats (1173 or c. 1180)",
+      "medieval-rialto-boats (optional reading only, 1173 or c. 1180 in later accounts)",
       "medieval-san-silvestro-palace (1156–1164; first record 1164)",
       "medieval-ca-loredan (late 12th–early 13th century)",
       "medieval-ca-farsetti (contested: after 1147 or c. 1205–1209)",
@@ -4307,8 +4307,8 @@
       "candidate": "c. 1180",
       "recommend": "no",
       "reason": {
-        "en": "Ziani’s Piazza, palace and Procuratie, the first Rialto crossing and the finished belfry are all drawn at c. 1200, twenty years later, and their exact dates within 1172–1180 are uncertain.",
-        "it": "La Piazza, il palazzo e le Procuratie di Ziani, il primo passaggio di Rialto e la cella campanaria compiuta sono già disegnati al 1200 circa, vent’anni dopo, e le loro date esatte nel 1172–1180 sono incerte."
+        "en": "The c. 1200 map already shows Ziani’s Piazza, palace and Procuratie and the completed belfry. A bridge at Rialto is a disputed alternative even at that date.",
+        "it": "La carta del 1200 circa mostra già la Piazza, il palazzo e le Procuratie di Ziani e la cella campanaria compiuta. Anche a quella data un ponte a Rialto resta una lettura alternativa discussa."
       }
     }
   ],

@@ -5,15 +5,16 @@ import { Color, createExpression, featureFilter } from '@maplibre/maplibre-gl-st
 import { allPlaces, editions, placeForEra } from '../src/catalog.js'
 import { earlyCoverageRows, earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
-import { earlyDorsoduroRoofs, earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
+import { earlyDorsoduroRoofs, earlyOrdinaryRoofs, earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { rooflessEarlyVolume } from '../src/early-roof-forms.js'
 import { earlyFeatureCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
 import { finishLandmarkMesh } from '../src/engraving.js'
 import { gradeColors } from '../src/grade-colors.js'
+import { arcadeReading, loredan } from '../src/grand-canal-arcades.js'
 import { periodMaterials } from '../src/period-materials.js'
-import { readState } from '../src/state.js'
+import { alternativeReading, readState, stateURL } from '../src/state.js'
 
 import medieval from '../research/data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
@@ -376,6 +377,85 @@ test('Rialto changes from a bank-to-bank boat crossing to an open movable centre
   for (const span of ['rialto-timber-piles', 'rialto-timber-decks', 'rialto-timber-leaves']) {
     assert.ok(!appears(span, 'c1200') && appears(span, 'c1346'), span)
     assert.ok(!covers(span, center), span)
+  }
+})
+
+// The c. 1200 readings: Ca' Loredan (arcades) and the Rialto boat bridge (crossing), each on or off.
+const boats = 'medieval-rialto-boats'
+const boatBridge = 'boat-bridge'
+const crossingCases = [
+  { arcades: '', crossing: '', query: '' },
+  { arcades: arcadeReading, crossing: '', query: '&arcades=' + arcadeReading },
+  { arcades: '', crossing: boatBridge, query: '&crossing=' + boatBridge },
+  { arcades: arcadeReading, crossing: boatBridge, query: `&arcades=${arcadeReading}&crossing=${boatBridge}` },
+]
+const optional = collection => collection.map(({ id, properties }) => properties?.id ?? id)
+  .filter(id => id === loredan || id === boats).sort()
+
+test('the c. 1200 boat bridge and Ca’ Loredan switch independently in the records, both map views and the meshes', () => {
+  assert.equal(get('rialto-boats').properties.alternative, boatBridge)
+  const all = optional(earlySiteFeatures('c1200').features)
+  assert.deepEqual(all, [loredan, boats].sort())
+  const rest = collection => collection.map(({ properties }) => properties.id).filter(id => !all.includes(id))
+  const inventory = rest(earlySiteFeatures('c1200').features)
+  for (const { arcades, crossing } of crossingCases) {
+    const readings = [arcades, crossing].filter(Boolean)
+    const expected = [arcades && loredan, crossing && boats].filter(Boolean).sort()
+    for (const reading of new Set([readings.join(','), readings.toReversed().join(',')])) {
+      const { features } = earlySiteFeatures('c1200', undefined, reading)
+      assert.deepEqual(optional(features), expected, reading)
+      assert.deepEqual(rest(features), inventory, reading)
+      for (const id of all) {
+        assert.equal(Boolean(earlySiteRecord(id, 'c1200', undefined, reading)), expected.includes(id), `${id} ${reading}`)
+      }
+      // The boats are an extruded site and never a mesh, so only Ca' Loredan may appear among the landmarks.
+      assert.deepEqual(optional(earlySceneLandmarks('c1200', features, undefined, reading)), arcades ? [loredan] : [], reading)
+      for (const flat of [false, true]) {
+        const style = earlyStyle('c1200', { flat, arcades: reading })
+        assert.deepEqual(optional(style.sources['early-sites'].data.features), expected, `${reading} flat ${flat}`)
+        // No other source or layer may keep a bridge that the reading leaves out.
+        if (!crossing) assert.ok(!Object.values(style.sources).some(({ data }) =>
+          data?.features?.some(({ properties }) => properties?.id === boats)), `${reading} flat ${flat}`)
+      }
+    }
+  }
+  for (const id of all) assert.ok(earlySiteRecord(id, 'c1200'), id)
+})
+
+test('links carry the c. 1200 crossing and arcade readings separately and default to the ferry', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const { arcades, crossing, query } of crossingCases) {
+      const state = readState('?era=c1200&view=3d' + query, eras, allPlaces)
+      assert.deepEqual([state.arcades, state.crossing], [arcades, crossing], query)
+      const readings = alternativeReading('c1200', state).split(',').filter(Boolean).sort()
+      assert.deepEqual(readings, [arcades, crossing].filter(Boolean).sort(), query)
+      const url = stateURL(state, 'https://example.org/')
+      assert.equal(url.searchParams.get('arcades'), arcades || null, query)
+      assert.equal(url.searchParams.get('crossing'), crossing || null, query)
+      const reopened = readState(url.search, eras, allPlaces)
+      assert.deepEqual([reopened.arcades, reopened.crossing], [arcades, crossing], query)
+    }
+    for (const value of ['ferry', 'unknown', '']) {
+      assert.equal(readState('?era=c1200&view=3d&crossing=' + value, eras, allPlaces).crossing, '', value)
+    }
+    for (const era of ['c1160', 'c1346']) {
+      const state = readState(`?era=${era}&view=3d&crossing=${boatBridge}`, eras, allPlaces)
+      assert.equal(state.crossing, '', era)
+      assert.equal(stateURL(state, 'https://example.org/').searchParams.get('crossing'), null, era)
+    }
+  }
+})
+
+test('the c. 1200 readings leave the c. 1346 timber bridge unchanged', () => {
+  const inventory = earlySiteFeatures('c1346')
+  const spans = ['medieval-rialto-timber-decks', 'medieval-rialto-timber-leaves', 'medieval-rialto-timber-piles']
+  for (const reading of ['', arcadeReading, boatBridge, `${arcadeReading},${boatBridge}`]) {
+    const sites = earlySiteFeatures('c1346', undefined, reading)
+    assert.deepEqual(sites, inventory, reading)
+    const ids = sites.features.map(({ properties }) => properties.id)
+    assert.ok(spans.every(id => ids.includes(id)) && !ids.includes(boats), reading)
+    assert.equal(earlySiteRecord(boats, 'c1346', undefined, reading), undefined, reading)
   }
 })
 

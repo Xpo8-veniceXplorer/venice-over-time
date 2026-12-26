@@ -114,7 +114,7 @@ function house(geometry, model, overview) {
 }
 
 export function earlyArcadeLandmarks(eraId, reading) {
-  return Object.entries(arcadeModelsFor(eraId)).filter(([id]) => id !== loredan || reading === arcadeReading).map(([id, model]) => ({
+  return Object.entries(arcadeModelsFor(eraId)).filter(([id]) => id !== loredan || reading?.split(',').includes(arcadeReading)).map(([id, model]) => ({
     id,
     coordinate: /** @type {[number, number]} */ (model.front),
     bearing: model.bearing,
