@@ -406,7 +406,7 @@ test('ordinary 3D keeps c. 700 excavation evidence off the terrain and c. 840 Ol
   }
 })
 
-test('the c. 840 reader retains eighteen communities with attributed anchors and four text-only entries', () => {
+test('the c. 840 reader retains eighteen communities with attributed anchors and three text-only entries', () => {
   const [west, south, east, north] = earlyBounds
   const unlocated = []
   let inBounds = 0
@@ -434,14 +434,22 @@ test('the c. 840 reader retains eighteen communities with attributed anchors and
       assert.match(coordinateSource, /^https:\/\/www\.openstreetmap\.org\/(node|relation)\/\d+$/, id)
     }
   }
-  assert.deepEqual(unlocated, ['metamauco', 'albiola', 'fossone', 'fines'])
+  assert.deepEqual(unlocated, ['metamauco', 'albiola', 'fines'])
   assert.equal(inBounds, 6)
-  assert.equal(offScene, 8)
+  assert.equal(offScene, 9)
+  const fossone = pact.places.find(place => place.id === 'fossone')
+  assert.deepEqual(fossone.coordinates, [12.2457, 45.1099])
+  assert.equal(fossone.coordinateSource, 'https://www.openstreetmap.org/node/1245604481')
   for (const locale of ['en', 'it']) {
     for (const era of earlyEditions(locale)) {
       const notes = earlyEditionNotes(era, locale)
       assert.equal(notes.includes('data-early-pact'), era.id === 'c840', era.id)
-      if (era.id === 'c840') assert.deepEqual(
+      if (era.id !== 'c840') continue
+      const entry = notes.match(/<li><b>Fossone<\/b>.*?<\/li>/s)?.[0]
+      assert.match(entry, /Fossiones.*999.*Fossones.*Cavanella d’Adige.*\(C\)/s)
+      assert.match(entry, locale === 'it' ? /ignoto.*IX secolo/ : /ninth-century settlement is unknown/)
+      assert.ok(entry.includes('https://saame.it/fonte/documenti-veneziani-venezia-35/'))
+      assert.deepEqual(
         [...notes.matchAll(/<i lang="la">([^<]+)<\/i>/g)].map(match => match[1]),
         pact.places.map(({ latin }) => latin),
       )
