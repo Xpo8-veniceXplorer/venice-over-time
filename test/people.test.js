@@ -23,10 +23,10 @@ const editions = peopleEditions.filter(id => recorded.includes(id))
 const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
 const bilingual = value => typeof value?.en === 'string' && value.en.length > 3 && typeof value?.it === 'string' && value.it.length > 3
 
-test('the switch, the bake and the renderer name the same editions, and each has a record and shipped people', () => {
+test('all editions have a people record and only those with figures offer the switch', () => {
   assert.deepEqual([...peopleEditionIds].sort(), [...peopleEditions].sort())
   assert.deepEqual([...recorded].sort(), [...peopleEditionIds].sort(), 'every edition with people has a record')
-  for (const id of recorded) assert.ok(hasPeople(id), id)
+  for (const id of recorded) assert.equal(hasPeople(id), shipped(id).people.length > 0, id)
   assert.equal(hasPeople('c1500'), false)
   for (const id of editions) {
     assert.ok(existsSync(peopleOutputPath(id)), id + ': run node scripts/people.mjs ' + id)
@@ -137,6 +137,34 @@ for (const id of editions) {
   })
 }
 
+test('no one works at the disused harbour gate of Altinum in 421 or c. 540, and the c. 540 sites keep their people', () => {
+  const [gx, gy] = toLocal([12.400317, 45.547661])
+  for (const id of ['421', 'c540']) {
+    for (const row of shipped(id).people) {
+      const [x, y] = toLocal([row[2], row[3]])
+      assert.ok(Math.hypot(x - gx, y - gy) > 1000, row[0])
+    }
+  }
+  assert.deepEqual(shipped('421').people, [])
+  assert.deepEqual(Object.fromEntries(Object.entries(shipped('c540').stats).map(([rule, { placed }]) => [rule, placed])),
+    { 'torcello-port': 18, 'salt-works': 17, 'fish-pond': 12 })
+})
+
+test('an edition with no one at work mounts, moves and clears without an error', () => {
+  const handlers = new Map()
+  const map = {
+    getCenter: () => ({ lng: 12.4, lat: 45.5 }), getZoom: () => 17, getPixelRatio: () => 1,
+    on: (event, handler) => handlers.set(event, handler), off: event => handlers.delete(event), triggerRepaint: () => {},
+  }
+  const scene = new Scene()
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([12.4, 45.5])
+  const remove = mountPeople(/** @type {any} */ (map), scene, shipped('421'), origin, origin.meterInMercatorCoordinateUnits(), { settlement: true })
+  handlers.get('move')?.()
+  assert.ok(scene.children.every(child => !child.visible), 'nothing is drawn')
+  remove()
+  assert.equal(scene.children.length, 0)
+})
+
 test('the Royal Gardens are closed to public foot traffic in 1846', () => {
   const { open } = groundContext('1846', record('1846'))
   assert.equal(open(...toLocal([12.338833, 45.4330338]), 0.4), false)
@@ -146,7 +174,7 @@ test('the Royal Gardens are closed to public foot traffic in 1846', () => {
 })
 
 test('the placement repeats exactly', () => {
-  for (const id of editions.slice(0, 2)) {
+  for (const id of editions.slice(0, 3)) {
     const data = record(id)
     const once = shippedPeople(placePeople(data, groundContext(id, data)).people)
     assert.deepEqual(once, shipped(id).people, id)
@@ -217,8 +245,10 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   t.mock.timers.enable({ apis: ['setTimeout'] })
   let now = 0, frames = 0, readings = 0, x = 100, zoom = 18
   t.mock.method(performance, 'now', () => now)
-  const baked = shipped('421')
+  const baked = shipped('c540')
   const [row] = baked.people
+  // The bearing sets where in the stride the walk starts. This one has the legs apart when the shin is picked below.
+  row[4] = 115
   const [lng, lat] = row.slice(2, 4)
   let center = { lng, lat }
   const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
@@ -322,7 +352,7 @@ for (const edge of [undefined, 5]) test(`a walker who pans into view after the c
   t.mock.timers.enable({ apis: ['setTimeout'] })
   let now = 0, away = false
   t.mock.method(performance, 'now', () => now)
-  const baked = shipped('421')
+  const baked = shipped('c540')
   const [row] = baked.people
   const [lng, lat] = row.slice(2, 4)
   const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])

@@ -1,12 +1,12 @@
 // Whether the people at work are drawn: set by the switch in the map's tools and read by the scenes that draw them, so
 // turning them off or on hides or shows the figures without reloading the scene. No imports, so the startup bundle can
 // load it beside the scenes' own chunks.
-/** The editions with people at work, each baked by scripts/people.mjs. */
+/** Editions with a people record, including the empty record for 421. */
 export const peopleEditionIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346', '1500', 'c1600', 'c1729',
   '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 
 /** Whether an edition has people at work. @param {string} eraId */
-export const hasPeople = eraId => peopleEditionIds.includes(eraId)
+export const hasPeople = eraId => eraId !== '421' && peopleEditionIds.includes(eraId)
 
 let shown = true
 /** @type {Set<(shown: boolean) => void>} */

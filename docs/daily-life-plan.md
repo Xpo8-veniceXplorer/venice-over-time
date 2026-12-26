@@ -35,7 +35,7 @@ Use the [edition records](../research/data/people/) for each return visit. For d
 
 | Edition | Scene to build or compare | Historical limit |
 | --- | --- | --- |
-| 421 | Leave the future market empty. Start with loads passing through Altinum’s harbour approach. | The port is located by archaeology. Rialto is a tidal area. |
+| 421 | Leave the future market and Altinum’s old harbour approach empty. | The harbour gate channel had silted up. Rialto is a tidal area. |
 | c. 540 | Follow supplies ashore at Torcello and salt and fish work at Lio Piccolo. | The [early work records](../research/data/people/c540.json) distinguish the excavated quay from the conjectural work sites. |
 | c. 700 | Look for gardens, pens and small landings on the settled islands. | No commercial crowd at the future crossing. |
 | c. 840 | At San Zaccaria, pass a basket along a garden bed. On Murano bring fodder to a pen. | Keep the later market and bridge out. |
@@ -66,7 +66,7 @@ Follow the [early settlement](../research/notes/early/settlement-700-840.md), [l
 
 | Place and edition | Encounter | Starting point |
 | --- | --- | --- |
-| 1 · Altinum, 421 | A waiting porter helps settle a load on a shoulder. The two take turns through the harbour approach. | Extend · Stay on the open approach, clear of the gate. |
+| 1 · Altinum, 421 | Leave out the loading scene. | A dated workplace would be needed. The excavated Roman gate had ceased to serve as a landing. |
 | 2 · Torcello, c. 540 | One worker sets goods down by the quay. Another sorts them into loads for the warehouse. | Extend · Use the late antique quay. Stop short of an unverified warehouse door. |
 | 3 · Lio Piccolo, c. 540 | A salt worker rakes a low ridge. A partner draws the heap together as the first moves along it. | Extend · Cassiodorus describes a regional trade. Use the conjectural dry shore, clear of the submerged pans. |
 | 4 · Lio Piccolo, c. 540 | Fishers empty a basket, sort the catch and set the basket aside to drain. | Extend · Keep to the fishing site. Omit species, net type and catch size until supported. |
