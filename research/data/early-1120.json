@@ -220,6 +220,16 @@
       "title": "Rivoalto archipelago generator, c. 1000 and c. 1100",
       "url": "research/data/early-lagoon/archipelago_c1000.py",
       "access": "Repository file. The Luprio salt-pan complex and the zones without houses."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "access": "Latin texts of the Torcello privileges, pp. 441–444. For the date of the second text see Kehr, VII/2, p. 90 no. 9."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
     }
   },
   "anchors": [
@@ -2008,11 +2018,13 @@
     {
       "id": "san-samuele",
       "name": "San Samuele",
-      "c1100": "unknown",
+      "c1100": "yes",
       "c1120": "yes",
-      "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "evidence": "Named as a chapel at Rialto in Alexander II’s privilege of 30 June 1064 (Besta, p. 443, dated by Kehr, VII/2, p. 90 no. 9). Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
-        "annales-venetici-breves"
+        "annales-venetici-breves",
+        "besta-torcello",
+        "kehr-torcello"
       ],
       "locator": {
         "coordinate": [
@@ -2736,7 +2748,6 @@
             "sant-angelo",
             "san-maurizio",
             "san-vidal",
-            "san-samuele",
             "sant-agnese",
             "san-trovaso",
             "san-barnaba",
@@ -2753,11 +2764,12 @@
             "san-servolo"
           ],
           "carriedToC1100": [
-            "murano-san-salvatore"
+            "murano-san-salvatore",
+            "san-samuele"
           ],
           "note": {
-            "en": "21 rows join the 27 discs of c. 1100, for 48: San Salvatore di Murano’s disc is carried from c. 1100 since corrections B. San Geminiano and San Servolo were already drawn as churches from c. 1000. The Murano discs of San Cipriano and San Salvatore fill no open water. The Mendicoli, Raffaele and San Basilio discs lie outside the west-Dorsoduro zone without houses (centre 386 m or more from its centre, radius 300 m), and San Tomà’s overlaps only the Frari–San Tomà ponds zone, which holds for c. 1000 only.",
-            "it": "21 righe si aggiungono ai 27 dischi del 1100 circa, per 48: il disco di San Salvatore di Murano è riportato dal 1100 circa dalle correzioni B. San Geminiano e San Servolo erano già disegnate come chiese dal 1000 circa. I dischi di Murano, San Cipriano e San Salvatore, non colmano acque aperte. I dischi dei Mendicoli, del Raffaele e di San Basilio restano fuori dalla zona senza case di Dorsoduro occidentale (centro a 386 m o più dal suo centro, raggio 300 m), e quello di San Tomà tocca solo la zona degli stagni dei Frari e di San Tomà, valida solo per il 1000 circa."
+            "en": "20 discs join the 28 of c. 1100, bringing the total to 48. The earlier set includes San Salvatore di Murano and San Samuele at Rialto. San Geminiano and San Servolo were already drawn as churches from c. 1000. The Murano discs of San Cipriano and San Salvatore fill no open water. The Mendicoli, Raffaele and San Basilio discs lie outside the west-Dorsoduro zone without houses (centre 386 m or more from its centre, radius 300 m), and San Tomà’s overlaps only the Frari–San Tomà ponds zone, which holds for c. 1000 only.",
+            "it": "Ai 28 dischi del 1100 circa se ne aggiungono 20, per un totale di 48. Fra i precedenti figurano San Salvatore di Murano e San Samuele a Rialto. San Geminiano e San Servolo erano già disegnate come chiese dal 1000 circa. I dischi di Murano, San Cipriano e San Salvatore, non colmano acque aperte. I dischi dei Mendicoli, del Raffaele e di San Basilio restano fuori dalla zona senza case di Dorsoduro occidentale (centro a 386 m o più dal suo centro, raggio 300 m), e quello di San Tomà tocca solo la zona degli stagni dei Frari e di San Tomà, valida solo per il 1000 circa."
           }
         },
         {
@@ -3112,8 +3124,8 @@
       {
         "id": "new-discs",
         "text": {
-          "en": "The 21 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and fill no open water.",
-          "it": "I 21 nuovi dischi colmano le barene dell’arcipelago con terreno di riporto a +0,45 m, come nel 1100, e non colmano acque aperte."
+          "en": "The 20 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and fill no open water.",
+          "it": "I 20 nuovi dischi colmano le barene dell’arcipelago con terreno di riporto a +0,45 m, come nel 1100, e non colmano acque aperte."
         },
         "grades": {
           "position": "C",

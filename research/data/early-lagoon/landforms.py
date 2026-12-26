@@ -21,7 +21,7 @@ ARCHIPELAGO = json.loads(Path(__file__).with_name("rivoalto-archipelago.json").r
 # What c. 1000 adds to them: made ground, lakes, closed water and a narrower Grand Canal (archipelago_c1000.py).
 ARCHIPELAGO_C1000 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1000.json").read_text(encoding="utf-8"))
 # What c. 1100 adds to c. 1000: made ground round the churches of c. 1100 (archipelago_c1000.py).
-# What c. 1050 adds to c. 1000: made ground round the 19 churches of c. 1050 (archipelago_c1000.py).
+# What c. 1050 adds to c. 1000: made ground round the 20 churches of c. 1050 (archipelago_c1000.py).
 ARCHIPELAGO_C1050 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1050.json").read_text(encoding="utf-8"))
 ARCHIPELAGO_C1100 = json.loads(Path(__file__).with_name("rivoalto-archipelago-c1100.json").read_text(encoding="utf-8"))
 # What c. 1120 changes in c. 1100: made ground round the churches new at c. 1120, and the salt pans of 1106 in Castello in

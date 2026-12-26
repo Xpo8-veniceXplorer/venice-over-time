@@ -311,6 +311,17 @@ export function buildEditions() {
     const nuclei = drawnNuclei(edition, data).filter(({ entry }) => !entry.market)
     const markets = drawnNuclei(edition, data).filter(({ entry }) => entry.market)
     const cells = terrain.editions[edition].features
+    // A polygon union can rotate an unchanged ring. Preserve the published starts of bank rows away from
+    // San Samuele, so the new fill there does not move houses on the other islands.
+    if (E.madeGroundBankStarts) {
+      const starts = new Set(E.madeGroundBankStarts.map(String))
+      const ground = cells.find(({ zone }) => zone === 'rivoalto-made-ground')
+      for (const polygon of ground.geometry.coordinates) {
+        const ring = polygon[0]
+        const start = ring.findIndex(point => starts.has(String(point)))
+        if (start > 0) polygon[0] = [...ring.slice(start, -1), ...ring.slice(0, start + 1)]
+      }
+    }
     const anchorsLocal = nuclei.flatMap(({ anchors }) => anchors.map(({ coordinate }) => toLocal(coordinate)))
     const margin = P.placement.maxReachM + 100
     const near = polygon => {

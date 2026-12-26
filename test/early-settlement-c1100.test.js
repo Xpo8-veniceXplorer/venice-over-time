@@ -256,7 +256,7 @@ const churchFeatures = {
   'san-benetto': 'san-benetto-early-church', 'san-silvestro': 'san-silvestro-early-church', 'sant-agostin': 'sant-agostin-early-church',
   'santa-maria-formosa': 'santa-maria-formosa-early-church', 'san-giacomo-di-rialto': 'san-giacomo-di-rialto-early-church',
   'san-cassiano': 'san-cassiano-early-church', 'santa-maria-mater-domini': 'santa-maria-mater-domini-early-church',
-  'sant-agata-san-boldo': 'sant-agata-san-boldo-early-church',
+  'sant-agata-san-boldo': 'sant-agata-san-boldo-early-church', 'san-samuele': 'san-samuele-early-church',
 }
 
 test('c. 1100 draws every church the packet marks yes, yes-c or probable, with its date graded from its record', () => {
@@ -274,7 +274,8 @@ test('c. 1100 draws every church the packet marks yes, yes-c or probable, with i
     // A church carried from c. 1000 keeps its volume and its appearance there.
     if (earlySiteRecord(id, 'c1000')) assert.deepEqual(appearanceFor('c1100', id), appearanceFor('c1000', id), id)
     assert.equal(grades.position === 'A' || grades.position === 'C', true, id)
-    const expected = ['probable', 'yes-c'].includes(parish.c1100) || probable.has(parish.id) ? 'C' : 'B'
+    const expected = parish.id === 'san-samuele' ? 'A'
+      : ['probable', 'yes-c'].includes(parish.c1100) || probable.has(parish.id) ? 'C' : 'B'
     assert.equal(grades.date, expected, `${id} date`)
     for (const locale of ['en', 'it']) assert.ok(label[locale] && note[locale], `${id} ${locale}`)
     const { sources } = earlySiteRecord(id, 'c1100')
@@ -288,8 +289,8 @@ test('c. 1100 draws every church the packet marks yes, yes-c or probable, with i
     const [width, length] = sides(ringOf(sites.get(id))).slice(0, 2).toSorted((a, b) => a - b)
     assert.ok(width >= 12 && width <= 14 && length >= 15 && length <= 20, `${id} ${width.toFixed(1)} × ${length.toFixed(1)} m`)
   }
-  // The churches of c. 1000 that the packet leaves out still stand: San Servolo, San Samuele and San Paternian's locator.
-  for (const id of ['san-servolo-early-church', 'san-samuele-early-church', 'san-paternian-early-church']) assert.ok(sites.has(id), id)
+  // The churches of c. 1000 that the packet leaves out still stand: San Servolo and San Paternian's locator.
+  for (const id of ['san-servolo-early-church', 'san-paternian-early-church']) assert.ok(sites.has(id), id)
   // Only a parish church outside the detailed sites keeps a D, as at c. 1000, for its unknown height, roof and fabric.
   // The market, vineyard, forum, castle, campanile, Torcello and San Nicolò carry none.
   for (const { properties } of sites.values()) {
@@ -385,6 +386,28 @@ test('Torcello shows the Orseolo cathedral of 1008 at c. 1100 with the campanile
   }
   assert.ok(!sites.has('medieval-lido-san-nicolo-church-ground'))
   assert.ok(earlySiteFeatures('c1200').features.some(({ properties }) => properties.id === 'medieval-lido-san-nicolo-church-ground'))
+})
+
+test('San Samuele is probable in 1050, attested by 1064 and surrounded by inferred houses before the fire', () => {
+  const id = 'san-samuele-early-church'
+  for (const era of ['c1000', 'c1050', 'c1100', 'c1120']) {
+    const { properties, sources } = earlySiteRecord(id, era)
+    assert.equal(properties.grades.date, { c1000: 'C', c1050: 'C', c1100: 'A', c1120: 'B' }[era])
+    assert.equal(properties.grades.position, 'C')
+    assert.equal(properties.grades.footprint, 'C')
+    if (era === 'c1000') continue
+    for (const source of ['besta-torcello', 'kehr-torcello']) {
+      assert.ok(properties.sourceIds.includes(source) && sources[source].url.startsWith('https://'), source)
+    }
+    for (const locale of ['en', 'it']) assert.match(properties.note[locale], era === 'c1120' ? /1106/ : /1064/)
+  }
+  const hamlet = group('san-samuele')
+  assert.equal(hamlet.households, Math.round(hamlet.disc_ground_ha * E.densityPerHa.value))
+  assert.ok(hamlet.households > 0)
+  const cluster = data.nuclei.find(nucleus => nucleus.id === 'san-samuele')
+  assert.equal(cluster.firstSecureDate.earliest, 1106)
+  assert.equal(cluster.editions.c1100.dateGrade, 'C')
+  assert.equal(cluster.editions.c1100.households.grade, 'D')
 })
 
 test('corrections B: c. 1100 keeps off the later land with its boats under way at Olivolo, and draws the San Salvatore hamlet', () => {

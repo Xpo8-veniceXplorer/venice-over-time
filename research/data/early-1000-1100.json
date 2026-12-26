@@ -128,6 +128,16 @@
       "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70",
       "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
       "access": "Read for the c. 1120 and c. 1160 packets (early-1120.json, early-1160.json), 12 December 2026, in the Internet Archive scan and its OCR, and checked against the page image: “mensem Octubris introeunte die octavo fuit dedicatio ecclesie beati Marci”. Simonsfeld (p. 69) dates the annals soon after 1200."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "access": "Latin texts of the Torcello privileges, pp. 441–444. For the date of the second text see Kehr, VII/2, p. 90 no. 9."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
     }
   },
   "anchors": [
@@ -1303,12 +1313,14 @@
     },
     {
       "id": "san-samuele",
-      "name": "san-samuele",
+      "name": "San Samuele",
       "c1000": "unknown",
-      "c1100": "unknown",
-      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "c1100": "yes",
+      "evidence": "Alexander II’s privilege of 30 June 1064 names San Samuele at Rialto among the chapels of the see of Torcello (Besta, p. 443, dated by Kehr, VII/2, p. 90 no. 9). The privilege attributed to Paschal II repeats the name (Besta, p. 442). Neither dates the foundation.",
       "sourceIds": [
-        "medieval-edges"
+        "medieval-edges",
+        "besta-torcello",
+        "kehr-torcello"
       ]
     },
     {

@@ -84,6 +84,16 @@
       "title": "Giovanni Lorenzoni · Venezia, Enciclopedia dell’Arte Medievale (2000)",
       "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-dell'-Arte-Medievale)/",
       "rights": "Citation only."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "rights": "Citation only."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -872,13 +882,16 @@
     },
     "san-samuele-early-church": {
       "note": {
-        "en": "Excavation found structures of the 9th to 11th centuries, but no record before 1100 names the church, so it is probable at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "Lo scavo ha trovato strutture del IX–XI secolo, ma nessuna fonte anteriore al 1100 nomina la chiesa, perciò è probabile intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "On 30 June 1064 Alexander II named San Samuele at Rialto among the chapels of the bishop of Torcello. Kehr corrected the year 1164 in the surviving copy. The privilege establishes the chapel’s presence by 1064 (date A). Its foundation date and exact site are unknown. The model uses the site of the later church and a typical lagoon church plan (position and footprint C). Height, roof and wall materials are conjectural (D).",
+        "it": "Il 30 giugno 1064 Alessandro II elencò San Samuele a Rialto fra le cappelle del vescovo di Torcello. Kehr ha corretto l’anno 1164 riportato nella copia conservata. Il privilegio attesta la presenza della cappella entro il 1064 (data A). Restano ignote la data di fondazione e l’ubicazione esatta. Il modello adotta il sito della chiesa più tarda e una pianta tipica delle chiese lagunari (posizione e impronta C). Altezza, copertura e materiali dei muri sono ipotetici (D)."
       },
       "grades": {
-        "date": "C"
+        "date": "A"
       },
-      "sourceIds": []
+      "sourceIds": [
+        "besta-torcello",
+        "kehr-torcello"
+      ]
     },
     "murano-santa-maria-early-church": {
       "note": {

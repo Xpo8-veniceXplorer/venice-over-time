@@ -101,7 +101,7 @@ The table gives every row of the c. 1100 packet and adds the churches first reco
 | San Nicolò dei Mendicoli | Unknown | Yes | *Sancti Nicolay de Dorsoduro*, 1106 A. Identification C: no other San Nicolò stood in Dorsoduro |
 | Angelo Raffaele | Unknown | Yes | *Sancti Raphaelis*, 1106 A |
 | San Trovaso | Unknown | Yes | *Sancti Iervasii*, 1106 A |
-| San Samuele | Unknown | Yes | 1106 A |
+| San Samuele | Yes | Yes | Chapel named in [1064](../registers/answers-2026-12-14-early-lagoon.md#northern-lagoon-reg-1064-privilege), burned with adjoining houses on 5 April 1106 |
 | San Marcuola (Sant’Ermagora) | Unknown | Yes | Burned 3 January 1117. Dandolo, p. 229, calls the church newly built when Bishop Vitale Michiel (from 1108) searched its altar |
 | San Salvador | Unknown | Yes (C) | Pietro Gradenigo “della Parrocchia di San Salvatore” gives the Murano plot in February 1109 (Corner’s summary, p. 641) |
 | San Tomà | Unknown | Probable | Deed of March 1121 |
@@ -123,7 +123,7 @@ The table gives every row of the c. 1100 packet and adds the churches first reco
 | Santo Stefano di Murano | — | Unknown | Corner dates it to about the start of the 11th century without a record |
 | San Secondo, San Giacomo in Paludo | — | Yes (C) | 1034 and 1046 ([minor islands register](../registers/islands-minor.md)). Not drawn: neither c. 1000 nor c. 1100 draws them though they stood at both dates. Draw them only if c. 1100 gains them too |
 
-**Counts.** Of the 70 rows, 40 are yes, 9 yes (C), 2 probable, 15 unknown and 4 no at c. 1120. Of the 51 eligible rows, three are not drawn (Santa Scolastica, San Secondo, San Giacomo in Paludo), which leaves 48 church discs, 21 more than the 27 of c. 1100 (corrections B carried San Salvatore di Murano’s back to c. 1100).
+**Counts.** Of the 70 rows, 40 are yes, 9 yes (C), 2 probable, 15 unknown and 4 no at c. 1120. Of the 51 eligible rows, three are not drawn (Santa Scolastica, San Secondo, San Giacomo in Paludo), which leaves 48 church discs, 20 more than the 28 of c. 1100, which include San Salvatore di Murano and San Samuele.
 
 **Reading the table.** Most of the gain comes from one document, the April 1106 notice. The c. 1100 table already treated a church burned in 1106 as probable at 1100 (San Cassiano, Mater Domini, Sant’Agata), but it did not carry the April list through ([Gaps](#gaps)). The change from c. 1100 to c. 1120 is therefore mostly a change in what is recorded, not a dated growth of the city, and the edition note says so by naming the fires rather than an expansion.
 
@@ -135,7 +135,7 @@ There is no plan. The rules extend c. 1100. Position is C where a church anchors
 
 - **The c. 1100 ground**, all of it, except the Luprio salt-pan complex, which is gone soon after 1107 ([Terrain changes](#terrain-changes)).
 - **A disc of 80 m** round each church that is yes, yes (C) or probable at c. 1120, as at c. 1100. The April notice burned each church *cum omnibus adiecenciis casis*, and the January notice each church *cum omnibus earum conviciniis*, so each of these churches had houses round it by 1106. That is presence C for each hamlet; no source gives its extent, so the radius stays 80 m (D). A larger radius was considered and rejected: nothing dated measures growth between 1100 and 1120.
-- **The 21 new discs**: San Provolo, San Basso, San Geminiano, Sant’Angelo, San Maurizio, San Vidal, San Samuele, Sant’Agnese, San Trovaso, San Barnaba, San Basilio, Angelo Raffaele, San Nicolò dei Mendicoli, San Paternian, San Marcuola, San Lio, San Salvador, Santa Croce di Luprio, San Tomà, San Cipriano di Murano and San Servolo. San Salvatore di Murano’s disc, new here when c. 1120 was built, has been drawn from c. 1100 since corrections B (`carriedToC1100`). The two Murano discs and San Servolo’s fill no open water, so they add little or no ground.
+- **The 20 new discs**: San Provolo, San Basso, San Geminiano, Sant’Angelo, San Maurizio, San Vidal, Sant’Agnese, San Trovaso, San Barnaba, San Basilio, Angelo Raffaele, San Nicolò dei Mendicoli, San Paternian, San Marcuola, San Lio, San Salvador, Santa Croce di Luprio, San Tomà, San Cipriano di Murano and San Servolo. The c. 1100 set already includes San Samuele and San Salvatore di Murano (`carriedToC1100`). The two Murano discs and San Servolo’s fill no open water, so they add little or no ground.
 - **The zones without houses** stay as at c. 1100. The Mendicoli, Raffaele and San Basilio discs lie outside the west-Dorsoduro zone (their centres are 386 m or more from its centre; its radius is 300 m). San Tomà’s disc reaches only the Frari–San Tomà ponds zone, which holds for c. 1000 only.
 - **The market block**, the San Silvestro vineyard and the forum locator as at c. 1100. The mint is a locator beside the forum.
 - **The Gradenigo canal front** of July 1051 on the Grand Canal at the north end of the market block, as `early-1050.json` defines it (`houses.parameters.c1050.marketCanalFront`, copied as `marketCanalFront` for c. 1120). Where it overlaps the c. 1100 stall rows, the builder drops the overlapped stalls and reports the count.
@@ -170,7 +170,7 @@ There is no plan. The rules extend c. 1100. Position is C where a church anchors
 - **Luprio salt pans removed.** The c. 1000 and c. 1100 terrain draws one complex, `luprio-margin`, on the flats west of the Luprio–Dorsoduro marsh (`archipelago_c1000.py`). Hocquet has the salt pans gone from Luprio “poco dopo il 1107” ([Hocquet](https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/)). At c. 1120 its ground returns to the flats or marsh drawn there at c. 840. Date C, footprint D.
 - **A salt pan in east Castello** (`castello-salt-pans-1106`). Hocquet has a salt pan built in 1106 between the rio dell’Arsenal and the rio di Castello, worked until November 1181 at the latest. One complex of the atlas’s usual 10–15 ha, closed water, outside the San Pietro di Castello disc. The rio di Castello is taken as the canal of San Pietro (identification C). Position C, footprint D.
 - **The salt pans of Castello before 1046** (`castello-salt-pans-1046`, the record of the c. 1050 packet). Hocquet also records salt pans in Castello before August 1046, a separate record from the complex of 1106. He dates no end for them, so they stay present at c. 1120, with their geometry held as at c. 1050. Presence C, footprint N.
-- **Church discs.** The 21 new discs fill the archipelago’s marsh with made ground at +0.45 m and fill no open water, as at c. 1100.
+- **Church discs.** The 20 new discs fill the archipelago’s marsh with made ground at +0.45 m and fill no open water, as at c. 1100.
 - **Unchanged.** The Brenta has no mouth at Fusina before 1143; the battle of 1110 on the Brenta near Sant’Ilario moves no mouth. The Lido shore, Torcello and Murano’s salt pans as at c. 1100. The 1117 earthquake leaves no dated trace in Venice except the fire. Old Metamauco is unlocated, so its loss changes no terrain.
 
 ## The fires

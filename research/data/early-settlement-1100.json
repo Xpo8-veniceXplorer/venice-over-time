@@ -43,6 +43,16 @@
       "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto 6 (1873), doc. II, pp. 317–319",
       "url": "https://archive.org/details/ArchivioVeneto6",
       "access": "Read by the c. 1050 research."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "access": "Latin texts of the Torcello privileges, pp. 441–444. For the date of the second text see Kehr, VII/2, p. 90 no. 9."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
     }
   },
   "sharedParameters": {
@@ -114,15 +124,15 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1100.json",
       "archipelagoHouseholds": {
-        "value": 1916,
+        "value": 1926,
         "range": [
-          1050,
-          2812
+          1055,
+          2826
         ],
         "grade": "D",
         "reason": {
-          "en": "This is the sum of the working household counts and ranges for the Rialto settlements, including five groups inferred from the fire of 1106. No population total survives for c. 1100.",
-          "it": "I valori e gli intervalli di lavoro dei nuclei familiari degli abitati di Rialto comprendono cinque gruppi dedotti dalla notizia dell’incendio del 1106. Non si conosce la popolazione del 1100 circa."
+          "en": "This is the sum of the working household counts and ranges for the Rialto settlements, including six groups inferred from the fire of 1106. No population total survives for c. 1100.",
+          "it": "I valori e gli intervalli di lavoro dei nuclei familiari degli abitati di Rialto comprendono sei gruppi dedotti dalla notizia dell’incendio del 1106. Non si conosce la popolazione del 1100 circa."
         },
         "sourceIds": [
           "early-1000-1100",
@@ -1889,15 +1899,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 7,
+            "value": 10,
             "range": [
-              4,
-              10
+              6,
+              14
             ],
             "grade": "D",
             "basis": {
-              "en": "At 14 households per hectare on 0.50 ha of available ground within 80 m of the church site, the model places 7 households here. The working range of 8–20 per hectare gives 4–10. No count survives.",
-              "it": "Su 0,50 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 7 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 4–10. Non si conservano conteggi."
+              "en": "At 14 households per hectare on 0.70 ha of available ground within 80 m of the church site, the model places 10 households here. The working range of 8–20 per hectare gives 6–14. No count survives.",
+              "it": "Su 0,70 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 10 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 6–14. Non si conservano conteggi."
             },
             "sourceIds": [
               "early-1000-1100",
@@ -1905,9 +1915,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.5,
+            "value": 0.7,
             "range": [
-              0.35,
+              0.49,
               2.01
             ],
             "grade": "D"
@@ -2239,13 +2249,13 @@
           "households": {
             "value": 4,
             "range": [
-              3,
+              2,
               6
             ],
             "grade": "D",
             "basis": {
-              "en": "At 14 households per hectare on 0.32 ha of available ground within 80 m of the church site, the model places 4 households here. The working range of 8–20 per hectare gives 3–6. No count survives.",
-              "it": "Su 0,32 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 4 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 3–6. Non si conservano conteggi."
+              "en": "At 14 households per hectare on 0.31 ha of available ground within 80 m of the church site, the model places 4 households here. The working range of 8–20 per hectare gives 2–6. No count survives.",
+              "it": "Su 0,31 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 4 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 2–6. Non si conservano conteggi."
             },
             "sourceIds": [
               "early-1000-1100",
@@ -2253,7 +2263,7 @@
             ]
           },
           "extentHa": {
-            "value": 0.32,
+            "value": 0.31,
             "range": [
               0.22,
               2.01
@@ -2554,6 +2564,95 @@
             45.438595
           ],
           "sourceId": "early-1050"
+        }
+      ]
+    },
+    {
+      "id": "san-samuele",
+      "name": {
+        "en": "San Samuele",
+        "it": "San Samuele"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "Alexander II names the chapel of San Samuele at Rialto in 1064. In April 1106 a fire burned the church and neighbouring houses. We infer a small settlement here around 1100. The number and positions of the houses are conjectural.",
+            "it": "Alessandro II nomina la cappella di San Samuele a Rialto nel 1064. Nell’aprile 1106 un incendio distrusse la chiesa e le case vicine. Ne deduciamo la presenza di un piccolo abitato intorno al 1100. Numero e posizione delle case sono ipotetici."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 7,
+            "range": [
+              4,
+              10
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "At 14 households per hectare on 0.50 ha of available ground within 80 m of the church site, the model places 7 households here. The working range of 8–20 per hectare gives 4–10. No count survives.",
+              "it": "Su 0,50 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 7 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 4–10. Non si conservano conteggi."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "lagoon-c1100"
+            ]
+          },
+          "extentHa": {
+            "value": 0.5,
+            "range": [
+              0.35,
+              2.01
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          },
+          "dateGrade": "C"
+        }
+      },
+      "coordinate": [
+        12.32829,
+        45.43362
+      ],
+      "coordinateMethod": "The parish core san-samuele of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges",
+        "besta-torcello",
+        "kehr-torcello"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Samuele parish core",
+            "it": "il nucleo parrocchiale di San Samuele"
+          },
+          "coordinate": [
+            12.32829,
+            45.43362
+          ],
+          "sourceId": "medieval-edges"
         }
       ]
     }

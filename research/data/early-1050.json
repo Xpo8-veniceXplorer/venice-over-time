@@ -223,6 +223,16 @@
       "title": "Archaeology of the Rialto archipelago, 5th century to c. 1100",
       "url": "research/notes/early/pre1000/rialto-archaeology.md",
       "access": "Repository note. Dated patches at c. 700, the Olivolo building, San Geminiano and the work huts at the reclamation patches."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "access": "Latin texts of the Torcello privileges, pp. 441–444. For the date of the second text see Kehr, VII/2, p. 90 no. 9."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
     }
   },
   "anchors": [
@@ -1926,13 +1936,14 @@
       "id": "san-samuele",
       "name": "San Samuele",
       "c1050": "probable",
-      "evidence": "Excavated floors and structures of the 9th–11th centuries (Fozzati, through the church note). The c. 1000 build draws it as probable.",
+      "evidence": "Excavated floors and structures of the 9th–11th centuries (Fozzati, through the church note). The c. 1000 build draws it as probable. Alexander II names the chapel in 1064, after this edition’s July 1051 cutoff.",
       "sourceIds": [
         "churches-and-elite",
-        "medieval-edges"
+        "medieval-edges",
+        "besta-torcello",
+        "kehr-torcello"
       ],
-      "disc": false,
-      "discReason": "No c. 1100 disc in early-1000-1100.json; it keeps its c. 1000 made ground."
+      "disc": true
     },
     {
       "id": "san-pantalon",
@@ -2052,8 +2063,8 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 60 m round each church whose c. 1050 status is yes, yes-c or probable and that also has a c. 1100 disc in early-1000-1100.json: 19 churches. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it. As at c. 1100, a disc fills only the archipelago's marsh, so the discs at San Giorgio and Murano add nothing.",
-            "it": "Disco di 60 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1050 circa che abbia anche un disco del 1100 circa in early-1000-1100.json: 19 chiese. Sessanta metri è il raggio fissato dal pacchetto del 1000 circa; il disco di 80 m del 1100 circa, con lo stesso centro, lo contiene. Come al 1100 circa, un disco colma solo le barene dell’arcipelago, perciò i dischi di San Giorgio e di Murano non aggiungono nulla."
+            "en": "Disc of 60 m round each church whose c. 1050 status is yes, yes-c or probable and that also has a c. 1100 disc in early-1000-1100.json: 20 churches. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it. As at c. 1100, a disc fills only the archipelago's marsh, so the discs at San Giorgio and Murano add nothing.",
+            "it": "Disco di 60 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1050 circa che abbia anche un disco del 1100 circa in early-1000-1100.json: 20 chiese. Sessanta metri è il raggio fissato dal pacchetto del 1000 circa; il disco di 80 m del 1100 circa, con lo stesso centro, lo contiene. Come al 1100 circa, un disco colma solo le barene dell’arcipelago, perciò i dischi di San Giorgio e di Murano non aggiungono nulla."
           },
           "eligibleStatuses": [
             "yes",
@@ -2081,12 +2092,12 @@
             "san-stin",
             "san-giovanni-elemosinario",
             "san-silvestro",
-            "santa-maria-formosa"
+            "santa-maria-formosa",
+            "san-samuele"
           ],
           "noDisc": {
             "san-servolo": "No c. 1100 disc; an island church.",
             "san-paternian": "No c. 1100 disc; stays a locator on marsh.",
-            "san-samuele": "No c. 1100 disc; keeps its c. 1000 made ground.",
             "murano-santo-stefano": "Held; no locator."
           },
           "fill": {

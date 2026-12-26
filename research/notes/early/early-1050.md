@@ -144,7 +144,7 @@ The table gives a c. 1050 status for every church in [early-1000-1100.json](../.
 | San Giovanni Elemosinario | Yes | July 1051: “unum locum in ecclesia sancti iohannis” and the “rivo sancti iohannis confessoris” (Baracchi, pp. 317–319) |
 | Santa Maria di Murano | Yes | February 999, Cessi II, no. 87, read on SAAME |
 | Santa Maria Formosa | Probable | John the Deacon’s contested church of c. 864–867; the church’s archive edition begins in 1060 (not read); a calle given to it in 1088 |
-| San Samuele | Probable | Excavated floors and structures of the 9th–11th centuries (Fozzati, through the church note) |
+| San Samuele | Probable | Excavated floors and structures of the 9th–11th centuries (Fozzati, through the church note). The [privilege naming the chapel](../registers/answers-2026-12-14-early-lagoon.md#northern-lagoon-reg-1064-privilege) dates to 1064, after the July 1051 cutoff. |
 | Santo Stefano di Murano | Probable, held | Promise of 1063 (Castagnetti, n. 215); Corner’s “circa il principio del XI secolo” has no source ([Corner, Murano](https://archive.org/details/notiziestoriched00corn)). Not drawn: no locator was read, and c. 1100 does not draw it either |
 | San Salvatore di Murano | Unknown | Built by Domenico Mauro before 1068 |
 | San Benetto | Unknown | 1069 |
@@ -164,7 +164,7 @@ The table gives a c. 1050 status for every church in [early-1000-1100.json](../.
 There is no plan. The rules extend c. 1000; position is C where a church or deed anchors it, footprint D.
 
 - **The c. 1000 ground**, all of it, with Pietro Tribuno’s *civitas* in the reading of Lorenzoni and Dorigo.
-- **A disc of 60 m round 19 churches**: each church yes, yes (C) or probable at c. 1050 that also has a c. 1100 disc in `early-1000-1100.json`. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it, so no ground drawn at c. 1050 is missing at c. 1100. San Servolo, San Paternian and San Samuele have no c. 1100 disc and keep their c. 1000 ground. As at c. 1100, a disc fills only the archipelago’s marsh, so the discs at San Giorgio and Murano add nothing.
+- **A disc of 60 m round 20 churches**: each church yes, yes (C) or probable at c. 1050 that also has a c. 1100 disc in `early-1000-1100.json`. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it, so no ground drawn at c. 1050 is missing at c. 1100. San Samuele now qualifies on its probable status here and its attestation by 1064. San Servolo and San Paternian have no c. 1100 disc and keep their c. 1000 ground. As at c. 1100, a disc fills only the archipelago’s marsh, so the discs at San Giorgio and Murano add nothing.
 - **San Stin.** The Badoer division shows a house with its court, vineyards, a ditch with boundary markers, a calle 5 feet wide, a public rio and the lake of a water mill (“lacum nostri aquimoli”). The zone without houses that c. 1000 drew over the Frari–San Tomà ponds lapses, as at c. 1100. The lakes stay water.
 - **The Rialto market ground of 1051**, the block of c. 1100, holds no conjectural house.
 - **Still open.** The San Silvestro vineyard keeps the houses of c. 1000: the vineyard is first recorded in 1070, and c. 1100 clears it. North Cannaregio, the Biria, west Dorsoduro, the San Gregorio marsh, the Luprio–Dorsoduro marsh, the San Pietro marsh, east Castello and the Giudecca keep their c. 1000 zones without houses. Castagnetti: the marsh between Luprio and Dorsoduro was “ancora esistente nel secolo XI”.
@@ -208,7 +208,7 @@ The archipelago then draws about 1,796 households, against 1,805 at c. 1000 and 
 ## Terrain changes
 
 - **Water.** The fit of [sea level by date](early-lagoon.md#sea-level-by-date) at the year 1050: about −0.68 m working, −0.93 m low and −0.44 m high, 2 cm above c. 1000. The builder’s run of `scripts/early-sea-levels.mjs` governs the values.
-- **Church discs.** Made ground at +0.45 m where the 19 discs of 60 m meet the archipelago’s marsh, outside the firm ground, the lakes, the canal and the zones without houses at c. 1050. Positions C, outlines D.
+- **Church discs.** Made ground at +0.45 m where the 20 discs of 60 m meet the archipelago’s marsh, outside the firm ground, the lakes, the canal and the zones without houses at c. 1050. Positions C, outlines D.
 - **San Stin.** The c. 1000 zone without houses over the Frari–San Tomà ponds lapses; the Badoer lake and the other ponds stay water.
 - **Salt pans.** The complex the c. 1000 terrain draws on the Luprio margin stays; Hocquet has the Luprio pans give way only shortly after 1107. Salt pans already stood at Castello before August 1046 ([Hocquet](https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/)). They are present at c. 1050 (date C) but held: Hocquet places them no more closely than Castello, so no polygon is drawn. c. 1100 draws none there either, so once they are located both editions should take them together.
 - **Not yet.** No San Nicolò shore on the Lido (1053–1063). No salt-pan complex between the rio dell’Arsenal and the rio di Castello (1106). The Brenta reaches the lagoon only after 1143.

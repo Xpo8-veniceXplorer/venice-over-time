@@ -1,6 +1,6 @@
 # Settlement at Rivoalto and in the lagoon, c. 1050
 
-This note supplies the terrain, the conjectural settlement, the churches and the detailed sites of the c. 1050 edition, “The merchants of Rialto”. It builds on [settlement, c. 1000](settlement-1000.md), whose rules, houses, placement and water-and-yards block it keeps, and takes every parameter from the [c. 1050 packet](early-1050.md) ([data](../../data/early-1050.json)): the window, the 19 church discs, the households, the house shares, the Badoer house of 1038, the Gradenigo canal front of 1051, the landmarks and what must not appear. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). No picture or survey survives from c. 1050.
+This note supplies the terrain, the conjectural settlement, the churches and the detailed sites of the c. 1050 edition, “The merchants of Rialto”. It builds on [settlement, c. 1000](settlement-1000.md), whose rules, houses, placement and water-and-yards block it keeps, and takes every parameter from the [c. 1050 packet](early-1050.md) ([data](../../data/early-1050.json)): the window, the 20 church discs, the households, the house shares, the Badoer house of 1038, the Gradenigo canal front of 1051, the landmarks and what must not appear. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). No picture or survey survives from c. 1050.
 
 The owner’s rule holds as before: conjectural massing may show a documented settlement with footprint, height and roof at grade D, in a style that can be switched off, its position C or better where a record locates the nucleus. After 900 no attribute of a detailed site may be D.
 
@@ -21,14 +21,14 @@ c. 1050 extends the generators of c. 1000 and keeps its inputs and outputs in fi
 
 - **Water.** The fit at the year 1050: low −0.93 m, working −0.68 m, high −0.44 m, 2 cm above c. 1000. At the low level the open lagoon reads as marsh, as at c. 1100.
 - **The c. 1000 ground.** Every landform of c. 1000 stays at its height above the water, with the small square at San Marco, the Luprio salt pans and the San Giorgio mill lake.
-- **Church discs.** A disc of 60 m round each of the packet’s 19 churches, on the centre of its c. 1100 disc, fills the archipelago’s marsh with made ground at +0.45 m, clear of the firm ground, the lakes, the canal, the San Gregorio marsh and the eight zones without houses that hold at c. 1050. They add 1.2 ha; the made ground grows from about 31.6 ha to 32.8 ha, all of it inside the made ground of c. 1100.
+- **Church discs.** A disc of 60 m round each of the packet’s 20 churches, on the centre of its c. 1100 disc, fills the archipelago’s marsh with made ground at +0.45 m, clear of the firm ground, the lakes, the canal, the San Gregorio marsh and the eight zones without houses that hold at c. 1050. The circles add 1.50 ha before the terrain partition. After overlaps with other features are removed, made ground grows from 28.79 ha to 30.23 ha, all of it inside the made ground of c. 1100. The 60 m around San Samuele follow its probable presence here. The first written evidence dates to 1064.
 - **The small square** round the campanile base takes c. 1050 grades of its own: footprint, height and appearance C, from Lorenzoni’s square closing just west of the campanile, di Lenardo et al.’s Rio Batario, the level of the ducal ground the church and the tower’s base of 912 stand on, and no paving before Ziani (src/early-landscape.js, `terrain1050Grades`).
 - **Held.** Hocquet’s salt pans at Castello before August 1046 stand at c. 1050 (date C) without a polygon, since he places them no closer than Castello.
 - **Not yet.** No San Nicolò shore (1053–1063), no salt pans of 1106 in Castello, no Brenta mouth (1143).
 
 ## Households
 
-No count exists for c. 1050. The c. 1000 densities stand, and only the two changes dated records locate are made: Rialto Nova loses the market ground of 1051 and keeps its c. 1000 density (65 households on 2.9 ha), and San Stin is new (6 households, 4–8). The Rialto archipelago draws 1,796 households (984–2,648), against 1,805 at c. 1000 and 1,916 at c. 1100; the lagoon 2,073 of 2,086 in all, against 2,082 at c. 1000, with Ammiana again holding 12 of its 25.
+No count exists for c. 1050. The c. 1000 densities stand, and only the two changes dated records locate are made: Rialto Nova loses the market ground of 1051 and keeps its c. 1000 density (65 households on 2.9 ha), and San Stin is new (6 households, 4–8). The Rialto archipelago draws 1,796 households (984–2,648), against 1,805 at c. 1000 and 1,926 at c. 1100; the lagoon 2,073 of 2,086 in all, against 2,082 at c. 1000, with Ammiana again holding 12 of its 25.
 
 | Nucleus | c. 1000 | c. 1050 | Rule |
 | --- | ---: | ---: | --- |
@@ -42,7 +42,7 @@ No count exists for c. 1050. The c. 1000 densities stand, and only the two chang
 - **Type, upper floors and roofs** as at c. 1000: houses of 4.5–5.5 × 8–10 m with eaves of 2.0–2.8 m; 7.5% of the households in a two-level house of 5 × 9 m; reed thatch at 50° and shingle at 40°, no curved clay tile.
 - **Masonry.** 3% of the households (2–5%), as the packet sets it, have a two-level *domus maior* of 8 × 15 m with eaves at 5.5 m, among the two-level houses, walled in reused Roman brick only: the atlas’s altinella brick starts in 1100. Masonry first appears in deeds in 1038 and 1048.
 - **The Badoer house of 1038.** San Stin’s six households would round to no two-level or masonry house, so the hamlet sets its own counts (elite 1, masonry 1): one household has a masonry *domus maior* with an upper floor (position C, form D). The deed’s walls, arch, portico, vault, heated rooms, boathouse and court with a well go in the record (`fixedBuildings`), not the model. That house, `c1050-san-stin-elite-001`, carries the record (`fixed: badoer-house-1038`), so its card and the review view give appearance C, from the deed’s masonry wall, arch, vault, heated rooms and boathouse, and date B, from the deed of 24 April 1038; its footprint, height and roof stay D, and the hamlet’s other houses keep the nucleus’s grades.
-- **Drawn.** 2,073 houses, 157 (7.6%) with an upper floor and 62 (3.0%) masonry; 4,023 buildings in all, against 4,043 at c. 1000, and 1,108 landings. Every house and shed stands wholly on firm ground at the working level.
+- **Drawn.** 2,073 houses, 157 (7.6%) with an upper floor and 62 (3.0%) masonry; 4,024 buildings in all, against 4,040 at c. 1000, and 1,108 landings. Every house and shed stands wholly on firm ground at the working level.
 
 ## The Rialto bank in July 1051
 

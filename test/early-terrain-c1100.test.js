@@ -96,7 +96,10 @@ test('c. 1100 has the water of the same fit at the year 1100, its working level 
 test('the packet’s c. 1100 discs: 80 m round each church marked yes, yes-c or probable, on its parish core or locator', () => {
   assert.deepEqual([rule.radiusM, rule.eligibleStatuses], [80, ['yes', 'yes-c', 'probable']])
   // Corrections B adds San Salvatore di Murano, built before April 1068, whose disc fills no open water.
-  assert.equal(churches.length, 27)
+  assert.equal(churches.length, 28)
+  const chapel = churches.find(row => row.id === 'san-samuele')
+  assert.deepEqual([chapel.c1000, chapel.c1100], ['unknown', 'yes'])
+  assert.match(chapel.evidence, /30 June 1064/)
   const discs = new Map(archipelago.method.discs.map(([id, centre, radius]) => [id, { centre, radius }]))
   assert.deepEqual([...discs.keys()], churches.map(({ id }) => id))
   for (const church of churches) {
@@ -115,7 +118,7 @@ test('the packet’s c. 1100 discs: 80 m round each church marked yes, yes-c or 
 test('c. 1100 keeps the c. 1000 ground and fills the archipelago’s marsh within each disc, outside the zones without houses', () => {
   const [made1000, made1100] = ['c1000', 'c1100'].map(era => cell(era, 'rivoalto-made-ground'))
   const [a1000, a1100] = [made1000, made1100].map(({ geometry }) => hectares(geometry))
-  assert.ok(a1100 - a1000 >= 11 && a1100 - a1000 <= 12, `${a1000.toFixed(2)} → ${a1100.toFixed(2)} ha`)
+  assert.ok(a1100 - a1000 >= 12 && a1100 - a1000 <= 12.2, `${a1000.toFixed(2)} → ${a1100.toFixed(2)} ha`)
   assert.equal(Math.round((made1100.properties.surfaceM - earlySeaLevels.c1100.working) * 100), Math.round((made1000.properties.surfaceM - earlySeaLevels.c1000.working) * 100))
   assert.equal(made1100.properties.classification, 'land')
   // The fill the discs add; the ground of the early churches and of San Marco keeps its own cells over part of it.
@@ -147,6 +150,17 @@ test('c. 1100 keeps the c. 1000 ground and fills the archipelago’s marsh withi
   assert.ok(made1100.properties.note.en.includes(`about ${Math.round(a1100)} ha`), made1100.properties.note.en)
   assert.ok(made1100.properties.note.it.includes(`circa ${Math.round(a1100)} ha`), made1100.properties.note.it)
   assert.match(made1100.properties.note.en, /80 m/)
+})
+
+test('the bilingual reclamation and marsh notes report the areas visible after terrain partitioning', () => {
+  for (const era of ['c1000', 'c1050', 'c1100', 'c1120', 'c1160']) {
+    for (const zone of ['rivoalto-made-ground', 'rivoalto-marsh-islands']) {
+      const { geometry, properties: { note } } = cell(era, zone)
+      const area = Math.round(hectares(geometry))
+      assert.ok(note.en.includes(`about ${area} ha`), `${era} ${zone} en: ${area}`)
+      assert.ok(note.it.includes(`circa ${area} ha`), `${era} ${zone} it: ${area}`)
+    }
+  }
 })
 
 // The measuring points of island-geography.md (section 5) on the canal's centre line.
