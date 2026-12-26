@@ -98,6 +98,19 @@ test('a card entry’s long account takes its place in the list, under its title
   assert.deepEqual(withHistory(card), card)
 })
 
+test('the 840 pact supplies one dated Murano account with both names and the archaeological reading', () => {
+  const murano = allPlaces.find(place => place.id === 'early-murano')
+  const timeline = withHistory(murano.observations, histories[murano.id])
+  const accounts = timeline.filter(item => item.year === 840)
+  assert.equal(accounts.length, 1)
+  const [pact] = accounts
+  assert.equal(pact.url, 'https://fontesistrie.eu/840_PL')
+  assert.equal(pact.grade, 'A')
+  assert.ok(pact.citations.some(source => source.url.includes('Fozzati-Bortoletto')))
+  assert.ok(pact.citations.some(source => source.url.includes('insediamenti-e-populi')))
+  for (const locale of ['en', 'it']) assert.match(pact.text[locale], /Amorianis.*24.*Amorianenses.*Conterie/)
+})
+
 test('the card list heads its entries by century', () => {
   const cases = [[50, '1st century', 'I secolo'], [1100, '11th century', 'XI secolo'], [1180, '12th century', 'XII secolo'],
     [1213, '13th century', 'XIII secolo'], [1449, '15th century', 'XV secolo'], [2016, '21st century', 'XXI secolo'],
