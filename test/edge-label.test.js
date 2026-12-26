@@ -6,7 +6,8 @@ import { edgeLabelDirection, isEarlyEdgePlace } from '../src/edge-label.js'
 test('only dated off-scene edge records qualify for directional labels', () => {
   for (const locale of ['en', 'it']) {
     const edgeIds = era => placesForEra(era, locale).filter(isEarlyEdgePlace).map(place => place.id)
-    assert.deepEqual(edgeIds('421'), ['early-equilo'])
+    assert.deepEqual(edgeIds('421'), ['early-cittanova', 'early-equilo'])
+    assert.deepEqual(edgeIds('c540'), ['early-cittanova', 'early-equilo'])
     assert.deepEqual(edgeIds('c700'), ['early-cittanova', 'early-equilo'])
     assert.deepEqual(edgeIds('c840'), ['early-cittanova', 'early-equilo', 'early-sant-ilario'])
     assert.deepEqual(edgeIds('1500'), [])
