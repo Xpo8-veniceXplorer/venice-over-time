@@ -240,8 +240,8 @@ const bathymetryNotes = {
   },
   // Between the channels the open basin is shallow tidal flat.
   lagoon: {
-    en: 'The open basin between the channels is drawn as shallow tidal flat. The lagoon has deepened since 1927, most of all south of Venice, so the 2002 depths of the basin are not used. Outline, depth and date are schematic (D).',
-    it: 'Il bacino aperto tra i canali è rappresentato come velma poco profonda. La laguna si è approfondita dal 1927, soprattutto a sud di Venezia, perciò le profondità del bacino nel 2002 non sono usate. Perimetro, profondità e data sono schematici (D).',
+    en: 'At the working level the model places the flats between the channels 0.25 m below the water surface. At other levels the same ground can change class. The lagoon has deepened since 1927, most of all south of Venice, so the 2002 depths of the basin are not used. Outline, depth and date are schematic (D).',
+    it: 'Nello scenario di riferimento il modello colloca le velme tra i canali 0,25 m sotto il pelo dell’acqua. Con gli altri livelli lo stesso terreno può cambiare classe. La laguna si è approfondita dal 1927, soprattutto a sud di Venezia, perciò le profondità del bacino nel 2002 non sono usate. Perimetro, profondità e data sono schematici (D).',
   },
 }
 // The Rivoalto islands before 900, drawn on the pattern of Ammerman's island map (research/data/early-lagoon/archipelago.py).

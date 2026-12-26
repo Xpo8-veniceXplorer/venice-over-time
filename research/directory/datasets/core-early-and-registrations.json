@@ -139,14 +139,19 @@
       "it": "Punti indice del livello del mare"
     },
     "summary": {
-      "en": "53 measured relative sea-level index points for the lagoon, mostly from the Vacchi et al. (2016) workbook, each with its source, site, material, calibrated age, altitude, indicative meaning and datum. 24 are fitted for the early editions; the others are kept for comparison, as limiting points, as duplicates or because they fall outside the 3,000-year window. It also records the datum ties to ZMPS.",
-      "it": "53 punti indice del livello relativo del mare misurati in laguna, per lo più dal foglio di calcolo di Vacchi e altri (2016), ciascuno con fonte, sito, materiale, età calibrata, quota, significato indicativo e riferimento altimetrico. 24 sono usati nell’adattamento per le prime edizioni; gli altri sono tenuti per confronto, come punti limite, come duplicati o perché fuori dalla finestra di 3.000 anni. Registra anche i collegamenti dei riferimenti allo zero ZMPS."
+      "en": "53 records of relative sea level, survey heights and comparisons. The eleven early editions use 24 dated index points from Vacchi et al. (2016). The ledger keeps the published vertical errors alongside totals reconstructed for the 22 fitted samples with numeric indicative limits. It also records the candidate datum ties to ZMPS.",
+      "it": "53 schede su livello relativo del mare, quote di rilievo e confronti. Le undici edizioni antiche usano 24 punti indice datati di Vacchi e colleghi (2016). Il registro conserva gli errori verticali pubblicati e i totali ricostruiti per i 22 campioni della stima con limiti indicativi numerici. Riporta anche i possibili raccordi con lo zero ZMPS."
     },
     "editions": [
       "421",
       "c540",
       "c700",
       "c840",
+      "c1000",
+      "c1050",
+      "c1100",
+      "c1120",
+      "c1160",
       "c1200",
       "c1346"
     ],
@@ -161,14 +166,19 @@
       "it": "Livelli dell’acqua delle prime edizioni"
     },
     "summary": {
-      "en": "The low, working and high water levels for each early edition, c. 1000 included, in metres relative to the 1897 Punta della Salute datum (ZMPS), from a weighted linear fit of 24 index points (about 0.43 mm a year), with each edition’s uncertainty and the sensitivity cases. The landform builder reads them.",
-      "it": "I livelli d’acqua basso, di lavoro e alto per ogni prima edizione, compreso il 1000 circa, in metri rispetto allo zero di Punta della Salute del 1897 (ZMPS), da un adattamento lineare ponderato su 24 punti indice (circa 0,43 mm all’anno), con l’incertezza di ogni edizione e i casi di sensibilità. Il generatore delle forme del paesaggio li legge."
+      "en": "Low, working and high mean sea levels for all eleven early editions in metres ZMPS. The weighted fit uses 24 index points. Its sensitivity checks vary the datum, time window, source selection and vertical errors. The landform builder reads these levels.",
+      "it": "Livelli medi del mare basso, di riferimento e alto per tutte le undici edizioni antiche in metri ZMPS. La stima ponderata usa 24 punti indice. Le verifiche di sensibilità variano riferimento altimetrico, intervallo di tempo, fonti ed errori verticali. Il generatore del terreno usa questi livelli."
     },
     "editions": [
       "421",
       "c540",
       "c700",
       "c840",
+      "c1000",
+      "c1050",
+      "c1100",
+      "c1120",
+      "c1160",
       "c1200",
       "c1346"
     ],
