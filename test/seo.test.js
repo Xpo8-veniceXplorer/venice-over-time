@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { placeDocuments } from '../scripts/place-pages.mjs'
 import { documentPage } from '../scripts/release/pages.mjs'
-import { researchAssets } from '../scripts/research-page.mjs'
+import { partLimit, researchAssets } from '../scripts/research-page.mjs'
 import { rowsFor } from '../scripts/rights-check.mjs'
 import { sitemapFile } from '../scripts/sitemap.mjs'
 import { canonicalQuery, excerpt } from '../src/research/model.js'
@@ -84,7 +84,7 @@ test('a description is cut between words', () => {
 test('each part of the research index is small enough for Googlebot, and together they are the index', () => {
   const assets = researchAssets()
   const parts = [...assets].filter(([path]) => path.startsWith('research/directory/')).map(([, text]) => text)
-  for (const text of parts) assert.ok(Buffer.byteLength(text) < 1_900_000, String(Buffer.byteLength(text)))
+  for (const text of parts) assert.ok(Buffer.byteLength(text) <= partLimit, String(Buffer.byteLength(text)))
   /** @type {Record<string, any>} */
   const joined = {}
   for (const part of parts) for (const [key, value] of Object.entries(JSON.parse(part))) joined[key] = Array.isArray(value) ? [...joined[key] ?? [], ...value] : value

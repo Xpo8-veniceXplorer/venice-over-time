@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { placePages } from '../src/places/page.js'
 import { seoTags } from '../src/seo.js'
 import { escape } from '../src/markup.js'
+import { documentPage } from './release/pages.mjs'
 import { repoRoot } from './research-directory.mjs'
 import { buildIndex } from './research-page.mjs'
 
@@ -47,11 +48,13 @@ export function placePagesPlugin() {
     } },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        const path = req.url?.split('?')[0] ?? ''
-        const file = path.slice(1) + 'index.html'
-        if (!/^\/(it\/)?(places|dates)\/([a-z0-9-]+\/)?$/.test(path)) return next()
-        const html = placeDocuments().get(file)
+        const [path, query] = (req.url ?? '').split(/(?=\?)/)
+        const page = documentPage(path)
+        if (!page || !/\/(places|dates)\//.test(page)) return next()
+        const html = placeDocuments().get(page.slice(1) + 'index.html')
         if (!html) return next()
+        // The page's links start from its own address, so it needs its slash.
+        if (page !== path) return res.writeHead(307, { Location: page + (query ?? '') }).end()
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         res.end(await server.transformIndexHtml(path, html))
       })
