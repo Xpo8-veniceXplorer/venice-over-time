@@ -9,8 +9,8 @@ export const repoRoot = fileURLToPath(new URL('..', import.meta.url))
 
 export const editionIds = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346', '1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const sourceTypes = ['map', 'archive', 'book', 'article', 'view', 'photo', 'dataset', 'map-feature', 'image', 'encyclopedia', 'web']
-export const sourceRights = ['cleared', 'holder', 'own', 'unverified', 'restricted']
-export const licences = ['CC-BY-4.0', 'ODbL-1.0', 'CC-BY-3.0', 'CC-BY-NC-SA-3.0-IT', 'CC0-1.0', 'MIT', 'restricted']
+export const sourceRights = ['cleared', 'holder', 'own', 'permission', 'unverified', 'restricted']
+export const licences = ['CC-BY-4.0', 'ODbL-1.0', 'CC-BY-3.0', 'CC-BY-NC-SA-3.0-IT', 'CC0-1.0', 'MIT', 'permission', 'restricted']
 export const gapStatuses = ['archive', 'rights', 'source', 'contested']
 
 const binary = /\.(gz|png|jpe?g|pbf|woff2?)$/

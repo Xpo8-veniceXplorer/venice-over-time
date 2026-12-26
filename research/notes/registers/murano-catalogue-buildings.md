@@ -2,9 +2,9 @@
 
 Checked 11 December 2026 · Verifica dell’11 dicembre 2026.
 
-The regional catalogue and its ArCo records distinguish an earlier use of a site from the recorded building, its storeys and its roofing. The chronology of the first property includes an attribution based on the Austrian cadastre. This comparison is restricted until the archive’s clearance is filed.
+The regional catalogue and its ArCo records distinguish an earlier use of a site from the recorded building, its storeys and its roofing. The chronology of the first property includes an attribution based on the Austrian cadastre.
 
-Il catalogo regionale e i relativi dati ArCo distinguono le preesistenze dagli edifici schedati, dai loro piani e dalle coperture. La cronologia del primo immobile comprende un’attribuzione basata sul catasto austriaco. Il confronto resta riservato fino al deposito del nulla osta archivistico.
+Il catalogo regionale e i relativi dati ArCo distinguono le preesistenze dagli edifici schedati, dai loro piani e dalle coperture. La cronologia del primo immobile comprende un’attribuzione basata sul catasto austriaco.
 
 ## Calle Brussa 1–2a
 

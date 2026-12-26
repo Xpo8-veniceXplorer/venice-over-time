@@ -4,7 +4,9 @@ Checked 11 December 2026.
 
 ## Filing the Austrian clearance
 
-`city-west-dorsoduro-1846-austrian-geometry-clearance` · Open
+`city-west-dorsoduro-1846-austrian-geometry-clearance` · Closed on 26 December 2026
+
+The archive’s clearance covers these readings ([cadastre](../city/cadastre.md#austrian-city-sheets-18381846)). The check below records the position on 11 December 2026. / Il nulla osta dell’archivio copre queste letture. La verifica che segue riporta la situazione all’11 dicembre 2026.
 
 The atlas inventory identifies the two already shipped readings as the Santa Marta foreshore on sheet IV (ASVE_MA_003278) and the Calle del Zuccaro locator on IX (ASVE_MA_003283). Ten other study traces use VI, IX and X. The four IIIF manifests were retrieved and checked for a rights or licence field. The archive catalogue links and stable manifest identifiers are in the sheet register. None of the four manifests supplied a licence. [Rights inventory, item 5](../../../docs/rights.md) · [Austrian sheet register, Dorsoduro group 6, sheets 4, 6, 9 and 10](../city/austrian-cadastre-sheets.csv)
 

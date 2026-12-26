@@ -1,6 +1,6 @@
 # The Lido's dated input, 1500 to 1997
 
-This note explains how [the Lido's dated input](../../data/islands/lido.json) was built from the [Lido register](../registers/islands-lido.md) and its [event list](../../data/islands/lido-events.json), under the schema of [the island areas in the city bake](islands-bake.md). It follows the register's grades and holds. Nothing is read from the restricted Austrian sheets of group 10 (human-only action 30), and nothing is traced from Denaix's sheets, whose reuse is open (`islands-lido-denaix-reuse`): they are a presence check only.
+This note explains how [the Lido's dated input](../../data/islands/lido.json) was built from the [Lido register](../registers/islands-lido.md) and its [event list](../../data/islands/lido-events.json), under the schema of [the island areas in the city bake](islands-bake.md). It follows the register's grades and holds. Nothing is read from the Austrian sheets of group 10, and nothing is traced from Denaix's sheets, whose reuse is open (`islands-lido-denaix-reuse`): they are a presence check only.
 
 ## What each edition draws
 

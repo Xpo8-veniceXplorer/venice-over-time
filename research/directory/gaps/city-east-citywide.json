@@ -1,72 +1,5 @@
 [
   {
-    "id": "city-east-austrian-sheets-clearance",
-    "areaEditions": [
-      "cannaregio/1846",
-      "cannaregio/c1863",
-      "cannaregio/c1886",
-      "cannaregio/1913",
-      "castello/1846",
-      "castello/c1863",
-      "castello/c1886",
-      "castello/1913",
-      "dorsoduro/1846",
-      "dorsoduro/c1863",
-      "dorsoduro/c1886",
-      "dorsoduro/1913",
-      "giudecca/1846",
-      "giudecca/c1863",
-      "giudecca/c1886",
-      "giudecca/1913",
-      "san-marco/1846",
-      "san-marco/c1863",
-      "san-marco/c1886",
-      "san-marco/1913",
-      "san-polo/1846",
-      "san-polo/c1863",
-      "san-polo/c1886",
-      "san-polo/1913",
-      "santa-croce/1846",
-      "santa-croce/c1863",
-      "santa-croce/c1886",
-      "santa-croce/1913"
-    ],
-    "status": "rights",
-    "text": {
-      "en": "The owner reported receiving clearance for the city sheets on 10 December. Action 1 still needs the issued act, its date and reference, the required credit and the permitted uses. The archive’s general procedure does not specify which sheets or derivatives the grant covers.",
-      "it": "Il proprietario ha riferito il 10 dicembre di aver ricevuto il nulla osta per i fogli urbani. Restano da depositare nell’azione 1 l’atto rilasciato, la data e gli estremi, la dicitura di credito e gli usi ammessi. La procedura generale dell’archivio non precisa i fogli o i derivati compresi nel singolo atto."
-    },
-    "settle": {
-      "en": "The archive’s written clearance for each proposed use, with its credit line and any fee.",
-      "it": "Il nulla osta scritto dell’archivio per ciascun uso previsto, con la dicitura di credito e l’eventuale canone."
-    },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/city/cadastre.md",
-      "research/notes/city/period-city.md",
-      "research/notes/city/rialto-accademia-parcel-check.md",
-      "research/notes/districts/cannaregio.md",
-      "research/notes/districts/san-marco.md",
-      "research/notes/districts/santa-croce.md",
-      "research/notes/districts/ordinary-audit-findings.md",
-      "research/notes/registers/gaps-cartography-city-surveys.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "In human-only action 1, the owner reports having received permission for publishing city-sheet crops, control points and derived geometry with credit and without further reuse. The issued act, date, exact credit and permitted uses still need filing. Written confirmation for the island sheets remains open under action 30. The archive's published procedure says even fee-exempt open-access use is communicated by application and the archive sends a nulla osta.",
-        "it": "Nell’azione umana 1 il proprietario riferisce di avere ricevuto il nulla osta per la pubblicazione di ritagli, punti di controllo e geometrie derivate dai fogli urbani, con credito e senza ulteriore riuso. Restano da depositare l’atto, la data, il credito esatto e gli usi autorizzati. La conferma scritta per i fogli insulari resta aperta nell’azione 30. La procedura pubblicata dall’archivio prevede la domanda anche per l’accesso aperto esente da canone e l’invio del nulla osta da parte dell’archivio."
-      },
-      "next": {
-        "en": "File the issued reference, date, exact credit and any fee or restriction for each permitted city-sheet use under action 1. Confirm the agreement against the Dorsoduro IV and IX entries in rights item 5.",
-        "it": "Registrare nell’azione 1 gli estremi, la data, il credito esatto e gli eventuali canoni o vincoli per ogni uso dei fogli urbani. Confrontare l’atto con le voci Dorsoduro IV e IX al punto 5 dei diritti."
-      },
-      "sources": [
-        "https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/"
-      ]
-    }
-  },
-  {
     "id": "city-east-austrian-sheet-dates",
     "areaEditions": [
       "cannaregio/1846",
@@ -107,46 +40,6 @@
       },
       "sources": [
         "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
-      ]
-    }
-  },
-  {
-    "id": "city-east-servi-cut-rights",
-    "areaEditions": [
-      "cannaregio/1500",
-      "cannaregio/c1729",
-      "cannaregio/1846",
-      "cannaregio/c1863",
-      "cannaregio/c1886",
-      "cannaregio/1913"
-    ],
-    "status": "rights",
-    "text": {
-      "en": "The Servi outline uses the EPFL 1808 vector under CC BY 4.0. Cut positions come from Cannaregio VIII. Check the filed city act under action 1 for those cuts, then record the owner’s decision and permitted use in rights item 5.",
-      "it": "La sagoma dei Servi deriva dal vettore EPFL del 1808 con licenza CC BY 4.0. Le posizioni dei tagli provengono dal foglio VIII di Cannaregio. Verificare nell’atto da depositare per l’azione 1 se comprende quei tagli, poi registrare al punto 5 dei diritti la decisione del titolare e l’uso ammesso."
-    },
-    "settle": {
-      "en": "The owner’s decision and, if it is needed, the archive’s clearance for the cut positions.",
-      "it": "La decisione del titolare e, se necessario, il nulla osta dell’archivio per le posizioni di taglio."
-    },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/city/period-city-events.md",
-      "research/notes/city/period-city.md",
-      "research/notes/registers/gaps-cartography-city-surveys.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "The geometry references in event santa-maria-dei-servi-demolished distinguish the 1808 EPFL outline from the cut positions set on Cannaregio VIII. CC BY 4.0 on the EPFL input covers the 1808 vector. The owner’s account of action 1 includes derived geometry generally; rights item 5 still asks explicitly how the apparently hybrid output is covered.",
-        "it": "I riferimenti geometrici dell’evento santa-maria-dei-servi-demolished distinguono la sagoma EPFL del 1808 dalle posizioni di taglio stabilite sul foglio VIII di Cannaregio. La CC BY 4.0 dell’EPFL riguarda il vettore del 1808. L’annotazione del proprietario nell’azione 1 comprende genericamente le geometrie derivate; il punto 5 dei diritti chiede ancora espressamente come sia coperto questo risultato misto."
-      },
-      "next": {
-        "en": "File the issued act under action 1 and verify whether its terms cover the Servi cut positions. Record the decision, permitted uses and exact credit in rights item 5.",
-        "it": "Depositare l’atto nell’azione 1 e verificare se le sue condizioni comprendono le posizioni di taglio dei Servi. Registrare la decisione, gli usi ammessi e il credito esatto al punto 5 dei diritti."
-      },
-      "sources": [
-        "https://doi.org/10.5281/zenodo.16761169"
       ]
     }
   },
@@ -247,12 +140,12 @@
     "work": {
       "checked": "2026-12-11",
       "result": {
-        "en": "The registration audit distinguishes control points used for fitting from checks on modern mapped features. A small fitting residual cannot establish that a dated wall or bank occupies the same position. The sheet-specific measurements are held in the restricted record.",
-        "it": "La verifica distingue i punti usati per la georeferenziazione dai controlli su elementi della cartografia moderna. Un piccolo residuo di adattamento non prova che un muro o una riva storici occupino la stessa posizione. Le misure dei singoli fogli sono conservate nella scheda riservata."
+        "en": "The registration audit distinguishes control points used for fitting from checks on modern mapped features. A small fitting residual cannot establish that a dated wall or bank occupies the same position. The sheet-specific measurements are in research/data/survey-residuals.json.",
+        "it": "La verifica distingue i punti usati per la georeferenziazione dai controlli su elementi della cartografia moderna. Un piccolo residuo di adattamento non prova che un muro o una riva storici occupino la stessa posizione. Le misure dei singoli fogli sono in research/data/survey-residuals.json."
       },
       "next": {
-        "en": "After action 1 is filed, pick withheld features independently on both sides of each sheet margin and near the centre, including San Marco II and IV. Report coverage and P90 in the edition notes under the sheet IDs.",
-        "it": "Dopo l’archiviazione dell’azione 1, scegliere controlli indipendenti su entrambi i lati dei margini e vicino al centro, anche per San Marco II e IV. Riportare copertura e P90 nelle note di edizione sotto gli identificativi dei fogli."
+        "en": "Pick withheld features independently on both sides of each sheet margin and near the centre, including San Marco II and IV. Report coverage and P90 in the edition notes under the sheet IDs.",
+        "it": "Scegliere controlli indipendenti su entrambi i lati dei margini e vicino al centro, anche per San Marco II e IV. Riportare copertura e P90 nelle note di edizione sotto gli identificativi dei fogli."
       },
       "sources": [
         "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
@@ -274,12 +167,12 @@
       "priority": 4,
       "checked": "2026-12-11",
       "result": {
-        "en": "The EPFL release provides the 1808 register and geometries as separate files. No parcel-by-parcel concordance with the later cadastre was found in that release. The local comparison is recorded under the Austrian clearance restriction.",
-        "it": "La pubblicazione EPFL fornisce separatamente il registro e le geometrie del 1808. Non vi è stata individuata una concordanza particella per particella con il catasto successivo. Il confronto locale è conservato con le restrizioni previste per i fogli austriaci."
+        "en": "The EPFL release provides the 1808 register and geometries as separate files. No parcel-by-parcel concordance with the later cadastre was found in that release. The local comparison is in research/notes/city/cadastre.md.",
+        "it": "La pubblicazione EPFL fornisce separatamente il registro e le geometrie del 1808. Non vi è stata individuata una concordanza particella per particella con il catasto successivo. Il confronto locale è in research/notes/city/cadastre.md."
       },
       "next": {
-        "en": "Extend the Santa Croce III comparison outward from EPFL parcel 10912 after filing the clearance. Log independently checked local registration error and each changed division, courtyard or loss under the corresponding parcel and sheet. Repeat for all sheets in use.",
-        "it": "Estendere il confronto sul foglio Santa Croce III a partire dalla particella EPFL 10912 dopo aver depositato il nulla osta. Registrare l’errore locale verificato su punti indipendenti e ogni divisione, corte o demolizione mutata sotto la particella e il foglio corrispondenti. Ripetere per tutti i fogli in uso."
+        "en": "Extend the Santa Croce III comparison outward from EPFL parcel 10912. Log independently checked local registration error and each changed division, courtyard or loss under the corresponding parcel and sheet. Repeat for all sheets in use.",
+        "it": "Estendere il confronto sul foglio Santa Croce III a partire dalla particella EPFL 10912. Registrare l’errore locale verificato su punti indipendenti e ogni divisione, corte o demolizione mutata sotto la particella e il foglio corrispondenti. Ripetere per tutti i fogli in uso."
       },
       "request": "1-asve-austrian-cadastre-sheets",
       "sources": [

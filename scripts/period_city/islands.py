@@ -104,8 +104,8 @@ def link(url):
 
 
 def restricted_sources():
-    """The links the research directory marks restricted, such as the island sheets of the Austrian cadastre, whose
-    readings stay unpublished until the archive's clearance covers them (AGENTS.md)."""
+    """The links the research directory marks restricted, whose terms do not yet let the atlas publish what is read
+    on them (AGENTS.md)."""
     return {link(entry['url']) for path in sorted((ROOT / 'research/directory/sources').glob('*.json'))
             for entry in json.loads(path.read_text()) if entry.get('rights') == 'restricted' or entry.get('public') is False}
 

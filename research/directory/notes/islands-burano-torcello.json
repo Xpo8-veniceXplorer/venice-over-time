@@ -33,12 +33,12 @@
   {
     "path": "research/notes/registers/islands-burano-torcello-cadastre.md",
     "title": {
-      "en": "Burano–Torcello: readings from the Austrian cadastre sheets (restricted)",
-      "it": "Burano–Torcello: letture dai fogli del catasto austriaco (riservato)"
+      "en": "Burano–Torcello: readings from the Austrian cadastre sheets",
+      "it": "Burano–Torcello: letture dai fogli del catasto austriaco"
     },
     "summary": {
-      "en": "Readings from the key sheet, sheet 138 and the 1841 rectification of group 8 “Burano” of the ASVe Austrian maps series, kept apart from the public register until the archive's clearance covers the island groups (human-only action 30).",
-      "it": "Letture dal foglio d’unione, dal foglio 138 e dalla rettifica del 1841 del gruppo 8 «Burano» della serie delle mappe austriache dell’Archivio di Stato di Venezia, tenute separate dal registro pubblico finché l’autorizzazione dell’archivio non copre i gruppi delle isole (azione umana 30)."
+      "en": "Readings from the key sheet, sheet 138 and the 1841 rectification of group 8 “Burano” of the ASVe Austrian maps series.",
+      "it": "Letture dal foglio d’unione, dal foglio 138 e dalla rettifica del 1841 del gruppo 8 «Burano» della serie delle mappe austriache dell’Archivio di Stato di Venezia."
     },
     "editions": [
       "1846"
@@ -47,7 +47,6 @@
       "early-torcello",
       "early-san-francesco-del-deserto"
     ],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   }
 ]

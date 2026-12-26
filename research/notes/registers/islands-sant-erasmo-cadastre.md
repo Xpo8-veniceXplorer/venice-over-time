@@ -1,6 +1,6 @@
-# Sant'Erasmo area: what the Austrian sheets show (restricted)
+# Sant'Erasmo area: what the Austrian sheets show
 
-**Restricted.** Everything below was read on island sheets of the Austrian cadastre at the Archivio di Stato di Venezia. [Human-only action 30](../../../docs/human-actions.md#actions) is open, so none of it may enter the bake, a tracing, a published file or a public summary until it is filed. The directory marks this note `"public": false`. The public register is [islands-sant-erasmo.md](islands-sant-erasmo.md). [Clearance gap](../../directory/gaps/islands-cadastre-clearance.json)
+Everything below was read on island sheets of the Austrian cadastre at the Archivio di Stato di Venezia. They are [published with the archive’s permission](../../../LICENSE-RESEARCH.md). The public register is [islands-sant-erasmo.md](islands-sant-erasmo.md).
 
 The sheets were viewed on 11 December 2026 through the archive's IIIF images at reduced size. Nothing was downloaded into the repository, and no control points were taken.
 
@@ -43,7 +43,7 @@ The fifteen numbered sheets were not opened.
 
 A faint pencil rectangle in parcel 667 may be a later or erased outline. Fields 217, 208, 623, 649, 663, 664, 666 and 667 are open land.
 
-## What this means for the build, once action 30 is filed
+## What this means for the build
 
 - The six modern outlines that the bake drew on the west of the Certosa before PR #392 must not return in 1846. Trace the seven structures above after a fit, and keep only those a later dated source confirms in c. 1863 to 1913.
 - The Torre Massimiliana is not on the 1841 correction. It enters the 1846 edition from its dated construction (1843–44), not from the sheet.

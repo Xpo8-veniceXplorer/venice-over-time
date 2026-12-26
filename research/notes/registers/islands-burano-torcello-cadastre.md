@@ -1,6 +1,6 @@
-# Burano–Torcello: readings from the Austrian cadastre sheets (restricted)
+# Burano–Torcello: readings from the Austrian cadastre sheets
 
-Restricted. Everything below was read on the sheets of group 8 “Burano” of the ASVe Austrian maps series. Until the archive confirms that the city clearance covers the island groups ([human-only action 30](../../../docs/human-actions.md#actions)), this note stays `"public": false` and nothing in it enters the bake, the event list or any public summary. The public register is [islands-burano-torcello.md](islands-burano-torcello.md).
+Everything below was read on the sheets of group 8 “Burano” of the ASVe Austrian maps series and is [published with the archive’s permission](../../../LICENSE-RESEARCH.md). The public register is [islands-burano-torcello.md](islands-burano-torcello.md).
 
 Images were opened at reduced size through the archive's IIIF service on 11 December 2026. No crop, control point or geometry was saved.
 

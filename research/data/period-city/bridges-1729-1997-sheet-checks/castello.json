@@ -1,7 +1,7 @@
 {
-  "$comment": "Restricted (public: false): checks of crossings in Castello against the ASVe cadastral sheets, for the bridge layer described in research/notes/city/bridges-1729-1997.md. Nothing read here enters a file the build ships.",
+  "$comment": "Checks of crossings in Castello against the ASVe cadastral sheets, for the bridge layer described in research/notes/city/bridges-1729-1997.md. Nothing read here enters a file the build ships.",
   "area": "castello",
-  "status": "restricted",
+  "status": "permission",
   "napoleonicOriginals": {
     "record": "https://asve.arianna4.cloud/patrimonio/095a14f8-911d-4806-8d73-34601659f8cb",
     "reachable": false,

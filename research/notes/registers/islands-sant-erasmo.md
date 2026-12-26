@@ -2,7 +2,7 @@
 
 This register prepares the `sant-erasmo` island area for building: Sant'Erasmo, Le Vignole with the Sant'Andrea fort, Lazzaretto Nuovo and La Certosa. It covers the area–editions `sant-erasmo/1500`, `/c1729`, `/1846`, `/c1863`, `/c1886`, `/1913`, `/1997` and `/today`, and adds what it found for c. 1200 and c. 1346, which belong to the lagoon areas. It changes no data and no scene. The dated events are in the [event list](../../data/islands/sant-erasmo-events.json). [Islands plan](../../../docs/islands-3d-plan.md) · [Accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard)
 
-Nothing read on the island sheets of the Austrian cadastre appears here. [Human-only action 30](../../../docs/human-actions.md#actions) is open, so those readings are in a separate [restricted note](islands-sant-erasmo-cadastre.md) marked `"public": false`, and they stay out of the bake. This note and the event list rest only on sources that can be published.
+Nothing read on the island sheets of the Austrian cadastre appears here. Those readings are in a [separate note](islands-sant-erasmo-cadastre.md). They may be used since 26 December 2026 ([cadastre](../city/cadastre.md#austrian-city-sheets-18381846)).
 
 It registers 44 new sources and cites ten that the directory already holds: the Austrian cadastre series and three of its island sheets, the history of the Lazzaretto Nuovo by Lazzaretti Veneziani, the Library of Congress copy of Ughi's plan, OpenStreetMap's copyright page, and, from the [Lido register](islands-lido.md), Denaix's sheet 29 and the two inlet maps of 1878 and 1897–1901. The restricted note cites two further sheet records.
 

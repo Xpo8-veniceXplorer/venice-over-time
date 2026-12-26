@@ -30,7 +30,7 @@ Some historical dimensions remain estimates, including the San Trovaso cupola an
 | 1. The 12 open rows | Done | All 86 passed on 9 December 2026. |
 | 2. Heights | Done as far as the evidence goes | See [Heights](#heights) below. |
 | 3. Dated changes | Done as a rule; 119 events stay C | See [Dated changes](#dated-changes) below. |
-| 4. Footprint target | Done for the 1808 vectors; held for the Austrian sheets | See [Footprint error](#footprint-error) below. |
+| 4. Footprint target | Done for the 1808 vectors; the Austrian sheets' errors still to join the notes | See [Footprint error](#footprint-error) below. |
 | 5. Detailed-site dimensions | Partly done | The stone Rialto passes 20 of 21 dimensions against Rondelet's measured drawing (#311, #315, #321). Its ground length is unresolved (#317, #323). Height stays C because the scene draws its quays at the waterline: the end flights descend 3.87 m where the plate shows about 2.0 m. Footprint stays C because the San Marco side flights are 1.58 m wide where the plate shows about 3.7 m. Whether to raise the quays citywide is the owner's decision. |
 | 6. Early coverage rows | Done | #305 |
 | 7. Italian against English | Done | See [Italian and English](#italian-and-english) below. |
@@ -108,7 +108,7 @@ The Austrian sheets' measured errors are not in the reader yet:
 - San Marco II is 3.45 m;
 - the San Marco IV pilot is 12.44 m.
 
-Anything read on those sheets stays restricted until the archive's clearance (row 1) is filed, so the errors join the notes with it.
+The archive's clearance (row 1) covers them since 26 December 2026, so they can join the notes.
 
 ### Italian and English
 
@@ -169,7 +169,7 @@ CI runs lint, typecheck, `npm test` and the build, but not the browser suite. #3
 | --- | --- | --- | --- |
 | Seven production areas in eight editions, 56 reviews | Done | All 56 city rows have passed. San Giorgio Maggiore is assigned to San Marco and Sacca Fisola to Giudecca in [production areas](../research/data/production-areas.geojson). | — |
 | The lagoon and city in six editions before 1500, 30 reviews | Done | All 30 rows have passed, and the 12 rows before 900 have also passed archaeology. The scene bounds `[12.24, 45.33, 12.52, 45.56]` are in `src/lagoon-coverage.js`. `test/early-editions.test.js` checks that the only edge labels are Cittanova, Equilo and Sant'Ilario, all outside the bounds. | — |
-| Building-level city where records exist | Gap | From 1846 to 1913, ordinary buildings are 1808 EPFL parcel walls carried forward at grade C. Their measured error is now in each area's note. They have not been compared sheet by sheet with the Austrian maps: the parcel review covered 21 manual cases on five sheets ([cadastre](../research/notes/city/cadastre.md#austrian-city-sheets-18381846)). Building-level work for 1997 waits on aerial frames. | Agent: a pipeline that compares the 1808 parcels with the Austrian IIIF scans and records the differences, using the images for reference only. Person: [row 1](human-actions.md#actions) before any geometry derived from the Austrian sheets is published, and rows 15 and 16 for 1997. |
+| Building-level city where records exist | Gap | From 1846 to 1913, ordinary buildings are 1808 EPFL parcel walls carried forward at grade C. Their measured error is now in each area's note. They have not been compared sheet by sheet with the Austrian maps: the parcel review covered 21 manual cases on five sheets ([cadastre](../research/notes/city/cadastre.md#austrian-city-sheets-18381846)). Building-level work for 1997 waits on aerial frames. | Agent: a pipeline that compares the 1808 parcels with the Austrian IIIF scans and records the differences, using the images for reference only. Person: rows 15 and 16 for 1997. |
 | Venice as it looked at each date | Done, at grade C | Period materials load in every edition (`test/period-scene.test.js`). Type façades are generated on 47–91% of ordinary wall IDs, depending on the edition ([façade types](../research/notes/city/period-appearance.md#façade-types-for-ordinary-walls)). | Upgrades only: building-level finishes (row 12), checks against the typology plates (row 13), per-roof colours for 1997 (gap 14) and Today's roofs from the 2024 orthophoto (row 27). |
 | Accuracy standard met | Done, with stated limits | All 86 final reviews have passed. The limits are in the gaps above: 119 dated changes held at C, footprint errors above 3 m in five areas, and the photo check short of its 30 walls. | — |
 | Eight proposed detailed sites | Done | `test/detailed-site-grades.test.js` passes and its `pending` list is empty. Every row that hosts a site or a check has passed: the Campanile in San Marco, the Redentore on the Giudecca, and the landings at Rialto and Accademia. | — |
@@ -185,7 +185,7 @@ CI runs lint, typecheck, `npm test` and the build, but not the browser suite. #3
 | Coverage notes for weak areas | Done | The build's `reviews/coverage.json` has 86 rows, all reviewed, and every row lists its gaps, including the footprint error from 1500 to 1913. Unmodeled ground is measured in `public/reviews/traced-extents.json`. | — |
 | Accuracy: source IDs and a grade for each attribute | Done | `test/feature-grades.test.js` checks every building and roof feature–edition, every layer, landmark and site. | — |
 | Accuracy: every final review passed | Done | 86 of 86, with the re-checks above | — |
-| Accuracy: footprint target, 3 m at the 90th percentile, or a stated error for each sheet | Done for the 1808 vectors | See [Footprint error](#footprint-error). | Person: row 1, before the Austrian sheets' errors join the notes. |
+| Accuracy: footprint target, 3 m at the 90th percentile, or a stated error for each sheet | Done for the 1808 vectors | See [Footprint error](#footprint-error). | Agent: add the Austrian sheets' errors to the notes. |
 | Accuracy: grade D in a detailed site only for height or roof before 900 | Done | `test/detailed-site-grades.test.js` | — |
 | Accuracy: heights within 1 m of the CTRN eaves or LiDAR | Done as far as the evidence goes | See [Heights](#heights). | Agent: the next photo pass. Person: row 28. |
 | Accuracy: principal dimensions of the detailed sites come from a cited measurement, or the note states the uncertainty | Gap | See gap 5. | Owner: whether to raise the quays citywide. |
@@ -237,5 +237,4 @@ CI runs lint, typecheck, `npm test` and the build, but not the browser suite. #3
   - row 19: the phone run and its budgets;
   - row 20: done on 25 December 2026, when the owner opened the atlas to everyone;
   - row 26: the agents' account. The repository moved to `Xpo8-veniceXplorer/venice-over-time` and became public on 25 December 2026.
-- **To publish geometry derived from the Austrian sheets, and the sheets' measured errors:** row 1.
 - **Upgrades:** rows 2–18, 22–25 and 27–29 raise specific grades or allow images to be shown. The current release is graded without them. Row 21 (specialist and native proof) is optional.

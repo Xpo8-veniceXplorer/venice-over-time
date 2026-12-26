@@ -273,8 +273,7 @@
       "castello"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/survey-registrations/ASVE_MA_003263.json",
@@ -293,8 +292,7 @@
       "santa-croce"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/survey-registrations/ASVE_MA_003270.json",
@@ -313,8 +311,7 @@
       "san-polo"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/survey-registrations/ASVE_MA_003271.json",
@@ -333,8 +330,7 @@
       "san-polo"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/survey-registrations/ASVE_MA_003280.json",
@@ -353,8 +349,7 @@
       "dorsoduro"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/survey-registrations/ASVE_MA_003283.json",
@@ -373,8 +368,7 @@
       "dorsoduro"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/survey-registrations/ASVE_MA_003284.json",
@@ -393,8 +387,7 @@
       "dorsoduro"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/parcel-reconciliation/rialto-accademia.json",
@@ -403,8 +396,8 @@
       "it": "Confronto particellare da Rialto all’Accademia"
     },
     "summary": {
-      "en": "Nine comparisons of 1808 register parcels with their counterparts on three Austrian cadastre sheets, San Marco II, San Polo III and Dorsoduro VI, between Rialto and the Accademia: two match, one changed and six uncertain, each with a bilingual note. It holds the sheet records and control-point pixel positions read on San Marco II, so it is withheld from publication until the Archivio di Stato di Venezia clears that use.",
-      "it": "Nove confronti fra mappali del catasto del 1808 e i corrispondenti su tre fogli del catasto austriaco, San Marco II, San Polo III e Dorsoduro VI, fra Rialto e l’Accademia: due coincidono, uno è cambiato e sei sono incerti, ciascuno con una nota bilingue. Contiene le schede dei fogli e posizioni in pixel di punti di controllo lette su San Marco II, quindi non è pubblicato finché l’Archivio di Stato di Venezia non autorizza questo uso."
+      "en": "Nine comparisons of 1808 register parcels with their counterparts on three Austrian cadastre sheets, San Marco II, San Polo III and Dorsoduro VI, between Rialto and the Accademia: two match, one changed and six uncertain, each with a bilingual note. It holds the sheet records and control-point pixel positions read on San Marco II.",
+      "it": "Nove confronti fra mappali del catasto del 1808 e i corrispondenti su tre fogli del catasto austriaco, San Marco II, San Polo III e Dorsoduro VI, fra Rialto e l’Accademia: due coincidono, uno è cambiato e sei sono incerti, ciascuno con una nota bilingue. Contiene le schede dei fogli e posizioni in pixel di punti di controllo lette su San Marco II."
     },
     "editions": [
       "1846"
@@ -415,8 +408,7 @@
       "dorsoduro"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/early-lagoon/archipelago.py",

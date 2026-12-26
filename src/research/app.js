@@ -46,7 +46,7 @@ const sourceIndex = url => index.sources.findIndex(source => source.url === url)
 
 const tag = (text, kind = '') => `<span class="tag${kind ? ' tag--' + kind : ''}">${h(text)}</span>`
 const rights = value => `<span class="rights rights--${h(value)}">${h(t.rights[value])}</span>`
-const licence = value => `<span class="rights rights--${value === 'restricted' ? 'restricted' : 'cleared'}">${h(t.licences[value] ?? value)}</span>`
+const licence = value => `<span class="rights rights--${value === 'restricted' || value === 'permission' ? value : 'cleared'}">${h(t.licences[value] ?? value)}</span>`
 const review = key => { const status = statusFor(key); return `<span class="status status--${status}">${h(t.review[status])}</span>` }
 const gapStatus = value => `<span class="status status--gap-${h(value)}">${h(t.gapStatus[value])}</span>`
 const editionTags = ids => ids.map(id => tag(edition(id), 'date')).join('')
@@ -356,6 +356,7 @@ function filePage(kind, path) {
     <p class="lede">${h(local(entry.summary))}</p>
     <div class="result__tags">${editionLinks(entry.editions, 'notes')}${entry.areas.map(id => tag(area(id), 'district')).join('')}${licence(entry.licence)}</div>
     <p class="file-meta"><code>${h(entry.path)}</code> · ${h(t.citedCount(entry.sources.length, true))}</p>
+    ${entry.licence === 'permission' ? `<p class="notice">${h(t.permission)}</p>` : ''}
     <div class="panel__actions">${entry.public !== false ? `<a class="btn link-out" href="${h(github(entry.path))}">${h(entry.rendered ? t.github : t.openFile)}</a>` : ''}${copyButton(t.copyLink, location.href)}${copyButton(t.copyCitation, citation(local(entry.title)))}
       ${sources.length ? `<a class="btn" href="#cited">${h(t.sourcesInFile)} (${sources.length})</a>` : ''}</div>
     <div class="reader">

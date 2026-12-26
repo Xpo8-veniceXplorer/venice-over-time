@@ -122,7 +122,7 @@ test('production visitor cards preserve English citations and show Italian right
   assert.match(santAndrea, /Fonte delle coordinate · Nessuna restrizione nota<\/span>/)
   assert.match(santAndrea, /Le sponde sono tracciate dal dettaglio IIIF alla risoluzione nativa\./)
   assert.match(cards.get('giudecca-san-biagio-quay-1913'), /Fonte delle coordinate · Pubblico dominio<\/span>/)
-  assert.match(cards.get('giudecca-san-biagio-quay-1846'), /ASVE_MA_001971<\/a>\s*<span> · Fonte di riscontro<\/span><br>Collegamento per confronto visivo\. Il manifest non indica una licenza di riuso\. Per pubblicare le riproduzioni in esenzione dal canone, anche in accesso aperto, occorre presentare domanda e ottenere il nulla osta scritto dell’Archivio di Stato di Venezia\./)
+  assert.match(cards.get('giudecca-san-biagio-quay-1846'), /ASVE_MA_001971<\/a>\s*<span> · Fonte di riscontro<\/span><br>Foglio del catasto austriaco dell’Archivio di Stato di Venezia\. L’atlante pubblica le proprie letture con l’autorizzazione dell’archivio\. Riuso non consentito\./)
 })
 
 test('unknown tracing rights fall back to the escaped original text', () => {

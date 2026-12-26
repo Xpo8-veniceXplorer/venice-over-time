@@ -1,6 +1,6 @@
-# Minor islands: readings of the Austrian cadastre, groups 7 and 10 (restricted)
+# Minor islands: readings of the Austrian cadastre, groups 7 and 10
 
-This note holds what was read on the Austrian cadastre sheets for the minor islands register ([islands-minor.md](islands-minor.md)). [Human-only action 30](../../../docs/human-actions.md#actions), which asks the archive to confirm that the clearance for the city sheets covers the island groups, is open. Until it is filed, nothing here enters the bake, the event list or any published file, and the note is withheld from the public site.
+This note holds what was read on the Austrian cadastre sheets for the minor islands register ([islands-minor.md](islands-minor.md)). The readings are [published with the archive’s permission](../../../LICENSE-RESEARCH.md).
 
 ## Method
 
@@ -39,4 +39,4 @@ The Campalto key sheet (group 19, field original 1808) shows no island off the s
 
 ## What these readings would change
 
-Once action 30 is filed, the sheets would give footprints at A after a fit on each island with held-out checks, for 1846, and through persistence at C for c. 1863 to 1913 where no dated change intervenes. They would also settle two identifications that the open sources leave open: the Ottagono Abbandonato as the "Fortino della Ca' Rossa", and the octagon near Alberoni.
+The sheets would give footprints at A after a fit on each island with held-out checks, for 1846, and through persistence at C for c. 1863 to 1913 where no dated change intervenes. They would also settle two identifications that the open sources leave open: the Ottagono Abbandonato as the "Fortino della Ca' Rossa", and the octagon near Alberoni.

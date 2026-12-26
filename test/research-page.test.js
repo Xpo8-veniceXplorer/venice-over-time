@@ -101,6 +101,9 @@ test('the built index links every source to the files that cite it and withholds
   for (const note of index.notes) for (const i of note.sources) assert.ok(index.sources[i].citedBy.includes('n' + index.notes.indexOf(note)))
   const restricted = index.notes.filter(note => note.public === false)
   assert.ok(restricted.length > 0 && restricted.every(note => !note.rendered))
+  // The Austrian cadastre readings are published with the archive's permission, so they open like any other note.
+  const permitted = index.notes.filter(note => note.licence === 'permission' && note.path.endsWith('.md'))
+  assert.ok(permitted.length > 0 && permitted.every(note => note.rendered))
   const assets = researchAssets()
   for (const note of restricted) assert.ok(!assets.has(noteFile(note.path)), note.path)
   for (const entry of [...index.notes, ...index.datasets].filter(item => item.rendered)) assert.ok(assets.has(noteFile(entry.path)), entry.path)

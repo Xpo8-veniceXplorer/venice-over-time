@@ -50,12 +50,12 @@
   {
     "path": "research/data/period-city/bridges-1729-1997-sheet-checks/castello.json",
     "title": {
-      "en": "Bridges of c. 1729 to 1997: Castello sheet checks (restricted)",
-      "it": "Ponti dal 1729 circa al 1997: verifiche sui fogli di Castello (riservato)"
+      "en": "Bridges of c. 1729 to 1997: Castello sheet checks",
+      "it": "Ponti dal 1729 circa al 1997: verifiche sui fogli di Castello"
     },
     "summary": {
-      "en": "Ten Castello crossings checked against the Austrian cadastre's Castello sheet VI (1838–1846), because the original Napoleonic sheets can be seen only in the reading room. Seven agree with the 1808 vectors and three do not. Restricted until the archive clears the sheets: nothing here enters a shipped file.",
-      "it": "Dieci attraversamenti di Castello verificati sul foglio VI di Castello del catasto austriaco (1838–1846), perché i fogli napoleonici originali sono consultabili solo in sala di studio. Sette concordano con i vettori del 1808 e tre no. Riservato finché l’archivio non autorizza i fogli: nulla di quanto è qui entra in un file pubblicato."
+      "en": "Ten Castello crossings checked against the Austrian cadastre's Castello sheet VI (1838–1846), because the original Napoleonic sheets can be seen only in the reading room. Seven agree with the 1808 vectors and three do not. Nothing here enters the bridge layer yet.",
+      "it": "Dieci attraversamenti di Castello verificati sul foglio VI di Castello del catasto austriaco (1838–1846), perché i fogli napoleonici originali sono consultabili solo in sala di studio. Sette concordano con i vettori del 1808 e tre no. Nulla di quanto è qui entra ancora nello strato dei ponti."
     },
     "editions": [
       "c1729",
@@ -65,18 +65,17 @@
       "castello"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   },
   {
     "path": "research/data/period-city/bridges-1729-1997-sheet-checks/giudecca.json",
     "title": {
-      "en": "Bridges of c. 1729 to 1997: Giudecca sheet checks (restricted)",
-      "it": "Ponti dal 1729 circa al 1997: verifiche sui fogli della Giudecca (riservato)"
+      "en": "Bridges of c. 1729 to 1997: Giudecca sheet checks",
+      "it": "Ponti dal 1729 circa al 1997: verifiche sui fogli della Giudecca"
     },
     "summary": {
-      "en": "The record of the Giudecca sheet checks: the 1808 vectors do not cover the island, so there are no 1808 bridge positions to check, and the Austrian Giudecca sheets were not read in this pass. Restricted with the other sheet checks.",
-      "it": "Il registro delle verifiche sui fogli della Giudecca: i vettori del 1808 non coprono l’isola, per cui non ci sono posizioni di ponti del 1808 da verificare, e le mappe austriache della Giudecca non sono state lette in questa fase. Riservato come le altre verifiche sui fogli."
+      "en": "The record of the Giudecca sheet checks: the 1808 vectors do not cover the island, so there are no 1808 bridge positions to check, and the Austrian Giudecca sheets were not read in this pass.",
+      "it": "Il registro delle verifiche sui fogli della Giudecca: i vettori del 1808 non coprono l’isola, per cui non ci sono posizioni di ponti del 1808 da verificare, e le mappe austriache della Giudecca non sono state lette in questa fase."
     },
     "editions": [
       "c1729",
@@ -86,7 +85,6 @@
       "giudecca"
     ],
     "places": [],
-    "licence": "restricted",
-    "public": false
+    "licence": "permission"
   }
 ]
