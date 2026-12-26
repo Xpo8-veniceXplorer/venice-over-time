@@ -1,10 +1,10 @@
 # Working in this repo
 
-Two kinds of work run side by side: building the new dates c. 1000, c. 1100 and c. 1600 under the rules for parallel agents, and handling issues and pull requests from outside under [Outside contributions](#outside-contributions).
+Two kinds of work run side by side: improving the atlas under the rules for parallel agents, and handling issues and pull requests from outside under [Outside contributions](#outside-contributions).
 
 ## Parallel agents
 
-When working through a plan or backlog, such as [the citywide plan](docs/citywide-3d-delivery-plan.md), run one agent for each independent backlog item whose files no other agent is editing. Measure progress by merged PRs that change the map and by accepted area–editions (out of the keys in `research/data/city-reviews.json`; all 86 were accepted on 9 December 2026), not by how many agents are running. An area–edition counts as accepted once `research/data/city-reviews.json` records `passed` for its independent stage, and for archaeology from 421 to c. 840. Agents send their review decisions and evidence records to the coordinator, who records them.
+When working through a plan or backlog, such as [the citywide plan](docs/citywide-3d-delivery-plan.md), run one agent for each independent backlog item whose files no other agent is editing. Measure progress by merged PRs that change the map and by accepted area–editions (out of the keys in `research/data/city-reviews.json`), not by how many agents are running. An area–edition counts as accepted once `research/data/city-reviews.json` records `passed` for its independent stage, and for archaeology from 421 to c. 840. Agents send their review decisions and evidence records to the coordinator, who records them.
 
 - When a subagent finishes, start the next backlog item in the same step.
 - No two agents edit the same file. Give each agent its own files or its own worktree. Only the coordinating thread edits shared registries such as `research/data/tracing-publication.json` and `research/data/city-reviews.json` and merges changes to them. One agent per wave, named by the coordinator, re-bakes `public/city/tiles` and `public/roofscape`. A PR that changes an input to the bake merges together with its re-baked surfaces, tiles and roofs, or waits for that wave's re-bake.
@@ -20,11 +20,11 @@ When working through a plan or backlog, such as [the citywide plan](docs/citywid
 
 ## Research directory
 
-`research/` holds the research notes (`notes/`), the data files (`data/`) and the [research directory](research/directory/) (`directory/`). The directory has one bilingual entry for every note and data file, every link cited in `research/` or `src/`, and every open question. [`scripts/research-directory.mjs`](scripts/research-directory.mjs) defines the fields.
+`research/` holds the research notes (`notes/`), the data files (`data/`) and the [research directory](research/directory/) (`directory/`). The directory has one bilingual entry for every note and data file, every link cited in `research/` or `src/`, and every open question. [Its guide](research/directory/README.md) explains the fields with examples, and [`scripts/research-directory.mjs`](scripts/research-directory.mjs) checks them.
 
 - A PR that adds, moves or removes a research file, or cites a new link, adds or updates its entries in the same PR. `npm test` names each missing or stale entry.
 - Record each open question as an entry in `research/directory/gaps/`: what is missing, what would settle it and the notes that discuss it. Remove the entry when a PR settles it.
-- Mark anything read on the Austrian cadastre sheets `restricted` with `"public": false` until the archive's clearance is filed.
+- Give anything read on the Austrian cadastre sheets the licence or rights `permission`: the atlas may publish it with credit to the Archivio di Stato di Venezia, and nobody else may reuse it ([licences](LICENSE-RESEARCH.md)). Mark material whose terms are not settled `restricted`, with `"public": false` on a file.
 - Each agent writes its own files in `research/directory/`, so no two agents edit the same file.
 
 ## Publishing

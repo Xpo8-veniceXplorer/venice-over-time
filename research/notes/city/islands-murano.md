@@ -116,7 +116,7 @@ Recorded in [the build's gap file](../../directory/gaps/islands-murano-build.jso
 
 - Find a plan of Murano from the sixteenth century: the woodcut cannot be fitted at block scale ([above](#the-woodcut-fit)), so 1500 draws no district lost between 1806 and 1861.
 - Read Denaix's plan of Murano of 1809–1811 ([sheet 15](https://phaidra.unipd.it/detail/o:329317)), the dated plan closest to c. 1729, as Burano's sheet is read ([register](../registers/islands-burano-torcello.md#denaixs-survey-of-18091811)).
-- Find the plan's holder's copy, which would raise 1846–1913 to B; read the Austrian sheets once the archive confirms the island clearance.
+- Find the plan's holder's copy, which would raise 1846–1913 to B; read the Austrian sheets.
 - Check the 1997 outlines against the frames of 1994 and 1999 one by one.
 - Measure the bell tower's storeys on an uncut copy of Rahtgens' figs. 96–97.
 - Date the paving of Murano's campi and fondamente; until then the ground before Today is bare.

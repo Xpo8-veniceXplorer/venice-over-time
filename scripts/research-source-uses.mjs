@@ -29,7 +29,7 @@ export function indexSourceUses(sources, events) {
     }
     for (const ref of refs) cite(ref)
     for (const { sources: links, label, attribute, grade, note } of findings) {
-      // A mixed-source finding can include a reading from a restricted sheet.
+      // A mixed-source finding can include a reading from a restricted source.
       if (!links?.length || links.some(ref => byUrl.get(resolveSource(ref)?.url)?.rights === 'restricted')) continue
       for (const ref of links) cite(ref)?.findings.push({ label, attribute, grade, note })
     }

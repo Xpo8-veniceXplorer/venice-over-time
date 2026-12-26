@@ -1,6 +1,6 @@
-# Lido: readings of the Austrian cadastre, group 10 (restricted)
+# Lido: readings of the Austrian cadastre, group 10
 
-This note holds what was read on the island sheets of the Austrian cadastre for the Lido register ([islands-lido.md](islands-lido.md)). The clearance received under [human-only action 1](../../../docs/human-actions.md#actions) names the city sheets. Until the archive confirms that it covers the island groups ([action 30](../../../docs/human-actions.md#actions), gap `islands-austrian-sheet-clearance`), nothing here enters the bake, the tiles, a directory summary or any published file. The note is not public.
+This note holds what was read on the island sheets of the Austrian cadastre for the Lido register ([islands-lido.md](islands-lido.md)). The readings are [published with the archive’s permission](../../../LICENSE-RESEARCH.md).
 
 ## Catalogue
 
@@ -17,4 +17,4 @@ Only the key sheet was opened, at 1,600 pixels wide, to read its title and dates
 - Scale bar: “nel rapporto di 1 a 2000 per la Mappa”.
 - The union diagram places 17 sheets along the island, from San Nicolò (sheet I) to the Alberoni (sheets XV–XVII), with Poveglia on its own sheet.
 
-So the group appears to cover the whole `lido` area at 1:2,000, from an 1808 field survey brought up to 1830–1841. Once the clearance is confirmed, it can grade 1846 footprints A after a local fit with held-out checks. It would also replace the open baseline for c. 1863 to 1913 where no change is dated. Heights stay C.
+So the group appears to cover the whole `lido` area at 1:2,000, from an 1808 field survey brought up to 1830–1841. It can grade 1846 footprints A after a local fit with held-out checks. It would also replace the open baseline for c. 1863 to 1913 where no change is dated. Heights stay C.

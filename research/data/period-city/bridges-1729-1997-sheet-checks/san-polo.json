@@ -1,8 +1,7 @@
 {
-  "$comment": "Restricted: readings on the Austrian cadastre sheets of the Archivio di Stato di Venezia at the ordinary bridges of San Polo, kept off the public area file until the archive clears their use (docs/rights.md, item 5); method in research/notes/city/bridges-1729-1997.md.",
+  "$comment": "Readings on the Austrian cadastre sheets of the Archivio di Stato di Venezia at the ordinary bridges of San Polo, kept apart from the area file (docs/rights.md, item 5); method in research/notes/city/bridges-1729-1997.md.",
   "area": "san-polo",
-  "status": "restricted",
-  "public": false,
+  "status": "permission",
   "checked": "2026-12-11",
   "method": {
     "en": "Each crossing’s present-day centre was carried onto the sheet through the sheet’s committed affine fit (research/data/survey-registrations), and a window of about 95 m around it was read on the archive’s IIIF image at about 4 px per metre. The checks cover crossings where Ughi’s plan and the 1808 register leave the date unclear or disagree. Their results are not applied to the public area file.",

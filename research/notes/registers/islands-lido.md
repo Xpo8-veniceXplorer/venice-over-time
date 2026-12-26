@@ -2,7 +2,7 @@
 
 This register collects the evidence for drawing the Lido, from San Nicolò to the Alberoni with Malamocco, in the editions 1500, c. 1729, 1846, c. 1863, c. 1886, 1913, 17 September 1997 and Today (November 2026). It covers the `lido` area of the [islands plan](../../../docs/islands-3d-plan.md#production-areas). Before 1500 the Lido belongs to `lido-mainland-edge`, whose register is [lido-mainland-edge.md](lido-mainland-edge.md). This register changes no data and no scene. Its dated events and the best source for each edition are in [lido-events.json](../../data/islands/lido-events.json).
 
-**The island sheets are held.** The Austrian cadastre's group for Malamocco is the strongest source for 1846. Until the archive confirms that the clearance covers the island groups ([human-only action 30](../../../docs/human-actions.md#actions), gap `islands-austrian-sheet-clearance`), nothing read on those sheets enters the bake, the tiles or any published file. What was read on them is in a separate, non-public note, [islands-lido-cadastre.md](islands-lido-cadastre.md). This register and its event list give builders an open baseline instead. Its geometry comes from OpenStreetMap and Baedeker's 1913 plan. Its dates come from the texts and records below. Denaix's survey serves only as a presence check until its reuse is settled. A feature with no open support is held, not drawn.
+**The island sheets.** The Austrian cadastre's group for Malamocco is the strongest source for 1846. Its sheets may be used since 26 December 2026 and are not yet fitted ([cadastre](../city/cadastre.md#austrian-city-sheets-18381846)). What was read on them is in a separate note, [islands-lido-cadastre.md](islands-lido-cadastre.md). This register and its event list give builders an open baseline instead. Its geometry comes from OpenStreetMap and Baedeker's 1913 plan. Its dates come from the texts and records below. Denaix's survey serves only as a presence check until its reuse is settled. A feature with no open support is held, not drawn.
 
 It registers 36 new sources and cites 17 that the directory already holds, two of them only in the restricted note.
 
@@ -231,7 +231,7 @@ Each edition below gives its baseline and the grade of each attribute. A feature
 
 ## Questions this register opens
 
-Recorded in [the gap file](../../directory/gaps/islands-lido.json). The island clearance itself is `islands-austrian-sheet-clearance`.
+Recorded in [the gap file](../../directory/gaps/islands-lido.json).
 
 - `islands-lido-denaix-reuse`: whether the atlas may trace from Denaix's sheets under CC BY-NC-SA 4.0.
 - `islands-lido-austro-italian-sheets`: CIRCE locates 20 Censo stabile attivato entries for Malamocco. Their date and correction fields require verification on the sheets before grading footprints from c. 1863 to 1913.

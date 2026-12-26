@@ -104,8 +104,8 @@ const ordinaryNotes = {
 }
 
 // Held-out P90 of the 1808 parcel vectors against the regional building survey, by area, from
-// research/data/survey-residuals.json (parcels1808). That file is restricted, so the figures are copied here and
-// test/footprint-error-notes.test.js keeps them equal.
+// research/data/survey-residuals.json (parcels1808). The figures are copied here, so the bundle does not carry that
+// file, and test/footprint-error-notes.test.js keeps them equal.
 const parcel1808P90 = { cannaregio: 3.87, castello: 4.41, dorsoduro: 3.66, 'san-marco': 4.58, 'san-polo': 2.75, 'santa-croce': 4.39 }
 
 /** The measured footprint error of an area's 1808 parcels, for its 1500–1913 coverage notes. */

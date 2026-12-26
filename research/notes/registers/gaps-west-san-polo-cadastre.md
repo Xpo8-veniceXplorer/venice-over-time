@@ -2,7 +2,7 @@
 
 Checked 11 December 2026.
 
-The Austrian-sheet readings and their derivatives are restricted (`public: false`) pending written clearance from the Archivio di Stato di Venezia. Le letture dei fogli austriaci e i relativi derivati restano riservati (`public: false`) in attesa del nulla osta scritto dell’Archivio di Stato di Venezia. [Rights and clearance](../../../docs/rights.md)
+The Austrian-sheet readings are [published with the archive’s permission](../../../LICENSE-RESEARCH.md). Le letture dei fogli austriaci sono [pubblicate con l’autorizzazione dell’archivio](../../../LICENSE-RESEARCH.md).
 
 ## The improved San Polo II registration
 

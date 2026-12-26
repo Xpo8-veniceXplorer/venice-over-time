@@ -301,6 +301,7 @@ code, .mono { font-family: var(--mono); font-size: .86em; }
 .rights--cleared { background: var(--cleared-soft); color: var(--cleared); }
 .rights--holder { background: var(--holder-soft); color: var(--holder); }
 .rights--own { background: var(--own-soft); color: var(--own); }
+.rights--permission { background: var(--holder-soft); color: var(--holder); }
 .rights--unverified { background: var(--unverified-soft); color: var(--unverified); }
 .rights--restricted { background: var(--restricted-soft); color: var(--restricted); }
 

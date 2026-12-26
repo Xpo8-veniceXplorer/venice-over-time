@@ -563,11 +563,12 @@ class DatedInput(unittest.TestCase):
             self.assertAlmostEqual(kwargs['ridge_deg'] % 180, 90, delta=5)
 
     def test_a_restricted_source_with_a_fragment_or_a_trailing_slash_is_still_rejected(self):
-        # The research directory's own registry marks the island sheets of the Austrian cadastre restricted
-        # (review round 2, S8).
-        sheet = 'https://asve.arianna4.cloud/patrimonio/007ec096-6b9d-43bc-a4a5-301a3a30fa2a'
+        # A manuscript the research directory's own registry marks restricted (review round 2, S8). The island sheets
+        # of the Austrian cadastre are published with the archive's permission, so they may be cited.
+        sheet = 'https://digi.vatlib.it/view/MSS_Urb.lat.440'
         restricted = islands.restricted_sources()
         self.assertIn(sheet, restricted)
+        self.assertNotIn('https://asve.arianna4.cloud/patrimonio/007ec096-6b9d-43bc-a4a5-301a3a30fa2a', restricted)
         scope = islands.context('murano', islands.area_polygons(), {'island-ctrn-a'}, restricted)
         for url in (sheet + '#top', sheet + '/', sheet + '/#top'):
             data = dict(area='murano', editions={'1846': entry(keep=['island-ctrn-a'], sources=[dict(id='sheet', title='Sheet', url=url)])})

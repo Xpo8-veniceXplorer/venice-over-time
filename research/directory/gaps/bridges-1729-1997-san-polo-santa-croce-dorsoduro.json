@@ -18,8 +18,8 @@
       "it": "La pianta del 1846, Wagner & Debes del 1886 circa e il foglio Baedeker del 1913 sono stati letti in un campione di passaggi a San Polo, Santa Croce e Dorsoduro, dove nessuna risolve un ponte comune su un rio alla risoluzione delle scansioni, perciò non sono stati letti passaggio per passaggio. I loro valori `seen` sono nulli salvo dove campionati, e quelle edizioni si fondano sulla persistenza tra la pianta di Ughi, il catasto del 1808 e oggi."
     },
     "settle": {
-      "en": "A plan of each date that draws ordinary bridges, such as Combatti’s 1846 plates read at full resolution, or the Austrian sheets once their use is cleared, read at each crossing.",
-      "it": "Una pianta di ciascuna data che disegni i ponti comuni, come le tavole del Combatti del 1846 lette a piena risoluzione, o i fogli austriaci una volta autorizzato il loro uso, letta in ogni passaggio."
+      "en": "A plan of each date that draws ordinary bridges, such as Combatti’s 1846 plates read at full resolution, or the Austrian sheets, read at each crossing.",
+      "it": "Una pianta di ciascuna data che disegni i ponti comuni, come le tavole del Combatti del 1846 lette a piena risoluzione, o i fogli austriaci, letta in ogni passaggio."
     },
     "notes": [
       "research/notes/city/bridges-1729-1997.md",
@@ -191,14 +191,14 @@
       "dorsoduro/c1729",
       "dorsoduro/1846"
     ],
-    "status": "rights",
+    "status": "source",
     "text": {
-      "en": "The 1808 crossings in the three areas were checked on the Austrian cadastre sheets of the Archivio di Stato di Venezia where the archive’s registered sheets draw them. Those readings stay restricted and are not applied to the public area files. Most contested crossings fall outside the drawn parts of the six registered sheets, and the sheets of Santa Croce, San Polo and Dorsoduro that are not registered were not read.",
-      "it": "I passaggi del 1808 nelle tre aree sono stati verificati sui fogli del catasto austriaco dell’Archivio di Stato di Venezia dove i fogli registrati li disegnano. Quelle letture restano riservate e non sono applicate ai file pubblici delle aree. La maggior parte dei passaggi contestati cade fuori dalle parti disegnate dei sei fogli registrati, e i fogli di Santa Croce, San Polo e Dorsoduro non registrati non sono stati letti."
+      "en": "The 1808 crossings in the three areas were checked on the Austrian cadastre sheets of the Archivio di Stato di Venezia where the archive’s registered sheets draw them. Those readings are not yet applied to the area files. Most contested crossings fall outside the drawn parts of the six registered sheets, and the sheets of Santa Croce, San Polo and Dorsoduro that are not registered were not read.",
+      "it": "I passaggi del 1808 nelle tre aree sono stati verificati sui fogli del catasto austriaco dell’Archivio di Stato di Venezia dove i fogli registrati li disegnano. Quelle letture non sono ancora applicate ai file delle aree. La maggior parte dei passaggi contestati cade fuori dalle parti disegnate dei sei fogli registrati, e i fogli di Santa Croce, San Polo e Dorsoduro non registrati non sono stati letti."
     },
     "settle": {
-      "en": "The archive’s clearance for the use of what is read on its sheets, and a registration of the remaining sheets of the three sestieri.",
-      "it": "L’autorizzazione dell’archivio all’uso di quanto letto sui suoi fogli e la registrazione dei restanti fogli dei tre sestieri."
+      "en": "The readings applied to the area files, and a registration of the remaining sheets of the three sestieri.",
+      "it": "Le letture applicate ai file delle aree e la registrazione dei restanti fogli dei tre sestieri."
     },
     "notes": [
       "research/notes/city/bridges-1729-1997.md"
