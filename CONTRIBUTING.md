@@ -71,4 +71,4 @@ An independent reviewer, someone who did not make the change, checks every pull 
 
 ## Licence of contributions
 
-You keep the copyright in your contribution and license it under the terms of the files it changes: the [MIT licence](LICENSE) for code, and CC BY 4.0 for research, reader text and data, or the other licence that [Licences for the research and data](LICENSE-RESEARCH.md) gives a file. Files marked `permission` hold readings that an archive lets only the atlas publish, so don't copy from them into other work. Contribute only material you have the right to license that way.
+You keep the copyright in your contribution and license it under the terms of the files it changes: the [MIT licence](LICENSE) for code, and CC BY 4.0 for research, reader text and data, or the other licence that [Licences for the research and data](LICENSE-RESEARCH.md) gives a file. Files marked `permission` hold readings that an archive lets only the atlas publish, so don't copy those readings into other work. Contribute only material you have the right to license that way.
