@@ -37,7 +37,7 @@ test('every salt-pan zone an edition draws has a dike, at each water level, flat
     assert.deepEqual(zones, pans, label)
     for (const { properties } of features) {
       assert.match(properties.note.en, /\bdikes?\b/, properties.zone)
-      assert.match(properties.note.it, /\bargin[ei]\b/, properties.zone)
+      assert.match(properties.note.it, /\bargin[ei]\b/i, properties.zone)
     }
     const ids = style.layers.map(({ id }) => id)
     assert.equal(layer.type, 'line', label)

@@ -107,7 +107,7 @@ test('northern review frames follow the published sites and describe the dated e
       assert.match(torcello.caption, /church floor.*baptistery/)
       const port = row.photos.find(photo => photo.approach === 'torcello port')
       assert.equal(port?.place, 'early-torcello')
-      assert.match(port.caption, row.eraId === 'c700' ? /quay and housing find locations/ : /Area 5000.*stripping and abandonment/)
+      assert.match(port.caption, row.eraId === 'c700' ? /stone quay and warehouse occupy Area 5000.*timber house replaces the warehouse/ : /Area 5000.*stripping and abandonment/)
       assert.equal(row.photos.find(photo => photo.approach === 'ammiana')?.place, 'early-ammiana')
     }
     if (row.eraId === 'c1000') {

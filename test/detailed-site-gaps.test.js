@@ -5,7 +5,9 @@ import { Box3, Raycaster, Vector3 } from 'three'
 import { evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
+import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyStyle } from '../src/early-style.js'
+import { insideFootprint, waterLevels } from '../src/state.js'
 import { reconstructionNotes } from '../src/reconstruction-notes.js'
 
 const site = (era, id, overview = false) => landmarkDefinitions(era).find(feature => feature.id === id)?.build(overview)
@@ -188,15 +190,23 @@ test('measured principal dimensions are graded A only for a measurement of the e
 
 test('San Stae has a terrain state before its church and a marker from c. 1200', () => {
   const row = era => earlyLandmarksForEra(era).find(({ siteId }) => siteId === 'san-stae')
-  for (const era of ['421', 'c540']) {
+  const site = [12.33064, 45.44132]
+  const coversSite = ({ type, coordinates }) => (type === 'Polygon' ? [coordinates] : coordinates)
+    .some(([outer, ...holes]) => insideFootprint(site, outer) && !holes.some(hole => insideFootprint(site, hole)))
+  const flat = ['mudflat', 'mudflat', 'mudflat']
+  for (const [era, classes, en, it] of [
+    ['421', flat, /mudflat at every water level/, /velma a ogni livello/],
+    ['c540', ['marsh', 'mudflat', 'mudflat'], /marsh at low water and mudflat at working and high water/, /barena con acqua bassa e velma con acqua di riferimento e alta/],
+    ['c700', ['marsh', 'marsh', 'mudflat'], /marsh at low and working water and mudflat at high water/, /barena con acqua bassa e di riferimento e velma con acqua alta/],
+    ['c840', flat, /mudflat at every water level/, /velma a ogni livello/],
+  ]) {
     assert.equal(row(era).state, 'absent')
-    assert.match(row(era).note.en, /marsh at the working water level/)
-    assert.match(row(era).note.it, /barena al livello di riferimento/)
-  }
-  for (const era of ['c700', 'c840']) {
-    assert.equal(row(era).state, 'absent')
-    assert.match(row(era).note.en, /low dry ground/)
-    assert.match(row(era).note.it, /terreno basso e asciutto/)
+    assert.match(row(era).note.en, en)
+    assert.match(row(era).note.it, it)
+    for (const [index, water] of waterLevels.entries()) {
+      const cells = earlyLandscape(era, water).features.filter(({ geometry }) => coversSite(geometry))
+      assert.deepEqual(cells.map(({ properties }) => [properties.zone, properties.classification]), [['rivoalto-flats', classes[index]]], era)
+    }
   }
   for (const era of ['c1200', 'c1346']) {
     assert.equal(row(era).state, 'present')
@@ -209,5 +219,9 @@ test('San Stae has a terrain state before its church and a marker from c. 1200',
     assert.deepEqual(['position', 'footprint', 'height', 'roof', 'appearance', 'date']
       .map(attribute => properties[attribute + '_grade']).join(''), 'CNNNNC', era)
   }
-  assert.equal(earlyStyle('c840', {}).layers.some(layer => layer.id === 'early-site-locator'), false)
+  // The locator layer already serves the Torcello baptistery. Check San Stae itself across its first record in 1127.
+  const stae = era => earlyStyle(era).sources['early-sites'].data.features.filter(({ properties }) =>
+    ['san-stae-early-church', 'medieval-san-stae'].includes(properties.id))
+  for (const era of ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120']) assert.deepEqual(stae(era), [], era)
+  assert.deepEqual(stae('c1160').map(({ properties }) => properties.kind), ['building'])
 })

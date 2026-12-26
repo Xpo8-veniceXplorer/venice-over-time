@@ -36,14 +36,14 @@ test('the 10 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audit
 
 test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 and c. 840', () => {
   const { rows } = earlyInventory()
-  // c. 700 adds the San Geminiano and San Moisè ground, c. 840 the ground of the early churches.
-  for (const [era, cells] of [['c700', 11], ['c840', 13]]) {
+  // c. 840 also has the excavated brushwood marsh at Palazzo Priuli Manfrin.
+  for (const [era, cells] of [['c700', 11], ['c840', 14]]) {
     const row = rows.find(({ eraId, areaId }) => eraId === era && areaId === 'rivoalto')
     const terrain = earlyLandscape(era).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
     assert.equal(terrain.length, cells, era)
     for (const { properties: { id, grades } } of terrain) {
       assert.equal(grades.roof, 'N', id)
-      assert.equal(grades.date, 'D', id)
+      assert.equal(grades.date, id === 'c840-priuli-manfrin-marsh-1' ? 'C' : 'D', id)
       if (id.endsWith('-rivoalto-creeks-1') || id.endsWith('-lagoon-channels-1')) {
         assert.equal(grades.position, 'D', id)
       }
@@ -69,7 +69,7 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     const state = { water: 'working', reading: 'forlati', terrainReference: false }
     const markup = earlyEditionNotes(era, locale)
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
-    assert.match(markup, /70[,.]43 km²/)
+    assert.match(markup, /72[,.]23 km²/)
     assert.match(markup, /Sanudo.*1514.*25 (March|marzo) 421/)
     assert.match(markup, /Agazzi.*1152.*Lanfranchi.*Navigaiosum/)
     for (const witness of ['arca.irht.cnrs.fr/iiif/65926/canvas/canvas-2205634/view',

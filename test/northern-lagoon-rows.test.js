@@ -143,7 +143,9 @@ test('northeastern cards separate the 840 pact, the will and the later land reco
       assert.equal(office.year, 1106)
       assert.match(office.text[locale], it ? /marzo 1106.*gastaldo/ : /March 1106.*gastaldo/)
     }
-    assert.match(story('c1200', 'equilo'), it ? /XII secolo.*VI secolo/ : /twelfth century.*sixth-century/s)
+    assert.match(story('c1200', 'equilo'), it
+      ? /fine dell’XI e il XII secolo.*VI o VII secolo.*670–710.*nesso è incerto/s
+      : /late eleventh or twelfth century.*sixth or seventh century.*670–710.*connection is uncertain/s)
   }
 })
 
