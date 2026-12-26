@@ -1,6 +1,6 @@
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, Vector2 } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
-import { donatoAnchor, donatoBearing, donatoBrickColour, donatoId, donatoPlinth, naveLength, naveWidth } from './murano-donato.js'
+import { donatoAnchor, donatoBearing, donatoBody, donatoBrickColour, donatoId, donatoPlinth } from './murano-donato.js'
 import appearance from '../research/data/period-appearance.json' with { type: 'json' }
 
 export const donatoFinishes = {
@@ -80,14 +80,7 @@ function apseBay(model, start, end, index) {
 
 function buildDonato(overview, nave, roof) {
   const model = new LandmarkGeometry(overview)
-  // Ruskin's plan identifies a nave and aisles. Their exterior elevations are
-  // schematic masses behind the documented eastern termination.
-  const centre = -naveLength / 2
-  model.box(0, centre, 0, naveWidth, naveLength, 6.6, nave)
-  model.box(0, centre, 6.6, 11, naveLength, 4.5, nave)
-  model.gable(0, centre, 11.1, 11, naveLength, 3, roof)
-  model.profile([[-11.5, 6.6], [-5.5, 6.6], [-5.5, 8.25]], centre, naveLength, roof)
-  model.profile([[5.5, 6.6], [11.5, 6.6], [5.5, 8.25]], centre, naveLength, roof)
+  donatoBody(model, nave, roof)
   donatoApse(model, roof)
   return model.finish('Santi Maria e Donato', donatoFinishes)
 }

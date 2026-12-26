@@ -62,6 +62,8 @@ export const earlyRoofForms = {
     'ducal-basilica-west': { form: 'terrace' },
     'ducal-campanile': { form: 'none' },
     'medieval-lido-san-nicolo-church': { form: 'mesh' },
+    // Santi Maria e Donato's model draws the apse cone, the nave, choir and transept gables and the aisle lean-tos.
+    'medieval-murano-donato-apse': { form: 'mesh' },
   },
   c1200: {
     ...torcello,
@@ -70,7 +72,7 @@ export const earlyRoofForms = {
     'ducal-ziani-basin': { form: 'mesh' },
     'ducal-basilica-west': { form: 'terrace' },
     'medieval-lido-san-nicolo-church': { form: 'mesh' },
-    // Santi Maria e Donato's model draws the apse cone, the nave gable and the aisle lean-tos, as at c. 1160.
+    // As at c. 1160: the apse cone, the nave, choir and transept gables and the aisle lean-tos.
     'medieval-murano-donato-apse': { form: 'mesh' },
     'medieval-riva-del-carbon-timber': { form: 'mesh' },
     'medieval-san-silvestro-palace': { form: 'gable', ridge: 'long' },

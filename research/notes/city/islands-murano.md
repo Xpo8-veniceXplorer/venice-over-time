@@ -49,7 +49,7 @@ The CTR raster of element 128093 (1994) is read through the regional WMS at 0.39
 
 ## Santi Maria e Donato
 
-The c. 1200 and c. 1346 model in [`early-donato.js`](../../../src/early-donato.js) is unchanged. From 1500 the church and the bell tower are two landmark models in [`murano-donato-editions.js`](../../../src/murano-donato-editions.js), each with its own evidence card. Their plans are the input's site clearances, which keep every island wall off the models in every edition, Today included ([island bake](islands-bake.md)).
+The c. 1160, c. 1200 and c. 1346 model in [`early-donato.js`](../../../src/early-donato.js) uses the surveyed body dimensions below. Rahtgens (1903, pp. 71–75, 96) assigns the nave, choir and non-projecting transept to a single campaign. The main ridge continues over the crossing. The early model omits the later annexes and keeps the walls behind the apse plain. From 1500 the church and the bell tower are two landmark models in [`murano-donato-editions.js`](../../../src/murano-donato-editions.js), each with its own evidence card. Their plans are the input's site clearances, which keep every island wall off the models in every edition, Today included ([island bake](islands-bake.md)).
 
 | Measurement | Value | Source |
 | --- | --- | --- |
