@@ -5,7 +5,7 @@ import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, nearestObservation, normalized, withHistory } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { hasPeople, showPeople } from './people-switch.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
@@ -134,9 +134,9 @@ try {
 // A link that sets a reading, sea level, terrain reference or hidden conjectural houses other than the default opens Evidence and readings,
 // on load and on Back or Forward. Early links always carry the sea level and reading, so their presence alone does not.
 // Opening or closing it holds across editions.
-const setsReading = ({ water, reading, inscription, arcades, houses, narthex, fosca, torcello, batario, cathedral, settlement, terrainReference }) =>
+const setsReading = ({ water, reading, inscription, arcades, crossing, houses, narthex, fosca, torcello, batario, cathedral, settlement, terrainReference }) =>
   water !== 'working' || reading !== defaultChurchReading || inscription !== inscriptionReading('') ||
-  Boolean(arcades || houses || narthex || fosca || torcello || batario || cathedral || settlement || terrainReference)
+  Boolean(arcades || crossing || houses || narthex || fosca || torcello || batario || cathedral || settlement || terrainReference)
 let readingsOpen = setsReading(state)
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
@@ -846,6 +846,7 @@ document.addEventListener('change', (event) => {
   }
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
+  else if (field.matches('[data-rialto-crossing]')) state.crossing = field.value === boatBridgeReading ? boatBridgeReading : ''
   else if (field.matches('[data-torcello-houses]')) state.houses = field.value === torcelloHouseReading ? torcelloHouseReading : ''
   else if (field.matches('[data-c1120-narthex]')) state.narthex = field.value === c1120Readings.narthex.value ? field.value : ''
   else if (field.matches('[data-c1100-fosca], [data-c1120-fosca], [data-c1160-torcello]')) {
@@ -1357,7 +1358,7 @@ window.addEventListener('popstate', () => {
     (state.era !== bovolo.edition || state.view !== '3d')
   const sampleOutOfView = infoControl.querySelector('[data-santa-croce-sample]') &&
     (previous.building !== state.building || previous.era !== state.era || previous.view !== state.view)
-  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.houses !== state.houses ||
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.crossing !== state.crossing || previous.houses !== state.houses ||
       previous.narthex !== state.narthex || previous.fosca !== state.fosca || previous.torcello !== state.torcello ||
       previous.batario !== state.batario || previous.cathedral !== state.cathedral || bovoloOutOfView || sampleOutOfView ||
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()

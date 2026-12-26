@@ -35,7 +35,7 @@ test('dated transitions distinguish known absences from undocumented site condit
   for (const era of earlier) {
     assert.ok(earlyLandmarksForEra(era).every(row => row.state === 'absent'), era)
   }
-  for (const siteId of ['ponte-di-rialto', 'campanile-di-san-marco', 'san-stae', 'arsenale']) {
+  for (const siteId of ['campanile-di-san-marco', 'san-stae', 'arsenale']) {
     assert.equal(stateOf('c1200', siteId), 'present')
     assert.equal(stateOf('c1346', siteId), 'present')
   }
@@ -48,10 +48,34 @@ test('dated transitions distinguish known absences from undocumented site condit
   for (const siteId of ['ponte-dell-accademia', 'santa-maria-della-salute', 'il-redentore']) {
     assert.ok(earlyEditionIds.every(era => stateOf(era, siteId) === 'absent'))
   }
-  const rialto = era => earlyLandmarksForEra(era).find(row => row.siteId === 'ponte-di-rialto')
-  assert.match(rialto('c1200').label.en, /on boats/)
-  assert.match(rialto('c1346').label.en, /on piles/)
-  assert.notEqual(rialto('c1200').note.it, rialto('c1346').note.it)
+})
+
+test('the Rialto rows record an absent bridge without denying the crossing, until the timber bridge of c. 1346', () => {
+  const row = era => earlyLandmarksForEra(era).find(({ siteId }) => siteId === 'ponte-di-rialto')
+  for (const era of earlyEditionIds) {
+    assert.equal(row(era).state, era === 'c1346' ? 'present' : 'absent', era)
+    // Dandolo, Agazzi, Malgarotto and Dorigo are each linked directly.
+    for (const part of ['rerumitalicarums121card/page/313', '978-88-6969-670-1-ch-02', 'conoscerevenezia.it/?p=22584', 'le-espressioni-d-arte-gli-edifici']) {
+      assert.ok(row(era).sources.some(({ url }) => url.includes(part)), `${era} ${part}`)
+    }
+  }
+  for (const era of ['421', 'c540', 'c700', 'c840']) {
+    assert.match(row(era).note.en, /do not describe how people crossed/, era)
+    assert.match(row(era).note.it, /non descrivono come lo si attraversasse/, era)
+  }
+  for (const era of ['c1000', 'c1050', 'c1100', 'c1120', 'c1160']) {
+    assert.match(row(era).note.en, /No bridge is recorded.*people did cross.*paid boatmen.*1264–1265.*draws no ferry/s, era)
+    assert.match(row(era).note.it, /non è attestato alcun ponte.*si attraversava.*pagavano i barcaioli.*1264–1265.*non disegna il traghetto/s, era)
+  }
+  assert.match(row('c1200').label.en, /Paid crossing.*no bridge by default/)
+  assert.match(row('c1200').label.it, /a pagamento.*nessun ponte per impostazione/)
+  assert.match(row('c1200').note.en, /bridge is absent but the crossing is not.*quartarolo.*1264–1265.*neither a bridge nor a ferry.*optional reading.*bridge on boats.*contested.*1173.*1180/s)
+  assert.match(row('c1200').note.it, /manca il ponte ma non l’attraversamento.*quartarolo.*1264–1265.*né un ponte né un traghetto.*lettura facoltativa.*ponte schematico su barche.*discussa.*1173.*1180/s)
+  assert.match(row('c1346').label.en, /Timber bridge on piles/)
+  assert.match(row('c1346').label.it, /Ponte di legno su pali/)
+  assert.ok(row('c1346').sources.some(({ url }) => url.includes('icapitolaridelle01veni/page/313/')))
+  assert.match(row('c1346').note.en, /1264–1265.*before 1264.*1255.*1310.*raised the bridge/s)
+  assert.match(row('c1346').note.it, /1264–1265.*prima del 1264.*1255.*1310.*alzarono il ponte/s)
 })
 
 test('the campanile notes keep the shaft’s disputed date and the records between 991 and 1148', () => {

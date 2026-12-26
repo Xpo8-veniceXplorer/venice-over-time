@@ -27,9 +27,22 @@ const futurePiazza = anchor('Future site of Piazza San Marco', 'Sito della futur
     it: 'Il punto indica la posizione della futura piazza come riferimento. La linea di riva in questo punto intorno al 540 è ignota.',
   },
 })
-const medievalBridge = {
-  source: 'Giovanni Malgarotto · Conoscere Venezia',
+const dandoloBridge = {
+  title: { en: 'Dandolo · Chronica, ed. Pastorello, p. 313', it: 'Dandolo · Chronica, a cura di Pastorello, p. 313' },
+  url: 'https://archive.org/details/rerumitalicarums121card/page/313/mode/1up',
+}
+const malgarottoBridge = {
+  title: { en: 'Giovanni Malgarotto · Conoscere Venezia', it: 'Giovanni Malgarotto · Conoscere Venezia' },
   url: 'https://www.conoscerevenezia.it/?p=22584',
+}
+const medievalCrossing = {
+  source: dandoloBridge.title.en,
+  sourceIt: dandoloBridge.title.it,
+  url: dandoloBridge.url,
+  citations: [{
+    title: { en: 'Agazzi (2023) · The Medieval Rialto, p. 11 and note 10', it: 'Agazzi (2023) · The Medieval Rialto, p. 11 e nota 10' },
+    url: 'https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf',
+  }, malgarottoBridge],
 }
 const earlyCityAnchors = {
   421: {
@@ -109,11 +122,12 @@ const earlyCityAnchors = {
     'ponte-di-rialto': {
       ...anchor('Rialto forum', 'Foro di Rialto', 'locator', {
         text: {
-          en: 'John the Deacon names the Rialto forum by 942–959. From a deed of 1112, Dorigo places it between San Bartolomeo and Santi Apostoli, on the left bank near the later bridge. In 976 a slaughter market lay on the far bank. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The forum’s extent and form remain unknown.',
-          it: 'Giovanni Diacono nomina il foro di Rialto entro il 942–959. Sulla base di un atto del 1112, Dorigo lo colloca tra San Bartolomeo e Santi Apostoli, sulla riva sinistra presso il futuro ponte. Nel 976 un mercato della carne si trovava sulla riva opposta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Estensione e forma del foro restano ignote.',
+          en: 'John the Deacon names the Rialto forum by 942–959. From a deed of 1112, Dorigo places it between San Bartolomeo and Santi Apostoli, on the left bank near the later bridge. In 976 a slaughter market lay on the far bank. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265. The forum’s extent and form remain unknown.',
+          it: 'Giovanni Diacono nomina il foro di Rialto entro il 942–959. Sulla base di un atto del 1112, Dorigo lo colloca tra San Bartolomeo e Santi Apostoli, sulla riva sinistra presso il futuro ponte. Nel 976 un mercato della carne si trovava sulla riva opposta. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265. Estensione e forma del foro restano ignote.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+        citations: [dandoloBridge, malgarottoBridge],
       }),
       // The pin stands on the forum's open ground (rialto-forum in research/data/early-rivoalto.json), which Dorigo places,
       // not at the later bridge in the Grand Canal, and opens the forum's record.
@@ -174,11 +188,12 @@ const earlyCityAnchors = {
     'ponte-di-rialto': {
       ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
         text: {
-          en: 'By 1100 a market of shops stood on the Rialto bank, on Gradenigo and Aurio land, round San Giovanni Elemosinario. The Gradenigo division of 1051 lists its shops, and in 1097 the Aurio brothers gave a row of them to the doge and people. Dorigo gives the first market block as about 89 × 71 m. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The number and layout of the stalls remain unknown.',
-          it: 'Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe, su terre Gradenigo e Aurio, attorno a San Giovanni Elemosinario. La divisione Gradenigo del 1051 ne elenca le botteghe, e nel 1097 i fratelli Aurio ne donarono una fila al doge e al popolo. Dorigo indica per il primo isolato del mercato circa 89 × 71 m. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Numero e disposizione delle bancarelle restano ignoti.',
+          en: 'By 1100 a market of shops stood on the Rialto bank, on Gradenigo and Aurio land, round San Giovanni Elemosinario. The Gradenigo division of 1051 lists its shops, and in 1097 the Aurio brothers gave a row of them to the doge and people. Dorigo gives the first market block as about 89 × 71 m. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265. The number and layout of the stalls remain unknown.',
+          it: 'Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe, su terre Gradenigo e Aurio, attorno a San Giovanni Elemosinario. La divisione Gradenigo del 1051 ne elenca le botteghe, e nel 1097 i fratelli Aurio ne donarono una fila al doge e al popolo. Dorigo indica per il primo isolato del mercato circa 89 × 71 m. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265. Numero e disposizione delle bancarelle restano ignoti.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+        citations: [dandoloBridge, malgarottoBridge],
       }),
       // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
       coordinate: [12.334988, 45.438595],
@@ -202,11 +217,12 @@ const earlyCityAnchors = {
     'ponte-di-rialto': {
       ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
         text: {
-          en: 'Around 1120 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The number and layout of the other stalls remain unknown.',
-          it: 'Intorno al 1120 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Numero e disposizione delle altre bancarelle restano ignoti.',
+          en: 'Around 1120 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265. The number and layout of the other stalls remain unknown.',
+          it: 'Intorno al 1120 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265. Numero e disposizione delle altre bancarelle restano ignoti.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+        citations: [dandoloBridge, malgarottoBridge],
       }),
       // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
       coordinate: [12.334988, 45.438595],
@@ -230,12 +246,13 @@ const earlyCityAnchors = {
     'ponte-di-rialto': {
       ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
         text: {
-          en: 'Around 1160 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. By February 1156 the stalls had multiplied: San Matteo was founded then on a tiny free plot among them, and the market had spread towards the rivus Magadessus, so the scene draws San Matteo outside the block and says in words what it cannot count. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180.',
-          it: 'Intorno al 1160 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Entro il febbraio 1156 le bancarelle si erano moltiplicate: San Matteo fu fondata allora su una minuscola area libera fra di esse, e il mercato si era esteso verso il rivus Magadessus, perciò la scena disegna San Matteo fuori dall’isolato e dice a parole ciò che non può contare. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa.',
+          en: 'Around 1160 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. By February 1156 the stalls had multiplied: San Matteo was founded then on a tiny free plot among them, and the market had spread towards the rivus Magadessus, so the scene draws San Matteo outside the block and says in words what it cannot count. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265.',
+          it: 'Intorno al 1160 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Entro il febbraio 1156 le bancarelle si erano moltiplicate: San Matteo fu fondata allora su una minuscola area libera fra di esse, e il mercato si era esteso verso il rivus Magadessus, perciò la scena disegna San Matteo fuori dall’isolato e dice a parole ciò che non può contare. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         sourceIt: 'Wladimiro Dorigo · Edifici medievali',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+        citations: [dandoloBridge, malgarottoBridge],
       }),
       // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
       coordinate: [12.334988, 45.438595],
@@ -274,11 +291,11 @@ const earlyCityAnchors = {
     },
   },
   c1200: {
-    'ponte-di-rialto': anchor('Rialto crossing on boats', 'Passaggio di Rialto su barche', 'structure', {
-      ...medievalBridge,
+    'ponte-di-rialto': anchor('Rialto ferry crossing', 'Traghetto di Rialto', 'locator', {
+      ...medievalCrossing,
       text: {
-        en: 'The early crossing is shown as a low deck on boats. Accounts differ on its date and the use of piles.',
-        it: 'Il primo passaggio è rappresentato come un impalcato basso su barche. Le fonti divergono sulla data e sull’uso di pali.',
+        en: 'People paid boatmen to cross here. Dandolo’s 14th-century chronicle says the fare was a quartarolo, a quarter of a denaro, until a timber bridge was built, which it places under 1264–1265. By default the map draws neither bridge nor ferry, as the landing places are unknown. Later accounts put a bridge here in the 12th century. An optional reading shows it on boats.',
+        it: 'Qui si pagavano i barcaioli per attraversare. Secondo la cronaca trecentesca di Dandolo la tariffa era un quartarolo, un quarto di denaro, finché non fu costruito un ponte di legno, che la cronaca colloca negli anni 1264–1265. Per impostazione la mappa non disegna né ponte né traghetto, perché i punti di approdo sono ignoti. Racconti più tardi pongono qui un ponte già nel XII secolo. Una lettura facoltativa lo mostra su barche.',
       },
     }),
   },
@@ -292,10 +309,14 @@ const earlyCityAnchors = {
       url: 'https://www.conoscerevenezia.it/?p=37190',
     }),
     'ponte-di-rialto': anchor('Rialto bridge on piles', 'Ponte di Rialto su pali', 'structure', {
-      ...medievalBridge,
+      ...medievalCrossing,
+      citations: [...medievalCrossing.citations, {
+        title: { en: 'Doge Pietro Gradenigo · Letter of 27 June 1310, no. 92', it: 'Doge Pietro Gradenigo · Lettera del 27 giugno 1310, n. 92' },
+        url: 'https://archive.org/details/icapitolaridelle01veni/page/313/mode/1up',
+      }],
       text: {
-        en: 'The 1255 rebuild stood on piles. The bridge was broken in 1310 and subsequently rebuilt.',
-        it: 'La ricostruzione del 1255 poggiava su pali. Il ponte fu interrotto nel 1310 e poi ricostruito.',
+        en: 'By 1346 a timber bridge on piles crossed here. The date of the first bridge is disputed: Dandolo places its building under 1264–1265, Agazzi before 1264. A chronicle attributed to Tiepolo says a bridge on boats was rebuilt on piles in 1255. A letter of 27 June 1310 says that the conspirators raised the bridge. Its width, height and condition around 1346 are uncertain.',
+        it: 'Nel 1346 qui c’era ormai un ponte di legno su pali. La data del primo ponte è discussa: Dandolo ne colloca la costruzione negli anni 1264–1265, Agazzi prima del 1264. Una cronaca attribuita al Tiepolo dice che nel 1255 un ponte su barche fu rifatto su pali. Secondo una lettera del 27 giugno 1310 i congiurati alzarono il ponte. Larghezza, altezza e stato intorno al 1346 sono incerti.',
       },
     }),
   },

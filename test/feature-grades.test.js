@@ -27,7 +27,10 @@ import { reviewWords } from '../src/review-common.js'
 import { bovoloCard, featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath, traceCard } from '../src/review-reader.js'
 import { carpaccioChimneys, roofFittingEvidence } from '../src/roof-fitting-evidence.js'
 import { santaLucia1913LocatorLayer } from '../src/santa-lucia-frontage-evidence.js'
-import { churchReadings, defaultChurchReading, settlementEditions, torcelloHouseReading, torcelloInscription, waterLevels } from '../src/state.js'
+import {
+  alternativeReading, boatBridgeReading, churchReadings, defaultChurchReading, settlementEditions, torcelloHouseReading,
+  torcelloInscription, waterLevels,
+} from '../src/state.js'
 import { editionSlot } from '../src/evidence-editions.js'
 
 globalThis.location ??= new URL('https://example.org')
@@ -170,9 +173,11 @@ test('every early site, terrain cell and block record resolves six grades and re
   const failures = []
   for (const eraId of earlyEditionIds) {
     // Each reading the reader can select: the c. 840 churches, the c. 540 Torcello houses, the c. 1200 Loredan
-    // arcades and the Torcello inscription. The block groups replace the absorbed sites, which keep their records.
+    // arcades and Rialto boat bridge, alone and together, and the Torcello inscription. The block groups replace the
+    // absorbed sites, which keep their records.
     const readings = eraId === 'c840' ? churchReadings : [defaultChurchReading]
-    const alternatives = ['', ...(eraId === 'c540' ? [torcelloHouseReading] : eraId === 'c1200' ? [arcadeReading] : [])]
+    const alternatives = ['', ...(eraId === 'c540' ? [torcelloHouseReading] : eraId === 'c1200' ? [arcadeReading, boatBridgeReading,
+      alternativeReading(eraId, { arcades: arcadeReading, crossing: boatBridgeReading })] : [])]
     for (const reading of readings) for (const alternative of alternatives) for (const absorbed of [false, true]) {
       for (const { properties: { id } } of earlySiteFeatures(eraId, reading, alternative, { absorbed }).features) {
         const inscriptions = id === torcelloInscription.featureId && torcelloInscription.eras.includes(eraId)

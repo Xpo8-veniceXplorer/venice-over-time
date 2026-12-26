@@ -13,7 +13,7 @@ import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-site
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { alternativeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
+import { alternativeReading, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import north from '../research/data/early-north.json' with { type: 'json' }
 import pact from '../research/data/early-pact.json' with { type: 'json' }
@@ -198,6 +198,55 @@ function arcadeControls(state, locale) {
       ${state.arcades === arcadeReading ? `<button class="notes" data-review-feature="${loredan}">Ca’ Loredan</button>` : ''}
       <button class="notes" data-review-feature="${timberHouse}">${it ? 'Casa in legno' : 'Timber house'}</button>
     </div>
+  </section>`
+}
+
+// c. 1200's reading of the Rialto crossing. By default no bridge stands and boatmen ferry people across. The other
+// reading draws the crossing on boats, which only later chroniclers date to the 12th century.
+const boatBridge = 'medieval-rialto-boats'
+const crossingText = {
+  heading: { en: 'The crossing at Rialto', it: 'L’attraversamento a Rialto' },
+  note: {
+    en: 'Andrea Dandolo’s 14th-century chronicle places the building of a timber bridge under 1264–1265. Until then, he writes, the canal divided the city and people paid boatmen a quartarolo, a quarter of a denaro, to cross. Agazzi also dates the bridge to the 13th century, before 1264, with ferries and barges before it. The default reading leaves the canal open (C). The ferry and its landings are omitted because the sources do not locate them.',
+    it: 'La cronaca trecentesca di Andrea Dandolo colloca la costruzione di un ponte di legno negli anni 1264–1265. Fino ad allora, scrive, il canale divideva la città e chi attraversava pagava ai barcaioli un quartarolo, un quarto di denaro. Anche Agazzi data il ponte al XIII secolo, prima del 1264, preceduto da traghetti e barche. Nella lettura predefinita il canale resta libero (C). Il traghetto e i suoi approdi non sono disegnati perché le fonti non ne precisano la posizione.',
+  },
+  tradition: {
+    en: 'The earlier dates, 1173 and about 1180, rest on later chroniclers. The other reading follows that tradition with a schematic crossing on boats. Its position, width and form are conjectural (C).',
+    it: 'Le date anteriori, il 1173 e il 1180 circa, si basano su cronisti più tardi. L’altra lettura segue questa tradizione con un passaggio schematico su barche. Posizione, larghezza e forma sono congetturali (C).',
+  },
+  shown: { en: 'Open canal, ferry omitted (Dandolo, Agazzi)', it: 'Canale libero, traghetto non disegnato (Dandolo, Agazzi)' },
+  other: { en: 'Bridge on boats (later chroniclers)', it: 'Ponte su barche (cronisti più tardi)' },
+  record: { en: 'Bridge on boats', it: 'Ponte su barche' },
+  sources: [
+    { title: { en: 'Andrea Dandolo, Chronica, ed. Pastorello, p. 313', it: 'Andrea Dandolo, Chronica, a cura di Pastorello, p. 313' },
+      url: 'https://archive.org/details/rerumitalicarums121card/page/313/mode/1up' },
+    { title: { en: 'Agazzi (2023), The Medieval Rialto, p. 11 and note 10', it: 'Agazzi (2023), The Medieval Rialto, p. 11 e nota 10' },
+      url: 'https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf' },
+    { title: { en: 'Giovanni Malgarotto, Il Ponte di Rialto (1173)', it: 'Giovanni Malgarotto, Il Ponte di Rialto (1173)' },
+      url: 'https://www.conoscerevenezia.it/?p=22584' },
+    { title: { en: 'Wladimiro Dorigo, Le espressioni d’arte: gli edifici (c. 1180)', it: 'Wladimiro Dorigo, Le espressioni d’arte: gli edifici (1180 circa)' },
+      url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/' },
+  ],
+}
+
+function crossingControls(state, locale) {
+  const text = crossingText
+  const crossing = state.crossing === boatBridgeReading ? boatBridgeReading : ''
+  return `<section class="model-note" aria-labelledby="rialto-crossing-heading">
+    <h3 id="rialto-crossing-heading">${h(text.heading[locale])}</h3>
+    <p>${h(text.note[locale])}</p>
+    <p>${h(text.tradition[locale])}</p>
+    <p class="reading-shown">${locale === 'it' ? 'La scena mostra: ' : 'The scene shows: '}${h((crossing ? text.other : text.shown)[locale])}.</p>
+    <div class="early-controls">
+      <label>${locale === 'it' ? 'Lettura dell’attraversamento' : 'Crossing reading'}
+        <select id="rialto-crossing" data-rialto-crossing>
+          ${option('', text.shown[locale], crossing)}
+          ${option(boatBridgeReading, text.other[locale], crossing)}
+        </select>
+      </label>
+    </div>
+    ${text.sources.map(({ url, title }) => storyCitation(url, title[locale])).join('')}
+    ${crossing ? `<div class="model-actions"><button class="notes" data-review-feature="${boatBridge}">${h(text.record[locale])}</button></div>` : ''}
   </section>`
 }
 
@@ -530,7 +579,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     </div></section>
     ${readings(earlyControls(era, state, locale), locale)}`
   const rt = reviewWords(locale)
-  const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale)
+  const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? crossingControls(state, locale) + arcadeControls(state, locale)
     : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale)
       : era.id === 'c1120' && place?.id === 'basilica-di-san-marco' ? earlyReadingControls(era, 'narthex', state, locale)
         : (era.id === 'c1100' || era.id === 'c1120') && place?.id === 'early-torcello' ? earlyReadingControls(era, 'fosca', state, locale)

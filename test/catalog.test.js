@@ -199,12 +199,12 @@ test('Malamocco is a modern reference and Metamauco appears as an unlocated pact
     assert.ok(!historicalEntry.includes('place='))
   }
 })
-test('the stable Rialto link resolves to a landscape or the correct bridge in both languages', () => {
+test('the stable Rialto link resolves to a landscape, the ferry crossing or the timber bridge in both languages', () => {
   const expected = {
     en: ['Rialto tidal area', 'Rialto tidal flats', 'Rivoalto banks', 'Rivoalto banks', 'Rialto forum', 'Rialto bank of 1051', 'Rialto market', 'Rialto market', 'Rialto market',
-      'Rialto crossing on boats', 'Rialto bridge on piles'],
+      'Rialto ferry crossing', 'Rialto bridge on piles'],
     it: ['Zona di marea di Rialto', 'Piane di marea di Rialto', 'Rive di Rivoalto', 'Rive di Rivoalto', 'Foro di Rialto', 'Riva di Rialto del 1051', 'Mercato di Rialto',
-      'Mercato di Rialto', 'Mercato di Rialto', 'Passaggio di Rialto su barche', 'Ponte di Rialto su pali'],
+      'Mercato di Rialto', 'Mercato di Rialto', 'Traghetto di Rialto', 'Ponte di Rialto su pali'],
   }
   for (const [locale, names] of Object.entries(expected)) {
     for (const [index, era] of editions(locale).slice(0, 11).entries()) {
@@ -212,7 +212,7 @@ test('the stable Rialto link resolves to a landscape or the correct bridge in bo
       const rialto = placeForEra(era, 'ponte-di-rialto', locale)
       assert.ok(list.includes(rialto))
       assert.equal(rialto.name, names[index])
-      assert.equal(rialto.type, index < 9 ? 'locator' : 'structure')
+      assert.equal(rialto.type, index < 10 ? 'locator' : 'structure')
       assert.equal(nearestObservation(rialto, era.year).title[locale], names[index])
       if (index < 9) {
         assert.ok(!list.some(({ name }) => /Ponte di Rialto|Palazzo Ducale|Basilica di San Marco|Teatro Malibran|San Pietro di Castello/.test(name)))
@@ -232,6 +232,22 @@ test('the stable Rialto link resolves to a landscape or the correct bridge in bo
       locale === 'en' ? /burned in 976.*Pietro I Orseolo/ : /bruciò nel 976.*Pietro I Orseolo/)
     assert.match(nearestObservation(placeForEra('c1000', 'ponte-di-rialto', locale), 1000).text[locale],
       locale === 'en' ? /942–959.*No bridge crossed the Grand Canal/ : /942–959.*Nessun ponte attraversava il Canal Grande/)
+    const crossing = id => nearestObservation(placeForEra(id, 'ponte-di-rialto', locale), eras.find(era => era.id === id).year)
+    for (const id of ['c1000', 'c1100', 'c1120', 'c1160']) {
+      assert.match(crossing(id).text[locale], locale === 'en' ? /No bridge crossed.*1173 at the earliest.*1264–1265/
+        : /Nessun ponte attraversava.*non prima del 1173.*1264–1265/, id)
+      assert.ok(crossing(id).citations.some(({ url }) => url.includes('rerumitalicarums121card/page/313')), id)
+    }
+    assert.match(crossing('c1200').text[locale], locale === 'en'
+      ? /paid boatmen.*quartarolo.*1264–1265.*neither bridge nor ferry.*optional reading.*on boats/
+      : /pagavano i barcaioli.*quartarolo.*1264–1265.*né ponte né traghetto.*lettura facoltativa.*su barche/)
+    assert.match(crossing('c1346').text[locale], locale === 'en'
+      ? /timber bridge on piles.*disputed.*1264–1265.*before 1264.*1255.*1310/
+      : /ponte di legno su pali.*discussa.*1264–1265.*prima del 1264.*1255.*1310/)
+    for (const id of ['c1200', 'c1346']) {
+      assert.match(crossing(id).url, /rerumitalicarums121card\/page\/313/, id)
+      assert.deepEqual(placeForEra(id, 'ponte-di-rialto', locale).coordinate, placeForEra('today', 'ponte-di-rialto').coordinate, id)
+    }
     assert.equal(placeForEra('today', 'ponte-di-rialto', locale).name, 'Ponte di Rialto')
     assert.equal(placeForEra('today', 'early-torcello', locale), undefined)
     assert.equal(placeForEra('today', 'early-torcello', locale, '421'), placeForEra('421', 'early-torcello', locale))
