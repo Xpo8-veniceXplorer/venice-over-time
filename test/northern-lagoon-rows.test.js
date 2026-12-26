@@ -127,6 +127,12 @@ test('the northeastern edge labels follow dated finds and keep the 840 pact sepa
     }
     assert.match(story('c1000', 'equilo'), /979–991.*Stavilo.*Acquilo/)
     assert.match(story('c1000', 'cittanova'), it ? /pesca e la caccia/ : /fishing and hunting/)
+    assert.match(story('c1050', 'cittanova'), it ? /1024.*data è discussa/ : /1024.*date is disputed/)
+    for (const era of ['c1120', 'c1160', 'c1200', 'c1346']) {
+      const office = placeForEra(era, 'early-cittanova', locale).observations[0]
+      assert.equal(office.year, 1106)
+      assert.match(office.text[locale], it ? /marzo 1106.*gastaldo/ : /March 1106.*gastaldo/)
+    }
     assert.match(story('c1200', 'equilo'), it ? /XII secolo.*VI secolo/ : /twelfth century.*sixth-century/s)
   }
 })
