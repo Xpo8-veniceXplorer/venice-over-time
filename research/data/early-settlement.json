@@ -206,7 +206,7 @@
     "saame-venezia-2": {
       "title": "SAAME, Documenti veneziani, Venezia 2 (acts dated at Rivoalto, 819)",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
-      "access": "Cited through research/notes/early/pre1000/island-geography.md."
+      "access": "Read in the SAAME edition, including the estate, immunities and note 6 on Dogaletto and the disputed privileges."
     },
     "bortoletto-2001": {
       "title": "Bortoletto, Insula Quaderni 7 (2001), on the early Rialto",
@@ -262,6 +262,11 @@
       "title": "SAAME · Documenti veneziani, Venezia 30, 1 July [996]",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-30/",
       "access": "Latin text and historical notes. The brothers are from Poveglia. The act names canals and marshes of San Zaccaria."
+    },
+    "mira-dogaletto": {
+      "title": "Comune di Mira, Sito Archeologico Abbazia dei SS. Ilario e Benedetto",
+      "url": "https://www.comune.mira.ve.it/vivere-il-comune/luoghi/sito-archeologico-abbazia-dei-ss-ilario-e-benedetto/",
+      "access": "Municipal site marker and excavation notice. Late tenth-century ecclesiastical structures and cemetery, followed by a larger church."
     }
   },
   "nuclei": [
@@ -3373,43 +3378,45 @@
         "c700": {
           "state": "absent",
           "text": {
-            "en": "No record.",
-            "it": "Nessuna attestazione."
+            "en": "Earlier finds at Dogaletto do not establish the presence of a monastery around 700.",
+            "it": "I reperti più antichi di Dogaletto non attestano la presenza di un monastero intorno al 700."
           }
         },
         "c840": {
           "state": "label",
           "text": {
-            "en": "Monastery on the mainland edge; chapel given in 819, works unfinished in [829]. It lies west of the terrain of the scene, so it is an edge label.",
-            "it": "Monastero sul margine di terraferma; cappella donata nell’819, lavori incompiuti nel [829]. Si trova a ovest del terreno della scena, perciò è un’etichetta di bordo."
+            "en": "The gift of 819, the stone assigned in the will of about 829 and a bequest in 853 suggest an active monastery around 840. Its label points west, beyond the terrain.",
+            "it": "Il dono dell’819, la pietra destinata nel testamento dell’829 circa e un lascito dell’853 fanno pensare a un monastero attivo intorno all’840. L’etichetta punta a ovest, oltre il terreno."
           }
         },
         "c1000": {
           "state": "label",
           "text": {
-            "en": "The ducal monastery on the mainland edge, where 10th-century doges were buried. West of the terrain of the scene, so an edge label.",
-            "it": "Il monastero ducale sul margine di terraferma, dove furono sepolti dogi del X secolo. A ovest del terreno della scena, perciò un’etichetta sul bordo."
+            "en": "Church buildings and a cemetery date from the late tenth century at Dogaletto. The label points beyond the western edge of the terrain.",
+            "it": "A Dogaletto gli edifici di culto e il cimitero risalgono alla fine del X secolo. L’etichetta punta oltre il margine occidentale del terreno."
           }
         }
       },
       "coordinate": [
-        12.198,
-        45.417
+        12.2013,
+        45.4178
       ],
-      "coordinateMethod": "early-sant-ilario",
-      "coordinateSourceId": "early-editions",
+      "coordinateMethod": "Rounded municipal site marker at Dogaletto di Mira. The radius covers uncertainty in the position of the early chapel.",
+      "coordinateSourceId": "mira-dogaletto",
       "radiusM": 300,
       "firstSecureDate": {
         "earliest": 819,
-        "latest": 829,
+        "latest": 819,
         "text": {
-          "en": "Agnello’s donation of 819, read through Castagnetti; stone for its works in the will of [829], whose dating SAAME calls very uncertain.",
-          "it": "Donazione di Agnello dell’819, letta tramite Castagnetti; pietra per i lavori nel testamento del [829], la cui datazione SAAME definisce assai incerta."
+          "en": "The Particiaci gave the chapel on the Una to San Servolo in May 819. The date of Giustiniano’s later will is uncertain.",
+          "it": "I Particiaci donarono la cappella sull’Una a San Servolo nel maggio 819. La data del successivo testamento di Giustiniano è incerta."
         }
       },
       "sourceIds": [
-        "castagnetti-1992",
+        "saame-venezia-2",
         "saame-venezia-4",
+        "saame-venezia-5",
+        "mira-dogaletto",
         "pre1000-southern-lagoon"
       ],
       "grades": {
