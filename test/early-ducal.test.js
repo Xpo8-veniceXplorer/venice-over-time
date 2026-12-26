@@ -78,6 +78,72 @@ test('the four church readings change the plan and its roof without moving the c
   assert.deepEqual(earlyDucalLandmarks('1500'), [])
 })
 
+// Metres from the outer south-west corner of the castle: x east along its south wall, y north along the Piazzetta.
+const castlePlan = () => {
+  const rings = id => {
+    const { type, coordinates } = features.find(({ properties }) => properties.id === id).geometry
+    return type === 'Polygon' ? coordinates : coordinates.map(([ring]) => ring)
+  }
+  const [origin, along] = rings('ducal-castrum')[0]
+  const metres = ([lng, lat]) => [(lng - origin[0]) * 111195 * Math.cos(origin[1] * Math.PI / 180), (lat - origin[1]) * 111195]
+  const [east, north] = metres(along)
+  const side = Math.hypot(east, north)
+  const local = point => {
+    const [x, y] = metres(point)
+    return [(x * east + y * north) / side, (y * east - x * north) / side]
+  }
+  const box = ring => {
+    const [xs, ys] = [0, 1].map(axis => ring.map(point => local(point)[axis]))
+    return { west: Math.min(...xs), east: Math.max(...xs), south: Math.min(...ys), north: Math.max(...ys) }
+  }
+  return { rings, local, box }
+}
+
+test('the north-west tower follows Galli beyond the north wall, clear of the entrance and all four churches', () => {
+  const { rings, local, box } = castlePlan()
+  const tower = rings('ducal-castrum-towers').map(box).reduce((a, b) => a.north > b.north ? a : b)
+  const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < .15, `${actual.toFixed(2)} m, expected ${expected} m`)
+  near(tower.east - tower.west, 14)
+  near(tower.south, 61)
+  near(tower.north, 75)
+  near(tower.south, box(rings('ducal-castrum')[0]).north)
+  assert.ok(tower.south > 59, 'the entrance 52–59 m north stays open')
+  assert.ok(tower.west < 0, 'the tower projects west')
+  // The tower is a rectangle on these axes, so a church is clear when no point along its outline falls inside.
+  for (const { geometry, properties: { id } } of features.filter(({ properties }) => properties.id.startsWith('ducal-first-'))) {
+    const outline = geometry.coordinates[0].map(local)
+    for (const [i, [x2, y2]] of outline.slice(1).entries()) {
+      const [x1, y1] = outline[i]
+      for (let t = 0; t <= 1; t += .01) {
+        const [x, y] = [x1 + t * (x2 - x1), y1 + t * (y2 - y1)]
+        assert.ok(x <= tower.west || x >= tower.east || y <= tower.south || y >= tower.north, id)
+      }
+    }
+  }
+})
+
+test('the hall leaves the south-west court open', () => {
+  const { rings, box } = castlePlan()
+  const court = box(rings('ducal-castrum')[1])
+  const hall = box(rings('ducal-castrum-hall')[0])
+  assert.ok(hall.south - court.south > 30, `${(hall.south - court.south).toFixed(1)} m of open court`)
+  assert.ok(hall.north < court.north && hall.west > court.west && hall.east < court.east)
+})
+
+test('the castle cites Galli at c. 840 and c. 1000 and discloses the canal and the conflicting tower', () => {
+  for (const era of ['c840', 'c1000']) {
+    for (const id of ['ducal-castrum', 'ducal-castrum-towers', 'ducal-castrum-hall']) {
+      assert.ok(earlySiteRecord(id, era).properties.sourceIds.includes('galli-1889-plan'), `${era} ${id}`)
+    }
+    const enclosure = earlySiteRecord('ducal-castrum', era).properties.note
+    assert.match(enclosure.en, /25\.70 m.*canal 7 m wide.*not drawn/)
+    assert.match(enclosure.it, /25,70 m.*canale largo 7 m.*Non è disegnato/)
+    const towers = earlySiteRecord('ducal-castrum-towers', era).properties.note
+    assert.match(towers.en, /MUVE places.*south-east.*Galli has no palace.*before 1173/)
+    assert.match(towers.it, /MUVE colloca.*sud-est.*Per Galli prima del 1173/)
+  }
+})
+
 test('the c. 840 enclosure exposes inferred masonry and unidentified rock in either language', () => {
   const id = 'ducal-castrum'
   const { wall, colour, roof } = appearanceFor('c840', id)
