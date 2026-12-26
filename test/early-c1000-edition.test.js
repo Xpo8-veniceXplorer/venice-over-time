@@ -109,6 +109,39 @@ test('southern lagoon locators separate the people of 996 and the tithe lists fr
   }
 })
 
+test('Poveglia has an island marker from c. 1000 through c. 1346 with a dated account at each step', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const texts = {}
+    for (const era of eras.filter(era => earlyEditionIds.includes(era.id))) {
+      const pins = placesForEra(era, locale).filter(place => place.id === 'early-poveglia')
+      assert.equal(pins.length, era.year < 1000 ? 0 : 1, era.id)
+      if (!pins.length) continue
+      const [place] = pins
+      assert.equal(place.type, 'locator')
+      assert.deepEqual(place.coordinate, [12.33167, 45.38167])
+      const [entry] = place.observations
+      assert.equal(entry.year, era.year)
+      const state = readState('?era=' + era.id + '&place=early-poveglia', eras, allPlaces)
+      texts[era.id] = earlyStory(era, place, entry, state, locale, '/')
+      assert.ok(texts[era.id].includes(entry.title[locale]))
+      if (era.year > 1000) assert.match(texts[era.id], /insediamenti-e-populi/)
+    }
+    assert.match(texts.c1050, /San Zaccaria.*1069/s)
+    assert.match(texts.c1100, /1069.*Sambatino.*Luprio.*S. Hermare/s)
+    assert.match(texts.c1120, locale === 'en' ? /1069.*1122.*cannot tell whether/s : /1069.*1122.*Non sappiamo se/s)
+    assert.match(texts.c1160, locale === 'en' ? /March 1163.*gastaldo.*three years earlier/s : /marzo 1163.*gastaldo.*tre anni prima/s)
+    assert.match(texts.c1200, locale === 'en' ? /1158.*1180.*rights belonged to Malamocco/s : /1158.*1180.*diritti di pesca spettavano a Malamocco/s)
+    assert.match(texts.c1346, locale === 'en' ? /October 1379.*1379 or 1380/s : /ottobre 1379.*1379 o al 1380/s)
+    for (const source of ['cronacadellaguer00chin', 'cennistoricisull00frar']) assert.ok(texts.c1346.includes(source))
+    for (const era of ['c1100', 'c1120', 'c1160']) {
+      const row = earlyCoverageRows.find(row => row.areaId === 'lido-mainland-edge' && row.eraId === era)
+      assert.match(row.gaps[0][locale], /Poveglia/)
+      assert.doesNotMatch(row.gaps[0][locale], /1107–1116/)
+    }
+  }
+})
+
 test('the reader and the catalogue open every c. 1000 place, terrain cell and review without throwing', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
@@ -259,7 +292,7 @@ test('the Fusina and Sant’Ilario pins open observations of their own at c. 100
   }
 })
 
-test('the c. 1000 place notes describe c. 1000 alone: c. 1200 and c. 1346 keep the note they had before', () => {
+test('the medieval dates use the appropriate sources for each place without carrying over the c. 1000 account', () => {
   const dated = placesForEra('c1000').filter(place => place.observations.some(({ year }) => year === 1000))
   assert.ok(dated.length >= 6, String(dated.length))
   for (const later of ['c1200', 'c1346']) {
@@ -269,11 +302,9 @@ test('the c. 1000 place notes describe c. 1000 alone: c. 1200 and c. 1346 keep t
       if (observation) assert.notEqual(observation.year, 1000, `${later} ${place.id}`)
     }
   }
-  for (const id of ['early-fusina', 'early-sant-ilario']) {
-    for (const later of ['c1200', 'c1346']) {
-      const place = placesForEra(later).find(place => place.id === id)
-      if (place) assert.ok(place.observations[0].year < 1000, `${later} ${id} ${place.observations[0].year}`)
-    }
+  for (const [era, year] of [['c1200', 1200], ['c1346', 1346]]) {
+    assert.equal(placeForEra(era, 'early-fusina').observations[0].year, year)
+    assert.equal(placeForEra(era, 'early-sant-ilario').observations[0].year, 819)
   }
 })
 
