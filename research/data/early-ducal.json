@@ -17,7 +17,7 @@
     "translatio-marci": {
       "title": "Translatio Marci Evangelistae Venetias, Latin text",
       "url": "https://historywalksvenice.com/translation/translatio-marci-evangelistae-venetias-latin/",
-      "rights": "Medieval text. Modern edition is cited for the stairs and upper room."
+      "rights": "Medieval text. Modern edition is cited for the stairs and upper room and for the building of the first church."
     },
     "di-lenardo-2025": {
       "title": "di Lenardo et al., Reconstructing Saint Mark’s Square in Venice, Heritage 8 (2025), §3.2.4 and figs. 2, 4–5",
@@ -83,13 +83,18 @@
         "it": "Martinelli (2003) ha pubblicato datazioni al radiocarbonio di legni strutturali provenienti dai carotaggi sotto la basilica. Il modello aggiornato colloca queste date, le successive rimisurazioni e un palo datato di recente in un’unica fase posteriore a un inizio nell’828, che assume dalla tradizione, e le ritiene compatibili con legni anteriori alla basilica dell’XI secolo. Non ne attribuisce nessuna alla prima chiesa e le età radiocarboniche vanno da 1176 a 905 BP. La data di ciascuna lettura della prima chiesa resta perciò C, dedotta dal testamento e dalla cronologia tradizionale."
       }
     },
+    "john-deacon-829": {
+      "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), pp. 109–110: the relics of Saint Mark, the palace chapel and the first church",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "rights": "Internet Archive scan of the 1890 edition. Historical facts cited."
+    },
     "john-deacon-976": {
       "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 139: the fire of 976 and the atrium of San Marco",
       "url": "https://archive.org/details/cronachevenezian00mont/page/139/mode/1up",
       "rights": "Internet Archive scan of the 1890 edition. Historical facts cited."
     },
     "john-deacon-1001": {
-      "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890): Pietro I Orseolo’s repairs, Pietro II Orseolo’s palace works and Otto III in the eastern tower (1001)",
+      "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890): Pietro I Orseolo’s repairs (pp. 140–141), Otto III in the eastern tower in 1001 (p. 162) and Pietro II Orseolo’s later palace works and chapel (p. 169)",
       "url": "https://archive.org/details/cronachevenezian00mont",
       "rights": "Internet Archive scan of the 1890 edition. Historical facts cited."
     }
@@ -292,8 +297,8 @@
           "it": "Prima San Marco, Cattaneo"
         },
         "note": {
-          "en": "Cattaneo proposed a three-aisled basilica of the Ravenna type. Lorenzoni reports that Forlati’s investigations failed to find the expected lateral wall foundations. Giustiniano’s will directs that stone from Equilo left over after the Sant’Ilario works and stone from Teofilato’s house in Torcello be used for San Marco. The document leaves their allocation and the exterior finish unknown. The nave, lower aisles, eastern apse and roof profile are schematic.",
-          "it": "Cattaneo propose una basilica a tre navate di tipo ravennate. Lorenzoni riferisce che le indagini di Forlati non individuarono le fondazioni attese dei muri laterali. Il testamento di Giustiniano destina a San Marco la pietra di Equilo avanzata dopo i lavori a Sant’Ilario e quella della casa di Teofilato a Torcello. Il documento non precisa dove furono impiegate né quale fosse la finitura esterna. Navata centrale, navate laterali ribassate, abside orientale e profilo della copertura sono schematici."
+          "en": "Cattaneo proposed a three-aisled basilica of the Ravenna type. Lorenzoni reports that Forlati’s investigations failed to find the expected lateral wall foundations. Giustiniano’s will directs that stone from Equilo left over after the Sant’Ilario works and stone from Teofilato’s house in Torcello be used for San Marco. The document leaves their allocation and the exterior finish unknown. The nave, lower aisles, eastern apse and roof profile are schematic. John the Deacon, writing about 1000, says that Giustiniano kept Saint Mark’s relics in a chapel at a corner of his palace, began the church and died before it was finished, and that his brother Giovanni completed it. The Translatio credits the building to Giovanni alone, beside the palace, on the likeness of the church he had seen over the Lord’s tomb in Jerusalem, and says he had it painted in many colours. Neither account gives measurements or settles which plan is right.",
+          "it": "Cattaneo propose una basilica a tre navate di tipo ravennate. Lorenzoni riferisce che le indagini di Forlati non individuarono le fondazioni attese dei muri laterali. Il testamento di Giustiniano destina a San Marco la pietra di Equilo avanzata dopo i lavori a Sant’Ilario e quella della casa di Teofilato a Torcello. Il documento non precisa dove furono impiegate né quale fosse la finitura esterna. Navata centrale, navate laterali ribassate, abside orientale e profilo della copertura sono schematici. Giovanni Diacono, che scrive intorno al 1000, dice che Giustiniano custodì le reliquie di san Marco in una cappella in un angolo del suo palazzo, iniziò la chiesa e morì prima che fosse finita, e che il fratello Giovanni la portò a termine. La Translatio attribuisce la costruzione al solo Giovanni, accanto al palazzo, a somiglianza della chiesa che aveva visto a Gerusalemme sopra il sepolcro del Signore, e dice che la fece dipingere a molti colori. Nessuno dei due racconti fornisce misure o stabilisce quale pianta sia corretta."
         },
         "grades": {
           "position": "C",
@@ -306,6 +311,8 @@
         "sourceIds": [
           "lorenzoni",
           "will-829",
+          "john-deacon-829",
+          "translatio-marci",
           "procuratoria-chronology",
           "basilica-timbers"
         ],
@@ -354,8 +361,8 @@
           "it": "Prima San Marco, Forlati"
         },
         "note": {
-          "en": "Lorenzoni reports that Forlati identified stonework he judged to be ninth-century in two southern pier foundations and proposed a domed cross. Di Lenardo and colleagues question the tall elevation in their rendering of his proposal. The model approximates the cross plan and shows one schematic dome over the crossing. The single displayed dome simplifies the published domed-cross proposal. The 10 m wall mass and its roof are illustrative; the plan comparison does not measure their heights or identify the roof covering.",
-          "it": "Lorenzoni riferisce che Forlati riconobbe nelle fondazioni di due pilastri meridionali murature che attribuì al IX secolo e propose una pianta a croce con cupole. Di Lenardo e colleghi giudicano poco plausibile l’altezza dell’alzato nella loro ricostruzione della proposta. Il modello riprende per grandi linee la pianta a croce e mostra una cupola schematica all’incrocio dei bracci. La cupola unica mostrata semplifica la proposta pubblicata di una croce con cupole. Il volume murario di 10 m e la copertura sono indicativi; il confronto planimetrico non ne misura le altezze né identifica il manto di copertura."
+          "en": "Lorenzoni reports that Forlati identified stonework he judged to be ninth-century in two southern pier foundations and proposed a domed cross. Di Lenardo and colleagues question the tall elevation in their rendering of his proposal. The model approximates the cross plan and shows one schematic dome over the crossing. The single displayed dome simplifies the published domed-cross proposal. The 10 m wall mass and its roof are illustrative; the plan comparison does not measure their heights or identify the roof covering. John the Deacon, writing about 1000, says that Giustiniano kept Saint Mark’s relics in a chapel at a corner of his palace, began the church and died before it was finished, and that his brother Giovanni completed it. The Translatio credits the building to Giovanni alone, beside the palace, on the likeness of the church he had seen over the Lord’s tomb in Jerusalem, and says he had it painted in many colours. Neither account gives measurements or settles which plan is right.",
+          "it": "Lorenzoni riferisce che Forlati riconobbe nelle fondazioni di due pilastri meridionali murature che attribuì al IX secolo e propose una pianta a croce con cupole. Di Lenardo e colleghi giudicano poco plausibile l’altezza dell’alzato nella loro ricostruzione della proposta. Il modello riprende per grandi linee la pianta a croce e mostra una cupola schematica all’incrocio dei bracci. La cupola unica mostrata semplifica la proposta pubblicata di una croce con cupole. Il volume murario di 10 m e la copertura sono indicativi; il confronto planimetrico non ne misura le altezze né identifica il manto di copertura. Giovanni Diacono, che scrive intorno al 1000, dice che Giustiniano custodì le reliquie di san Marco in una cappella in un angolo del suo palazzo, iniziò la chiesa e morì prima che fosse finita, e che il fratello Giovanni la portò a termine. La Translatio attribuisce la costruzione al solo Giovanni, accanto al palazzo, a somiglianza della chiesa che aveva visto a Gerusalemme sopra il sepolcro del Signore, e dice che la fece dipingere a molti colori. Nessuno dei due racconti fornisce misure o stabilisce quale pianta sia corretta."
         },
         "grades": {
           "position": "C",
@@ -369,6 +376,8 @@
           "lorenzoni",
           "di-lenardo-2025",
           "will-829",
+          "john-deacon-829",
+          "translatio-marci",
           "procuratoria-chronology",
           "basilica-timbers"
         ],
@@ -418,8 +427,8 @@
           "it": "Prima San Marco, Dorigo"
         },
         "note": {
-          "en": "Dorigo proposed a small cross-shaped church with one dome in the area of the present crypt. Di Lenardo and colleagues favour his plan with an atrium in their comparison with surviving fabric. Lorenzoni questions Dorigo’s low floor level relative to the putative San Teodoro wall. The model places the chapel at local grade and shows the west atrium separately. The local display grade is not a recovered ninth-century floor datum. Agreement in a plan comparison does not resolve subsidence, the original floor level or the dome height. The displayed height is schematic.",
-          "it": "Dorigo propose una piccola chiesa a croce con una cupola nell’area dell’attuale cripta. Nel confronto con le strutture superstiti, Di Lenardo e colleghi ritengono più plausibile la sua pianta con atrio. Lorenzoni mette in dubbio la quota bassa del pavimento rispetto al presunto muro di San Teodoro. Il modello colloca la cappella alla quota del terreno e mostra a parte l’atrio occidentale. La quota locale di rappresentazione non è una quota pavimentale del IX secolo accertata. La corrispondenza nel confronto planimetrico non risolve la subsidenza, la quota del pavimento originario o l’altezza della cupola. L’altezza mostrata è schematica."
+          "en": "Dorigo proposed a small cross-shaped church with one dome in the area of the present crypt. Di Lenardo and colleagues favour his plan with an atrium in their comparison with surviving fabric. Lorenzoni questions Dorigo’s low floor level relative to the putative San Teodoro wall. The model places the chapel at local grade and shows the west atrium separately. The local display grade is not a recovered ninth-century floor datum. Agreement in a plan comparison does not resolve subsidence, the original floor level or the dome height. The displayed height is schematic. John the Deacon, writing about 1000, says that Giustiniano kept Saint Mark’s relics in a chapel at a corner of his palace, began the church and died before it was finished, and that his brother Giovanni completed it. The Translatio credits the building to Giovanni alone, beside the palace, on the likeness of the church he had seen over the Lord’s tomb in Jerusalem, and says he had it painted in many colours. Neither account gives measurements or settles which plan is right.",
+          "it": "Dorigo propose una piccola chiesa a croce con una cupola nell’area dell’attuale cripta. Nel confronto con le strutture superstiti, Di Lenardo e colleghi ritengono più plausibile la sua pianta con atrio. Lorenzoni mette in dubbio la quota bassa del pavimento rispetto al presunto muro di San Teodoro. Il modello colloca la cappella alla quota del terreno e mostra a parte l’atrio occidentale. La quota locale di rappresentazione non è una quota pavimentale del IX secolo accertata. La corrispondenza nel confronto planimetrico non risolve la subsidenza, la quota del pavimento originario o l’altezza della cupola. L’altezza mostrata è schematica. Giovanni Diacono, che scrive intorno al 1000, dice che Giustiniano custodì le reliquie di san Marco in una cappella in un angolo del suo palazzo, iniziò la chiesa e morì prima che fosse finita, e che il fratello Giovanni la portò a termine. La Translatio attribuisce la costruzione al solo Giovanni, accanto al palazzo, a somiglianza della chiesa che aveva visto a Gerusalemme sopra il sepolcro del Signore, e dice che la fece dipingere a molti colori. Nessuno dei due racconti fornisce misure o stabilisce quale pianta sia corretta."
         },
         "grades": {
           "position": "C",
@@ -433,6 +442,8 @@
           "lorenzoni",
           "di-lenardo-2025",
           "will-829",
+          "john-deacon-829",
+          "translatio-marci",
           "procuratoria-chronology",
           "basilica-timbers"
         ],
@@ -545,8 +556,8 @@
           "it": "Prima San Marco, Herzner"
         },
         "note": {
-          "en": "As reported by Lorenzoni, Herzner inferred galleries from the stairs in the west wall and three apses from the crypt. His reconstruction joins these clues in a three-aisled church with a shorter transept and a large crypt. The link between east and west and the model’s roof and elevations are inferred. Herzner’s original article was not available in full in the retained source check; this alternative follows Lorenzoni’s account. The galleries and three apses are an attributed reconstruction, not a complete excavated ninth-century plan.",
-          "it": "Secondo il resoconto di Lorenzoni, Herzner dedusse le tribune dalle scale nel muro occidentale e le tre absidi dalla cripta. La sua ricostruzione riunisce questi indizi in una chiesa a tre navate, con un transetto più corto e un’ampia cripta. Il raccordo tra est e ovest, le coperture e gli alzati del modello sono ipotetici. L’articolo originale di Herzner non era disponibile integralmente nella verifica delle fonti conservata; questa ipotesi segue il resoconto di Lorenzoni. Le tribune e le tre absidi sono una ricostruzione attribuita, non una pianta completa del IX secolo accertata dallo scavo."
+          "en": "As reported by Lorenzoni, Herzner inferred galleries from the stairs in the west wall and three apses from the crypt. His reconstruction joins these clues in a three-aisled church with a shorter transept and a large crypt. The link between east and west and the model’s roof and elevations are inferred. Herzner’s original article was not available in full in the retained source check; this alternative follows Lorenzoni’s account. The galleries and three apses are an attributed reconstruction, not a complete excavated ninth-century plan. John the Deacon, writing about 1000, says that Giustiniano kept Saint Mark’s relics in a chapel at a corner of his palace, began the church and died before it was finished, and that his brother Giovanni completed it. The Translatio credits the building to Giovanni alone, beside the palace, on the likeness of the church he had seen over the Lord’s tomb in Jerusalem, and says he had it painted in many colours. Neither account gives measurements or settles which plan is right.",
+          "it": "Secondo il resoconto di Lorenzoni, Herzner dedusse le tribune dalle scale nel muro occidentale e le tre absidi dalla cripta. La sua ricostruzione riunisce questi indizi in una chiesa a tre navate, con un transetto più corto e un’ampia cripta. Il raccordo tra est e ovest, le coperture e gli alzati del modello sono ipotetici. L’articolo originale di Herzner non era disponibile integralmente nella verifica delle fonti conservata; questa ipotesi segue il resoconto di Lorenzoni. Le tribune e le tre absidi sono una ricostruzione attribuita, non una pianta completa del IX secolo accertata dallo scavo. Giovanni Diacono, che scrive intorno al 1000, dice che Giustiniano custodì le reliquie di san Marco in una cappella in un angolo del suo palazzo, iniziò la chiesa e morì prima che fosse finita, e che il fratello Giovanni la portò a termine. La Translatio attribuisce la costruzione al solo Giovanni, accanto al palazzo, a somiglianza della chiesa che aveva visto a Gerusalemme sopra il sepolcro del Signore, e dice che la fece dipingere a molti colori. Nessuno dei due racconti fornisce misure o stabilisce quale pianta sia corretta."
         },
         "grades": {
           "position": "C",
@@ -559,6 +570,8 @@
         "sourceIds": [
           "lorenzoni",
           "will-829",
+          "john-deacon-829",
+          "translatio-marci",
           "procuratoria-chronology",
           "basilica-timbers"
         ],
@@ -1098,8 +1111,8 @@
       "height": 0,
       "surfaceColour": "rgba(129, 122, 108, 0.55)",
       "note": {
-        "en": "The castle of the doges at c. 1000. In 976 the rebels could not force it; they fired the houses opposite, and the fire took the palace. Pietro I Orseolo repaired it, and in 1001 Otto III lodged within its walls (John the Deacon; date B). The footprint is the enclosure of c. 840 (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
-        "it": "Il castello dei dogi intorno al 1000. Nel 976 i ribelli non riuscirono a forzarlo; appiccarono il fuoco alle case di fronte, e l’incendio raggiunse il palazzo. Pietro I Orseolo lo restaurò, e nel 1001 Ottone III alloggiò entro le sue mura (Giovanni Diacono; data B). L’impronta è la cinta dell’840 circa (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+        "en": "The castle of the doges at c. 1000. In 976 the rebels could not force it; they fired the houses opposite, and the fire took the palace. Pietro I Orseolo undertook its repair, and in 1001 Otto III lodged within its walls (John the Deacon; date B). The footprint is the enclosure of c. 840 (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "Il castello dei dogi intorno al 1000. Nel 976 i ribelli non riuscirono a forzarlo; appiccarono il fuoco alle case di fronte, e l’incendio raggiunse il palazzo. Pietro I Orseolo ne intraprese il restauro e nel 1001 Ottone III alloggiò entro le sue mura (Giovanni Diacono; data B). L’impronta è la cinta dell’840 circa (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
       },
       "grades": {
         "height": "N",
@@ -1138,8 +1151,8 @@
       "height": 0,
       "surfaceColour": "rgba(129, 122, 108, 0.55)",
       "note": {
-        "en": "The palace hall at c. 1000. In 976 the fire the rebels set took the palace, and Pietro I Orseolo repaired it; Pietro II Orseolo finished the palace works and built a chapel inside it, clad in marble and gold (John the Deacon). The footprint is the hall of c. 840 (C). John the Deacon dates the works on the palace, not this hall: that it survived the fire of 976, or was rebuilt on its old plan, is inferred, so its date at c. 1000 is C, as c. 1050 and c. 1120 grade it. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
-        "it": "La sala del palazzo intorno al 1000. Nel 976 l’incendio appiccato dai ribelli prese il palazzo, e Pietro I Orseolo lo restaurò; Pietro II Orseolo completò i lavori del palazzo e vi costruì una cappella rivestita di marmo e d’oro (Giovanni Diacono). L’impronta è la sala dell’840 circa (C). Giovanni Diacono data i lavori del palazzo, non questa sala: che sia sopravvissuta all’incendio del 976, o sia stata ricostruita sulla pianta precedente, è dedotto, perciò la sua data intorno al 1000 è C, come la valutano il 1050 e il 1120 circa. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+        "en": "The palace hall at c. 1000. The palace burned in 976. John the Deacon says Pietro I Orseolo undertook repairs at his own expense. John places Pietro II Orseolo’s completion of the works and his chapel adorned with marble and gold between events of 1004 and 1006. The map leaves those later works out. The footprint is the hall of c. 840 (C). John the Deacon dates the works on the palace, not this hall: that it survived the fire of 976, or was rebuilt on its old plan, is inferred, so its date at c. 1000 is C, as c. 1050 and c. 1120 grade it. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "La sala del palazzo intorno al 1000. Il palazzo bruciò nel 976. Secondo Giovanni Diacono Pietro I Orseolo ne intraprese il restauro a proprie spese. Giovanni colloca tra eventi del 1004 e del 1006 il completamento dei lavori da parte di Pietro II Orseolo e la costruzione della cappella che questi ornò di marmo e d’oro. La carta omette questi lavori successivi. L’impronta è la sala dell’840 circa (C). Giovanni Diacono data i lavori del palazzo, non questa sala: che sia sopravvissuta all’incendio del 976, o sia stata ricostruita sulla pianta precedente, è dedotto, perciò la sua data intorno al 1000 è C, come la valutano il 1050 e il 1120 circa. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
       },
       "grades": {
         "height": "N",
@@ -1159,8 +1172,8 @@
       "height": 0,
       "surfaceColour": "rgba(169, 158, 144, 0.6)",
       "note": {
-        "en": "The first San Marco as Pietro I Orseolo repaired it after the fire of 976, in Dorigo’s reading of the plan. c. 1000 draws this plan alone, with its atrium: John the Deacon names the doors of San Marco’s atrium in 976, and Di Lenardo et al. favour the crypt-based plan with an atrium against the surviving fabric. The other three readings belong to c. 840, where the reader can choose among them. John the Deacon records the fire and the repair (date B); Demus reads a repair, not a rebuilding. The footprint is that of the reading (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
-        "it": "Il primo San Marco restaurato da Pietro I Orseolo dopo l’incendio del 976, nella lettura della pianta di Dorigo. Il 1000 circa rappresenta solo questa pianta, con il suo atrio: Giovanni Diacono nomina le porte dell’atrio di San Marco nel 976, e Di Lenardo et al. preferiscono la pianta basata sulla cripta, con atrio, nel confronto con le strutture superstiti. Le altre tre letture appartengono all’840 circa, dove il lettore può scegliere tra di esse. Giovanni Diacono registra l’incendio e il restauro (data B); Demus vi legge un restauro, non una ricostruzione. L’impronta è quella della lettura (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+        "en": "The first San Marco after the fire of 976, in Dorigo’s reading of the plan. c. 1000 draws this plan alone, with its atrium: John the Deacon names the doors of San Marco’s atrium in 976, and Di Lenardo et al. favour the crypt-based plan with an atrium against the surviving fabric. The other three readings belong to c. 840, where the reader can choose among them. John the Deacon says that Pietro I Orseolo undertook the restoration at his own expense (date B). The extent of the work is unknown. The footprint is that of the reading (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "Il primo San Marco dopo l’incendio del 976, nella lettura della pianta di Dorigo. Il 1000 circa rappresenta solo questa pianta, con il suo atrio: Giovanni Diacono nomina le porte dell’atrio di San Marco nel 976, e Di Lenardo et al. preferiscono la pianta basata sulla cripta, con atrio, nel confronto con le strutture superstiti. Le altre tre letture appartengono all’840 circa, dove il lettore può scegliere tra di esse. Giovanni Diacono scrive che Pietro I Orseolo intraprese il restauro a proprie spese (data B). Non si conosce l’entità dei lavori. L’impronta è quella della lettura (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
       },
       "grades": {
         "height": "N",
@@ -1171,7 +1184,8 @@
         "lorenzoni",
         "di-lenardo-2025",
         "procuratoria-chronology",
-        "john-deacon-976"
+        "john-deacon-976",
+        "john-deacon-1001"
       ]
     },
     "ducal-first-dorigo-atrium": {
@@ -1180,8 +1194,8 @@
       "height": 0,
       "surfaceColour": "rgba(169, 158, 144, 0.6)",
       "note": {
-        "en": "The atrium of the first San Marco in Dorigo’s reading, drawn with his plan, the one c. 1000 shows. John the Deacon names its doors in 976, when Pietro IV Candiano tried to escape through them from the burning palace (B for 976). He records that Pietro I Orseolo restored the church and the palace after the fire, but says nothing more of the atrium, so that it still stood around 1000 is inferred (date C). The footprint is that of the reading (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
-        "it": "L’atrio del primo San Marco nella lettura di Dorigo, disegnato con la sua pianta, quella che il 1000 circa rappresenta. Giovanni Diacono ne nomina le porte nel 976, quando Pietro IV Candiano tentò di fuggire da lì dal palazzo in fiamme (B per il 976). Registra che Pietro I Orseolo restaurò la chiesa e il palazzo dopo l’incendio, ma non dice altro dell’atrio, perciò che esistesse ancora intorno al 1000 è dedotto (data C). L’impronta è quella della lettura (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+        "en": "The atrium of the first San Marco in Dorigo’s reading, drawn with his plan, the one c. 1000 shows. John the Deacon names its doors in 976, when Pietro IV Candiano tried to escape through them from the burning palace (B for 976). He records that Pietro I Orseolo undertook to restore the church and the palace after the fire, but says nothing more of the atrium, so that it still stood around 1000 is inferred (date C). The footprint is that of the reading (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "L’atrio del primo San Marco nella lettura di Dorigo, disegnato con la sua pianta, quella che il 1000 circa rappresenta. Giovanni Diacono ne nomina le porte nel 976, quando Pietro IV Candiano tentò di fuggire da lì dal palazzo in fiamme (B per il 976). Registra che Pietro I Orseolo si impegnò a restaurare la chiesa e il palazzo dopo l’incendio, ma non dice altro dell’atrio, perciò che esistesse ancora intorno al 1000 è dedotto (data C). L’impronta è quella della lettura (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
       },
       "grades": {
         "height": "N",
@@ -1192,7 +1206,8 @@
         "lorenzoni",
         "di-lenardo-2025",
         "procuratoria-chronology",
-        "john-deacon-976"
+        "john-deacon-976",
+        "john-deacon-1001"
       ]
     }
   }
