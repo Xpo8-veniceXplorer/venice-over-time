@@ -115,6 +115,34 @@ test('Sant’Ilario separates the disputed double dedication from dated sales an
   }
 })
 
+test('Ammiana separates the three communities and dates the records of occupation', () => {
+  const entries = histories['early-ammiana']
+  assert.ok(!entries.some(item => item.year === 1230))
+  const namesake = entries.find(item => item.year === 1226)
+  const canons = entries.find(item => item.year === 1437)
+  assert.equal(namesake.grade, 'C')
+  assert.equal(canons.grade, 'A')
+  assert.ok(canons.url.endsWith('bsb10004152?page=161'))
+  const [inquiry, sale, deed, fishery, tradition, judgment, order, visit, union] =
+    [1232, 1241, 1273, 1297, 1350, 1397, 1419, 1423, 1438].map(year => entries.find(item => item.year === year))
+  assert.deepEqual([inquiry, sale, deed, fishery, tradition, judgment, order, visit, union].map(item => item.grade),
+    ['A', 'C', 'A', 'A', 'C', 'A', 'A', 'A', 'B'])
+  for (const locale of ['en', 'it']) {
+    assert.match(namesake.text[locale], /Margherita.*Filippo e Giacomo.*Ammiana.*San Felice.*(Venice|Venezia)/)
+    assert.match(canons.text[locale], /46.*18.*San Girolamo.*27 .*1437.*Giustiniani.*prior.*1437/)
+    assert.match(inquiry.dateLabel[locale], /10 .* 1232/)
+    assert.match(inquiry.text[locale], /Sant’Andrea.*61.*Castello.*Torcello.*1231.*15[,.]000.*1232/)
+    assert.match(sale.text[locale], /Bartolomeo.*San Felice.*Costanziaco.*San Maffio/)
+    assert.match(deed.text[locale], /Betino.*San Felice.*Lido Bianco.*Jacobina.*San Lorenzo.*Mugla.*Gajardo.*150/)
+    assert.match(fishery.text[locale], /Treviso.*Albano.*Sant’Andrea.*Lanzono/)
+    assert.match(tradition.text[locale], /1758.*1397.*1419.*San Lorenzo/)
+    assert.match(judgment.text[locale], /Paliaga.*Torcello.*Mazzorbo/)
+    assert.match(order.text[locale], /1419.*1417.*(quarter|quarto).*Filippo e Giacomo/)
+    assert.match(visit.text[locale], /1422.*(one priest|un solo sacerdote).*1423.*Barozzi.*(nobody|nessuno)/)
+    assert.match(union.text[locale], /1438.*(Eugenius|Eugenio) IV.*Murano.*1439/)
+  }
+})
+
 test('the Brenta cut predates the compensation and the 1174 evidence of an abbey bank', () => {
   const cut = histories['early-fusina'].find(item => item.year === 1143)
   const peace = histories['early-sant-ilario'].find(item => item.year === 1144)

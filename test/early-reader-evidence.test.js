@@ -397,6 +397,20 @@ test('Ammiana’s medieval stories distinguish founding from occupation and keep
   }
 })
 
+test('the Lido Bianco deed and the count at Sant’Andrea appear only after 1200', () => {
+  for (const locale of ['en', 'it']) {
+    const card = era => placeForEra(era, 'early-ammiana', locale).observations[0]
+    assert.doesNotMatch(card('c1200').text[locale], /Lido Bianco|61 |1273/)
+    const later = card('c1346')
+    assert.match(later.text[locale], /1273.*San Felice.*Lido Bianco.*61 .*1232.*Sant’Andrea/)
+    assert.match(later.text[locale], locale === 'it' ? /badessa di San Lorenzo/ : /abbess of San Lorenzo/)
+    assert.match(later.text[locale], locale === 'it' ? /Resta incerta la data del trasferimento/ : /moved to Venice remains uncertain/)
+    for (const page of [332, 342, 343, 345, 352]) {
+      assert.ok(later.citations.some(c => c.url.endsWith('bsb10004161?page=' + page)))
+    }
+  }
+})
+
 test('the protection of San Felice is dated from the closing formula and the regest', () => {
   for (const locale of ['en', 'it']) {
     const it = locale === 'it'
