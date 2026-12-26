@@ -8,8 +8,8 @@ import { URL } from 'node:url'
 export const documents = new Map(['/', '/it/', '/research/', '/it/research/', '/about/', '/it/about/'].flatMap(page =>
   [...new Set([page, page.slice(0, -1) || '/', page + 'index.html'])].map(path => [path, page])))
 export const pages = [...new Set(documents.values())]
-// Browsers check for a new release on every visit. CloudFront keeps each version's copy.
-export const pageCache = 'public, max-age=0, s-maxage=31536000, must-revalidate'
+// Browsers and shared caches check for a new release on every visit.
+export const pageCache = 'public, max-age=0, must-revalidate'
 const placeholder = 'data-release=""'
 
 /**

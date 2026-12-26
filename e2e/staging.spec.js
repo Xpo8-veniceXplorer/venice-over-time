@@ -124,10 +124,15 @@ test('a running atlas keeps its own imports and assets across publish and restor
     }
     await sharedView.close()
 
+    const slashless = await context.newPage()
+    await slashless.goto(origin + '/it?era=1500')
+    expect(await slashless.evaluate(() => new URL('research/?note=a', location.href).pathname)).toBe('/it/research/')
+    await slashless.close()
+
     await stageCollection(a, stage)
     const restored = await context.newPage()
     await restored.goto(origin + '/it/index.html' + entry)
-    expect(new URL(restored.url()).pathname).toBe('/it/index.html')
+    expect(new URL(restored.url()).pathname).toBe('/it/')
     await expect(restored.locator('html')).toHaveAttribute('data-release', prefixA)
 
     // Both original tabs are still alive. Each can request an uncached asset.

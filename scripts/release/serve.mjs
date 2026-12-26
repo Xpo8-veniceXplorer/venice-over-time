@@ -70,6 +70,8 @@ export function createStageServer(directory) {
         const page = documents.has(path) &&
           publicPage(await readFile(join(stage, target, current, 'index.html'), 'utf8'), target.slice('releases/'.length), current)
         if (!page) return reply(response, 307, { Location: '/' + target + current + search })
+        // The pages build some links from their own address, so it needs its slash.
+        if (path !== current) return reply(response, 307, { Location: current + search })
         response.writeHead(200, {
           'Cache-Control': pageCache,
           'Content-Length': Buffer.byteLength(page),

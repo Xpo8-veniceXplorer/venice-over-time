@@ -139,9 +139,10 @@ Resources:
           const path = request.uri
           const release = path.match(/^\/releases\/([a-f0-9]{64})(\/.*)?$/)
           // Only pages leave the former address. A tab still open there keeps loading its
-          // release's files, which a redirect to another origin would block.
+          // release's files, which a redirect to another origin would block. The first
+          // publish after the stack's update sets "pages", once the new name resolves.
           const visited = documents[release ? release[2] || '/' : path]
-          if (visited && request.headers.host.value !== '${DomainName}')
+          if (visited && request.headers.host.value === '${FormerDomainName}' && await read('pages'))
             return reply(301, {
               location: 'https://${DomainName}' + (release ? '/releases/' + release[1] : '') + visited +
                 search(request.querystring),
@@ -160,6 +161,8 @@ Resources:
             const version = await read('current')
             if (!/^[a-f0-9]{64}$/.test(version)) return reply(503, {})
             if (path !== manifest && await read('pages') === version) {
+              // The pages build some links from their own address, so it needs its slash.
+              if (path !== current) return reply(307, { location: current + search(request.querystring) })
               request.uri = '/pages/' + version + current + 'index.html'
               return request
             }

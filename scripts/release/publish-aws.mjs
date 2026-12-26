@@ -113,7 +113,8 @@ export async function publish(input) {
     // "pages" names the release whose pages answer at their plain addresses. While it differs
     // from "current", as for a release from before them, the function redirects to the release.
     const puts = [{ Key: 'current', Value: version }]
-    if (list(bucket, `pages/${version}/`).size) puts.push({ Key: 'pages', Value: version })
+    const plainPages = list(bucket, `pages/${version}/`)
+    if (pages.every(page => plainPages.has(`pages/${version}${page}index.html`))) puts.push({ Key: 'pages', Value: version })
     aws('cloudfront-keyvaluestore', 'update-keys', '--kvs-arn', store,
       '--puts', JSON.stringify(puts), '--if-match', ETag)
     return version

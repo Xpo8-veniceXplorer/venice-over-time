@@ -25,7 +25,7 @@ function viewerRequest(values) {
     body.push(line.slice(indent))
   }
   // CloudFormation fills in the template's own names.
-  const code = body.join('\n').replaceAll('${DomainName}', site)
+  const code = body.join('\n').replaceAll('${DomainName}', site).replaceAll('${FormerDomainName}', formerSite)
   assert.doesNotMatch(code, /\$\{/)
   assert.match(code, /^import cf from 'cloudfront'$/m)
   const cf = {
@@ -113,7 +113,14 @@ test('a plain address serves its release pages without a redirect, as the stagin
   await withStage({ ...files, 'collection-manifest.json': '{}' }, async (stage, origin) => {
     const stored = join(stage, 'pages', version)
     assert.deepEqual(await writePages(join(stage, 'releases', version), stored, version), Object.keys(files))
-    for (const url of ['/', '/index.html', '/?era=1500&place=x', '/it', '/it/', '/research', '/it/research/index.html', '/about/', '/it/about']) {
+    // The pages' own relative links need the slash, as from /it to /it/research/.
+    for (const [url, target] of [['/index.html', '/'], ['/it?era=1500', '/it/?era=1500'], ['/research', '/research/'], ['/it/research/index.html', '/it/research/'], ['/it/about', '/it/about/']]) {
+      const expected = await fetch(origin + url, { redirect: 'manual' })
+      const result = await handler(viewerEvent(url))
+      assert.deepEqual([expected.status, result.statusCode], [307, 307], url)
+      assert.deepEqual([expected.headers.get('location'), result.headers.location.value], [target, target], url)
+    }
+    for (const url of ['/', '/?era=1500&place=x', '/it/', '/research/', '/it/research/', '/about/', '/it/about/']) {
       const expected = await fetch(origin + url, { redirect: 'manual' })
       assert.equal(expected.status, 200, url)
       assert.equal(expected.headers.get('cache-control'), pageCache, url)
@@ -153,6 +160,9 @@ test('pages at the former address move to the new one, and open tabs there keep 
     assert.equal(result.statusCode, 301, url)
     assert.equal(result.headers.location.value, 'https://' + site + target, url)
   }
+  // Until the first publish with plain pages, the new address may not resolve yet.
+  const before = await viewerRequest({ access: 'public', current: version })(viewerEvent('/', { host: formerSite }))
+  assert.equal(before.headers.location.value, release + '/')
   assert.equal((await former(release + '/city/tiles/14/1/2.pbf')).uri, release + '/city/tiles/14/1/2.pbf')
   assert.equal((await former('/collection-manifest.json')).headers.location.value, release + '/collection-manifest.json')
 })
