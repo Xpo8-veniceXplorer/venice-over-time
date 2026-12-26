@@ -344,10 +344,13 @@ test('Ammiana distinguishes the age of reused amphorae, burials and habitation',
     assert.match(graves, it ? /Anfore del VI secolo.*VIII o IX secolo/ : /Sixth-century amphorae.*eighth or ninth century/)
     const note = id => placeForEra(id, 'early-ammiana', locale).observations[0]
     assert.match(note('c840').text[locale], it ? /lastra di pietra.*isole vicine/ : /stone slab.*neighbouring islands/)
-    assert.equal(note('c840').citations.filter(c => c.url === 'https://fontesistrie.eu/840_PL').length, 1)
+    assert.equal(note('c840').url, 'https://fontesistrie.eu/840_PL')
+    const { sources } = earlySiteRecord('ammiana-cemetery', 'c700')
+    for (const id of ['c540', 'c700', 'c840', 'c1000', 'c1050']) {
+      assert.ok(note(id).citations.some(c => c.url === sources['ammiana-modrzewska-2016'].url))
+    }
     for (const id of ['c1000', 'c1050']) {
       assert.match(note(id).text[locale], it ? /uso funerario.*XI secolo/ : /burial use.*eleventh century/)
-      assert.ok(note(id).citations.some(c => c.url === note('c840').url))
     }
   }
 })
