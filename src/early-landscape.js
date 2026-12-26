@@ -494,7 +494,7 @@ const northScenarioChannels = new Set([
 ])
 // Terrain has no roof. The c. 1200 and c. 1346 northern and Lido cells follow the cells before 900.
 const medievalLagoonZones = new Set([
-  'adriatic', 'altinum', 'ammiana', 'ammiana-motta', 'brenta-sant-ilario', 'brenta-southern', 'costanziaco',
+  'adriatic', 'altinum', 'ammiana', 'ammiana-motta', 'brenta-sant-ilario', 'brenta-southern', 'costanziaco', 'fusina-embankment',
   'costanziaco-la-cura', 'east-barrier', 'lagoon', 'landward-marsh', 'lido-barrier', 'mainland', 'malamocco-inlet',
   'murano-flats', 'northern-margin', 'san-francesco-marsh', 'san-francesco-monastery-ground', 'san-nicolo-inlet',
   'san-nicolo-shore', 'sant-erasmo', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-cathedral-ground', 'torcello-channel',
@@ -535,6 +535,21 @@ const rivoaltoEarlyZones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south', 'rivoalto-creeks', 'rivoalto-marsh-islands',
 ])
+const brentaTerrain = {
+  'c1200-brenta-sant-ilario-1': {
+    en: 'The Brenta reached the Sant’Ilario delta after the cut of 1143. A mouth near Santa Marta was closed in 1191. Its identification with the older branch is probable. This band shows the direction of inflow near Fusina. The separate mouths, the width and the depth around 1200 remain uncertain.',
+    it: 'Il Brenta raggiunse il delta di Sant’Ilario dopo il taglio del 1143. Nel 1191 fu chiusa una foce presso Santa Marta, probabilmente quella del ramo più antico. La fascia indica la direzione del deflusso presso Fusina. Restano incerte le singole foci, la larghezza e la profondità intorno al 1200.',
+  },
+  'c1346-brenta-southern-1': {
+    en: 'The cut ordered in 1324 ran west of the bank towards Volpego. The provincial atlas dates the diversion’s completion to 1327. The band ends at the tidal flats opposite San Marco in Boccalama. Its width and bed level are model assumptions. The changing flats give no date for the closure of a mouth.',
+    it: 'Lo scavo ordinato nel 1324 correva a ovest dell’argine verso Volpego. L’atlante provinciale data al 1327 il completamento della deviazione. La fascia termina nelle piane di marea di fronte a San Marco in Boccalama. La larghezza e la quota del fondo sono ipotesi del modello. Il variare delle piane non data la chiusura di una foce.',
+  },
+  'c1346-fusina-embankment-1': {
+    en: 'In 1339 councillors inspected the bank ordered in 1324 and proposed raising it by two and a half feet. This is a change in height. The model uses the same dry ground level as at Rialto to keep the bank above all three mean water levels. Its exact line, width and crest elevation are unknown.',
+    it: 'Nel 1339 i consiglieri ispezionarono l’argine ordinato nel 1324 e proposero di rialzarlo di due piedi e mezzo. La misura indica un dislivello. Il modello usa la stessa quota di terreno asciutto di Rialto per tenere l’argine sopra i tre livelli medi dell’acqua. Restano ignoti il tracciato preciso, la larghezza e la quota di sommità.',
+  },
+}
+
 const cannaregio1200Terrain = {
   'medieval-grand-canal': {
     en: 'Position and date grade C refer to the broad course and presence of the Grand Canal. The bank lines, widths, bed level and lining are schematic or unknown.',
@@ -638,7 +653,7 @@ export function earlyLandscape(eraId, water = 'working') {
         : eraId === 'c1100' ? terrain1100Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1120' ? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1160' ? terrain1160Notes[properties.zone] ?? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
-      const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
+      const medievalNote = brentaTerrain[properties.id] ?? (eraId === 'c1200' && cannaregio1200Terrain[properties.zone])
       const giudeccaNote = giudeccaTerrain[properties.zone]
       // On the natural archipelago the 2002 survey and the archipelago explain their own cells; a row's general note follows.
       const ownNote = natural.has(eraId)

@@ -33,7 +33,12 @@ const campoRialtoRoad421 = {
 }
 const campoRialtoSource = north.sources['altinum-campo-rialto']
 
-const northernPlaceRecords = {
+const earlyPlaceRecords = {
+  'early-fusina': {
+    c1160: 'medieval-brenta-north-course',
+    c1200: 'medieval-brenta-north-course',
+    c1346: 'medieval-fusina-embankment',
+  },
   'early-altinum': {
     '421': 'altinum-episcopal-church-site',
     c540: 'altinum-episcopal-church',
@@ -529,7 +534,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const c1050Works = era.id === 'c1050' && place.id === 'early-torcello' && state.cathedral === c1050Readings.cathedral.value
   const firstChurch = era.id === 'c840' && place.id === 'basilica-di-san-marco'
   const id = c1050Works ? c1050ReadingText.cathedral.record
-    : firstChurch ? `ducal-first-${state.reading}` : place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
+    : firstChurch ? `ducal-first-${state.reading}` : place.recordId ?? earlyPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
   // The inscription readings date the first church, so they apply only to the editions they cover.
   const inscription = id === torcello.featureId && record && torcello.eras.includes(era.id) ? inscriptionControls(state, locale, record.sources) : ''
@@ -546,9 +551,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p><p>${h(campoRialtoRoad421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
-  const related = era.id !== 'c540' ? []
-    : place.id === 'early-altinum' ? ['altinum-campo-rialto-late']
-      : place.id === 'early-lio-piccolo' ? ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond'] : []
+  const related = era.id === 'c1346' && place.id === 'early-fusina' ? ['medieval-brenta-south-course']
+    : era.id === 'c540' && place.id === 'early-altinum' ? ['altinum-campo-rialto-late']
+      : era.id === 'c540' && place.id === 'early-lio-piccolo' ? ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond'] : []
   const relatedLinks = related.map(id => {
     const item = earlySiteRecord(id, era.id, state.reading)
     return item ? `<button class="notes" data-review-feature="${id}">${h(item.properties.label[locale])}</button>` : ''

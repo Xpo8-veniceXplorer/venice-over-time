@@ -185,6 +185,16 @@
       "url": "https://doi.org/10.4000/geomorphologie.9815",
       "rights": "OpenEdition article. Citation only."
     },
+    "med-zendrini": {
+      "title": "Bernardino Zendrini, Memorie storiche, I (1811), pp. 10, 21, 29–31, tav. I",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10052634",
+      "rights": {"en": "Public-domain text. The Bayerische Staatsbibliothek scans are cited only.", "it": "Testo di pubblico dominio. Le scansioni della Bayerische Staatsbibliothek sono solo citate."}
+    },
+    "med-atlante-brenta": {
+      "title": "Provincia di Venezia, Atlante geologico, pp. 303–305, 308–309, figg. 7.13, 7.18",
+      "url": "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf",
+      "rights": {"en": "Citation only. The river courses are schematic. No map image reused.", "it": "Solo citazione. I corsi fluviali sono schematici. Nessuna carta riprodotta."}
+    },
     "med-dalpaos": {
       "title": "Luigi D’Alpaos, L’evoluzione morfologica della laguna di Venezia (2010), pp. 21–25",
       "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
@@ -1264,7 +1274,7 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Brenta toward the Sant’Ilario delta", "it": "Brenta verso il delta di Sant’Ilario"},
-        "note": {"en": "The 1143 diversion sent the Brenta into the lagoon at the Sant’Ilario delta. The mouth shifted and was reopened repeatedly. The ribbon suggests the direction near Fusina around 1200. The exact reach and banks are uncertain.", "it": "La deviazione del 1143 immise il Brenta in laguna nel delta di Sant’Ilario. La foce si spostò e fu riaperta più volte. La fascia suggerisce la direzione presso Fusina intorno al 1200. Il tracciato e le sponde esatti sono incerti."},
+        "note": {"en": "The 1143 diversion sent the Brenta into the lagoon at the Sant’Ilario delta. Bondesan and Furlanetto suggest that the older mouth was the one Venice closed in 1191 near Santa Marta. A second branch flowed out south of Fusina. The ribbon shows the general direction of flow around 1200. Individual mouths and banks remain uncertain.", "it": "La deviazione del 1143 immise il Brenta in laguna nel delta di Sant’Ilario. Secondo Bondesan e Furlanetto la foce più antica era probabilmente quella chiusa da Venezia nel 1191 presso Santa Marta. Un secondo ramo sfociava a sud di Fusina. La fascia indica la direzione generale del deflusso intorno al 1200. Le singole foci e le sponde restano incerte."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
@@ -1275,7 +1285,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.247418, 45.393959], [12.250424, 45.408987], [12.249422, 45.422016], [12.248578, 45.421984], [12.249576, 45.409013], [12.246582, 45.394041], [12.247418, 45.393959]]
+          [[12.250425, 45.408977], [12.249422, 45.422016], [12.248578, 45.421984], [12.249575, 45.409023], [12.246562, 45.39898], [12.248628, 45.394848], [12.253765, 45.390738], [12.263188, 45.388914], [12.263412, 45.389486], [12.254235, 45.391262], [12.249372, 45.395152], [12.247438, 45.39902], [12.250425, 45.408977]]
         ]
       },
       "properties": {
@@ -1284,9 +1294,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Brenta turned to the south", "it": "Brenta deviato verso sud"},
-        "note": {"en": "The 1324 works redirected the Brenta south via the Volpadego and Resta d’aio. The ribbon infers the direction around 1346. The exact course and banks are uncertain.", "it": "I lavori del 1324 deviarono il Brenta a sud per il Volpadego e la Resta d’aio. La fascia suggerisce la direzione intorno al 1346. Il corso e le sponde esatti sono incerti."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
+        "note": {"en": "The new cut led fresh water south along the landward side of the bank. Bondesan and Furlanetto date the turn to 1324. The provincial atlas places the completion of the diversion to Volpego in 1327. By about 1346 the model shows the outlet opposite San Marco in Boccalama. The course and width are approximate. The mouth at Fusina was repeatedly opened and closed until 1438–39.", "it": "Il nuovo scavo convogliava le acque dolci verso sud, sul lato occidentale dell’argine. Bondesan e Furlanetto datano la svolta al 1324. L’atlante provinciale colloca nel 1327 il completamento della deviazione verso Volpego. Per il 1346 circa il modello mostra lo sbocco di fronte a San Marco in Boccalama. Tracciato e larghezza sono indicativi. La foce di Fusina fu più volte aperta e chiusa fino al 1438–39."},
+        "grades": {"position": "C", "footprint": "C", "height": "N", "roof": "N", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-brenta", "med-atlante-brenta", "med-zendrini", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -1295,7 +1305,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.251852, 45.42796], [12.253749, 45.424285], [12.254748, 45.42018], [12.254912, 45.4202], [12.253911, 45.424315], [12.252008, 45.428], [12.251852, 45.42796]]
+          [[12.251069, 45.450038], [12.249079, 45.454019], [12.248921, 45.453981], [12.250931, 45.449962], [12.261923, 45.444965], [12.262913, 45.440016], [12.25743, 45.435032], [12.251839, 45.427985], [12.253749, 45.424285], [12.254747, 45.420184], [12.254916, 45.416004], [12.253218, 45.409011], [12.250013, 45.398995], [12.251729, 45.395967], [12.255652, 45.393251], [12.261166, 45.391547], [12.261234, 45.391653], [12.255748, 45.393349], [12.251871, 45.396033], [12.250187, 45.399005], [12.253382, 45.408989], [12.255084, 45.415996], [12.254913, 45.420196], [12.253911, 45.424315], [12.252021, 45.427975], [12.25757, 45.434968], [12.263087, 45.439984], [12.262077, 45.445035], [12.251069, 45.450038]]
         ]
       },
       "properties": {
@@ -1303,10 +1313,10 @@
         "eras": ["c1346"],
         "kind": "land",
         "height": 0,
-        "label": {"en": "Early Fusina embankment", "it": "Primo argine presso Fusina"},
-        "note": {"en": "D’Alpaos places the argine di intestadura works in the 14th century. A start in 1330 remains unverified. The short reach is a schematic location for the works. Their extent and stage of completion around 1346 are inferred.", "it": "D’Alpaos colloca nel XIV secolo i lavori dell’argine di intestadura. L’avvio nel 1330 resta da verificare. Il breve tratto indica schematicamente la zona dei lavori. Estensione e grado di completamento intorno al 1346 sono ipotetici."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dalpaos", "med-brenta", "med-modern-map"],
+        "label": {"en": "The embankment from the Bottenigo to Boccalama", "it": "L’argine dal Bottenigo a Boccalama"},
+        "note": {"en": "A decree of 1324 ordered a bank from the Bottenigo mouth, between Marghera and Fusina, to a point opposite San Marco in Boccalama. Zendrini gives about five miles. Orders of 1327–1329 called for the closure of several freshwater outlets. Some remained open. In 1339 the councillors inspected the bank and called for a raise of two and a half feet. A September decree specified that the Volpatico should stay open. The date grade covers the recorded bank. The line and width shown around 1346 are schematic. The order gives no finished crest level. The northern extension is uncertain and omitted.", "it": "Una parte del 1324 ordinò un argine dalla foce del Bottenigo, fra Marghera e Fusina, fino di fronte a San Marco in Boccalama. Zendrini indica circa cinque miglia. Tra il 1327 e il 1329 si dispose la chiusura di varie bocche d’acqua dolce, ma alcune rimasero aperte. Nel 1339 i consiglieri ispezionarono l’argine e ne chiesero il rialzo di due piedi e mezzo. Una parte di settembre prescrisse di lasciare aperto il Volpatico. Il grado della data riguarda l’argine documentato. Il tracciato e la larghezza indicati per il 1346 circa sono schematici. L’ordine non dà la quota finale della sommità. Il prolungamento a nord, incerto, non è rappresentato."},
+        "grades": {"position": "C", "footprint": "C", "height": "N", "roof": "N", "appearance": "C", "date": "A"},
+        "sourceIds": ["med-zendrini", "med-atlante-brenta", "med-dalpaos", "med-brenta", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },

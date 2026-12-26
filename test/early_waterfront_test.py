@@ -98,6 +98,32 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 self.assertEqual("san-marco-settlement-ground" in zones, era in ("c700", "c840", "c1000"))
                 self.assertEqual("rivoalto-channel" in zones, era in ("421", "c540", "c700", "c840", "c1000"))
                 self.assertEqual("grand-canal-1500" in zones, era == "1500")
+                self.assertEqual("fusina-embankment" in zones, era == "c1346")
+                self.assertEqual("brenta-southern" in zones, era == "c1346")
+
+    def test_brenta_runs_west_of_the_bank_and_reaches_volpego(self):
+        terrain = self.terrain["c1346"]
+        bank = project(self.medieval["medieval-fusina-embankment"])
+        river = project(self.medieval["medieval-brenta-south-course"])
+        cut = union_all([g for f, g in terrain if f["zone"] == "brenta-southern"])
+        # The 1324 order puts the new cut on the western side. Test the whole regional
+        # channel against the plan, then compare their positions down the parallel reach.
+        self.assertTrue(cut.disjoint(bank))
+        self.assertTrue(cut.covers(river))
+        for lat in (45.42, 45.41, 45.404, 45.398):
+            section = project(LineString([(12.24, lat), (12.27, lat)]))
+            self.assertLess(section.intersection(cut).bounds[2], section.intersection(bank).bounds[0])
+        # The mouth is open at the Motte. The intervening flats towards Boccalama
+        # change class with the scenario. The plan does not carry the cut to the island.
+        mouth = project(Point(12.2633, 45.3892))
+        self.assertTrue(cut.contains(mouth))
+        self.assertLess(river.distance(mouth), .1)
+        for scenario, water_level in enumerate(SCENARIOS):
+            with self.subTest(water=water_level):
+                self.assertLess(bank.difference(surfaces(terrain, scenario, "land")).area, .01)
+                self.assertTrue(surfaces(terrain, scenario, "channel").covers(cut))
+                old = project(self.medieval["medieval-brenta-north-course"])
+                self.assertTrue(surfaces(self.terrain["c1200"], scenario, "channel").covers(old))
 
     def test_early_ducal_ground_faces_a_connected_tidal_basin(self):
         terrain1050 = load("early-lagoon/geometry-c1050.json")["editions"]["c1050"]["features"]

@@ -70,10 +70,11 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.ok(eras.every(era => ['c1200', 'c1346'].includes(era)), id)
     assert.ok(types.includes(kind), id)
     assert.deepEqual(Object.keys(grades).sort(), attributes, id)
+    const flatPlan = id === 'medieval-fusina-embankment' || id === 'medieval-brenta-south-course'
     assert.ok(Object.entries(grades).every(([attribute, grade]) =>
       /^[A-D]$/.test(grade) || (grade === 'N' && (kind === 'locator' ? !['position', 'date'].includes(attribute)
-        : attribute === 'roof' && (height === 0 || rooflessEarlyVolume(properties))))), id)
-    assert.equal(grades.date, unresolvedShapes.has(id) ? 'D' : 'C', id)
+        : attribute === 'height' && flatPlan && height === 0 || attribute === 'roof' && (height === 0 || rooflessEarlyVolume(properties))))), id)
+    assert.equal(grades.date, unresolvedShapes.has(id) ? 'D' : id === 'medieval-fusina-embankment' ? 'A' : 'C', id)
     if (unresolvedShapes.has(id)) assert.equal(grades.footprint, 'D', id)
     assert.ok(Number.isFinite(height) && height >= 0 && Number.isFinite(base) && base >= 0 && base <= height, id)
     if (['land', 'water', 'marsh'].includes(kind)) assert.equal(height, 0, id)
@@ -81,7 +82,9 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.ok(sourceIds.length && sourceIds.length === new Set(sourceIds).size, id)
     for (const sourceId of new Set([...sourceIds, ...(c1200SiteEvidence[id]?.sourceIds ?? []), ...(c1346SiteEvidence[id]?.sourceIds ?? [])])) {
       const source = sources[sourceId]
-      assert.ok(source?.title.trim() && source.rights.trim(), sourceId)
+      assert.ok(source?.title.trim(), sourceId)
+      const { rights } = source
+      assert.ok(typeof rights === 'string' ? rights.trim() : rights.en.trim() && rights.it.trim(), sourceId)
       assert.equal(new URL(source.url).protocol, 'https:', sourceId)
       cited.add(sourceId)
     }
@@ -190,9 +193,9 @@ test('dated records support inferred phases in the bilingual evidence notes', ()
     ['san-daniele-lake', 'med-commemoriali', ['1220', '1200']],
     ['arsenale-nuovo', 'med-commemoriali', ['1325', '1326', '1346']],
     ['rialto-timber-decks', 'med-rialto', ['1255', '1310', '1346']],
-    ['brenta-north-course', 'med-brenta', ['1143', '1200']],
-    ['brenta-south-course', 'med-brenta', ['1324', '1346']],
-    ['fusina-embankment', 'med-dalpaos', ['1330', '1346']],
+    ['brenta-north-course', 'med-brenta', ['1143', '1191', '1200']],
+    ['brenta-south-course', 'med-atlante-brenta', ['1324', '1327', '1346', '1438–39']],
+    ['fusina-embankment', 'med-zendrini', ['1324', '1327', '1329', '1339', '1346']],
     ['zanipolo-gothic-works', 'med-zanipolo', ['1333', '1368', '1346']],
     ['frari-rio', 'med-frari', ['1250', '1346']],
     ['frari-older-church', 'med-frari', ['1250', '1346']],
@@ -203,6 +206,29 @@ test('dated records support inferred phases in the bilingual evidence notes', ()
     assert.ok(sourceIds.includes(sourceId), id)
     for (const year of years) {
       assert.ok(note.en.includes(year) && note.it.includes(year), id + ' ' + year)
+    }
+  }
+})
+
+test('the recorded embankment and inferred river path have separate dates and no modelled heights', () => {
+  for (const [name, date] of [['fusina-embankment', 'A'], ['brenta-south-course', 'C']]) {
+    const { id, grades, sourceIds } = get(name).properties
+    assert.deepEqual(grades, { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date })
+    assert.equal(earlySiteRecord(id, 'c1200'), undefined)
+    assert.deepEqual(earlySiteRecord(id, 'c1346').properties.grades, grades)
+    for (const locale of ['en', 'it']) {
+      const card = earlyFeatureCard(id, 'c1346', undefined, locale)
+      const none = locale === 'en' ? 'Not applicable' : 'Non applicabile'
+      assert.deepEqual([...card.matchAll(/<dd>(.*?)<\/dd>/g)].map(m => m[1]), ['C', 'C', none, none, 'C', date])
+      assert.doesNotMatch(card, /1330/)
+      for (const key of ['med-zendrini', 'med-atlante-brenta']) {
+        assert.ok(sourceIds.includes(key))
+        assert.ok(card.includes(sources[key].url) && card.includes(sources[key].rights[locale]))
+      }
+      if (date === 'A') {
+        assert.match(card, /Volpatico/)
+        assert.match(card, locale === 'en' ? /called for a raise of two and a half feet/ : /chiesero il rialzo di due piedi e mezzo/)
+      } else assert.match(card, /Volpego/)
     }
   }
 })
