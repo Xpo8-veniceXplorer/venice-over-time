@@ -374,6 +374,9 @@ function buildPlaceLists(locale) {
       if (!observation) return []
 
       const entry = { ...place, district: locale === 'it' ? place.districtIt : place.district, observations: [observation] }
+      if (place.id === 'early-cittanova' && era.year <= 540) {
+        return [{ ...entry, name: locale === 'it' ? 'Sito di Cittanova' : 'Cittanova site' }]
+      }
       if (place.id === 'early-torcello' && era.year <= 540) {
         return [{
           ...entry, coordinate: torcelloArchaeology,

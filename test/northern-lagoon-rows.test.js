@@ -97,6 +97,40 @@ test('the Equilo label cites the pages that describe the fifth-century structure
   assert.match(JSON.stringify(place), /pp\. 160 and 181/)
 })
 
+test('the northeastern edge labels follow dated finds and keep the 840 pact separate from the will', () => {
+  for (const locale of ['en', 'it']) {
+    const it = locale === 'it'
+    const eras = editions(locale)
+    const story = (id, name) => {
+      const era = eras.find(e => e.id === id)
+      const place = placeForEra(era, 'early-' + name, locale)
+      assert.equal(place.type, 'edge')
+      const obs = nearestObservation(place, era.year)
+      assert.equal(obs.year, era.year)
+      const state = readState(`?era=${id}&place=${place.id}`, eras, allPlaces)
+      assert.equal(state.place, place.id)
+      return earlyStory(era, place, obs, state, locale, '/')
+    }
+    for (const id of ['421', 'c540']) {
+      assert.equal(placeForEra(id, 'early-cittanova', locale).name, it ? 'Sito di Cittanova' : 'Cittanova site')
+    }
+    assert.match(story('421', 'cittanova'), it ? /fossi di drenaggio/ : /drainage ditches/)
+    assert.match(story('c540', 'cittanova'), it ? /palizzata.*banchina lignea/ : /palisade.*timber quay/)
+    assert.match(story('c700', 'cittanova'), it ? /Moizzi.*pettine d’osso/ : /Moizzi.*bone comb/)
+    assert.match(story('c540', 'equilo'), it ? /lavorazione del ferro.*donatori/i : /ironworking.*donors/i)
+    assert.match(story('c700', 'equilo'), it ? /cimitero.*anfore orientali/i : /cemetery.*eastern amphorae/i)
+    for (const name of ['equilo', 'cittanova']) {
+      const note = story('c840', name)
+      assert.ok(note.includes('https://fontesistrie.eu/840_PL'))
+      assert.ok(note.includes('https://saame.it/fonte/documenti-veneziani-venezia-4/'))
+      assert.match(note, name === 'equilo' ? /25.*Sant’Ilario.*San Marco/s : /26.*829/s)
+    }
+    assert.match(story('c1000', 'equilo'), /979–991.*Stavilo.*Acquilo/)
+    assert.match(story('c1000', 'cittanova'), it ? /pesca e la caccia/ : /fishing and hunting/)
+    assert.match(story('c1200', 'equilo'), it ? /XII secolo.*VI secolo/ : /twelfth century.*sixth-century/s)
+  }
+})
+
 test('the San Francesco del Deserto terrain cards no longer credit radiocarbon with the palisade phases', () => {
   for (const eraId of eras) {
     for (const locale of ['en', 'it']) {
