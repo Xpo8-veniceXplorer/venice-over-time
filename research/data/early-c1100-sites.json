@@ -1253,6 +1253,32 @@
         "castagnetti-1992",
         "dorigo-1995-equilo"
       ]
+    },
+    "medieval-burano-pievi": {
+      "note": {
+        "en": "Alexander II’s privilege of 30 June 1064 lists two pievi of Burano (ambas burianas) under the bishop of Torcello. Kehr restores the date from a later copy (date A for the list). It covers churches built and yet to be built, without dating either building. The marker locates the island group (C).",
+        "it": "Il privilegio di Alessandro II del 30 giugno 1064 elenca due pievi di Burano (ambas burianas) sotto il vescovo di Torcello. Kehr ristabilisce la data da una copia più tarda (data A per l’elenco). Il testo comprende chiese costruite e da costruire, senza datare i due edifici. Il punto indica il gruppo di isole (C)."
+      },
+      "grades": {
+        "date": "A"
+      },
+      "sourceIds": [
+        "besta-torcello",
+        "kehr-torcello"
+      ]
+    },
+    "medieval-mazzorbo-pieve": {
+      "note": {
+        "en": "Alexander II’s privilege of 30 June 1064 names the pieve of Mazzorbo (maiorbiensem) under the bishop of Torcello. Kehr restores the date from a later copy (date A for the list). It covers churches built and yet to be built. The point locates Mazzorbo (C). The site and construction date of its church are unknown.",
+        "it": "Il privilegio di Alessandro II del 30 giugno 1064 nomina la pieve di Mazzorbo (maiorbiensem) sotto il vescovo di Torcello. Kehr ristabilisce la data da una copia più tarda (data A per l’elenco). Il testo comprende chiese costruite e da costruire. Il punto indica Mazzorbo (C). Si ignorano l’ubicazione e la data di costruzione della chiesa."
+      },
+      "grades": {
+        "date": "A"
+      },
+      "sourceIds": [
+        "besta-torcello",
+        "kehr-torcello"
+      ]
     }
   }
 }

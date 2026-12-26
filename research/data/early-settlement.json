@@ -3925,8 +3925,8 @@
         "c1000": {
           "state": "label",
           "text": {
-            "en": "The Capello family acts here from 960. The c. 1000 terrain draws no firm ground on the island, so Mazzorbo is a label.",
-            "it": "La famiglia Capello vi agisce dal 960. Il terreno del 1000 circa non disegna terreno solido sull’isola, perciò Mazzorbo è un’etichetta."
+            "en": "Castagnetti associates the Capello family with Mazzorbo and dates their participation in public acts from 960. The acts do not place their houses. The c. 1000 model shows no firm ground here, so Mazzorbo is a label.",
+            "it": "Castagnetti collega i Capello a Mazzorbo e ne documenta la partecipazione ad atti pubblici dal 960. Gli atti non localizzano le case. Il modello del 1000 circa non mostra qui suolo stabile e Mazzorbo resta un’etichetta."
           }
         }
       },
@@ -3938,11 +3938,11 @@
       "coordinateSourceId": "itwiki-mazzorbo",
       "radiusM": 300,
       "firstSecureDate": {
-        "earliest": null,
-        "latest": null,
+        "earliest": 1064,
+        "latest": 1064,
         "text": {
-          "en": "Castagnetti lists it among the main Torcello islands without a date.",
-          "it": "Castagnetti la elenca tra le isole maggiori torcellane senza data."
+          "en": "The privilege of 30 June 1064 lists the pieve of Mazzorbo. The earlier link with the Capello family only suggests a community around 1000.",
+          "it": "Il privilegio del 30 giugno 1064 elenca la pieve di Mazzorbo. Il legame più antico con i Capello permette solo di ipotizzare una comunità intorno al Mille."
         }
       },
       "sourceIds": [
@@ -3950,7 +3950,7 @@
       ],
       "grades": {
         "position": "C",
-        "date": "D"
+        "date": "C"
       }
     },
     {

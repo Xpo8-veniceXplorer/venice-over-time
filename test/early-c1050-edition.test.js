@@ -180,7 +180,40 @@ test('the hall’s survival after 976 is inferred, and the Torcello notes give t
   }
 })
 
-test('c. 1050 adds locators at Burano, Mazzorbo and Poveglia and dated entries at Malamocco, Fusina and Sant’Ilario', () => {
+test('the island locators follow communities before the papal list and distinguish the witnesses afterwards', () => {
+  const privilege = packet.anchors.find(({ id }) => id === 'torcello-pievi-1064')
+  assert.deepEqual([privilege.earliest, privilege.grade, privilege.afterWindow], [1064, 'A', true])
+  assert.match(privilege.note, /constructas et construendas/)
+  for (const locale of ['en', 'it']) {
+    const card = (era, id) => placeForEra(era, 'early-' + id, locale)?.observations[0]
+    assert.equal(card('c700', 'burano'), undefined)
+    assert.equal(card('c840', 'mazzorbo'), undefined)
+    const pact = card('c840', 'burano')
+    assert.match(pact.text[locale], /Buriani/)
+    assert.match(pact.url, /840_PL/)
+    assert.ok(pact.citations.some(({ url }) => url.includes('insediamenti-e-populi')))
+    assert.match(card('c1000', 'burano').text[locale], /967.*983.*Orseolo/)
+    assert.match(card('c1000', 'mazzorbo').text[locale], /Capello.*960/)
+    assert.match(card('c1050', 'mazzorbo').text[locale], /1046.*Giovanni Trono.*San Giacomo in Paludo/)
+    for (const id of ['burano', 'mazzorbo']) {
+      for (const era of ['c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
+        assert.equal(placeForEra(era, 'early-' + id, locale).type, 'locator', era + id)
+      }
+      const list = card('c1100', id)
+      assert.equal(list.year, 1064)
+      assert.match(list.text[locale], id === 'burano' ? /ambas burianas/ : /maiorbiensem/)
+      assert.match(list.url, /nuovoarchiviovenetons27/)
+      assert.ok(list.citations.some(({ url }) => url.includes('wu.89097237788')))
+      assert.doesNotMatch(list.text[locale], /1111|1151|1187/)
+      assert.equal(card('c1200', id).year, 1187)
+    }
+    assert.equal(card('c1120', 'mazzorbo').year, 1111)
+    assert.equal(card('c1160', 'burano').year, 1151)
+    assert.doesNotMatch(card('c1160', 'mazzorbo').text[locale], /1151/)
+  }
+})
+
+test('c. 1050 keeps locators at Burano, Mazzorbo and Poveglia and dated entries at Malamocco, Fusina and Sant’Ilario', () => {
   for (const locale of ['en', 'it']) {
     const at = id => placesForEra(editions(locale).find(era => era.id === id), locale)
     const card = (id, placeId) => at(id).find(place => place.id === placeId)
@@ -190,8 +223,7 @@ test('c. 1050 adds locators at Burano, Mazzorbo and Poveglia and dated entries a
       // The terrain at the point is tidal flat at the working water, and each point changes class at one other level
       // at least (Burano and Mazzorbo to channel at high water, Poveglia to marsh at low water).
       assert.match(card('c1050', id).observations[0].text[locale], locale === 'en' ? /at the working water level/ : /con l’acqua di riferimento/, id)
-      if (id !== 'early-poveglia') assert.equal(card('c1000', id), undefined, id)
-      assert.equal(card('c1100', id), undefined, id)
+      if (id === 'early-poveglia') assert.equal(card('c1100', id), undefined, id)
     }
     const urls = observation => [observation.url, ...(observation.citations ?? []).map(({ url }) => url)]
     // The 996 lease is of San Zaccaria's marshes to men of Poveglia, and the Capello's public acts need not be at Mazzorbo.

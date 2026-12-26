@@ -580,19 +580,21 @@
     {
       "id": "torcello-pievi-1064",
       "label": {
-        "en": "The pievi of the diocese of Torcello (Ammiana, Costanziaco, Burano, Mazzorbo, Murano, the Lido Maggiore)",
-        "it": "Le pievi della diocesi di Torcello (Ammiana, Costanziaco, Burano, Mazzorbo, Murano, il lido Maggiore)"
+        "en": "The seven pievi of Torcello (Lido Bovense, Ammiana, Costanziaco, two at Burano, Mazzorbo and Murano)",
+        "it": "Le sette pievi di Torcello (lido Bovense, Ammiana, Costanziaco, due a Burano, Mazzorbo e Murano)"
       },
       "earliest": 1064,
       "latest": 1064,
-      "primaryRecord": "Papal privilege, 30 June 1064 (Kehr VII/2, p. 90 nr. 9)",
+      "primaryRecord": "Alexander II to Urso, bishop of Torcello, 30 June 1064 (Besta, pp. 443–444, with the date restored by Kehr VII/2, p. 90 no. 9).",
       "sourceIds": [
+        "besta-torcello",
+        "kehr-torcello",
         "castagnetti-1992"
       ],
-      "grade": "B",
+      "grade": "A",
       "secondaryOnly": false,
       "afterWindow": true,
-      "note": "‘menzionate già’: the pievi are older, by an unknown span."
+      "note": "The list includes churches built and to be built (constructas et construendas). The date is that of the list. The privilege neither dates individual foundations nor locates their buildings."
     },
     {
       "id": "confinium-1067",

@@ -68,6 +68,20 @@ const northernPlaceRecords = {
     c540: 'san-francesco-north-bank-palisades-uncertain',
     c1346: 'san-francesco-minorite-site',
   },
+  'early-burano': {
+    c1100: 'medieval-burano-pievi',
+    c1120: 'medieval-burano-pievi',
+    c1160: 'medieval-burano-pievi',
+    c1200: 'medieval-burano-pievi',
+    c1346: 'medieval-burano-pievi',
+  },
+  'early-mazzorbo': {
+    c1100: 'medieval-mazzorbo-pieve',
+    c1120: 'medieval-mazzorbo-pieve',
+    c1160: 'medieval-mazzorbo-pieve',
+    c1200: 'medieval-mazzorbo-pieve',
+    c1346: 'medieval-mazzorbo-pieve',
+  },
   'early-murano': {
     c1000: 'murano-santa-maria-early-church',
     c1050: 'murano-santa-maria-early-church',
