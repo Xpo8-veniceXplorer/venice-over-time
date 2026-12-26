@@ -4,24 +4,29 @@ import { once } from 'node:events'
 import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { objectHeaders } from '../scripts/release/publish-aws.mjs'
+import { objectHeaders, writePages } from '../scripts/release/publish-aws.mjs'
+import { pageCache, pages as entryPages, publicPage } from '../scripts/release/pages.mjs'
 import { createStageServer, types } from '../scripts/release/serve.mjs'
 
 const version = 'a'.repeat(64)
+const site = 'atlas.example'
+const formerSite = 'former.example'
 const template = await readFile(new URL('../infra/aws/atlas.yml', import.meta.url), 'utf8')
 
 // The CloudFront function is inline in the template. Run it with a stand-in
 // for the key value store that CloudFront provides.
 function viewerRequest(values) {
   const lines = template.split('\n')
-  const start = lines.findIndex(line => line.trim() === 'FunctionCode: |')
+  const start = lines.findIndex(line => line.trim() === 'FunctionCode: !Sub |')
   const indent = lines[start].search(/\S/) + 2
   const body = []
   for (const line of lines.slice(start + 1)) {
     if (line.trim() && line.search(/\S/) < indent) break
     body.push(line.slice(indent))
   }
-  const code = body.join('\n')
+  // CloudFormation fills in the template's own names.
+  const code = body.join('\n').replaceAll('${DomainName}', site)
+  assert.doesNotMatch(code, /\$\{/)
   assert.match(code, /^import cf from 'cloudfront'$/m)
   const cf = {
     kvs: () => ({
@@ -43,7 +48,7 @@ function viewerEvent(url, headers = {}) {
     if (querystring[name]) (querystring[name].multiValue ||= [{ value: querystring[name].value }]).push({ value })
     else querystring[name] = { value }
   }
-  const lowered = Object.fromEntries(Object.entries(headers).map(([name, value]) => [name.toLowerCase(), { value }]))
+  const lowered = Object.fromEntries(Object.entries({ host: site, ...headers }).map(([name, value]) => [name.toLowerCase(), { value }]))
   return { request: { method: 'GET', uri, querystring, headers: lowered } }
 }
 
@@ -96,6 +101,60 @@ test('the CloudFront function redirects and serves each path as the staging serv
       }
     }
   })
+})
+
+const documentHTML = page => `<html lang="en" data-release=""><link rel="alternate" href="./"><a href="./?era=1500&amp;place=x#app">era</a>
+<a href="${page === '/' ? './' : page === '/it/' || page === '/research/' || page === '/about/' ? '../' : '../../'}it/research/">research</a><img src="${page === '/' ? './' : '../'}vx-logo.png">
+<div data-root=".."></div><a href="https://example.org/a">out</a><a href="mailto:a@example.org">mail</a><a href="#app">skip</a></html>`
+
+test('a plain address serves its release pages without a redirect, as the staging server does', async () => {
+  const handler = viewerRequest({ access: 'public', current: version, pages: version })
+  const files = Object.fromEntries(entryPages.map(page => [page.slice(1) + 'index.html', documentHTML(page)]))
+  await withStage({ ...files, 'collection-manifest.json': '{}' }, async (stage, origin) => {
+    const stored = join(stage, 'pages', version)
+    assert.deepEqual(await writePages(join(stage, 'releases', version), stored, version), Object.keys(files))
+    for (const url of ['/', '/index.html', '/?era=1500&place=x', '/it', '/it/', '/research', '/it/research/index.html', '/about/', '/it/about']) {
+      const expected = await fetch(origin + url, { redirect: 'manual' })
+      assert.equal(expected.status, 200, url)
+      assert.equal(expected.headers.get('cache-control'), pageCache, url)
+      const result = await handler(viewerEvent(url))
+      assert.equal(result.statusCode, undefined, url)
+      assert.equal(await readFile(join(stage, result.uri), 'utf8'), await expected.text(), url)
+    }
+    // The release's own address still serves the verified bytes, and the manifest still names its release.
+    const pinned = await handler(viewerEvent('/releases/' + version + '/it/'))
+    assert.equal(await readFile(join(stage, pinned.uri), 'utf8'), files['it/index.html'])
+    assert.equal((await handler(viewerEvent('/collection-manifest.json'))).headers.location.value, `/releases/${version}/collection-manifest.json`)
+  })
+  // After a restore of a release from before plain addresses, "pages" names another release.
+  const restored = await viewerRequest({ access: 'public', current: 'b'.repeat(64), pages: version })(viewerEvent('/it/'))
+  assert.equal(restored.headers.location.value, `/releases/${'b'.repeat(64)}/it/`)
+})
+
+test('a page at its plain address links its own release files and the plain addresses of other pages', () => {
+  const release = '/releases/' + version
+  const html = publicPage(documentHTML('/it/'), version, '/it/')
+  for (const expected of [
+    `data-release="${release}"`, `data-root="${release}"`, `src="${release}/vx-logo.png"`, 'rel="alternate" href="/it/"',
+    'href="/it/?era=1500&amp;place=x#app"', 'href="/it/research/"', 'href="https://example.org/a"', 'href="mailto:a@example.org"', 'href="#app"',
+  ]) assert.ok(html.includes(expected), expected)
+  assert.equal(publicPage('<html lang="en"></html>', version, '/'), undefined)
+})
+
+test('pages at the former address move to the new one, and open tabs there keep their files', async () => {
+  const handler = viewerRequest({ access: 'public', current: version, pages: version })
+  const former = url => handler(viewerEvent(url, { host: formerSite }))
+  const release = '/releases/' + version
+  for (const [url, target] of [
+    ['/', '/'], ['/it?era=1500&place=x', '/it/?era=1500&place=x'], ['/research/index.html', '/research/'],
+    [release + '/?era=c1729', release + '/?era=c1729'], [release + '/it', release + '/it/'],
+  ]) {
+    const result = await former(url)
+    assert.equal(result.statusCode, 301, url)
+    assert.equal(result.headers.location.value, 'https://' + site + target, url)
+  }
+  assert.equal((await former(release + '/city/tiles/14/1/2.pbf')).uri, release + '/city/tiles/14/1/2.pbf')
+  assert.equal((await former('/collection-manifest.json')).headers.location.value, release + '/collection-manifest.json')
 })
 
 test('the CloudFront function asks for the preview password until access is public', async () => {

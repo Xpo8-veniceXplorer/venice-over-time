@@ -1,30 +1,13 @@
+import { Buffer } from 'node:buffer'
 import { createReadStream } from 'node:fs'
-import { readlink, stat } from 'node:fs/promises'
+import { readFile, readlink, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, join, resolve } from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pipeline } from 'node:stream/promises'
 import { pathToFileURL, URL } from 'node:url'
+import { documents, pageCache, publicPage } from './pages.mjs'
 
-const documents = new Map([
-  ['/', '/'],
-  ['/index.html', '/'],
-  ['/it', '/it/'],
-  ['/it/', '/it/'],
-  ['/it/index.html', '/it/'],
-  ['/research', '/research/'],
-  ['/research/', '/research/'],
-  ['/research/index.html', '/research/'],
-  ['/it/research', '/it/research/'],
-  ['/it/research/', '/it/research/'],
-  ['/it/research/index.html', '/it/research/'],
-  ['/about', '/about/'],
-  ['/about/', '/about/'],
-  ['/about/index.html', '/about/'],
-  ['/it/about', '/it/about/'],
-  ['/it/about/', '/it/about/'],
-  ['/it/about/index.html', '/it/about/'],
-])
 const manifest = '/collection-manifest.json'
 export const lagoon = '/modern/lagoon-context.geojson'
 export const types = {
@@ -84,7 +67,15 @@ export function createStageServer(directory) {
           return ''
         })
         if (!/^releases\/[a-f0-9]{64}$/.test(target)) return reply(response, 503)
-        return reply(response, 307, { Location: '/' + target + current + search })
+        const page = documents.has(path) &&
+          publicPage(await readFile(join(stage, target, current, 'index.html'), 'utf8'), target.slice('releases/'.length), current)
+        if (!page) return reply(response, 307, { Location: '/' + target + current + search })
+        response.writeHead(200, {
+          'Cache-Control': pageCache,
+          'Content-Length': Buffer.byteLength(page),
+          'Content-Type': types['.html'],
+        })
+        return response.end(request.method === 'HEAD' ? undefined : page)
       }
 
       const release = path.match(/^\/releases\/([a-f0-9]{64})(\/.*)?$/)

@@ -165,7 +165,7 @@ node scripts/release/stage.mjs dist atlas-staging
 node scripts/release/serve.mjs atlas-staging
 ```
 
-Open `http://127.0.0.1:4189/` or `http://127.0.0.1:4189/it/`. The server reads the atomically updated `current` symlink and redirects these entry points to `/releases/<manifest-version>/` or its Italian subdirectory. It preserves the query and the browser carries forward any fragment. The root manifest URL also redirects to the active version. The redirects that select the active collection use `Cache-Control: no-store`. Versioned documents and assets can be cached as immutable, and the server sends the precompressed roof chunks with `Content-Encoding: gzip`.
+Open `http://127.0.0.1:4189/` or `http://127.0.0.1:4189/it/`. The server reads the atomically updated `current` symlink and answers these entry points with the active release's pages. Each page names its release and loads every file from `/releases/<manifest-version>/`, so an open tab never mixes two releases, while the address bar and shared links keep the plain address ([`pages.mjs`](../scripts/release/pages.mjs)). Browsers check the plain pages for a new release on every visit. The page at `/releases/<manifest-version>/` stays pinned to that release. A release built before 25 December 2026 has no plain pages, so its entry points redirect to its pinned address instead. The root manifest URL always redirects to the active version. The redirects use `Cache-Control: no-store`. Versioned documents and assets can be cached as immutable, and the server sends the precompressed roof chunks with `Content-Encoding: gzip`.
 
 For the rollback drill, start the server with the preceding collection retained and active in the same staging directory. Run these commands in another terminal after the candidate build. Check both language routes and load fresh map tiles after each switch. Confirm that the previously opened candidate URL still loads while the predecessor is active.
 
@@ -187,11 +187,12 @@ Use the `Location` headers to confirm the expected version at each step. Each ve
 
 ## Publish and restore on AWS
 
-The atlas's host is `https://vx-old-map.venicexplorer.com/`, built by [`infra/aws/atlas.yml`](../infra/aws/atlas.yml). A private S3 bucket keeps one directory per release, `releases/<manifest-version>/`, and CloudFront serves it. A CloudFront function does what the staging server does: it redirects the entry points and the root manifest to the release named by the `current` key of the stack's key value store, with `Cache-Control: no-store`, and CloudFront caches every versioned file as immutable. While the store's `access` key holds the preview credentials instead of `public`, every request needs the preview password. Create or update the stack in us-east-1, where CloudFront needs its certificate:
+The atlas's host is `https://venicethroughtime.venicexplorer.com/`, built by [`infra/aws/atlas.yml`](../infra/aws/atlas.yml). A private S3 bucket keeps one directory per release, `releases/<manifest-version>/`, with its plain pages in `pages/<manifest-version>/`, and CloudFront serves both. A CloudFront function does what the staging server does: it answers the entry points with the pages of the release named by the `current` key of the stack's key value store, and CloudFront caches every versioned file as immutable. When the `pages` key names another release, as after restoring one from before plain pages, the entry points redirect to the pinned release. Pages at the first address, `vx-old-map.venicexplorer.com`, redirect to the new one with their query, and files there keep answering for tabs still open. While the store's `access` key holds the preview credentials instead of `public`, every request needs the preview password. Create or update the stack in us-east-1, where CloudFront needs its certificate:
 
 ```sh
 aws cloudformation deploy --region us-east-1 --template-file infra/aws/atlas.yml \
-  --stack-name vx-old-map --parameter-overrides HostedZoneId=<venicexplorer.com zone ID>
+  --stack-name vx-old-map --parameter-overrides HostedZoneId=<venicexplorer.com zone ID> \
+  DomainName=venicethroughtime.venicexplorer.com
 ```
 
 Publish a verified build, or make an earlier release current again by its manifest version. The script uploads each file with the headers `serve.mjs` sends, checks that every manifested file is stored, and only then switches `current`. Earlier release directories stay, so open tabs and shared links keep working. A switch reaches CloudFront's edge in about a minute and settles within about two. Until then, a new visitor can land on either release, and each is complete. A 200 MB build took 7–20 minutes to upload from the owner's connection.

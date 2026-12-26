@@ -5,12 +5,13 @@
 // signed in to the account that holds the stack from infra/aws/atlas.yml.
 import { execFileSync } from 'node:child_process'
 import { constants } from 'node:fs'
-import { copyFile, cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, extname, join } from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { verifyCollection } from './collection.mjs'
+import { pageCache, pages, publicPage } from './pages.mjs'
 import { immutable, lagoon, types } from './serve.mjs'
 
 const stack = 'vx-old-map'
@@ -52,6 +53,25 @@ async function upload(copy, scratch, paths, prefix) {
       ...(headers.encoding ? ['--content-encoding', headers.encoding] : []))
 }
 
+/** Write the pages at their plain addresses, or none for a release from before them. */
+export async function writePages(copy, directory, version) {
+  const written = []
+  for (const page of pages) {
+    const path = page.slice(1) + 'index.html'
+    const html = publicPage(await readFile(join(copy, path), 'utf8'), version, page)
+    if (!html) return []
+    await mkdir(dirname(join(directory, path)), { recursive: true })
+    await writeFile(join(directory, path), html)
+    written.push(path)
+  }
+  return written
+}
+
+function list(bucket, prefix) {
+  return new Set(JSON.parse(aws('s3api', 'list-objects-v2', '--bucket', bucket,
+    '--prefix', prefix, '--query', 'Contents[].Key', '--output', 'json')) || [])
+}
+
 export async function publish(input) {
   const outputs = JSON.parse(aws('cloudformation', 'describe-stacks', '--stack-name', stack,
     '--query', 'Stacks[0].Outputs', '--output', 'json'))
@@ -72,17 +92,30 @@ export async function publish(input) {
       : await readFile(join(copy, manifestName), 'utf8'))
     if (manifest.version !== version) throw new Error('Manifest does not name release ' + version)
     const paths = [...manifest.files.map(([path]) => path), manifestName]
-    if (!restoring) await upload(copy, scratch, paths, prefix)
+    if (!restoring) {
+      await upload(copy, scratch, paths, prefix)
+      const plain = join(scratch, 'pages')
+      const written = await writePages(copy, plain, version)
+      if (written.length)
+        aws('s3', 'cp', plain, `s3://${bucket}/pages/${version}/`, '--recursive', '--only-show-errors',
+          '--content-type', types['.html'], '--cache-control', pageCache)
+      const storedPages = list(bucket, `pages/${version}/`)
+      const absent = written.filter(path => !storedPages.has(`pages/${version}/${path}`))
+      if (absent.length) throw new Error(`pages/${version}/ lacks ${absent.join(', ')}`)
+    }
 
-    const stored = new Set(JSON.parse(aws('s3api', 'list-objects-v2', '--bucket', bucket,
-      '--prefix', `releases/${version}/`, '--query', 'Contents[].Key', '--output', 'json')) || [])
+    const stored = list(bucket, `releases/${version}/`)
     const missing = paths.filter(path => !stored.has(`releases/${version}/${path}`))
     if (missing.length) throw new Error(`releases/${version}/ lacks ${missing.length} files, such as ${missing[0]}`)
 
     const { ETag } = JSON.parse(aws('cloudfront-keyvaluestore', 'describe-key-value-store',
       '--kvs-arn', store, '--output', 'json'))
-    aws('cloudfront-keyvaluestore', 'put-key', '--kvs-arn', store,
-      '--key', 'current', '--value', version, '--if-match', ETag)
+    // "pages" names the release whose pages answer at their plain addresses. While it differs
+    // from "current", as for a release from before them, the function redirects to the release.
+    const puts = [{ Key: 'current', Value: version }]
+    if (list(bucket, `pages/${version}/`).size) puts.push({ Key: 'pages', Value: version })
+    aws('cloudfront-keyvaluestore', 'update-keys', '--kvs-arn', store,
+      '--puts', JSON.stringify(puts), '--if-match', ETag)
     return version
   } finally {
     await rm(scratch, { recursive: true, force: true })

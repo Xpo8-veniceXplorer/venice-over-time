@@ -341,12 +341,15 @@ async function checkDownloads(origin, prefix) {
   }
   assert.ok(reports.has(prefix + areaReview('san-polo', '1846').review.independent.record))
   const previousLocation = globalThis.location
+  const previousDocument = globalThis.document
   try {
+    // The page names its release, as src/release-path.js reads it.
+    globalThis.document = { documentElement: { dataset: { release: prefix } } }
     for (const [locale, entry, reportLabel] of [['en', '/', 'Review report'], ['it', '/it/', 'Rapporto']]) {
       const page = await fetch(origin + entry)
       assert.equal(page.status, 200)
-      assert.equal(new URL(page.url).pathname, prefix + entry)
-      assert.ok((await page.text()).includes(`<html lang="${locale}">`))
+      assert.equal(new URL(page.url).pathname, entry)
+      assert.ok((await page.text()).includes(`<html lang="${locale}" data-release="${prefix}">`))
       globalThis.location = new URL(page.url)
       const editionsById = new Map(editions(locale).map(edition => [edition.id, edition]))
       const panel = reviewPanel(editionsById.get('c1729'), places[0], places, '', locale)
@@ -526,10 +529,11 @@ async function checkDownloads(origin, prefix) {
     }
   } finally {
     globalThis.location = previousLocation
+    globalThis.document = previousDocument
   }
 }
 
-test('the built atlas stages coverage and report links under the pinned release in both languages', async t => {
+test('the built atlas stages coverage and report links under its release in both languages', async t => {
   const root = resolve(await mkdtemp('.coverage-test-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const publicDir = join(root, 'public')

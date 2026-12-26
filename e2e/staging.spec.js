@@ -37,7 +37,7 @@ test('a running atlas keeps its own imports and assets across publish and restor
     const entry = '?era=c1729&view=historic&cam=12.3359,45.438,17.7,55,22#app'
     const initialSurvey = page.waitForResponse(r => r.url().includes('/maps/v1/c1729/') && r.ok())
     await page.goto(origin + '/' + entry)
-    expect(new URL(page.url()).pathname).toBe(prefixA + '/')
+    expect(new URL(page.url()).pathname).toBe('/')
     expect(new URL(page.url()).hash).toBe('#app')
     expect(aPaths).toContain('/')
     await initialSurvey
@@ -46,7 +46,7 @@ test('a running atlas keeps its own imports and assets across publish and restor
     await stageCollection(buildB, stage)
     await visitorB.goto(origin + '/it/' + entry)
     await expect(visitorB.locator('#date')).toHaveValue('c1729')
-    expect(new URL(visitorB.url()).pathname).toBe(prefixB + '/it/')
+    expect(new URL(visitorB.url()).pathname).toBe('/it/')
     expect(new URL((await context.request.get(origin + '/collection-manifest.json')).url()).pathname)
       .toBe(prefixB + '/collection-manifest.json')
 
@@ -80,9 +80,10 @@ test('a running atlas keeps its own imports and assets across publish and restor
       await expect(index.locator('#read-ponte-di-rialto section a').first()).toHaveAttribute(
         'href', 'https://www.clevelandart.org/art/1949.565',
       )
-      for (const pinnedPage of [page, index]) {
-        expect(await pinnedPage.locator('link[hreflang="en"]').evaluate(link => new URL(link.href).pathname)).toBe(prefixA + '/')
-        expect(await pinnedPage.locator('link[hreflang="it"]').evaluate(link => new URL(link.href).pathname)).toBe(prefixA + '/it/')
+      // The plain page links the plain pages, and the pinned page its own release's.
+      for (const [tab, prefix] of [[page, ''], [index, prefixA]]) {
+        expect(await tab.locator('link[hreflang="en"]').evaluate(link => new URL(link.href).pathname)).toBe(prefix + '/')
+        expect(await tab.locator('link[hreflang="it"]').evaluate(link => new URL(link.href).pathname)).toBe(prefix + '/it/')
       }
       expect(await index.locator('#lang').evaluate(link => link.pathname)).toBe(prefixA + '/')
       expect(await index.locator('#read-ponte-di-rialto a[href*="view=3d"]').first().evaluate(link => link.pathname))
@@ -91,7 +92,7 @@ test('a running atlas keeps its own imports and assets across publish and restor
       await indexContext.close()
     }
     const italian = new URL(await page.locator('#lang').evaluate(link => link.href))
-    expect(italian.pathname).toBe(prefixA + '/it/')
+    expect(italian.pathname).toBe('/it/')
     expect(italian.search).toBe(new URL(page.url()).search)
     await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin })
     await page.locator('#share').click()
@@ -100,13 +101,34 @@ test('a running atlas keeps its own imports and assets across publish and restor
     const sharedView = await context.newPage()
     await sharedView.goto(shared)
     await expect(sharedView.locator('[data-mode="3d"]')).toHaveAttribute('aria-pressed', 'true')
+    expect(new URL(sharedView.url()).pathname).toBe('/')
+    await expect(sharedView.locator('html')).toHaveAttribute('data-release', prefixB)
+    // A link copied before plain addresses keeps its release.
+    await sharedView.goto(origin + prefixA + '/' + new URL(shared).search)
+    await expect(sharedView.locator('[data-mode="3d"]')).toHaveAttribute('aria-pressed', 'true')
     expect(new URL(sharedView.url()).pathname).toBe(prefixA + '/')
+    expect(await sharedView.locator('#lang').evaluate(link => new URL(link.href).pathname)).toBe(prefixA + '/it/')
+    // The research and About pages load the release's files and link the plain pages.
+    for (const [path, ready] of [['/research/', '.site-header'], ['/it/about/', '.site-header']]) {
+      const failed = []
+      const missing = response => { if (response.status() >= 400) failed.push(response.url()) }
+      sharedView.on('response', missing)
+      await sharedView.goto(origin + path)
+      await expect(sharedView.locator(ready)).toBeVisible()
+      await expect.poll(() => sharedView.locator('.brand__logo').evaluate(image => image.naturalWidth)).toBeGreaterThan(0)
+      expect(await sharedView.locator('.section-tab').evaluateAll(links => links.map(link => new URL(link.href).pathname)))
+        .toEqual(path === '/research/' ? ['/', '/research/', '/about/'] : ['/it/', '/it/research/', '/it/about/'])
+      expect(new URL(sharedView.url()).pathname).toBe(path)
+      expect(failed).toEqual([])
+      sharedView.off('response', missing)
+    }
     await sharedView.close()
 
     await stageCollection(a, stage)
     const restored = await context.newPage()
     await restored.goto(origin + '/it/index.html' + entry)
-    expect(new URL(restored.url()).pathname).toBe(prefixA + '/it/')
+    expect(new URL(restored.url()).pathname).toBe('/it/index.html')
+    await expect(restored.locator('html')).toHaveAttribute('data-release', prefixA)
 
     // Both original tabs are still alive. Each can request an uncached asset.
     const printB = visitorB.waitForResponse(r => r.url().endsWith('/' + printChunk) && r.ok())

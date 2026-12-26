@@ -19,7 +19,7 @@ import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from '
 import { sceneLocation } from './scene-location.js'
 import { insideModel } from './lagoon-coverage.js'
 import { earlyCoverageRows, reliefEditions, reliefExaggeration } from './early-editions.js'
-import { releasePath } from './release-path.js'
+import { pagePath, releasePath } from './release-path.js'
 import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
 import { arcadeReading } from './grand-canal-arcades.js'
 import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth.js'
@@ -170,7 +170,7 @@ function record(push) {
   const link = url()
   if (link.href !== location.href)
     history[push ? 'pushState' : 'replaceState'](null, '', link)
-  link.pathname = releasePath(locale === 'en' ? '/it/' : '/')
+  link.pathname = pagePath(locale === 'en' ? '/it/' : '/')
   $('lang').setAttribute('href', link.href)
   const terrain = $('story').querySelector('[data-early-reference]')
   if (terrain) terrain.setAttribute('href', terrainLink())

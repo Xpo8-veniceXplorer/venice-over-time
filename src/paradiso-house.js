@@ -1,4 +1,4 @@
-import { releasePath } from './release-path.js'
+import { pagePath } from './release-path.js'
 
 export const paradisoHouse = {
   edition: '1846',
@@ -67,7 +67,7 @@ export const paradisoSources = [
 
 /** @param {'en' | 'it'} locale @param {boolean} [card] */
 export function paradisoLink(locale, card = false) {
-  const path = releasePath(locale === 'it' ? '/it/' : '/')
+  const path = pagePath(locale === 'it' ? '/it/' : '/')
   const params = new URLSearchParams({
     era: paradisoHouse.edition, view: '3d', place: 'teatro-malibran', cam: paradisoHouse.near,
   })

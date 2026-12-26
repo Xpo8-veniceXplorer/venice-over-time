@@ -1,19 +1,25 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >-
   Venice over time on AWS. A private S3 bucket holds one directory per release
-  under releases/<manifest-version>/. CloudFront serves it, and a viewer-request
-  function does what scripts/release/serve.mjs does locally: it sends the entry
-  points to the release named by the key value store's "current" key. While the
+  under releases/<manifest-version>/, and the release's pages as their plain
+  addresses serve them under pages/<manifest-version>/. CloudFront serves both,
+  and a viewer-request function does what scripts/release/serve.mjs does
+  locally: it answers the entry points with the pages of the release named by
+  the key value store's "current" key. While the
   store's "access" key is not "public", every request needs the preview
   password. Deploy in us-east-1, where CloudFront requires its certificate.
 
 Parameters:
   DomainName:
     Type: String
+    Default: venicethroughtime.venicexplorer.com
+  FormerDomainName:
+    Type: String
     Default: vx-old-map.venicexplorer.com
+    Description: The first address. Its pages redirect to DomainName.
   HostedZoneId:
     Type: AWS::Route53::HostedZone::Id
-    Description: The Route 53 zone that holds DomainName
+    Description: The Route 53 zone that holds both names
 
 Resources:
   Bucket:
@@ -68,7 +74,7 @@ Resources:
     Type: AWS::CloudFront::KeyValueStore
     Properties:
       Name: !Sub '${AWS::StackName}-release'
-      Comment: current is the live manifest version; access is "public" or the base64 preview credentials
+      Comment: 'current: live version; pages: version with stored pages; access: "public" or base64 preview credentials'
 
   ViewerRequest:
     Type: AWS::CloudFront::Function
@@ -76,11 +82,11 @@ Resources:
       Name: !Sub '${AWS::StackName}-viewer-request'
       AutoPublish: true
       FunctionConfig:
-        Comment: Preview password and release redirects, as scripts/release/serve.mjs
+        Comment: Preview password, release pages and redirects, as scripts/release/serve.mjs
         Runtime: cloudfront-js-2.0
         KeyValueStoreAssociations:
           - KeyValueStoreARN: !GetAtt Store.Arn
-      FunctionCode: |
+      FunctionCode: !Sub |
         import cf from 'cloudfront'
 
         const store = cf.kvs()
@@ -130,6 +136,17 @@ Resources:
 
         async function handler(event) {
           const request = event.request
+          const path = request.uri
+          const release = path.match(/^\/releases\/([a-f0-9]{64})(\/.*)?$/)
+          // Only pages leave the former address. A tab still open there keeps loading its
+          // release's files, which a redirect to another origin would block.
+          const visited = documents[release ? release[2] || '/' : path]
+          if (visited && request.headers.host.value !== '${DomainName}')
+            return reply(301, {
+              location: 'https://${DomainName}' + (release ? '/releases/' + release[1] : '') + visited +
+                search(request.querystring),
+            })
+
           const access = await read('access')
           if (!access) return reply(503, {})
           if (access !== 'public') {
@@ -138,15 +155,17 @@ Resources:
               return reply(401, { 'www-authenticate': 'Basic realm="Venice over time preview", charset="UTF-8"' })
           }
 
-          const path = request.uri
           const current = documents[path] || (path === manifest ? manifest : '')
           if (current) {
             const version = await read('current')
             if (!/^[a-f0-9]{64}$/.test(version)) return reply(503, {})
+            if (path !== manifest && await read('pages') === version) {
+              request.uri = '/pages/' + version + current + 'index.html'
+              return request
+            }
             return reply(307, { location: '/releases/' + version + current + search(request.querystring) })
           }
 
-          const release = path.match(/^\/releases\/([a-f0-9]{64})(\/.*)?$/)
           if (!release) return reply(404, {})
           const version = release[1]
           const asset = release[2] || ''
@@ -164,9 +183,13 @@ Resources:
     Type: AWS::CertificateManager::Certificate
     Properties:
       DomainName: !Ref DomainName
+      SubjectAlternativeNames:
+        - !Ref FormerDomainName
       ValidationMethod: DNS
       DomainValidationOptions:
         - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+        - DomainName: !Ref FormerDomainName
           HostedZoneId: !Ref HostedZoneId
 
   Distribution:
@@ -177,6 +200,7 @@ Resources:
         Comment: Venice over time atlas
         Aliases:
           - !Ref DomainName
+          - !Ref FormerDomainName
         HttpVersion: http2and3
         IPV6Enabled: true
         PriceClass: PriceClass_100
@@ -208,13 +232,33 @@ Resources:
     Type: AWS::Route53::RecordSet
     Properties:
       HostedZoneId: !Ref HostedZoneId
-      Name: !Ref DomainName
+      Name: !Ref FormerDomainName
       Type: A
       AliasTarget:
         DNSName: !GetAtt Distribution.DomainName
         HostedZoneId: Z2FDTNDATAQYW2
 
   RecordIPv6:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref FormerDomainName
+      Type: AAAA
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+
+  PublicRecordIPv4:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt Distribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+
+  PublicRecordIPv6:
     Type: AWS::Route53::RecordSet
     Properties:
       HostedZoneId: !Ref HostedZoneId
