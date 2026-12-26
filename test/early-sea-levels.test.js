@@ -96,8 +96,8 @@ test('reweighting uses only numeric indicative limits and preserves the publishe
   const { errorsFromTerms, reportedErrorFloor } = derived.sensitivity
   for (const era of eras) {
     const { working } = derived.editions[era]
-    assert.equal(Math.round(100 * (working - errorsFromTerms[era])), 2, era)
-    assert.ok([1, 2].includes(Math.round(100 * (working - reportedErrorFloor[era]))), era)
+    assert.equal(Math.round(100 * (working - errorsFromTerms[era])), editionYears[era] >= 1160 ? 3 : 2, era)
+    assert.equal(Math.round(100 * (working - reportedErrorFloor[era])), 2, era)
   }
 })
 

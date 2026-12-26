@@ -1,20 +1,20 @@
 {
   "format": 1,
   "ledger": "sea-level-index-points.json",
-  "method": "Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, each converted to ZMPS by the middle of its datum group’s candidate ties. Working is the fitted mean at the edition year. Low and high are the wider of ±1σ (fit and datum-group uncertainty) and the range of working levels across the sensitivity cases. We treat the published vertical errors as 1σ for weighting. Their confidence level is unspecified. The errorsFromTerms fit uses the reconstructed errors wherever the workbook supplies explicit indicative limits. The reportedErrorFloor fit uses the larger of the published and reconstructed errors there. The levels are conditional on the linear model, independent point errors and the assumed conversion.",
+  "method": "Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, converted to ZMPS using the survey correction for the McClennen and Housley cores and the midpoint of the candidate ties for the other points. Working is the fitted mean at the edition year. Low and high are the wider of ±1σ (fit and datum-group uncertainty) and the range of working levels across the sensitivity cases. We treat the published vertical errors as 1σ for weighting. Their confidence level is unspecified. The errorsFromTerms fit uses the reconstructed errors wherever the workbook supplies explicit indicative limits. The reportedErrorFloor fit uses the larger of the published and reconstructed errors there. The levels are conditional on the linear model, independent point errors and the assumed conversion.",
   "fit": {
     "points": 24,
     "rateMmPerYear": 0.43,
-    "reducedChiSquare": 0.43,
+    "reducedChiSquare": 0.52,
     "datumGroups": {
       "survey-crosswalk": {
         "points": 9,
         "candidateRangeM": [
-          -0.3,
-          0.33
+          -0.23,
+          -0.23
         ],
-        "offsetM": 0.015,
-        "sigmaM": 0.182
+        "offsetM": -0.23,
+        "sigmaM": 0
       },
       "unresolved": {
         "points": 15,
@@ -29,20 +29,20 @@
   },
   "north": {
     "latitudeFrom": 45.46,
-    "offsetM": -0.25,
+    "offsetM": -0.32,
     "sigmaM": 0.35,
     "resolved": false
   },
   "editions": {
     "421": {
       "year": 421,
-      "low": -1.14,
-      "working": -0.95,
-      "high": -0.76,
+      "low": -1.19,
+      "working": -0.99,
+      "high": -0.81,
       "sigmaM": 0.18,
       "twoSigma": [
-        -1.31,
-        -0.59
+        -1.35,
+        -0.63
       ],
       "indexPointIds": [
         "vacchi2016-row585",
@@ -52,13 +52,13 @@
     },
     "c540": {
       "year": 540,
-      "low": -1.09,
-      "working": -0.9,
-      "high": -0.71,
-      "sigmaM": 0.19,
+      "low": -1.15,
+      "working": -0.94,
+      "high": -0.75,
+      "sigmaM": 0.18,
       "twoSigma": [
-        -1.27,
-        -0.53
+        -1.31,
+        -0.57
       ],
       "indexPointIds": [
         "vacchi2016-row585",
@@ -68,13 +68,13 @@
     },
     "c700": {
       "year": 700,
-      "low": -1.03,
-      "working": -0.83,
-      "high": -0.63,
+      "low": -1.09,
+      "working": -0.87,
+      "high": -0.67,
       "sigmaM": 0.2,
       "twoSigma": [
-        -1.23,
-        -0.43
+        -1.26,
+        -0.48
       ],
       "indexPointIds": [
         "vacchi2016-row586",
@@ -84,13 +84,13 @@
     },
     "c840": {
       "year": 840,
-      "low": -0.99,
-      "working": -0.77,
-      "high": -0.56,
+      "low": -1.04,
+      "working": -0.81,
+      "high": -0.6,
       "sigmaM": 0.21,
       "twoSigma": [
-        -1.2,
-        -0.34
+        -1.23,
+        -0.39
       ],
       "indexPointIds": [
         "vacchi2016-row586",
@@ -102,13 +102,13 @@
     },
     "c1000": {
       "year": 1000,
-      "low": -0.94,
-      "working": -0.7,
-      "high": -0.47,
+      "low": -0.99,
+      "working": -0.74,
+      "high": -0.51,
       "sigmaM": 0.23,
       "twoSigma": [
-        -1.17,
-        -0.23
+        -1.21,
+        -0.27
       ],
       "indexPointIds": [
         "vacchi2016-row586",
@@ -118,13 +118,13 @@
     },
     "c1050": {
       "year": 1050,
-      "low": -0.93,
-      "working": -0.68,
-      "high": -0.44,
+      "low": -0.97,
+      "working": -0.72,
+      "high": -0.48,
       "sigmaM": 0.24,
       "twoSigma": [
-        -1.17,
-        -0.2
+        -1.2,
+        -0.24
       ],
       "indexPointIds": [
         "vacchi2016-row587",
@@ -134,13 +134,13 @@
     },
     "c1100": {
       "year": 1100,
-      "low": -0.91,
-      "working": -0.66,
-      "high": -0.41,
+      "low": -0.95,
+      "working": -0.7,
+      "high": -0.45,
       "sigmaM": 0.25,
       "twoSigma": [
-        -1.16,
-        -0.16
+        -1.19,
+        -0.2
       ],
       "indexPointIds": [
         "vacchi2016-row587",
@@ -151,13 +151,13 @@
     },
     "c1120": {
       "year": 1120,
-      "low": -0.91,
-      "working": -0.65,
-      "high": -0.4,
+      "low": -0.94,
+      "working": -0.69,
+      "high": -0.44,
       "sigmaM": 0.25,
       "twoSigma": [
-        -1.16,
-        -0.15
+        -1.19,
+        -0.19
       ],
       "indexPointIds": [
         "vacchi2016-row587",
@@ -167,13 +167,13 @@
     },
     "c1160": {
       "year": 1160,
-      "low": -0.9,
-      "working": -0.64,
-      "high": -0.38,
+      "low": -0.93,
+      "working": -0.67,
+      "high": -0.41,
       "sigmaM": 0.26,
       "twoSigma": [
-        -1.16,
-        -0.12
+        -1.19,
+        -0.16
       ],
       "indexPointIds": [
         "vacchi2016-row596",
@@ -182,13 +182,13 @@
     },
     "c1200": {
       "year": 1200,
-      "low": -0.89,
-      "working": -0.62,
-      "high": -0.35,
-      "sigmaM": 0.27,
+      "low": -0.92,
+      "working": -0.65,
+      "high": -0.39,
+      "sigmaM": 0.26,
       "twoSigma": [
-        -1.15,
-        -0.09
+        -1.18,
+        -0.13
       ],
       "indexPointIds": [
         "vacchi2016-row596",
@@ -197,13 +197,13 @@
     },
     "c1346": {
       "year": 1346,
-      "low": -0.85,
-      "working": -0.56,
-      "high": -0.27,
+      "low": -0.88,
+      "working": -0.59,
+      "high": -0.3,
       "sigmaM": 0.29,
       "twoSigma": [
-        -1.14,
-        0.03
+        -1.17,
+        -0.01
       ],
       "indexPointIds": [
         "vacchi2016-row613"
@@ -212,150 +212,150 @@
   },
   "sensitivity": {
     "datumAtLowestTies": {
-      "421": -1.14,
-      "c540": -1.09,
-      "c700": -1.02,
-      "c840": -0.96,
-      "c1000": -0.89,
-      "c1050": -0.87,
-      "c1100": -0.85,
-      "c1120": -0.84,
-      "c1160": -0.82,
-      "c1200": -0.81,
-      "c1346": -0.74
+      "421": -1.13,
+      "c540": -1.08,
+      "c700": -1.01,
+      "c840": -0.95,
+      "c1000": -0.88,
+      "c1050": -0.86,
+      "c1100": -0.84,
+      "c1120": -0.83,
+      "c1160": -0.81,
+      "c1200": -0.8,
+      "c1346": -0.73
     },
     "datumAtHighestTies": {
-      "421": -0.76,
-      "c540": -0.71,
-      "c700": -0.64,
-      "c840": -0.58,
-      "c1000": -0.52,
-      "c1050": -0.5,
-      "c1100": -0.47,
-      "c1120": -0.47,
-      "c1160": -0.45,
-      "c1200": -0.43,
-      "c1346": -0.37
+      "421": -0.85,
+      "c540": -0.8,
+      "c700": -0.73,
+      "c840": -0.67,
+      "c1000": -0.6,
+      "c1050": -0.58,
+      "c1100": -0.56,
+      "c1120": -0.55,
+      "c1160": -0.53,
+      "c1200": -0.51,
+      "c1346": -0.45
     },
     "errorsFromTerms": {
-      "421": -0.97,
-      "c540": -0.92,
-      "c700": -0.85,
-      "c840": -0.79,
-      "c1000": -0.72,
-      "c1050": -0.7,
-      "c1100": -0.68,
-      "c1120": -0.67,
-      "c1160": -0.66,
-      "c1200": -0.64,
-      "c1346": -0.58
+      "421": -1.01,
+      "c540": -0.96,
+      "c700": -0.89,
+      "c840": -0.83,
+      "c1000": -0.76,
+      "c1050": -0.74,
+      "c1100": -0.72,
+      "c1120": -0.71,
+      "c1160": -0.7,
+      "c1200": -0.68,
+      "c1346": -0.62
     },
     "reportedErrorFloor": {
-      "421": -0.96,
-      "c540": -0.91,
-      "c700": -0.85,
-      "c840": -0.79,
-      "c1000": -0.72,
-      "c1050": -0.7,
-      "c1100": -0.68,
-      "c1120": -0.67,
-      "c1160": -0.65,
-      "c1200": -0.63,
-      "c1346": -0.57
+      "421": -1.01,
+      "c540": -0.96,
+      "c700": -0.89,
+      "c840": -0.83,
+      "c1000": -0.76,
+      "c1050": -0.74,
+      "c1100": -0.72,
+      "c1120": -0.71,
+      "c1160": -0.69,
+      "c1200": -0.67,
+      "c1346": -0.61
     },
     "windowCalBP": {
       "2500": {
-        "421": -0.81,
-        "c540": -0.8,
-        "c700": -0.8,
-        "c840": -0.79,
-        "c1000": -0.79,
-        "c1050": -0.79,
-        "c1100": -0.79,
-        "c1120": -0.79,
-        "c1160": -0.79,
-        "c1200": -0.78,
-        "c1346": -0.78
+        "421": -0.85,
+        "c540": -0.84,
+        "c700": -0.84,
+        "c840": -0.83,
+        "c1000": -0.83,
+        "c1050": -0.83,
+        "c1100": -0.82,
+        "c1120": -0.82,
+        "c1160": -0.82,
+        "c1200": -0.82,
+        "c1346": -0.82
       },
       "3000": {
-        "421": -0.95,
-        "c540": -0.9,
-        "c700": -0.83,
-        "c840": -0.77,
-        "c1000": -0.7,
-        "c1050": -0.68,
-        "c1100": -0.66,
-        "c1120": -0.65,
-        "c1160": -0.64,
-        "c1200": -0.62,
-        "c1346": -0.56
+        "421": -0.99,
+        "c540": -0.94,
+        "c700": -0.87,
+        "c840": -0.81,
+        "c1000": -0.74,
+        "c1050": -0.72,
+        "c1100": -0.7,
+        "c1120": -0.69,
+        "c1160": -0.67,
+        "c1200": -0.65,
+        "c1346": -0.59
       },
       "3500": {
-        "421": -0.95,
-        "c540": -0.9,
-        "c700": -0.83,
-        "c840": -0.77,
-        "c1000": -0.71,
-        "c1050": -0.69,
-        "c1100": -0.66,
-        "c1120": -0.66,
-        "c1160": -0.64,
-        "c1200": -0.62,
-        "c1346": -0.56
-      },
-      "4000": {
-        "421": -0.96,
-        "c540": -0.9,
-        "c700": -0.83,
-        "c840": -0.76,
-        "c1000": -0.69,
-        "c1050": -0.66,
-        "c1100": -0.64,
-        "c1120": -0.63,
-        "c1160": -0.61,
-        "c1200": -0.59,
-        "c1346": -0.52
-      },
-      "4500": {
-        "421": -0.95,
-        "c540": -0.91,
-        "c700": -0.85,
-        "c840": -0.79,
-        "c1000": -0.73,
-        "c1050": -0.71,
+        "421": -0.99,
+        "c540": -0.94,
+        "c700": -0.87,
+        "c840": -0.81,
+        "c1000": -0.74,
+        "c1050": -0.72,
         "c1100": -0.7,
         "c1120": -0.69,
         "c1160": -0.67,
         "c1200": -0.66,
-        "c1346": -0.6
+        "c1346": -0.59
+      },
+      "4000": {
+        "421": -0.99,
+        "c540": -0.94,
+        "c700": -0.87,
+        "c840": -0.8,
+        "c1000": -0.73,
+        "c1050": -0.7,
+        "c1100": -0.68,
+        "c1120": -0.67,
+        "c1160": -0.65,
+        "c1200": -0.63,
+        "c1346": -0.57
+      },
+      "4500": {
+        "421": -0.99,
+        "c540": -0.95,
+        "c700": -0.89,
+        "c840": -0.83,
+        "c1000": -0.77,
+        "c1050": -0.75,
+        "c1100": -0.73,
+        "c1120": -0.72,
+        "c1160": -0.71,
+        "c1200": -0.69,
+        "c1346": -0.64
       }
     },
     "withoutReference": {
       "Serandrei-Barbero et al., 2006": {
-        "421": -1.11,
-        "c540": -1.07,
-        "c700": -1.01,
-        "c840": -0.96,
-        "c1000": -0.9,
-        "c1050": -0.88,
-        "c1100": -0.87,
-        "c1120": -0.86,
-        "c1160": -0.84,
-        "c1200": -0.83,
-        "c1346": -0.78
+        "421": -1.19,
+        "c540": -1.15,
+        "c700": -1.09,
+        "c840": -1.04,
+        "c1000": -0.99,
+        "c1050": -0.97,
+        "c1100": -0.95,
+        "c1120": -0.94,
+        "c1160": -0.93,
+        "c1200": -0.92,
+        "c1346": -0.87
       },
       "Zoppi et al., 2001": {
-        "421": -1.04,
-        "c540": -0.99,
-        "c700": -0.91,
-        "c840": -0.85,
-        "c1000": -0.77,
-        "c1050": -0.75,
-        "c1100": -0.72,
-        "c1120": -0.72,
-        "c1160": -0.7,
-        "c1200": -0.68,
-        "c1346": -0.61
+        "421": -1.09,
+        "c540": -1.03,
+        "c700": -0.96,
+        "c840": -0.89,
+        "c1000": -0.81,
+        "c1050": -0.79,
+        "c1100": -0.77,
+        "c1120": -0.76,
+        "c1160": -0.74,
+        "c1200": -0.72,
+        "c1346": -0.65
       },
       "McClennen and Housley, 2006": {
         "421": -0.85,
@@ -371,30 +371,30 @@
         "c1346": -0.44
       },
       "Madricardo and Donnici, 2015": {
-        "421": -0.89,
-        "c540": -0.86,
-        "c700": -0.82,
-        "c840": -0.79,
-        "c1000": -0.75,
-        "c1050": -0.73,
-        "c1100": -0.72,
-        "c1120": -0.72,
-        "c1160": -0.71,
-        "c1200": -0.7,
-        "c1346": -0.66
+        "421": -0.94,
+        "c540": -0.9,
+        "c700": -0.86,
+        "c840": -0.82,
+        "c1000": -0.78,
+        "c1050": -0.77,
+        "c1100": -0.75,
+        "c1120": -0.75,
+        "c1160": -0.74,
+        "c1200": -0.73,
+        "c1346": -0.69
       },
       "Mozzi et al. 2003": {
-        "421": -0.9,
-        "c540": -0.84,
-        "c700": -0.75,
-        "c840": -0.68,
-        "c1000": -0.6,
-        "c1050": -0.57,
-        "c1100": -0.54,
-        "c1120": -0.53,
-        "c1160": -0.51,
-        "c1200": -0.49,
-        "c1346": -0.42
+        "421": -0.94,
+        "c540": -0.88,
+        "c700": -0.8,
+        "c840": -0.72,
+        "c1000": -0.64,
+        "c1050": -0.62,
+        "c1100": -0.59,
+        "c1120": -0.58,
+        "c1160": -0.56,
+        "c1200": -0.54,
+        "c1346": -0.46
       }
     }
   }
