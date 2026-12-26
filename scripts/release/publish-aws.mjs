@@ -12,7 +12,7 @@ import { argv, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { verifyCollection } from './collection.mjs'
 import { pageCache, pages, publicPage } from './pages.mjs'
-import { immutable, lagoon, types } from './serve.mjs'
+import { cacheControl, lagoon, types } from './serve.mjs'
 
 const stack = 'vx-old-map'
 const region = 'us-east-1'
@@ -22,9 +22,10 @@ const manifestName = 'collection-manifest.json'
 // CloudFront cannot negotiate the lagoon context's sidecar, so where the build
 // has one, its gzipped bytes are stored in the context's place.
 export function objectHeaders(path, paths) {
-  if ('/' + path === lagoon && paths.includes(path + '.gz')) return { type: types['.geojson'], encoding: 'gzip' }
-  if (path.endsWith('.json.gz')) return { type: types['.json'], encoding: 'gzip' }
-  return { type: types[extname(path)] || 'application/octet-stream' }
+  const cache = cacheControl('/' + path)
+  if ('/' + path === lagoon && paths.includes(path + '.gz')) return { type: types['.geojson'], cache, encoding: 'gzip' }
+  if (path.endsWith('.json.gz')) return { type: types['.json'], cache, encoding: 'gzip' }
+  return { type: types[extname(path)] || 'application/octet-stream', cache }
 }
 
 function aws(...args) {
@@ -49,7 +50,7 @@ async function upload(copy, scratch, paths, prefix) {
   }
   for (const { headers, directory } of groups.values())
     aws('s3', 'cp', directory, prefix, '--recursive', '--only-show-errors',
-      '--content-type', headers.type, '--cache-control', immutable,
+      '--content-type', headers.type, '--cache-control', headers.cache,
       ...(headers.encoding ? ['--content-encoding', headers.encoding] : []))
 }
 

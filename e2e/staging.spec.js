@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { writeManifest } from '../scripts/release/collection.mjs'
 import { createStageServer } from '../scripts/release/serve.mjs'
 import { stageCollection } from '../scripts/release/stage.mjs'
+import { origin as atlas } from '../src/seo.js'
 
 test('a running atlas keeps its own imports and assets across publish and restore', async ({ browser, context, page }) => {
   test.setTimeout(90_000)
@@ -80,10 +81,10 @@ test('a running atlas keeps its own imports and assets across publish and restor
       await expect(index.locator('#read-ponte-di-rialto section a').first()).toHaveAttribute(
         'href', 'https://www.clevelandart.org/art/1949.565',
       )
-      // The plain page links the plain pages, and the pinned page its own release's.
-      for (const [tab, prefix] of [[page, ''], [index, prefixA]]) {
-        expect(await tab.locator('link[hreflang="en"]').evaluate(link => new URL(link.href).pathname)).toBe(prefix + '/')
-        expect(await tab.locator('link[hreflang="it"]').evaluate(link => new URL(link.href).pathname)).toBe(prefix + '/it/')
+      // Search engines read the public addresses on plain and pinned pages alike.
+      for (const tab of [page, index]) {
+        await expect(tab.locator('link[hreflang="en"]')).toHaveAttribute('href', atlas + '/')
+        await expect(tab.locator('link[hreflang="it"]')).toHaveAttribute('href', atlas + '/it/')
       }
       expect(await index.locator('#lang').evaluate(link => link.pathname)).toBe(prefixA + '/')
       expect(await index.locator('#read-ponte-di-rialto a[href*="view=3d"]').first().evaluate(link => link.pathname))

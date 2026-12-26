@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { origin } from '../src/seo.js'
 
 for (const [path, detail, withheld] of [
   ['/research/', 'arched water door', 'Only the catalogue description is available'],
@@ -124,4 +125,18 @@ test('clearing a typed date, changing collection and loading more preserve the r
   const count = Number(await places.locator('.tab__count').innerText())
   await places.click()
   await expect(page.locator('.cards a')).toHaveCount(count)
+})
+
+test('each entry names its own address for search engines, and a missing entry stays out of search', async ({ page }) => {
+  const canonical = page.locator('link[rel="canonical"]')
+  await page.goto('/research/')
+  await expect(canonical).toHaveAttribute('href', origin + '/research/')
+  await page.locator('a[href="?place=ponte-di-rialto"]').first().click()
+  await expect(canonical).toHaveAttribute('href', origin + '/research/?place=ponte-di-rialto')
+  await expect(page).toHaveTitle(/^Ponte di Rialto \(Rialto Bridge\)/)
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Ponte di Rialto, .+ dated events/)
+  await expect(page.locator('link[hreflang="it"]')).toHaveAttribute('href', origin + '/it/research/?place=ponte-di-rialto')
+  await page.goto('/research/?place=nowhere')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
+  await expect(canonical).toHaveCount(0)
 })

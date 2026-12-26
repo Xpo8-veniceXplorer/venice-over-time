@@ -116,6 +116,7 @@ Resources:
           '/it/about/index.html': '/it/about/',
         }
         const manifest = '/collection-manifest.json'
+        const lasting = ['/robots.txt', '/sitemap.xml', '/social-card.jpg']
         const immutable = 'public, max-age=31536000, immutable'
 
         function reply(statusCode, headers) {
@@ -163,9 +164,13 @@ Resources:
           }
 
           const current = documents[path] || (path === manifest ? manifest : '')
-          if (current) {
+          if (current || lasting.includes(path)) {
             const version = await read('current')
             if (!/^[a-f0-9]{64}$/.test(version)) return reply(503, {})
+            if (lasting.includes(path)) {
+              request.uri = '/releases/' + version + path
+              return request
+            }
             if (path !== manifest && await read('pages') === version) {
               // The pages build some links from their own address, so it needs its slash.
               if (path !== current) return reply(307, { location: current + search(request.querystring) })
