@@ -167,7 +167,7 @@ function torcelloHouseControls(state, locale) {
     ? 'Ammerman e McClennen interpretano i resti a nord della basilica come case lignee del VI secolo su zoccoli di pietra e laterizio. Calaon riconduce invece queste strutture più antiche in laterizi di reimpiego al magazzino portuale, in attesa di scavi più estesi. Lo studio del muro 5119 colloca la costruzione del magazzino tra la fine del VI e l’inizio del VII secolo, perciò entrambe le letture del 540 circa lo omettono. Per impostazione la scena segue la lettura più recente di Calaon.'
     : 'Ammerman and McClennen read the remains north of the basilica as sixth-century timber houses on stone and tile footings. Calaon identifies these earlier reused-brick structures with the port warehouse instead, pending wider excavation. The study of wall 5119 places the warehouse’s construction in the late sixth or early seventh century, so both readings of c. 540 leave it out. By default the scene follows Calaon’s later reading.'}</p>
     <div class="early-controls">
-      <label>${it ? 'Lettura del 540 circa' : 'c. 540 reading'}
+      <label>${it ? 'Case lignee, 540 circa' : 'Timber houses, c. 540'}
         <select id="torcello-houses" data-torcello-houses>
           ${option('', it ? 'Nessuna casa (Calaon 2014)' : 'No houses (Calaon 2014)', state.houses)}
           ${option(torcelloHouseReading, it ? 'Aggiungi le case lignee (Ammerman e McClennen 2001)' : 'Add the timber houses (Ammerman and McClennen 2001)', state.houses)}
@@ -216,7 +216,7 @@ function harbourControls(era, state, locale) {
     <p>${h(text.note[locale])}</p>
     <p class="reading-shown">${locale === 'it' ? 'La scena mostra: ' : 'The scene shows: '}${h(text[shown][locale])}.</p>
     <div class="early-controls">
-      <label>${locale === 'it' ? 'Lettura del ' + h(era.label) : h(era.label) + ' reading'}
+      <label>${locale === 'it' ? 'Porto di Torcello' : 'Torcello harbour'}, ${h(era.label)}
         <select id="torcello-harbour" data-torcello-harbour>
           ${option('', text.shown[locale], chosen)}
           ${option(harbourReadings[era.id], text.other[locale], chosen)}
