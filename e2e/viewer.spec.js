@@ -61,10 +61,13 @@ const earlyPlaces = [
   ['early-ammiana', 'San Lorenzo di Ammiana', '421'],
   ['early-lio-piccolo', 'Lio Piccolo', '421'],
   ['early-san-francesco-del-deserto', 'Riva di marea a San Francesco del Deserto', '421'],
-  ['early-murano', 'Murano', 'c700'],
+  ['early-burano', 'Burano', 'c1050'],
+  ['early-mazzorbo', 'Mazzorbo', 'c1050'],
+  ['early-murano', 'Murano', 'c540'],
   ['early-malamocco', 'Malamocco attuale', 'c840'],
+  ['early-poveglia', 'Poveglia', 'c1000'],
   ['early-fusina', 'Fusina', 'c840'],
-  ['early-cittanova', 'Cittanova', 'c700'],
+  ['early-cittanova', 'Sito di Cittanova', '421'],
   ['early-equilo', 'Equilo', '421'],
   ['early-sant-ilario', 'Sant’Ilario', 'c840'],
 ]
@@ -377,10 +380,15 @@ test('the Italian index preserves historic places, dates, and sources without Ja
     )
     await expect(torcello.locator('section h3')).toHaveText([
       '421 · Frequentazione tardoromana a Torcello',
-      '540 · Il primo quartiere portuale',
-      '700 · Dal magazzino alle abitazioni lignee',
-      '840 · Le abitazioni precedenti e il sito episcopale',
-      '1200 · Il complesso della cattedrale dopo il 1008',
+      '540 circa · Il primo quartiere portuale',
+      '700 circa · Dal magazzino alle abitazioni lignee',
+      '840 circa · Le abitazioni precedenti e il sito episcopale',
+      '1000 circa · La cattedrale del IX secolo prima del 1008',
+      '1050 circa · La cattedrale orseoliana sopraelevata',
+      '1100 circa · La cattedrale, il campanile e Santa Fosca',
+      '1120 circa · La cattedrale, il campanile e Santa Fosca',
+      '1160 circa · La cattedrale, il campanile e Santa Fosca',
+      '1200 circa · Il complesso della cattedrale dopo il 1008',
     ])
     await expect(torcello.locator('section a').first()).toHaveAttribute(
       'href',
