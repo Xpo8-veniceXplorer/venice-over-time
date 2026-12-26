@@ -9,8 +9,8 @@
   "extends": "research/data/early-settlement-1100.json",
   "inherits": "c1100",
   "note": {
-    "en": "The c. 1120 entries of the settlement packet, in a file of their own so that the packet and the c. 1100 file, which the earlier outputs hash, stay as they were. scripts/early-settlement.mjs reads them for c. 1120 only, after the c. 1100 file: c. 1120 takes every c. 1100 parameter, nucleus entry and water-and-yards entry it does not give itself (inherits), and adds the parameters below, the new church hamlets and the Gradenigo canal front of 1051.",
-    "it": "Le voci del 1120 circa del pacchetto degli insediamenti, in un file a sé perché il pacchetto e il file del 1100 circa, di cui gli esiti precedenti registrano l’impronta, restino com’erano. scripts/early-settlement.mjs le legge solo per il 1120 circa, dopo il file del 1100 circa: il 1120 circa prende ogni parametro, voce di nucleo e voce su acque e cortili del 1100 circa che non dà da sé (inherits), e aggiunge i parametri qui sotto, i nuovi abitati attorno alle chiese e il fronte sul canale dei Gradenigo del 1051."
+    "en": "The c. 1120 entries of the settlement packet, in a file of their own so that the packet and the c. 1100 file, which the earlier outputs hash, stay as they were. scripts/early-settlement.mjs reads them for c. 1120 only, after the c. 1100 file: c. 1120 takes every c. 1100 parameter, nucleus entry and water-and-yards entry it does not give itself (inherits), and adds the parameters below, the church hamlets assessed for c. 1120 and its own market entry. The Gradenigo canal front of 1051 is inherited from c. 1100.",
+    "it": "Le voci del 1120 circa del pacchetto degli insediamenti, in un file a sé perché il pacchetto e il file del 1100 circa, di cui gli esiti precedenti registrano l’impronta, restino com’erano. scripts/early-settlement.mjs le legge solo per il 1120 circa, dopo il file del 1100 circa: il 1120 circa prende ogni parametro, voce di nucleo e voce su acque e cortili del 1100 circa che non dà da sé (inherits), e aggiunge i parametri qui sotto, gli abitati attorno alle chiese valutati per il 1120 circa e una propria voce per il mercato. Il fronte sul canale dei Gradenigo del 1051 è ereditato dal 1100 circa."
   },
   "sources": {
     "early-1120": {
@@ -46,6 +46,26 @@
       "title": "Medieval detailed sites",
       "url": "research/data/early-medieval.json",
       "access": "Repository file. The Murano locators of San Salvatore and San Cipriano."
+    },
+    "romanin-aurio-1097": {
+      "title": "Gift of Tiso and Pietro Aurio, May 1097, printed in Samuele Romanin, Storia documentata di Venezia I (1853), pp. 396–397",
+      "url": "https://archive.org/details/storiadocumentat01roma/page/396/mode/1up",
+      "access": "Printed text read in the Internet Archive’s OCR, 26 December 2026."
+    },
+    "cecchetti-1112": {
+      "title": "Deed of September 1112, extract by Bartolomeo Cecchetti, quoted by Vincenzo Padovan, Archivio Veneto XII (1876), p. 83",
+      "url": "https://archive.org/details/ArchivioVeneto12/page/83/mode/1up",
+      "access": "Extract read in the Internet Archive’s OCR, 26 December 2026. The full deed (ASVe, Codice diplomatico veneziano 480) was not read."
+    },
+    "corner-paternian-1097": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 64, oath of the bishop-elect of Equilo, December 1097",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=84",
+      "access": "Read on the page image, 26 December 2026."
+    },
+    "corner-stephen-1110": {
+      "title": "Corner · Ecclesiae Venetae VIII (1749), pp. 107 and 110, account of the translation of Saint Stephen to San Giorgio Maggiore, May 1110",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004158?page=115",
+      "access": "Latin text read in the library’s OCR, pp. 104–111, 26 December 2026. The list of names is on p. 107 and the date on p. 110 (page=118). The page images were not checked."
     }
   },
   "sharedParameters": {
@@ -117,15 +137,15 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1120.json",
       "archipelagoHouseholds": {
-        "value": 2047,
+        "value": 1964,
         "range": [
-          1124,
-          2999
+          1126,
+          3005
         ],
         "grade": "D",
         "reason": {
-          "en": "The estimate keeps the established groups of c. 1100. Fourteen groups take 14 households per available hectare around church sites, including five reassessed after the fire of 1106. The total and range sum the Rialto groups. There is no contemporary census.",
-          "it": "La stima mantiene i gruppi consolidati del 1100 circa. Quattordici gruppi ricevono 14 nuclei per ettaro disponibile attorno alle chiese, inclusi cinque rivalutati dopo l’incendio del 1106. Totale e intervallo sommano i gruppi di Rialto. Manca un censimento coevo."
+          "en": "The established groups keep their c. 1100 households, including 450 (300–600) in the civitas. Thirteen church hamlets account for 214 households at 14 per available hectare. Seven of them replace the 127 households inferred there for c. 1100 from the fire of 1106. The difference of 87 from the 1,877 at c. 1100 follows from the ground assessed. No population total survives for c. 1120.",
+          "it": "I gruppi consolidati mantengono i nuclei del 1100 circa, compresi i 450 (300–600) della civitas. Tredici abitati attorno alle chiese contano 214 nuclei alla densità di 14 per ettaro disponibile. Sette di essi sostituiscono i 127 nuclei che per il 1100 circa vi si deducono dall’incendio del 1106. La differenza di 87 rispetto ai 1.877 del 1100 circa dipende dal terreno valutato. Non si conosce la popolazione del 1120 circa."
         },
         "sourceIds": [
           "early-1120",
@@ -216,8 +236,8 @@
         },
         "grade": "D",
         "reason": {
-          "en": "Across a nucleus, gardens and yards included: the civitas 25–40 per ha and the church hamlets and Rialto 8–20 per ha, the values of c. 1100 that the c. 1120 packet keeps, and 14 per ha for the church hamlets new at c. 1120. No record dates a loss of households in the fires of 1106 and 1117 or a gain after them.",
-          "it": "Sull’intero nucleo, orti e corti compresi: la civitas 25–40 per ha e gli abitati attorno alle chiese e Rialto 8–20 per ha, i valori del 1100 circa che il pacchetto del 1120 circa mantiene, e 14 per ha per i nuovi abitati attorno alle chiese del 1120 circa. Nessuna fonte data una perdita di nuclei familiari negli incendi del 1106 e del 1117 né un aumento dopo."
+          "en": "Across a nucleus, gardens and yards included: the civitas 25–40 per ha and the church hamlets and Rialto 8–20 per ha, the values of c. 1100 that the c. 1120 packet keeps, and 14 per ha for the church hamlets assessed for c. 1120. No record dates a loss of households in the fires of 1106 and 1117 or a gain after them.",
+          "it": "Sull’intero nucleo, orti e corti compresi: la civitas 25–40 per ha e gli abitati attorno alle chiese e Rialto 8–20 per ha, i valori del 1100 circa che il pacchetto del 1120 circa mantiene, e 14 per ha per gli abitati attorno alle chiese valutati per il 1120 circa. Nessuna fonte data una perdita di nuclei familiari negli incendi del 1106 e del 1117 né un aumento dopo."
         },
         "sourceIds": [
           "early-1120",
@@ -247,8 +267,8 @@
           "frari-san-toma-ponds"
         ],
         "reason": {
-          "en": "The zones without houses at c. 1120 are the five discs of c. 1100 (neverBefore1000). The broader outlines of c. 1000 for west Dorsoduro, the Luprio–Dorsoduro marsh and the Frari–San Tomà ponds lapse: the fire of April 1106 burned San Basilio, San Raffaele and San Nicolò de Dorsoduro with the houses beside them, and the packet holds the Frari–San Tomà zone for c. 1000 only. The new discs fill only their own ground there, so houses stand nowhere else in those outlines.",
-          "it": "Le zone senza case intorno al 1120 sono i cinque dischi del 1100 circa (neverBefore1000). I perimetri più ampi del 1000 circa per Dorsoduro occidentale, la palude tra Luprio e Dorsoduro e gli stagni dei Frari e di San Tomà decadono: l’incendio dell’aprile 1106 bruciò San Basilio, San Raffaele e San Nicolò de Dorsoduro con le case vicine, e il pacchetto mantiene la zona dei Frari e di San Tomà solo per il 1000 circa. I nuovi dischi colmano lì soltanto il proprio terreno, perciò le case non sorgono altrove in quei perimetri."
+          "en": "The zones without houses at c. 1120 are the five discs of c. 1100 (neverBefore1000). The broader outlines of c. 1000 for west Dorsoduro, the Luprio–Dorsoduro marsh and the Frari–San Tomà ponds lapse: the fire of April 1106 burned San Basilio, San Raffaele and San Nicolò de Dorsoduro with the houses beside them, and the packet holds the Frari–San Tomà zone for c. 1000 only. The church discs fill only their own ground there, so houses stand nowhere else in those outlines.",
+          "it": "Le zone senza case intorno al 1120 sono i cinque dischi del 1100 circa (neverBefore1000). I perimetri più ampi del 1000 circa per Dorsoduro occidentale, la palude tra Luprio e Dorsoduro e gli stagni dei Frari e di San Tomà decadono: l’incendio dell’aprile 1106 bruciò San Basilio, San Raffaele e San Nicolò de Dorsoduro con le case vicine, e il pacchetto mantiene la zona dei Frari e di San Tomà solo per il 1000 circa. I dischi delle chiese colmano lì soltanto il proprio terreno, perciò le case non sorgono altrove in quei perimetri."
         },
         "sourceIds": [
           "early-1120",
@@ -275,8 +295,8 @@
           "outline": "D"
         },
         "reason": {
-          "en": "The discs where the packets put no house at c. 1100 or c. 1120: north Cannaregio, west Dorsoduro, the San Gregorio marsh, east Castello and the Giudecca, as at c. 1100. The new discs of Angelo Raffaele, San Basilio and San Nicolò dei Mendicoli lie outside the west-Dorsoduro disc.",
-          "it": "I dischi dove i pacchetti non pongono case intorno al 1100 né al 1120: Cannaregio settentrionale, Dorsoduro occidentale, la palude di San Gregorio, Castello orientale e la Giudecca, come nel 1100. I nuovi dischi dell’Angelo Raffaele, di San Basilio e di San Nicolò dei Mendicoli restano fuori dal disco di Dorsoduro occidentale."
+          "en": "The discs where the packets put no house at c. 1100 or c. 1120: north Cannaregio, west Dorsoduro, the San Gregorio marsh, east Castello and the Giudecca, as at c. 1100. The discs of Angelo Raffaele, San Basilio and San Nicolò dei Mendicoli lie outside the west-Dorsoduro disc.",
+          "it": "I dischi dove i pacchetti non pongono case intorno al 1100 né al 1120: Cannaregio settentrionale, Dorsoduro occidentale, la palude di San Gregorio, Castello orientale e la Giudecca, come nel 1100. I dischi dell’Angelo Raffaele, di San Basilio e di San Nicolò dei Mendicoli restano fuori dal disco di Dorsoduro occidentale."
         },
         "sourceIds": [
           "early-1120",
@@ -291,8 +311,8 @@
         "state": "present",
         "massing": "default-on",
         "text": {
-          "en": "Rows of one-storey timber stalls in the market block at San Giovanni Elemosinario, on Gradenigo and Aurio land.",
-          "it": "File di bancarelle lignee a un piano nell’isolato del mercato a San Giovanni Elemosinario, su terre Gradenigo e Aurio."
+          "en": "Rows of one-storey timber stalls in the market block at San Giovanni Elemosinario. In May 1097 the brothers Tiso and Pietro Aurio gave one row of shops here, with its land, to the doge’s domain and all the people of Venice. One side of the row met the Gradenigo stalls. We assume the same division of ownership around 1120. The deed does not show which of the drawn rows was public. The doge’s sale of September 1112 concerned former mint land in the parish of San Bartolomeo, across the canal, not these shops.",
+          "it": "File di bancarelle lignee a un piano nell’isolato del mercato a San Giovanni Elemosinario. Nel maggio 1097 i fratelli Tiso e Pietro Aurio donarono qui una fila di botteghe, con il suo terreno, al dominio ducale e a tutto il popolo di Venezia. Un lato della fila confinava con le botteghe dei Gradenigo. Supponiamo la stessa divisione della proprietà intorno al 1120. L’atto non permette di dire quale delle file disegnate fosse pubblica. La vendita ducale del settembre 1112 riguardava il terreno dell’antica zecca nella parrocchia di San Bartolomeo, oltre il canale, non queste botteghe."
         },
         "extentHa": {
           "value": 0.63,
@@ -350,12 +370,14 @@
             "sourceIds": [
               "dorigo-1995",
               "agazzi-2023",
-              "early-1000-1100"
+              "early-1000-1100",
+              "romanin-aurio-1097",
+              "cecchetti-1112"
             ]
           },
           "note": {
-            "en": "The deeds of 1051 and 1097 count shops, upper rooms and houses on the market ground, not their number or layout, so the layout of the rows and the count of stalls are conjectural (D). Each stall keeps the grades of its readings: the deeds’ size of a statio, one storey, timber walls and a shingle roof (C).",
-            "it": "Gli atti del 1051 e del 1097 elencano botteghe, solai e case sull’area del mercato, non il loro numero né la disposizione, perciò la disposizione delle file e il numero delle bancarelle sono congetturali (D). Ogni bancarella mantiene i gradi delle sue letture: la misura di una statio data dagli atti, un piano, pareti di legno e tetto di scandole (C)."
+            "en": "The deed of 1051 lists shops, upper rooms and houses on the market ground, and that of 1097 one row of shops. Neither gives their total number or full layout, so the layout of the rows and the count of stalls are conjectural (D). Each stall keeps the grades of its readings: the deeds’ size of a statio, one storey, timber walls and a shingle roof (C).",
+            "it": "L’atto del 1051 elenca botteghe, solai e case sull’area del mercato, quello del 1097 una fila di botteghe. Nessuno dei due ne dà il numero totale o la disposizione completa, perciò la disposizione delle file e il numero delle bancarelle sono congetturali (D). Ogni bancarella mantiene i gradi delle sue letture: la misura di una statio data dagli atti, un piano, pareti di legno e tetto di scandole (C)."
           }
         }
       }
@@ -379,15 +401,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 14,
+            "value": 15,
             "range": [
-              8,
-              19
+              9,
+              22
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 0.97 ha of available ground within 80 m of the church. This gives 14 households, with a range of 8–19 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,97 ha disponibili entro 80 m dalla chiesa. Ne risultano 14 nuclei, con un intervallo di 8–19 alla densità di 8–20 per ettaro."
+              "en": "The c. 1120 estimate uses 1.08 ha of available ground within 80 m of the church. At 14 households per hectare this gives 15 households, with a range of 9–22 at 8–20 per hectare.",
+              "it": "La stima per il 1120 circa si basa su 1,08 ha disponibili entro 80 m dalla chiesa. Con 14 nuclei familiari per ettaro si ottengono 15 nuclei, con un intervallo di 9–22 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -395,9 +417,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.97,
+            "value": 1.08,
             "range": [
-              0.68,
+              0.76,
               8
             ],
             "grade": "D"
@@ -465,15 +487,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 1,
+            "value": 3,
             "range": [
-              1,
-              2
+              2,
+              4
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 0.08 ha of available ground within 80 m of the church. This gives one household, with a range of 1–2 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro agli 0,08 ha disponibili entro 80 m dalla chiesa. Ne risulta un nucleo, con un intervallo di 1–2 alla densità di 8–20 per ettaro."
+              "en": "The c. 1120 estimate uses 0.19 ha of available ground within 80 m of the church. At 14 households per hectare this gives 3 households, with a range of 2–4 at 8–20 per hectare.",
+              "it": "La stima per il 1120 circa si basa su 0,19 ha disponibili entro 80 m dalla chiesa. Con 14 nuclei familiari per ettaro si ottengono 3 nuclei, con un intervallo di 2–4 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -481,9 +503,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.08,
+            "value": 0.19,
             "range": [
-              0.06,
+              0.13,
               8
             ],
             "grade": "D"
@@ -551,15 +573,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 18,
+            "value": 19,
             "range": [
               11,
-              26
+              27
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 1.32 ha of available ground within 80 m of the church. This gives 18 households, with a range of 11–26 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,32 ha disponibili entro 80 m dalla chiesa. Ne risultano 18 nuclei, con un intervallo di 11–26 alla densità di 8–20 per ettaro."
+              "en": "The c. 1120 estimate uses 1.33 ha of available ground within 80 m of the church. At 14 households per hectare this gives 19 households, with a range of 11–27 at 8–20 per hectare.",
+              "it": "La stima per il 1120 circa si basa su 1,33 ha disponibili entro 80 m dalla chiesa. Con 14 nuclei familiari per ettaro si ottengono 19 nuclei, con un intervallo di 11–27 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -567,9 +589,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.32,
+            "value": 1.33,
             "range": [
-              0.92,
+              0.93,
               8
             ],
             "grade": "D"
@@ -637,15 +659,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 11,
+            "value": 17,
             "range": [
-              6,
-              15
+              9,
+              24
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 0.75 ha of available ground within 80 m of the church. This gives 11 households, with a range of 6–15 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,75 ha disponibili entro 80 m dalla chiesa. Ne risultano 11 nuclei, con un intervallo di 6–15 alla densità di 8–20 per ettaro."
+              "en": "The model assigns 14 households per hectare to 1.18 ha of available ground within 80 m of the church. This gives 17 households, with a range of 9–24 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 1,18 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 17 nuclei, con un intervallo di 9–24 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -653,9 +675,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.75,
+            "value": 1.18,
             "range": [
-              0.53,
+              0.83,
               8
             ],
             "grade": "D"
@@ -895,15 +917,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 16,
+            "value": 11,
             "range": [
-              9,
-              23
+              6,
+              16
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 1.17 ha of available ground within 80 m of the church. This gives 16 households, with a range of 9–23 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,17 ha disponibili entro 80 m dalla chiesa. Ne risultano 16 nuclei, con un intervallo di 9–23 alla densità di 8–20 per ettaro."
+              "en": "The model assigns 14 households per hectare to 0.81 ha of available ground within 80 m of the church. This gives 11 households, with a range of 6–16 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 0,81 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 11 nuclei, con un intervallo di 6–16 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -911,9 +933,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.17,
+            "value": 0.81,
             "range": [
-              0.82,
+              0.57,
               8
             ],
             "grade": "D"
@@ -1234,20 +1256,20 @@
         "c1120": {
           "state": "present",
           "text": {
-            "en": "Houses round San Paternian, whose church burned with the houses beside it in 1106.",
-            "it": "Case attorno a San Paternian, la cui chiesa bruciò con le case vicine nel 1106."
+            "en": "Houses round San Paternian. Dandolo says the church burned with nearby houses in 1106.",
+            "it": "Case attorno a San Paternian. Secondo Dandolo la chiesa bruciò con le case vicine nel 1106."
           },
           "massing": "default-on",
           "households": {
-            "value": 18,
+            "value": 19,
             "range": [
-              10,
-              26
+              11,
+              27
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 1.29 ha of available ground within 80 m of the church. This gives 18 households, with a range of 10–26 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,29 ha disponibili entro 80 m dalla chiesa. Ne risultano 18 nuclei, con un intervallo di 10–26 alla densità di 8–20 per ettaro."
+              "en": "The c. 1120 estimate uses 1.35 ha of available ground within 80 m of the church. At 14 households per hectare this gives 19 households, with a range of 11–27 at 8–20 per hectare.",
+              "it": "La stima per il 1120 circa si basa su 1,35 ha disponibili entro 80 m dalla chiesa. Con 14 nuclei familiari per ettaro si ottengono 19 nuclei, con un intervallo di 11–27 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1255,9 +1277,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.29,
+            "value": 1.35,
             "range": [
-              0.9,
+              0.95,
               8
             ],
             "grade": "D"
@@ -1275,15 +1297,16 @@
       "coordinateSourceId": "epfl-1808",
       "radiusM": 60,
       "firstSecureDate": {
-        "earliest": 1106,
-        "latest": 1106,
+        "earliest": 1097,
+        "latest": 1097,
         "text": {
-          "en": "Dandolo names the church among those burned on 5 April 1106 with the houses beside them; the annals leave it out.",
-          "it": "Dandolo nomina la chiesa tra quelle bruciate il 5 aprile 1106 con le case vicine; gli annali la tralasciano."
+          "en": "An oath of December 1097 names its parish priest. Dandolo alone adds the church to the fire of 5 April 1106.",
+          "it": "Un giuramento del dicembre 1097 ne nomina il pievano. Solo Dandolo aggiunge la chiesa all’incendio del 5 aprile 1106."
         }
       },
       "sourceIds": [
         "dandolo-pastorello",
+        "corner-paternian-1097",
         "early-1120",
         "epfl-1808"
       ],
@@ -1406,20 +1429,20 @@
         "c1120": {
           "state": "present",
           "text": {
-            "en": "Houses round San Tomà, whose church a deed of March 1121 implies.",
-            "it": "Case attorno a San Tomà, la cui chiesa è implicata da un atto del marzo 1121."
+            "en": "Houses round San Tomà, whose parish district is named in May 1110. A deed of March 1121 divides land and a house here.",
+            "it": "Case attorno a San Tomà, il cui confinio è nominato nel maggio 1110. Un atto del marzo 1121 vi divide un terreno e una casa."
           },
           "massing": "default-on",
           "households": {
-            "value": 8,
+            "value": 5,
             "range": [
-              4,
-              11
+              3,
+              8
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 0.54 ha of available ground within 80 m of the church. This gives 8 households, with a range of 4–11 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,54 ha disponibili entro 80 m dalla chiesa. Ne risultano 8 nuclei, con un intervallo di 4–11 alla densità di 8–20 per ettaro."
+              "en": "The c. 1120 estimate uses 0.39 ha of available ground within 80 m of the church. At 14 households per hectare this gives 5 households, with a range of 3–8 at 8–20 per hectare.",
+              "it": "La stima per il 1120 circa si basa su 0,39 ha disponibili entro 80 m dalla chiesa. Con 14 nuclei familiari per ettaro si ottengono 5 nuclei, con un intervallo di 3–8 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1427,9 +1450,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.54,
+            "value": 0.39,
             "range": [
-              0.38,
+              0.27,
               8
             ],
             "grade": "D"
@@ -1447,14 +1470,16 @@
       "coordinateSourceId": "medieval-edges",
       "radiusM": 60,
       "firstSecureDate": {
-        "earliest": 1121,
-        "latest": 1121,
+        "earliest": 1110,
+        "latest": 1110,
         "text": {
-          "en": "A division of land and a house at San Tomà in March 1121, with a well, an oven and a share in a piscina (Dorigo, from the Codice diplomatico veneziano, nr. 591), which implies the church a little before.",
-          "it": "Una divisione di terreno e di una casa a San Tomà nel marzo 1121, con pozzo, forno e una quota di una piscina (Dorigo, dal Codice diplomatico veneziano, nr. 591), che implica la chiesa poco prima."
+          "en": "The confinium of San Tomà, named in the account of May 1110 of the translation of Saint Stephen (Corner VIII, p. 107). A division of land and a house here followed in March 1121, with a well, an oven and a share in a piscina (Dorigo, from the Codice diplomatico veneziano, nr. 591).",
+          "it": "Il confinio di San Tomà, nominato nel racconto del maggio 1110 sulla traslazione di santo Stefano (Corner VIII, p. 107). Nel marzo 1121 seguì una divisione di terreno e di una casa, con pozzo, forno e una quota di una piscina (Dorigo, dal Codice diplomatico veneziano, nr. 591)."
         }
       },
       "sourceIds": [
+        "corner-stephen-1110",
+        "dorigo-1995",
         "early-1120",
         "medieval-edges"
       ],
@@ -1566,5 +1591,56 @@
       ]
     }
   ],
-  "waterAndYards": {}
+  "waterAndYards": {
+    "underWay": {
+      "c1120": [
+        {
+          "value": 25,
+          "range": [
+            15,
+            40
+          ],
+          "area": "rivoalto",
+          "reason": {
+            "en": "Rialto and the basin at c. 1120: as at c. 1000, 15–40 small boats under way, the land-and-water theme’s count; no count for c. 1120 is known.",
+            "it": "Rialto e il bacino intorno al 1120: come intorno al 1000, 15–40 piccole barche in navigazione, il numero del tema su terre e acque; non si conosce un numero per il 1120 circa."
+          }
+        },
+        {
+          "value": 15,
+          "range": [
+            10,
+            25
+          ],
+          "nuclei": [
+            "torcello"
+          ],
+          "reason": {
+            "en": "Torcello at c. 1120: as at c. 1000, 10–25 small boats under way.",
+            "it": "Torcello intorno al 1120: come intorno al 1000, 10–25 piccole barche in navigazione."
+          }
+        }
+      ]
+    },
+    "ships": {
+      "c1120": {
+        "value": 13,
+        "range": [
+          8,
+          20
+        ],
+        "at": {
+          "civitas-strip": 3,
+          "olivolo": 2,
+          "rialto-rise": 2,
+          "grand-canal-bend": 1,
+          "torcello": 5
+        },
+        "reason": {
+          "en": "At c. 1120, as at c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels; no count for c. 1120 is known. No galleys are drawn: no Venetian galley of this date survives to give their form. The hull sizes are assumed from older wrecks; the latest dates from about 1025.",
+          "it": "Intorno al 1120, come intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi; non si conosce un numero per il 1120 circa. Nessuna galea è disegnata: non si conserva alcuna galea veneziana di quest’epoca che ne dia la forma. Le misure degli scafi sono ipotizzate da relitti più antichi; il più recente è del 1025 circa."
+        }
+      }
+    }
+  }
 }

@@ -575,6 +575,9 @@ def build(blocks, edges, events, exported, landmark_data, canals, lost):
         sites = exported[edition]['sites']
         cuts = [(site['id'], metric(shape(site['geometry']))) for site in sites
                 if site['kind'] in CUT_KINDS or site['id'] in OPEN_GROUND]
+        # Reserve the later church parcel (RT) without adding a 100 m zone of dense housing.
+        churches.extend(('san-matteo-di-rialto', polygon.centroid) for identifier, polygon in cuts
+                        if identifier == 'san-matteo-di-rialto-church')
         cuts += [(zone['id'], geometry) for zone, geometry in zones
                  if zone['id'] in INSTITUTION_ZONES and zone['states'].get(edition) in {'built', 'reclaimed'}]
         channels = [(channel['id'], metric(shape(channel['geometry']))) for channel in exported[edition]['channels']]

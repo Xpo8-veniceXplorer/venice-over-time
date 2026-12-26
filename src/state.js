@@ -15,20 +15,31 @@ export const inscriptionReading = (value) => Object.hasOwn(torcelloInscription.r
 // The earlier reading of timber houses north of the Torcello basilica in c. 540. By default the scene follows
 // Calaon's reading of the same reused-brick remains as the warehouse.
 export const torcelloHouseReading = 'timber-houses'
-// c. 1120 has two contested readings, each with a parameter of its own: San Marco without its west narthex
-// (narthex=absent) and Santa Fosca at its traditional later date, which leaves it out (fosca=later). Each leaves out
-// one site. By default the scene draws both sites.
+// The disputed dates at Torcello's harbour (early-north.json): the stone quay as early as c. 540, and the first timber house
+// as early as c. 700, where it replaces the warehouse on the same spot. By default the scene leaves both out.
+/** @type {Record<string, string>} */
+export const harbourReadings = { c540: 'early-quay', c700: 'early-timber-house' }
+/** The harbour reading an edition offers, or '' for its default. The state joins both editions' choices with a comma.
+ * @param {string} eraId @param {unknown} value */
+export const harbourReading = (eraId, value) => Object.hasOwn(harbourReadings, eraId) && String(value).split(',').includes(harbourReadings[eraId]) ? harbourReadings[eraId] : ''
+/** Set one edition's harbour reading and keep the other's. @param {string} eraId @param {unknown} harbour @param {unknown} value */
+export const chooseHarbour = (eraId, harbour, value) => Object.keys(harbourReadings)
+  .map(id => harbourReading(id, id === eraId ? value : harbour)).filter(Boolean).join(',')
+// The Rialto crossing of c. 1200 as a bridge of boats. By default the scene keeps the ferry.
+export const boatBridgeReading = 'boat-bridge'
+// The later dating of the standing Santa Fosca omits it in all three editions. The west narthex
+// of San Marco is a separate choice in the same editions. c. 1100 and c. 1120 share both readings.
+export const foscaEditions = ['c1100', 'c1120', 'c1160']
 export const c1120Readings = /** @type {const} */ ({
   narthex: { value: 'absent', site: 'ducal-basilica-west' },
   fosca: { value: 'later', site: 'torcello-santa-fosca' },
 })
-// c. 1160 has three switchable readings: San Marco without its west narthex (narthex=absent), Torcello with the cathedral
-// alone, as at c. 1050 (torcello=cathedral-only), which leaves out the campanile and Santa Fosca, and the Rio Batario
-// filled in 1156 (batario=filled), which draws the filled ground. Each lists the sites it leaves out or the alternative
-// it draws.
+// At c. 1160 leave out Santa Fosca alone or show only the cathedral. San Marco’s narthex
+// and the filling of the Rio Batario each have an independent reading.
 export const c1160Readings = /** @type {const} */ ({
   narthex: { value: 'absent', sites: ['ducal-basilica-west'] },
-  torcello: { value: 'cathedral-only', sites: ['torcello-campanile', 'torcello-santa-fosca'] },
+  fosca: { value: c1120Readings.fosca.value, sites: [c1120Readings.fosca.site] },
+  torcello: { value: 'cathedral-only', sites: ['torcello-campanile', c1120Readings.fosca.site] },
   batario: { value: 'filled', sites: ['batario-filled-1156'] },
 })
 // c. 1050 has one switchable reading: the raising of the Torcello cathedral begun in 1008 runs past 1050 (cathedral=works),
@@ -36,12 +47,16 @@ export const c1160Readings = /** @type {const} */ ({
 export const c1050Readings = /** @type {const} */ ({
   cathedral: { value: 'works', sites: ['torcello-cathedral-orseolo', 'torcello-works-1050'] },
 })
-// The site packets take one alternative reading per edition: the Ca' Loredan arcades in c. 1200 or these houses in c. 540.
-// For c. 1120 it lists the sites its chosen readings leave out, joined by commas.
-export const alternativeReading = (eraId, state) => eraId === 'c540' ? state.houses ?? ''
-  : eraId === 'c1120' ? Object.entries(c1120Readings).filter(([key]) => state[key]).map(([, { site }]) => site).join(',')
-  : eraId === 'c1160' ? Object.entries(c1160Readings).filter(([key]) => state[key]).flatMap(([, { sites }]) => sites).join(',')
+// The site packets take one string of alternative readings per edition: the timber houses and the early quay in c. 540,
+// the early timber house in c. 700, or the Ca' Loredan arcades and the bridge of boats in c. 1200. The two of c. 540 and
+// the two of c. 1200 are independent and joined by a comma when both are chosen.
+// From c. 1050 to c. 1160 it lists the affected sites, joined by commas.
+export const alternativeReading = (eraId, state) => eraId === 'c540' ? [state.houses, harbourReading(eraId, state.harbour)].filter(Boolean).join(',')
+  : eraId === 'c700' ? harbourReading(eraId, state.harbour)
+  : eraId === 'c1100' || eraId === 'c1120' ? Object.entries(c1120Readings).filter(([key]) => state[key]).map(([, { site }]) => site).join(',')
+  : eraId === 'c1160' ? Object.entries(c1160Readings).filter(([key]) => state[key] && !(key === 'fosca' && state.torcello)).flatMap(([, { sites }]) => sites).join(',')
   : eraId === 'c1050' ? Object.entries(c1050Readings).filter(([key]) => state[key]).flatMap(([, { sites }]) => sites).join(',')
+  : eraId === 'c1200' ? [state.arcades, state.crossing].filter(Boolean).join(',')
     : state.arcades ?? ''
 // The conjectural houses of c. 700 to c. 1160 are drawn unless a link switches them off.
 export const settlementEditions = ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160']
@@ -114,6 +129,8 @@ export function readState(search, eras, places) {
   const view = editionView(era, city ? '3d' : requested)
   const comparing = era.id === 'today' && view === 'today' && earlyEditionIds.includes(compareFrom)
   const earlyOptions = early || comparing
+  const readingEra = comparing ? compareFrom : era.id
+  const laterReadings = c1160Reading(params, readingEra === 'c1160')
   const requestedPlace = params.get('place')
   const area = lidoMainlandAreaEditions.includes(era.id) && !requestedPlace && params.get('area') === lidoMainlandArea ? lidoMainlandArea : ''
   const place = earlyOptions
@@ -184,13 +201,15 @@ export function readState(search, eras, places) {
     inscription: inscriptionReading(torcelloInscription.eras.includes(comparing ? compareFrom : era.id) ? params.get('inscription') : ''),
     arcades: (era.id === 'c1200' || (comparing && compareFrom === 'c1200')) && params.get('arcades') === arcadeReading
       ? arcadeReading : '',
+    crossing: readingEra === 'c1200' && params.get('crossing') === boatBridgeReading ? boatBridgeReading : '',
     houses: (era.id === 'c540' || (comparing && compareFrom === 'c540')) && params.get('houses') === torcelloHouseReading
       ? torcelloHouseReading : '',
-    narthex: (era.id === 'c1120' || (comparing && compareFrom === 'c1120')) && params.get('narthex') === c1120Readings.narthex.value
+    harbour: params.get('harbour') === harbourReadings[readingEra] ? harbourReadings[readingEra] : '',
+    narthex: ['c1100', 'c1120'].includes(readingEra) && params.get('narthex') === c1120Readings.narthex.value
       ? c1120Readings.narthex.value : '',
-    fosca: (era.id === 'c1120' || (comparing && compareFrom === 'c1120')) && params.get('fosca') === c1120Readings.fosca.value
+    fosca: foscaEditions.includes(readingEra) && !laterReadings.torcello && params.get('fosca') === c1120Readings.fosca.value
       ? c1120Readings.fosca.value : '',
-    ...c1160Reading(params, era.id === 'c1160' || (comparing && compareFrom === 'c1160')),
+    ...laterReadings,
     cathedral: (era.id === 'c1050' || (comparing && compareFrom === 'c1050')) && params.get('cathedral') === c1050Readings.cathedral.value
       ? c1050Readings.cathedral.value : '',
     settlement: settlementEditions.includes(comparing ? compareFrom : era.id) && params.get('settlement') === hiddenSettlement
@@ -204,6 +223,41 @@ export function readState(search, eras, places) {
     todaySplit: view === '3d' && era.id !== 'today' && Number.isFinite(requestedSplit),
   }
 }
+
+// The editions whose links carry each choice. Harbour readings are kept for each edition by chooseHarbour.
+const choiceEditions = {
+  water: earlyEditionIds, reading: earlyEditionIds, inscription: torcelloInscription.eras, settlement: settlementEditions,
+  houses: ['c540'], cathedral: ['c1050'], narthex: foscaEditions, fosca: foscaEditions,
+  torcello: ['c1160'], batario: ['c1160'], arcades: ['c1200'], crossing: ['c1200'],
+}
+/** The choices kept in a history entry, since its link carries only those of the edition shown. */
+export const savedChoices = (state) => Object.fromEntries([...Object.keys(choiceEditions), 'harbour', 'chosenPlace']
+  .map(key => [key, state[key] ?? '']))
+/** Add the saved choices that a link leaves out. The link decides every choice it can carry.
+ * @param {ReturnType<typeof readState>} linked @param {any} saved */
+export function restoreChoices(linked, saved) {
+  const eraId = linked.compareFrom || linked.era
+  const hidden = Object.entries(choiceEditions).filter(([key, editions]) =>
+    saved?.[key] && (!editions.includes(eraId) || (key === 'fosca' && linked.torcello)))
+  return {
+    ...linked,
+    .../** @type {Partial<ReturnType<typeof readState>>} */ (Object.fromEntries(hidden.map(([key]) => [key, saved[key]]))),
+    harbour: chooseHarbour(eraId, saved?.harbour, linked.harbour),
+    chosenPlace: String(saved?.chosenPlace ?? ''),
+  }
+}
+/** The place shown on reaching an edition. A chosen place it lacks is kept until an edition has it again.
+ * @param {{place: string, chosenPlace: string}} state @param {{id: string}[]} places @param {() => {id: string}} nearest */
+export function arrivalPlace(state, places, nearest) {
+  const has = (id) => places.some(place => place.id === id)
+  const chosen = state.chosenPlace || state.place
+  if (has(chosen)) return { place: chosen, chosenPlace: '' }
+  return { place: has(state.place) ? state.place : nearest().id, chosenPlace: chosen }
+}
+/** The Torcello choices after its c. 1160 control changes. The cathedral alone keeps the Santa Fosca reading of c. 1100 and c. 1120.
+ * @param {string} value @param {string} fosca */
+export const chooseTorcello = (value, fosca) => value === c1160Readings.torcello.value ? { torcello: value, fosca }
+  : { torcello: '', fosca: value === c1160Readings.fosca.value ? value : '' }
 
 export function stateURL(state, href) {
   const url = new URL(href)
@@ -244,12 +298,19 @@ export function stateURL(state, href) {
   if ((state.era === 'c540' || (comparing && state.compareFrom === 'c540')) && state.houses === torcelloHouseReading)
     url.searchParams.set('houses', torcelloHouseReading)
   else url.searchParams.delete('houses')
-  for (const [key, { value }] of Object.entries(c1120Readings)) {
-    if ((state.era === 'c1120' || (comparing && state.compareFrom === 'c1120')) && state[key] === value) url.searchParams.set(key, value)
-    else url.searchParams.delete(key)
-  }
-  const shows1160 = state.era === 'c1160' || (comparing && state.compareFrom === 'c1160')
-  if (shows1160 && state.narthex === c1160Readings.narthex.value) url.searchParams.set('narthex', c1160Readings.narthex.value)
+  const readingEra = comparing ? state.compareFrom : state.era
+  const harbour = harbourReading(readingEra, state.harbour)
+  if (harbour) url.searchParams.set('harbour', harbour)
+  else url.searchParams.delete('harbour')
+  if (readingEra === 'c1200' && state.crossing === boatBridgeReading) url.searchParams.set('crossing', boatBridgeReading)
+  else url.searchParams.delete('crossing')
+  const shows1160 = readingEra === 'c1160'
+  if ((['c1100', 'c1120'].includes(readingEra) || shows1160) && state.narthex === c1120Readings.narthex.value)
+    url.searchParams.set('narthex', state.narthex)
+  else url.searchParams.delete('narthex')
+  if (foscaEditions.includes(readingEra) && !(shows1160 && state.torcello) && state.fosca === c1120Readings.fosca.value)
+    url.searchParams.set('fosca', state.fosca)
+  else url.searchParams.delete('fosca')
   for (const key of /** @type {const} */ (['torcello', 'batario'])) {
     if (shows1160 && state[key] === c1160Readings[key].value) url.searchParams.set(key, c1160Readings[key].value)
     else url.searchParams.delete(key)

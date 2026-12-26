@@ -97,6 +97,22 @@ test('every moored boat floats or lies drawn up on the marsh beside its landing,
   }
 })
 
+test('the 996 lease dates people from Poveglia while reed fences remain conjectural', () => {
+  const island = data.nuclei.find(nucleus => nucleus.id === 'poveglia')
+  assert.equal(island.editions.c840.state, 'absent')
+  assert.equal(island.editions.c1000.state, 'label')
+  assert.equal(island.firstSecureDate.earliest, 996)
+  for (const id of editions) {
+    const fence = outputs[id].waterYards.fence
+    assert.equal(fence.grades.date, 'D', id)
+    assert.ok(fence.sources.some(key => outputs[id].sources[key].url.endsWith('/documenti-veneziani-venezia-30/')), id)
+    for (const locale of ['en', 'it']) {
+      assert.match(fence.note[locale], /996.*Poveglia.*San Zaccaria/, id)
+      assert.match(fence.reasoning.date[locale], /1058.*1196.*grisiole.*Ammiana.*Costanziaco/, id)
+    }
+  }
+})
+
 test('reed fish fences stand wholly on the tidal flats, never on land or in or across a channel', () => {
   for (const edition of editions) {
     const fences = of(edition, ({ kind }) => kind === 'fence')
@@ -124,7 +140,10 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
       [id, (states[edition]?.anchors ?? points ?? []).map(({ coordinate }) => toLocal(coordinate))]))
     // A market's stalls stand in its block and take no part in the houses' placement.
     const drawn = groups(edition).filter(({ properties }) => !properties.stalls).map(({ properties }) => properties.setting)
-    const distance = (point, id) => Math.min(...anchors.get(id).map(([x, y]) => Math.hypot(point[0] - x, point[1] - y)))
+    const axis = JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago.json')).grandCanalAxis.map(toLocal)
+    const segments = axis.slice(1).map((point, i) => [axis[i], point])
+    const distance = (point, id) => Math.min(...anchors.get(id).map(at => segments.some(([a, b]) => crosses(point, at, a, b))
+      ? Infinity : Math.hypot(point[0] - at[0], point[1] - at[1])))
     const reach = new Map(groups(edition).map(({ properties }) => [properties.setting, properties.reach_m]))
     const sites = []
     for (const reading of churchReadings) {
@@ -311,11 +330,12 @@ test('a boat is an open hull on the water, a ship carries a mast and yard, and f
   assert.ok(Math.abs(Math.max(...x) - 3.2) < 1e-9 && Math.abs(Math.min(...x) + 3.2) < 1e-9)
   assert.equal(hull.length / 9, 6 * 4 + 4)
   assert.equal(lines.length, 6 * 6)
-  const rig = rigTriangles(hullOutline({ centre: [0, 0], u: [0, 1], halfLength: 7.5, halfWidth: 2.2 }), 1.3, 10.5)
-  assert.ok(Math.abs(Math.max(...rig.filter((_, i) => i % 3 === 2)) - 10.5) < 1e-9)
-  // The yard lies across the hull: here along x, 0.6 of the 15 m length.
-  const xs = rig.filter((_, i) => i % 3 === 0)
-  assert.ok(Math.abs(Math.max(...xs) - Math.min(...xs) - (9 + 0.15)) < 0.2)
+  const rig = rigTriangles(hullOutline({ centre: [0, 0], u: [0, 1], halfLength: 7.5, halfWidth: 2.5 }), 1.3, 10.5)
+  const pole = rig.slice(0, rig.length / 2)
+  assert.ok(Math.abs(Math.max(...pole.filter((_, i) => i % 3 === 2)) - 10.5) < 1e-9)
+  // A 15 m lateen yard at 45 degrees projects about 10.6 m along the keel.
+  const ys = rig.slice(pole.length).filter((_, i) => i % 3 === 1)
+  assert.ok(Math.abs(Math.max(...ys) - Math.min(...ys) - 15 * Math.SQRT1_2) < 0.15)
   const fence = fenceTriangles([[0, 0], [10, 0], [10, 5]], [1, 2, 3], 0.9)
   assert.equal(fence.length / 9, 4)
   assert.deepEqual([fence[2], fence[5], fence[8]], [1, 2, 2.9])
@@ -360,6 +380,10 @@ test('a boat, ship, fish fence, garden, vineyard and pen each open a record with
       assert.match(card, /land-and-water-use\.md/, `${locale} ${item}`)
       assert.match(card, locale === 'en' ? / drawn / : /Disegnat/, `${locale} ${item}`)
     }
+    const fence = earlyBlockCard(first('fence'), era, locale)
+    assert.match(fence, locale === 'en' ? /no number of fences or households/ : /Non indica il numero di graticci o di famiglie/)
+    assert.match(fence, /1058.*1196.*grisiole/s)
+    assert.match(fence, /documenti-veneziani-venezia-30/)
     assert.match(earlyBlockCard('c840-settlement-olivolo', era, locale), locale === 'en' ? /garden/ : /orti/)
   }
 })

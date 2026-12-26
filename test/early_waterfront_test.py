@@ -98,13 +98,76 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 self.assertEqual("san-marco-settlement-ground" in zones, era in ("c700", "c840", "c1000"))
                 self.assertEqual("rivoalto-channel" in zones, era in ("421", "c540", "c700", "c840", "c1000"))
                 self.assertEqual("grand-canal-1500" in zones, era == "1500")
+                self.assertEqual("fusina-embankment" in zones, era == "c1346")
+                self.assertEqual("brenta-southern" in zones, era == "c1346")
+
+    def test_sant_erasmo_opens_by_the_southwest_tip_towards_san_nicolo(self):
+        # The corrected sand ridge (Veneto littoral sand, feature 4241) extends
+        # over the old test point. The Vignole approach shares its western bank.
+        bank = project(Point(12.3900, 45.4495))
+        for era, approach in (("c1346", "san-nicolo-inlet"), ("1500", "san-nicolo-southern-bend")):
+            terrain = self.terrain[era]
+            with self.subTest(era=era):
+                port = next(g for f, g in terrain if f["zone"] == "sant-erasmo-port")
+                nicolo = next(g for f, g in terrain if f["zone"] == approach)
+                barrier = next(g for f, g in terrain if f["zone"] == "sant-erasmo")
+                self.assertTrue(port.touches(barrier))
+                self.assertGreater(port.boundary.intersection(barrier.boundary).length, 1000)
+                self.assertLess(port.boundary.distance(bank), 1)
+                self.assertTrue(barrier.contains(project(Point(12.393, 45.451))))
+                self.assertTrue(port.contains(project(Point(12.388, 45.451))))
+                for f, g in terrain:
+                    if f["zone"] == "sant-erasmo-inlet":
+                        self.assertGreater(port.distance(g), 2000)
+                # Before the closure the currents meet. The later Garzina separates them.
+                if era == "c1346":
+                    self.assertGreater(port.boundary.intersection(nicolo.boundary).length, 0)
+                else:
+                    self.assertTrue(port.disjoint(nicolo))
+                for f, _ in terrain:
+                    if f["zone"] in ("sant-erasmo-port", approach):
+                        self.assertEqual(f["classes"], ["channel"] * 3)
+                # Projecting and unioning shared banks can leave sub-micrometre
+                # slivers at a seam. Test the missing area in square metres.
+                for scenario in range(3):
+                    channels = surfaces(terrain, scenario, "channel")
+                    self.assertLess(port.union(nicolo).difference(channels).area, 1e-6)
+
+    def test_brenta_runs_west_of_the_bank_and_reaches_volpego(self):
+        terrain = self.terrain["c1346"]
+        bank = project(self.medieval["medieval-fusina-embankment"])
+        river = project(self.medieval["medieval-brenta-south-course"])
+        cut = union_all([g for f, g in terrain if f["zone"] == "brenta-southern"])
+        # The 1324 order puts the new cut on the western side. Test the whole regional
+        # channel against the plan, then compare their positions down the parallel reach.
+        self.assertTrue(cut.disjoint(bank))
+        self.assertTrue(cut.covers(river))
+        for lat in (45.42, 45.41, 45.404, 45.398):
+            section = project(LineString([(12.24, lat), (12.27, lat)]))
+            self.assertLess(section.intersection(cut).bounds[2], section.intersection(bank).bounds[0])
+        # The mouth is open at the Motte. The intervening flats towards Boccalama
+        # change class with the scenario. The plan does not carry the cut to the island.
+        mouth = project(Point(12.2633, 45.3892))
+        self.assertTrue(cut.contains(mouth))
+        self.assertLess(river.distance(mouth), .1)
+        for scenario, water_level in enumerate(SCENARIOS):
+            with self.subTest(water=water_level):
+                self.assertLess(bank.difference(surfaces(terrain, scenario, "land")).area, .01)
+                self.assertTrue(surfaces(terrain, scenario, "channel").covers(cut))
+                old = project(self.medieval["medieval-brenta-north-course"])
+                self.assertTrue(surfaces(self.terrain["c1200"], scenario, "channel").covers(old))
 
     def test_early_ducal_ground_faces_a_connected_tidal_basin(self):
-        for era in ("c840", "c1000"):
+        terrain1050 = load("early-lagoon/geometry-c1050.json")["editions"]["c1050"]["features"]
+        for era, terrain in (
+            ("c840", self.terrain["c840"]),
+            ("c1000", self.terrain["c1000"]),
+            ("c1050", [(f, project(shape(f["geometry"]))) for f in terrain1050]),
+        ):
             with self.subTest(era=era):
-                self.check_ducal_ground_faces_a_connected_tidal_basin(self.terrain[era])
+                self.check_ducal_ground_faces_a_connected_tidal_basin(era, terrain)
 
-    def check_ducal_ground_faces_a_connected_tidal_basin(self, terrain):
+    def check_ducal_ground_faces_a_connected_tidal_basin(self, era, terrain):
         ducal_footprints = union_all([
             project(geom) for site, geom in self.ducal.items()
             if site.startswith(("ducal-castrum", "ducal-first-"))
@@ -119,6 +182,18 @@ class MedievalWaterfrontTest(unittest.TestCase):
                     geom for feature, geom in terrain
                     if feature["zone"] == "san-marco-settlement-ground" and feature["classes"][scenario] == "land"
                 ])
+                # From c. 1000 the small square takes over the west end of the earlier
+                # ground beneath three church readings. Both cells must remain dry.
+                square = union_all([
+                    geom for feature, geom in terrain
+                    if feature["zone"] == "san-marco-campanile-ground" and feature["classes"][scenario] == "land"
+                ])
+                if era == "c840":
+                    self.assertTrue(square.is_empty)
+                else:
+                    base = project(site_shapes("early-rivoalto.json")["ducal-campanile-base"])
+                    self.assertTrue(square.covers(base))
+                    settlement = settlement.union(square)
                 water = surfaces(terrain, scenario, "channel")
                 basin = next(part for part in get_parts(water) if part.covers(molo))
                 self.assertTrue(settlement.covers(ducal_footprints))

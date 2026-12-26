@@ -114,11 +114,11 @@
       "relevance": "high",
       "findings": [
         {
-          "claim": "San Zaccaria leased canals and marshes near Poveglia (two marshes of the Valle Ursina, the lama of Maselino, the Torundulla marsh, one on the rio da Serpe and the cona of Canedollo) for fishing, fowling and hunting for 29 years, at a yearly rent of 1,000 grey mullet, 12 pairs of large birds ('aucellas maiores') and 100 eels.",
+          "claim": "San Zaccaria leased fishing and hunting rights to three brothers from Poveglia in its canals and marshes (two marshes of the Valle Ursina, the lama of Maselino, the Torundulla marsh, one on the rio da Serpe and the cona of Canedollo) for 29 years, at a yearly rent of 1,000 grey mullet, 12 pairs of large birds ('aucellas maiores') and 100 eels.",
           "locator": "Regesto and text",
           "evidence": "document",
           "grade": "B",
-          "modelUse": "By c. 1000 the southern central lagoon was divided into named fishing marshes and channels held by monasteries and leased to island families: water and marsh were property, not empty. Show fishing stakes or fences in such marshes (form D)."
+          "modelUse": "The act documents fishing and fowling in named waters. It gives neither their position relative to Poveglia nor any enclosure, fence or hut."
         },
         {
           "claim": "SAAME's note says the written evidence for lagoon fishing and fowling before 1000 is limited to this lease and the fishermen of the 819 privilege.",
@@ -254,18 +254,25 @@
       "relevance": "high",
       "findings": [
         {
-          "claim": "A surface of laid oak, elm, maple, willow and poplar branches (0.4-4 cm thick), dated 772-977 (2 sigma), was laid on a marsh or reed bed just above mean tide, probably behind a wattle box (volparone); then a mat of typha reed dated 893-1155.",
-          "locator": "pp. 125-127, 132, nn. 8, 10",
+          "claim": "The early sequence was excavated in one pit in the courtyard PT02 of Palazzo Priuli Manfrin. Fig. 1 draws the pit (PT02_fossa) as a rectangle of about 4.9 x 2.3 m, its long side running north-east, at the south-east end of the courtyard. Its centre is at [12.32479, 45.44368] (WGS84).",
+          "locator": "p. 120, fig. 1 (pit PT02_fossa); p. 122, fig. 3 and p. 123, fig. 4 (pit in the courtyard)",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Centre the pen of c. 1000 on [12.32479, 45.44368]. This replaces [12.32445, 45.4439], which lay about 36 m to the north-west, outside the pit. The atlas registered fig. 1 to the palace footprint, OpenStreetMap relation 2298573: twelve outline corners fit with 0.2 m RMS, and other fits move the centre by up to 2 m. Allow +/-3 m for the pit centre and +/-5 m for the fence, whose exact line the atlas has not registered (C). The pit is an excavation limit, not the size of the pen."
+        },
+        {
+          "claim": "A surface of laid oak, elm, maple, willow and poplar branches (US 2020, 0.4-4 cm thick) is dated 772-977 (2 sigma: 772-906 at 72%, 910-977 at 28%). The first use lies at about -1.25 m relative to modern mean sea level. The authors place it on salt marsh or in a reed bed, perhaps just above the mean tide of its time, and suppose a wattle box (volparone) to the east that was not itself excavated. A mat of typha reed (US 2006) followed, dated 893-1155 (893-929 at 9%, 944-1052 at 71%, 1078-1155 at 20%).",
+          "locator": "pp. 125-127, 132, figs. 6, 8-9; p. 140, nn. 8, 10",
           "evidence": "excavation",
           "grade": "A",
           "modelUse": "Near the Cannaregio canal the ground at c. 840-1000 is reclaimed marsh with brushwood and reed mats, not dry land: low, wet, tufted ground. The branches came from mainland mixed oak woods."
         },
         {
-          "claim": "A post fence of vertical stakes without horizontal ties, running east-west and dated 892-1152, enclosed dung-rich layers: the authors read it as an animal pen. Coprophilous fungi (Sporormiella) and parasite eggs support stabling of herbivores.",
-          "locator": "pp. 127, 138-139",
+          "claim": "A post fence of vertical stakes without horizontal ties (US 2016) ran east-west and bounded dung-rich layers. It is dated 892-1152 (2 sigma: 892-933 at 12.3%, 940-1050 at 72.7%, 1080-1152 at 15%). The authors suggest it was perhaps an animal pen (C). Coprophilous fungi (Sporormiella) and parasite eggs support stabling of herbivores. Piles of the 13th-century wall foundation USM 2000 removed part of the fence.",
+          "locator": "pp. 127-128, fig. 10; p. 124, fig. 5; pp. 138-139; p. 141, n. 13",
           "evidence": "excavation",
           "grade": "A",
-          "modelUse": "Pens of close-set vertical stakes belong in the c. 1000 Cannaregio fringe; cattle, a pig, sheep and goats are present (small sample)."
+          "modelUse": "A pen of vertical stakes belongs on this plot at c. 1000 and c. 1050, inside the likeliest range. At c. 1100 and c. 1120 it is possible but less likely. The fence date does not reach c. 1160, where a pen rests only on the authors' view that the use long stayed the same (C). It must not appear at c. 840. Grade A covers the fence and its date, C its use as a pen, D the pen's size and outline. Cattle, a pig, sheep and goats are present (small sample)."
         },
         {
           "claim": "Millet and foxtail millet are almost the only cereals; garden plants (orache, dill, beet, melon or cucumber) and fruits (chestnut, walnut, hazel, pine nut, fig, apple, pear, peach, grape) occur in small numbers; hemp and some cereal pollen. The authors think the foods came from elsewhere and that no particular crops were grown on the spot; the area was garden or open vegetated ground with livestock.",
@@ -282,7 +289,7 @@
           "modelUse": "Slipways and walkways on reed mats: low, brown-green surfaces at the water's edge."
         }
       ],
-      "limits": "Small trench (court PT02); the animal-pen reading is the authors' interpretation; radiocarbon ranges are wide. Owned by the rialto-archaeology theme; cited here for land use."
+      "limits": "One small pit (about 4.9 x 2.3 m) in the courtyard PT02. The animal-pen reading is the authors' interpretation. The radiocarbon ranges are wide: together the brushwood, reed and fence span 772-1155, the late 8th to the mid-12th century, and none gives a year. Owned by the rialto-archaeology theme; cited here for land use."
     },
     {
       "id": "castagnetti-1992-insediamenti",
@@ -409,11 +416,11 @@
           "modelUse": "Fish-enclosure module: reed fences (grisiole) of upright reeds about the height of high water, run across creek mouths and along marsh edges, with one small timber or reed hut per enclosure. Grade C for type (12th-century documents), D for any position before 1000."
         },
         {
-          "claim": "Witnesses in 1058 said they 'closed, fished and fowled' in named creeks; 1196 documents describe closing water with grisiole and making clusas between Ammiana and Costanziaco. Grisiole and fixed fowling devices (escadurie) were installed in winter on marsh.",
+          "claim": "A witness in 1058 said that he and others 'closed, fished and fowled' in named creeks; 1196 documents describe closing water with grisiole and making clusas between Ammiana and Costanziaco. Grisiole and fixed fowling devices (escadurie) were installed in winter on marsh.",
           "locator": "Sections 2-3, nn. 19-21, 101-106",
           "evidence": "document",
           "grade": "B",
-          "modelUse": "c. 1100: reed-fence closures across creeks in the northern lagoon (Ammiana, Costanziaco); c. 1000 by extension (D)."
+          "modelUse": "The 1058 witness describes closing waters. The 1196 evidence names grisiole between Ammiana and Costanziaco. Earlier reed fences and the position and count of every fence remain conjectural (D)."
         },
         {
           "claim": "Fish were taken even from salt-pan basins and from the basins built so that the tide would drive mills; in 1105 the bishop of Olivolo let a 'lacus mollendinorum' (mill pond) be turned into a salt-pan complex. In 1133 Brondolo bought a mill site (posta de molendino) on the Anguillaria canal at Loreo; S. Felice of Ammiana built a mill by closing the Pantanum.",
@@ -1397,6 +1404,168 @@
         }
       ],
       "limits": "Fourteenth-century copy; a political render, not a trade volume."
+    },
+    {
+      "id": "carg-128-sile-piave",
+      "citation": "ISPRA, Note illustrative della Carta Geologica d'Italia alla scala 1:50.000, foglio 128 Venezia, ed. L. Tosi and others",
+      "url": "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Peat at the base of the river sand near Caposile is dated AD 530-680 (1440 ± 60 14C BP); this Piave branch became active only after that date.",
+          "locator": "p. 88, citing Bondesan and Meneghel 2004",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "An earliest date only. Draw no Piave Vecchia at c. 540, and do not give the avulsion a year."
+        },
+        {
+          "claim": "The palaeochannel west of Caposile, very probably an old Piave course, is dated 1540-1390 BC (3200 ± 50 14C BP).",
+          "locator": "p. 89, fig. 47",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "Bronze Age evidence; do not use it for a medieval inflow."
+        },
+        {
+          "claim": "By 1400 the Canale Caligo joined the lagoon to the Piave and had been worked for navigation and flood relief; it seems first to have been a natural alternative course of the river.",
+          "locator": "p. 89, fig. 48, after Favero and others 1988 and Favero 1985",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "The natural phase is undated; draw no Caligo channel before 1200."
+        },
+        {
+          "claim": "It seems possible to exclude important Piave branches flowing directly into the lagoon from the Roman period on.",
+          "locator": "p. 102, after Favero 1985",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No direct Piave channel into the lagoon. The statement is hedged and conflicts with Bondesan and Furlanetto 2012, §17."
+        },
+        {
+          "claim": "In the Middle Ages overflow from the Piave helped marsh and peat to form along the eastern edge of the northern lagoon.",
+          "locator": "p. 103",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Marsh on the eastern edge, not a river channel; the century is unknown (date D)."
+        },
+        {
+          "claim": "The Sile shifted into the Altino area at the end of the Roman period and built a composite delta of several mouths, turning lagoon between Campalto and Valle di Ca' Zane into freshwater marsh and peat, in deposits of late Roman and above all medieval date.",
+          "locator": "p. 102, after Favero 1985",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "A Sile inflow near Altino in every edition; its single drawn line is D for course and date."
+        },
+        {
+          "claim": "Seven Sile mouths are recorded in the 15th century; the Silone probably followed the Canale della Dossa, the Siletto the Cenesa and San Felice canals, and a western course the last reach of the Dese. Some lagoon canals were drawn as palaeochannels partly from historical maps.",
+          "locator": "p. 102, after Comel 1968",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Candidate corridors only; they do not fix a course before 1200 (position D)."
+        }
+      ],
+      "limits": "Read 26 December 2026: pp. 88-90 and 100-105 only. Reports Favero 1985, Favero and others 1988 and Comel 1968, none read here. Gives no dated mouth for the Piave Vecchia."
+    },
+    {
+      "id": "bondesan-furlanetto-2012-sile-piave",
+      "citation": "A. Bondesan and P. Furlanetto, Artificial fluvial diversions in the mainland of the Lagoon of Venice during the 16th and 17th centuries inferred by historical cartography analysis, Géomorphologie 18/2, 2012",
+      "url": "https://doi.org/10.4000/geomorphologie.9815",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The Piave Vecchia formed by an avulsion in the 6th century AD after a period of floods and flowed into the northern lagoon probably for some centuries.",
+          "locator": "§17, citing Bondesan and others 2004 and Bondesan and Meneghel 2004",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No mouth, route or end date is given. It does not support a drawn channel, and CARG 128, p. 102, disagrees."
+        },
+        {
+          "claim": "One of the oldest Piave palaeochannels entered the lagoon at Caposile; its activity dates to the end of the 2nd millennium BC.",
+          "locator": "§17",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Bronze Age evidence; do not use it for a medieval inflow."
+        },
+        {
+          "claim": "The Fossetta canal, linking the Sile to the Piave, was dug in 1441, though some documents are said to date it to 1100.",
+          "locator": "§21",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "The 1100 date has no citation of its own; draw no Sile-Piave canal in these editions."
+        }
+      ],
+      "limits": "Read 26 December 2026: §§16-24, in an archived copy because the journal page blocked automated reading. The authors' subject is the 16th-17th centuries; the early dates are a summary of older work. Fig. 6 was not inspected."
+    },
+    {
+      "id": "bondesan-meneghel-2004-sile-piave",
+      "citation": "A. Bondesan and M. Meneghel (eds), Geomorfologia della provincia di Venezia, Esedra, Padua 2004, pp. 193-416",
+      "url": "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/Pag.%20193%20-416_0.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In 1110 the Piave mouth lay a little south of Musile; the river then reached its present position in a short time along the Piave Vecchia, and by 1300 ran past Jesolo, where the old beach ridge turned it south-west.",
+          "locator": "p. 357, reporting Comel 1961",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "The lower Piave Vecchia may be later than 1110. The river lay east of the terrain frame."
+        },
+        {
+          "claim": "The river often breached its right bank into the lagoon; sand tongues leaving the Piave Vecchia ridge may be the remains of those breaches, which turned open lagoon into marsh and peat.",
+          "locator": "pp. 357, 360-361, after Comel 1961 and Favero 1983",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Overflow, not a permanent mouth. The tongues are undated; draw none."
+        },
+        {
+          "claim": "The Caligo runs along a sand ridge about 1 km wide that enters the lagoon for about 5 km from Santa Maria di Piave, between Valle Grassabò and Valle Dragojesolo. Comel and Favero take it as an alternative course carrying flood water to the old inlet between Lio Piccolo and Lio Maggiore.",
+          "locator": "p. 361",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "This is not the course of the drawn piave-vecchia zone, and it is undated before 1400."
+        },
+        {
+          "claim": "The Piave very probably still reached the sea at Cortellazzo in Roman times; the mouth later moved to Piave Vecchia along the lagoon edge.",
+          "locator": "p. 399, after Favero 1999",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No Piave inflow in 421."
+        },
+        {
+          "claim": "Cores show open lagoon giving way to emerged marsh over the last 1,500-1,000 years; the marsh between Torcello and the inner margin began at the end of the Roman period and grew through the Middle Ages.",
+          "locator": "p. 349",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "Freshwater marsh round the Sile mouths may grow from edition to edition; its outline in any one edition is D."
+        }
+      ],
+      "limits": "Read 26 December 2026: pp. 349, 357-361 and 399 only, plus a word search of pp. 193-416 for the Piave Vecchia, Caligo and Caposile. The search found no passage for the inflow 'for some centuries' that Bondesan and Furlanetto cite from this volume. Comel's source for 1110 is not named."
     }
   ]
 }

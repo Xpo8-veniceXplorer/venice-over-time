@@ -48,7 +48,7 @@
   },
   "churches": {
     "santi-apostoli": {
-      "dateIt": "Il foro di Rivoalto del 942–959 si trovava tra San Demetrio e i Santi Apostoli. L’incendio del gennaio 1105 partì da una casa della parrocchia."
+      "dateIt": "Il foro di Rivoalto del 942–959 si trovava tra San Demetrio e i Santi Apostoli. La parrocchia bruciò il 28 gennaio 1106. Gli annali fanno partire l’incendio dalla casa di Enrico Zeno senza dire dove fosse. Solo il racconto più tardo di Sanudo la colloca ai Santi Apostoli."
     },
     "santa-sofia": {
       "dateIt": "La casa dei Crociferi nella contrada di Santa Sofia fu fondata «un secolo prima» della vendita del 1254, quindi nel XII secolo."
@@ -74,7 +74,7 @@
       "dateIt": "Una calle donata alla chiesa parrocchiale nel 1088."
     },
     "san-zaccaria": {
-      "dateIt": "Atto del 1086. Ricostruita dopo l’incendio del 1106.",
+      "dateIt": "Atto del 1086. Ricostruita dopo l’incendio del 5 aprile 1106.",
       "campanile": {
         "osm": {
           "way": 138804526,
@@ -259,7 +259,7 @@
       }
     },
     "san-cassiano": {
-      "dateIt": "Bruciata nell’incendio del gennaio 1105.",
+      "dateIt": "Bruciata nell’incendio del 28 gennaio 1106 (gennaio 1105 secondo l’anno veneto).",
       "campanileNotDrawn": {
         "sourceIds": [
           "itwiki-san-cassiano"
@@ -272,7 +272,7 @@
       "dateIt": "Divisione del 1121 di una casa con pozzo, forno, calle e una piscina comune."
     },
     "santa-maria-mater-domini": {
-      "dateIt": "Bruciata nell’incendio del gennaio 1105."
+      "dateIt": "Bruciata nell’incendio del 28 gennaio 1106 (gennaio 1105 secondo l’anno veneto)."
     },
     "san-simeone-profeta": {
       "dateIt": "Dorigo elenca la parrocchia sui margini urbanizzati del lago Badoer, citando Corner per il maggio 1222 e il 3 maggio 1230."
@@ -341,7 +341,7 @@
       "dateIt": "Il pievano Angelo Semitecolo avviò le bonifiche dal 1222."
     },
     "santa-maria-della-carita": {
-      "dateIt": "Fondazione monastica del 1109."
+      "dateIt": "Un atto del 1142 nomina la chiesa e il suo priore. Callisto II aveva inviato una pietra di fondazione per la chiesa progettata il 24 luglio [1121]; la lettera non riporta l’anno. La donazione del 1109 riguarda Santa Croce in Luprio, non la Carità."
     },
     "san-gregorio": {
       "dateIt": "Crouzet-Pavan afferma che la pieve esisteva almeno dal 1088 ed era soggetta al monastero dal 1140, senza citare il documento. Nel 1197 la fornace del monastero pagava un affitto di 12.000 coppi l’anno (Dorigo, che cita un documento datato)."
@@ -364,8 +364,8 @@
       "sites": [
         "medieval-san-stae"
       ],
-      "en": "The Santa Croce packet marks San Stae with a label because no plan, elevation or tower position of the medieval church is known.",
-      "it": "Il pacchetto di Santa Croce segna San Stae con un’etichetta perché non si conoscono pianta, alzato o posizione della torre della chiesa medievale."
+      "en": "The Santa Croce packet marks San Stae with a label because no plan, elevation or tower position of the medieval church is known. In the view of 1500 its front faces the salizada, at right angles to the present church, begun in 1678. That the church had the same axis in c. 1200 and c. 1346 is only an inference.",
+      "it": "Il pacchetto di Santa Croce segna San Stae con un’etichetta perché non si conoscono pianta, alzato o posizione della torre della chiesa medievale. Nella veduta del 1500 la facciata guarda la salizada, ad angolo retto rispetto alla chiesa attuale, iniziata nel 1678. Che la chiesa avesse lo stesso asse nel 1200 circa e nel 1346 circa è solo un’ipotesi."
     },
     {
       "core": "san-giacomo-dall-orio",
@@ -404,8 +404,8 @@
       "sites": [
         "medieval-giudecca-west-convent"
       ],
-      "en": "The Giudecca packet draws the convent ranges and leaves the early church plan unresolved.",
-      "it": "Il pacchetto della Giudecca disegna i corpi del convento e lascia irrisolta la pianta della chiesa antica."
+      "en": "The Giudecca packet draws the convent ranges and leaves the early church plan unresolved. In c. 1200 the place held a church, consecrated in 1188 as Corner reports, and a pilgrims’ hospital. The monastery’s date of 1222 is a tradition.",
+      "it": "Il pacchetto della Giudecca disegna i corpi del convento e lascia irrisolta la pianta della chiesa antica. Nel 1200 circa vi erano una chiesa, consacrata nel 1188 secondo Corner, e un ospizio per pellegrini. La data del 1222 per il monastero è una tradizione."
     },
     {
       "id": "santa-maria-gloriosa-dei-frari",

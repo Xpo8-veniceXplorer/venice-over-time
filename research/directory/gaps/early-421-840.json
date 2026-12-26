@@ -309,15 +309,17 @@
     "id": "early-altinum-monument-survival",
     "areaEditions": [
       "northern-lagoon/421",
-      "northern-lagoon/c540"
+      "northern-lagoon/c540",
+      "northern-lagoon/c700",
+      "northern-lagoon/c840"
     ],
     "places": [
       "early-altinum"
     ],
     "status": "contested",
     "text": {
-      "en": "At Altinum, reuse at the harbour gate and stripping in the forum are locally attested. Which monuments retained roofs in 421, whether the church was complete then, and which monuments were being stripped by c. 540 still require independently dated contexts, including in the forum.",
-      "it": "Ad Altino sono attestati riusi presso la porta portuale e spoliazioni nel foro. Per stabilire quali monumenti conservassero il tetto nel 421, se la chiesa fosse già completa e quali edifici fossero in corso di spoliazione attorno al 540 servono contesti datati indipendentemente, anche nel foro."
+      "en": "At Altinum, reuse at the harbour gate and stripping in the forum are locally attested. Which monuments retained roofs in 421, whether the church was complete then, and which monuments were being stripped by c. 540 still require independently dated contexts, including in the forum. The dates of wall and foundation removal at the church may differ. Repeated stone recovery leaves occupation around 840 uncertain.",
+      "it": "Ad Altino sono attestati riusi presso la porta portuale e spoliazioni nel foro. Per stabilire quali monumenti conservassero il tetto nel 421, se la chiesa fosse già completa e quali edifici fossero in corso di spoliazione attorno al 540 servono contesti datati indipendentemente, anche nel foro. Lo spoglio delle murature e quello delle fondazioni della chiesa potrebbero risalire a date diverse. Il ripetuto recupero di pietra lascia incerta la frequentazione attorno all’840."
     },
     "settle": {
       "en": "Published stripping dates for each monument and a phased report on the church.",
@@ -329,17 +331,21 @@
       "research/notes/early/gaps-archaeology-northern-sites.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Paiano and Delpozzo 2026 summarise the town's late phases: a bishopric in late antiquity, public structures failing only from the 7th century, and 5th-century bank works on the canal west of the gate-landing (Padua excavations, preliminary, in press). They give no stripping date for any monument or for the church.",
-        "it": "Paiano e Delpozzo 2026 riassumono le fasi tarde della città: sede vescovile nella tarda antichità, strutture pubbliche in crisi solo dal VII secolo e opere di sponda del V secolo sul canale a ovest della porta-approdo (scavi di Padova, preliminari, in stampa). Non danno date di spoliazione per alcun monumento né per la chiesa."
+        "en": "Paiano and Delpozzo 2026 summarise the town's late phases: a bishopric in late antiquity, public structures failing only from the 7th century, and 5th-century bank works on the canal west of the gate-landing (Padua excavations, preliminary, in press). They give no stripping date for any monument or for the church. In the field report the church measures about 30 × 20 m and dismantling is proposed by the first half of the seventh century. Calaon gives 32 × 20 m and puts foundation stripping at the end of the century. The two forum reports disagree on the start of stone removal. Neither pinpoints work in 840.",
+        "it": "Paiano e Delpozzo 2026 riassumono le fasi tarde della città: sede vescovile nella tarda antichità, strutture pubbliche in crisi solo dal VII secolo e opere di sponda del V secolo sul canale a ovest della porta-approdo (scavi di Padova, preliminari, in stampa). Non danno date di spoliazione per alcun monumento né per la chiesa. Per la relazione di scavo l’aula misura circa 30 × 20 m e lo smantellamento risalirebbe al più tardi alla prima metà del VII secolo. Calaon indica 32 × 20 m e colloca lo spoglio delle fondazioni alla fine del secolo. I due resoconti sul foro divergono sull’inizio delle spoliazioni. Nessuno dei due individua lavori nell’840."
       },
       "next": {
         "en": "Read the report of Furlan, Mazzocchin and Borsato on the gate-canal excavation when it appears, and look for dated robber trenches at the wall, odeon, theatre, amphitheatre and church.",
         "it": "Leggere il rapporto di Furlan, Mazzocchin e Borsato sullo scavo del canale della porta quando uscirà, e cercare fosse di spoliazione datate per mura, odeon, teatro, anfiteatro e chiesa."
       },
       "sources": [
-        "https://iris.unive.it/bitstream/10278/5118007/1/AqN%202024%20Paiano%2C%20Delpozzo.pdf"
+        "https://iris.unive.it/bitstream/10278/5118007/1/AqN%202024%20Paiano%2C%20Delpozzo.pdf",
+        "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
+        "https://www.ilgiornaledellarte.com/Articolo/Altino-riaffiora-la-citta-sepolta-scoperta-la-prima-basilica-episcopale-della-citta",
+        "https://www.ilgiornaledellarte.com/Articolo/Ad-Altino-riemergono-il-foro-le-botteghe-e-un-tratto-della-via-Annia",
+        "https://www.veneziatoday.it/cultura/scavi-altino-prima-campagna-foro-scoperte.html"
       ]
     }
   },
@@ -499,7 +505,7 @@
         "it": "Confrontare i contesti sedimentari e ceramici della sezione polacca con sezioni misurate della banchina e del magazzino, e ottenere date distinte per il piano del Periodo VI e il riempimento di fondazione del Periodo V."
       },
       "sources": [
-        "http://etudesettravaux.iksiopan.pl/images/etudtrav/EtudTrav_otwarte/EtudTrav_29/EtudTrav_XXIX_Modrzewska-Pianetti.pdf"
+        "https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-0ac9d0f4-0be7-440a-bd0c-8545932ce553/c/11_Modrzewska-Pianetti.pdf"
       ]
     }
   },
@@ -661,7 +667,7 @@
         "it": "Collazionare le tombe e i reperti datati dell'inventario 2007 con la tabella delle fasi del 2012, Gelichi 2016, pp. 267–268, e Canal 2013, pp. 366–396, distinguendo le tombe legate alla chiesa più tarda."
       },
       "sources": [
-        "http://etudesettravaux.iksiopan.pl/images/etudtrav/EtudTrav_otwarte/EtudTrav_29/EtudTrav_XXIX_Modrzewska-Pianetti.pdf",
+        "https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-0ac9d0f4-0be7-440a-bd0c-8545932ce553/c/11_Modrzewska-Pianetti.pdf",
         "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf"
       ]
     }
@@ -698,7 +704,7 @@
         "it": "Verificare Canal 2013, pp. 376 e 388–396, e il rapporto 2012 per le quote del pavimento del V–VI secolo e dei livelli di inondazione su un datum."
       },
       "sources": [
-        "http://etudesettravaux.iksiopan.pl/images/etudtrav/EtudTrav_otwarte/EtudTrav_29/EtudTrav_XXIX_Modrzewska-Pianetti.pdf"
+        "https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-0ac9d0f4-0be7-440a-bd0c-8545932ce553/c/11_Modrzewska-Pianetti.pdf"
       ]
     }
   },
@@ -899,7 +905,7 @@
         "it": "Consultare il repertorio del 2013 e collegare le sue schede alla scena, partendo dalle pagine già citate per San Lorenzo, Passaora e Lio Piccolo."
       },
       "sources": [
-        "http://etudesettravaux.iksiopan.pl/images/etudtrav/EtudTrav_otwarte/EtudTrav_29/EtudTrav_XXIX_Modrzewska-Pianetti.pdf",
+        "https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-0ac9d0f4-0be7-440a-bd0c-8545932ce553/c/11_Modrzewska-Pianetti.pdf",
         "https://www.academia.edu/167419063/S_Medas_A_Asta_B_Mikac_P_Mozzi_S_Primon_Indagini_archeologiche_subacquee_nel_Canale_Passaora_Laguna_di_Venezia",
         "https://iris.unive.it/retrieve/9e895861-8406-42e0-82e8-01c0020e6692/2026%20AAAd%2098%20Cottica%20et%20alii.pdf"
       ]
@@ -1490,8 +1496,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Besides Metamauco, three communities named in the 840 pact are unlocated: Albiola, Fossone and Fines. A link between Fines and a “Tore de Fin” on a 16th-century map is unverified, and the castle of Olivolo is unlocated within its island.",
-      "it": "Oltre a Metamauco, tre comunità nominate nel patto dell’840 non sono localizzate: Albiola, Fossone e Fines. Il collegamento tra Fines e una “Tore de Fin” su una carta del Cinquecento non è verificato, e il castello di Olivolo non è localizzato all’interno dell’isola."
+      "en": "Metamauco, Albiola and Fines in the pact of 840 are unlocated. Fossone has an approximate location at Cavanella d’Adige, but the early settlement site is unknown. A link between Fines and a “Tore de Fin” on a 16th-century map is unverified, and the castle of Olivolo is unlocated within its island.",
+      "it": "Metamauco, Albiola e Fines nel patto dell’840 restano senza collocazione. Per Fossone è indicata la zona di Cavanella d’Adige, ma il sito dell’abitato altomedievale è ignoto. Il collegamento tra Fines e una “Tore de Fin” su una carta del Cinquecento non è verificato, e il castello di Olivolo non è localizzato all’interno dell’isola."
     },
     "settle": {
       "en": "A source or physical evidence that locates each place.",
@@ -1532,8 +1538,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Where was old Metamauco, the ducal seat before Rialto? It is placed on the Lido’s sea side, on its lagoon side near present Malamocco, on a lagoon island, or read as a polyfocal site, and no remains have been securely attributed to it. Its submergence is dated c. 1110 (Dorigo) or 1116.",
-      "it": "Dove si trovava l’antica Metamauco, sede ducale prima di Rialto? È collocata sul lato a mare del Lido, sul lato lagunare presso l’attuale Malamocco, su un’isola della laguna, oppure letta come un sito policentrico, e nessun resto le è stato attribuito con sicurezza. La sua sommersione è datata al 1110 circa (Dorigo) o al 1116."
+      "en": "Where was old Metamauco, the ducal seat before Rialto? It is placed on the Lido’s sea side, on its lagoon side near present Malamocco, on a lagoon island, or read as a polyfocal site, and no remains have been securely attributed to it. The oath of June 1107 already names New Malamocco. The decree of April 1110 describes the old cathedral as submerged. The date when the rest of the town disappeared is unknown.",
+      "it": "Dove si trovava l’antica Metamauco, sede ducale prima di Rialto? È collocata sul lato a mare del Lido, sul lato lagunare presso l’attuale Malamocco, su un’isola della laguna, oppure letta come un sito policentrico, e nessun resto le è stato attribuito con sicurezza. Il giuramento del giugno 1107 nomina già Malamocco nuova. Il decreto dell’aprile 1110 descrive la vecchia cattedrale sommersa. Non si sa quando scomparve il resto dell’abitato."
     },
     "settle": {
       "en": "Physical evidence for the settlement’s position.",
@@ -1546,7 +1552,8 @@
       "research/notes/early/polygon-audit.md",
       "research/notes/early/medieval.md",
       "research/notes/early/early-1200-1346.md",
-      "research/notes/early/gaps-archaeology-rialto.md"
+      "research/notes/early/gaps-archaeology-rialto.md",
+      "research/notes/early/early-1120.md"
     ],
     "work": {
       "checked": "2026-12-14",
@@ -1560,7 +1567,9 @@
       },
       "sources": [
         "https://saame.it/fonte/documenti-veneziani-venezia-23/",
-        "https://saame.it/fonte/documenti-veneziani-venezia-24/"
+        "https://saame.it/fonte/documenti-veneziani-venezia-24/",
+        "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n72/mode/1up",
+        "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n82/mode/1up"
       ]
     }
   },

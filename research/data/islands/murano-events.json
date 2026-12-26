@@ -10,12 +10,15 @@
     "c1200": {
       "sources": [
         "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.243.14917/19.jpg",
-        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=206"
       ],
       "grade": "C",
       "note": {
-        "en": "No survey. Churches dated by Corner (Santo Stefano, San Martino, San Salvatore, San Cipriano from 1109–1111, Santa Maria degli Angeli from 1187) and the canal settlement carried back from 1500. San Mattia (1220–1224) and San Pietro Martire (1348) are absent.",
-        "it": "Nessun rilievo. Chiese datate da Corner (Santo Stefano, San Martino, San Salvatore, San Cipriano dal 1109–1111, Santa Maria degli Angeli dal 1187) e insediamento lungo il canale riportato indietro dal 1500. San Mattia (1220–1224) e San Pietro Martire (1348) sono assenti."
+        "en": "The 1054 record names Santo Stefano and San Martino. San Salvatore stood by April 1068. The priory of San Cipriano was on Murano by October 1111. Santa Maria degli Angeli dates from 1187. The houses along the canal are inferred from 1500. San Mattia and San Pietro Martire are later.",
+        "it": "Il documento del 1054 nomina Santo Stefano e San Martino. San Salvatore esisteva nell’aprile 1068. Il priorato di San Cipriano si trovava a Murano entro l’ottobre 1111. Santa Maria degli Angeli risale al 1187. Le case lungo il canale sono dedotte dalla veduta del 1500. San Mattia e San Pietro Martire sono posteriori."
       }
     },
     "c1346": {
@@ -188,25 +191,29 @@
     {
       "id": "santo-stefano-church",
       "label": {
-        "en": "Santo Stefano built",
-        "it": "Costruzione di Santo Stefano"
+        "en": "Santo Stefano standing",
+        "it": "Santo Stefano già esistente"
       },
-      "kind": "construction",
-      "earliest": 1000,
-      "latest": 1100,
+      "kind": "attestation",
+      "earliest": 1054,
+      "latest": 1054,
       "location": [
         12.35315,
         45.4552
       ],
       "osm": null,
-      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "primary": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
       "sources": [
-        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=63",
+        "https://archive.org/details/notiziestoriched00corn/page/n703/mode/1up",
+        "https://doi.org/10.48644/khi_escidoc_64855"
       ],
-      "grade": "C",
+      "grade": "A",
       "note": {
-        "en": "Corner dates the church to about the beginning of the eleventh century. Position from Campo Santo Stefano (C). The woodcut label register places its bell tower in 1500.",
-        "it": "Corner data la chiesa intorno all’inizio dell’XI secolo. Posizione dal campo Santo Stefano (C). Il registro delle etichette della xilografia ne colloca il campanile nel 1500."
+        "en": "A record of January 1054 names Santo Stefano. Its vicars renewed their promise to the mother church in 1063 and 1109. The construction date is unknown. The point near Campo Santo Stefano is approximate (C). Zanetti describes the site and the surviving chapel.",
+        "it": "Un atto del gennaio 1054 nomina Santo Stefano. I vicari rinnovarono la loro promessa alla chiesa matrice nel 1063 e nel 1109. La data di costruzione è ignota. Il punto presso campo Santo Stefano è indicativo (C). Zanetti descrive il sito e la cappella superstite."
       },
       "position": "label"
     },
@@ -216,23 +223,25 @@
         "en": "San Martino standing",
         "it": "San Martino già esistente"
       },
-      "kind": "construction",
-      "earliest": null,
-      "latest": 1137,
+      "kind": "attestation",
+      "earliest": 1054,
+      "latest": 1054,
       "location": [
         12.35819,
         45.45786
       ],
       "osm": null,
-      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "primary": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
       "sources": [
-        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
-        "https://archive.org/details/ilmuseocivicovet00zane"
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=223",
+        "https://archive.org/details/notiziestoriched00corn/page/n704/mode/1up"
       ],
-      "grade": "C",
+      "grade": "A",
       "note": {
-        "en": "Already built when Pietro Marcello gave it away in April 1137 (Corner). Later a nunnery of San Girolamo. Position from Fondamenta San Martino (C). Zanetti lists it among the demolished churches in 1881.",
-        "it": "Già costruita quando Pietro Marcello la donò nell’aprile 1137 (Corner). Poi monastero di monache di San Girolamo. Posizione dalla fondamenta San Martino (C). Zanetti la elenca tra le chiese demolite nel 1881."
+        "en": "The record of January 1054 describes the vicar’s duties towards Santa Maria. In April 1137 Pietro Marcello handed over the church, cemetery, square, vineyard and buildings, according to Corner. The point follows the later name of Fondamenta San Martino (C).",
+        "it": "L’atto del gennaio 1054 descrive i doveri del vicario verso Santa Maria. Secondo Corner, nell’aprile 1137 Pietro Marcello cedette la chiesa, il cimitero, la piazza, la vigna e gli edifici. Il punto segue il toponimo odierno di fondamenta San Martino (C)."
       },
       "position": "label"
     },
@@ -242,32 +251,34 @@
         "en": "San Salvatore standing",
         "it": "San Salvatore già esistente"
       },
-      "kind": "construction",
-      "earliest": null,
-      "latest": 1143,
+      "kind": "attestation",
+      "earliest": 1068,
+      "latest": 1068,
       "location": [
         12.35511,
         45.45816
       ],
       "osm": null,
-      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "primary": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
       "sources": [
-        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n788/mode/1up",
+        "https://archive.org/details/notiziestoriched00corn/page/n706/mode/1up"
       ],
-      "grade": "C",
+      "grade": "A",
       "note": {
-        "en": "Built by Domenico Moro before his great-grandson Stefano’s gift of October 1143 (Corner). Position from Rio Terà San Salvador (C).",
-        "it": "Costruita da Domenico Moro prima della donazione del pronipote Stefano dell’ottobre 1143 (Corner). Posizione dal rio terà San Salvador (C)."
+        "en": "The April 1068 decree describes the church built by the judge Domenico Mauro. Corner calls him Domenico Moro and dates his great-grandson Stefano’s gift to October 1143. The point follows the modern Rio Terà San Salvador (C).",
+        "it": "Il decreto dell’aprile 1068 descrive la chiesa fatta costruire dal giudice Domenico Mauro. Corner lo chiama Domenico Moro e data all’ottobre 1143 la donazione del pronipote Stefano. Il punto segue l’attuale rio terà San Salvador (C)."
       },
       "position": "label"
     },
     {
       "id": "san-cipriano-abbey",
       "label": {
-        "en": "San Cipriano built on Murano",
-        "it": "Costruzione di San Cipriano a Murano"
+        "en": "The community of San Cipriano transfers to Murano",
+        "it": "La comunità di San Cipriano si trasferisce a Murano"
       },
-      "kind": "construction",
+      "kind": "transfer",
       "earliest": 1109,
       "latest": 1111,
       "location": [
@@ -275,15 +286,20 @@
         45.45363
       ],
       "osm": null,
-      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "primary": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=206",
       "sources": [
-        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=206",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=202",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=204",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=205",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=222",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=224",
         "https://commons.wikimedia.org/wiki/File:Vincenzo_Coronelli_Murano.jpg"
       ],
-      "grade": "C",
+      "grade": "A",
       "note": {
-        "en": "A ducal diploma of 1108 let the monks of San Cipriano leave Malamocco for anywhere in the Dogado. In February 1109 Pietro Gradenigo gave them empty land with a vineyard and boat shelter on Murano, and they moved into the new cloister after two years’ building (Corner). The 1105 gift Corner also records was an estate at Conche in the Padua diocese, not Murano land. Label point from Calle and Ramo San Cipriano; the Coronelli view draws the church on the western arm.",
-        "it": "Un diploma ducale del 1108 permise ai monaci di San Cipriano di lasciare Malamocco per qualunque luogo del Dogado. Nel febbraio 1109 Pietro Gradenigo donò loro un terreno vuoto con vigna e cavana a Murano, dove entrarono nel nuovo chiostro dopo due anni di lavori (Corner). La donazione del 1105, pure registrata da Corner, era una villa a Conche nella diocesi di Padova, non un terreno a Murano. Punto d’etichetta da calle e ramo San Cipriano; la veduta di Coronelli disegna la chiesa sul braccio occidentale."
+        "en": "In September 1108 the monks obtained permission to leave Metamauco. The February 1109 grant on Murano required them to build. An October 1111 sale says that the monastery had already moved, earlier than the 1112 date in a commemorative copy of 1382. The interval dates the transfer. The layout remains unknown. Calle San Cipriano and the later Coronelli view guide the locator.",
+        "it": "Nel settembre 1108 i monaci ottennero il permesso di lasciare Metamauco. La donazione del febbraio 1109 a Murano imponeva di costruire. Una vendita dell’ottobre 1111 attesta che il monastero si era già trasferito, prima del 1112 indicato in una memoria copiata nel 1382. L’intervallo data il trasferimento. La pianta resta ignota. Il punto si basa su calle San Cipriano e sulla veduta posteriore di Coronelli."
       },
       "position": "label"
     },

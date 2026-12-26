@@ -12,6 +12,32 @@
     }
   },
   {
+    "url": "https://archive.org/details/cronacadellaguer00chin/page/n83/mode/1up",
+    "title": "Cronaca della guerra di Chioggia, p. 74",
+    "creator": "Daniele di Chinazzo",
+    "date": "1864",
+    "holder": "Internet Archive, University of Illinois Urbana-Champaign",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "The chronicle describes the Genoese withdrawal from Malamocco and Poveglia in October 1379 and the destruction of houses in both places. It gives no date for the residents’ transfer to Venice.",
+      "it": "La cronaca descrive il ritiro dei genovesi da Malamocco e Poveglia nell’ottobre 1379 e la distruzione delle case nei due centri. Non data il trasferimento degli abitanti a Venezia."
+    }
+  },
+  {
+    "url": "https://archive.org/details/cennistoricisull00frar/page/41/mode/1up",
+    "title": "Cenni storici sull’isola di Poveglia e sulla sua importanza sotto l’aspetto sanitario, p. 41",
+    "creator": "Angelo Antonio Frari",
+    "date": "1837",
+    "holder": "Internet Archive, University of Illinois Urbana-Champaign",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "Frari gives two possible years for the wartime transfer of Poveglia’s residents to Venice, 1379 or 1380. The later account in Venezia e le sue lagune cites this book.",
+      "it": "Frari indica due possibili anni per il trasferimento degli abitanti di Poveglia a Venezia durante la guerra, il 1379 o il 1380. Il successivo racconto in Venezia e le sue lagune cita questo volume."
+    }
+  },
+  {
     "url": "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up",
     "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 274",
     "creator": "Flaminio Corner",
@@ -20,8 +46,8 @@
     "type": "book",
     "rights": "unverified",
     "note": {
-      "en": "San Secondo: a small church and nunnery built by the Baffo family in 1034; Doge Vitale Falier’s grant of 7 September 1089.",
-      "it": "San Secondo: piccola chiesa e monastero costruiti dalla famiglia Baffo nel 1034; concessione del doge Vitale Falier del 7 settembre 1089."
+      "en": "The account gives 1034 for the Baffo church and nunnery at San Secondo. The date is traditional. Doge Vitale Falier’s grant of 7 September 1089 names the church.",
+      "it": "Il testo riporta la data tradizionale del 1034 per la chiesa e il monastero dei Baffo a San Secondo. La concessione del doge Vitale Falier del 7 settembre 1089 nomina la chiesa."
     }
   },
   {
@@ -59,8 +85,102 @@
     "type": "book",
     "rights": "unverified",
     "note": {
-      "en": "End of the San Clemente chapter (the Camaldolese house finished in 1646; the church with its marble front consecrated on 15 May 1750) and start of San Servolo (monks from 819, nuns from 1109).",
-      "it": "Fine del capitolo su San Clemente (casa camaldolese completata nel 1646; chiesa con facciata in marmo consacrata il 15 maggio 1750) e inizio di San Servolo (monaci dall’819, monache dal 1109)."
+      "en": "End of the San Clemente chapter (the Camaldolese house finished in 1646; the church with its marble front consecrated on 15 May 1750) and start of San Servolo (monks attested in 819).",
+      "it": "Fine del capitolo su San Clemente (casa camaldolese completata nel 1646; chiesa con facciata in marmo consacrata il 15 maggio 1750) e inizio di San Servolo (monaci attestati nell’819)."
+    }
+  },
+  {
+    "url": "https://archive.org/details/notiziestoriched00corn/page/n562/mode/1up",
+    "title": "Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, p. 489",
+    "creator": "Flaminio Corner",
+    "date": "1758",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "Corner dates the transfer of San Servolo to the nuns from Metamauco to 1109. His earlier Latin commentary gives 1110 in modern reckoning.",
+      "it": "Corner data al 1109 il passaggio di San Servolo alle monache di Metamauco. Il suo precedente commento latino indica il 1110 secondo il calendario moderno."
+    }
+  },
+  {
+    "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+    "title": "Ecclesiae Venetae antiquis monumentis illustratae, tome V, pp. 107–108",
+    "creator": "Flaminio Corner",
+    "date": "1749",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "cleared",
+    "reuse": {
+      "en": "Public domain (published 1749).",
+      "it": "Pubblico dominio (pubblicato nel 1749)."
+    },
+    "note": {
+      "en": "The grant to Abbess Vita at Rialto lists the church of San Servolo near the Orphan Canal, a vineyard, waters, stone and timber buildings and service books. The printed text gives February 1109 and indiction II.",
+      "it": "L’atto per la badessa Vita, rogato a Rialto, elenca la chiesa di San Servolo presso il canale Orfano, una vigna, acque, edifici in muratura e legno e libri liturgici. Il testo a stampa reca febbraio 1109 e indizione II."
+    }
+  },
+  {
+    "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+    "title": "Ecclesiae Venetae antiquis monumentis illustratae, tome V, p. 96",
+    "creator": "Flaminio Corner",
+    "date": "1749",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "cleared",
+    "reuse": {
+      "en": "Public domain (published 1749).",
+      "it": "Pubblico dominio (pubblicato nel 1749)."
+    },
+    "note": {
+      "en": "Here Corner reads indiction III and takes February 1109 as a Venetian date, hence February 1110. His text of the grant on p. 107 instead prints II. He distinguishes a second Abbess Vita in 1205.",
+      "it": "Qui Corner legge indizione III e interpreta febbraio 1109 secondo l’uso veneziano, dunque febbraio 1110. Nell’atto a p. 107 stampa invece II. Distingue una seconda badessa Vita nel 1205."
+    }
+  },
+  {
+    "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n129/mode/1up",
+    "title": "Ecclesiae Venetae antiquis monumentis illustratae, tome V, p. 109",
+    "creator": "Flaminio Corner",
+    "date": "1749",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "cleared",
+    "reuse": {
+      "en": "Public domain (published 1749).",
+      "it": "Pubblico dominio (pubblicato nel 1749)."
+    },
+    "note": {
+      "en": "In April 1205 Pietro Ziani gave land and stone houses in the parish of San Giovanni at Rialto to Abbess Vita of San Servolo. The houses were at Rialto.",
+      "it": "Nell’aprile 1205 Pietro Ziani donò alla badessa Vita di San Servolo terreni e case in muratura nella parrocchia di San Giovanni a Rialto. Le case sorgevano a Rialto."
+    }
+  },
+  {
+    "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n118/mode/1up",
+    "title": "Ecclesiae Venetae antiquis monumentis illustratae, tome V, p. 98",
+    "creator": "Flaminio Corner",
+    "date": "1749",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "cleared",
+    "reuse": {
+      "en": "Public domain (published 1749).",
+      "it": "Pubblico dominio (pubblicato nel 1749)."
+    },
+    "note": {
+      "en": "Corner lists Maria Bono in 1324 and Caterina Viadro in 1341 among the abbesses of San Servolo. He also names the prior of Santa Maria di Nazareth in 1324.",
+      "it": "Corner elenca fra le badesse di San Servolo Maria Bono nel 1324 e Caterina Viadro nel 1341. Nomina anche il priore di Santa Maria di Nazareth nel 1324."
+    }
+  },
+  {
+    "url": "https://archive.org/details/cronachevenezian00mont/page/n205/mode/1up",
+    "title": "Cronaca veneziana, ed. Giovanni Monticolo, p. 162",
+    "creator": "Giovanni Diacono",
+    "date": "1890",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "The account of Otto III’s visit in 1001 places his night landing at the church of San Servolo. Doge Pietro II Orseolo met him there before the visit to San Zaccaria.",
+      "it": "Il racconto della visita di Ottone III nel 1001 colloca lo sbarco notturno alla chiesa di San Servolo. Il doge Pietro II Orseolo lo incontrò lì prima della visita a San Zaccaria."
     }
   },
   {

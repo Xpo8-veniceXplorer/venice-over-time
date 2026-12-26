@@ -6,7 +6,8 @@ import { editionIds } from '../scripts/research-directory.mjs'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { earlyEvidence, earlyInventory } from '../scripts/early-coverage.mjs'
 import { allPlaces, editions, nearestObservation, placeForEra, places as cityPlaces, placesForEra } from '../src/catalog.js'
-import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyEditionNotes, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
@@ -34,7 +35,7 @@ test('c. 1000 sits between c. 840 and c. 1200 wherever the editions are listed',
   between(settlementEditions, 'conjectural houses')
   between(lidoMainlandAreaEditions, 'Lido area')
   between(Object.keys(appearance.editions), 'appearance')
-  between([...new Set(earlyCoverageRows.map(row => row.eraId))], 'coverage rows')
+  between([...new Set(earlyReviewRows.map(row => row.eraId))], 'coverage rows')
   const timeline = editions('en')
   const positions = timelinePositions(timeline.map(({ year }) => year))
   const at = timeline.findIndex(({ id }) => id === 'c1000')
@@ -43,7 +44,7 @@ test('c. 1000 sits between c. 840 and c. 1200 wherever the editions are listed',
 })
 
 test('c. 1000 has the three lagoon rows, each open until its independent review passes', () => {
-  const rows = earlyCoverageRows.filter(row => row.eraId === 'c1000')
+  const rows = earlyReviewRows.filter(row => row.eraId === 'c1000')
   assert.deepEqual(rows.map(row => row.areaId), ['rivoalto', 'northern-lagoon', 'lido-mainland-edge'])
   for (const row of rows) {
     assert.equal(row.status, row.review.independent.status === 'passed' ? 'reviewed' : 'open', row.areaId)
@@ -60,7 +61,7 @@ test('the c. 1000 Rivoalto row states its water-sensitive cells and area from th
     .filter(record => record.areaIds.includes('rivoalto'))
   const sensitive = terrain.filter(record => record.sensitive)
   const km2 = (sensitive.flatMap(record => record.polygons).reduce((sum, part) => sum + part.areaM2, 0) / 1e6).toFixed(1)
-  const [limit] = earlyCoverageRows.find(row => row.eraId === 'c1000' && row.areaId === 'rivoalto').gaps
+  const [limit] = earlyReviewRows.find(row => row.eraId === 'c1000' && row.areaId === 'rivoalto').gaps
   const count = { en: ['Four', 'Five', 'Six'], it: ['Quattro', 'Cinque', 'Sei'] }
   assert.ok(limit.en.includes(`${count.en[sensitive.length - 4]} of the ${terrain.length} terrain cells, covering about ${km2} km²`))
   assert.ok(limit.it.includes(`${count.it[sensitive.length - 4]} delle ${terrain.length} unità di terreno, per circa ${km2.replace('.', ',')} km²`))
@@ -71,6 +72,104 @@ test('the c. 1000 made ground and San Giorgio belong to the Rivoalto row', () =>
     assert.deepEqual(earlyEvidence({ eraId: 'c1000', id: `c1000-${zone}-1` }).areaIds, ['rivoalto'], zone)
   }
   assert.deepEqual(earlyEvidence({ eraId: 'c1000', id: 'c1000-murano-salt-pans-1' }).areaIds, ['northern-lagoon'])
+})
+
+test('southern lagoon locators separate the people of 996 and the tithe lists from mapped settlement', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const card = (eraId, id, type = 'locator') => {
+      const era = eras.find(item => item.id === eraId)
+      const place = placeForEra(era, id, locale)
+      assert.equal(place.type, type)
+      const entry = nearestObservation(place, era.year)
+      assert.equal(entry.year, era.year)
+      return earlyStory(era, place, entry, readState(`?era=${eraId}&place=${id}`, eras, allPlaces), locale, '/')
+    }
+    const people = card('c1000', 'early-malamocco')
+    assert.match(people, locale === 'en'
+      ? /seventeen entries.*six in 978–979 and eleven in 979–991.*present-day Malamocco/s
+      : /diciassette voci.*sei nel 978–979 e undici nel 979–991.*borgo odierno di Malamocco/s)
+    for (const id of [23, 24]) assert.ok(people.includes(`documenti-veneziani-venezia-${id}/`))
+    const see = card('c1100', 'early-malamocco')
+    assert.match(see, locale === 'en'
+      ? /April 1110.*cathedral as already submerged.*Chioggia.*rest of the town undated/s
+      : /aprile 1110.*cattedrale già sommersa.*Chioggia.*resto dell’abitato/s)
+    assert.ok(see.includes('bub_gb_jVY1AK4B_sgC'))
+    assert.match(see, /1093.*1098.*Vinea Contra.*Polirone/s)
+    assert.ok(see.includes('codicediplomati00glorgoog/page/n495'))
+    assert.ok(see.includes('bsb10004161?page=195'))
+    assert.ok(see.includes('bsb10004161?page=196'))
+    const chapel = card('c840', 'early-sant-ilario', 'edge')
+    assert.match(chapel, /819.*San Servolo.*Una.*829.*Equilo.*853.*Orso.*Dogaletto/s)
+    for (const n of [2, 4, 5]) assert.ok(chapel.includes('documenti-veneziani-venezia-' + n))
+    const cemetery = card('c1000', 'early-sant-ilario', 'edge')
+    assert.match(cemetery, locale === 'en' ? /tenth century.*cemetery.*Roman.*disputed charter dated 883/s
+      : /X secolo.*cimitero.*romana.*dubbia autenticità datato 883/s)
+    for (const link of ['comune.mira.ve.it', 'unive.it', 'archaeoreporter.com', 'page/n178', 'ducato-e-la-civitas']) assert.ok(cemetery.includes(link))
+    const fishery = card('c1100', 'early-sant-ilario', 'edge')
+    assert.match(fishery, /1098.*Sant’Ilario.*Cornium.*San Cipriano.*Dogaletto/s)
+    assert.ok(fishery.includes('codicediplomati00glorgoog/page/n496'))
+    const abbot = card('c1120', 'early-sant-ilario', 'edge')
+    assert.match(abbot, /1109.*1110.*Pietro.*Metamauco.*(King Henry V|re Enrico V).*Una/s)
+    const churches = card('c1160', 'early-sant-ilario', 'edge')
+    assert.match(churches, /1136.*Ugerio.*San Benedetto.*Una.*1140.*San Gregorio.*Dogaletto.*1160.*Brenta/s)
+    assert.ok(churches.includes('bsb10004159?page=388'))
+    for (const entry of [fishery, abbot, churches]) assert.doesNotMatch(entry, /883/)
+    const cloister = card('c1200', 'early-sant-ilario', 'edge')
+    assert.match(cloister, /1191.*1205.*Vitale.*Dogaletto/s)
+    assert.ok(cloister.includes('bsb10004159?page=394') && cloister.includes('bsb10004165?page=290'))
+    const chapter = card('c1346', 'early-sant-ilario', 'edge')
+    assert.match(chapter, /1249.*San Gregorio.*1305.*1313.*San Giovanni di Balledello.*1346.*Volpego/s)
+    for (const n of [403, 410, 411]) assert.ok(chapter.includes('bsb10004159?page=' + n))
+    const island = card('c1000', 'early-poveglia')
+    assert.match(island, /996.*Orso.*Giovanni.*Martino.*29.*San Zaccaria.*de Pupilia/s)
+    assert.ok(island.includes('documenti-veneziani-venezia-30/'))
+    assert.ok(!placesForEra('c840', locale).some(place => place.id === 'early-poveglia'))
+    const { coordinate } = placeForEra('c1000', 'early-poveglia', locale)
+    for (const water of ['low', 'working', 'high']) {
+      const cell = earlyLandscape('c1000', water).features.find(({ geometry }) => {
+        const parts = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+        return parts.some(([outer, ...holes]) => insideFootprint(coordinate, outer) && !holes.some(ring => insideFootprint(coordinate, ring)))
+      })
+      assert.equal(cell.properties.classification, water === 'low' ? 'marsh' : 'mudflat')
+    }
+  }
+})
+
+test('Poveglia has an island marker from c. 1000 through c. 1346 with a dated account at each step', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const texts = {}
+    for (const era of eras.filter(era => earlyEditionIds.includes(era.id))) {
+      const pins = placesForEra(era, locale).filter(place => place.id === 'early-poveglia')
+      assert.equal(pins.length, era.year < 1000 ? 0 : 1, era.id)
+      if (!pins.length) continue
+      const [place] = pins
+      assert.equal(place.type, 'locator')
+      assert.deepEqual(place.coordinate, [12.33167, 45.38167])
+      const [entry] = place.observations
+      assert.equal(entry.year, era.year)
+      const state = readState('?era=' + era.id + '&place=early-poveglia', eras, allPlaces)
+      texts[era.id] = earlyStory(era, place, entry, state, locale, '/')
+      assert.ok(texts[era.id].includes(entry.title[locale]))
+      if (era.year > 1000 && era.year <= 1200) assert.match(texts[era.id], /insediamenti-e-populi/)
+      if (era.year === 1160 || era.year === 1346) assert.match(texts[era.id], /pesca-e-caccia-in-laguna/)
+    }
+    assert.match(texts.c1050, /San Zaccaria.*1069/s)
+    assert.match(texts.c1100, /1069.*Sambatino.*Luprio.*S. Hermare/s)
+    assert.match(texts.c1120, locale === 'en' ? /1069.*1122.*cannot tell whether/s : /1069.*1122.*Non sappiamo se/s)
+    assert.match(texts.c1160, /1141.*lacus maior.*Felice Bendullo.*1162.*Domenico Bendullo/s)
+    assert.match(texts.c1160, locale === 'en' ? /March 1163.*gastaldo.*three years earlier/s : /marzo 1163.*gastaldo.*tre anni prima/s)
+    assert.match(texts.c1200, locale === 'en' ? /1158.*1180.*rights belonged to Malamocco/s : /1158.*1180.*diritti di pesca spettavano a Malamocco/s)
+    assert.match(texts.c1346, locale === 'en' ? /1216.*1243.*wigeon/ : /1216.*1243.*fischioni/)
+    assert.match(texts.c1346, locale === 'en' ? /October 1379.*1379 or 1380/s : /ottobre 1379.*1379 o al 1380/s)
+    for (const source of ['cronacadellaguer00chin', 'cennistoricisull00frar']) assert.ok(texts.c1346.includes(source))
+    for (const era of ['c1100', 'c1120', 'c1160']) {
+      const row = earlyReviewRows.find(row => row.areaId === 'lido-mainland-edge' && row.eraId === era)
+      assert.match(row.gaps[0][locale], /Poveglia/)
+      assert.doesNotMatch(row.gaps[0][locale], /1107–1116/)
+    }
+  }
 })
 
 test('the reader and the catalogue open every c. 1000 place, terrain cell and review without throwing', () => {
@@ -214,7 +313,7 @@ test('the c. 1000 texts draw no vineyard and read the Sant’Agostin level as a 
 })
 
 test('the Fusina and Sant’Ilario pins open observations of their own at c. 1000', () => {
-  for (const [id, title] of [['early-fusina', /uncertain locality/], ['early-sant-ilario', /documented abbey/]]) {
+  for (const [id, title] of [['early-fusina', /uncertain locality/], ['early-sant-ilario', /cemetery at Dogaletto/]]) {
     const observation = placeForEra('c1000', id).observations[0]
     assert.equal(observation.year, 1000, id)
     assert.match(observation.title.en, title)
@@ -223,7 +322,7 @@ test('the Fusina and Sant’Ilario pins open observations of their own at c. 100
   }
 })
 
-test('the c. 1000 place notes describe c. 1000 alone: c. 1200 and c. 1346 keep the note they had before', () => {
+test('the medieval dates use the appropriate sources for each place without carrying over the c. 1000 account', () => {
   const dated = placesForEra('c1000').filter(place => place.observations.some(({ year }) => year === 1000))
   assert.ok(dated.length >= 6, String(dated.length))
   for (const later of ['c1200', 'c1346']) {
@@ -233,11 +332,9 @@ test('the c. 1000 place notes describe c. 1000 alone: c. 1200 and c. 1346 keep t
       if (observation) assert.notEqual(observation.year, 1000, `${later} ${place.id}`)
     }
   }
-  for (const id of ['early-fusina', 'early-sant-ilario']) {
-    for (const later of ['c1200', 'c1346']) {
-      const place = placesForEra(later).find(place => place.id === id)
-      if (place) assert.ok(place.observations[0].year < 1000, `${later} ${id} ${place.observations[0].year}`)
-    }
+  for (const [era, year] of [['c1200', 1200], ['c1346', 1346]]) {
+    assert.equal(placeForEra(era, 'early-fusina').observations[0].year, year)
+    assert.equal(placeForEra(era, 'early-sant-ilario').observations[0].year, year)
   }
 })
 

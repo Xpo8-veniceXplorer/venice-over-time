@@ -71,9 +71,40 @@ test('the ledger records each fitted point with its source, age, elevation, indi
   assert.ok(earlyLandscapeSources.index2016.note.it.includes(`dai ${fitted.length} punti`))
 })
 
+test('reweighting uses only numeric indicative limits and preserves the published vertical errors', () => {
+  const points = fitPoints(ledger)
+  const inferred = []
+  for (const point of points) {
+    if (point.indicativeMeaning === 'HAT-MSL') {
+      inferred.push(point.id)
+      assert.equal(point.rslErrorFromTermsM, undefined)
+      continue
+    }
+    assert.equal(point.indicativeMeaning, 'MSL to -' + point.indicativeRangeM)
+    const terms = point.errorTerms.split(';').map(term => Number(term.match(/\(([\d,]+)\)/)[1].replace(',', '.')))
+    const combined = Math.hypot(point.indicativeRangeM / 2, ...terms)
+    assert.equal(point.rslErrorFromTermsM, Number(combined.toFixed(3)), point.id)
+  }
+  assert.deepEqual(inferred, ['vacchi2016-row608', 'vacchi2016-row613'])
+  for (const [row, published, combined] of [
+    [586, 0.6, 0.656], [587, 0.6, 0.656], [607, 0.58, 0.624], [614, 0.6, 0.678],
+    [615, 0.7, 0.678], [616, 1, 1.1], [617, 1, 1.1], [618, 1, 1.1], [619, 0.6, 0.678],
+  ]) {
+    const point = points.find(p => p.id === 'vacchi2016-row' + row)
+    assert.deepEqual([point.rslErrorM, point.rslErrorFromTermsM], [published, combined])
+  }
+  const { errorsFromTerms, reportedErrorFloor } = derived.sensitivity
+  for (const era of eras) {
+    const { working } = derived.editions[era]
+    assert.equal(Math.round(100 * (working - errorsFromTerms[era])), editionYears[era] >= 1160 ? 3 : 2, era)
+    assert.equal(Math.round(100 * (working - reportedErrorFloor[era])), 2, era)
+  }
+})
+
 test('low and high cover ±1σ and every sensitivity case', () => {
-  const { datumAtLowestTies, datumAtHighestTies, windowCalBP, withoutReference } = derived.sensitivity
-  const cases = [datumAtLowestTies, datumAtHighestTies, ...Object.values(windowCalBP), ...Object.values(withoutReference)]
+  const { datumAtLowestTies, datumAtHighestTies, errorsFromTerms, reportedErrorFloor, windowCalBP, withoutReference } = derived.sensitivity
+  const cases = [datumAtLowestTies, datumAtHighestTies, errorsFromTerms, reportedErrorFloor,
+    ...Object.values(windowCalBP), ...Object.values(withoutReference)]
   assert.ok(Object.keys(withoutReference).length >= 5)
   for (const era of eras) {
     const { low, working, high, sigmaM } = derived.editions[era]
@@ -86,6 +117,19 @@ test('matched northern and central points leave the spatial difference unresolve
   assert.equal(derived.north.resolved, false)
   assert.ok(Math.abs(derived.north.offsetM) <= 2 * derived.north.sigmaM)
   assert.match(copy.en.early.waterDatum, /northern lagoon and central Venice unresolved/)
+})
+
+test('the same depth below working water explains the different readings of the open flats', () => {
+  for (const era of eras) {
+    if (editionYears[era] >= 1200) continue
+    const levels = derived.editions[era]
+    for (const water of scenarios) {
+      const { properties: flat } = earlyLandscape(era, water).features.find(f => f.properties.zone === 'lagoon')
+      assert.equal(Math.round(100 * (levels.working - flat.surfaceM)), 25, era)
+      const cm = Math.round(100 * (flat.surfaceM - levels[water]))
+      assert.equal(flat.classification, cm >= 0 ? 'marsh' : cm >= -50 ? 'mudflat' : 'channel', `${era} ${water}`)
+    }
+  }
 })
 
 test('reader numbers follow the regenerated terrain', () => {

@@ -42,8 +42,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The Fusina 1 harbour structure is known only through a thesis summary: no published plan, exact position or laboratory codes for the pile dates of 680–860 and 955–1230.",
-      "it": "La struttura portuale di Fusina 1 è nota solo dal riassunto di una tesi: mancano una pianta pubblicata, la posizione esatta e i codici di laboratorio delle datazioni dei pali (680–860 e 955–1230)."
+      "en": "Calaon publishes a plan of the Fusina 1 timbers. The exact position, the relationship of the two surveys and the building phases still depend on field records and laboratory results.",
+      "it": "Calaon pubblica una pianta dei legni di Fusina 1. Per precisare la posizione, il rapporto fra i due rilievi e le fasi costruttive restano da verificare i documenti di scavo e i risultati di laboratorio."
     },
     "settle": {
       "en": "The Soprintendenza reports NS2294–NS2295 (2013–2015) and Bressan 1997, with plan, sections and radiocarbon results.",
@@ -54,7 +54,7 @@
       "research/notes/early/gaps-archaeology-lagoon-settlements.md"
     ],
     "work": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-26",
       "result": {
         "en": "The 1995 survey combines posts, stone and scattered material. The reassessment outlines a possible perimeter. The dated samples still need to be tied to that phase.",
         "it": "Il rilievo del 1995 unisce pali, pietra e materiali sparsi. La rilettura distingue un perimetro possibile senza assegnare i campioni alla sua fase."
@@ -64,7 +64,8 @@
         "it": "Acquisire NS2294–NS2295 e confrontare rilievi, sezioni, numeri dei pali e schede di laboratorio con Asta–Conton e Bressan–Fozzati."
       },
       "sources": [
-        "https://doi.org/10.4000/books.efr.53825"
+        "https://doi.org/10.4000/books.efr.53825",
+        "https://www.openstreetmap.org/node/1990150373"
       ]
     }
   },
@@ -118,13 +119,14 @@
     },
     "notes": [
       "research/notes/early/pre1000/southern-lagoon.md",
-      "research/notes/early/gaps-archaeology-lagoon-settlements.md"
+      "research/notes/early/gaps-archaeology-lagoon-settlements.md",
+      "research/notes/registers/lido-mainland-edge.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "In July [996] three brothers \"de Pupilia\" (Poveglia) leased San Zaccaria's channels and marshes for 29 years, paying 1,000 mullet, 12 pairs of birds and 100 eels a year. The 978–979 tithe list may name an Albiola resident, \"Vitale de Aybolas\". Pellestrina and San Servolo are absent from both tithe lists.",
-        "it": "Nel luglio [996] tre fratelli «de Pupilia» (Poveglia) presero in locazione per 29 anni canali e paludi di San Zaccaria, pagando ogni anno 1.000 muggini, 12 paia di uccelli e 100 anguille. L'elenco delle decime del 978–979 può nominare un abitante di Albiola, «Vitale de Aybolas». Pellestrina e San Servolo mancano in entrambi gli elenchi."
+        "en": "In July [996] three brothers \"de Pupilia\" (Poveglia) leased San Zaccaria's channels and marshes for 29 years, paying 1,000 mullet, 12 pairs of birds and 100 eels a year. The 978–979 tithe list may name an Albiola resident, \"Vitale de Aybolas\". Pellestrina and San Servolo are absent from both tithe lists. The name identifies the brothers’ origin. In April 1069 Sambatino of Poveglia lived in Luprio. Two acts of March 1163 record a gastaldo of Poveglia. None of these records locates the island’s houses.",
+        "it": "Nel luglio [996] tre fratelli «de Pupilia» (Poveglia) presero in locazione per 29 anni canali e paludi di San Zaccaria, pagando ogni anno 1.000 muggini, 12 paia di uccelli e 100 anguille. L'elenco delle decime del 978–979 può nominare un abitante di Albiola, «Vitale de Aybolas». Pellestrina e San Servolo mancano in entrambi gli elenchi. Il nome indica l’origine dei fratelli. Nell’aprile 1069 Sambatino di Poveglia abitava a Luprio. Due atti del marzo 1163 attestano un gastaldo di Poveglia. Nessuna di queste fonti localizza le case dell’isola."
       },
       "next": {
         "en": "Collate dated residents under explicit place tags in the deeds after 1000 and match them to excavated contexts at Poveglia, San Servolo, Pellestrina and Alberoni.",
@@ -133,7 +135,8 @@
       "sources": [
         "https://saame.it/fonte/documenti-veneziani-venezia-30/",
         "https://saame.it/fonte/documenti-veneziani-venezia-23/",
-        "https://saame.it/fonte/documenti-veneziani-venezia-24/"
+        "https://saame.it/fonte/documenti-veneziani-venezia-24/",
+        "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
       ]
     }
   },

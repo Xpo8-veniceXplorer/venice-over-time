@@ -43,6 +43,26 @@
       "title": "Antonio Baracchi (ed. Rinaldo Fulin), ‘Le carte del mille e del millecento che si conservano nel R. Archivio notarile di Venezia’, Archivio Veneto 6 (1873), doc. II, pp. 317–319",
       "url": "https://archive.org/details/ArchivioVeneto6",
       "access": "Read by the c. 1050 research."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "access": "Latin texts of the Torcello privileges, pp. 441–444. For the date of the second text see Kehr, VII/2, p. 90 no. 9."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
+    },
+    "mombelli-2020": {
+      "title": "Francesca Mombelli, San Pietro di Castello a Venezia: studio sulla ceramica tardoantica-altomedievale (MA thesis, Università Ca’ Foscari Venezia, 2020)",
+      "url": "https://unitesi.unive.it/retrieve/fa0d60e1-ff93-4589-aa87-4169aba7151f/872084-1236743.pdf",
+      "access": "Cited through research/data/early-pre1000/rialto-archaeology.json. Pages 8–14 (the trench) and 23–24 (the garden soils), after Tuzzato’s preliminary reports."
+    },
+    "gelichi-ferri-moine-2017": {
+      "title": "Sauro Gelichi, Margherita Ferri and Cecilia Moine, ‘Venezia e la laguna tra IX e X secolo’, in The Age of Affirmation (Brepols, 2017)",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "access": "Cited through research/data/early-pre1000/rialto-archaeology.json. Pages 93–96."
     }
   },
   "sharedParameters": {
@@ -114,15 +134,15 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1100.json",
       "archipelagoHouseholds": {
-        "value": 1916,
+        "value": 1877,
         "range": [
-          1050,
-          2812
+          1075,
+          2878
         ],
         "grade": "D",
         "reason": {
-          "en": "This is the sum of the working household counts and ranges for the Rialto settlements, including five groups inferred from the fire of 1106. No population total survives for c. 1100.",
-          "it": "I valori e gli intervalli di lavoro dei nuclei familiari degli abitati di Rialto comprendono cinque gruppi dedotti dalla notizia dell’incendio del 1106. Non si conosce la popolazione del 1100 circa."
+          "en": "This is the sum of the working household counts and ranges for the Rialto settlements, including seven groups inferred from the fire of 1106. No population total survives for c. 1100.",
+          "it": "I valori e gli intervalli di lavoro dei nuclei familiari degli abitati di Rialto comprendono sette gruppi dedotti dalla notizia dell’incendio del 1106. Non si conosce la popolazione del 1100 circa."
         },
         "sourceIds": [
           "early-1000-1100",
@@ -379,200 +399,200 @@
           },
           "polygon": [
             [
-              12.325469,
-              45.4439
+              12.325809,
+              45.44368
             ],
             [
-              12.3254624,
-              45.4439704
+              12.3258024,
+              45.4437504
             ],
             [
-              12.3254428,
-              45.4440397
+              12.3257828,
+              45.4438197
             ],
             [
-              12.3254105,
-              45.4441065
+              12.3257505,
+              45.4438865
             ],
             [
-              12.325366,
-              45.4441698
+              12.325706,
+              45.4439498
             ],
             [
-              12.3253101,
-              45.4442285
+              12.3256501,
+              45.4440085
             ],
             [
-              12.3252438,
-              45.4442815
+              12.3255838,
+              45.4440615
             ],
             [
-              12.3251681,
-              45.4443281
+              12.3255081,
+              45.4441081
             ],
             [
-              12.3250845,
-              45.4443673
+              12.3254245,
+              45.4441473
             ],
             [
-              12.3249943,
-              45.4443985
+              12.3253343,
+              45.4441785
             ],
             [
-              12.324899,
-              45.4444212
+              12.325239,
+              45.4442012
             ],
             [
-              12.3248004,
-              45.444435
+              12.3251404,
+              45.444215
             ],
             [
-              12.3247,
-              45.4444396
+              12.32504,
+              45.4442196
             ],
             [
-              12.3245996,
-              45.444435
+              12.3249396,
+              45.444215
             ],
             [
-              12.324501,
-              45.4444212
+              12.324841,
+              45.4442012
             ],
             [
-              12.3244057,
-              45.4443985
+              12.3247457,
+              45.4441785
             ],
             [
-              12.3243155,
-              45.4443673
+              12.3246555,
+              45.4441473
             ],
             [
-              12.3242319,
-              45.4443281
+              12.3245719,
+              45.4441081
             ],
             [
-              12.3241562,
-              45.4442815
+              12.3244962,
+              45.4440615
             ],
             [
-              12.3240899,
-              45.4442285
+              12.3244299,
+              45.4440085
             ],
             [
-              12.324034,
-              45.4441698
+              12.324374,
+              45.4439498
             ],
             [
-              12.3239895,
-              45.4441065
+              12.3243295,
+              45.4438865
             ],
             [
-              12.3239572,
-              45.4440397
+              12.3242972,
+              45.4438197
             ],
             [
-              12.3239376,
-              45.4439704
+              12.3242776,
+              45.4437504
             ],
             [
-              12.323931,
-              45.4439
+              12.324271,
+              45.44368
             ],
             [
-              12.3239376,
-              45.4438296
+              12.3242776,
+              45.4436096
             ],
             [
-              12.3239572,
-              45.4437603
+              12.3242972,
+              45.4435403
             ],
             [
-              12.3239895,
-              45.4436935
+              12.3243295,
+              45.4434735
             ],
             [
-              12.324034,
-              45.4436302
+              12.324374,
+              45.4434102
             ],
             [
-              12.3240899,
-              45.4435715
+              12.3244299,
+              45.4433515
             ],
             [
-              12.3241562,
-              45.4435185
+              12.3244962,
+              45.4432985
             ],
             [
-              12.3242319,
-              45.4434719
+              12.3245719,
+              45.4432519
             ],
             [
-              12.3243155,
-              45.4434327
+              12.3246555,
+              45.4432127
             ],
             [
-              12.3244057,
-              45.4434015
+              12.3247457,
+              45.4431815
             ],
             [
-              12.324501,
-              45.4433788
+              12.324841,
+              45.4431588
             ],
             [
-              12.3245996,
-              45.443365
+              12.3249396,
+              45.443145
             ],
             [
-              12.3247,
-              45.4433604
+              12.32504,
+              45.4431404
             ],
             [
-              12.3248004,
-              45.443365
+              12.3251404,
+              45.443145
             ],
             [
-              12.324899,
-              45.4433788
+              12.325239,
+              45.4431588
             ],
             [
-              12.3249943,
-              45.4434015
+              12.3253343,
+              45.4431815
             ],
             [
-              12.3250845,
-              45.4434327
+              12.3254245,
+              45.4432127
             ],
             [
-              12.3251681,
-              45.4434719
+              12.3255081,
+              45.4432519
             ],
             [
-              12.3252438,
-              45.4435185
+              12.3255838,
+              45.4432985
             ],
             [
-              12.3253101,
-              45.4435715
+              12.3256501,
+              45.4433515
             ],
             [
-              12.325366,
-              45.4436302
+              12.325706,
+              45.4434102
             ],
             [
-              12.3254105,
-              45.4436935
+              12.3257505,
+              45.4434735
             ],
             [
-              12.3254428,
-              45.4437603
+              12.3257828,
+              45.4435403
             ],
             [
-              12.3254624,
-              45.4438296
+              12.3258024,
+              45.4436096
             ],
             [
-              12.325469,
-              45.4439
+              12.325809,
+              45.44368
             ]
           ],
           "grade": {
@@ -797,6 +817,48 @@
           "only": "c1100"
         },
         {
+          "id": "san-nicolo-dei-mendicoli-church-core",
+          "label": {
+            "en": "San Nicolò dei Mendicoli church site",
+            "it": "Sito della chiesa di San Nicolò dei Mendicoli"
+          },
+          "polygon": [
+            [
+              12.3157462,
+              45.4324121
+            ],
+            [
+              12.3160538,
+              45.4324121
+            ],
+            [
+              12.3160538,
+              45.4326279
+            ],
+            [
+              12.3157462,
+              45.4326279
+            ],
+            [
+              12.3157462,
+              45.4324121
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "annales-venetici-breves",
+            "medieval-edges"
+          ],
+          "reason": {
+            "en": "The notice of 1106 names the church. A 24 m square keeps houses and yards clear of its inferred site. Its size and shape are illustrative.",
+            "it": "La notizia del 1106 nomina la chiesa. Un quadrato di 24 m di lato tiene lontane case e corti dal sito ipotizzato. Forma e dimensioni sono indicative."
+          },
+          "only": "c1100"
+        },
+        {
           "id": "san-trovaso-church-core",
           "label": {
             "en": "San Trovaso church site",
@@ -879,6 +941,224 @@
             "it": "La notizia del 1106 nomina la chiesa. Un quadrato di 24 m di lato tiene lontane case e corti dal sito ipotizzato. Forma e dimensioni sono indicative."
           },
           "only": "c1100"
+        },
+        {
+          "id": "olivolo-trench-gardens",
+          "label": {
+            "en": "The garden soils of the Olivolo excavation",
+            "it": "I livelli di orto dello scavo di Olivolo"
+          },
+          "polygon": [
+            [
+              12.3605293,
+              45.4342436
+            ],
+            [
+              12.3605271,
+              45.4342671
+            ],
+            [
+              12.3605205,
+              45.4342903
+            ],
+            [
+              12.3605097,
+              45.4343126
+            ],
+            [
+              12.3604949,
+              45.4343337
+            ],
+            [
+              12.3604762,
+              45.4343533
+            ],
+            [
+              12.360454,
+              45.4343711
+            ],
+            [
+              12.3604288,
+              45.4343866
+            ],
+            [
+              12.3604008,
+              45.4343997
+            ],
+            [
+              12.3603707,
+              45.4344101
+            ],
+            [
+              12.3603389,
+              45.4344177
+            ],
+            [
+              12.3603059,
+              45.4344223
+            ],
+            [
+              12.3602724,
+              45.4344239
+            ],
+            [
+              12.3602389,
+              45.4344223
+            ],
+            [
+              12.3602059,
+              45.4344177
+            ],
+            [
+              12.3601741,
+              45.4344101
+            ],
+            [
+              12.360144,
+              45.4343997
+            ],
+            [
+              12.360116,
+              45.4343866
+            ],
+            [
+              12.3600908,
+              45.4343711
+            ],
+            [
+              12.3600686,
+              45.4343533
+            ],
+            [
+              12.3600499,
+              45.4343337
+            ],
+            [
+              12.3600351,
+              45.4343126
+            ],
+            [
+              12.3600243,
+              45.4342903
+            ],
+            [
+              12.3600177,
+              45.4342671
+            ],
+            [
+              12.3600155,
+              45.4342436
+            ],
+            [
+              12.3600177,
+              45.4342201
+            ],
+            [
+              12.3600243,
+              45.4341969
+            ],
+            [
+              12.3600351,
+              45.4341746
+            ],
+            [
+              12.3600499,
+              45.4341535
+            ],
+            [
+              12.3600686,
+              45.4341339
+            ],
+            [
+              12.3600908,
+              45.4341161
+            ],
+            [
+              12.360116,
+              45.4341006
+            ],
+            [
+              12.360144,
+              45.4340875
+            ],
+            [
+              12.3601741,
+              45.4340771
+            ],
+            [
+              12.3602059,
+              45.4340695
+            ],
+            [
+              12.3602389,
+              45.4340649
+            ],
+            [
+              12.3602724,
+              45.4340633
+            ],
+            [
+              12.3603059,
+              45.4340649
+            ],
+            [
+              12.3603389,
+              45.4340695
+            ],
+            [
+              12.3603707,
+              45.4340771
+            ],
+            [
+              12.3604008,
+              45.4340875
+            ],
+            [
+              12.3604288,
+              45.4341006
+            ],
+            [
+              12.360454,
+              45.4341161
+            ],
+            [
+              12.3604762,
+              45.4341339
+            ],
+            [
+              12.3604949,
+              45.4341535
+            ],
+            [
+              12.3605097,
+              45.4341746
+            ],
+            [
+              12.3605205,
+              45.4341969
+            ],
+            [
+              12.3605271,
+              45.4342201
+            ],
+            [
+              12.3605293,
+              45.4342436
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "reason": {
+            "en": "The trench south of the San Pietro di Castello apse found no building after the 8th century, only soils read as garden or orchard from the 9th to the 14th century (C). The published accounts give its distance from the church, about 15–20 m, but no surveyed outline, so the 20 m circle is the model’s own (D), round a point placed to about 30 m. No conjectural house, shed or landing stands in it. The houses beyond it remain estimates, not finds.",
+            "it": "Il saggio a sud dell’abside di San Pietro di Castello non ha trovato edifici posteriori all’VIII secolo, solo terreni interpretati come orto o frutteto dal IX al XIV secolo (C). Le pubblicazioni ne danno la distanza dalla chiesa, circa 15–20 m, ma nessun perimetro rilevato, perciò il cerchio di 20 m è del modello (D), attorno a un punto collocato con un margine di circa 30 m. Nessuna casa, annesso o approdo congetturale vi sorge. Le case all’esterno restano stime, non ritrovamenti."
+          },
+          "sourceIds": [
+            "mombelli-2020",
+            "gelichi-ferri-moine-2017",
+            "pre1000-rialto-archaeology"
+          ]
         }
       ],
       "largeBuilding": null
@@ -894,15 +1174,15 @@
         },
         "massing": "default-on",
         "households": {
-          "value": 530,
+          "value": 450,
           "range": [
             300,
             600
           ],
           "grade": "D",
           "basis": {
-            "en": "John the Deacon’s 300 houses burned in 976 are a floor for the strip. At c. 1000 the strip holds 450 households (300–600) at 25–40 per ha. The c. 1100 packet raises the civitas from 20–35 to 25–40 per ha: the middle of the range rises by 18%, from 27.5 to 32.5, so the strip’s households rise by the same share, from 450 to 530, within 300–600.",
-            "it": "Le trecento case bruciate nel 976 secondo Giovanni Diacono sono un minimo per la fascia. Intorno al 1000 la fascia accoglie 450 nuclei familiari (300–600) a 25–40 per ha. Il pacchetto del 1100 circa porta la civitas da 20–35 a 25–40 per ha: il centro dell’intervallo sale del 18%, da 27,5 a 32,5, perciò i nuclei della fascia salgono nella stessa misura, da 450 a 530, entro 300–600."
+            "en": "John the Deacon’s 300 houses burned in 976 are a floor for the strip. The strip keeps the 450 households (300–600) of c. 1000. That count already uses 25–40 per ha, the range the c. 1100 packet gives the civitas, so the range is no reason to raise it.",
+            "it": "Le trecento case bruciate nel 976 secondo Giovanni Diacono sono un minimo per la fascia. La fascia mantiene i 450 nuclei familiari (300–600) del 1000 circa. Quel numero si basa già su 25–40 per ha, l’intervallo che il pacchetto del 1100 circa dà alla civitas, perciò l’intervallo non giustifica un aumento."
           },
           "sourceIds": [
             "synthesis-pre1000",
@@ -1074,8 +1354,8 @@
           ],
           "grade": "D",
           "basis": {
-            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 40 of 45. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
-            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 40 su 45. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+            "en": "The model allows 40 households here around 1100. With the inferred reclamation towards San Barnaba the western bank has more room than around 1000. The evidence gives no population count.",
+            "it": "Il modello prevede qui 40 nuclei familiari intorno al 1100. Con le bonifiche ipotizzate verso San Barnaba la riva occidentale offre più spazio che intorno al Mille. Le fonti non danno un conteggio della popolazione."
           },
           "sourceIds": [
             "early-1000-1100",
@@ -1446,15 +1726,15 @@
         },
         "massing": "default-on",
         "households": {
-          "value": 55,
+          "value": 52,
           "range": [
             40,
             120
           ],
           "grade": "D",
           "basis": {
-            "en": "The bank reserved for the Gradenigo shops of 1051 leaves space for 55 of the 80 households drawn around 1000, at the model limit of 20 per hectare. The change in density is an assumption.",
-            "it": "La riva riservata alle botteghe dei Gradenigo del 1051 lascia spazio a 55 degli 80 nuclei familiari disegnati intorno al 1000, al limite di 20 per ettaro del modello. La variazione della densità è ipotetica."
+            "en": "After reserving the bank for the Gradenigo shops, about 2.64 ha are available for 52 households on this side of the Grand Canal. The upper density of 20 per hectare is an assumption.",
+            "it": "Riservata la riva alle botteghe dei Gradenigo, su questo lato del Canal Grande restano circa 2,64 ha per 52 nuclei familiari. La densità massima di 20 per ettaro è ipotetica."
           },
           "sourceIds": [
             "early-1000-1100",
@@ -1573,15 +1853,15 @@
         },
         "massing": "default-on",
         "households": {
-          "value": 46,
+          "value": 43,
           "range": [
             40,
             120
           ],
           "grade": "D",
           "basis": {
-            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 46 of 55. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
-            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 46 su 55. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+            "en": "About 2.18 ha on this bank of the Grand Canal can hold 43 households at up to 20 per hectare. The lower count than around 1000 follows from the density assumption. No loss of population is recorded.",
+            "it": "Circa 2,18 ha su questa riva del Canal Grande possono accogliere 43 nuclei familiari alla densità massima di 20 per ettaro. Il calo rispetto al 1000 circa dipende dalla densità ipotizzata. Non si ha notizia di un calo demografico."
           },
           "sourceIds": [
             "early-1000-1100",
@@ -1674,34 +1954,10 @@
       "c1100": {
         "state": "present",
         "text": {
-          "en": "Tithe payers under Orseolo; the parish church islet with house groups, mills and fish ponds.",
-          "it": "Contribuenti delle decime sotto Orseolo; l’isolotto della chiesa parrocchiale con gruppi di case, mulini e peschiere."
+          "en": "The church of San Lorenzo is recorded in the eleventh century. Its form and the location of any nearby homes are unknown.",
+          "it": "La chiesa di San Lorenzo è attestata nell’XI secolo. Se ne ignorano la forma e l’ubicazione di eventuali abitazioni vicine."
         },
-        "massing": "default-on",
-        "households": {
-          "value": 25,
-          "range": [
-            10,
-            40
-          ],
-          "grade": "D",
-          "basis": {
-            "en": "As at c. 1000: no record dates a change by 1100.",
-            "it": "Come intorno al 1000: nessuna fonte data un cambiamento entro il 1100."
-          },
-          "sourceIds": [
-            "pre1000-northern-lagoon"
-          ]
-        },
-        "extentHa": {
-          "value": 1.4,
-          "range": [
-            1,
-            2
-          ],
-          "grade": "D"
-        },
-        "densityMaxPerHa": 25
+        "massing": "optional-off"
       }
     }
   },
@@ -1889,15 +2145,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 7,
+            "value": 2,
             "range": [
-              4,
-              10
+              1,
+              3
             ],
             "grade": "D",
             "basis": {
-              "en": "At 14 households per hectare on 0.50 ha of available ground within 80 m of the church site, the model places 7 households here. The working range of 8–20 per hectare gives 4–10. No count survives.",
-              "it": "Su 0,50 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 7 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 4–10. Non si conservano conteggi."
+              "en": "The model assigns 14 households per hectare to 0.14 ha of available ground within 80 m of the church. This gives 2 households, with a range of 1–3 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 0,14 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 2 nuclei, con un intervallo di 1–3 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1000-1100",
@@ -1905,9 +2161,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.5,
+            "value": 0.14,
             "range": [
-              0.35,
+              0.1,
               2.01
             ],
             "grade": "D"
@@ -2134,6 +2390,93 @@
       ]
     },
     {
+      "id": "san-nicolo-dei-mendicoli",
+      "name": {
+        "en": "San Nicolò dei Mendicoli",
+        "it": "San Nicolò dei Mendicoli"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "The annals name “Sancti Nicolay de Dorsoduro”, probably San Nicolò dei Mendicoli, and the neighbouring houses in the fire of 5 April 1106. We infer a small settlement here six years earlier. The individual houses and their locations are conjectural.",
+            "it": "Gli annali ricordano «Sancti Nicolay de Dorsoduro», probabilmente San Nicolò dei Mendicoli, e le case vicine nell’incendio del 5 aprile 1106. Ipotizziamo che sei anni prima esistesse qui un piccolo abitato. Le singole case e la loro posizione sono congetturali."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 22,
+            "range": [
+              12,
+              31
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "At 14 households per hectare on 1.54 ha of available ground within 80 m of the church site, the model places 22 households here. The working range of 8–20 per hectare gives 12–31. No count survives.",
+              "it": "Su 1,54 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 22 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 12–31. Non si conservano conteggi."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "lagoon-c1100"
+            ]
+          },
+          "extentHa": {
+            "value": 1.54,
+            "range": [
+              1.08,
+              2.01
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          },
+          "dateGrade": "C"
+        }
+      },
+      "coordinate": [
+        12.3159,
+        45.43252
+      ],
+      "coordinateMethod": "The parish core san-nicolo-dei-mendicoli of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned “Sancti Nicolay de Dorsoduro” with the houses beside it (Annales Venetici breves, p. 70); the identification with San Nicolò dei Mendicoli is C.",
+          "it": "L’incendio del 5 aprile 1106, che bruciò “Sancti Nicolay de Dorsoduro” con le case vicine (Annales Venetici breves, p. 70); l’identificazione con San Nicolò dei Mendicoli è C."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Nicolò dei Mendicoli parish core",
+            "it": "il nucleo parrocchiale di San Nicolò dei Mendicoli"
+          },
+          "coordinate": [
+            12.3159,
+            45.43252
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
       "id": "san-trovaso",
       "name": {
         "en": "San Trovaso",
@@ -2237,15 +2580,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 4,
+            "value": 18,
             "range": [
-              3,
-              6
+              10,
+              25
             ],
             "grade": "D",
             "basis": {
-              "en": "At 14 households per hectare on 0.32 ha of available ground within 80 m of the church site, the model places 4 households here. The working range of 8–20 per hectare gives 3–6. No count survives.",
-              "it": "Su 0,32 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 4 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 3–6. Non si conservano conteggi."
+              "en": "The model assigns 14 households per hectare to 1.25 ha of available ground within 80 m of the church. This gives 18 households, with a range of 10–25 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 1,25 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 18 nuclei, con un intervallo di 10–25 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1000-1100",
@@ -2253,9 +2596,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.32,
+            "value": 1.25,
             "range": [
-              0.22,
+              0.88,
               2.01
             ],
             "grade": "D"
@@ -2556,6 +2899,95 @@
           "sourceId": "early-1050"
         }
       ]
+    },
+    {
+      "id": "san-samuele",
+      "name": {
+        "en": "San Samuele",
+        "it": "San Samuele"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "Alexander II names the chapel of San Samuele at Rialto in 1064. In April 1106 a fire burned the church and neighbouring houses. We infer a small settlement here around 1100. The number and positions of the houses are conjectural.",
+            "it": "Alessandro II nomina la cappella di San Samuele a Rialto nel 1064. Nell’aprile 1106 un incendio distrusse la chiesa e le case vicine. Ne deduciamo la presenza di un piccolo abitato intorno al 1100. Numero e posizione delle case sono ipotetici."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 16,
+            "range": [
+              9,
+              23
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "The model assigns 14 households per hectare to 1.17 ha of available ground within 80 m of the church. This gives 16 households, with a range of 9–23 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 1,17 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 16 nuclei, con un intervallo di 9–23 alla densità di 8–20 per ettaro."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "lagoon-c1100"
+            ]
+          },
+          "extentHa": {
+            "value": 1.17,
+            "range": [
+              0.82,
+              2.01
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80
+          },
+          "dateGrade": "C"
+        }
+      },
+      "coordinate": [
+        12.32829,
+        45.43362
+      ],
+      "coordinateMethod": "The parish core san-samuele of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": {
+          "en": "The fire of 5 April 1106, which burned the church with the houses beside it (Annales Venetici breves, p. 70).",
+          "it": "L’incendio del 5 aprile 1106, che bruciò la chiesa con le case vicine (Annales Venetici breves, p. 70)."
+        }
+      },
+      "sourceIds": [
+        "annales-venetici-breves",
+        "early-1120",
+        "medieval-edges",
+        "besta-torcello",
+        "kehr-torcello"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Samuele parish core",
+            "it": "il nucleo parrocchiale di San Samuele"
+          },
+          "coordinate": [
+            12.32829,
+            45.43362
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
     }
   ],
   "waterAndYards": {
@@ -2604,8 +3036,8 @@
           "torcello": 5
         },
         "reason": {
-          "en": "At c. 1100, as at c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels; no count for c. 1100 is known. No galleys are drawn: none survives to give their form.",
-          "it": "Intorno al 1100, come intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi; non si conosce un numero per il 1100 circa. Nessuna galea è disegnata: non se ne conserva alcuna che ne dia la forma."
+          "en": "At c. 1100, as at c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels; no count for c. 1100 is known. No galleys are drawn: no Venetian galley of this date survives to give their form. The hull sizes are assumed from older wrecks; the latest dates from about 1025.",
+          "it": "Intorno al 1100, come intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi; non si conosce un numero per il 1100 circa. Nessuna galea è disegnata: non si conserva alcuna galea veneziana di quest’epoca che ne dia la forma. Le misure degli scafi sono ipotizzate da relitti più antichi; il più recente è del 1025 circa."
         }
       }
     },
@@ -2618,8 +3050,8 @@
             {
               "use": "pen",
               "centre": [
-                12.32445,
-                45.4439
+                12.32479,
+                45.44368
               ],
               "bearingDeg": 90,
               "sizeM": [
@@ -2630,8 +3062,8 @@
             {
               "use": "garden",
               "centre": [
-                12.324305,
-                45.444002
+                12.324645,
+                45.443782
               ],
               "bearingDeg": 135,
               "sizeM": [
@@ -2642,8 +3074,8 @@
             {
               "use": "garden",
               "centre": [
-                12.324595,
-                45.443798
+                12.324935,
+                45.443578
               ],
               "bearingDeg": 135,
               "sizeM": [

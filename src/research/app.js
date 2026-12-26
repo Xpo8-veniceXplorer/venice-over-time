@@ -425,7 +425,7 @@ function placeStory(place, sourceLink) {
     <div class="axis__bands">${bands.map((band, k) => `<span style="--from:${edge(k).toFixed(4)};--to:${edge(k + 1).toFixed(4)}">${h(t.bands[band.id])}</span>`).join('')}</div>
   </div></div>
   <ol class="events">${place.observations.map((item, k) => `<li class="event" id="event-${k}"><span class="event__date">${h(date(item))}</span><h3>${h(local(item.title))}</h3><p>${h(local(item.text))}</p>
-    <p class="event__sources">${sourceLink(item.url, item.source)}${item.citations.map(cite => sourceLink(cite.url, local(cite.title))).join('')}</p></li>`).join('')}</ol>`)
+    <p class="event__sources">${sourceLink(item.url, local(item.source))}${item.citations.map(cite => sourceLink(cite.url, local(cite.title))).join('')}</p></li>`).join('')}</ol>`)
 }
 
 function placeForms(place, id) {

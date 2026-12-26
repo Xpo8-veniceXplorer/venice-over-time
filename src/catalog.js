@@ -16,17 +16,33 @@ function anchor(en, it, type, observation = undefined) {
   return { name: { en, it }, type, observation }
 }
 
-const tidalRialto = anchor('Rialto tidal flats', 'Piane di marea di Rialto', 'locator')
-const rivoalto = anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator')
+const malibranSource = {
+  source: 'Pignatelli · Tree rings in Venice (2014), p. 103',
+  sourceIt: 'Pignatelli · Dendrocronologia a Venezia (2014), p. 103',
+  url: 'https://hal.science/hal-02143854',
+}
 const futurePiazza = anchor('Future site of Piazza San Marco', 'Sito della futura Piazza San Marco', 'future-site', {
   text: {
     en: 'The marker locates the future square as an orientation point. The shoreline here around 540 is unknown.',
     it: 'Il punto indica la posizione della futura piazza come riferimento. La linea di riva in questo punto intorno al 540 è ignota.',
   },
 })
-const medievalBridge = {
-  source: 'Giovanni Malgarotto · Conoscere Venezia',
+const dandoloBridge = {
+  title: { en: 'Dandolo · Chronica, ed. Pastorello, p. 313', it: 'Dandolo · Chronica, a cura di Pastorello, p. 313' },
+  url: 'https://archive.org/details/rerumitalicarums121card/page/313/mode/1up',
+}
+const malgarottoBridge = {
+  title: { en: 'Giovanni Malgarotto · Conoscere Venezia', it: 'Giovanni Malgarotto · Conoscere Venezia' },
   url: 'https://www.conoscerevenezia.it/?p=22584',
+}
+const medievalCrossing = {
+  source: dandoloBridge.title.en,
+  sourceIt: dandoloBridge.title.it,
+  url: dandoloBridge.url,
+  citations: [{
+    title: { en: 'Agazzi (2023) · The Medieval Rialto, p. 11 and note 10', it: 'Agazzi (2023) · The Medieval Rialto, p. 11 e nota 10' },
+    url: 'https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf',
+  }, malgarottoBridge],
 }
 const earlyCityAnchors = {
   421: {
@@ -39,32 +55,79 @@ const earlyCityAnchors = {
       } },
     },
   },
-  c540: { 'ponte-di-rialto': tidalRialto, 'piazza-san-marco': futurePiazza },
-  c700: {
-    'ponte-di-rialto': rivoalto,
-    'teatro-malibran': anchor('Timber remains at Rialto', 'Resti lignei a Rialto', 'site', {
+  c540: {
+    'ponte-di-rialto': anchor('Rialto tidal flats', 'Piane di marea di Rialto', 'locator', {
       text: {
-        en: 'Excavation beneath the present theatre identified a timber structure associated with reclamation. Its date comes from comparison with a floating regional oak chronology.',
-        it: 'Lo scavo sotto il teatro attuale ha individuato una struttura lignea legata alle colmate. La datazione deriva dal confronto con una cronologia regionale fluttuante delle querce.',
+        en: 'In 537–538 Cassiodorus describes people living among the tides and holding back the water with woven branches. His letter does not locate their homes at Rivoalto. The channels and mudflats shown here are estimates.',
+        it: 'Nel 537–538 Cassiodoro descrive comunità che vivono fra le maree e trattengono le acque con rami intrecciati. La lettera non localizza le loro abitazioni a Rivoalto. Il tracciato dei canali e i contorni delle velme sono ipotetici.',
       },
-      source: 'Meadows, Martinelli and Fozzati · Supplement',
-      url: 'https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf',
+      sourceIt: 'Cassiodoro · Variae XII.24',
     }),
+    'piazza-san-marco': futurePiazza,
+  },
+  c700: {
+    'ponte-di-rialto': anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator', {
+      ...malibranSource,
+      text: {
+        en: 'The trees used to shore up the bank beneath today’s Teatro Malibran were cut in the mid to late seventh century. The shoreline at the future Rialto market remains uncertain. Any houses shown here are conjectural.',
+        it: 'Gli alberi usati per consolidare la riva sotto l’attuale Teatro Malibran furono abbattuti fra la metà e la fine del VII secolo. Il tracciato della riva presso il futuro mercato di Rialto resta incerto. Le case rappresentate qui sono ipotetiche.',
+      },
+    }),
+    'teatro-malibran': {
+      ...anchor('Timber remains at Rialto', 'Resti lignei a Rialto', 'site', {
+        ...malibranSource,
+        text: {
+          en: 'The last growth rings on timbers beneath the theatre show that the trees were felled in autumn or winter. Pignatelli places that season in 661/662, with a dating uncertainty of ± 21 years for the regional tree-ring sequence. How much of the bank survived around 700 is unknown.',
+          it: 'Gli ultimi anelli di accrescimento sui legni scavati sotto il teatro indicano che gli alberi furono abbattuti in autunno o in inverno. Pignatelli colloca il taglio nel 661/662, con un’incertezza di ± 21 anni nella datazione della sequenza dendrocronologica regionale. Non sappiamo quanta parte della riva si conservasse intorno al 700.',
+        },
+      }),
+      recordId: 'malibran-reclamation',
+    },
   },
   c840: {
-    'ponte-di-rialto': rivoalto,
-    'palazzo-ducale': anchor('Ducal enclosure', 'Recinto ducale', 'structure'),
-    'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure'),
+    'ponte-di-rialto': anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator', {
+      text: {
+        en: 'The pact of 840 names the inhabitants of Rivoalto, “habitatoribus Rivoalti”. The name covers a group of inhabited islands. The pin at the modern Rialto bridge is a point of reference. The pact gives no bank line or crossing here.',
+        it: 'Il patto dell’840 nomina gli abitanti di Rivoalto, «habitatoribus Rivoalti». Il nome indica un gruppo di isole abitate. Il punto presso l’attuale ponte di Rialto serve da riferimento. Il patto non indica qui né il tracciato delle rive né un attraversamento.',
+      },
+      sourceIt: 'Patto di Lotario · 840',
+    }),
+    'palazzo-ducale': {
+      ...anchor('Ducal enclosure', 'Recinto ducale', 'structure', {
+        text: {
+          en: 'The doges had their seat at Rivoalto by 840. Lorenzoni suggests that Agnello adapted an earlier fort, while MUVE dates the Old Castle to the 10th–11th centuries and considers the ninth-century palace lost. The walls and three towers show one possible layout.',
+          it: 'Nell’840 la sede dei dogi era già a Rivoalto. Lorenzoni ipotizza che Agnello abbia adattato una fortificazione precedente, mentre il MUVE data il Castello Vecchio ai secoli X e XI e considera perduto il palazzo del IX secolo. Le mura e le tre torri illustrano una delle possibili ricostruzioni.',
+        },
+        source: 'Lorenzoni · The ducal palace',
+        sourceIt: 'Lorenzoni · Il palatium',
+        url: 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
+        citations: [{
+          title: { en: 'MUVE · Doge’s Palace guide', it: 'MUVE · Guida al Palazzo Ducale' },
+          url: 'https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf',
+        }],
+      }),
+      recordId: 'ducal-castrum',
+    },
+    'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure', {
+      text: {
+        en: 'Giustiniano Particiaco’s will, tentatively dated to 829, orders a basilica for Saint Mark in the territory of San Zaccaria. Its exact site and plan remain uncertain. Compare the four proposed plans under Evidence and readings.',
+        it: 'Il testamento di Giustiniano Particiaco, datato con riserva all’829, dispone la costruzione di una basilica per san Marco nel territorio di San Zaccaria. Il sito preciso e la pianta restano incerti. In «Fonti e letture» puoi confrontare le quattro piante proposte.',
+      },
+      source: 'SAAME · Will of Giustiniano Particiaco',
+      sourceIt: 'SAAME · Testamento di Giustiniano Particiaco',
+      url: 'https://saame.it/fonte/documenti-veneziani-venezia-4/',
+    }),
   },
   c1000: {
     'ponte-di-rialto': {
       ...anchor('Rialto forum', 'Foro di Rialto', 'locator', {
         text: {
-          en: 'John the Deacon names the Rialto forum by 942–959. From a deed of 1112, Dorigo places it between San Bartolomeo and Santi Apostoli, on the left bank near the later bridge. In 976 a slaughter market lay on the far bank. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The forum’s extent and form remain unknown.',
-          it: 'Giovanni Diacono nomina il foro di Rialto entro il 942–959. Sulla base di un atto del 1112, Dorigo lo colloca tra San Bartolomeo e Santi Apostoli, sulla riva sinistra presso il futuro ponte. Nel 976 un mercato della carne si trovava sulla riva opposta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Estensione e forma del foro restano ignote.',
+          en: 'John the Deacon names the Rialto forum by 942–959. From a deed of 1112, Dorigo places it between San Bartolomeo and Santi Apostoli, on the left bank near the later bridge. In 976 a slaughter market lay on the far bank. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265. The forum’s extent and form remain unknown.',
+          it: 'Giovanni Diacono nomina il foro di Rialto entro il 942–959. Sulla base di un atto del 1112, Dorigo lo colloca tra San Bartolomeo e Santi Apostoli, sulla riva sinistra presso il futuro ponte. Nel 976 un mercato della carne si trovava sulla riva opposta. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265. Estensione e forma del foro restano ignote.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+        citations: [dandoloBridge, malgarottoBridge],
       }),
       // The pin stands on the forum's open ground (rialto-forum in research/data/early-rivoalto.json), which Dorigo places,
       // not at the later bridge in the Grand Canal, and opens the forum's record.
@@ -125,11 +188,15 @@ const earlyCityAnchors = {
     'ponte-di-rialto': {
       ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
         text: {
-          en: 'By 1100 a market of shops stood on the Rialto bank, on Gradenigo and Aurio land, round San Giovanni Elemosinario. The Gradenigo division of 1051 lists its shops, and in 1097 the Aurio brothers gave a row of them to the doge and people. Dorigo gives the first market block as about 89 × 71 m. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The number and layout of the stalls remain unknown.',
-          it: 'Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe, su terre Gradenigo e Aurio, attorno a San Giovanni Elemosinario. La divisione Gradenigo del 1051 ne elenca le botteghe, e nel 1097 i fratelli Aurio ne donarono una fila al doge e al popolo. Dorigo indica per il primo isolato del mercato circa 89 × 71 m. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Numero e disposizione delle bancarelle restano ignoti.',
+          en: 'By 1100 a market of shops stood on the Rialto bank, on Gradenigo and Aurio land, round San Giovanni Elemosinario. The Gradenigo division of 1051 lists its shops, and in May 1097 the Aurio brothers gave an existing row of shops to the doge and people. Dorigo gives the first market block as about 89 × 71 m. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265. The number and layout of the stalls remain unknown.',
+          it: 'Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe, su terre Gradenigo e Aurio, attorno a San Giovanni Elemosinario. La divisione Gradenigo del 1051 ne elenca le botteghe, e nel maggio 1097 i fratelli Aurio donarono al doge e al popolo una fila di botteghe già esistente. Dorigo indica per il primo isolato del mercato circa 89 × 71 m. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265. Numero e disposizione delle bancarelle restano ignoti.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+        citations: [{
+          title: { en: 'Romanin I, pp. 396–397 · Gift of May 1097', it: 'Romanin I, pp. 396–397 · Donazione del maggio 1097' },
+          url: 'https://archive.org/details/storiadocumentat01roma/page/396/mode/1up',
+        }, dandoloBridge, malgarottoBridge],
       }),
       // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
       coordinate: [12.334988, 45.438595],
@@ -144,8 +211,8 @@ const earlyCityAnchors = {
     }),
     'basilica-di-san-marco': anchor('Contarini basilica of San Marco', 'Basilica contariniana di San Marco', 'structure', {
       text: {
-        en: 'Doge Domenico Contarini began the new church by tradition in 1063, and it was consecrated in 1094. It survives as the core of today’s basilica. Around 1100 its brick was bare and its domes low; the marble skin, the raised domes and the horses came later.',
-        it: 'Il doge Domenico Contarini iniziò la nuova chiesa secondo la tradizione nel 1063, ed essa fu consacrata nel 1094. Sopravvive come nucleo della basilica attuale. Intorno al 1100 i mattoni erano a vista e le cupole basse; il rivestimento marmoreo, le cupole rialzate e i cavalli vennero più tardi.',
+        en: 'Doge Domenico Contarini began the new church by tradition in 1063, and it was consecrated in 1094. It survives as the core of today’s basilica. Around 1100 its brick was bare and its domes low. The west porch may already have stood. The marble facing, raised domes and horses came later.',
+        it: 'Il doge Domenico Contarini iniziò la nuova chiesa secondo la tradizione nel 1063, ed essa fu consacrata nel 1094. Sopravvive come nucleo della basilica attuale. Intorno al 1100 i mattoni erano a vista e le cupole basse. Il portico occidentale poteva già esistere. Il rivestimento marmoreo, le cupole rialzate e i cavalli vennero più tardi.',
       },
     }),
   },
@@ -153,11 +220,12 @@ const earlyCityAnchors = {
     'ponte-di-rialto': {
       ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
         text: {
-          en: 'Around 1120 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The number and layout of the other stalls remain unknown.',
-          it: 'Intorno al 1120 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Numero e disposizione delle altre bancarelle restano ignoti.',
+          en: 'Around 1120 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265. The number and layout of the other stalls remain unknown.',
+          it: 'Intorno al 1120 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265. Numero e disposizione delle altre bancarelle restano ignoti.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+        citations: [dandoloBridge, malgarottoBridge],
       }),
       // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
       coordinate: [12.334988, 45.438595],
@@ -181,12 +249,13 @@ const earlyCityAnchors = {
     'ponte-di-rialto': {
       ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
         text: {
-          en: 'Around 1160 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. By February 1156 the stalls had multiplied: San Matteo was founded then on a tiny free plot among them, and the market had spread towards the rivus Magadessus, so the scene draws San Matteo outside the block and says in words what it cannot count. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180.',
-          it: 'Intorno al 1160 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Entro il febbraio 1156 le bancarelle si erano moltiplicate: San Matteo fu fondata allora su una minuscola area libera fra di esse, e il mercato si era esteso verso il rivus Magadessus, perciò la scena disegna San Matteo fuori dall’isolato e dice a parole ciò che non può contare. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa.',
+          en: 'Around 1160 the market of timber stalls stands round San Giovanni Elemosinario and San Giacomo, with the Gradenigo stalls of 1051 and their timber upper floor on the Grand Canal at its north end. By February 1156 the stalls had multiplied: San Matteo was founded then on a tiny free plot among them, and the market had spread towards the rivus Magadessus, so the scene draws San Matteo outside the block and says in words what it cannot count. Across the canal, by the old forum, a deed of 1112 records the mint. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265.',
+          it: 'Intorno al 1160 il mercato di bancarelle lignee sorge attorno a San Giovanni Elemosinario e a San Giacomo, con le botteghe dei Gradenigo del 1051 e il loro piano superiore ligneo sul Canal Grande all’estremità settentrionale. Entro il febbraio 1156 le bancarelle si erano moltiplicate: San Matteo fu fondata allora su una minuscola area libera fra di esse, e il mercato si era esteso verso il rivus Magadessus, perciò la scena disegna San Matteo fuori dall’isolato e dice a parole ciò che non può contare. Oltre il canale, presso l’antico foro, un atto del 1112 registra la moneta. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         sourceIt: 'Wladimiro Dorigo · Edifici medievali',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+        citations: [dandoloBridge, malgarottoBridge],
       }),
       // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
       coordinate: [12.334988, 45.438595],
@@ -214,22 +283,22 @@ const earlyCityAnchors = {
     'campanile-di-san-marco': {
       ...anchor('Campanile of San Marco', 'Campanile di San Marco', 'structure', {
         text: {
-          en: 'The campanile stands at its full height, a bare brick shaft about 60 m high with a flat top: the Procuratoria dates its raising to 1148–1156 under Doge Domenico Morosini, and a charter of January 1151 quits the brothers Pietro and Giovanni Basilio of San Giovanni Grisostomo for finishing it “a vigintiduobus pontibus in alto … usque ad capellam”. The bell chamber and the gilded spire followed in 1156–1172, so neither is drawn.',
-          it: 'Il campanile ha raggiunto la sua piena altezza, una canna in laterizio a vista di circa 60 m con la sommità piana: la Procuratoria ne data il rialzo al 1148–1156 sotto il doge Domenico Morosini, e una quietanza del gennaio 1151 libera i fratelli Pietro e Giovanni Basilio di San Giovanni Grisostomo per averlo compiuto “a vigintiduobus pontibus in alto … usque ad capellam”. La cella campanaria e la cuspide dorata seguirono nel 1156–1172, perciò nessuna delle due è disegnata.',
+          en: 'The campanile’s shaft stands at its full height, about 60 m of bare brick with a flat top. The Procuratoria dates its raising to 1148–1156, under Doge Domenico Morosini. A charter of January 1152 (1151 in the Venetian calendar) acquits the brothers Pietro and Giovanni Basilio of a debt and says they finished the tower “a viginti duobus pontibus in altum … usque ad capellam”, from the 22nd ramp up to its top. It does not say when the work ended. The Procuratoria dates the bell chamber and gilded spire to 1156–1172, while Levi puts the bell chamber around 1178. Its state in 1160 is unknown, so neither is drawn.',
+          it: 'La canna del campanile ha raggiunto la sua piena altezza, circa 60 m di laterizio a vista con la sommità piana. La Procuratoria ne data il rialzo al 1148–1156, sotto il doge Domenico Morosini. Una quietanza del gennaio 1152 (1151 secondo il calendario veneziano) libera i fratelli Pietro e Giovanni Basilio da un debito e dice che compirono la torre “a viginti duobus pontibus in altum … usque ad capellam”, dalla ventiduesima rampa fino alla sommità. Non indica quando i lavori terminarono. La Procuratoria data la cella campanaria e la cuspide dorata al 1156–1172, mentre Levi pone la cella intorno al 1178. Il suo stato nel 1160 è ignoto, perciò nessuna delle due è disegnata.',
         },
-        source: 'Ongania · The charter of January 1151, doc. 79, p. 9',
-        sourceIt: 'Ongania · La quietanza del gennaio 1151, doc. 79, p. 9',
-        url: 'https://archive.org/details/gri_33125014620641/page/n48/mode/1up',
+        source: 'Monticolo · The Basilio charter of January 1152, in Sanudo’s Lives of the Doges, pp. 238–242',
+        sourceIt: 'Monticolo · La carta Basilio del gennaio 1152, nelle Vite dei dogi di Sanudo, pp. 238–242',
+        url: 'https://archive.org/details/p4arerumitalicarums22card/page/n251/mode/1up',
       }),
       recordId: 'ducal-campanile',
     },
   },
   c1200: {
-    'ponte-di-rialto': anchor('Rialto crossing on boats', 'Passaggio di Rialto su barche', 'structure', {
-      ...medievalBridge,
+    'ponte-di-rialto': anchor('Rialto ferry crossing', 'Traghetto di Rialto', 'locator', {
+      ...medievalCrossing,
       text: {
-        en: 'The early crossing is shown as a low deck on boats. Accounts differ on its date and the use of piles.',
-        it: 'Il primo passaggio è rappresentato come un impalcato basso su barche. Le fonti divergono sulla data e sull’uso di pali.',
+        en: 'People paid boatmen to cross here. Dandolo’s 14th-century chronicle says the fare was a quartarolo, a quarter of a denaro, until a timber bridge was built, which it places under 1264–1265. By default the map draws neither bridge nor ferry, as the landing places are unknown. Later accounts put a bridge here in the 12th century. An optional reading shows it on boats.',
+        it: 'Qui si pagavano i barcaioli per attraversare. Secondo la cronaca trecentesca di Dandolo la tariffa era un quartarolo, un quarto di denaro, finché non fu costruito un ponte di legno, che la cronaca colloca negli anni 1264–1265. Per impostazione la mappa non disegna né ponte né traghetto, perché i punti di approdo sono ignoti. Racconti più tardi pongono qui un ponte già nel XII secolo. Una lettura facoltativa lo mostra su barche.',
       },
     }),
   },
@@ -243,13 +312,31 @@ const earlyCityAnchors = {
       url: 'https://www.conoscerevenezia.it/?p=37190',
     }),
     'ponte-di-rialto': anchor('Rialto bridge on piles', 'Ponte di Rialto su pali', 'structure', {
-      ...medievalBridge,
+      ...medievalCrossing,
+      citations: [...medievalCrossing.citations, {
+        title: { en: 'Doge Pietro Gradenigo · Letter of 27 June 1310, no. 92', it: 'Doge Pietro Gradenigo · Lettera del 27 giugno 1310, n. 92' },
+        url: 'https://archive.org/details/icapitolaridelle01veni/page/313/mode/1up',
+      }],
       text: {
-        en: 'The 1255 rebuild stood on piles. The bridge was broken in 1310 and subsequently rebuilt.',
-        it: 'La ricostruzione del 1255 poggiava su pali. Il ponte fu interrotto nel 1310 e poi ricostruito.',
+        en: 'By 1346 a timber bridge on piles crossed here. The date of the first bridge is disputed: Dandolo places its building under 1264–1265, Agazzi before 1264. A chronicle attributed to Tiepolo says a bridge on boats was rebuilt on piles in 1255. A letter of 27 June 1310 says that the conspirators raised the bridge. Its width, height and condition around 1346 are uncertain.',
+        it: 'Nel 1346 qui c’era ormai un ponte di legno su pali. La data del primo ponte è discussa: Dandolo ne colloca la costruzione negli anni 1264–1265, Agazzi prima del 1264. Una cronaca attribuita al Tiepolo dice che nel 1255 un ponte su barche fu rifatto su pali. Secondo una lettera del 27 giugno 1310 i congiurati alzarono il ponte. Larghezza, altezza e stato intorno al 1346 sono incerti.',
       },
     }),
   },
+}
+
+// Search names for the pins of 421–1160, beside each pin's own name in both languages. Each names the pin's own site, so
+// the bridge of Rialto is left out before one stood, and so is Metamauco, whose old town is unlocated. The name of a
+// later building is given as the name of its site.
+/** @type {Record<string, string[]>} */
+const earlySearchNames = {
+  'ponte-di-rialto': ['Rialto', 'Rivoalto', 'Rivoaltum'],
+  'piazza-san-marco': ['Future site of St Mark’s Square', 'Future site of Saint Mark’s Square'],
+  'palazzo-ducale': ['Palazzo Ducale', 'Doge’s Palace', 'Palazzo Dogale'],
+  'basilica-di-san-marco': ['Basilica di San Marco', 'St Mark’s Basilica', 'Saint Mark’s Basilica'],
+  'campanile-di-san-marco': ['St Mark’s Campanile', 'Saint Mark’s Campanile'],
+  'teatro-malibran': ['Site of the later Teatro Malibran', 'Site of the later Malibran Theatre', 'Sito del futuro Teatro Malibran'],
+  'early-malamocco': ['Malamoco'],
 }
 
 const medievalCityPlaces = ['arsenale', 'piazza-san-marco', 'palazzo-ducale', 'basilica-di-san-marco',
@@ -308,7 +395,8 @@ function buildPlaceLists(locale) {
 
       const { name, type, observation, ...placement } = entry
       return [{
-        ...place, ...placement, name: name[locale], type, aliases: [],
+        ...place, ...placement, name: name[locale], type,
+        aliases: medieval ? [] : [name.en, name.it, ...(earlySearchNames[place.id] ?? [])].filter(alias => alias !== name[locale]),
         district: medieval ? place.district : 'Rivoalto',
         observations: [{
           year: era.year, title: name, text: { en: era.depiction, it: era.depictionIt },
@@ -325,6 +413,9 @@ function buildPlaceLists(locale) {
       if (!observation) return []
 
       const entry = { ...place, district: locale === 'it' ? place.districtIt : place.district, observations: [observation] }
+      if (place.id === 'early-cittanova' && era.year <= 540) {
+        return [{ ...entry, name: locale === 'it' ? 'Sito di Cittanova' : 'Cittanova site' }]
+      }
       if (place.id === 'early-torcello' && era.year <= 540) {
         return [{
           ...entry, coordinate: torcelloArchaeology,
@@ -332,8 +423,14 @@ function buildPlaceLists(locale) {
           type: era.year === 421 ? 'locator' : 'site',
         }]
       }
-      // The pin keeps the present-day village's name; a later observation tells the old town's history.
-      if (place.id === 'early-malamocco') return [{ ...entry, name: place.observations[0].title[locale] }]
+      // The oath of June 1107 names the new settlement. The old town remains unlocated.
+      if (place.id === 'early-malamocco') {
+        const name = era.year < 1107 ? place.observations[0].title : { en: 'New Malamocco', it: 'Malamocco nuova' }
+        const aliases = medieval ? place.aliases
+          : [...place.aliases, name.en, name.it, ...earlySearchNames[place.id]].filter(alias => alias !== name[locale])
+        return [{ ...entry, name: name[locale], aliases }]
+      }
+      if (place.id === 'early-murano' && era.year <= 840) return [{ ...entry, type: 'locator' }]
       if (place.id === 'early-san-francesco-del-deserto') {
         if (era.year <= 540) return [{ ...entry, name: tidalBank[locale] }]
         if (era.id === 'c1346') return [{ ...entry, name: franciscanChapel[locale] }]

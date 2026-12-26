@@ -41,14 +41,15 @@ export const earlyRoofForms = {
   c1050: {
     'torcello-cathedral-orseolo': torcello['torcello-cathedral-orseolo'],
   },
-  // c. 1100 draws the Torcello cathedral, campanile and Santa Fosca, the Contarini church and San Nicolò in the forms of
-  // c. 1200.
+  // c. 1100 draws the Torcello cathedral, campanile and Santa Fosca, the Contarini church with its west narthex and
+  // San Nicolò in the forms of c. 1200.
   c1100: {
     ...torcello,
     'ducal-basilica': ducal['ducal-basilica'],
+    'ducal-basilica-west': { form: 'terrace' },
     'medieval-lido-san-nicolo-church': { form: 'mesh' },
   },
-  // c. 1120 adds the campanile and Santa Fosca at Torcello and the west narthex of San Marco, in the forms of c. 1200.
+  // c. 1120 keeps the forms of c. 1100.
   c1120: {
     ...torcello,
     'ducal-basilica': ducal['ducal-basilica'],
@@ -62,6 +63,8 @@ export const earlyRoofForms = {
     'ducal-basilica-west': { form: 'terrace' },
     'ducal-campanile': { form: 'none' },
     'medieval-lido-san-nicolo-church': { form: 'mesh' },
+    // Santi Maria e Donato's model draws the apse cone, the nave, choir and transept gables and the aisle lean-tos.
+    'medieval-murano-donato-apse': { form: 'mesh' },
   },
   c1200: {
     ...torcello,
@@ -70,10 +73,11 @@ export const earlyRoofForms = {
     'ducal-ziani-basin': { form: 'mesh' },
     'ducal-basilica-west': { form: 'terrace' },
     'medieval-lido-san-nicolo-church': { form: 'mesh' },
-    // Santi Maria e Donato's model draws the apse cone, the nave gable and the aisle lean-tos, as at c. 1160.
+    // As at c. 1160: the apse cone, the nave, choir and transept gables and the aisle lean-tos.
     'medieval-murano-donato-apse': { form: 'mesh' },
     'medieval-riva-del-carbon-timber': { form: 'mesh' },
     'medieval-san-silvestro-palace': { form: 'gable', ridge: 'long' },
+    'san-matteo-di-rialto-church': { form: 'gable', ridge: 'long' },
     'medieval-rialto-boats': { form: 'none' },
   },
   c1346: {
@@ -96,6 +100,7 @@ export const earlyRoofForms = {
     'medieval-san-gregorio-canal-house': { form: 'mesh' },
     'medieval-san-gregorio-low-house': { form: 'mesh' },
     'medieval-san-silvestro-palace': { form: 'gable', ridge: 'long' },
+    'san-matteo-di-rialto-church': { form: 'gable', ridge: 'long' },
     // As on the c. 1200 arcade models, the ridge runs parallel to the canal front, across the plan.
     'medieval-ca-farsetti': { form: 'gable', ridge: 'across' },
     'medieval-ca-loredan': { form: 'gable', ridge: 'across' },

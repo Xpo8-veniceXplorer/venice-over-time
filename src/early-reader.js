@@ -3,17 +3,18 @@ import { appearanceSection } from './appearance-reader.js'
 import { evidenceAttributes } from './evidence-editions.js'
 import { places } from './catalog.js'
 import { copy } from './copy.js'
-import { earlyCoverageRows, reliefEditions, reliefExaggeration } from './early-editions.js'
+import { reliefEditions, reliefExaggeration } from './early-editions.js'
+import { earlyReviewRows } from './early-review.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
 import { earlyBlocksFor } from './early-block-groups.js'
 import { absorbedBlock } from './early-block-ids.js'
-import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-sites.js'
+import { earlySiteFeatures, earlySiteRecord, torcelloHouses, torcelloWarehouse } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { alternativeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
+import { alternativeReading, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, harbourReading, harbourReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import north from '../research/data/early-north.json' with { type: 'json' }
 import pact from '../research/data/early-pact.json' with { type: 'json' }
@@ -28,12 +29,39 @@ const campoRialto421 = {
   it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
 }
 const campoRialtoRoad421 = {
-  en: 'At Campo Rialto, excavators found a few paving blocks from a Roman road resurfacing and compact clay at both edges of the road. The clay may have been a walking surface or bedding for paving. The excavators place the final stripping of the road and the quarter’s apsed building in a phase provisionally dated from the second half of the fifth century into the sixth. The road surface and its margins around 421 remain uncertain.',
-  it: 'A Campo Rialto gli scavatori hanno rinvenuto alcuni basoli di un rifacimento della strada romana e argilla compatta su entrambi i margini. L’argilla poteva costituire un piano di calpestio o servire da sottofondo per una pavimentazione. Gli scavatori collocano la spoliazione finale della strada e dell’edificio absidato del quartiere in una fase datata in via preliminare tra la seconda metà del V e il VI secolo. La superficie della strada e dei suoi margini intorno al 421 resta incerta.',
+  en: 'At Campo Rialto, east of the monumental quarter, a 20 × 14.5 m apsed building probably still stood in 421. Excavators found a few paving blocks from a Roman road resurfacing and compact clay at both edges of the road. The clay may have been a walking surface or bedding for paving. The excavators place the final stripping of the road and the quarter’s apsed building in a phase provisionally dated from the second half of the fifth century into the sixth. The road surface and its margins around 421 remain uncertain.',
+  it: 'A Campo Rialto, a est del quartiere monumentale, un edificio absidato di 20 × 14,5 m era probabilmente ancora in piedi nel 421. Gli scavatori hanno rinvenuto alcuni basoli di un rifacimento della strada romana e argilla compatta su entrambi i margini. L’argilla poteva costituire un piano di calpestio o servire da sottofondo per una pavimentazione. Gli scavatori collocano la spoliazione finale della strada e dell’edificio absidato del quartiere in una fase datata in via preliminare tra la seconda metà del V e il VI secolo. La superficie della strada e dei suoi margini intorno al 421 resta incerta.',
 }
 const campoRialtoSource = north.sources['altinum-campo-rialto']
 
-const northernPlaceRecords = {
+// earlySiteRecord below limits these links to the editions that draw each feature.
+/** @type {Record<string, string[]>} */
+const relatedPlaceRecords = {
+  'early-malamocco': ['medieval-new-malamocco-santa-maria', 'medieval-new-malamocco-ground', 'medieval-new-malamocco-blocks'],
+  'early-fusina': ['medieval-brenta-south-course'],
+  'early-altinum': ['altinum-campo-rialto-late'],
+  'early-lio-piccolo': ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond'],
+  'early-murano': [
+    'medieval-murano-santo-stefano', 'medieval-murano-san-martino', 'murano-san-martino-early-church',
+    'murano-san-salvatore-early-church', 'medieval-murano-san-salvatore',
+    'san-cipriano-di-murano-early-church', 'medieval-murano-san-cipriano',
+  ],
+}
+
+const earlyPlaceRecords = {
+  'early-san-servolo': {
+    c840: 'san-servolo-early-church',
+    c1000: 'san-servolo-early-church',
+    c1050: 'san-servolo-early-church',
+    c1100: 'san-servolo-early-church',
+    c1120: 'san-servolo-early-church',
+    c1160: 'san-servolo-early-church',
+  },
+  'early-fusina': {
+    c1160: 'medieval-brenta-north-course',
+    c1200: 'medieval-brenta-north-course',
+    c1346: 'medieval-fusina-embankment',
+  },
   'early-altinum': {
     '421': 'altinum-episcopal-church-site',
     c540: 'altinum-episcopal-church',
@@ -41,7 +69,7 @@ const northernPlaceRecords = {
   },
   'early-torcello': {
     '421': 'torcello-late-roman-occupation',
-    c540: 'torcello-port-warehouse',
+    // By default c. 540 draws no site at Torcello. Its reading controls link the records they add.
     c700: torcello.featureId,
     c840: torcello.featureId,
     c1000: torcello.featureId,
@@ -68,7 +96,25 @@ const northernPlaceRecords = {
     c540: 'san-francesco-north-bank-palisades-uncertain',
     c1346: 'san-francesco-minorite-site',
   },
+  'early-burano': {
+    c1100: 'medieval-burano-pievi',
+    c1120: 'medieval-burano-pievi',
+    c1160: 'medieval-burano-pievi',
+    c1200: 'medieval-burano-pievi',
+    c1346: 'medieval-burano-pievi',
+  },
+  'early-mazzorbo': {
+    c1100: 'medieval-mazzorbo-pieve',
+    c1120: 'medieval-mazzorbo-pieve',
+    c1160: 'medieval-mazzorbo-pieve',
+    c1200: 'medieval-mazzorbo-pieve',
+    c1346: 'medieval-mazzorbo-pieve',
+  },
   'early-murano': {
+    c1000: 'murano-santa-maria-early-church',
+    c1050: 'murano-santa-maria-early-church',
+    c1100: 'murano-santa-maria-early-church',
+    c1120: 'murano-santa-maria-early-church',
     c1160: donatoId,
     c1200: 'medieval-murano-donato-ground',
     c1346: 'medieval-murano-donato-ground',
@@ -114,22 +160,71 @@ function torcelloHouseControls(state, locale) {
   const it = locale === 'it'
   const housley = north.sources['housley-2004']
   const reading = north.sources['torcello-house-reinterpretation-2014']
-  const area5000 = north.sources['torcello-scavata-area-5000']
+  const wall5119 = north.sources['torcello-warehouse-stripping']
   return `<section class="model-note" aria-labelledby="torcello-houses-heading">
     <h3 id="torcello-houses-heading">${it ? 'Lettura delle fondazioni a nord della basilica' : 'Reading of the footings north of the basilica'}</h3>
     <p>${it
-    ? 'Ammerman e McClennen interpretano i resti a nord della basilica come case lignee del VI secolo su zoccoli di pietra e laterizio. Calaon riconduce invece queste strutture più antiche in laterizi di reimpiego al magazzino portuale, in attesa di scavi più estesi. Il magazzino è attestato dal proprio scavo del 2012–2013 nell’Area 5000 e compare quindi in entrambe le letture. La sua pianta ipotetica di 25 × 11 m potrebbe sovrapporsi alle fondazioni delle case. Per impostazione la scena segue la lettura più recente di Calaon.'
-    : 'Ammerman and McClennen read the remains north of the basilica as sixth-century timber houses on stone and tile footings. Calaon identifies these earlier reused-brick structures with the port warehouse instead, pending wider excavation. The warehouse rests on its own 2012–2013 excavation in Area 5000, so it appears in both readings. Its inferred 25 × 11 m plan may overlap the house footings. By default the scene follows Calaon’s later reading.'}</p>
+    ? 'Ammerman e McClennen interpretano i resti a nord della basilica come case lignee del VI secolo su zoccoli di pietra e laterizio. Calaon riconduce invece queste strutture più antiche in laterizi di reimpiego al magazzino portuale, in attesa di scavi più estesi. Lo studio del muro 5119 colloca la costruzione del magazzino tra la fine del VI e l’inizio del VII secolo, perciò entrambe le letture del 540 circa lo omettono. Per impostazione la scena segue la lettura più recente di Calaon.'
+    : 'Ammerman and McClennen read the remains north of the basilica as sixth-century timber houses on stone and tile footings. Calaon identifies these earlier reused-brick structures with the port warehouse instead, pending wider excavation. The study of wall 5119 places the warehouse’s construction in the late sixth or early seventh century, so both readings of c. 540 leave it out. By default the scene follows Calaon’s later reading.'}</p>
     <div class="early-controls">
-      <label>${it ? 'Lettura del 540 circa' : 'c. 540 reading'}
+      <label>${it ? 'Case lignee, 540 circa' : 'Timber houses, c. 540'}
         <select id="torcello-houses" data-torcello-houses>
-          ${option('', it ? 'Magazzino (Calaon 2014)' : 'Warehouse (Calaon 2014)', state.houses)}
+          ${option('', it ? 'Nessuna casa (Calaon 2014)' : 'No houses (Calaon 2014)', state.houses)}
           ${option(torcelloHouseReading, it ? 'Aggiungi le case lignee (Ammerman e McClennen 2001)' : 'Add the timber houses (Ammerman and McClennen 2001)', state.houses)}
         </select>
       </label>
     </div>
-    ${storyCitation(housley.url, housley.title)}${storyCitation(reading.url, reading.title)}${storyCitation(area5000.url, area5000.title)}
+    ${storyCitation(housley.url, housley.title)}${storyCitation(reading.url, reading.title)}${storyCitation(wall5119.url, wall5119.title)}
     ${state.houses === torcelloHouseReading ? `<div class="model-actions"><button class="notes" data-review-feature="${torcelloHouses}">${it ? 'Case lignee' : 'Timber houses'}</button></div>` : ''}
+  </section>`
+}
+
+// The disputed dates of the Area 5000 harbour remains, with the record each reading draws, if any.
+const harbourText = {
+  c540: {
+    heading: { en: 'The stone quay at Torcello', it: 'La banchina in pietra di Torcello' },
+    note: {
+      en: 'The 2014 excavation matrix places the stone quay of Area 5000 in the first half of the sixth century. Forti’s revised sequence dates it to the late sixth or early seventh century, with the warehouse. By default the scene follows the later dating and leaves the quay out. The other reading marks its approximate line.',
+      it: 'La matrice di scavo del 2014 colloca la banchina in pietra dell’Area 5000 nella prima metà del VI secolo. La sequenza riveduta riportata da Forti la data tra la fine del VI e l’inizio del VII secolo, insieme al magazzino. Per impostazione la scena segue la datazione più tarda e omette la banchina. L’altra lettura ne segna il tracciato approssimativo.',
+    },
+    shown: { en: 'No quay yet (Forti)', it: 'Ancora nessuna banchina (Forti)' },
+    other: { en: 'Early quay (2014 excavation matrix)', it: 'Banchina più antica (matrice di scavo del 2014)' },
+    records: { shown: '', other: 'torcello-port-bank' },
+    sources: ['torcello-scavata-matrix', 'torcello-forti-sequence', 'torcello-scavata-area-5000'],
+  },
+  c700: {
+    heading: { en: 'Warehouse or timber house at Torcello', it: 'Magazzino o casa lignea a Torcello' },
+    note: {
+      en: 'Pottery attests the use of the Area 5000 warehouse in the second half of the seventh century, and Forti’s revised sequence keeps the port structures in use at least to the mid-eighth. The 2014 excavation matrix dates the first timber house on the same spot to the beginning of the eighth century. By default the scene draws the warehouse. The other reading replaces it with the approximate area of the house, without walls or a roof.',
+      it: 'Le ceramiche attestano l’uso del magazzino dell’Area 5000 nella seconda metà del VII secolo, e la sequenza riveduta riportata da Forti mantiene in uso le strutture portuali almeno fino alla metà dell’VIII. La matrice di scavo del 2014 data la prima casa lignea nello stesso punto all’inizio dell’VIII secolo. Per impostazione la scena disegna il magazzino. L’altra lettura lo sostituisce con l’area approssimativa della casa, senza pareti né tetto.',
+    },
+    shown: { en: 'Port warehouse (Forti)', it: 'Magazzino portuale (Forti)' },
+    other: { en: 'Early timber house (2014 excavation matrix)', it: 'Casa lignea più antica (matrice di scavo del 2014)' },
+    records: { shown: torcelloWarehouse, other: 'torcello-canal-housing-evidence' },
+    sources: ['torcello-scavata-matrix', 'torcello-forti-sequence', 'torcello-warehouse-use-deposit'],
+  },
+}
+
+function harbourControls(era, state, locale) {
+  const text = harbourText[era.id]
+  const chosen = harbourReading(era.id, state.harbour)
+  const shown = chosen ? 'other' : 'shown'
+  const id = text.records[shown]
+  const record = id && earlySiteRecord(id, era.id, state.reading, chosen)
+  return `<section class="model-note" aria-labelledby="torcello-harbour-heading">
+    <h3 id="torcello-harbour-heading">${h(text.heading[locale])}</h3>
+    <p>${h(text.note[locale])}</p>
+    <p class="reading-shown">${locale === 'it' ? 'La scena mostra: ' : 'The scene shows: '}${h(text[shown][locale])}.</p>
+    <div class="early-controls">
+      <label>${locale === 'it' ? 'Porto di Torcello' : 'Torcello harbour'}, ${h(era.label)}
+        <select id="torcello-harbour" data-torcello-harbour>
+          ${option('', text.shown[locale], chosen)}
+          ${option(harbourReadings[era.id], text.other[locale], chosen)}
+        </select>
+      </label>
+    </div>
+    ${text.sources.map(key => storyCitation(north.sources[key].url, localized(north.sources[key].title, locale))).join('')}
+    ${record ? `<div class="model-actions"><button class="notes" data-review-feature="${h(id)}">${h(record.properties.label[locale])}</button></div>` : ''}
   </section>`
 }
 
@@ -156,51 +251,103 @@ function arcadeControls(state, locale) {
   </section>`
 }
 
-// c. 1120's two contested readings, each switched where its site stands (state.js, c1120Readings), with the sources
-// of each reading from the site's record.
+// c. 1200's reading of the Rialto crossing. By default no bridge stands and boatmen ferry people across. The other
+// reading draws the crossing on boats, which only later chroniclers date to the 12th century.
+const boatBridge = 'medieval-rialto-boats'
+const crossingText = {
+  heading: { en: 'The crossing at Rialto', it: 'L’attraversamento a Rialto' },
+  note: {
+    en: 'Andrea Dandolo’s 14th-century chronicle places the building of a timber bridge under 1264–1265. Until then, he writes, the canal divided the city and people paid boatmen a quartarolo, a quarter of a denaro, to cross. Agazzi also dates the bridge to the 13th century, before 1264, with ferries and barges before it. The default reading leaves the canal open (C). The ferry and its landings are omitted because the sources do not locate them.',
+    it: 'La cronaca trecentesca di Andrea Dandolo colloca la costruzione di un ponte di legno negli anni 1264–1265. Fino ad allora, scrive, il canale divideva la città e chi attraversava pagava ai barcaioli un quartarolo, un quarto di denaro. Anche Agazzi data il ponte al XIII secolo, prima del 1264, preceduto da traghetti e barche. Nella lettura predefinita il canale resta libero (C). Il traghetto e i suoi approdi non sono disegnati perché le fonti non ne precisano la posizione.',
+  },
+  tradition: {
+    en: 'The earlier dates, 1173 and about 1180, rest on later chroniclers. The other reading follows that tradition with a schematic crossing on boats. Its position, width and form are conjectural (C).',
+    it: 'Le date anteriori, il 1173 e il 1180 circa, si basano su cronisti più tardi. L’altra lettura segue questa tradizione con un passaggio schematico su barche. Posizione, larghezza e forma sono congetturali (C).',
+  },
+  shown: { en: 'Open canal, ferry omitted (Dandolo, Agazzi)', it: 'Canale libero, traghetto non disegnato (Dandolo, Agazzi)' },
+  other: { en: 'Bridge on boats (later chroniclers)', it: 'Ponte su barche (cronisti più tardi)' },
+  record: { en: 'Bridge on boats', it: 'Ponte su barche' },
+  sources: [
+    { title: { en: 'Andrea Dandolo, Chronica, ed. Pastorello, p. 313', it: 'Andrea Dandolo, Chronica, a cura di Pastorello, p. 313' },
+      url: 'https://archive.org/details/rerumitalicarums121card/page/313/mode/1up' },
+    { title: { en: 'Agazzi (2023), The Medieval Rialto, p. 11 and note 10', it: 'Agazzi (2023), The Medieval Rialto, p. 11 e nota 10' },
+      url: 'https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf' },
+    { title: { en: 'Giovanni Malgarotto, Il Ponte di Rialto (1173)', it: 'Giovanni Malgarotto, Il Ponte di Rialto (1173)' },
+      url: 'https://www.conoscerevenezia.it/?p=22584' },
+    { title: { en: 'Wladimiro Dorigo, Le espressioni d’arte: gli edifici (c. 1180)', it: 'Wladimiro Dorigo, Le espressioni d’arte: gli edifici (1180 circa)' },
+      url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/' },
+  ],
+}
+
+function crossingControls(state, locale) {
+  const text = crossingText
+  const crossing = state.crossing === boatBridgeReading ? boatBridgeReading : ''
+  return `<section class="model-note" aria-labelledby="rialto-crossing-heading">
+    <h3 id="rialto-crossing-heading">${h(text.heading[locale])}</h3>
+    <p>${h(text.note[locale])}</p>
+    <p>${h(text.tradition[locale])}</p>
+    <p class="reading-shown">${locale === 'it' ? 'La scena mostra: ' : 'The scene shows: '}${h((crossing ? text.other : text.shown)[locale])}.</p>
+    <div class="early-controls">
+      <label>${locale === 'it' ? 'Lettura dell’attraversamento' : 'Crossing reading'}
+        <select id="rialto-crossing" data-rialto-crossing>
+          ${option('', text.shown[locale], crossing)}
+          ${option(boatBridgeReading, text.other[locale], crossing)}
+        </select>
+      </label>
+    </div>
+    ${text.sources.map(({ url, title }) => storyCitation(url, title[locale])).join('')}
+    ${crossing ? `<div class="model-actions"><button class="notes" data-review-feature="${boatBridge}">${h(text.record[locale])}</button></div>` : ''}
+  </section>`
+}
+
+// The readings c. 1100 and c. 1120 share: the west narthex and Santa Fosca’s date. c. 1160 has its own text below.
 const c1120ReadingText = {
   narthex: {
     heading: { en: 'The west narthex of San Marco', it: 'Il nartece occidentale di San Marco' },
     note: {
-      en: 'Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading leaves it out, as at c. 1100: no record before 1102 names the atrium, and Dandolo’s chronicle is later.',
-      it: 'Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura lo omette, come nel 1100 circa: nessuna fonte anteriore al 1102 nomina l’atrio, e la cronaca di Dandolo è più tarda.',
+      en: 'Cantone reports two datings. Zuliani puts the atrium in Doge Domenico Contarini’s programme, at the end of the 11th century. Polacco favours an addition in the early 12th century, without a closer date. Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading follows Polacco and leaves it out. No record before 1102 names the atrium, and Dandolo’s chronicle is later.',
+      it: 'Cantone riporta due datazioni. Zuliani colloca l’atrio nel programma del doge Domenico Contarini, alla fine dell’XI secolo. Polacco propende per un’aggiunta all’inizio del XII secolo, senza una data più precisa. Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura segue Polacco e lo omette. Nessuna fonte anteriore al 1102 nomina l’atrio, e la cronaca di Dandolo è più tarda.',
     },
-    shown: { en: 'West narthex (Dandolo, Lorenzoni)', it: 'Nartece occidentale (Dandolo, Lorenzoni)' },
-    other: { en: 'Without the narthex, as at c. 1100', it: 'Senza nartece, come nel 1100 circa' },
+    shown: { en: 'West narthex (Zuliani, Dandolo, Lorenzoni)', it: 'Nartece occidentale (Zuliani, Dandolo, Lorenzoni)' },
+    other: { en: 'Without the narthex (Polacco)', it: 'Senza nartece (Polacco)' },
     record: { en: 'West narthex', it: 'Nartece occidentale' },
     sources: ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'],
+    // Cantone’s survey, which reports Zuliani and Polacco.
+    survey: { title: { en: 'Cantone (2016), pp. 143–145, on Zuliani and Polacco', it: 'Cantone (2016), pp. 143–145, su Zuliani e Polacco' },
+      url: 'https://publ.actual-art.org/aptha/en/article/view/10529' },
   },
   fosca: {
     heading: { en: 'The date of Santa Fosca at Torcello', it: 'La datazione di Santa Fosca a Torcello' },
     note: {
-      en: 'Lorenzoni places the martyrium of Santa Fosca in the Orseolo works of the first half of the 11th century, before the Contarini San Marco, against its traditional 12th-century date, which no source read in the atlas supports. By default the scene follows Lorenzoni and draws it at c. 1120 (date C). The other reading follows the traditional date and leaves it out.',
-      it: 'Lorenzoni colloca il martyrium di Santa Fosca nei lavori orseoliani della prima metà dell’XI secolo, prima del San Marco contariniano, contro la tradizionale datazione al XII secolo, che nessuna fonte letta nell’atlante sostiene. Per impostazione la scena segue Lorenzoni e la disegna intorno al 1120 (data C). L’altra lettura segue la datazione tradizionale e la omette.',
+      en: 'The deed of January 1011/12 names Santa Fosca but gives no plan. Lorenzoni places the Greek-cross church in the Orseolo works of the first half of the 11th century (C). Forlati and Brunetti date it to the late 12th century. In that reading the map omits the surviving form. The deed leaves the church’s form unknown. Trevisan dates the apse cornices to about 1095–1125. He disputes Tigler’s date for the church, the second quarter of the 12th century.',
+      it: 'L’atto del gennaio 1011/12 nomina Santa Fosca ma non ne dà la pianta. Lorenzoni colloca la chiesa a croce greca nel cantiere orseoliano della prima metà dell’XI secolo (C). Forlati e Brunetti la datano alla fine del XII secolo. In questa lettura la carta omette la forma conservata. L’atto non dice che forma avesse la chiesa. Trevisan data le cornici absidali al 1095–1125 circa. Contesta la datazione della chiesa al secondo quarto del XII secolo proposta da Tigler.',
     },
-    shown: { en: 'In the Orseolo works (Lorenzoni)', it: 'Nei lavori orseoliani (Lorenzoni)' },
-    other: { en: 'Traditional 12th-century date: left out', it: 'Datazione tradizionale al XII secolo: omessa' },
+    shown: { en: 'First half of the 11th century (Lorenzoni)', it: 'Prima metà dell’XI secolo (Lorenzoni)' },
+    other: { en: 'Late 12th century (Forlati and Brunetti)', it: 'Fine del XII secolo (Forlati e Brunetti)' },
     record: { en: 'Santa Fosca', it: 'Santa Fosca' },
-    sources: ['lorenzoni-1992', 'lorenzoni-2000-venezia'],
+    sources: ['lorenzoni-1992', 'torcello-forlati-brunetti-1937', 'trevisan-2016-cornices', 'santa-fosca-gift'],
   },
 }
 
-/** The switch for one of c. 1120's readings. @param {'narthex' | 'fosca'} key */
-function c1120ReadingControls(key, state, locale) {
+/** The c. 1100 and c. 1120 switches. @param {'narthex' | 'fosca'} key */
+function earlyReadingControls(era, key, state, locale) {
   const text = c1120ReadingText[key]
   const { value, site } = c1120Readings[key]
   const it = locale === 'it'
-  const { sources } = earlySiteRecord(site, 'c1120')
-  return `<section class="model-note" aria-labelledby="c1120-${key}-heading">
-    <h3 id="c1120-${key}-heading">${h(text.heading[locale])}</h3>
+  const { sources } = earlySiteRecord(site, era.id)
+  return `<section class="model-note" aria-labelledby="${era.id}-${key}-heading">
+    <h3 id="${era.id}-${key}-heading">${h(text.heading[locale])}</h3>
     <p>${h(text.note[locale])}</p>
     <div class="early-controls">
-      <label>${it ? 'Lettura del 1120 circa' : 'c. 1120 reading'}
-        <select id="c1120-${key}" data-c1120-${key}>
+      <label>${it ? 'Lettura del ' + h(era.label) : h(era.label) + ' reading'}
+        <select id="${era.id}-${key}" data-${era.id}-${key}>
           ${option('', text.shown[locale], state[key])}
           ${option(value, text.other[locale], state[key])}
         </select>
       </label>
     </div>
-    ${text.sources.map(id => storyCitation(sources[id].url, sources[id].title)).join('')}
+    ${text.sources.map(id => storyCitation(sources[id].url, localized(sources[id].title, locale))).join('')}
+    ${'survey' in text ? storyCitation(text.survey.url, text.survey.title[locale]) : ''}
     ${state[key] ? '' : `<div class="model-actions"><button class="notes" data-review-feature="${site}">${h(text.record[locale])}</button></div>`}
   </section>`
 }
@@ -211,11 +358,11 @@ const c1160ReadingText = {
   narthex: {
     heading: { en: 'The west narthex of San Marco', it: 'Il nartece occidentale di San Marco' },
     note: {
-      en: 'Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading leaves it out, as at c. 1100.',
-      it: 'Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura lo omette, come nel 1100 circa.',
+      en: 'Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading leaves it out.',
+      it: 'Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura lo omette.',
     },
     shown: { en: 'West narthex (Dandolo, Lorenzoni)', it: 'Nartece occidentale (Dandolo, Lorenzoni)' },
-    other: { en: 'Without the narthex, as at c. 1100', it: 'Senza nartece, come nel 1100 circa' },
+    other: { en: 'Without the narthex', it: 'Senza nartece' },
     record: 'ducal-basilica-west', sources: ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'],
   },
   batario: {
@@ -231,12 +378,12 @@ const c1160ReadingText = {
   torcello: {
     heading: { en: 'Torcello’s campanile and Santa Fosca', it: 'Il campanile di Torcello e Santa Fosca' },
     note: {
-      en: 'The campanile’s 11th-century date rests on the regional record after Lorenzetti, and Santa Fosca’s on Lorenzoni’s proposal that it belongs to the Orseolo works, so by default both stand at c. 1160 (date C). The other reading keeps the cathedral alone, as c. 1050 draws it.',
-      it: 'La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti, e quella di Santa Fosca sulla proposta di Lorenzoni che la pone nei lavori orseoliani, perciò per impostazione entrambi sorgono intorno al 1160 (data C). L’altra lettura tiene la sola cattedrale, come la disegna il 1050 circa.',
+      en: 'The regional record dates the tower to the 11th century. Lorenzoni places the Greek-cross church in the first half of that century (C). Forlati and Brunetti date it to the late 12th century. That reading keeps the campanile. The church named in January 1011/12 may have looked different. A third option shows only the cathedral. Trevisan dates the apse cornices to about 1095–1125. He disputes Tigler’s date for the church, the second quarter of the 12th century.',
+      it: 'La scheda regionale data il campanile all’XI secolo. Lorenzoni colloca la chiesa a croce greca nella prima metà dello stesso secolo (C). Forlati e Brunetti la datano alla fine del XII secolo. Questa lettura mantiene il campanile. La chiesa citata nel gennaio 1011/12 poteva avere un aspetto diverso. Una terza opzione mostra la sola cattedrale. Trevisan data le cornici absidali al 1095–1125 circa. Contesta la datazione della chiesa al secondo quarto del XII secolo proposta da Tigler.',
     },
     shown: { en: 'Cathedral, campanile and Santa Fosca (Lorenzoni)', it: 'Cattedrale, campanile e Santa Fosca (Lorenzoni)' },
     other: { en: 'The cathedral alone, as at c. 1050', it: 'La sola cattedrale, come nel 1050 circa' },
-    record: 'torcello-santa-fosca', sources: ['lorenzoni-1992', 'lorenzoni-2000-venezia'],
+    record: 'torcello-santa-fosca', sources: [...c1120ReadingText.fosca.sources, 'torcello-campanile-iccd'],
   },
 }
 
@@ -246,17 +393,21 @@ function c1160ReadingControls(key, state, locale) {
   const { value } = c1160Readings[key]
   const it = locale === 'it'
   const { sources } = earlySiteRecord(text.record, 'c1160')
-  const chosen = state[key] === value
+  const later = key === 'torcello' && !state.torcello && state.fosca === c1160Readings.fosca.value
+  const selection = later ? c1160Readings.fosca.value : state[key]
+  const tower = it ? 'Cattedrale e campanile (Forlati e Brunetti)' : 'Cathedral and campanile (Forlati and Brunetti)'
+  const shown = later ? tower : (selection === value ? text.other : text.shown)[locale]
   return `<section class="model-note" aria-labelledby="c1160-${key}-heading">
     <h3 id="c1160-${key}-heading">${h(text.heading[locale])}</h3>
     <p>${h(text.note[locale])}</p>
-    <p class="reading-shown">${h(it ? 'La scena mostra: ' : 'The scene shows: ')}${h((chosen ? text.other : text.shown)[locale])}${h(chosen
+    <p class="reading-shown">${h(it ? 'La scena mostra: ' : 'The scene shows: ')}${h(shown)}${h(selection
       ? (it ? '. Il testo della scheda qui sopra descrive la lettura predefinita.' : '. The card text above describes the default reading.') : '.')}</p>
     <div class="early-controls">
       <label>${it ? 'Lettura del 1160 circa' : 'c. 1160 reading'}
         <select id="c1160-${key}" data-c1160-${key}>
-          ${option('', text.shown[locale], chosen ? value : '')}
-          ${option(value, text.other[locale], chosen ? value : '')}
+          ${option('', text.shown[locale], selection)}
+          ${key === 'torcello' ? option(c1160Readings.fosca.value, tower, selection) : ''}
+          ${option(value, text.other[locale], selection)}
         </select>
       </label>
     </div>
@@ -482,10 +633,11 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     </div></section>
     ${readings(earlyControls(era, state, locale), locale)}`
   const rt = reviewWords(locale)
-  const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale)
-    : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale)
-      : era.id === 'c1120' && place?.id === 'basilica-di-san-marco' ? c1120ReadingControls('narthex', state, locale)
-        : era.id === 'c1120' && place?.id === 'early-torcello' ? c1120ReadingControls('fosca', state, locale)
+  const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? crossingControls(state, locale) + arcadeControls(state, locale)
+    : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale) + harbourControls(era, state, locale)
+      : era.id === 'c700' && place?.id === 'early-torcello' ? harbourControls(era, state, locale)
+      : (era.id === 'c1100' || era.id === 'c1120') && place?.id === 'basilica-di-san-marco' ? earlyReadingControls(era, 'narthex', state, locale)
+        : (era.id === 'c1100' || era.id === 'c1120') && place?.id === 'early-torcello' ? earlyReadingControls(era, 'fosca', state, locale)
           : era.id === 'c1160' && place?.id === 'basilica-di-san-marco' ? c1160ReadingControls('narthex', state, locale) + c1160ReadingControls('batario', state, locale)
             : era.id === 'c1160' && place?.id === 'early-torcello' ? c1160ReadingControls('torcello', state, locale)
               : era.id === 'c1050' && place?.id === 'early-torcello' ? c1050ReadingControls('cathedral', state, locale) : ''
@@ -497,11 +649,11 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${readings(`<section class="model-note">${earlyControls(era, state, locale)}
       <div class="model-actions">${terrainLink}</div></section>
       <section class="model-note"><h3>${h(t.areaSources)}</h3>${sourceList(area.citations, locale)}</section>`, locale)}`
-  const exact = observation.year === era.year && !observation.dateLabel
-  const evidenceDate = observation.dateLabel?.[locale] ?? observation.year
+  const forEdition = observation.year === era.year
+  const evidenceDate = observation.dateLabel?.[locale] ?? (forEdition ? era.label : observation.year)
   const northernLocator = era.id === 'c840' && ['early-altinum', 'early-ammiana'].includes(place.id)
-  const evidenceLabel = place.type === 'future-site' || northernLocator ? t.early.orientationPoint : exact ? t.evidence : t.nearest
-  const oldAnchor = !place.id.startsWith('early-') && !exact
+  const evidenceLabel = place.type === 'future-site' || northernLocator ? t.early.orientationPoint : forEdition ? t.early.editionEvidence : t.nearest
+  const oldAnchor = !place.id.startsWith('early-') && !forEdition
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
   const rivoaltoAnchor = ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
   const rivoalto421 = era.id === '421' && rivoaltoAnchor
@@ -509,7 +661,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   // Under c. 1050's other reading the raised cathedral is hidden, so the evidence button opens the plan's record.
   const c1050Works = era.id === 'c1050' && place.id === 'early-torcello' && state.cathedral === c1050Readings.cathedral.value
-  const id = c1050Works ? c1050ReadingText.cathedral.record : place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
+  const firstChurch = era.id === 'c840' && place.id === 'basilica-di-san-marco'
+  const id = c1050Works ? c1050ReadingText.cathedral.record
+    : firstChurch ? `ducal-first-${state.reading}` : place.recordId ?? earlyPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
   // The inscription readings date the first church, so they apply only to the editions they cover.
   const inscription = id === torcello.featureId && record && torcello.eras.includes(era.id) ? inscriptionControls(state, locale, record.sources) : ''
@@ -523,15 +677,13 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
     ${donatoCard}${donatoView}`
   const sources = `${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
-    ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}
-    ${era.id === 'c840' && place.id === 'early-ammiana' ?
-      storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}`
+    ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p><p>${h(campoRialtoRoad421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
-  const campoRialto540 = era.id === 'c540' && place.id === 'early-altinum' &&
-    earlySiteRecord('altinum-campo-rialto-late', era.id, state.reading)
-  const campoRialtoLink = campoRialto540
-    ? `<button class="notes" data-review-feature="altinum-campo-rialto-late">${h(campoRialto540.properties.label[locale])}</button>` : ''
+  const relatedLinks = (relatedPlaceRecords[place.id] ?? []).map(id => {
+    const item = earlySiteRecord(id, era.id, state.reading)
+    return item ? `<button class="notes" data-review-feature="${id}">${h(item.properties.label[locale])}</button>` : ''
+  }).join('')
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend ? `<h3>${h(t.early.legend)}</h3>` : ''}${brief([legend ? t.early.legendNote : (locale === 'it' && era.depictionIt) || era.depiction], locale)}`
   const notes = `${legend && !showScene ? legend : ''}${campoRialtoNote}
@@ -540,7 +692,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   return `<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : ''}
     ${!showScene || apostoli1200 ? `<p class="evidence"><span>${h(evidenceDate)}</span>${h(evidenceLabel)}</p>${note}` : ''}
-    ${campoRialtoLink}
+    ${relatedLinks}
     ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
     </div></section>
     <div class="model-actions story-actions">
@@ -622,8 +774,8 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '', inscr
     if (['wall', 'colour', 'foundation', 'foundationColour', 'floor', 'upperWall'].includes(field)) return true
     // Recorded roof fields also describe placeholder caps and representative samples.
     if (field === 'roof') return true
-    if (field === 'trim') return donato1200 || donatoBlocks1200 ||
-      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble' || id === palmieriHouse || id === donatoId))
+    if (field === 'trim') return (id === donatoId && donatoEras.includes(eraId)) || donatoBlocks1200 ||
+      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble' || id === palmieriHouse))
     if (field === 'facade') return donatoBlocks1200
     return false
   })
@@ -781,7 +933,7 @@ const settlementWords = {
       `${n(g.roofed_share_pct)}% of it roofed; the rest is open market ground.` :
       !g.households_target ? `${g.buildings} of ${g.buildings_target} work ${g.buildings_target === 1 ? 'hut' : 'huts'} drawn beside ` +
       `the dated reclamation patch, on ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha).` :
-      `${g.households} of ${g.households_target} households drawn (working value ${g.households_target}, range ` +
+      `${g.households} of ${g.households_target} ${g.households_target === 1 ? 'household' : 'households'} drawn (working value ${g.households_target}, range ` +
       `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings} of ${g.buildings_target} buildings` +
       (g.huts ? `, ${g.huts} of them work huts` : '') + `, with ${g.landings} ${g.landings === 1 ? 'landing' : 'landings'}. ` +
       `They hold ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha), ${n(g.density_per_ha)} households per ha, ` +
@@ -807,7 +959,8 @@ const settlementWords = {
       'boat-drawn-up': `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard, drawn up on the marsh beside ` +
         'the landing of a conjectural house.',
       'boat-under-way': `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard.`,
-      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard and a mast of ${n(f.mast)} m with its yard across; no sail is set.`,
+      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard and a mast of ${n(f.mast)} m with a sloping lateen yard running fore and aft. No sail is set. ` +
+        'The two quarter rudders are inferred by comparison with Byzantine ships (C); their size and position are conjectural (D).',
       fence: `Reeds set upright and close in a straight run of ${n(f.length)} m, ${n(f.height)} m above the water.`,
       garden: `${n(f.width)} × ${n(f.length)} m behind its house, inside a wattle fence ${n(f.height)} m high.`,
       vineyard: `${n(f.width)} × ${n(f.length)} m, inside a wall ${n(f.height)} m high.`,
@@ -856,13 +1009,13 @@ const settlementWords = {
     count: (g, n) => g.on_bank ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, affiancate in una sola fila sulla riva del canale, rivolte verso l’acqua.` :
       g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
       `coperto per il ${n(g.roofed_share_pct)}%; il resto è terreno aperto da mercato.` :
-      !g.households_target ? `Disegnate ${g.buildings} capanne da lavoro su ${g.buildings_target} accanto all’area di ` +
+      !g.households_target ? `${g.buildings === 1 ? 'Disegnata una capanna' : `Disegnate ${g.buildings} capanne`} da lavoro su ${g.buildings_target} accanto all’area di ` +
       `bonifica datata, su ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha).` :
-      `Disegnati ${g.households} nuclei familiari su ${g.households_target} (valore di lavoro ${g.households_target}, intervallo ` +
-      `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings} edifici su ${g.buildings_target}` +
+      `${g.households === 1 ? 'Disegnato un nucleo familiare' : `Disegnati ${g.households} nuclei familiari`} su ${g.households_target} (valore di lavoro ${g.households_target}, intervallo ` +
+      `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings === 1 ? 'un edificio' : `${g.buildings} edifici`} su ${g.buildings_target}` +
       (g.huts ? `, di cui ${g.huts} capanne da lavoro` : '') + `, con ${g.landings} ${g.landings === 1 ? 'approdo' : 'approdi'}. ` +
-      `Occupano ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha), con ${n(g.density_per_ha)} nuclei per ha ` +
-      `e il ${n(g.roofed_share_pct)}% della superficie coperto.`,
+      `L’abitato occupa ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha), con ${n(g.density_per_ha)} nuclei per ha ` +
+      `(superficie coperta ${n(g.roofed_share_pct)}%).`,
     shortfall: 'Il terreno solido del modello vicino al nucleo non ne accoglie di più, perciò ne sono disegnati meno. Nessuno sorge in acqua o in barena.',
     narrow: (g, n) => `Le case occupano meno dell’intervallo di ${n(g.extent_range_ha[0])}–${n(g.extent_range_ha[1])} ha, perché il modello del terreno ` +
       'non ha altro terreno solido vicino al nucleo; sorgono quindi più fitte.',
@@ -885,7 +1038,8 @@ const settlementWords = {
       'boat-drawn-up': `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero, tirata in secco sulla barena ` +
         'accanto all’approdo di una casa congetturale.',
       'boat-under-way': `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero.`,
-      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero e un albero di ${n(f.mast)} m con il pennone di traverso; nessuna vela è spiegata.`,
+      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero e un albero di ${n(f.mast)} m con l’antenna inclinata nel senso della lunghezza. Nessuna vela è spiegata. ` +
+        'I due timoni laterali sono dedotti dal confronto con navi bizantine (C); le loro dimensioni e la posizione sono congetturali (D).',
       fence: `Canne infisse diritte e fitte in un tratto rettilineo di ${n(f.length)} m, alte ${n(f.height)} m sopra l’acqua.`,
       garden: `${n(f.width)} × ${n(f.length)} m dietro la sua casa, entro un graticcio di vimini alto ${n(f.height)} m.`,
       vineyard: `${n(f.width)} × ${n(f.length)} m, entro un muro alto ${n(f.height)} m.`,
@@ -953,7 +1107,7 @@ function settlementCard(f, blocks, era, locale) {
   const fixed = f.fixed ? profile.fixed[f.fixed] : undefined
   const grades = item?.grades ?? fixed?.grades ?? (landing ? profile.landingGrades : profile.grades)
   const reasoning = item?.reasoning ?? (fixed ? { ...profile.reasoning, ...fixed.reasoning } : landing ? profile.landingReasoning : profile.reasoning)
-  const n = value => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)
+  const n = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format
   const material = key => blockMaterials[key][locale]
   // A boat at a landing that faces marsh lies drawn up on the marsh rather than moored.
   const itemKind = f.drawn_up ? 'boat-drawn-up' : f.item
@@ -1059,12 +1213,14 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     : earlyLandscapeSources[key]).filter(Boolean) || []
   const classLabel = feature?.zone === 'adriatic'
     ? (locale === 'en' ? 'Open sea' : 'Mare aperto')
+    : feature?.zone === 'lagoon' && feature.classification === 'channel'
+    ? (locale === 'en' ? 'Open lagoon water' : 'Acque aperte della laguna')
     : t.landscapeKinds[feature?.classification]
   const terrainClass = feature && [classLabel, feature.uncertain && t.landscapeKinds.uncertain]
     .filter(Boolean).join(' · ')
   const number = new Intl.NumberFormat(locale, { minimumFractionDigits: 2 })
   return `<div class="review-panel"><h2${rialtoSite ? ' tabindex="-1"' : ''}>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
-    <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
+    <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])} · ${number.format(earlySeaLevels[terrainId][water])} m ZMPS</p>
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
     ${feature ? `<p>${h(terrainClass)}</p>` : ''}
@@ -1081,7 +1237,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
       ${rivoalto421Notes(locale)}` : ''}
     ${feature ? `${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
     ${terrainReference && !feature ? `<h3>${h(t.terrainSources)}</h3>
-      ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
+      ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557', 'zendrini-ports']
         .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
     ${waterEvidence(terrainId, locale)}</div>`
 }
@@ -1090,7 +1246,7 @@ export function earlyReview(era, state, locale, featureId = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
   const features = earlySiteFeatures(era.id, state.reading, alternativeReading(era.id, state)).features
-  const rows = earlyCoverageRows.filter(row => row.eraId === era.id)
+  const rows = earlyReviewRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(rt.title)}</h2><p>${h(era.label)} · ${h(era.title)}</p>
     ${layerChips([['', t.landscape], ...evidenceAttributes.map(attr => /** @type {[string, string]} */ ([attr, attributeName(attr, locale)]))],
       state.inspection ?? '', locale)}

@@ -106,7 +106,7 @@ test('the campanile pick shows its timber roof evidence and omits ordinary house
 })
 
 test('measured brick and an inferred colour have their own grades and sources', () => {
-  const appearance = appearanceFor('c540', 'torcello-port-warehouse-footing')
+  const appearance = appearanceFor('c700', 'torcello-port-warehouse-footing')
   const markup = appearanceSection(appearance, 'it', ['wall', 'colour'])
   assert.match(row(markup, 'Materiale dei muri'), /Laterizi romani di reimpiego · A · Misurato/)
   assert.match(row(markup, 'Colore dei muri'), /C · Inferito/)

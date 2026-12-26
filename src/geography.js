@@ -3,7 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
-import { alternativeReading, insideFootprint, settlementEditions } from './state.js'
+import { alternativeReading, foscaEditions, insideFootprint, settlementEditions } from './state.js'
 import { modernStyle } from './modern.js'
 import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
@@ -124,14 +124,16 @@ export function mountMap(
   let water = state.water
   let reading = state.reading
   let arcades = state.arcades
+  let crossing = state.crossing
   let houses = state.houses
+  let harbour = state.harbour
   let narthex = state.narthex
   let fosca = state.fosca
   let torcello = state.torcello
   let batario = state.batario
   let cathedral = state.cathedral
-  // The one alternative reading the site packets take for the edition shown (state.js).
-  const alternative = () => alternativeReading(current.id, { arcades, houses, narthex, fosca, torcello, batario, cathedral })
+  // The alternative readings the site packets take for the edition shown (state.js).
+  const alternative = () => alternativeReading(current.id, { arcades, crossing, houses, harbour, narthex, fosca, torcello, batario, cathedral })
   let settlement = state.settlement
   let terrainReference = state.terrainReference
   let selected = state.place
@@ -771,8 +773,10 @@ export function mountMap(
       const inspectionChanged = inspection !== next.inspection || building !== next.building
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
-        (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses) ||
-        (nextEra.id === 'c1120' && (narthex !== next.narthex || fosca !== next.fosca)) ||
+        (nextEra.id === 'c1200' && (arcades !== next.arcades || crossing !== next.crossing)) || (nextEra.id === 'c540' && houses !== next.houses) ||
+        (['c540', 'c700'].includes(nextEra.id) && harbour !== next.harbour) ||
+        (foscaEditions.includes(nextEra.id) && fosca !== next.fosca) ||
+        (['c1100', 'c1120'].includes(nextEra.id) && narthex !== next.narthex) ||
         (nextEra.id === 'c1160' && (narthex !== next.narthex || torcello !== next.torcello || batario !== next.batario)) ||
         (nextEra.id === 'c1050' && cathedral !== next.cathedral) ||
         (settlementEditions.includes(nextEra.id) && settlement !== next.settlement)
@@ -782,7 +786,9 @@ export function mountMap(
       water = next.water
       reading = next.reading
       arcades = next.arcades
+      crossing = next.crossing
       houses = next.houses
+      harbour = next.harbour
       narthex = next.narthex
       fosca = next.fosca
       torcello = next.torcello

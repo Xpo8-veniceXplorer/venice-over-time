@@ -16,6 +16,21 @@ const lead = card => card.slice(0, card.indexOf('<details class="read-more">'))
 
 for (const locale of ['en', 'it']) {
   const eras = editions(locale)
+  test(`the island cards open the record for the right pieve only after 1064 (${locale})`, () => {
+    for (const [id, feature] of [['early-burano', 'medieval-burano-pievi'], ['early-mazzorbo', 'medieval-mazzorbo-pieve']]) {
+      for (const era of eras.filter(era => era.year >= 1000 && era.year <= 1346)) {
+        const place = placesForEra(era, locale).find(place => place.id === id)
+        const [card, readings] = split(earlyStory(era, place, place.observations[0], state, locale, '#'))
+        const links = [...card.matchAll(/data-review-feature="([^"]+)"/g)].map(match => match[1])
+        assert.deepEqual(links, era.year >= 1064 ? [feature] : [], era.id + id)
+        if (era.id === 'c1100') {
+          assert.match(card, /nuovoarchiviovenetons27/)
+          assert.match(readings, /wu\.89097237788/)
+        }
+      }
+    }
+  })
+
   const c700 = eras.find(era => era.id === 'c700')
   const olivolo = placesForEra(c700, locale).find(place => place.id === 'early-olivolo')
   const observation = nearestObservation(olivolo, c700.year)

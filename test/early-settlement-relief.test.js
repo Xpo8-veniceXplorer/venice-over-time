@@ -5,7 +5,9 @@ import maplibregl from 'maplibre-gl'
 import { editions, outputPath } from '../scripts/early-settlement.mjs'
 import { prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup } from '../src/early-block-roofs.js'
-import { reliefHeight } from '../src/early-relief.js'
+import { centroid, hullTriangles } from '../src/early-boats.js'
+import { bankSlope, reliefHeight } from '../src/early-relief.js'
+import { hullOutline } from '../src/early-settlement-water.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const outputs = Object.fromEntries(editions.map(edition => [edition, JSON.parse(read(outputPath(edition)))]))
@@ -52,9 +54,23 @@ function lowestOver(triangles, [px, py]) {
   return lowest
 }
 
-test('on the relief at every water level, no ground rises through a conjectural house, landing, boat or fence, and none floats', () => {
-  for (const edition of editions) {
+/** The steepest a moored hull may heel, as its rise per metre of beam. A boat on open water, and a ship at every level,
+ * floats: its gunwales stand within 5 cm of level, the contact tolerance used throughout this file. A boat drawn up on the
+ * marsh, or aground at low water, may lean with its bed, but by less than half a bank's slope, so none lies on a bank's side. */
+const heelLimit = ({ kind, drawn_up: drawnUp, beam }, water) =>
+  kind === 'ship' || (!drawnUp && water !== 'low') ? 0.05 / beam : bankSlope / 2
+const degreesOf = slope => Math.atan(slope) * 180 / Math.PI
+
+// One test for each edition, so `--test-name-pattern` can run them apart.
+for (const edition of editions) {
+  test(`c. ${edition.slice(1)}: on the relief at every water level, no ground rises through a conjectural house, landing, boat or fence, none floats, and no moored hull heels on a bank`, t => {
     const blocks = prepareEarlyBlocks(outputs[edition])
+    // Read from the output itself, so a mooring lost on the way to the mesh is missed. Boats under way are not moored.
+    const moored = outputs[edition].features.map(({ properties }) => properties).filter(({ item }) => item === 'boat' || item === 'ship')
+    const counted = outputs[edition].features.filter(({ properties }) => properties.kind === 'block-group')
+      .reduce((sum, { properties: { boats, ships } }) => sum + boats + ships, 0)
+    assert.ok(moored.length > 0 && moored.length === counted, `${edition}: ${moored.length} moorings, ${counted} counted by nucleus`)
+    const heeled = []
     for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
       // The relief under a point, read once for each millimetre.
       const heights = new Map()
@@ -67,6 +83,8 @@ test('on the relief at every water level, no ground rises through a conjectural 
       /** @type {Map<string, ReturnType<typeof standing>[]>} */
       const upright = new Map()
       const drawn = new Set()
+      /** @type {Map<string, Float32Array>} The hull of each boat and ship, the first 72 points of its mesh. */
+      const hullOf = new Map()
       for (const mesh of group.children) {
         const records = mesh.geometry.userData.faceRecords
         const positions = mesh.geometry.getAttribute('position').array
@@ -78,6 +96,7 @@ test('on the relief at every water level, no ground rises through a conjectural 
         for (let i = 0; i < positions.length; i += 9) {
           const id = records?.ids[records.faces[i / 9]]
           if (id) drawn.add(id)
+          if (craft && !hullOf.has(id)) hullOf.set(id, positions.subarray(i, i + 216))
           if (wall || fence) {
             if (!upright.has(id)) upright.set(id, [])
             upright.get(id).push(standing([...positions.subarray(i, i + 9)]))
@@ -125,26 +144,155 @@ test('on the relief at every water level, no ground rises through a conjectural 
           assert.equal(ground(...centre), 0, `${edition} ${water} ${id} under way on dry ground`)
         }
       }
+      const states = new Map()
+      for (const mooring of moored) {
+        const { id, kind, drawn_up: drawnUp, marsh_at_high: marshAtHigh } = mooring
+        if (water === 'high' && marshAtHigh) continue
+        const hull = hullOf.get(id)
+        assert.ok(hull, `${edition} ${water} ${id}: no hull to measure`)
+        // The shoulders, corners 1 and 5 of the outline, face each other across the keel; corner i is point 12i + 5 of the hull.
+        const [port, starboard] = [1, 5].map(corner => [...hull.subarray((corner * 12 + 5) * 3, (corner * 12 + 6) * 3)])
+        const heel = Math.abs(port[2] - starboard[2]) / Math.hypot(port[0] - starboard[0], port[1] - starboard[1])
+        assert.ok(Number.isFinite(heel), `${edition} ${water} ${id}: its heel cannot be measured`)
+        const state = kind === 'ship' ? 'ships' : drawnUp ? 'drawn up' : 'on water'
+        if (!states.has(state)) states.set(state, [])
+        states.get(state).push({ id, heel })
+        if (heel > heelLimit(mooring, water)) heeled.push({ name: `${water} ${id} (${state})`, heel })
+      }
+      for (const [state, hulls] of states) {
+        const worst = hulls.reduce((most, hull) => hull.heel > most.heel ? hull : most)
+        t.diagnostic(`${edition} ${water}, ${hulls.length} ${state}: greatest heel ${degreesOf(worst.heel).toFixed(1)}° (${worst.id})`)
+      }
+    }
+    heeled.sort((a, b) => b.heel - a.heel)
+    assert.equal(heeled.length, 0, `${edition}: ${heeled.length} moored hulls heel too far, the worst ` +
+      heeled.slice(0, 10).map(({ name, heel }) => `${name} ${degreesOf(heel).toFixed(1)}°`).join(', '))
+  })
+}
+
+/** The boats and ships of a collection as drawn on some ground, beside the same hulls on level water. */
+function drawHulls(collection, water, ground, only = () => true) {
+  const blocks = prepareEarlyBlocks({ ...collection, features: collection.features
+    .filter(({ properties }) => ['boat', 'ship'].includes(properties.kind) && only(properties)) })
+  const group = earlyBlockRoofGroup(blocks, origin, scale, '', { water, ground })
+  const { geometry } = group.children.find(({ material }) => material.name.startsWith('early-block-craft-'))
+  const { ids, faces } = geometry.userData.faceRecords
+  const starts = new Map()
+  faces.forEach((face, i) => { if (!starts.has(ids[face])) starts.set(ids[face], i * 9) })
+  const points = values => Array.from({ length: values.length / 3 }, (_, i) => [...values.slice(i * 3, i * 3 + 3)])
+  const drawn = blocks.parts.filter(({ properties }) => starts.has(properties.id)).map(({ geometry: { coordinates }, properties }) => {
+    const outline = coordinates[0].slice(0, -1).map(local)
+    const level = hullTriangles(outline, Number(properties.height)).hull
+    const start = starts.get(properties.id)
+    return { id: properties.id, outline, level: points(level), placed: points(geometry.getAttribute('position').array.slice(start, start + level.length)) }
+  })
+  return { drawn, ink: group.children.find(({ name }) => name === 'early-block-conjectural-ink') }
+}
+const hulls = (edition, water, only) => drawHulls(outputs[edition], water, point => reliefHeight(edition, water, point), only)
+const apart = (a, b) => Math.hypot(...a.map((value, axis) => value - b[axis]))
+
+const mix = (a, b, t) => a.map((value, axis) => value + (b[axis] - value) * t)
+
+/** A placed hull keeps its built shape, no ground rises through it, and it touches the ground or water on every side of its middle. */
+function assertRests({ outline, level, placed }, ground, name) {
+  // Four corners of the hull that lie in no one plane fix every other: the bow, two shoulders and the bow's waterline.
+  const fixed = [0, 1, 2, 5]
+  for (const [i, point] of placed.entries()) {
+    for (const k of fixed) assert.ok(Math.abs(apart(point, placed[k]) - apart(level[i], level[k])) < 0.005, `${name} bends`)
+  }
+  // The underside, from its middle out to the waterline and up the flare. Each side of the outline has six points in the hull.
+  const sides = outline.map((_, i) => placed.slice(i * 12, i * 12 + 6))
+  const middle = [0, 1, 2].map(axis => sides.reduce((sum, [point]) => sum + point[axis], 0) / sides.length)
+  const touching = []
+  for (const [a, b, c, , , d] of sides) {
+    for (let t = 0; t < 1; t += 0.05) {
+      const [foot, rim] = [mix(a, b, t), mix(d, c, t)]
+      const under = [...Array.from({ length: 13 }, (_, k) => mix(middle, foot, k / 12)), mix(foot, rim, 0.5), rim]
+      for (const [x, y, z] of under) {
+        const clear = z - ground(x, y)
+        assert.ok(clear >= -0.05, `${name}: ground ${(-clear).toFixed(2)} m through the hull`)
+        if (clear <= 0.05) touching.push([x - middle[0], y - middle[1]])
+      }
+    }
+  }
+  for (let k = 0; k < 16; k++) {
+    const [dx, dy] = [Math.cos(k * Math.PI / 8), Math.sin(k * Math.PI / 8)]
+    assert.ok(touching.some(([x, y]) => x * dx + y * dy >= -0.05), `${name} rests on one side only`)
+  }
+}
+
+test('every boat and ship of c. 840 keeps its built shape on the relief and rests on ground or water on every side of its middle', () => {
+  for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
+    const { drawn } = hulls('c840', water)
+    assert.ok(drawn.some(({ id }) => id === 'c840-ducal-centre-houses-boat-041'))
+    for (const hull of drawn) assertRests(hull, (x, y) => reliefHeight('c840', water, lngLat(x, y)), `${water} ${hull.id}`)
+  }
+})
+
+// A boat 6.4 m by 1.6 m on ground given in its own frame: metres toward its bow, and metres to port. `pitch` and `roll`
+// are the angles in degrees by which its bow and its port side rise.
+const headings = [0, 37, 90, 211]
+function boatOn(ground, heading) {
+  const [cos, sin] = [Math.cos(heading * Math.PI / 180), Math.sin(heading * Math.PI / 180)]
+  const outline = hullOutline({ centre: [0, 0], u: [cos, sin], halfLength: 3.2, halfWidth: 0.8 })
+  const [mx, my] = centroid(outline)
+  const at = (x, y) => ground((x - mx) * cos + (y - my) * sin, (y - my) * cos - (x - mx) * sin)
+  const boat = outputs.c840.features.find(({ properties }) => properties.kind === 'boat')
+  const feature = { ...boat, geometry: { type: 'Polygon', coordinates: [[...outline, outline[0]].map(point => lngLat(...point))] } }
+  const { drawn: [hull] } = drawHulls({ ...outputs.c840, features: [feature] }, 'working', point => at(...local(point)))
+  // Each side of the outline has twelve points in the mesh; the sixth is its first corner on the gunwale.
+  const rim = hull.outline.map((_, i) => hull.placed[i * 12 + 5])
+  const rise = (from, to) => Math.asin((to[2] - from[2]) / apart(from, to)) * 180 / Math.PI
+  return { hull, at, pitch: rise(rim[3], rim[0]), roll: rise(rim[5], rim[1]) }
+}
+
+for (const [name, ground] of Object.entries({
+  'with its bow on a quay 1.5 m high': along => along > 2.4 ? 1.5 : 0,
+  'with only the tip of its bow on a quay 1.5 m high': along => along > 3 ? 1.5 : 0,
+  'with its bow on a post a little off its keel': (along, across) => Math.hypot(along - 2.5, across - 0.01) < 0.3 ? 1 : 0,
+  'with its bow up an even bank': along => Math.max(0, 0.3 * along),
+  'along a ridge that falls away evenly on both sides': (_, across) => 1 - 0.8 * Math.abs(across),
+  'along a sloping ridge': (along, across) => 1 + 0.2 * along - 0.8 * Math.abs(across),
+})) {
+  test(`a boat ${name} does not roll`, () => {
+    for (const heading of headings) {
+      const { hull, at, pitch, roll } = boatOn(ground, heading)
+      assert.ok(Math.abs(roll) < 0.5, `heading ${heading}: rolls ${roll.toFixed(1)}°`)
+      if (!name.startsWith('along a ridge')) assert.ok(pitch > 5, `heading ${heading}: pitches ${pitch.toFixed(1)}°`)
+      assertRests(hull, at, `heading ${heading}`)
+    }
+  })
+}
+
+test('a boat on ground that slopes across it heels with the slope, to either side', () => {
+  const degrees = slope => Math.atan(slope) * 180 / Math.PI
+  for (const heading of headings) {
+    for (const side of [1, -1]) {
+      const even = boatOn((_, across) => 1 + side * 0.25 * across, heading)
+      assert.ok(Math.abs(even.roll - side * degrees(0.25)) < 0.3, `heading ${heading}: rolls ${even.roll.toFixed(1)}° on an even slope`)
+      assert.ok(Math.abs(even.pitch) < 0.3, `heading ${heading}: pitches ${even.pitch.toFixed(1)}° on an even slope`)
+      assertRests(even.hull, even.at, `even slope, heading ${heading}`)
+      // Up a bank and across it at once: the bow and one side rise together.
+      const both = boatOn((along, across) => 1 + 0.15 * along + side * 0.25 * across, heading)
+      assert.ok(Math.abs(both.pitch - degrees(0.15)) < 0.5, `heading ${heading}: pitches ${both.pitch.toFixed(1)}° on a slanting slope`)
+      assert.ok(Math.abs(both.roll - side * degrees(0.25)) < 0.5, `heading ${heading}: rolls ${both.roll.toFixed(1)}° on a slanting slope`)
+      assertRests(both.hull, both.at, `slanting slope, heading ${heading}`)
+      // One side on a bank, the other on the water.
+      const bank = boatOn((_, across) => Math.max(0, 0.6 * side * across), heading)
+      assert.ok(side * bank.roll > 5 && side * bank.roll < degrees(0.6), `heading ${heading}: rolls ${bank.roll.toFixed(1)}° on a bank`)
+      assertRests(bank.hull, bank.at, `bank, heading ${heading}`)
     }
   }
 })
 
-test('a boat drawn up on a bank keeps the ink of its rim on the rim of its draped hull', () => {
-  const collection = outputs.c700
-  const boat = collection.features.find(({ properties }) => properties.id === 'c700-torcello-boat-026')
-  assert.ok(boat?.properties.drawn_up)
-  const blocks = prepareEarlyBlocks({ ...collection, features: [boat] })
-  const ground = (x, y) => reliefHeight('c700', 'low', lngLat(x, y))
-  const group = earlyBlockRoofGroup(blocks, origin, scale, '', { water: 'low', ground: point => reliefHeight('c700', 'low', point) })
-  const ink = group.children.find(({ name }) => name === 'early-block-conjectural-ink')
-  const positions = ink.geometry.getAttribute('position').array
-  const freeboard = Number(boat.properties.height)
-  // Along each segment of the line, not only at its ends.
-  for (let i = 0; i < positions.length; i += 6) {
-    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
-      const [x, y, z] = [0, 1, 2].map(axis => positions[i + axis] + (positions[i + 3 + axis] - positions[i + axis]) * t)
-      const above = z - ground(x, y)
-      assert.ok(Math.abs(above - freeboard) <= 0.05, `the rim line stands ${above.toFixed(2)} m above the ground, the rim ${freeboard} m`)
-    }
+test('a boat drawn up on a bank keeps the ink of its rim on the rim of its hull', () => {
+  const { drawn: [{ level, placed }], ink } = hulls('c700', 'low', ({ id, drawn_up: drawnUp }) => id === 'c700-torcello-boat-026' && drawnUp)
+  const top = Math.max(...level.map(point => point[2]))
+  const rim = placed.filter((_, i) => level[i][2] === top)
+  const positions = ink.geometry.getAttribute('position')
+  assert.equal(positions.count, 12)
+  for (let i = 0; i < positions.count; i++) {
+    const end = [positions.getX(i), positions.getY(i), positions.getZ(i)]
+    assert.ok(rim.some(point => apart(point, end) < 1e-3), 'an end of the rim line stands on the rim')
   }
 })

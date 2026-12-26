@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0501031_litologiareg_&resourceId=c0501031_litologiareg_.4222&srsName=EPSG:4326&outputFormat=application/json",
+    "title": "Litologia regionale, feature 4222 at Santa Cristina (rv:c0501031_litologiareg_)",
+    "creator": "Regione del Veneto, Direzione Geologia",
+    "date": "2012",
+    "holder": "Regione del Veneto",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "The metadata record gives the Italian Open Data Licence 2.0. Credit the Regione del Veneto.",
+      "it": "La scheda dei metadati indica la Italian Open Data License 2.0. Citare la Regione del Veneto."
+    },
+    "note": {
+      "en": "Class 4 e, silts and clays, tidal deposits: one polygon of about 34.4 ha that holds 98% of the present island of Santa Cristina. The record is stamped 9 February 2012. Read on 26 December 2026 to position the Ammiana ground. It stops about 110 m short of the Motta dei Cunicci and dates no shore.",
+      "it": "Classe 4 e, limi e argille, depositi tidali: un poligono di circa 34,4 ha che comprende il 98% dell’attuale isola di Santa Cristina. Il record porta la data del 9 febbraio 2012. Letto il 26 dicembre 2026 per posizionare il suolo di Ammiana. Si ferma a circa 110 m dalla Motta dei Cunicci e non data alcuna riva."
+    }
+  },
+  {
+    "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0501031_litologiareg_&resourceId=c0501031_litologiareg_.4224&srsName=EPSG:4326&outputFormat=application/json",
+    "title": "Litologia regionale, feature 4224 at La Salina (rv:c0501031_litologiareg_)",
+    "creator": "Regione del Veneto, Direzione Geologia",
+    "date": "2012",
+    "holder": "Regione del Veneto",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "The metadata record gives the Italian Open Data Licence 2.0. Credit the Regione del Veneto.",
+      "it": "La scheda dei metadati indica la Italian Open Data License 2.0. Citare la Regione del Veneto."
+    },
+    "note": {
+      "en": "Class 4 e, silts and clays, tidal deposits: a separate polygon of about 23.3 ha around the published point for La Salina. Read on 26 December 2026 to keep La Salina apart from the Santa Cristina ground. It does not date the island or place the monastery.",
+      "it": "Classe 4 e, limi e argille, depositi tidali: un poligono distinto di circa 23,3 ha attorno al punto pubblicato per La Salina. Letto il 26 dicembre 2026 per tenere La Salina separata dal suolo di Santa Cristina. Non data l’isola e non localizza il monastero."
+    }
+  },
+  {
+    "url": "https://web.archive.org/web/20240804073157/https://iris.unive.it/retrieve/e4239ddd-30a8-7180-e053-3705fe0a3322/2010_SLA_DCSGCMLS_Armeni.pdf",
+    "title": "Non in terra né in acqua. La laguna nord attraverso l’archeologia di un’isola: San Lorenzo di Ammiana (archived copy)",
+    "creator": "Sauro Gelichi and others",
+    "date": "2010",
+    "holder": "IRIS Università Ca’ Foscari Venezia; Internet Archive copy",
+    "type": "book",
+    "rights": "holder",
+    "note": {
+      "en": "Exhibition booklet, read at PDF pp. 2, 6 and 12. It spreads the settlement of Ammiana mainly over Santa Cristina, La Salina, the Motta di San Lorenzo and the Motta dei Cunicci. It puts San Felice on La Salina, probably three later convents on Santa Cristina and Sant’Andrea on the Cunicci. It gives no plan of a medieval shore.",
+      "it": "Opuscolo di mostra, letto alle pp. 2, 6 e 12 del PDF. Distribuisce l’abitato di Ammiana soprattutto fra Santa Cristina, La Salina, la Motta di San Lorenzo e la Motta dei Cunicci. Pone San Felice alla Salina, probabilmente tre conventi più tardi a Santa Cristina e Sant’Andrea ai Cunicci. Non dà la pianta di una riva medievale."
+    }
+  },
+  {
+    "url": "https://it.wikipedia.org/wiki/Motta_dei_Cunicci",
+    "title": "Motta dei Cunicci",
+    "holder": "Wikipedia",
+    "type": "encyclopedia",
+    "rights": "cleared",
+    "reuse": {
+      "en": "CC BY-SA 4.0, with attribution.",
+      "it": "CC BY-SA 4.0, con attribuzione."
+    },
+    "note": {
+      "en": "Gives the point 45.51306 N, 12.45528 E, on the present islet, and places the church of San Pietro di Casacalba there without a source. The Ca’ Foscari booklet of 2010 puts Sant’Andrea there instead.",
+      "it": "Dà il punto 45,51306 N, 12,45528 E, sull’isolotto attuale, e vi colloca senza fonte la chiesa di San Pietro di Casacalba. L’opuscolo di Ca’ Foscari del 2010 vi pone invece Sant’Andrea."
+    }
+  },
+  {
+    "url": "https://it.wikipedia.org/wiki/La_Salina",
+    "title": "La Salina",
+    "holder": "Wikipedia",
+    "type": "encyclopedia",
+    "rights": "cleared",
+    "reuse": {
+      "en": "CC BY-SA 4.0, with attribution.",
+      "it": "CC BY-SA 4.0, con attribuzione."
+    },
+    "note": {
+      "en": "Gives the point 45.50306 N, 12.47306 E. It reports a salt works chosen in 1844 and completed in 1857 on the Motta di San Felice, and foundations found during the works. It cites no source for the find. The island’s name is not evidence of a medieval salt pan.",
+      "it": "Dà il punto 45,50306 N, 12,47306 E. Riferisce di una salina decisa nel 1844 e completata nel 1857 sulla Motta di San Felice, e di fondazioni riemerse durante i lavori. Per il ritrovamento non cita fonti. Il nome dell’isola non prova una salina medievale."
+    }
+  }
+]

@@ -343,14 +343,44 @@ export function bankSamples(land, water, spacing) {
  */
 
 /**
+ * The nearest anchor within reach on this bank. Smaller channels can separate parts of one hamlet, but a
+ * neighbourhood's plots do not extend across the Grand Canal. Test each anchor, including in a multi-centre group.
+ * @template {{anchors: number[][]}} T
+ * @param {T[]} nuclei
+ * @param {number[][]} axis Grand Canal centre line in local metres.
+ * @param {number} reach
+ * @returns {(point: number[]) => {nucleus: T | undefined, distance: number}}
+ */
+export function settlementOwner(nuclei, axis, reach) {
+  const segments = axis.slice(1).map((end, index) => [axis[index], end])
+  const anchors = nuclei.flatMap(nucleus => nucleus.anchors.map(point => {
+    const [x, y] = point
+    const box = [x - reach, y - reach, x + reach, y + reach]
+    return { nucleus, point, nearby: segments.filter(edge => boxesMeet(box, bounds(edge))) }
+  }))
+  return point => {
+    let best, nearest = Infinity
+    for (const anchor of anchors) {
+      const dx = point[0] - anchor.point[0], dy = point[1] - anchor.point[1]
+      if (Math.abs(dx) > reach || Math.abs(dy) > reach) continue
+      const d = Math.hypot(dx, dy)
+      if (d > reach || d >= nearest || anchor.nearby.some(([a, b]) => segmentsMeet(point, anchor.point, a, b))) continue
+      best = anchor.nucleus
+      nearest = d
+    }
+    return { nucleus: best, distance: nearest }
+  }
+}
+
+/** @typedef {{sample: number, row: number, setback: number, tier: number, point: number[], inward: number[], distance: number}} Slot */
+
+/**
  * Place the conjectural houses of one edition. Ground and slots for which `held` is true, the ground of nuclei placed
  * before (heldGround), are left out.
  * @param {{edition: string, land: Polygon[], highLand: Polygon[], water: Polygon[], exclusions: {id: string, polygon: Polygon}[],
- *   nuclei: NucleusTarget[], rules: PlacementRules, held?: (point: number[]) => boolean}} input
+ *   nuclei: NucleusTarget[], rules: PlacementRules, canalAxis?: number[][], held?: (point: number[]) => boolean}} input
  */
-/** @typedef {{sample: number, row: number, setback: number, tier: number, point: number[], inward: number[], distance: number}} Slot */
-
-export function placeSettlement({ edition, land: landPolygons, highLand: highPolygons, water: waterPolygons, exclusions, nuclei, rules, held }) {
+export function placeSettlement({ edition, land: landPolygons, highLand: highPolygons, water: waterPolygons, exclusions, nuclei, rules, canalAxis = [], held }) {
   const land = region(landPolygons)
   const highLand = region(highPolygons)
   const water = region(waterPolygons)
@@ -365,17 +395,10 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
     for (const [x, y] of anchors) nearest = Math.min(nearest, Math.hypot(point[0] - x, point[1] - y))
     return nearest
   }
-  const owner = point => {
-    let best, nearest = Infinity
-    for (const nucleus of nuclei) {
-      const d = distance(point, nucleus.anchors)
-      if (d < nearest) [best, nearest] = [nucleus, d]
-    }
-    return { nucleus: best, distance: nearest }
-  }
+  const owner = settlementOwner(nuclei, canalAxis, rules.maxReachM)
 
   // Firm ground each nucleus holds, nearest first: points of a regular grid inside the land, clear of the
-  // detailed sites and the never-before-1000 zones, and nearer this nucleus's anchors than any other's.
+  // detailed sites and the never-before-1000 zones, and nearest this nucleus’s anchors on the same bank of the Grand Canal.
   const step = rules.sampleM
   /** @type {Map<string, number[]>} */
   const ground = new Map(nuclei.map(({ id }) => [id, []]))
@@ -389,7 +412,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         area.add(key)
         const point = [x, y]
         const nearest = owner(point)
-        if (nearest.distance > rules.maxReachM || !land.contains(point) || held?.(point)) continue
+        if (!nearest.nucleus || !land.contains(point) || held?.(point)) continue
         if (blocked.some(({ box: [w, s, e, n], polygon }) => x >= w && x <= e && y >= s && y <= n && polygonContains(point, polygon))) continue
         ground.get(nearest.nucleus.id).push(nearest.distance)
       }
@@ -460,6 +483,8 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       free(rect) && (!needsLand || solid(land, rect, rules.groundCheckM))
   }
   const occupy = rect => placed.add(rect, bounds(corners(rect)))
+  const landBoxes = landPolygons.map(polygon => ({ polygon, box: bounds(polygon[0]) }))
+  const meetsLand = quad => landBoxes.some(item => boxesMeet(item.box, bounds(quad)) && polygonMeetsQuad(item.polygon, quad))
 
   const report = []
   /** @type {Map<string, number>} */
@@ -509,9 +534,9 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         const misfit = key + '/' + shape.width + '/' + shape.length
         if (misfits.has(misfit)) continue
         const rect = rectAt(slot, shape)
-        // A nucleus measured on a disc keeps each building's middle within the disc and off the ground older nuclei hold.
-        const offDisc = nucleus.discM && (distance(rect.centre, nucleus.anchors) > nucleus.discM || held?.(rect.centre))
-        if (offDisc || !fits(rect)) {
+        // The slot was measured for a 9 m house. A different length moves the centre, sometimes beyond the settlement.
+        const beyondReach = distance(rect.centre, nucleus.anchors) > reach.get(nucleus.id)
+        if (beyondReach || (nucleus.discM && held?.(rect.centre)) || !fits(rect)) {
           misfits.add(misfit)
           continue
         }
@@ -541,6 +566,11 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       // Where an edition checks the ground closely, the landing also crosses no thin strip of land on its way out.
       const across = rules.groundCheckM ? [rect.centre, ...corners(rect).map(([x, y]) => [(x + rect.centre[0]) / 2, (y + rect.centre[1]) / 2])] : []
       if (land.contains(end) || across.some(here => land.contains(here)) || !fits(rect, false)) return
+      // The outer half, across its full width, and the metre beyond its end stay off the land, so a boat can come up to it.
+      const tipLength = reachM / 2 + 1
+      const tipCentre = reachM / 2 + tipLength / 2
+      if (meetsLand(corners({ centre: [point[0] - inward[0] * tipCentre, point[1] - inward[1] * tipCentre], u: inward,
+        halfLength: tipLength / 2, halfWidth: widthM / 2 }))) return
       occupy(rect)
       landings.push({ id: `${prefix}-landing-${String(++counters.landing).padStart(3, '0')}`, nucleus: nucleus.id,
         house: house.id, quad: corners(rect), rect })
@@ -627,21 +657,16 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
 /**
  * The ground placed nuclei hold: land nearest a nucleus's anchors, out to the radius of its extent in the placement's
  * report. A nucleus that yields, such as a church hamlet new at c. 1120, is placed after them on the rest.
- * @param {{land: Polygon[], nuclei: NucleusTarget[], report: {id: string, extentRadiusM: number}[]}} input
+ * @param {{land: Polygon[], nuclei: Pick<NucleusTarget, 'id' | 'anchors'>[], canalAxis?: number[][], report: {id: string, extentRadiusM: number}[]}} input
  * @returns {(point: number[]) => boolean}
  */
-export function heldGround({ land: landPolygons, nuclei, report }) {
+export function heldGround({ land: landPolygons, nuclei, report, canalAxis = [] }) {
   const land = region(landPolygons)
   const radius = new Map(report.map(({ id, extentRadiusM }) => [id, extentRadiusM]))
+  const owner = settlementOwner(nuclei, canalAxis, Math.max(...radius.values()))
   return point => {
-    let best, nearest = Infinity
-    for (const nucleus of nuclei) {
-      for (const [x, y] of nucleus.anchors) {
-        const d = Math.hypot(point[0] - x, point[1] - y)
-        if (d < nearest) [best, nearest] = [nucleus, d]
-      }
-    }
-    return Boolean(best) && nearest <= radius.get(best.id) && land.contains(point)
+    const { nucleus, distance } = owner(point)
+    return !!nucleus && distance <= radius.get(nucleus.id) && land.contains(point)
   }
 }
 

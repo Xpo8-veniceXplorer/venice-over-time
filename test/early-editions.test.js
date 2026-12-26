@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import reviewRecords from '../research/data/city-reviews.json' with { type: 'json' }
 import places from '../research/data/places.json' with { type: 'json' }
-import { earlyCoverageRows, earlyEditionIds, earlyEditions, earlyPlaces } from '../src/early-editions.js'
+import { earlyEditionIds, earlyEditions, earlyPlaces } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 
 test('the eleven early editions have localized reader metadata and source links', () => {
   assert.deepEqual(earlyEditionIds, ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346'])
@@ -67,10 +68,10 @@ test('the early place catalog reuses the existing Rialto anchor and distinguishe
 })
 
 test('coverage keeps the 45 area–edition combinations and separates required and optional reviews', () => {
-  assert.equal(earlyCoverageRows.length, 45)
-  assert.equal(new Set(earlyCoverageRows.map(({ eraId, areaId }) => `${eraId}/${areaId}`)).size, 45)
+  assert.equal(earlyReviewRows.length, 45)
+  assert.equal(new Set(earlyReviewRows.map(({ eraId, areaId }) => `${eraId}/${areaId}`)).size, 45)
   for (const [index, eraId] of earlyEditionIds.entries()) {
-    const rows = earlyCoverageRows.filter(row => row.eraId === eraId)
+    const rows = earlyReviewRows.filter(row => row.eraId === eraId)
     // Before c. 1200 the Rivoalto row holds the city areas.
     assert.deepEqual(rows.map(row => row.areaId), index < 9
       ? ['rivoalto', 'northern-lagoon', 'lido-mainland-edge']

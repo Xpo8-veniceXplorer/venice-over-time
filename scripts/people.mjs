@@ -377,7 +377,8 @@ export function groundContext(id, record) {
   } else {
     // The lagoon at its working water: the last surface painted at a point says whether it is water.
     const surfaces = new PolygonIndex()
-    // The marsh at working water: a carrier who starts on dry ground does not walk onto it.
+    // The marsh at working water, last painted first: a resident keeps off it, and a carrier who starts on dry ground does
+    // not walk onto it.
     const marshes = new PolygonIndex()
     for (const { properties, geometry } of earlyLandscape(id, 'working').features) {
       for (const polygon of polygonsOf(geometry)) surfaces.add(localRings(polygon), ['channel', 'mudflat'].includes(properties.classification))
@@ -387,6 +388,7 @@ export function groundContext(id, record) {
     for (const { properties, geometry } of earlySiteFeatures(id).features) {
       if (['water', 'land', 'marsh'].includes(properties.kind)) {
         for (const polygon of polygonsOf(geometry)) surfaces.add(localRings(polygon), properties.kind === 'water')
+        for (const polygon of polygonsOf(geometry)) marshes.add(localRings(polygon), properties.kind === 'marsh')
       }
       if (properties.kind === 'building' || (properties.kind === 'block' && properties.height > 0)) {
         for (const polygon of polygonsOf(geometry)) walls.add(localRings(polygon))
@@ -394,13 +396,12 @@ export function groundContext(id, record) {
     }
     water = (x, y) => surfaces.at(x, y) !== false
     if (settlementEditions.includes(id)) {
-      const settlement = JSON.parse(readFileSync(join(root, `research/data/early-settlement-${id}.geojson`), 'utf8'))
-      for (const { properties, geometry } of settlement.features) {
+      for (const { properties, geometry } of readSettlement(id).features) {
         if (properties.kind === 'roof-unit' || properties.kind === 'landing') {
           for (const polygon of polygonsOf(geometry)) walls.add(localRings(polygon))
         }
-        // Each roof unit with a household is a house its people can stand outside.
-        if (properties.kind === 'roof-unit' && properties.household > 0) {
+        // Each household has one house its people can stand outside. Its shed carries the household's number too.
+        if (properties.kind === 'roof-unit' && properties.household > 0 && properties.building !== 'shed') {
           const ring = localRings(polygonsOf(geometry)[0])[0]
           houses.push({ id: properties.id, x: ring.reduce((sum, [x]) => sum + x, 0) / ring.length, y: ring.reduce((sum, [, y]) => sum + y, 0) / ring.length })
         }
@@ -458,11 +459,23 @@ export function groundContext(id, record) {
 }
 
 const cityPopulation = JSON.parse(readFileSync(join(root, 'research/data/city-population.json'), 'utf8'))
-// Today draws 13,000 people in the historic city, the owner's choice of 14 December 2026. Every other edition draws in
-// proportion to the city's residents at its date (research/data/city-population.json).
+// Today draws 13,000 people in the historic city, the owner's choice of 14 December 2026. Every other edition draws the
+// same share of its residents (research/data/city-population.json), except c. 700 to c. 1160. Their crowd goes with the
+// houses drawn: the settlement's working number of Rialto households, at five people each. That is a visual assumption
+// (D), not an estimate of the city's population, which stays in the table.
 export const todayFigures = 13000
+export const peoplePerHousehold = 5
+const settlements = new Map()
+/** The generated settlement of an edition from c. 700 to c. 1160. @param {string} id */
+function readSettlement(id) {
+  if (!settlements.has(id)) settlements.set(id, JSON.parse(readFileSync(join(root, `research/data/early-settlement-${id}.geojson`), 'utf8')))
+  return settlements.get(id)
+}
+/** The residents an edition's crowd is sampled from. @param {string} id */
+const crowdResidents = id => settlementEditions.includes(id)
+  ? readSettlement(id).summary.rivoaltoHouseholds.workingValue * peoplePerHousehold : cityPopulation.editions[id].population
 /** The number of people an edition draws in the historic city. @param {string} id */
-export const cityTarget = id => Math.round(todayFigures * cityPopulation.editions[id].population / cityPopulation.editions.today.population)
+export const cityTarget = id => Math.round(todayFigures * crowdResidents(id) / cityPopulation.editions.today.population)
 let cityIndex
 /** Whether a point in local metres lies in the historic city, the seven city areas. */
 export const inCity = (x, y) => {
@@ -471,6 +484,21 @@ export const inCity = (x, y) => {
     for (const { rings } of areaPolygons(cityAreas)) cityIndex.add(rings)
   }
   return Boolean(cityIndex.at(x, y))
+}
+const rialtoAnchors = new Map()
+/**
+ * Whether a person counts in an edition's historic city: inside the seven city areas, or at a house, garden or pen of a
+ * Rialto nucleus. The modern outline cuts through Olivolo, whose households all count in the target.
+ * @param {string} id @param {string} anchor The id of the person's anchor. @param {number} x @param {number} y
+ */
+export const inEditionCity = (id, anchor, x, y) => {
+  if (settlementEditions.includes(id) && !rialtoAnchors.has(id)) {
+    const features = readSettlement(id).features.map(({ properties }) => properties)
+    const nuclei = new Set(features.filter(({ kind, area }) => kind === 'block-group' && area === 'rivoalto').map(({ setting }) => setting))
+    rialtoAnchors.set(id, new Set(features.filter(({ kind, setting }) => ['roof-unit', 'open-plot'].includes(kind) && nuclei.has(setting))
+      .map(feature => feature.id)))
+  }
+  return Boolean(rialtoAnchors.get(id)?.has(anchor)) || inCity(x, y)
 }
 
 /**
@@ -528,8 +556,10 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
   const stats = {}
   // A passer-by keeps to the way that supplied their point: near its line, inside the rule's areas and with their whole
   // reach outside its closed precincts and off the marsh, both where they stand and at every step of their walk.
-  const keepsTo = Object.fromEntries(Object.entries(record.rules ?? {}).filter(([, rule]) => rule.anchors === 'ways')
+  // A resident outside their house has no work on the marsh, so their whole reach keeps off it in the same way.
+  const keepsTo = Object.fromEntries(Object.entries(record.rules ?? {}).filter(([, rule]) => ['ways', 'houses'].includes(rule.anchors))
     .map(([ruleId, rule]) => {
+      if (rule.anchors === 'houses') return [ruleId, (anchor, x, y, reach) => !reachSamples(reach).some(([dx, dy]) => marsh(x + dx, y + dy))]
       const { lines, areas, closed } = wayGround(rule)
       const tolerance = wayTolerance(rule)
       return [ruleId, (anchor, x, y, reach) => lineDistance([x, y], lines[anchor.line]) <= tolerance && Boolean(areas.at(x, y)) &&
@@ -553,9 +583,10 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
   // above it, and the surplus is left out once everyone is placed. The work, the figures and the people outside the city
   // keep their own samples.
   const target = cityTarget(record.edition)
+  const counts = (/** @type {string} */ anchor, /** @type {number} */ x, /** @type {number} */ y) => inEditionCity(record.edition, anchor, x, y)
   let fixed = (record.figures ?? []).filter(({ coordinate }) => inCity(...toLocal(coordinate))).length, crowding = 0
   for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
-    for (const anchor of anchorsOf[ruleId].filter(({ x, y }) => inCity(x, y))) {
+    for (const anchor of anchorsOf[ruleId].filter(({ id, x, y }) => counts(id, x, y))) {
       const [low, working, high] = anchor.count ?? rule.count
       if (rule.crowd) crowding += working
       else fixed += Math.max(low, Math.min(high, working))
@@ -568,7 +599,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     for (const anchor of anchors) {
       const [low, base, top] = anchor.count ?? rule.count
       // A crowd anchor in the city scales, and its people stand in the city too.
-      const city = rule.crowd && inCity(anchor.x, anchor.y)
+      const city = rule.crowd && counts(anchor.id, anchor.x, anchor.y)
       const [working, high] = city ? [base * scale, top * scale] : [base, top]
       // Each anchor takes the working number on average: a share of one more person, by its own seeded value, and never
       // more than the whole people its high value allows.
@@ -627,7 +658,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
             for (let s = 0; s < steps && !spot; s++) {
               const angle = turn + 2 * Math.PI * s / steps
               const [x, y] = rounded(anchor.x + radius * Math.cos(angle), anchor.y + radius * Math.sin(angle))
-              if ((!city || inCity(x, y)) && clear(x, y, reach)) spot = [x, y]
+              if ((!city || counts(anchor.id, x, y)) && (!keepsTo[ruleId] || keepsTo[ruleId](anchor, x, y, reach)) && clear(x, y, reach)) spot = [x, y]
             }
           }
         }
@@ -645,9 +676,9 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     }
   }
   // Leave out the city's surplus passers-by, in a seeded order that spreads the gaps across the city.
-  const surplus = new Set(placed.filter(({ x, y, rule }) => record.rules[rule]?.crowd && inCity(x, y))
+  const surplus = new Set(placed.filter(({ x, y, rule, anchor }) => record.rules[rule]?.crowd && counts(anchor, x, y))
     .sort((a, b) => unitHash(a.id + 'surplus') - unitHash(b.id + 'surplus'))
-    .slice(0, Math.max(0, placed.filter(({ x, y }) => inCity(x, y)).length - target)))
+    .slice(0, Math.max(0, placed.filter(({ x, y, anchor }) => counts(anchor, x, y)).length - target)))
   if (surplus.size) {
     for (const person of surplus) {
       ids.delete(person.id)
@@ -673,13 +704,13 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     // A carrier at a landing who starts on dry ground keeps to it, as at the Torcello quay beside the marsh.
     const dry = record.rules[person.rule]?.anchors === 'landings' && !marsh(person.x, person.y)
     // A passer-by of a crowd who belongs to the city, by their anchor or where they stand, keeps to it as they walk.
-    const city = Boolean(record.rules[person.rule]?.crowd) && (inCity(anchor.x, anchor.y) || inCity(person.x, person.y))
+    const city = Boolean(record.rules[person.rule]?.crowd) && (counts(anchor.id, anchor.x, anchor.y) || inCity(person.x, person.y))
     const length = direction => {
       let distance = 0
       for (let d = 0.25; d <= maxWalk; d += 0.25) {
         const [x, y] = point(person, direction * d)
         if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y)) ||
-          (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach)) || (city && !inCity(x, y))) break
+          (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach)) || (city && !counts(anchor.id, x, y))) break
         if (neighbours.some(other =>
           segmentDistance([x, y], [other.x, other.y], point(other, other.walkM ?? 0)) < person.reach + other.reach + clearanceM + 0.02)) break
         distance = d
@@ -689,7 +720,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     const forward = length(1), back = length(-1)
     if (Math.max(forward, back) >= 2) person.walkM = forward >= back ? forward : -back
   }
-  return { people: placed, stats, city: { target, scale: +scale.toFixed(4), placed: placed.filter(({ x, y }) => inCity(x, y)).length,
+  return { people: placed, stats, city: { target, scale: +scale.toFixed(4), placed: placed.filter(({ x, y, anchor }) => counts(anchor, x, y)).length,
     leftOut: surplus.size } }
 }
 

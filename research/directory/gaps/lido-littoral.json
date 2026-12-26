@@ -1,0 +1,48 @@
+[
+  {
+    "id": "early-lagoon-lido-littoral",
+    "areaEditions": [
+      "lido-mainland-edge/421",
+      "lido-mainland-edge/c540",
+      "lido-mainland-edge/c700",
+      "lido-mainland-edge/c840",
+      "lido-mainland-edge/c1000",
+      "lido-mainland-edge/c1050",
+      "lido-mainland-edge/c1100",
+      "lido-mainland-edge/c1120",
+      "lido-mainland-edge/c1160",
+      "lido-mainland-edge/c1200",
+      "lido-mainland-edge/c1346",
+      "lido/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "How wide and how long was the Lido between 421 and 1500, and where were its sea and lagoon banks? No measured shoreline from those centuries was found. The editions use one schematic outline, narrower and shorter than the one first drawn. Its sea edge is inferred from the sand mapped today, with an allowance for modern growth. Its width, ends, banks and date are grade D.",
+      "it": "Quanto era largo e lungo il Lido fra il 421 e il 1500, e dove correvano le sue rive verso il mare e verso la laguna? Non si è trovata alcuna linea di riva misurata di quei secoli. Le edizioni usano un’unica sagoma schematica, più stretta e più corta di quella disegnata in origine. Il margine a mare è dedotto dalle sabbie cartografate oggi, tenendo conto degli accrescimenti moderni. Larghezza, estremità, rive e datazione sono di grado D."
+    },
+    "settle": {
+      "en": "Dated cores or sections across the Lido at San Nicolò, Malamocco and Alberoni that locate the sea and lagoon banks, or a dated survey from which they can be measured.",
+      "it": "Carotaggi o sezioni datate attraverso il Lido a San Nicolò, Malamocco e Alberoni che individuino le rive verso il mare e verso la laguna, oppure un rilievo datato da cui misurarle."
+    },
+    "notes": [
+      "research/notes/early/gaps-lagoon-medieval-landforms.md"
+    ],
+    "work": {
+      "checked": "2026-12-26",
+      "result": {
+        "en": "Regional lithology feature 4988 maps 848 ha of littoral sand, about 12.5 km long and with a median width of about 555 m. The outline first drawn covered 1,702 ha, was about 15 km long and had a median width of about 1,155 m. The mapped sand is undated and includes growth after the inlet jetties: more than 450 m near the south Lido jetty and 300 m near the north Malamocco jetty between 1886 and 1951. These are local advances and cannot be subtracted along the whole island. CARG 128, fig. 54 (p. 99) gives a schematic line ending near Vignole and no measured bank.",
+        "it": "Il poligono 4988 della litologia regionale riporta 848 ha di sabbie litoranee, per circa 12,5 km di lunghezza e una larghezza mediana di circa 555 m. La sagoma disegnata in origine copriva 1.702 ha, era lunga circa 15 km e aveva una larghezza mediana di circa 1.155 m. Le sabbie cartografate non sono datate e comprendono gli accrescimenti successivi alla costruzione delle dighe alle bocche: oltre 450 m presso la diga sud di Lido e 300 m presso la diga nord di Malamocco fra il 1886 e il 1951. Sono avanzamenti locali e non si possono sottrarre lungo tutta l’isola. La fig. 54 delle note CARG 128 (p. 99) dà una linea schematica che termina presso le Vignole e nessuna riva misurata."
+      },
+      "next": {
+        "en": "Read Bonardi et al. 1997, the source of CARG fig. 54, for the evidence and dates behind its line. Look for dated cores at San Nicolò, Malamocco and Alberoni, and for a survey made before the Malamocco jetties were begun in 1840.",
+        "it": "Leggere Bonardi et al. 1997, fonte della fig. 54 delle note CARG, per le prove e le date su cui si basa la linea. Cercare carotaggi datati a San Nicolò, Malamocco e Alberoni e un rilievo anteriore all’inizio delle dighe di Malamocco, nel 1840."
+      },
+      "sources": [
+        "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0501031_litologiareg_&resourceId=c0501031_litologiareg_.4988&srsName=EPSG:4326&outputFormat=application/json",
+        "https://doi.org/10.3390/w15101927",
+        "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
+        "https://icce-ojs-tamu.tdl.org/icce/index.php/icce/article/download/3682/3365/"
+      ]
+    }
+  }
+]

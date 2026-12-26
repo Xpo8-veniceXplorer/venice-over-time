@@ -83,13 +83,16 @@ const meetsAny = (ring, polygons) => {
   })
 }
 
-test('c. 1050 builds on c. 1000 from files of its own and draws the packet’s 1,796 households at Rialto', () => {
+test('c. 1050 builds on c. 1000 from files of its own and keeps the shortfall at Ca’ Foscari separate from the target', () => {
   assert.equal(JSON.parse(read('research/data/early-settlement-1050.json')).inherits, 'c1000')
   assert.equal(output.method, 'research/notes/early/settlement-1050.md')
   assert.deepEqual(Object.keys(output.inputs).slice(0, 2), ['research/data/early-settlement.json', 'research/data/early-settlement-1050.json'])
   const { rivoaltoHouseholds } = output.summary
   assert.deepEqual([rivoaltoHouseholds.placed, rivoaltoHouseholds.target, rivoaltoHouseholds.workingValue],
-    [1796, 1796, packet.houses.settlement.parameters.c1050.archipelagoHouseholds.value])
+    [1777, 1789, packet.houses.settlement.parameters.c1050.archipelagoHouseholds.value])
+  const bank = group('ca-foscari')
+  assert.equal(rivoaltoHouseholds.target - rivoaltoHouseholds.placed, bank.households_target - bank.households)
+  assert.deepEqual([bank.households, bank.households_target, bank.density_per_ha], [33, 45, 24.3])
 })
 
 test('every nucleus of c. 1000 keeps its households but Rialto Nova, which loses the market ground of 1051, and San Stin is new', () => {
@@ -100,7 +103,7 @@ test('every nucleus of c. 1000 keeps its households but Rialto Nova, which loses
     assert.equal(group(setting).households_target, was.households_target, setting)
     assert.equal(group(setting).households, was.households, setting)
   }
-  assert.deepEqual([group('rialto-nova').households, group('rialto-nova').extent_target_ha], [65, 2.9])
+  assert.deepEqual([group('rialto-nova').households, group('rialto-nova').extent_target_ha], [63, 2.52])
   assert.deepEqual([group('san-stin').households, group('san-stin').households_range], [6, [4, 8]])
 })
 

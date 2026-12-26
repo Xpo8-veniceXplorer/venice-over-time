@@ -10,9 +10,18 @@ const editions = [
   'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
 ]
 
-for (const [locale, prePort, port, transition, episcopal, before1008, raised, orseolo, campanile, cathedral] of [
-  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'The ninth-century cathedral before 1008', 'The Orseolo cathedral raised', 'The cathedral, campanile and Santa Fosca', 'The cathedral, campanile and Santa Fosca', 'The cathedral complex after 1008'],
-  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del IX secolo prima del 1008', 'La cattedrale orseoliana sopraelevata', 'La cattedrale, il campanile e Santa Fosca', 'La cattedrale, il campanile e Santa Fosca', 'Il complesso della cattedrale dopo il 1008'],
+test('Sant’Ilario keeps its 819 grant before the first map edition at c. 840', () => {
+  for (const locale of ['en', 'it']) {
+    const article = reader(locale).match(/<article id="read-early-sant-ilario">.*?<\/article>/s)[0]
+    assert.match(article, /era=c840&amp;place=early-sant-ilario/)
+    const dates = [...article.matchAll(/<h3>(.*?) · /g)].map(([, date]) => date)
+    assert.deepEqual(dates.slice(0, 2), ['819', locale === 'it' ? '840 circa' : 'c. 840'])
+  }
+})
+
+for (const [locale, prePort, port, transition, episcopal, valerio, raised, neighbours, dates, fishing, cathedral, altar] of [
+  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'Bishop Valerio’s cathedral', 'The Orseolo cathedral raised', 'The cathedral and its neighbours', 'Dating Santa Fosca', 'Santa Fosca and its fishing grounds', 'The cathedral complex after 1008', 'The cathedral and the altar at Santa Fosca'],
+  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del vescovo Valerio', 'La cattedrale orseoliana sopraelevata', 'La cattedrale e gli edifici vicini', 'La datazione di Santa Fosca', 'Santa Fosca e le acque di pesca', 'Il complesso della cattedrale dopo il 1008', 'La cattedrale e l’altare di Santa Fosca'],
 ]) {
   test(`the static ${locale} reader includes the dated Torcello phases and citations`, () => {
     const html = reader(locale)
@@ -20,17 +29,19 @@ for (const [locale, prePort, port, transition, episcopal, before1008, raised, or
     assert.deepEqual([...timeline.matchAll(/\?era=([^"]+)"/g)].map(([, id]) => id), editions)
     const article = html.match(/<article id="read-early-torcello">.*?<\/article>/s)[0]
     const observations = [...article.matchAll(/<section><h3>(.*?)<\/h3>.*?<a href="([^"]+)"/gs)]
+    const around = year => locale === 'it' ? `${year} circa` : `c. ${year}`
     assert.deepEqual(observations.map(([, heading, source]) => [heading, source]), [
       [`421 · ${prePort}`, prePortSource],
-      [`540 · ${port}`, excavationSource],
-      [`700 · ${transition}`, excavationSource],
-      [`840 · ${episcopal}`, excavationSource],
-      [`1000 · ${before1008}`, cathedralSource],
-      [`1050 · ${raised}`, cathedralSource],
-      [`1100 · ${orseolo}`, cathedralSource],
-      [`1120 · ${campanile}`, cathedralSource],
-      [`1160 · ${campanile}`, cathedralSource],
-      [`1200 · ${cathedral}`, cathedralSource],
+      [`${around(540)} · ${port}`, excavationSource],
+      [`${around(700)} · ${transition}`, excavationSource],
+      [`${around(840)} · ${episcopal}`, excavationSource],
+      [`${around(1000)} · ${valerio}`, 'https://saame.it/fonte/documenti-veneziani-venezia-34/'],
+      [`${around(1050)} · ${raised}`, cathedralSource],
+      [`${around(1100)} · ${neighbours}`, cathedralSource],
+      [`${around(1120)} · ${dates}`, cathedralSource],
+      [`${around(1160)} · ${fishing}`, 'https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnJLKbj7/full/1600,/0/default.jpg'],
+      [`${around(1200)} · ${cathedral}`, cathedralSource],
+      [`${around(1346)} · ${altar}`, 'https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4kTHitxdjw/full/1600,/0/default.jpg'],
     ])
     assert.match(article, locale === 'it'
       ? /all’inizio dell’VIII secolo.*Area 6000.*argilla compatta.*possibile presenza di un assito.*soglie in pietra.*XIII–XV secolo.*incerti.*posizione dell’ingresso/

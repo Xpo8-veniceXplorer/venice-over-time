@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { earlyCoverageRows, earlyPlaces } from '../src/early-editions.js'
-import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyLandscape, earlySeaLevels } from '../src/early-landscape.js'
 import { reader } from '../src/template.js'
 import { editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { sanNicoloId } from '../src/early-san-nicolo.js'
+import histories from '../research/data/place-histories.json' with { type: 'json' }
 import { earlySiteFeatures } from '../src/early-sites.js'
 
 const edge = 'lido-mainland-edge'
@@ -38,31 +39,40 @@ test('Lido terrain has no roof grade and the San Nicolò opening is labelled sch
   }
 })
 
-test('each Lido row states the number and area of its water-sensitive cells', () => {
-  const count = { en: { 2: 'Two', 3: 'Three' }, it: { 2: 'Due', 3: 'Tre' } }
+// test/early-water-sensitivity.test.js checks the count and area of the water-sensitive cells in these rows.
+test('each Lido row repeats the accuracy statement of its edition', () => {
   for (const eraId of eras) {
-    const sensitive = edgeTerrain(eraId).filter(record => record.sensitive)
-    const km2 = sensitive.reduce((sum, record) => sum + record.polygons.reduce((m2, part) => m2 + part.areaM2, 0), 0) / 1e6
-    const [limit, accuracy] = earlyCoverageRows.find(row => row.eraId === eraId && row.areaId === edge).gaps
-    assert.ok(limit.en.startsWith(count.en[sensitive.length]) || limit.en.includes(` ${count.en[sensitive.length]} `), eraId)
-    assert.ok(limit.en.includes(`about ${km2.toFixed(1)} km²`), eraId)
-    assert.ok(limit.it.includes(count.it[sensitive.length]) && limit.it.includes(`circa ${km2.toFixed(1).replace('.', ',')} km²`), eraId)
-    assert.equal(accuracy.en, editions('en').find(era => era.id === eraId).accuracy)
+    const [, accuracy] = earlyCoverageRows.find(row => row.eraId === eraId && row.areaId === edge).gaps
+    assert.equal(accuracy.en, editions('en').find(era => era.id === eraId).accuracy, eraId)
   }
 })
 
-test('the c. 840 Fusina card keeps the radiocarbon date and links each published reading', () => {
-  const fusina = earlyPlaces.find(place => place.id === 'early-fusina').observations.find(entry => entry.year === 840)
-  assert.ok(!/landing/i.test(fusina.title.en + fusina.text.en))
-  assert.ok(fusina.text.en.includes('radiocarbon-dated to the eighth century') && fusina.text.en.includes('intended, after the Brenta mouth was diverted there after 1400, to supply'))
-  assert.ok(fusina.text.it.includes('datata al radiocarbonio') && fusina.text.it.includes('dopo il 1400'))
-  const urls = [fusina.url, 'https://www.archeosub.it/aiasub/anzio.htm', 'https://www.archeosub.it/articoli/laguna/lgnparco.htm']
+test('the Fusina locator distinguishes sample dates, reused boards and other periods', () => {
+  const site = earlyPlaces.find(place => place.id === 'early-fusina')
+  assert.deepEqual(site.coordinate, [12.2602, 45.4178])
+  assert.equal(site.coordinateSource, 'https://www.openstreetmap.org/node/1990150373')
+  assert.equal(site.type, 'locator')
+  assert.equal(site.positionGrade, 'C')
+  assert.ok(site.aliases.includes('Fusina 1'))
+  const [fusina, later] = site.observations
+  assert.equal(fusina.year, 840)
+  assert.match(fusina.text.en, /900 piles.*2021.*eighth century.*2024.*radiocarbon.*ninth and twelfth centuries.*five piles.*reused.*840.*Metamauco.*Roman pier.*1400.*modern canal junction/)
+  assert.match(fusina.text.it, /900 pali.*2021.*VIII secolo.*2024.*cinque pali.*radiocarbonio.*IX e il XII secolo.*riutilizzate.*840.*Metamauco.*molo romano.*1400.*canali odierni/)
+  assert.equal(later.year, 1000)
+  assert.match(later.text.en, /too little survives to identify an apse.*pottery.*tenth to twelfth centuries/)
+  assert.match(later.text.it, /troppo poco per riconoscervi un’abside.*ceramiche.*X e il XII secolo/)
+  const urls = ['https://doi.org/10.4000/books.efr.53825', 'https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf',
+    'https://www.archeosub.it/aiasub/anzio.htm', 'https://www.archeosub.it/articoli/laguna/lgnparco.htm']
+  const earliest = earlyCoverageRows.find(entry => entry.eraId === '421' && entry.areaId === edge)
+  assert.match(earliest.gaps[0].en, /pottery from Fusina gives no date for the piles/)
+  assert.match(earliest.gaps[0].it, /ceramiche.*Fusina non datano i pali/)
+  assert.ok(earliest.citations.some(({ url }) => url === urls[0]))
   const row = earlyCoverageRows.find(entry => entry.eraId === 'c840' && entry.areaId === edge).citations.map(({ url }) => url)
   for (const locale of ['en', 'it']) {
     const era = editions(locale).find(entry => entry.id === 'c840')
     const place = placeForEra(era, 'early-fusina', locale)
     const card = earlyStory(era, place, nearestObservation(place, era.year), { reading: 'forlati', water: 'working' }, locale, '/')
-    assert.ok(card.includes(`<span>${locale === 'it' ? 'VIII secolo' : 'Eighth century'}</span>`) && !card.includes('<span>840</span>'), locale)
+    assert.ok(card.includes(`<span>${locale === 'it' ? 'Datazione discussa' : 'Dating disputed'}</span>`) && !card.includes('<span>840</span>'), locale)
     const index = reader(locale)
     for (const url of urls) {
       assert.ok(card.includes(`href="${url}"`), `${locale} ${url}`)
@@ -72,18 +82,93 @@ test('the c. 840 Fusina card keeps the radiocarbon date and links each published
   }
 })
 
+test('Fusina links to the dated Brenta reaches and only shows the embankment after the inspection', () => {
+  const events = histories['early-fusina']
+  const discovery = events.find(event => event.year === 1994)
+  assert.equal(discovery.url, 'https://doi.org/10.4000/books.efr.53825')
+  assert.equal(discovery.grade, 'C')
+  for (const locale of ['en', 'it']) assert.match(discovery.text[locale], /1994.*265.*1995.*2012.*2014.*179.*70/s)
+  const inspection = events.find(event => event.year === 1339)
+  assert.equal(inspection.grade, 'A')
+  assert.equal(inspection.basis, 'primary-record')
+  assert.ok(events.some(event => event.year === 1324))
+  assert.ok(!events.some(event => event.year === 1350))
+  for (const locale of ['en', 'it']) {
+    assert.match(inspection.text[locale], /Volpatico/)
+    assert.match(inspection.text[locale], locale === 'en' ? /12 September/ : /12 settembre/)
+    for (const id of ['c1120', 'c1160', 'c1200', 'c1346']) {
+      const era = editions(locale).find(entry => entry.id === id)
+      const place = placeForEra(era, 'early-fusina', locale)
+      const observation = nearestObservation(place, era.year)
+      assert.equal(observation.year, era.year)
+      const card = earlyStory(era, place, observation, { reading: 'forlati', water: 'working' }, locale, '/')
+      for (const [feature, expected] of [
+        ['brenta-north-course', id === 'c1160' || id === 'c1200'],
+        ['brenta-south-course', id === 'c1346'],
+        ['fusina-embankment', id === 'c1346'],
+      ]) assert.equal(card.includes('data-review-feature="medieval-' + feature + '"'), expected, id + ' ' + feature)
+      if (id === 'c1160' || id === 'c1200') {
+        for (const term of ['1142', '1143', 'bsb10004159?page=350', '2396_11']) assert.ok(card.includes(term), term)
+        if (id === 'c1160') assert.match(card, /Simonetti.*Noventa.*Stra.*Bondesan.*1143/s)
+        if (id === 'c1200') assert.match(card, /1174.*Punta dei Lovi.*Santa Marta.*1191/s)
+      }
+      if (id === 'c1200' || id === 'c1346') {
+        const row = earlyCoverageRows.find(entry => entry.eraId === id && entry.areaId === edge)
+        for (const { url } of [observation, ...observation.citations]) {
+          assert.ok(card.includes(url) && row.citations.some(source => source.url === url), url)
+        }
+        for (const year of id === 'c1200' ? ['1143', '1191'] : ['1324', '1327', '1339']) assert.ok(card.includes(year))
+        if (id === 'c1200') assert.doesNotMatch(observation.text[locale], /Volpego|1339/)
+        else assert.equal(observation.url, inspection.url)
+      }
+    }
+  }
+})
+
+test('the Brenta terrain explains the water assumptions without dating an absolute bank height', () => {
+  for (const [eraId, zone, years] of [
+    ['c1160', 'brenta-sant-ilario', ['1142', '1143', 'Noventa']],
+    ['c1200', 'brenta-sant-ilario', ['1142', '1143', '1191']],
+    ['c1346', 'brenta-southern', ['1324', '1327']],
+    ['c1346', 'fusina-embankment', ['1324', '1339']],
+  ]) {
+    const cell = edgeTerrain(eraId).find(row => row.zone === zone)
+    assert.equal(cell.sensitive, false)
+    for (const locale of ['en', 'it']) {
+      const card = earlyLandscapeCard(cell.id, { id: eraId, label: eraId }, { water: 'working' }, locale)
+      for (const year of years) assert.ok(card.includes(year), cell.id + ' ' + locale)
+      if (zone === 'fusina-embankment') assert.match(card, /Rialto/)
+    }
+  }
+})
+
+test('the embankment uses Rialto’s proxy above the working level, independent of the proposed raise', () => {
+  const cells = earlyLandscape('c1346').features
+  const height = zone => cells.find(f => f.properties.zone === zone).properties.surfaceM
+  assert.equal(height('fusina-embankment'), height('rialto-east-bank'))
+  const aboveWorking = height('fusina-embankment') - earlySeaLevels.c1346.working
+  assert.ok(Math.abs(aboveWorking - 0.8) < 1e-9, `${aboveWorking} m`)
+})
+
 test('the c. 700 Lido note publishes the seventh-century emergence as an attributed alternative', () => {
   const { gaps: [limit], citations } = earlyCoverageRows.find(row => row.eraId === 'c700' && row.areaId === edge)
   assert.ok(limit.en.includes('Favero and Serandrei Barbero propose') && limit.it.includes('Favero e Serandrei Barbero ipotizzano'))
   assert.ok(citations.some(({ url, title }) => url === 'https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf' && title.en.includes('p. 100')))
 })
 
-function includesPoint({ coordinates }, [x, y]) {
+const polygonsOf = ({ type, coordinates }) => type === 'MultiPolygon' ? coordinates : [coordinates]
+
+function includesPoint(geometry, [x, y]) {
   const inside = ring => ring.slice(1).reduce((crosses, [x2, y2], index) => {
     const [x1, y1] = ring[index]
     return (y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1 ? !crosses : crosses
   }, false)
-  return inside(coordinates[0]) && !coordinates.slice(1).some(inside)
+  return polygonsOf(geometry).some(([outer, ...holes]) => inside(outer) && !holes.some(inside))
+}
+
+// The boundary segments of a geometry, each written the same way in either direction.
+function edges(geometry) {
+  return polygonsOf(geometry).flat().flatMap(ring => ring.slice(1).map((point, index) => [ring[index].join(), point.join()].sort().join(' ')))
 }
 
 // Area-weighted centroid of a closed ring.
@@ -117,10 +202,11 @@ test('the San Nicolò precinct and basilica stand on the Lido at every water lev
     assert.deepEqual(shore.properties.grades,
       { position: 'C', footprint: 'D', height: 'D', roof: 'N', appearance: 'D', date: 'C' })
     assert.ok(shore.properties.note.en.includes('1202') && shore.properties.note.it.includes('1202'))
-    // The shore joins the barrier: the noded cells share boundary vertices, so it is no islet.
-    const barrier = earlyLandscape(eraId).features.find(({ properties }) => properties.id === `${eraId}-lido-barrier-2`)
-    const barrierPoints = new Set(barrier.geometry.coordinates[0].map(point => point.join()))
-    assert.ok(new Set(shore.geometry.coordinates[0].map(point => point.join()).filter(point => barrierPoints.has(point))).size >= 2)
+    // The shore joins the barrier along noded edges, so it is no islet. An opening can cut the barrier
+    // into several parts, so look for the shared edge in all of them.
+    const shoreEdges = new Set(edges(shore.geometry))
+    const barrier = earlyLandscape(eraId).features.filter(({ properties }) => properties.zone === 'lido-barrier')
+    assert.ok(barrier.some(({ geometry }) => edges(geometry).some(segment => shoreEdges.has(segment))), eraId)
   }
   for (const eraId of [...eras, '1500']) {
     assert.ok(!earlyLandscape(eraId).features.some(({ properties }) => properties.zone === 'san-nicolo-shore'), eraId)

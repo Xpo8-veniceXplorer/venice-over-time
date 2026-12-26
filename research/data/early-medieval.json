@@ -50,6 +50,11 @@
       "url": "https://iris.unive.it/handle/10579/5624",
       "rights": "Open repository record. Citation only."
     },
+    "gregorio-house": {
+      "title": "Corner · Ecclesiae Venetae IX, p. 379",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=391",
+      "rights": "Citation only."
+    },
     "med-niero-gregorio": {
       "title": "Marina Niero, Edilizia minore a Venezia (2015), pp. 66, 149–154, 197–199",
       "url": "https://iris.unive.it/handle/10579/5624",
@@ -64,6 +69,21 @@
       "title": "Giovanni Malgarotto, Il Ponte di Rialto, quoting the chronicle attributed to Tiepolo on the 1255 rebuild",
       "url": "https://www.conoscerevenezia.it/?p=22584",
       "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-rialto-dandolo": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, RIS² XII/1, p. 313 (the timber bridge at Rialto and the earlier paid crossing, under 1264–1265)",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/313/mode/1up",
+      "rights": "Public-domain printed edition. Citation only."
+    },
+    "med-rialto-letter": {
+      "title": "Pietro Gradenigo, letter of 27 June 1310, Collegio, Lettere, c. 90 B, in Monticolo, I capitolari delle arti veneziane, I, no. 92, p. 313",
+      "url": "https://archive.org/details/icapitolaridelle01veni/page/313/mode/1up",
+      "rights": "Published transcription. Citation only."
+    },
+    "med-rialto-agazzi": {
+      "title": "Michela Agazzi, The Medieval Rialto: The Transformation of an Area in the Developing City (2023), p. 11 and notes 10–11",
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf",
+      "rights": "Texts CC BY 4.0; figures CC BY-NC-ND 4.0. Citation only."
     },
     "med-commemoriali": {
       "title": "Archivio di Stato di Venezia, Commemoriali II, acts 1, 454, 462–463 (1220, 1325–1326), public-domain regesta ed. Predelli (1876)",
@@ -180,15 +200,60 @@
       "url": "https://visit.venice.it/things-to-do/venice-murano-glass-history",
       "rights": "Citation only. Text and images retain their original rights."
     },
+    "med-simonetti": {
+      "title": "Simonetti, Acque e dissesto idrogeologico nel Padovano (2022), pp. 160–162",
+      "url": "https://doi.org/10.17464/9788891932396_11",
+      "rights": "Citation only."
+    },
     "med-brenta": {
       "title": "A. Bondesan and P. Furlanetto, historical channel changes and palaeohydrography (2012)",
       "url": "https://doi.org/10.4000/geomorphologie.9815",
       "rights": "OpenEdition article. Citation only."
     },
+    "med-zendrini": {
+      "title": "Bernardino Zendrini, Memorie storiche, I (1811), pp. 10, 21, 29–31, tav. I",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10052634",
+      "rights": {"en": "Public-domain text. The Bayerische Staatsbibliothek scans are cited only.", "it": "Testo di pubblico dominio. Le scansioni della Bayerische Staatsbibliothek sono solo citate."}
+    },
+    "med-atlante-brenta": {
+      "title": "Provincia di Venezia, Atlante geologico, pp. 303–305, 308–309, figg. 7.13, 7.18",
+      "url": "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/atlante_geologico_prima_parte.pdf",
+      "rights": {"en": "Citation only. The river courses are schematic. No map image reused.", "it": "Solo citazione. I corsi fluviali sono schematici. Nessuna carta riprodotta."}
+    },
     "med-dalpaos": {
       "title": "Luigi D’Alpaos, L’evoluzione morfologica della laguna di Venezia (2010), pp. 21–25",
       "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
       "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-malamocco-oath": {
+      "title": "Vianelli · Nuova serie I, p. 59",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n72/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-waters": {
+      "title": "Vianelli · Nuova serie I, p. 61",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n74/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-witness": {
+      "title": "Vianelli · Nuova serie I, p. 63",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n76/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-rent": {
+      "title": "Vianelli · Nuova serie I, p. 64",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n77/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-archpriests": {
+      "title": "Vianelli · Nuova serie I, p. 85",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n100/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-levi": {
+      "title": "Levi · I campanili di Venezia, p. 72, §100",
+      "url": "https://archive.org/details/icampanilidivene00levi/page/n73/mode/1up",
+      "rights": "Citation only."
     },
     "med-malamocco": {
       "title": "Laura Mannoni, Malamocco, Enciclopedia Italiana (1934)",
@@ -250,10 +315,70 @@
       "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
       "rights": "CC BY 3.0. Attribution: Edifici (CTRN), ARPA Veneto. Eaves heights above the ground. The map service generalizes footprints. The slip is identified from Menichelli’s figure 2."
     },
+    "cipriano-leave": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 192",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=202",
+      "rights": "Citation only."
+    },
+    "cipriano-land": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 194",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=204",
+      "rights": "Citation only."
+    },
+    "cipriano-sale": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 196",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=206",
+      "rights": "Citation only."
+    },
+    "murano-1054": {
+      "title": "Ughelli · Italia sacra V, coll. 1371–1372",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+      "rights": "Citation only."
+    },
+    "murano-promises": {
+      "title": "Ughelli · Italia sacra V, coll. 1373–1374",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+      "rights": "Citation only."
+    },
+    "murano-decree": {
+      "title": "Ughelli · Italia sacra V, coll. 1375–1376",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n788/mode/1up",
+      "rights": "Citation only."
+    },
+    "murano-1212": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 53",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=63",
+      "rights": "Citation only."
+    },
+    "murano-zanetti": {
+      "title": "Zanetti · Guida di Murano (1866), pp. 67–70",
+      "url": "https://doi.org/10.48644/khi_escidoc_64855",
+      "rights": "Citation only."
+    },
+    "corner-martino": {
+      "title": "Corner · Notizie storiche (1758), p. 621",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n704/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-salvatore": {
+      "title": "Corner · Notizie storiche (1758), p. 623",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n706/mode/1up",
+      "rights": "Citation only."
+    },
     "med-corner-murano": {
       "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), “Chiese e monasteri di Murano”, pp. 612–665",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
       "rights": "Public-domain printed study. Citation only."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "rights": "Citation only."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "rights": "Citation only."
     },
     "med-rando-pievi": {
       "title": "Daniela Rando, Le strutture della Chiesa locale, Storia di Venezia (1992), the pievi of the Torcello diocese, notes 86–89",
@@ -382,7 +507,8 @@
       "medieval-lido-mainland": {
         "San Nicolò al Lido": [12.380852, 45.427925],
         "Present Malamocco, atlas place early-malamocco": [12.3383, 45.3717],
-        "Fusina, atlas place early-fusina": [12.2567, 45.4192]
+        "Santa Maria Assunta, Malamocco, OSM way 146081882": [12.33831, 45.37245],
+        "Fusina, atlas place early-fusina": [12.2602, 45.4178]
       },
       "medieval-san-polo": {
         "Campo San Polo, atlas place campo-san-polo": [12.32989, 45.43757],
@@ -454,10 +580,17 @@
         "med-modern-map"
       ]
     },
+    "medieval-new-malamocco-santa-maria": {
+      "note": {
+        "en": "In 1159–60 witnesses recalled fishing rights held by Santa Maria at New Malamocco. Vianelli lists an archpriest in 1191. The church was probably in use around 1200. Levi says the later Santa Maria Assunta was rebuilt over an older church. Its site gives an approximate position. The medieval plan and height are unknown.",
+        "it": "Nel 1159–60 alcuni testimoni ricordarono i diritti di pesca di Santa Maria a Malamocco nuova. Vianelli segnala un arciprete nel 1191. La chiesa era probabilmente in uso intorno al 1200. Levi scrive che la successiva Santa Maria Assunta fu rifabbricata su una chiesa più antica. Il sito dà una posizione approssimativa. Pianta e altezza medievali restano ignote."
+      },
+      "sourceIds": ["med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-levi", "med-malamocco-archpriests", "med-modern-map"]
+    },
     "medieval-new-malamocco-ground": {
       "note": {
-        "en": "Mannoni records that the sea destroyed the old settlement in 1107 and that it was rebuilt further inland on the Lido. Position and date (C) refer to the village as a whole around 1200. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
-        "it": "Mannoni riferisce che il mare distrusse l’antico abitato nel 1107 e che esso fu ricostruito più all’interno, sul Lido. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1200. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
+        "en": "Mannoni dates the loss of the old town to 1107. The oath of that year names New Malamocco but gives no date for the loss. Excavation reached twelfth-century layers. In 1159–60 witnesses described the village and the fishing waters of Santa Maria. Position and date (C) refer to the village as a whole around 1200. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
+        "it": "Mannoni data al 1107 la perdita dell’antico abitato. Il giuramento di quell’anno nomina Malamocco nuova ma non data la scomparsa del centro antico. Lo scavo ha raggiunto livelli del XII secolo. Nel 1159–60 alcuni testimoni descrissero il borgo e le acque di pesca di Santa Maria. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1200. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
     },
@@ -470,8 +603,8 @@
     },
     "medieval-murano-parish-groups": {
       "note": {
-        "en": "Corner records Santo Stefano built about the beginning of the eleventh century, San Martino standing by April 1137, San Salvatore built before October 1143, and the San Cipriano abbey’s cloister built in 1109–1111. Rando reports four chapels under the pieve of Santa Maria di Murano until 1054, a fifth by 1068, and two pievani of Murano signing the settlement of 1151. Eight low, neutral volumes, two beside each of these three parish churches and the abbey and clear of today’s canals, suggest the communities around them around 1200. Position and date (C) refer to the settlement as a whole. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D. Street lines remain unknown.",
-        "it": "Corner riferisce che Santo Stefano fu costruita intorno all’inizio dell’XI secolo, che San Martino esisteva nell’aprile 1137, che San Salvatore fu costruita prima dell’ottobre 1143 e il chiostro dell’abbazia di San Cipriano nel 1109–1111. Rando segnala quattro cappelle soggette alla pieve di Santa Maria di Murano fino al 1054, una quinta entro il 1068 e due pievani di Murano tra i firmatari dell’accordo del 1151. Otto bassi volumi di tinta neutra, due presso ciascuna di queste tre chiese parrocchiali e l’abbazia e lontani dai canali attuali, suggeriscono le comunità che le circondavano intorno al 1200. Posizione e data (C) si riferiscono all’abitato nel suo insieme. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D. Il tracciato delle vie resta ignoto."
+        "en": "A record of January 1054 names Santo Stefano and San Martino. San Salvatore stood by April 1068. An October 1111 sale records San Cipriano on Murano. Rando reports four chapels under the pieve of Santa Maria di Murano until 1054, a fifth by 1068, and two pievani of Murano signing the settlement of 1151. Eight low, neutral volumes, two beside each of these three parish churches and the abbey and clear of today’s canals, suggest the communities around them around 1200. Position and date (C) refer to the settlement as a whole. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D. Street lines remain unknown.",
+        "it": "Un documento del gennaio 1054 nomina Santo Stefano e San Martino. San Salvatore esisteva già nell’aprile 1068. Una vendita dell’ottobre 1111 attesta San Cipriano a Murano. Rando segnala quattro cappelle soggette alla pieve di Santa Maria di Murano fino al 1054, una quinta entro il 1068 e due pievani di Murano tra i firmatari dell’accordo del 1151. Otto bassi volumi di tinta neutra, due presso ciascuna di queste tre chiese parrocchiali e l’abbazia e lontani dai canali attuali, suggeriscono le comunità che le circondavano intorno al 1200. Posizione e data (C) si riferiscono all’abitato nel suo insieme. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D. Il tracciato delle vie resta ignoto."
       }
     },
     "medieval-torcello-groups": {
@@ -497,13 +630,20 @@
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"}
     },
+    "medieval-new-malamocco-santa-maria": {
+      "note": {
+        "en": "Vianelli records archpriests of Santa Maria in 1284 and 1307. A notice from the Patriarchate dates the parish to 1300. Testimony from 1159–60 already names a parish priest. The record supports a church at New Malamocco around 1346. The point follows the later church, rebuilt over an earlier one according to Levi. No medieval plan or height is known.",
+        "it": "Vianelli segnala arcipreti di Santa Maria nel 1284 e nel 1307. Una nota del Patriarcato data la parrocchia al 1300. Le testimonianze del 1159–60 nominano già un pievano. Le fonti indicano la presenza di una chiesa a Malamocco nuova intorno al 1346. Il punto segue la chiesa successiva, rifabbricata secondo Levi su una più antica. Pianta e altezza medievali restano ignote."
+      },
+      "sourceIds": ["med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-levi", "med-malamocco-archpriests", "med-malamocco-parish", "med-modern-map"]
+    },
     "medieval-new-malamocco-ground": {
       "note": {
-        "en": "Twelfth-century deposits, records of waters used by the community and the reported parish foundation in 1300 support a settlement on the lagoon side of the Lido around 1346. Position and date (C) refer to the village as a whole. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
-        "it": "I depositi del XII secolo, le testimonianze sull’uso delle acque da parte della comunità e la fondazione della parrocchia, datata al 1300, indicano un abitato sul lato lagunare del Lido intorno al 1346. Posizione e data (C) si riferiscono al borgo nel suo insieme. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
+        "en": "Testimony from 1159–60 names the priest of Santa Maria. Vianelli records archpriests in 1284 and 1307. The Patriarchate reports 1300 for the parish. The settlement on the lagoon side of the Lido is therefore older than that date. Position and date (C) refer to the village as a whole around 1346. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
+        "it": "Le deposizioni del 1159–60 nominano il pievano di Santa Maria. Vianelli segnala arcipreti nel 1284 e nel 1307. Il Patriarcato data la parrocchia al 1300. Il borgo sul lato lagunare del Lido è dunque anteriore a quella data. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1346. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
-      "sourceIds": ["med-malamocco", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
+      "sourceIds": ["med-malamocco-oath", "med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-archpriests", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
     },
     "medieval-new-malamocco-blocks": {
       "note": {
@@ -511,12 +651,12 @@
         "it": "I due volumi bassi indicano la zona in cui sorse il nuovo borgo. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1346. Numero, posizione, sagoma, altezza e sommità piana dei volumi sono schematici. Restano ignoti il tracciato delle vie medievali, i materiali e le finiture delle pareti, la forma e il manto dei tetti, gli elementi decorativi, nonché la posizione e la forma di porte e finestre."
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
-      "sourceIds": ["med-malamocco", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
+      "sourceIds": ["med-malamocco-oath", "med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-archpriests", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
     },
     "medieval-murano-parish-groups": {
       "note": {
-        "en": "Corner records Santo Stefano built about the beginning of the eleventh century, San Martino standing by April 1137, San Salvatore built before October 1143, and the San Cipriano abbey’s cloister built in 1109–1111. Rando reports four chapels under the pieve of Santa Maria di Murano until 1054, a fifth by 1068, and two pievani of Murano signing the settlement of 1151. Eight low, neutral volumes, two beside each of these three parish churches and the abbey and clear of today’s canals, suggest the communities around them around 1346, beside the rows along the canal banks. Position and date (C) refer to the settlement as a whole. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D. Street and furnace locations remain unknown.",
-        "it": "Corner riferisce che Santo Stefano fu costruita intorno all’inizio dell’XI secolo, che San Martino esisteva nell’aprile 1137, che San Salvatore fu costruita prima dell’ottobre 1143 e il chiostro dell’abbazia di San Cipriano nel 1109–1111. Rando segnala quattro cappelle soggette alla pieve di Santa Maria di Murano fino al 1054, una quinta entro il 1068 e due pievani di Murano tra i firmatari dell’accordo del 1151. Otto bassi volumi di tinta neutra, due presso ciascuna di queste tre chiese parrocchiali e l’abbazia e lontani dai canali attuali, suggeriscono le comunità che le circondavano intorno al 1346, accanto alle file lungo le rive del canale. Posizione e data (C) si riferiscono all’abitato nel suo insieme. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D. Restano ignote la posizione delle vie e delle fornaci."
+        "en": "A record of January 1054 names Santo Stefano and San Martino. San Salvatore stood by April 1068. An October 1111 sale records San Cipriano on Murano. Rando reports four chapels under the pieve of Santa Maria di Murano until 1054, a fifth by 1068, and two pievani of Murano signing the settlement of 1151. Eight low, neutral volumes, two beside each of these three parish churches and the abbey and clear of today’s canals, suggest the communities around them around 1346, beside the rows along the canal banks. Position and date (C) refer to the settlement as a whole. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D. Street and furnace locations remain unknown.",
+        "it": "Un documento del gennaio 1054 nomina Santo Stefano e San Martino. San Salvatore esisteva già nell’aprile 1068. Una vendita dell’ottobre 1111 attesta San Cipriano a Murano. Rando segnala quattro cappelle soggette alla pieve di Santa Maria di Murano fino al 1054, una quinta entro il 1068 e due pievani di Murano tra i firmatari dell’accordo del 1151. Otto bassi volumi di tinta neutra, due presso ciascuna di queste tre chiese parrocchiali e l’abbazia e lontani dai canali attuali, suggeriscono le comunità che le circondavano intorno al 1346, accanto alle file lungo le rive del canale. Posizione e data (C) si riferiscono all’abitato nel suo insieme. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D. Restano ignote la posizione delle vie e delle fornaci."
       }
     },
     "medieval-torcello-groups": {
@@ -528,10 +668,10 @@
     },
     "medieval-mazzorbo-pieve": {
       "note": {
-        "en": "Rando reports that the papal privilege of 1064 lists a pieve at Mazzorbo under the bishop of Torcello, a list repeated in 1106 and 1187. Italian Wikipedia records that the nuns of San Matteo moved from Costanziaco to Mazzorbo, a move sanctioned in 1298, and their archive survives at the Archivio di Stato. This supports a parish community and a nunnery on the island around 1346 (C). Where the houses and the nunnery stood is not documented. The model of this edition draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.",
-        "it": "Rando riferisce che il privilegio papale del 1064 elenca una pieve a Mazzorbo soggetta al vescovo di Torcello, elenco ripetuto nel 1106 e nel 1187. Wikipedia in italiano riferisce che le monache di San Matteo si trasferirono da Costanziaco a Mazzorbo, trasferimento sancito nel 1298, e il loro archivio è conservato all’Archivio di Stato. Ciò sostiene la presenza di una comunità parrocchiale e di un monastero femminile sull’isola intorno al 1346 (C). Non è documentata la posizione delle case e del monastero. Il modello di questa edizione rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."
+        "en": "The privilege of 1064 lists one pieve of Mazzorbo under the bishop of Torcello. The text attributed to Paschal II and the privilege of 1187 repeat the list. Italian Wikipedia records that the nuns of San Matteo moved from Costanziaco to Mazzorbo, a move sanctioned in 1298, and their archive survives at the Archivio di Stato. This supports a parish community and a nunnery on the island around 1346 (C). Where the houses and the nunnery stood is not documented. The model of this edition draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.",
+        "it": "Il privilegio del 1064 elenca una pieve di Mazzorbo soggetta al vescovo di Torcello. Il testo attribuito a Pasquale II e il privilegio del 1187 riprendono l’elenco. Wikipedia in italiano riferisce che le monache di San Matteo si trasferirono da Costanziaco a Mazzorbo, trasferimento sancito nel 1298, e il loro archivio è conservato all’Archivio di Stato. Ciò sostiene la presenza di una comunità parrocchiale e di un monastero femminile sull’isola intorno al 1346 (C). Non è documentata la posizione delle case e del monastero. Il modello di questa edizione rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."
       },
-      "sourceIds": ["med-rando-pievi", "med-mazzorbo", "med-costanziaco", "med-san-matteo-mazzorbo", "med-modern-map"]
+      "sourceIds": ["besta-torcello", "kehr-torcello", "med-rando-pievi", "med-mazzorbo", "med-costanziaco", "med-san-matteo-mazzorbo", "med-modern-map"]
     }
   },
   "features": [
@@ -1222,6 +1362,21 @@
     },
     {
       "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.33831, 45.37245]},
+      "properties": {
+        "id": "medieval-new-malamocco-santa-maria",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "Santa Maria, New Malamocco · church locator", "it": "Santa Maria, Malamocco nuova · indicatore della chiesa"},
+        "note": {"en": "Testimony from 1159–60 names Santa Maria at New Malamocco. The point marks the approximate area of the later church. Its medieval plan is unknown.", "it": "Le deposizioni del 1159–60 nominano Santa Maria a Malamocco nuova. Il punto indica la zona approssimativa della chiesa successiva. La pianta medievale è ignota."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-levi", "med-modern-map"],
+        "site": "medieval-lido-mainland"
+      }
+    },
+    {
+      "type": "Feature",
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1234,9 +1389,9 @@
         "kind": "land",
         "height": 0,
         "label": {"en": "New Malamocco village ground", "it": "Terreno del nuovo borgo di Malamocco"},
-        "note": {"en": "The replacement village grew on the sheltered side of the Lido after the old settlement was lost. The polygon only indicates the later village site. The original Metamauco remains unlocated.", "it": "Il nuovo borgo crebbe sul lato riparato del Lido dopo la perdita dell’abitato antico. Il poligono indica soltanto la sede successiva. L’antica Metamauco rimane senza localizzazione certa."},
+        "note": {"en": "The oath of June 1107 names New Malamocco. The shaded area marks the later village on the lagoon side of the Lido. The position of old Metamauco remains unknown.", "it": "Il giuramento del giugno 1107 nomina Malamocco nuova. L’area colorata indica il borgo successivo sul lato lagunare del Lido. Il sito dell’antica Metamauco resta ignoto."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-malamocco", "med-modern-map"],
+        "sourceIds": ["med-malamocco", "med-malamocco-oath", "med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -1254,9 +1409,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Brenta toward the Sant’Ilario delta", "it": "Brenta verso il delta di Sant’Ilario"},
-        "note": {"en": "The 1143 diversion sent the Brenta into the lagoon at the Sant’Ilario delta. The mouth shifted and was reopened repeatedly. The ribbon suggests the direction near Fusina around 1200. The exact reach and banks are uncertain.", "it": "La deviazione del 1143 immise il Brenta in laguna nel delta di Sant’Ilario. La foce si spostò e fu riaperta più volte. La fascia suggerisce la direzione presso Fusina intorno al 1200. Il tracciato e le sponde esatti sono incerti."},
+        "note": {"en": "The diversion of 1142 or 1143 brought Brenta water towards Sant’Ilario. Bondesan and Furlanetto suggest that an older mouth north of Punta dei Lovi was the one closed in 1191 near Santa Marta. The band shows the general direction of flow near Fusina. Individual mouths, width and depth around 1200 remain uncertain.", "it": "La deviazione del 1142 o 1143 portò acque del Brenta verso Sant’Ilario. Bondesan e Furlanetto ipotizzano che la foce più antica a nord di Punta dei Lovi fosse quella chiusa nel 1191 presso Santa Marta. La fascia mostra la direzione generale del deflusso presso Fusina. Restano incerte le singole foci, la larghezza e la profondità intorno al 1200."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
+        "sourceIds": ["med-brenta", "med-simonetti", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -1265,7 +1420,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.247418, 45.393959], [12.250424, 45.408987], [12.249422, 45.422016], [12.248578, 45.421984], [12.249576, 45.409013], [12.246582, 45.394041], [12.247418, 45.393959]]
+          [[12.250425, 45.408977], [12.249422, 45.422016], [12.248578, 45.421984], [12.249575, 45.409023], [12.246562, 45.39898], [12.248628, 45.394848], [12.253765, 45.390738], [12.263188, 45.388914], [12.263412, 45.389486], [12.254235, 45.391262], [12.249372, 45.395152], [12.247438, 45.39902], [12.250425, 45.408977]]
         ]
       },
       "properties": {
@@ -1274,9 +1429,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Brenta turned to the south", "it": "Brenta deviato verso sud"},
-        "note": {"en": "The 1324 works redirected the Brenta south via the Volpadego and Resta d’aio. The ribbon infers the direction around 1346. The exact course and banks are uncertain.", "it": "I lavori del 1324 deviarono il Brenta a sud per il Volpadego e la Resta d’aio. La fascia suggerisce la direzione intorno al 1346. Il corso e le sponde esatti sono incerti."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
+        "note": {"en": "The new cut led fresh water south along the landward side of the bank. Bondesan and Furlanetto date the turn to 1324. The provincial atlas places the completion of the diversion to Volpego in 1327. By about 1346 the model shows the outlet opposite San Marco in Boccalama. The course and width are approximate. The mouth at Fusina was repeatedly opened and closed until 1438–39.", "it": "Il nuovo scavo convogliava le acque dolci verso sud, sul lato occidentale dell’argine. Bondesan e Furlanetto datano la svolta al 1324. L’atlante provinciale colloca nel 1327 il completamento della deviazione verso Volpego. Per il 1346 circa il modello mostra lo sbocco di fronte a San Marco in Boccalama. Tracciato e larghezza sono indicativi. La foce di Fusina fu più volte aperta e chiusa fino al 1438–39."},
+        "grades": {"position": "C", "footprint": "C", "height": "N", "roof": "N", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-brenta", "med-atlante-brenta", "med-zendrini", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -1285,7 +1440,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.251852, 45.42796], [12.253749, 45.424285], [12.254748, 45.42018], [12.254912, 45.4202], [12.253911, 45.424315], [12.252008, 45.428], [12.251852, 45.42796]]
+          [[12.251069, 45.450038], [12.249079, 45.454019], [12.248921, 45.453981], [12.250931, 45.449962], [12.261923, 45.444965], [12.262913, 45.440016], [12.25743, 45.435032], [12.251839, 45.427985], [12.253749, 45.424285], [12.254747, 45.420184], [12.254916, 45.416004], [12.253218, 45.409011], [12.250013, 45.398995], [12.251729, 45.395967], [12.255652, 45.393251], [12.261166, 45.391547], [12.261234, 45.391653], [12.255748, 45.393349], [12.251871, 45.396033], [12.250187, 45.399005], [12.253382, 45.408989], [12.255084, 45.415996], [12.254913, 45.420196], [12.253911, 45.424315], [12.252021, 45.427975], [12.25757, 45.434968], [12.263087, 45.439984], [12.262077, 45.445035], [12.251069, 45.450038]]
         ]
       },
       "properties": {
@@ -1293,10 +1448,10 @@
         "eras": ["c1346"],
         "kind": "land",
         "height": 0,
-        "label": {"en": "Early Fusina embankment", "it": "Primo argine presso Fusina"},
-        "note": {"en": "D’Alpaos places the argine di intestadura works in the 14th century. A start in 1330 remains unverified. The short reach is a schematic location for the works. Their extent and stage of completion around 1346 are inferred.", "it": "D’Alpaos colloca nel XIV secolo i lavori dell’argine di intestadura. L’avvio nel 1330 resta da verificare. Il breve tratto indica schematicamente la zona dei lavori. Estensione e grado di completamento intorno al 1346 sono ipotetici."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dalpaos", "med-brenta", "med-modern-map"],
+        "label": {"en": "The embankment from the Bottenigo to Boccalama", "it": "L’argine dal Bottenigo a Boccalama"},
+        "note": {"en": "A decree of 1324 ordered a bank from the Bottenigo mouth, between Marghera and Fusina, to a point opposite San Marco in Boccalama. Zendrini gives about five miles. Orders of 1327–1329 called for the closure of several freshwater outlets. Some remained open. In 1339 the councillors inspected the bank and called for a raise of two and a half feet. A September decree specified that the Volpatico should stay open. The date grade covers the recorded bank. The line and width shown around 1346 are schematic. The order gives no finished crest level. The northern extension is uncertain and omitted.", "it": "Una parte del 1324 ordinò un argine dalla foce del Bottenigo, fra Marghera e Fusina, fino di fronte a San Marco in Boccalama. Zendrini indica circa cinque miglia. Tra il 1327 e il 1329 si dispose la chiusura di varie bocche d’acqua dolce, ma alcune rimasero aperte. Nel 1339 i consiglieri ispezionarono l’argine e ne chiesero il rialzo di due piedi e mezzo. Una parte di settembre prescrisse di lasciare aperto il Volpatico. Il grado della data riguarda l’argine documentato. Il tracciato e la larghezza indicati per il 1346 circa sono schematici. L’ordine non dà la quota finale della sommità. Il prolungamento a nord, incerto, non è rappresentato."},
+        "grades": {"position": "C", "footprint": "C", "height": "N", "roof": "N", "appearance": "C", "date": "A"},
+        "sourceIds": ["med-zendrini", "med-atlante-brenta", "med-dalpaos", "med-brenta", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -1313,10 +1468,11 @@
         "eras": ["c1200"],
         "kind": "building",
         "height": 1.3,
-        "label": {"en": "Rialto crossing on boats", "it": "Passaggio di Rialto su barche"},
-        "note": {"en": "Dorigo reports a bridge around 1180. Malgarotto’s account implies 1173, four months after the December 1172 accident, and describes a crossing on large boats (burchi) and timber piles. The chronicle attributed to Tiepolo that he quotes describes the wider 1255 rebuild on piles and places the earlier crossing on boats (burchielle). This model follows the boat-supported reading. The open crossing has no roof, so the roof attribute does not apply (N). The modeled height of 1.3 m, deck width and profile, number and shape of the boats, landing ramps and clearance are conjectural. The 46 m length follows the later stone bridge; the sources consulted give no measured dimension of this crossing.", "it": "Dorigo riferisce di un ponte intorno al 1180. Il racconto di Malgarotto implica una data nel 1173, quattro mesi dopo l’incidente del dicembre 1172, e lo descrive su grossi burchi e pali di legno. La cronaca attribuita al Tiepolo che egli cita descrive il rifacimento più largo su pali del 1255 e colloca il passaggio precedente su barche (burchielle). Il modello segue la lettura del passaggio su barche. Il passaggio è scoperto, perciò la copertura non è pertinente (N). L’altezza di 1,3 m, la larghezza e il profilo dell’impalcato, il numero e la forma delle barche, le rampe e la luce libera sono congetturali. La lunghezza di 46 m segue quella del successivo ponte in pietra; le fonti consultate non danno alcuna misura di questo passaggio."},
+        "alternative": "boat-bridge",
+        "label": {"en": "Possible 12th-century boat bridge", "it": "Possibile ponte di barche del XII secolo"},
+        "note": {"en": "This optional reading shows a bridge on boats that later tradition places in the 12th century. By default, c. 1200 has no bridge here and people pay boatmen to cross. Andrea Dandolo’s 14th-century chronicle places the timber bridge that joined the two banks under 1264–1265, and says that people had until then paid the boatmen a quartarolo, a quarter of a denaro. Agazzi writes that late chronicles date a bridge to the 12th century, while reliable documents point to the 13th, before 1264. The earlier dates vary. Dorigo cites chronicle reports of about 1180 without naming them. Malgarotto’s modern account implies 1173, four months after an accident in December 1172, and describes a bridge partly on large boats (burchi) and partly on timber piles. The chronicle attributed to Tiepolo that he quotes says the bridge stood on large boats (burchielle) until it was rebuilt on piles in 1255. The model follows this last description. Its 1.3 m height, deck width and profile, number and shape of boats, landing ramps and clearance are conjectural. The 46 m length follows the later stone bridge, as the sources consulted give no measurement. The crossing is open, so the roof attribute does not apply (N).", "it": "Questa lettura facoltativa mostra un ponte su barche che la tradizione più tarda colloca nel XII secolo. Per impostazione, nel 1200 circa qui non c’è alcun ponte e si paga un barcaiolo per attraversare. La cronaca trecentesca di Andrea Dandolo colloca negli anni 1264–1265 il ponte di legno che unì le due rive e dice che fino ad allora si pagava ai barcaioli un quartarolo, un quarto di denaro. Agazzi scrive che le cronache tarde datano un ponte al XII secolo, mentre i documenti attendibili indicano il XIII, prima del 1264. Le date anteriori non concordano. Dorigo cita notizie di cronaca del 1180 circa senza nominarne le fonti. Il racconto moderno di Malgarotto implica il 1173, quattro mesi dopo un incidente del dicembre 1172, e descrive un ponte in parte su grossi burchi e in parte su pali di legno. La cronaca attribuita al Tiepolo che egli cita dice che il ponte poggiava su grandi burchielle fino al rifacimento su pali del 1255. Il modello segue quest’ultima descrizione. L’altezza di 1,3 m, la larghezza e il profilo dell’impalcato, il numero e la forma delle barche, le rampe e la luce libera sono congetturali. La lunghezza di 46 m segue quella del successivo ponte in pietra, perché le fonti consultate non danno alcuna misura. Il passaggio è scoperto, perciò la copertura non è pertinente (N)."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto", "med-dorigo", "med-modern-map"],
+        "sourceIds": ["med-rialto-dandolo", "med-rialto-agazzi", "med-rialto", "med-dorigo", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber"
       }
@@ -1340,9 +1496,9 @@
         "kind": "building",
         "height": 2.7,
         "label": {"en": "Rialto bridge on piles", "it": "Ponte di Rialto su pali"},
-        "note": {"en": "Malgarotto cites the chronicle for the rebuild on piles in 1255 and recounts the interruption in 1310. The fixed decks infer the rebuilt crossing around 1346. Its completion, width and height at that date are uncertain. The open crossing has no roof, so the roof attribute does not apply (N). The 46 m length follows the later stone bridge; the sources consulted give no measured dimension of this crossing.", "it": "Malgarotto cita la cronaca per la ricostruzione su pali del 1255 e ricorda l’interruzione del 1310. Gli impalcati fissi propongono l’aspetto del ponte ricostruito intorno al 1346. A quella data sono incerti il grado di completamento, la larghezza e l’altezza. Il passaggio è scoperto, perciò la copertura non è pertinente (N). La lunghezza di 46 m segue quella del successivo ponte in pietra; le fonti consultate non danno alcuna misura di questo passaggio."},
+        "note": {"en": "The date of the first timber bridge is disputed. Andrea Dandolo’s 14th-century chronicle places its building under 1264–1265, after a time when people paid boatmen to cross. Agazzi dates it to the 13th century, before 1264. The chronicle attributed to Tiepolo, quoted by Malgarotto, describes 1255 as a rebuild on piles of an earlier bridge on boats. In all three accounts a timber bridge stood well before 1346. A letter of 27 June 1310 says the conspirators raised the bridge. The width, height and condition of the fixed decks around 1346 are uncertain. The open crossing has no roof, so the roof attribute does not apply (N). The 46 m length follows the later stone bridge; the sources consulted give no measured dimension of this crossing.", "it": "La data del primo ponte di legno è discussa. La cronaca trecentesca di Andrea Dandolo ne colloca la costruzione negli anni 1264–1265, dopo un periodo in cui si pagavano i barcaioli per attraversare. Agazzi lo data al XIII secolo, prima del 1264. La cronaca attribuita al Tiepolo, citata da Malgarotto, descrive il 1255 come un rifacimento su pali di un precedente ponte su barche. In tutti e tre i racconti un ponte di legno esisteva ben prima del 1346. Secondo una lettera del 27 giugno 1310 i congiurati alzarono il ponte. Larghezza, altezza e stato degli impalcati fissi intorno al 1346 restano incerti. Il passaggio è scoperto, perciò la copertura non è pertinente (N). La lunghezza di 46 m segue quella del successivo ponte in pietra; le fonti consultate non danno alcuna misura di questo passaggio."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto", "med-dorigo", "med-modern-map"],
+        "sourceIds": ["med-rialto-letter", "med-rialto-dandolo", "med-rialto-agazzi", "med-rialto", "med-dorigo", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber",
         "base": 1.9
@@ -1367,9 +1523,9 @@
         "kind": "building",
         "height": 4.8,
         "label": {"en": "Rialto movable centre, open", "it": "Parte mobile di Rialto, aperta"},
-        "note": {"en": "Two short raised volumes mark the movable centre in its open position. The gap denotes navigation. The profile, hinge and deck clearance are unknown. The leaves belong to an open crossing with no roof (N).", "it": "Due brevi volumi rialzati indicano la parte mobile in posizione aperta. Il varco indica il passaggio delle imbarcazioni. Profilo, cerniere e luce libera restano ignoti. Le parti mobili appartengono a un passaggio scoperto, senza copertura (N)."},
+        "note": {"en": "A letter of 27 June 1310 reports that the conspirators raised the bridge. Two short raised volumes suggest the movable centre in its open position. The gap denotes navigation. The profile, hinge and deck clearance are unknown. The leaves belong to an open crossing with no roof (N).", "it": "Una lettera del 27 giugno 1310 riferisce che i congiurati alzarono il ponte. Due brevi volumi rialzati suggeriscono la parte mobile in posizione aperta. Il varco indica il passaggio delle imbarcazioni. Profilo, cerniere e luce libera restano ignoti. Le parti mobili appartengono a un passaggio scoperto, senza copertura (N)."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto", "med-modern-map"],
+        "sourceIds": ["med-rialto-letter", "med-rialto", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber",
         "base": 2.3
@@ -2304,9 +2460,9 @@
         "kind": "block",
         "height": 4,
         "label": {"en": "Dorsoduro parish and lagoon-edge blocks", "it": "Isolati di contrada e di riva a Dorsoduro"},
-        "note": {"en": "Mendicoli, Carità and San Gregorio anchor separated cores. The San Gregorio tile kiln appears in a 1197 rent. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Mendicoli, Carità e San Gregorio individuano nuclei distinti. La fornace di tegole di San Gregorio compare in una rendita del 1197. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
+        "note": {"en": "The model shows separate groups of houses at Mendicoli, Carità and San Gregorio. In June 1165 Bona gave Sant’Ilario the house where she lived in San Gregorio. It faced a canal at one end and a common lane at the other. A rent of 1197 mentions a tile kiln in the parish. The model suggests the scale of the neighbourhood. The house and kiln remain unlocated.", "it": "Il modello mostra nuclei di case distinti ai Mendicoli, alla Carità e a San Gregorio. Nel giugno 1165 Bona donò a Sant’Ilario la casa in cui abitava a San Gregorio. Un capo dava su un canale e l’altro su una calle comune. Una rendita del 1197 ricorda una fornace di tegole nella contrada. Il modello suggerisce le dimensioni dell’abitato. La casa e la fornace restano da localizzare."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
+        "sourceIds": ["med-dorigo", "med-niero", "gregorio-house", "med-modern-map"],
         "site": "medieval-dorsoduro",
         "material": "timber"
       }
@@ -2649,9 +2805,9 @@
         "kind": "block",
         "height": 4,
         "label": {"en": "New Malamocco village groups", "it": "Gruppi di case del nuovo borgo di Malamocco"},
-        "note": {"en": "Two low volumes suggest the small replacement settlement on the lagoon side. Its medieval streets, roofscape and growth rate are unresolved.", "it": "Due volumi bassi evocano il piccolo abitato sorto sulla riva lagunare. Vie, coperture e ritmo di crescita medievali rimangono incerti."},
+        "note": {"en": "The two low blocks suggest the settlement mentioned by witnesses in 1159–60. The houses, their number and the street layout are uncertain.", "it": "I due volumi bassi suggeriscono l’abitato ricordato dai testimoni nel 1159–60. Restano incerti la forma e il numero delle case e la disposizione delle vie."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-malamocco", "med-modern-map"],
+        "sourceIds": ["med-malamocco-oath", "med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -2692,9 +2848,9 @@
         "kind": "block",
         "height": 4.5,
         "label": {"en": "Groups by Murano’s parish churches and San Cipriano", "it": "Gruppi presso le chiese parrocchiali di Murano e San Cipriano"},
-        "note": {"en": "Corner dates three parish churches of Murano and the San Cipriano abbey before 1150, and Rando counts the chapels of the Murano pieve. Eight low, neutral volumes, two beside each church, suggest the communities around them. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D.", "it": "Corner data tre chiese parrocchiali di Murano e l’abbazia di San Cipriano prima del 1150, e Rando conta le cappelle della pieve di Murano. Otto bassi volumi di tinta neutra, due presso ciascuna chiesa, suggeriscono le comunità che le circondavano. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D."},
+        "note": {"en": "A record from 1054 names Santo Stefano and San Martino. A decree of 1068 names San Salvatore and a sale of 1111 places the priory of San Cipriano on Murano. Eight low, neutral volumes, two beside each church, suggest the communities around them. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D.", "it": "Un documento del 1054 nomina Santo Stefano e San Martino. Un decreto del 1068 nomina San Salvatore e una vendita del 1111 attesta il priorato di San Cipriano a Murano. Otto bassi volumi di tinta neutra, due presso ciascuna chiesa, suggeriscono le comunità che le circondavano. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D."},
         "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
-        "sourceIds": ["med-corner-murano", "med-rando-pievi", "med-dorigo", "med-modern-map"],
+        "sourceIds": ["murano-1054", "murano-promises", "murano-decree", "cipriano-sale", "med-rando-pievi", "med-dorigo", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -2747,9 +2903,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "Santo Stefano, Murano · church locator", "it": "Santo Stefano, Murano · indicatore della chiesa"},
-        "note": {"en": "Corner dates the church to about the beginning of the eleventh century. The point lies in today’s Campo Santo Stefano, which keeps the name. The church was gone by 1861 and its medieval plan is unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Corner data la chiesa intorno all’inizio dell’XI secolo. Il punto cade nell’attuale campo Santo Stefano, che ne conserva il nome. La chiesa non esisteva più nel 1861 e la sua pianta medievale è ignota. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "note": {"en": "A record of January 1054 names Santo Stefano. Its clergy promised obedience to Santa Maria in 1063 and 1109. An act of 1212 names the two churches together. Zanetti described the former church site by the campo and a surviving chapel in 1866. The position is approximate. The marker draws no building.", "it": "Un documento del gennaio 1054 nomina Santo Stefano. Il suo clero promise obbedienza a Santa Maria nel 1063 e nel 1109. Un atto del 1212 nomina insieme le due chiese. Nel 1866 Zanetti descrisse il sito della chiesa presso il campo e una cappella superstite. La posizione è indicativa. Il segno non disegna alcun edificio."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-corner-murano", "med-modern-map"],
+        "sourceIds": ["murano-1054", "murano-promises", "murano-1212", "murano-zanetti", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -2762,9 +2918,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "San Martino, Murano · church locator", "it": "San Martino, Murano · indicatore della chiesa"},
-        "note": {"en": "Corner records that the church already stood when Pietro Marcello gave it away in April 1137. The point lies on today’s Fondamenta San Martino, which keeps the name. The church was later demolished and its medieval plan is unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Corner riferisce che la chiesa esisteva già quando Pietro Marcello la cedette nell’aprile 1137. Il punto cade sull’attuale fondamenta San Martino, che ne conserva il nome. La chiesa fu poi demolita e la sua pianta medievale è ignota. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "note": {"en": "A record of January 1054 describes how the vicar of San Martino served Santa Maria. Corner also reports that Pietro Marcello gave the church away in 1137. The point follows the name of today’s Fondamenta San Martino. The medieval plan is unknown. The marker draws no building.", "it": "Un documento del gennaio 1054 descrive il servizio del vicario di San Martino presso Santa Maria. Corner riferisce anche che nel 1137 Pietro Marcello cedette la chiesa. Il punto si basa sul nome dell’attuale fondamenta San Martino. La pianta medievale è ignota. Il segno non disegna alcun edificio."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-corner-murano", "med-modern-map"],
+        "sourceIds": ["murano-1054", "murano-promises", "corner-martino", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -2777,9 +2933,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "San Salvatore, Murano · church locator", "it": "San Salvatore, Murano · indicatore della chiesa"},
-        "note": {"en": "Corner records that Domenico Moro built the church before his great-grandson’s gift of October 1143. Rando reports a fifth chapel of the Murano pieve by 1068, which her note identifies as San Salvatore. The point lies on today’s Rio Terà San Salvador, which keeps the name. The medieval plan is unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Corner riferisce che Domenico Moro costruì la chiesa prima della donazione del pronipote dell’ottobre 1143. Rando segnala una quinta cappella della pieve di Murano entro il 1068, che la sua nota identifica con San Salvatore. Il punto cade sull’attuale rio terà San Salvador, che ne conserva il nome. La pianta medievale è ignota. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "note": {"en": "An April 1068 decree says that the judge Domenico Mauro had San Salvatore built. It owed the same duties to Santa Maria as the other chapels. The church stood near today’s Rio Terà San Salvador. The medieval plan is unknown. The marker draws no building.", "it": "Un decreto dell’aprile 1068 riferisce che il giudice Domenico Mauro fece costruire San Salvatore. La chiesa aveva verso Santa Maria gli stessi obblighi delle altre cappelle. Sorgeva presso l’attuale rio terà San Salvador. La pianta medievale è ignota. Il segno non disegna alcun edificio."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-corner-murano", "med-rando-pievi", "med-modern-map"],
+        "sourceIds": ["murano-promises", "murano-decree", "corner-salvatore", "med-rando-pievi", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -2792,9 +2948,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "San Cipriano, Murano · abbey locator", "it": "San Cipriano, Murano · indicatore dell’abbazia"},
-        "note": {"en": "A ducal diploma of 1108 let the monks of San Cipriano leave Malamocco. Corner records that in February 1109 Pietro Gradenigo gave them empty land on Murano with a vineyard and a boat shelter, and that they moved into the new cloister after two years’ building. The point lies by today’s Calle San Cipriano, which keeps the name. The church was gone by 1861 and the medieval plan is unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Un diploma ducale del 1108 consentì ai monaci di San Cipriano di lasciare Malamocco. Corner riferisce che nel febbraio 1109 Pietro Gradenigo donò loro un terreno vuoto a Murano con una vigna e una cavana, e che dopo due anni di lavori si trasferirono nel nuovo chiostro. Il punto cade presso l’attuale calle San Cipriano, che ne conserva il nome. La chiesa non esisteva più nel 1861 e la pianta medievale è ignota. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "note": {"en": "The monks of San Cipriano had permission to leave Metamauco in September 1108. Pietro Gradenigo gave them land and a vineyard on Murano in February 1109. A sale on the public canal in October 1111 describes the monastery as already transferred. The map marks the area of today’s Calle San Cipriano and draws no building. The medieval plan is unknown.", "it": "I monaci di San Cipriano ottennero il permesso di lasciare Metamauco nel settembre 1108. Nel febbraio 1109 Pietro Gradenigo donò loro un terreno e una vigna a Murano. Una vendita sul canale pubblico dell’ottobre 1111 attesta che il monastero si era già trasferito. La carta indica la zona dell’attuale calle San Cipriano e non disegna alcun edificio. La pianta medievale è ignota."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-corner-murano", "med-modern-map"],
+        "sourceIds": ["cipriano-leave", "cipriano-land", "cipriano-sale", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -2874,9 +3030,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "Burano · two pievi", "it": "Burano · due pievi"},
-        "note": {"en": "Rando reports that the papal privilege of 1064 counts two pievi at Burano among the seven of the Torcello diocese, a list repeated in 1106 and 1187, and that one pievano of Burano signed the settlement of 1151. This supports a parish community on the island in both editions (C). Which churches they were and where the houses stood is not documented. The model of these editions draws Burano as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Rando riferisce che il privilegio papale del 1064 conta a Burano due delle sette pievi della diocesi di Torcello, elenco ripetuto nel 1106 e nel 1187, e che un pievano di Burano sottoscrisse l’accordo del 1151. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non sono documentate né le chiese né la posizione delle case. Il modello di queste edizioni rappresenta Burano come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "note": {"en": "The list of 1064 gives Burano two of the seven pievi under the bishop of Torcello. The text attributed to Paschal II and the privilege of 1187 repeat that list. Rando notes that only one priest from Burano signed the agreement of 1151. The repeated list cannot tell us how many churches were still in use. This supports a parish community on the island in both editions (C). Which churches they were and where the houses stood is not documented. The model of these editions draws Burano as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "L’elenco del 1064 attribuisce a Burano due delle sette pievi soggette al vescovo di Torcello. Lo ripetono il testo attribuito a Pasquale II e il privilegio del 1187. Rando segnala che un solo pievano di Burano sottoscrisse l’accordo del 1151. La ripetizione dell’elenco non permette di stabilire quante chiese fossero ancora in uso. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non sono documentate né le chiese né la posizione delle case. Il modello di queste edizioni rappresenta Burano come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-rando-pievi", "med-modern-map"],
+        "sourceIds": ["besta-torcello", "kehr-torcello", "med-rando-pievi", "med-modern-map"],
         "site": "medieval-burano-mazzorbo"
       }
     },
@@ -2889,9 +3045,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "Mazzorbo · pieve", "it": "Mazzorbo · pieve"},
-        "note": {"en": "Rando reports that the papal privilege of 1064 lists a pieve at Mazzorbo under the bishop of Torcello, a list repeated in 1106 and 1187. This supports a parish community on the island in both editions (C). Where its houses stood is not documented. The model of these editions draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Rando riferisce che il privilegio papale del 1064 elenca una pieve a Mazzorbo soggetta al vescovo di Torcello, elenco ripetuto nel 1106 e nel 1187. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non è documentata la posizione delle case. Il modello di queste edizioni rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "note": {"en": "The privilege of 1064 lists one pieve of Mazzorbo under the bishop of Torcello. The text attributed to Paschal II and the privilege of 1187 repeat the list. This supports a parish community on the island in both editions (C). Where its houses stood is not documented. The model of these editions draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Il privilegio del 1064 elenca una pieve di Mazzorbo soggetta al vescovo di Torcello. Il testo attribuito a Pasquale II e il privilegio del 1187 riprendono l’elenco. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non è documentata la posizione delle case. Il modello di queste edizioni rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-rando-pievi", "med-mazzorbo", "med-modern-map"],
+        "sourceIds": ["besta-torcello", "kehr-torcello", "med-rando-pievi", "med-mazzorbo", "med-modern-map"],
         "site": "medieval-burano-mazzorbo"
       }
     },

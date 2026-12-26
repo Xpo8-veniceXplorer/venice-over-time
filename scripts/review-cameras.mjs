@@ -6,7 +6,7 @@ import { pathToFileURL, URL } from 'node:url'
 import { chromium } from '@playwright/test'
 import { editions, legacyEditions, places, placesForEra } from '../src/catalog.js'
 import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evidence.js'
-import { earlyCoverageRows } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera, islandOrbit, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
@@ -114,7 +114,7 @@ export function plannedReviewRecords() {
     records.push({area:row.areaId,name:row.area,era:eras.get(row.eraId).label,
       state:row.status,form:row.gaps[0].en,photos})
   }
-  return records.concat(earlyCoverageRows.map(row => earlyRecord(row, eras.get(row.eraId))))
+  return records.concat(earlyReviewRows.map(row => earlyRecord(row, eras.get(row.eraId))))
 }
 
 function earlyRecord(row, era) {
@@ -164,14 +164,14 @@ function earlyRecord(row, era) {
         : 'The geographic pin locates the islet in the interval before its next known occupation levels.',
       { place:'early-ammiana', district:false })
       add('torcello-port', comparisonCameras.torcelloPort, eraId === 'c700'
-        ? 'Material colours distinguish the approximate quay and housing find locations.'
+        ? 'The stone quay and warehouse occupy Area 5000. The earlier date for the timber house replaces the warehouse with the house outline.'
         : 'The camera revisits Area 5000. The phase matrix places the stripping and abandonment of the timber house before this edition.',
       { place:'early-torcello', district:false })
     }
     add('torcello', comparisonCameras.torcello, {
       421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
-      c540: 'The quay and reused-brick warehouse footing mark the port site. The sixth-century start and the modeled warehouse plan are inferred.',
-      c700: 'Ground markers locate the quay and early housing evidence. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
+      c540: 'The stone quay appears only under the earlier dating. The warehouse belongs to a later phase.',
+      c700: 'The quay and the warehouse mark the harbour in the default reading. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
       c840: 'The early church floor and baptistery site mark the episcopal phase. The later church floor attributed to 864–867 follows this view.',
       c1000: 'The fixed view shows Torcello before the cathedral rebuilding begun in 1008.',
       c1050: 'The fixed view shows the Orseolo cathedral begun in 1008, raised by about 1050 in the default reading, without the campanile or Santa Fosca.',
@@ -186,7 +186,7 @@ function earlyRecord(row, era) {
       c840: 'The basin view shows the provisional ducal complex beside one proposed plan for the first San Marco.',
       c1000: 'The basin view shows the ducal centre as repaired after the fire of 976, with Pietro Tribuno’s civitas strip running west to Santa Maria Zobenigo.',
       c1050: 'The basin view shows the ducal centre still as repaired after 976, before the Contarini church of 1063, with the civitas strip behind it.',
-      c1100: 'The basin view shows the Contarini church of 1094 with its low brick domes beside the old castle, and the civitas behind them.',
+      c1100: 'The basin view shows the Contarini church of 1094 with its low brick domes and possible west porch beside the old castle, and the civitas behind them.',
       c1120: 'The basin view shows the Contarini church with its bare brick west narthex beside the old castle, in use again after the fire of 1106.',
       c1160: 'The basin view shows the Contarini church and its narthex beside the old castle, with the campanile at its full height of 1148–1156, still without a bell chamber.',
       c1200: 'The same basin view shows the basilica and the ducal precinct after Ziani’s works.',

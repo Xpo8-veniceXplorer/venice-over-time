@@ -1,12 +1,20 @@
 {
   "featureId": "torcello-cathedral-first",
   "eras": ["c700", "c840"],
-  "defaultReading": "gelichi",
+  "defaultReading": "lazzarini-pertusi",
   "churchNote": {
-    "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a 31 × 17 m envelope that follows this proposal: a rectangle inside the later cathedral, on its axis (C). The excavation plans (Leciejewicz, Tabaczyńska and Tabaczyński 1977; De Min 2000–2001) could not be consulted online, so the walls and exact extent remain unresolved. The exact plan, elevation and roof remain unresolved. The later floor attributed to 864–867 follows both editions. The cited Calaon chapter and Venturi thesis could not be checked directly online.",
-    "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro di 31 × 17 m che segue questa ipotesi: un rettangolo interno alla cattedrale successiva e allineato al suo asse (C). Non è stato possibile consultare online le piante di scavo (Leciejewicz, Tabaczyńska e Tabaczyński 1977; De Min 2000–2001), perciò murature ed estensione esatta restano incerte. Pianta esatta, alzati e copertura restano incerti. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni. Non è stato possibile consultare direttamente online il capitolo di Calaon e la tesi di Venturi citati."
+    "en": "Excavators found a cocciopesto floor, taken as that of the first church. Calaon dates the early church phase and the first baptistery to the late seventh or early eighth century, about fifty years after 639. Housley and colleagues date the baptistery to the end of the seventh century from coins and window glass, but keep 639 for the cathedral. Gorini also keeps 639 for the church. He places the baptistery at the end of the seventh century by building type and links it to Bishop Deusdedit I. The floor and baptistery may therefore still have been absent around 700. Scholars have proposed a rectangular first church with either one nave or three aisles. The coloured area follows the three-aisled proposal, on the axis of the later cathedral. Its 31 × 17 m rectangle is an estimate (C). The walls, exact extent, elevation and roof remain uncertain. Gorini attributes the later mosaic floor and chancel to Bishop Deusdedit II (864–867), largely from the mosaic’s style, so they are later than c. 840. The excavation plans and Venturi’s thesis have not been read.",
+    "it": "Gli scavi hanno individuato un pavimento in cocciopesto, ritenuto quello della prima chiesa. Calaon data la prima fase della chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo, circa cinquant’anni dopo il 639. Housley e colleghi datano il battistero alla fine del VII secolo in base a monete e vetri da finestra, ma mantengono il 639 per la cattedrale. Anche Gorini mantiene il 639 per la chiesa. Colloca il battistero alla fine del VII secolo in base alla tipologia edilizia e lo collega al vescovo Deusdedit I. Intorno al 700 il pavimento e il battistero potevano quindi ancora mancare. Per la prima chiesa gli studiosi hanno proposto una pianta rettangolare, a navata unica o a tre navate. L’area colorata segue l’ipotesi a tre navate, in asse con la cattedrale successiva. Il rettangolo di 31 × 17 m è una stima (C). Restano incerti i muri, l’estensione esatta, gli alzati e la copertura. Gorini attribuisce il successivo pavimento a mosaico e la recinzione del presbiterio al vescovo Deusdedit II (864–867), soprattutto in base allo stile del mosaico: sono quindi posteriori all’840 circa. Le piante di scavo e la tesi di Venturi non sono state lette."
   },
   "sources": {
+    "torcello-de-rubeis": {
+      "title": "De Rubeis, L’iscrizione del 639 di Santa Maria Assunta di Torcello tra miti e realtà (2020), pp. 101–108",
+      "url": "https://iris.unive.it/bitstream/10278/3734543/1/VENEZIA%208%20DE%20RUBEIS.pdf",
+      "rights": {
+        "en": "Source link only. Reproduction rights are unconfirmed.",
+        "it": "Solo collegamento alla fonte. Diritti di riproduzione da verificare."
+      }
+    },
     "torcello-gelichi-inscription": {
       "title": "Gelichi, L’archeologia nella laguna veneziana (2010), p. 13, nn. 54–55",
       "url": "https://serena.sharepress.it/rm/article/download/urn%3Anbn%3Ait%3Aunina-3084/5311#page=13",
@@ -16,21 +24,37 @@
       "title": "Lorenzoni, Il cantiere orseoliano di Torcello (1992)",
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/#Il_cantiere_orseoliano_di_Torcello",
       "rights": "Istituto della Enciclopedia Italiana."
+    },
+    "torcello-gorini-phases": {
+      "title": "Gorini, Proposta di un’analisi stratigrafica della Basilica di S. Maria Assunta di Torcello e del suo battistero (2000), cc. 395–398",
+      "url": "https://www.openstarts.units.it/handle/10077/16071",
+      "rights": {
+        "en": "Source link only. Reproduction rights are unconfirmed.",
+        "it": "Solo collegamento alla fonte. Diritti di riproduzione da verificare."
+      }
+    },
+    "torcello-housley-baptistery": {
+      "title": "Housley, Ammerman and McClennen, That Sinking Feeling (2004), pp. 148–149",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "rights": {
+        "en": "Source link only. Reproduction rights are unconfirmed.",
+        "it": "Solo collegamento alla fonte. Diritti di riproduzione da verificare."
+      }
     }
   },
   "readings": {
     "lazzarini-pertusi": {
-      "label": "Lazzarini / Pertusi",
+      "label": "Lazzarini / Pertusi / De Rubeis",
       "date": {
         "en": "639 (dedication under this reading)",
         "it": "639 (dedicazione secondo questa lettura)"
       },
       "dateGrade": "A",
       "note": {
-        "en": "Lazzarini and Pertusi attribute the stone to the first church at Torcello. Grade A refers to the dedication date recorded on the stone from the regnal year of Heraclius and the indiction. The stone names no place, so the link to Torcello remains inferred (C). The floor’s date is inferred from the excavated phase (C). The original studies by Lazzarini and Pertusi could not be checked directly online.",
-        "it": "Lazzarini e Pertusi attribuiscono la pietra alla prima chiesa di Torcello. Il grado A riguarda la data di dedicazione attestata dall’anno di regno di Eraclio e dall’indizione incisi sulla pietra. L’epigrafe non nomina il luogo, quindi il legame con Torcello resta inferito (C). Il pavimento si data separatamente in base alla fase individuata dagli scavi (C). Non è stato possibile consultare direttamente online gli studi originali di Lazzarini e Pertusi."
+        "en": "De Rubeis follows Lazzarini and Pertusi in placing the dedication at Torcello. Heraclius’s 29th regnal year and the 13th indiction overlap from 1 September to 5 October 639. Grade A applies only to the dedication date. The stone names no place. In 1895 it was found reused at the foot of the curved presbytery wall, below the ambulatory floor. De Rubeis proposes that it first stood on the church façade. The link to Torcello remains inferred (C), as does the date of the excavated floor (C).",
+        "it": "De Rubeis segue Lazzarini e Pertusi nell’attribuire la dedicazione a Torcello. Il 29° anno di regno di Eraclio e la XIII indizione coincidono dal 1° settembre al 5 ottobre 639. Il grado A riguarda solo la data della dedicazione. L’epigrafe non nomina il luogo. Nel 1895 la lastra fu rinvenuta in reimpiego alla base del muro semicircolare del presbiterio, sotto il pavimento dell’ambulacro. De Rubeis propone che in origine si trovasse sulla facciata della chiesa. Restano ipotetiche sia l’attribuzione a Torcello (C) sia la datazione del pavimento rinvenuto negli scavi (C)."
       },
-      "sourceIds": ["torcello-inscription-readings", "torcello-gelichi-inscription", "torcello-lorenzoni-dedication"]
+      "sourceIds": ["torcello-de-rubeis", "torcello-inscription-readings", "torcello-gelichi-inscription", "torcello-lorenzoni-dedication", "torcello-scavata-church-sequence", "torcello-gorini-phases", "torcello-housley-baptistery"]
     },
     "cessi": {
       "label": "Cessi",
@@ -43,7 +67,7 @@
         "en": "Cessi proposed that the stone came from Cittanova and was reused at Torcello. On that reading 639 dates a dedication at Cittanova. The Torcello church phase is inferred from the local excavations (C). Cessi’s 1944 account could not be checked directly online.",
         "it": "Cessi propose che la pietra provenisse da Cittanova e che fosse stata reimpiegata a Torcello. Secondo questa lettura il 639 data una dedicazione a Cittanova. La fase della chiesa di Torcello si deduce dagli scavi locali (C). Non è stato possibile consultare direttamente online il testo di Cessi del 1944."
       },
-      "sourceIds": ["torcello-inscription-readings", "torcello-scavata-church-sequence"]
+      "sourceIds": ["torcello-inscription-readings", "torcello-scavata-church-sequence", "torcello-gorini-phases", "torcello-housley-baptistery"]
     },
     "gelichi": {
       "label": "Gelichi",
@@ -56,7 +80,7 @@
         "en": "Gelichi questions the stone’s origin and authenticity. He proposes that the bishop may have moved to Torcello in the second half of the seventh century, consistent with the baptistery excavations. The church date shown here follows the excavated phase (C).",
         "it": "Gelichi mette in dubbio la provenienza e l’autenticità della pietra. Propone che il vescovo possa essersi trasferito a Torcello nella seconda metà del VII secolo, in accordo con gli scavi del battistero. La data della chiesa qui indicata segue la fase individuata dagli scavi (C)."
       },
-      "sourceIds": ["torcello-gelichi-inscription", "torcello-scavata-church-sequence"]
+      "sourceIds": ["torcello-gelichi-inscription", "torcello-scavata-church-sequence", "torcello-gorini-phases", "torcello-housley-baptistery"]
     }
   }
 }

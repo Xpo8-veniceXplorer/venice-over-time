@@ -10,8 +10,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "No count of inhabitants, hearths or houses exists for Venice around 1050. The proposed c. 1050 edition keeps the c. 1000 households and densities, removes those on the Rialto market ground of 1051 and adds a small hamlet at San Stin, about 1,796 households in all, every figure D. Nothing between the tithe list of 994–1008 and 1051 counts people.",
-      "it": "Non esiste alcun conteggio di abitanti, fuochi o case di Venezia intorno al 1050. L’edizione proposta del 1050 circa mantiene i nuclei familiari e le densità del 1000 circa, toglie quelli sul terreno del mercato di Rialto del 1051 e aggiunge un piccolo abitato a San Stin, circa 1.796 nuclei in tutto, ogni valore D. Nulla tra l’elenco delle decime del 994–1008 e il 1051 conta persone."
+      "en": "No count of inhabitants, hearths or houses exists for Venice around 1050. The proposed c. 1050 edition keeps the c. 1000 households and densities, removes those on the Rialto market ground of 1051 and adds a small hamlet at San Stin, 1,789 households proposed and 1,777 placed in the archipelago, all grade D. Nothing between the tithe list of 994–1008 and 1051 counts people.",
+      "it": "Non esiste alcun conteggio di abitanti, fuochi o case di Venezia intorno al 1050. L’edizione proposta del 1050 circa mantiene i nuclei familiari e le densità del 1000 circa, toglie quelli sul terreno del mercato di Rialto del 1051 e aggiunge un piccolo abitato a San Stin, 1.789 nuclei proposti e 1.777 collocati nell’arcipelago, tutti di grado D. Nulla tra l’elenco delle decime del 994–1008 e il 1051 conta persone."
     },
     "settle": {
       "en": "A count of households, hearths or tithe payers for Rivoalto in the first half of the 11th century, or the localities of the tithe list of 994–1008 read in full.",
@@ -209,6 +209,7 @@
   {
     "id": "c1050-murano-santo-stefano",
     "areaEditions": [
+      "northern-lagoon/c1050",
       "northern-lagoon/c1100"
     ],
     "places": [
@@ -216,29 +217,34 @@
     ],
     "status": "source",
     "text": {
-      "en": "Santo Stefano di Murano is first recorded in 1063, in a promise of its vicars produced in a trial of the mid-12th century; Corner dates it to about the beginning of the 11th century without a source. No locator for the demolished church was read, so it is held at c. 1050 and not drawn at c. 1100.",
-      "it": "Santo Stefano di Murano è attestata per la prima volta nel 1063, in una promissione dei suoi vicari prodotta in un processo della metà del XII secolo; Corner la data a circa l’inizio dell’XI secolo senza fonte. Non è stato letto alcun localizzatore della chiesa demolita, perciò è sospesa al 1050 circa e non è disegnata al 1100 circa."
+      "en": "A record from January 1054 describes customary duties of Santo Stefano and San Martino on Murano. No dated record confirms either church by the July 1051 cutoff. Both points first appear at c. 1100, at approximate sites.",
+      "it": "Un documento del gennaio 1054 descrive obblighi consueti di Santo Stefano e San Martino a Murano. Nessun documento datato conferma le due chiese entro il limite del luglio 1051. I due punti compaiono dal 1100 circa, in posizioni indicative."
     },
     "settle": {
-      "en": "The trial record in Ughelli, Italia sacra V, col. 1374, read in full, and the site of the church in a survey made before its demolition.",
-      "it": "Il verbale del processo in Ughelli, Italia sacra V, col. 1374, letto per intero, e il sito della chiesa in un rilievo anteriore alla demolizione."
+      "en": "A record before July 1051 or a dated archaeological phase at either church. A survey before demolition would help locate the later buildings.",
+      "it": "Un atto anteriore al luglio 1051 o una fase archeologica datata per una delle due chiese. Un rilievo anteriore alla demolizione aiuterebbe a localizzare gli edifici più tardi."
     },
     "notes": [
-      "research/notes/early/early-1050.md"
+      "research/notes/early/early-1050.md",
+      "research/notes/registers/islands-murano.md",
+      "research/notes/registers/answers-2026-12-14-c1000-c1100.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Ughelli V (1720), coll. 1373–1374, read in full: in January 1152 Patriarch Enrico Dandolo judged between Santa Maria and Santo Stefano of Murano. The plebanus produced two promises of the vicini, of October 1063 and June 1109, both beginning ‘Nos omnes Vicarii S. Stephani plebis Muriani’. So the church had vicars by October 1063 (date A, a primary record quoted in the judgement). No survey made before the demolition was found. The 1500 woodcut, already in the label register, and the surviving oratory, the former chapel of the Santissimo Sacramento, give a locator.",
-        "it": "Ughelli V (1720), coll. 1373–1374, letto per intero: nel gennaio 1152 il patriarca Enrico Dandolo giudicò tra Santa Maria e Santo Stefano di Murano. Il pievano presentò due promissioni dei vicini, dell’ottobre 1063 e del giugno 1109, che cominciano entrambe «Nos omnes Vicarii S. Stephani plebis Muriani». La chiesa aveva dunque vicari entro l’ottobre 1063 (data A, un documento primario citato nella sentenza). Non si è trovato un rilievo anteriore alla demolizione. La xilografia del 1500, già nel registro delle etichette, e l’oratorio superstite, l’antica cappella del Santissimo Sacramento, danno un localizzatore."
+        "en": "The January 1153 judgment quotes the 1054 record and promises of 1063 and 1109. The 1500 woodcut shows Santo Stefano and its tower. Zanetti places the former church by the campo and describes the surviving chapel. Neither fixes the medieval footprint.",
+        "it": "La sentenza del gennaio 1153 cita il documento del 1054 e le promesse del 1063 e 1109. La xilografia del 1500 mostra Santo Stefano e il campanile. Zanetti situa l’antica chiesa presso il campo e descrive la cappella superstite. Nessuna delle due fonti fissa la pianta medievale."
       },
       "next": {
-        "en": "The Napoleonic cadastre sheet of Murano, or Zanetti, Guida di Murano (1866), pp. 67–68, for the church’s site before demolition.",
-        "it": "Il foglio del catasto napoleonico di Murano, oppure Zanetti, Guida di Murano (1866), pp. 67–68, per il sito della chiesa prima della demolizione."
+        "en": "Compare the earliest survey of the parish with the excavation record and look for dated deeds predating 1052.",
+        "it": "Confrontare il primo rilievo della parrocchia con i dati di scavo e cercare atti datati anteriori al 1052."
       },
       "sources": [
-        "https://archive.org/details/bub_gb_dSy2h6jifCUC",
-        "https://it.wikipedia.org/wiki/Chiesa_di_Santo_Stefano_(Venezia%2C_Murano)"
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+        "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+        "https://archive.org/details/notiziestoriched00corn/page/n703/mode/1up",
+        "https://archive.org/details/notiziestoriched00corn/page/n704/mode/1up",
+        "https://doi.org/10.48644/khi_escidoc_64855"
       ]
     }
   },

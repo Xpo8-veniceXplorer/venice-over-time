@@ -58,10 +58,10 @@ function invert(matrix) {
 }
 
 // Weighted least squares of RSL on time in ka from AD 1000, treating points as
-// independent. Each point's calibrated 2σ range gives an age σ of a quarter
-// of its width, which enters the weight through the fitted rate (effective
-// variance), iterated to a fixed point. Published vertical errors count as one
-// standard deviation and scale up, never down, when the scatter exceeds them.
+// independent. We assume each calibrated range spans ±2σ, so a quarter of
+// its width enters the weight through the fitted rate (effective variance),
+// iterated to a fixed point. We treat each vertical error as one standard
+// deviation. The workbook gives no confidence level for that column.
 function weightedFit(points, values, columns) {
   let rate = 0
   let result
@@ -103,9 +103,16 @@ function workingByEdition(levels) {
 }
 
 function sensitivityCases(ledger, points) {
+  // For HAT–MSL the workbook gives no numeric limits. Keep its published
+  // error in both fits, even though the ledger estimates a tidal range.
+  const refit = combine => fitLevels({ ...ledger, points: points.map(point =>
+    point.rslErrorFromTermsM === undefined ? point
+      : { ...point, rslErrorM: combine(point.rslErrorFromTermsM, point.rslErrorM) }) })
   return {
     datumAtLowestTies: fitLevels(ledger, { datum: 'low' }),
     datumAtHighestTies: fitLevels(ledger, { datum: 'high' }),
+    errorsFromTerms: refit(error => error),
+    reportedErrorFloor: refit(Math.max),
     windowCalBP: Object.fromEntries(sensitivityWindows.map(window => [window, fitLevels(ledger, { window })])),
     withoutReference: Object.fromEntries([...new Set(points.map(reference))].map(name =>
       [name, fitLevels(ledger, { exclude: name })])),
@@ -116,7 +123,7 @@ export function deriveSeaLevels(ledger) {
   const levels = fitLevels(ledger)
   const { points, groups, fit } = levels
   const cases = sensitivityCases(ledger, points)
-  const caseLevels = [cases.datumAtLowestTies, cases.datumAtHighestTies,
+  const caseLevels = [cases.datumAtLowestTies, cases.datumAtHighestTies, cases.errorsFromTerms, cases.reportedErrorFloor,
     ...Object.values(cases.windowCalBP), ...Object.values(cases.withoutReference)]
   const north = weightedFit(points, levels.values, point =>
     [1, time(midYear(point)), Number(point.lat >= northLatitude)])
@@ -135,7 +142,7 @@ export function deriveSeaLevels(ledger) {
     const datumVariance = Object.entries(shares).reduce((sum, [group, share]) => sum + (groups[group].sigma * share) ** 2, 0)
     const sigma = Math.sqrt(fitVariance + datumVariance)
     // Low and high also cover every sensitivity case, so no tested datum tie,
-    // age window or omitted source moves the working level outside them.
+    // error weighting, age window or omitted source moves the working level outside them.
     const alternatives = caseLevels.map(alternative => working(alternative, year))
     const dated = points.filter(point => 1950 - point.calBP[1] <= year && year <= 1950 - point.calBP[0])
     return [eraId, {
@@ -152,7 +159,7 @@ export function deriveSeaLevels(ledger) {
   return {
     format: 1,
     ledger: 'sea-level-index-points.json',
-    method: 'Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, each converted to ZMPS by the middle of its datum group’s candidate ties. Working is the fitted mean at the edition year. Low and high are the wider of ±1σ (fit and datum-group uncertainty) and the range of working levels across the sensitivity cases. The levels are conditional on the linear model, independent point errors and the assumed conversion.',
+    method: 'Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, converted to ZMPS using the survey correction for the McClennen and Housley cores and the midpoint of the candidate ties for the other points. Working is the fitted mean at the edition year. Low and high are the wider of ±1σ (fit and datum-group uncertainty) and the range of working levels across the sensitivity cases. We treat the published vertical errors as 1σ for weighting. Their confidence level is unspecified. The errorsFromTerms fit uses the reconstructed errors wherever the workbook supplies explicit indicative limits. The reportedErrorFloor fit uses the larger of the published and reconstructed errors there. The levels are conditional on the linear model, independent point errors and the assumed conversion.',
     fit: {
       points: points.length,
       rateMmPerYear: round(fit.beta[1]),
@@ -174,6 +181,8 @@ export function deriveSeaLevels(ledger) {
     sensitivity: {
       datumAtLowestTies: workingByEdition(cases.datumAtLowestTies),
       datumAtHighestTies: workingByEdition(cases.datumAtHighestTies),
+      errorsFromTerms: workingByEdition(cases.errorsFromTerms),
+      reportedErrorFloor: workingByEdition(cases.reportedErrorFloor),
       windowCalBP: Object.fromEntries(Object.entries(cases.windowCalBP).map(([window, alternative]) => [window, workingByEdition(alternative)])),
       withoutReference: Object.fromEntries(Object.entries(cases.withoutReference).map(([name, alternative]) => [name, workingByEdition(alternative)])),
     },

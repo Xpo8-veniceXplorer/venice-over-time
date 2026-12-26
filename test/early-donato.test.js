@@ -7,8 +7,9 @@ import { earlyFeatureCard, earlyStory } from '../src/early-reader.js'
 import { donatoPartGrade, earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
-import { donatoId, donatoPlinth } from '../src/murano-donato.js'
-import { appearanceFieldsFor, appearanceFor } from '../src/period-materials.js'
+import { donatoEras, donatoId, donatoPlinth } from '../src/murano-donato.js'
+import { earlyRoofForm } from '../src/early-roof-forms.js'
+import { appearanceFieldsFor, appearanceFor, periodAppearanceSources } from '../src/period-materials.js'
 import { reviewCamera } from '../src/review-cameras.js'
 
 const channel = 'medieval-murano-donato-channel'
@@ -78,10 +79,10 @@ test('ordinary view retains the pickable arcade and leaves the stock extrusion s
         const towardsChurch = new Vector3(0, -1, 0)
         const hit = (x, z) => new Raycaster(new Vector3(x, 16, z), towardsChurch).intersectObject(model)[0]
         const brick = hit(0, 1.4)
-        // The blind bay is recessed. A ray through the open gallery meets the backing wall.
+        // One wall stands behind the blind bay and the open gallery (Rahtgens, figs. 5a-7a).
         assert.equal(brick.object.material.name, 'landmark-donato-brick')
         assert.ok(brick.point.y < donatoPlinth[3][1] - 0.45)
-        assert.ok(hit(0, 6).point.y < brick.point.y - 0.5)
+        for (const z of [1.4, 6]) assert.ok(Math.abs(hit(0, z).point.y - 3.4) < 0.01, `${era}: wall at ${z}`)
         assert.equal(hit(0.97, 1.4).object.material.name, 'landmark-donato-marble')
         assert.equal(hit(14, 2), undefined)
         for (const mesh of model.children) {
@@ -112,8 +113,8 @@ test('c. 1200 distinguishes apse fabric from nearby housing and the schematic gr
   const era = 'c1200'
   const { wall, trim, colour, roof } = appearanceFor(era, donatoId)
   assert.deepEqual([wall.grade, trim.grade, colour.grade, roof.grade], ['B', 'B', 'C', 'C'])
-  // The apse cone, nave gable and aisle lean-tos are carried back from the standing church and Ruskin's plan, as at
-  // c. 1160, and drawn by the church's own model. From 1197 the lagoon's kilns make the curved tiles that cover them.
+  // The apse cone, the nave, choir and transept gables and the aisle lean-tos follow the surveys Rahtgens prints, as at
+  // c. 1160, and are drawn by the church's own model. Local supply of curved tiles is documented by 1197.
   assert.equal(roof.value, 'clay-roof-tile')
   for (const edition of medieval) assert.equal(earlySiteRecord(donatoId, edition).properties.grades.roof, 'C', edition)
   // Santi Maria e Donato is a detailed site after 900, so neither the church nor its ground keeps a grade D.
@@ -136,23 +137,56 @@ test('c. 1200 distinguishes apse fabric from nearby housing and the schematic gr
   assert.match(earlyFeatureCard(stock, era, undefined, 'it'), /Nessun tipo di facciata assegnato · D · Segnaposto/)
 })
 
-test('each part of the church model takes its review grade from the c. 1200 and c. 1346 records, and none is D', () => {
-  for (const era of medieval) {
+test('each part of the church model takes its review grade from the record of its edition, and none is D', () => {
+  for (const era of donatoEras) {
+    const roofTone = era === 'c1160' ? 'donato-flanged-roof' : 'donato-roof'
     const model = earlySceneLandmarks(era, earlySiteFeatures(era).features).find(({ id }) => id === donatoId).build(false)
     const tones = model.children.map(mesh => mesh.material.name.replace('landmark-', ''))
-    assert.ok(tones.includes('donato-roof') && tones.includes('donato-nave'), era)
-    // The apse cone, nave gable and aisle lean-tos, and the plain nave and aisle walls, are inferred (C).
-    assert.deepEqual(['donato-roof', 'donato-nave'].map(tone => donatoPartGrade(era, 'appearance', tone)), ['C', 'C'], era)
+    // c. 1160 carries the marble trim back by inference (C). The later editions keep the recorded grade (B).
+    assert.deepEqual(Object.fromEntries(tones.map(tone => [tone, donatoPartGrade(era, 'material', tone)])), {
+      'donato-brick': 'B', 'donato-red-brick': 'B', 'donato-marble': era === 'c1160' ? 'C' : 'B', 'donato-nave': 'C', [roofTone]: 'C',
+    }, era)
+    assert.equal(donatoPartGrade(era, 'height', roofTone), undefined, era)
+    assert.equal(earlySiteRecord(donatoId, era).properties.grades.roof, 'C', era)
+    // The roofs, and the plain nave, aisle, choir and transept walls, are inferred (C).
+    assert.deepEqual([roofTone, 'donato-nave'].map(tone => donatoPartGrade(era, 'appearance', tone)), ['C', 'C'], era)
     for (const mode of ['appearance', 'material', 'colour']) {
       for (const tone of tones) assert.match(donatoPartGrade(era, mode, tone) ?? '', /^[ABC]$/, `${era}/${mode}/${tone}`)
     }
   }
   // The c. 1346 card gives the evidence for the walls, the marble trim and the roof covering in both languages.
   for (const [locale, patterns] of [
-    ['en', [/plain masses in the same brick/, /by 1346/, /marble shafts and inlay/, /curved clay tiles in 1197/]],
-    ['it', [/masse lisce dello stesso laterizio/, /entro il 1346/, /fusti e intarsi in marmo/, /canone in coppi del 1197/]],
+    ['en', [/plain masses in the same brick/, /any change by 1346 is unknown/, /marble shafts and inlay/, /curved clay tiles in 1197/]],
+    ['it', [/masse lisce dello stesso laterizio/, /modifiche entro il 1346 restano ignote/, /fusti e intarsi in marmo/, /canone in coppi del 1197/]],
   ]) {
     const card = earlyFeatureCard(donatoId, 'c1346', undefined, locale)
     for (const pattern of patterns) assert.match(card, pattern, `${locale} ${pattern}`)
+  }
+})
+
+test('the finishes of all three editions cite Rahtgens, record the early openings and assert none', () => {
+  const rahtgens = periodAppearanceSources['murano-donato-rahtgens']
+  assert.match(rahtgens.url, /sdonatozumuranou00raht/)
+  for (const era of ['c1160', ...medieval]) {
+    const { wall, trim, colour, roof, facade } = appearanceFor(era, donatoId)
+    assert.deepEqual([wall, trim, colour, roof, facade].map(({ grade }) => grade), ['B', era === 'c1160' ? 'C' : 'B', 'C', 'C', 'C'], era)
+    assert.equal(facade.value, 'none', era)
+    assert.equal(roof.value, era === 'c1160' ? 'roman-flanged-roof-tile' : 'clay-roof-tile', era)
+    assert.equal(earlyRoofForm(era, donatoId)?.form, 'mesh', era)
+    for (const field of [wall, trim, colour, roof, facade]) {
+      assert.ok(field.sourceIds.includes('murano-donato-rahtgens'), era)
+      assert.doesNotMatch(field.note.en, /no record gives/, era)
+      assert.doesNotMatch(field.note.it, /nessuna fonte ne dà/, era)
+    }
+    assert.match(facade.note.en, /blind arches and windows on the transept.*zigzag frieze.*could not establish/, era)
+    assert.match(facade.note.it, /arcate cieche e finestre antiche sul transetto.*fregio a zigzag.*non poté stabilire/, era)
+    for (const [locale, patterns] of [
+      ['en', [/draws no doors or windows there/, /gables of nave, choir and transept/, /timbers to the fourteenth or fifteenth century/]],
+      ['it', [/non vi disegna porte né finestre/, /due falde di navata, coro e transetto/, /capriate al XIV o XV secolo/]],
+    ]) {
+      const card = earlyFeatureCard(donatoId, era, undefined, locale)
+      for (const pattern of patterns) assert.match(card, pattern, `${era} ${locale} ${pattern}`)
+      assert.ok(card.includes(rahtgens.title[locale]), `${era} ${locale}`)
+    }
   }
 })

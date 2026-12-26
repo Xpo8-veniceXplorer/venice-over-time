@@ -78,6 +78,72 @@ test('the four church readings change the plan and its roof without moving the c
   assert.deepEqual(earlyDucalLandmarks('1500'), [])
 })
 
+// Metres from the outer south-west corner of the castle: x east along its south wall, y north along the Piazzetta.
+const castlePlan = () => {
+  const rings = id => {
+    const { type, coordinates } = features.find(({ properties }) => properties.id === id).geometry
+    return type === 'Polygon' ? coordinates : coordinates.map(([ring]) => ring)
+  }
+  const [origin, along] = rings('ducal-castrum')[0]
+  const metres = ([lng, lat]) => [(lng - origin[0]) * 111195 * Math.cos(origin[1] * Math.PI / 180), (lat - origin[1]) * 111195]
+  const [east, north] = metres(along)
+  const side = Math.hypot(east, north)
+  const local = point => {
+    const [x, y] = metres(point)
+    return [(x * east + y * north) / side, (y * east - x * north) / side]
+  }
+  const box = ring => {
+    const [xs, ys] = [0, 1].map(axis => ring.map(point => local(point)[axis]))
+    return { west: Math.min(...xs), east: Math.max(...xs), south: Math.min(...ys), north: Math.max(...ys) }
+  }
+  return { rings, local, box }
+}
+
+test('the north-west tower follows Galli beyond the north wall, clear of the entrance and all four churches', () => {
+  const { rings, local, box } = castlePlan()
+  const tower = rings('ducal-castrum-towers').map(box).reduce((a, b) => a.north > b.north ? a : b)
+  const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < .15, `${actual.toFixed(2)} m, expected ${expected} m`)
+  near(tower.east - tower.west, 14)
+  near(tower.south, 61)
+  near(tower.north, 75)
+  near(tower.south, box(rings('ducal-castrum')[0]).north)
+  assert.ok(tower.south > 59, 'the entrance 52–59 m north stays open')
+  assert.ok(tower.west < 0, 'the tower projects west')
+  // The tower is a rectangle on these axes, so a church is clear when no point along its outline falls inside.
+  for (const { geometry, properties: { id } } of features.filter(({ properties }) => properties.id.startsWith('ducal-first-'))) {
+    const outline = geometry.coordinates[0].map(local)
+    for (const [i, [x2, y2]] of outline.slice(1).entries()) {
+      const [x1, y1] = outline[i]
+      for (let t = 0; t <= 1; t += .01) {
+        const [x, y] = [x1 + t * (x2 - x1), y1 + t * (y2 - y1)]
+        assert.ok(x <= tower.west || x >= tower.east || y <= tower.south || y >= tower.north, id)
+      }
+    }
+  }
+})
+
+test('the hall leaves the south-west court open', () => {
+  const { rings, box } = castlePlan()
+  const court = box(rings('ducal-castrum')[1])
+  const hall = box(rings('ducal-castrum-hall')[0])
+  assert.ok(hall.south - court.south > 30, `${(hall.south - court.south).toFixed(1)} m of open court`)
+  assert.ok(hall.north < court.north && hall.west > court.west && hall.east < court.east)
+})
+
+test('the castle cites Galli at c. 840 and c. 1000 and discloses the canal and the conflicting tower', () => {
+  for (const era of ['c840', 'c1000']) {
+    for (const id of ['ducal-castrum', 'ducal-castrum-towers', 'ducal-castrum-hall']) {
+      assert.ok(earlySiteRecord(id, era).properties.sourceIds.includes('galli-1889-plan'), `${era} ${id}`)
+    }
+    const enclosure = earlySiteRecord('ducal-castrum', era).properties.note
+    assert.match(enclosure.en, /25\.70 m.*canal 7 m wide.*not drawn/)
+    assert.match(enclosure.it, /25,70 m.*canale largo 7 m.*Non è disegnato/)
+    const towers = earlySiteRecord('ducal-castrum-towers', era).properties.note
+    assert.match(towers.en, /MUVE places.*south-east.*Galli has no palace.*before 1173/)
+    assert.match(towers.it, /MUVE colloca.*sud-est.*Per Galli prima del 1173/)
+  }
+})
+
 test('the c. 840 enclosure exposes inferred masonry and unidentified rock in either language', () => {
   const id = 'ducal-castrum'
   const { wall, colour, roof } = appearanceFor('c840', id)
@@ -135,10 +201,25 @@ test('the c. 840 church cards show inferred grades and cite the project and cons
       assert.equal((card.match(/<dd>D<\/dd>/g) || []).length, 2, reading + '/' + locale)
       assert.ok(card.includes(sources.lorenzoni.url))
       assert.ok(card.includes(sources['will-829'].url))
+      assert.ok(card.includes(sources['john-deacon-829'].url))
+      assert.ok(card.includes(sources['translatio-marci'].url))
+      assert.match(card, /Giustiniano.*Giovanni.*Translatio.*(Jerusalem|Gerusalemme)/)
       assert.ok(card.includes(sources['will-829'].note[locale]))
       assert.ok(card.includes(sources['procuratoria-chronology'].url))
       assert.ok(card.includes(sources['basilica-timbers'].note[locale]))
     }
+  }
+})
+
+test('the restoration after 976 precedes Pietro II’s marble and gold chapel', () => {
+  for (const locale of ['en', 'it']) {
+    for (const id of ['ducal-castrum-hall', 'ducal-first-dorigo', 'ducal-first-dorigo-atrium']) {
+      const { note, sourceIds } = earlySiteRecord(id, 'c1000').properties
+      assert.match(note[locale], /976.*Pietro I Orseolo/)
+      assert.ok(sourceIds.includes('john-deacon-1001'))
+    }
+    const hall = earlySiteRecord('ducal-castrum-hall', 'c1000').properties.note[locale]
+    assert.match(hall, locale === 'it' ? /1004.*1006.*Pietro II.*cappella.*omette/ : /Pietro II.*chapel.*1004.*1006.*leaves/)
   }
 })
 
@@ -190,14 +271,19 @@ test('the main portal has three visible marble setbacks in c. 1346', () => {
   for (const overview of [false, true]) {
     const late = west('c1346', overview)
     const early = west('c1200', overview)
-    for (const [y, z] of [[2, 9], [2, 4]]) {
-      for (const meshes of [early, late]) {
-        assert.equal(firstHit(meshes, y, z).object.material.name, 'landmark-ink')
-      }
+    // The marble portal is open to its arch. The brick one closes its arch above a lower door.
+    for (const [z, earlyTone] of [[9, 'landmark-brick'], [4, 'landmark-ink']]) {
+      assert.equal(firstHit(early, 2, z)?.object.material.name, earlyTone)
+      assert.equal(firstHit(late, 2, z)?.object.material.name, 'landmark-ink')
     }
+    assert.ok(!early.some(mesh => mesh.material.name === 'landmark-trim'))
     for (const locations of [[[2, 9.3], [2, 9.5], [2, 9.75]], [[5.1, 4], [5.3, 4], [5.56, 4]]]) {
+      // One flat brick moulding frames the early arch, and nothing stands where the outermost marble band does.
+      const [inner, outer, beyond] = locations.map(([y, z]) => firstHit(early, y, z))
+      for (const hit of [inner, outer]) assert.equal(hit?.object.material.name, 'landmark-brick')
+      assert.ok(Math.abs(inner.point.x - outer.point.x) < .001)
+      assert.equal(beyond, undefined)
       const fronts = locations.map(([y, z]) => {
-        assert.equal(firstHit(early, y, z), undefined)
         const hit = firstHit(late, y, z)
         assert.ok(hit, `Missing marble face at ${y}, ${z}`)
         const { material } = hit.object
@@ -243,7 +329,7 @@ test('the Contarini roofs rise and the horses and Gothic basin works appear only
   assert.equal(front.grades.roof, 'C')
   assert.equal(front.grades.appearance, 'B')
   assert.ok(front.sourceIds.includes('sant-alipio') && front.sourceIds.includes('procuratoria-facade'))
-  const lowDomes = low.get('ducal-basilica').children[0].geometry.attributes.position
+  const lowDomes = low.get('ducal-basilica').children.find(mesh => mesh.material.name === 'landmark-brick').geometry.attributes.position
   const raisedDomes = high.get('ducal-basilica').children.find(mesh => mesh.material.name === 'landmark-lead')
   for (const [x, y] of [[12, 2], [-8.5, 2], [34, 1], [12, 22], [12, -20.5]]) {
     const peak = (points) => {

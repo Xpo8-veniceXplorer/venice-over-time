@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { setTimeout } from 'node:timers/promises'
 import { copy } from '../src/copy.js'
-import { editions } from '../src/catalog.js'
-import { earlyFeatureCard, earlyLandscapeCard } from '../src/early-reader.js'
+import { allPlaces, editions, nearestObservation } from '../src/catalog.js'
+import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { insideFootprint } from '../src/state.js'
+import { alternativeReading, insideFootprint, readState } from '../src/state.js'
 import { installSceneDoubles } from './support/scene-entry.js'
 
 const overlaps = [
@@ -112,13 +112,14 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
 })
 
 test('c. 1200 San Polo cards name the source readings and distinguish terrain fragments in English and Italian', () => {
+  // The Grand Canal bed is 1.35 m below the working level, the Rialto bank 0.80 m above it.
+  const surfaces = [-0.65 - 1.35, -0.65 + 0.80]
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
     const era = eras.find(e => e.id === 'c1200')
     const later = eras.find(e => e.id === 'c1346')
     const site = id => earlyFeatureCard('medieval-' + id, era.id, undefined, locale)
     const landscape = (id, water) => earlyLandscapeCard(id, era, { water, terrainReference: false }, locale)
-    assert.match(site('rialto-boats'), /1180.*1173.*1255.*burchielle/)
     assert.match(site('san-silvestro-palace'), /1164.*1156.*1182.*Minotto.*Corner.*Ca’ del Papa/)
     assert.match(site('san-polo-early'), /591.*c1200-built-ground-san-polo-1/)
     for (const water of waters) {
@@ -127,7 +128,7 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
         assert.ok(earlyFeatureCard(siteId, era.id, undefined, locale).includes(`data-early-terrain="${terrainId}"`))
         assert.ok(!earlyFeatureCard(siteId, later.id, undefined, locale).includes('data-early-terrain'))
         assert.ok(card.includes(`data-review-feature="${siteId}"`))
-        assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format([-1.97, 0.18][index]) + ' m ZMPS'))
+        assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format(surfaces[index]) + ' m ZMPS'))
       }
       // The basin took the second southern piece, which lay off the Molo.
       for (const [zone, count] of [['flats', flatsParts], ['north', 2], ['south', 1]]) {
@@ -139,6 +140,55 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
           }
           assert.ok(card.includes(`class="record-id">${id}</p>`))
         }
+      }
+    }
+  }
+})
+
+test('the c. 1200 Rialto reader offers the ferry by default and the boat bridge as its own reading, with or without Ca’ Loredan', () => {
+  const boats = 'medieval-rialto-boats'
+  const loredan = 'medieval-ca-loredan'
+  const place = allPlaces.find(({ id }) => id === 'ponte-di-rialto')
+  for (const [locale, shown] of [
+    ['en', { ferry: /The scene shows: Open canal, ferry omitted/, bridge: /The scene shows: Bridge on boats/ }],
+    ['it', { ferry: /La scena mostra: Canale libero, traghetto non disegnato/, bridge: /La scena mostra: Ponte su barche/ }],
+  ]) {
+    const eras = editions(locale)
+    const era = eras.find(({ id }) => id === 'c1200')
+    const empty = `<p>${copy[locale].early.noFeature}</p>`
+    for (const arcades of ['', 'possible-loredan']) {
+      for (const crossing of ['', 'boat-bridge']) {
+        const query = `?era=c1200&view=3d&place=${place.id}&arcades=${arcades}&crossing=${crossing}`
+        const label = `${locale} ${query}`
+        const state = readState(query, eras, allPlaces)
+        const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '#terrain')
+        const card = id => earlyFeatureCard(id, era.id, state.reading, locale, alternativeReading(era.id, state))
+
+        // The control, the sentence below it and the record button agree on the crossing.
+        const section = story.match(/<section[^>]*aria-labelledby="rialto-crossing-heading">.*?<\/section>/s)?.[0]
+        assert.ok(section, label)
+        assert.deepEqual([...section.matchAll(/<option value="([^"]*)"( selected)?>/g)].map(([, value, on]) => [value, Boolean(on)]),
+          [['', !crossing], ['boat-bridge', Boolean(crossing)]], label)
+        assert.match(section, crossing ? shown.bridge : shown.ferry, label)
+        assert.doesNotMatch(section, crossing ? shown.ferry : shown.bridge, label)
+        // Dandolo's evidence for the ferry stays in view under both readings.
+        for (const evidence of ['Dandolo', '1264–1265', 'quartarolo', 'p. 11', 'archive.org/details/rerumitalicarums121card/page/313/']) {
+          assert.ok(section.includes(evidence), `${label} ${evidence}`)
+        }
+
+        // Each reading opens only its own record, whatever the other one is set to.
+        for (const [id, on] of [[boats, crossing], [loredan, arcades]]) {
+          assert.equal(story.includes(`data-review-feature="${id}"`), Boolean(on), `${label} ${id}`)
+          if (on) assert.ok(card(id).includes(`c1200 / ${id}</p>`), `${label} ${id}`)
+          else assert.equal(card(id), empty, `${label} ${id}`)
+        }
+        if (!crossing) continue
+        // The bridge's own note, before the grades and the source list.
+        const note = card(boats).split('class="record-id"')[0]
+        for (const evidence of ['1180', '1173', '1255', 'burchielle', 'Dandolo', '1264–1265', 'quartarolo']) {
+          assert.ok(note.includes(evidence), `${label} ${evidence}`)
+        }
+        assert.ok(card(boats).includes('archive.org/details/rerumitalicarums121card/page/313/'), label)
       }
     }
   }

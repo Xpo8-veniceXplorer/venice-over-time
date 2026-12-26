@@ -119,11 +119,15 @@ Il Corner anticipa San Trovaso a prima del 1200. Riferisce che nel 1028 la chies
 
 **Open · Aperta**
 
-Corner’s account of San Giorgio Maggiore, pp. 467–481, gives no rebuilding after the earthquake of 1223 and no completion in 1229. It records the body of Saint Stephen brought from Constantinople in 1210, Honorius III’s privilege of 6 May 1224 and the consecration of the church in June 1419 by Bishop Tommasini. The date of 1229 therefore still rests on a single source.
+Corner’s account of San Giorgio Maggiore, pp. 467–481, mentions neither the earthquake nor a rebuilding completed in 1229. It records the body of Saint Stephen brought from Constantinople in 1210, Honorius III’s privilege of 6 May 1224 and the consecration of the church in June 1419 by Bishop Tommasini.
 
-Il racconto del Corner su San Giorgio Maggiore, pp. 467–481, non riporta una ricostruzione dopo il terremoto del 1223 né un completamento nel 1229. Registra il corpo di Santo Stefano portato da Costantinopoli nel 1210, il privilegio di Onorio III del 6 maggio 1224 e la consacrazione della chiesa nel giugno 1419 per mano del vescovo Tommasini. La data del 1229 poggia ancora su una sola fonte.
+Updated 26 December 2026. INGV’s CFTI5Med dates the earthquake to 25 December 1222 and reports damage to one side of the monastery. A marginal note in a manuscript of Dandolo’s chronicle puts the collapse of that side at Christmas 1223. It probably means the same earthquake, with the year counted from Christmas, but the note does not state its calendar. The abbey also gives 1223. Sansovino’s 1229 is a later writer’s date for the earthquake, not for a finished rebuilding. Cicogna attributes the rebuilding to Doge Pietro Ziani and gives no completion year. No source read here documents a completion, so its date stays open.
 
-[Corner, Notizie storiche (1758)](https://archive.org/details/notiziestoriched00corn)
+Il racconto del Corner su San Giorgio Maggiore, pp. 467–481, non menziona né il terremoto né una ricostruzione conclusa nel 1229. Registra il corpo di Santo Stefano portato da Costantinopoli nel 1210, il privilegio di Onorio III del 6 maggio 1224 e la consacrazione della chiesa nel giugno 1419 per mano del vescovo Tommasini.
+
+Aggiornamento del 26 dicembre 2026. Il CFTI5Med dell’INGV data il terremoto al 25 dicembre 1222 e riferisce danni a un lato del monastero. Una nota marginale in un manoscritto della cronaca del Dandolo pone il crollo di quel lato al Natale del 1223. Si tratta probabilmente dello stesso terremoto, con l’anno contato dal Natale, ma la nota non indica il computo usato. Anche l’abbazia dà il 1223. Il 1229 del Sansovino è la data che un autore più tardo assegna al terremoto, non a una ricostruzione conclusa. Il Cicogna attribuisce la ricostruzione al doge Pietro Ziani e non indica un anno di completamento. Nessuna fonte qui letta documenta il completamento, la cui data resta aperta.
+
+[Corner, Notizie storiche (1758)](https://archive.org/details/notiziestoriched00corn) · [CFTI5Med, 00089](https://storing.ingv.it/cfti/cfti5/quake.php?00089IT) · [Muratori, RIS XII, cols 343–344](https://archive.org/details/RerumItalicarumScriptores12/page/n199/mode/1up) · [Sansovino, c. 81v](https://archive.org/details/bub_gb_sq5Jp3rZIJYC/page/n184/mode/1up) · [Cicogna IV, p. 532](https://archive.org/details/bub_gb_z2GK_8DveYAC/page/n541/mode/1up) · [Evidence · Prove](../early/gaps-lagoon-medieval-sites.md#early-san-giorgio-fabric)
 
 ## `islands-medieval-torcello-monasteries`
 

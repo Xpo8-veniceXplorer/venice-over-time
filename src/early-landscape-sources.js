@@ -35,20 +35,44 @@ export const earlyLandscapeSources = {
       it: 'La lettera del 537–538 descrive abitazioni sparse e terreni trattenuti da rami intrecciati. Offre un quadro regionale senza localizzare attività a Rivoalto o Olivolo.',
     },
   },
+  simonettiBrenta: {
+    title: 'Simonetti, Acque e dissesto idrogeologico nel Padovano (2022), pp. 160–162',
+    url: 'https://doi.org/10.17464/9788891932396_11',
+    note: {
+      en: 'Simonetti dates the cut above Noventa to 1142. The water probably followed an old bed near Stra. He dates the peace to 1144 or 1146 and cites testimony of 1174 about a bank by the abbey.',
+      it: 'Simonetti data al 1142 il taglio a monte di Noventa. L’acqua seguì probabilmente un antico alveo presso Stra. Lo studioso data la pace al 1144 o al 1146 e cita testimonianze del 1174 su un argine presso l’abbazia.',
+    },
+  },
+  gregorioSale: {
+    title: 'Corner, Ecclesiae Venetae IX, p. 376',
+    url: 'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=388',
+    note: {
+      en: 'The deed of 1140 describes one wet plot and the width of a new channel. The limits of the marsh remain unknown.',
+      it: 'L’atto del 1140 descrive un terreno coperto d’acqua e indica la larghezza di un rio nuovo. I confini della palude restano ignoti.',
+    },
+  },
+  pactBrenta: {
+    title: 'Corner, Ecclesiae Venetae IX, p. 338',
+    url: 'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=350',
+    note: {
+      en: 'The peace agreement allows mills as compensation for damage from the cut. It gives no date for the work and no line for the new banks.',
+      it: 'Il patto di pace consente la costruzione di mulini a risarcimento dei danni del taglio. Non precisa la data dei lavori né il tracciato delle nuove sponde.',
+    },
+  },
   moineBrenta: {
     title: 'Moine, Corrò and Primon, Paesaggi artificiali a Venezia (2017), §9.2, pp. 208–211',
     url: 'https://iris.unive.it/retrieve/e4239ddc-99b2-7180-e053-3705fe0a3322/mira-libro-cianografica-compressed.pdf',
     note: {
-      en: 'The first written mention of the Brenta’s cut into the lagoon at Sant’Ilario is a document of 1143–1146.',
-      it: 'La prima menzione scritta del taglio del Brenta in laguna a Sant’Ilario è un documento del 1143–1146.',
+      en: 'The authors place the first written reference to the cut in 1143–1146. This range dates the record.',
+      it: 'Gli autori collocano la prima menzione scritta del taglio nel 1143–1146. L’intervallo si riferisce al documento.',
     },
   },
   torcelloRenewal1008: {
     title: 'John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171',
     url: 'https://archive.org/details/cronachevenezian00mont/page/171/mode/1up',
     note: {
-      en: 'Bishop Orso Orseolo began renewing the decayed church of Santa Maria at Torcello in 1008.',
-      it: 'Il vescovo Orso Orseolo iniziò nel 1008 a rinnovare la chiesa fatiscente di Santa Maria a Torcello.',
+      en: 'John writes that in 1008 Doge Pietro II had the house and church of Santa Maria renewed when his son Orso became bishop. Lorenzoni identifies the church as the cathedral of Torcello.',
+      it: 'Giovanni scrive che nel 1008 il doge Pietro II fece rinnovare la casa e la chiesa di Santa Maria quando suo figlio Orso divenne vescovo. Lorenzoni identifica la chiesa con la cattedrale di Torcello.',
     },
   },
   lorenzoniTorcello: {
@@ -100,11 +124,11 @@ export const earlyLandscapeSources = {
     },
   },
   cornerSantaFosca1011: {
-    title: 'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572',
-    url: 'https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up',
+    title: 'Corner · Ecclesiae Torcellanae I, p. 93',
+    url: 'https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg',
     note: {
-      en: 'A deed of 1011 records two sisters of Torcello giving rents to the church of Santa Fosca, already built.',
-      it: 'Un atto del 1011 registra due sorelle di Torcello che assegnano rendite alla chiesa di Santa Fosca, già costruita.',
+      en: 'Maria and Bona gave their share of land and marshes at Rugia to Santa Fosca. The deed of January 1011/12 gives no site or plan for the church.',
+      it: 'Maria e Bona donarono la loro parte di terre e paludi a Rugia a Santa Fosca. L’atto del gennaio 1011/12 non indica né il sito né la pianta della chiesa.',
     },
   },
 }

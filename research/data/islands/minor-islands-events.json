@@ -13,35 +13,36 @@
    "id": "san-servolo-1109-nuns",
    "island": "san-servolo",
    "label": {
-    "en": "Nuns of Santi Basso e Leone settle on San Servolo",
-    "it": "Le monache dei Santi Basso e Leone si stabiliscono a San Servolo"
+    "en": "The nuns of Santi Basso e Leone receive the church of San Servolo",
+    "it": "Le monache dei Santi Basso e Leone ricevono la chiesa di San Servolo"
    },
    "kind": "foundation",
    "earliest": "1109-02",
-   "latest": "1109-02",
+   "latest": "1110-02",
    "location": [
     12.35736,
     45.41861
    ],
    "locator": "label-only",
    "osm": "way/172262441",
-   "primary": false,
+   "primary": true,
    "sources": [
-    "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up",
-    "https://archive.org/details/veneziaelesuelag22corr/page/495/mode/1up"
+    "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+    "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+    "https://archive.org/details/notiziestoriched00corn/page/n562/mode/1up"
    ],
-   "grade": "C",
+   "grade": "A",
    "note": {
-    "en": "Corner (1758, p. 488) and Venezia e le sue lagune (1847, p. 495): Benedictine monks from 819; the nuns of Malamocco from 1109; the convent rebuilt then. A church with a small convent in c. 1200 and c. 1346. No form or position.",
-    "it": "Corner (1758, p. 488) e Venezia e le sue lagune (1847, p. 495): monaci benedettini dall'819; le monache di Malamocco dal 1109, quando il convento fu rifatto. Una chiesa con un piccolo convento nel 1200 e 1346 circa. Nessuna forma né posizione."
+    "en": "Corner prints February 1109 with indiction II in the deed. His commentary reads indiction III and converts the year to 1110. The grant falls within those limits. It dates neither the nuns’ arrival nor any rebuilding. The abbot grants stone and timber buildings without a plan.",
+    "it": "Nell’atto Corner stampa febbraio 1109 con indizione II. Nel commento legge indizione III e converte l’anno in 1110. La concessione rientra in questi limiti. Non data né l’arrivo delle monache né una ricostruzione. L’abate concede edifici in muratura e legno senza indicarne la pianta."
    }
   },
   {
    "id": "san-secondo-1034-nunnery",
    "island": "san-secondo",
    "label": {
-    "en": "Church and nunnery built by the Baffo family",
-    "it": "Chiesa e monastero costruiti dalla famiglia Baffo"
+    "en": "Traditional date of the Baffo church and nunnery",
+    "it": "Data tradizionale della chiesa e del monastero dei Baffo"
    },
    "kind": "foundation",
    "earliest": "1034",
@@ -55,12 +56,15 @@
    "primary": false,
    "sources": [
     "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up",
-    "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up"
+    "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up",
+    "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n47/mode/1up",
+    "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n48/mode/1up",
+    "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n19/mode/1up"
    ],
    "grade": "C",
    "note": {
-    "en": "Corner (p. 274) and the 1847 description (p. 489): a small nunnery of 1034. Dominicans followed the nuns; the church was rebuilt in 1608 (1847, p. 490).",
-    "it": "Corner (p. 274) e la descrizione del 1847 (p. 489): un piccolo monastero del 1034. Ai monache seguirono i domenicani; la chiesa fu riedificata nel 1608 (1847, p. 490)."
+    "en": "Corner (p. 274) gives 1034 as tradition. A grant names the church in September 1089. An abbess is recorded in July 1138. The Dominicans followed the nuns. The church was rebuilt in 1608 (1847, p. 490).",
+    "it": "Corner (p. 274) riporta il 1034 come data tradizionale. Una concessione nomina la chiesa nel settembre 1089. Una badessa è attestata nel luglio 1138. Alle monache seguirono i domenicani. La chiesa fu riedificata nel 1608 (1847, p. 490)."
    }
   },
   {
@@ -72,7 +76,7 @@
    },
    "kind": "foundation",
    "earliest": "1141",
-   "latest": "1141",
+   "latest": "1143",
    "location": [
     12.33551,
     45.41077
@@ -81,13 +85,14 @@
    "osm": "way/23074603",
    "primary": false,
    "sources": [
+    "https://archive.org/details/rerumitalicarums121card/page/239/mode/1up",
     "https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up",
     "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up"
    ],
    "grade": "C",
    "note": {
-    "en": "Corner (p. 485), after Dandolo, gives 1141; the 1847 text (p. 488), whose text layer reads 1151 (not checked on the image), says only a window of the hospital survived in the island's wall.",
-    "it": "Corner (p. 485), da Dandolo, indica il 1141; il testo del 1847 (p. 488), il cui livello di testo legge 1151 (non verificato sull'immagine), dice che dell'ospedale restava solo una finestra nel muro dell'isola."
+    "en": "Corner (p. 485) gives 1141. A marginal addition to Dandolo places the foundation around 1141–1143 without naming the year. The 1847 text (p. 488), whose text layer reads 1151 (not checked on the image), says only a window of the hospital survived in the island's wall.",
+    "it": "Corner (p. 485) indica il 1141. Un’aggiunta a margine di Dandolo colloca la fondazione nel 1141–1143 circa senza specificare l’anno. Il testo del 1847 (p. 488), il cui livello di testo legge 1151 (non verificato sull'immagine), dice che dell'ospedale restava solo una finestra nel muro dell'isola."
    }
   },
   {
@@ -189,12 +194,14 @@
    "primary": false,
    "sources": [
     "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/",
-    "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up"
+    "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up",
+    "https://archive.org/details/cennistoricisull00frar/page/41/mode/1up",
+    "https://archive.org/details/cronacadellaguer00chin/page/n83/mode/1up"
    ],
    "grade": "C",
    "note": {
-    "en": "The Ministry record and the 1847 text (p. 487): dismantled by public order and the inhabitants moved to Venice.",
-    "it": "La scheda del Ministero e il testo del 1847 (p. 487): smantellata per ordine pubblico e gli abitanti trasferiti a Venezia."
+    "en": "Frari (1837, p. 41), cited by the 1847 account, gives 1379 or 1380 for the transfer of the inhabitants to Venice. Chinazzo (p. 74) dates the Genoese withdrawal and destruction of houses to October 1379. The two events may have occurred at different times.",
+    "it": "Frari (1837, p. 41), citato nel testo del 1847, colloca il trasferimento degli abitanti a Venezia nel 1379 o nel 1380. Chinazzo (p. 74) data il ritiro dei genovesi e la distruzione delle case all’ottobre 1379. I due eventi potrebbero essere avvenuti in momenti diversi."
    }
   },
   {
@@ -1786,8 +1793,8 @@
     {
      "island": "san-giacomo-in-paludo",
      "reason": {
-      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a hospice of 1046, Cistercian nuns from 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
-      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): un ospizio del 1046, monache cistercensi dal 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a grant of marsh for a hospice around 1146, Cistercian nuns by 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
+      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): una concessione di palude per un ospizio verso il 1146, monache cistercensi già nel 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     },
     {
@@ -2139,8 +2146,8 @@
     {
      "island": "san-giacomo-in-paludo",
      "reason": {
-      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a hospice of 1046, Cistercian nuns from 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
-      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): un ospizio del 1046, monache cistercensi dal 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a grant of marsh for a hospice around 1146, Cistercian nuns by 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
+      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): una concessione di palude per un ospizio verso il 1146, monache cistercensi già nel 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     },
     {
@@ -2563,8 +2570,8 @@
     {
      "island": "san-giacomo-in-paludo",
      "reason": {
-      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a hospice of 1046, Cistercian nuns from 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
-      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): un ospizio del 1046, monache cistercensi dal 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a grant of marsh for a hospice around 1146, Cistercian nuns by 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
+      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): una concessione di palude per un ospizio verso il 1146, monache cistercensi già nel 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     },
     {
@@ -2975,8 +2982,8 @@
     {
      "island": "san-giacomo-in-paludo",
      "reason": {
-      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a hospice of 1046, Cistercian nuns from 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
-      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): un ospizio del 1046, monache cistercensi dal 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a grant of marsh for a hospice around 1146, Cistercian nuns by 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
+      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): una concessione di palude per un ospizio verso il 1146, monache cistercensi già nel 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     },
     {
@@ -3421,8 +3428,8 @@
     {
      "island": "san-giacomo-in-paludo",
      "reason": {
-      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a hospice of 1046, Cistercian nuns from 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
-      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): un ospizio del 1046, monache cistercensi dal 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a grant of marsh for a hospice around 1146, Cistercian nuns by 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
+      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): una concessione di palude per un ospizio verso il 1146, monache cistercensi già nel 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     },
     {
@@ -3881,8 +3888,8 @@
     {
      "island": "san-giacomo-in-paludo",
      "reason": {
-      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a hospice of 1046, Cistercian nuns from 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
-      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): un ospizio del 1046, monache cistercensi dal 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a grant of marsh for a hospice around 1146, Cistercian nuns by 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964. Held here until its outlines are fitted to a dated source.",
+      "it": "Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): una concessione di palude per un ospizio verso il 1146, monache cistercensi già nel 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     },
     {
@@ -4388,8 +4395,8 @@
      "appearance": "C",
      "shoreline": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the orthophotos. The registered layers are labelled 1994 and 2000, but those are layer names: their capture dates over these islands are unconfirmed (the Murano register found an August 1996 capture in the '1994' layer), and no frame identifier was recorded. So extent, footprint and shoreline are C, and a building is admitted only where both layers show it. A needs the frame identifier, the capture date, the coverage and a measured agreement for each island. Heights carried from Today, and the 1998 photographs and the Comune's pages of about 2001, are C for 1997. Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a hospice of 1046, Cistercian nuns from 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto alle ortofoto. I livelli registrati si chiamano 1994 e 2000, ma sono nomi di livello: le date di ripresa su queste isole non sono confermate (il registro di Murano ha trovato una ripresa dell'agosto 1996 nel livello '1994'), e non è stato registrato alcun identificativo di fotogramma. Quindi estensione, impronta e contorno sono C, e un edificio è ammesso solo dove entrambi i livelli lo mostrano. Il grado A richiede l'identificativo del fotogramma, la data di ripresa, la copertura e una concordanza misurata per ogni isola. Le altezze riportate da oggi, le fotografie del 1998 e le pagine del Comune del 2001 circa sono C per il 1997. Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): un ospizio del 1046, monache cistercensi dal 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the orthophotos. The registered layers are labelled 1994 and 2000, but those are layer names: their capture dates over these islands are unconfirmed (the Murano register found an August 1996 capture in the '1994' layer), and no frame identifier was recorded. So extent, footprint and shoreline are C, and a building is admitted only where both layers show it. A needs the frame identifier, the capture date, the coverage and a measured agreement for each island. Heights carried from Today, and the 1998 photographs and the Comune's pages of about 2001, are C for 1997. Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a grant of marsh for a hospice around 1146, Cistercian nuns by 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto alle ortofoto. I livelli registrati si chiamano 1994 e 2000, ma sono nomi di livello: le date di ripresa su queste isole non sono confermate (il registro di Murano ha trovato una ripresa dell'agosto 1996 nel livello '1994'), e non è stato registrato alcun identificativo di fotogramma. Quindi estensione, impronta e contorno sono C, e un edificio è ammesso solo dove entrambi i livelli lo mostrano. Il grado A richiede l'identificativo del fotogramma, la data di ripresa, la copertura e una concordanza misurata per ogni isola. Le altezze riportate da oggi, le fotografie del 1998 e le pagine del Comune del 2001 circa sono C per il 1997. Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): una concessione di palude per un ospizio verso il 1146, monache cistercensi già nel 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964."
      }
     },
     "santa-cristina": {
@@ -4899,8 +4906,8 @@
      "appearance": "C",
      "shoreline": "C",
      "basis": {
-      "en": "Building footprints come from the regional CTRN layer, a survey of its own, earlier date, and OpenStreetMap, which gives no survey date; their agreement does not fix the present state, so footprints are C until checked against a dated current measurement, such as a dated orthophoto. The shoreline is graded separately: OpenStreetMap's coastline is undated and the CTRN building layer does not measure shorelines, so it is C until a dated survey of the shore is read. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a hospice of 1046, Cistercian nuns from 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964.",
-      "it": "Le impronte degli edifici vengono dal livello regionale CTRN, un rilievo di data propria e anteriore, e da OpenStreetMap, che non dà una data di rilievo; il loro accordo non fissa lo stato attuale, quindi le impronte sono C finché non si confrontano con una misura attuale datata, come un'ortofoto datata. Il contorno è graduato a parte: la linea di costa di OpenStreetMap non è datata e il livello CTRN degli edifici non misura le rive, quindi è C finché non si legge un rilievo datato della riva. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): un ospizio del 1046, monache cistercensi dal 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964."
+      "en": "Building footprints come from the regional CTRN layer, a survey of its own, earlier date, and OpenStreetMap, which gives no survey date; their agreement does not fix the present state, so footprints are C until checked against a dated current measurement, such as a dated orthophoto. The shoreline is graded separately: OpenStreetMap's coastline is undated and the CTRN building layer does not measure shorelines, so it is C until a dated survey of the shore is read. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Researched in the burano-torcello register (PR #394, event bt-sgp-convent): a grant of marsh for a hospice around 1146, Cistercian nuns by 1238, friars from 1469, the convent suppressed and demolished between 1810 and 1837. The Comune (about 2001) gives six buildings of a former military post, abandoned in 1964.",
+      "it": "Le impronte degli edifici vengono dal livello regionale CTRN, un rilievo di data propria e anteriore, e da OpenStreetMap, che non dà una data di rilievo; il loro accordo non fissa lo stato attuale, quindi le impronte sono C finché non si confrontano con una misura attuale datata, come un'ortofoto datata. Il contorno è graduato a parte: la linea di costa di OpenStreetMap non è datata e il livello CTRN degli edifici non misura le rive, quindi è C finché non si legge un rilievo datato della riva. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Studiata nel registro di burano-torcello (PR #394, evento bt-sgp-convent): una concessione di palude per un ospizio verso il 1146, monache cistercensi già nel 1238, frati dal 1469, il convento soppresso e demolito tra il 1810 e il 1837. Il Comune (2001 circa) indica sei fabbricati di un ex presidio militare, abbandonato nel 1964."
      }
     },
     "santa-cristina": {

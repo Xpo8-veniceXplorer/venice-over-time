@@ -6,26 +6,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "The model’s Olivolo tidal channel covers Santa Ternita’s parish core and its whole 80 m disc, though a sale of February 1130 there conveys half a stone house with a vineyard, a garden, a fishpond, a well and an oven. The church is a locator and draws no hamlet.",
-      "it": "Il canale di marea di Olivolo del modello copre il nucleo parrocchiale di Santa Ternita e tutto il suo disco di 80 m, benché una vendita del febbraio 1130 vi trasferisca metà di una casa di pietra con vigna, orto, peschiera, pozzo e forno. La chiesa è un indicatore e non ha abitato."
+      "en": "Where was the bank of the Olivolo channel at Santa Ternita in the 12th century, and what was the medieval plan of the church? A sale of February 1130 records a stone house, vineyard, garden, piscaria, well, oven and lanes there. It shows that the place was inhabited, without locating the property or a bank. The model draws one continuous channel that bends and narrows beside the site from c. 1000 to c. 1160; its route and widths are schematic (D). At c. 1160 only, it places a generic church of 13 × 18 m on the later 1808 church parcel BV (C) and conjectural houses nearby (D). No source shows that the whole parcel was dry.",
+      "it": "Dov’era nel XII secolo la riva del canale di Olivolo a Santa Ternita, e qual era la pianta medievale della chiesa? Una vendita del febbraio 1130 vi registra una casa di pietra, vigna, orto, piscaria, pozzo, forno e calli. Attesta che il luogo era abitato, senza localizzare la proprietà né una riva. Il modello disegna un unico canale continuo che piega e si restringe accanto al sito dal 1000 al 1160 circa; tracciato e larghezze sono schematici (D). Solo per il 1160 circa colloca una chiesa generica di 13 × 18 m sulla successiva particella ecclesiastica BV del 1808 (C) e case ipotetiche nei dintorni (D). Nessuna fonte mostra che l’intera particella fosse all’asciutto."
     },
     "settle": {
-      "en": "A dated core or excavation that places the bank of the Olivolo channel at Santa Ternita in the 12th century.",
-      "it": "Un carotaggio o uno scavo datato che collochi nel XII secolo la riva del canale di Olivolo a Santa Ternita."
+      "en": "A dated core or excavation that places the bank of the Olivolo channel at Santa Ternita in the 12th century. For the church and the property, excavated foundations or a charter that gives boundaries or measurements.",
+      "it": "Un carotaggio o uno scavo datato che collochi nel XII secolo la riva del canale di Olivolo a Santa Ternita. Per la chiesa e la proprietà, fondazioni scavate o una carta che ne dia i confini o le misure."
     },
     "notes": [
+      "research/notes/early/early-1160.md",
       "research/notes/early/settlement-1160.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "A web search for excavations or cores at Santa Ternita and the Celestia found only pages that repeat Tassini on the church’s history. None gives a dated bank of the Olivolo channel.",
-        "it": "Una ricerca in rete di scavi o carotaggi a Santa Ternita e alla Celestia ha trovato solo pagine che ripetono Tassini sulla storia della chiesa. Nessuna dà una riva datata del canale di Olivolo."
+        "en": "Dorigo’s summary of CDV no. 708 was read again. It names the seller and buyers and places the property at Santa Ternita, but gives no boundaries, measurements or description of the church. The charter was not found online. Corner’s account of 1758 names the founding families without a date. A gift he prints, of May 1140 or 1148, names the confinio Sanctæ Trinitatis but does not describe the church. The generic church fits inside the larger component of parcel BV, and the redrawn channel passes about 51 m from the parcel. Neither is evidence for the medieval plan or bank. The search of 14 December found no dated bank of the channel.",
+        "it": "È stato riletto il riassunto che Dorigo dà del CDV n. 708. Nomina il venditore e gli acquirenti e colloca la proprietà a Santa Ternita, ma non dà confini, misure o una descrizione della chiesa. La carta non è stata trovata in rete. Il Corner nel 1758 nomina le famiglie fondatrici senza una data. Una donazione da lui pubblicata, del maggio 1140 o 1148, nomina il confinio Sanctæ Trinitatis ma non descrive la chiesa. La chiesa generica rientra nel poligono maggiore della particella BV e il canale ridisegnato passa a circa 51 m dalla particella. Nessuno dei due dati prova la pianta o la riva medievali. La ricerca del 14 dicembre non ha trovato una riva datata del canale."
       },
       "next": {
-        "en": "Find the Soprintendenza’s excavation reports for Campo Santa Ternita, the Celestia and the north Arsenale.",
-        "it": "Reperire le relazioni di scavo della Soprintendenza per campo Santa Ternita, la Celestia e l’Arsenale nord."
-      }
+        "en": "Read CDV no. 708 at the Archivio di Stato di Venezia for boundaries and any mention of the church. Find the Soprintendenza’s excavation reports for Campo Santa Ternita, the Celestia and the north Arsenale.",
+        "it": "Leggere il CDV n. 708 all’Archivio di Stato di Venezia per i confini e l’eventuale menzione della chiesa. Reperire le relazioni di scavo della Soprintendenza per campo Santa Ternita, la Celestia e l’Arsenale nord."
+      },
+      "sources": [
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+        "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n179/mode/1up",
+        "https://github.com/epfl-timemachine/venice-1808-landregister/tree/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717"
+      ]
     }
   }
 ]

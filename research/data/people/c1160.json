@@ -43,12 +43,33 @@
       },
       "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
     },
+    "buringh-medieval-cities": {
+      "title": {
+        "en": "Eltjo Buringh, The population of European cities, 700–1500, 2021",
+        "it": "Eltjo Buringh, La popolazione delle città europee, 700–1500, 2021"
+      },
+      "url": "https://doi.org/10.1163/24523666-06010003"
+    },
     "enciclopedia-italiana": {
       "title": {
         "en": "Venezia, Enciclopedia Italiana, 1937",
         "it": "Venezia, Enciclopedia Italiana, 1937"
       },
       "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-Italiana)/"
+    },
+    "romanin-1853": {
+      "title": {
+        "en": "Romanin, Storia documentata di Venezia I, 1853, pp. 396–397: the Aurio gift, May 1097",
+        "it": "Romanin, Storia documentata di Venezia I, 1853, pp. 396–397: la donazione Aurio, maggio 1097"
+      },
+      "url": "https://archive.org/details/romanin-storia-documentata-di-venezia-v-1"
+    },
+    "corner-san-matteo": {
+      "title": {
+        "en": "Corner, Ecclesiae Venetae III, 1749, pp. 177–178: the plot for San Matteo di Rialto, February 1156",
+        "it": "Corner, Ecclesiae Venetae III, 1749, pp. 177–178: il terreno per San Matteo di Rialto, febbraio 1156"
+      },
+      "url": "https://archive.org/details/ecclesiaeveneta02corngoog/page/n213/mode/1up"
     }
   },
   "activities": {
@@ -82,13 +103,11 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Bent over a long-handled tool reaching about 1.2 m ahead. The tool is not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
-            "it": "Chino su un attrezzo dal manico lungo che arriva circa 1,2 m davanti. L’attrezzo non è misurato. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+            "en": "Bent over a long-handled hoe reaching about 1.2 m ahead. Bortolami describes these small plots as worked with spade and hoe. The tool’s size and the pose are illustrative. C.",
+            "it": "Chino su una zappa dal manico lungo che arriva circa 1,2 m davanti. Bortolami descrive questi piccoli appezzamenti come lavorati a vanga e zappa. La misura dell’attrezzo e la posa sono indicative. C."
           },
           "sourceIds": [
-            "bortolami-agriculture",
-            "agazzi-2023",
-            "fecchio-2023"
+            "bortolami-agriculture"
           ]
         },
         "height": {
@@ -104,8 +123,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+            "en": "Plain undyed and earth-dyed wool and linen. Early medieval animal bones from Venice suggest sheep kept for wool (Fecchio 2023). No picture of working dress in the lagoon at this date has been read, so the clothes and colours are illustrative. C.",
+            "it": "Lana e lino semplici, grezzi o tinti con terre. Le ossa animali altomedievali di Venezia suggeriscono pecore tenute per la lana (Fecchio 2023). Nessuna immagine di abiti da lavoro in laguna a questa data è stata letta, perciò abiti e colori sono indicativi. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -114,8 +133,8 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "Gardens and vineyards of a few tens of feet a side lay next to the houses of the lagoon’s parishes (Bortolami), and gardens appear among the plots of the Rialto bank in 1051. Who worked them is not recorded. C.",
-            "it": "Orti e vigne di qualche decina di piedi di lato stavano accanto alle case delle parrocchie della laguna (Bortolami), e un orto compare tra i lotti della riva di Rialto nel 1051. Chi li lavorasse non è registrato. C."
+            "en": "Many records of the eleventh and twelfth centuries mention gardens and vineyards of a few tens of feet a side beside the houses (Bortolami). A vegetable garden is among the Gradenigo property divided at Rialto in 1051 (Agazzi). Who worked them is not recorded. C.",
+            "it": "Molti documenti dei secoli XI e XII ricordano orti e vigne di qualche decina di piedi di lato accanto alle case (Bortolami). Un orto è tra i beni dei Gradenigo divisi a Rialto nel 1051 (Agazzi). Chi li lavorasse non è registrato. C."
           },
           "sourceIds": [
             "bortolami-agriculture",
@@ -130,8 +149,8 @@
         "it": "pastore"
       },
       "description": {
-        "en": "A herder with a staff at a stock pen of the conjectural settlement, where sheep and goats were kept by the house.",
-        "it": "Un pastore con il bastone presso un recinto dell’insediamento congetturale, dove pecore e capre si tenevano accanto alla casa."
+        "en": "A herder with a staff at a stock pen of the conjectural settlement.",
+        "it": "Un pastore con il bastone presso un recinto dell’insediamento congetturale."
       },
       "years": [
         700,
@@ -153,8 +172,8 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Standing with a staff. The staff is not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
-            "it": "In piedi con un bastone. Il bastone non è misurato. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+            "en": "Standing with a staff. No source read shows a herder at work in the lagoon, so the staff, the pose and their size are illustrative. C.",
+            "it": "In piedi con un bastone. Nessuna fonte letta mostra un pastore al lavoro in laguna, perciò il bastone, la posa e la loro misura sono indicativi. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -174,8 +193,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+            "en": "Plain undyed and earth-dyed wool and linen. Early medieval animal bones from Venice suggest sheep kept for wool (Fecchio 2023). No picture of working dress in the lagoon at this date has been read, so the clothes and colours are illustrative. C.",
+            "it": "Lana e lino semplici, grezzi o tinti con terre. Le ossa animali altomedievali di Venezia suggeriscono pecore tenute per la lana (Fecchio 2023). Nessuna immagine di abiti da lavoro in laguna a questa data è stata letta, perciò abiti e colori sono indicativi. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -184,8 +203,8 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "Animal bones from early Venice show sheep and goats kept near the houses, mostly to adulthood for milk and wool (Fecchio 2023). Who tended them is not recorded. C.",
-            "it": "Le ossa animali della prima Venezia mostrano pecore e capre tenute accanto alle case, per lo più fino all’età adulta per latte e lana (Fecchio 2023). Chi le accudisse non è registrato. C."
+            "en": "Early medieval animal bones from Ca’ Vendramin Calergi show sheep and goats kept near the houses, mostly to adulthood for milk and wool (Fecchio 2023). They are older than this scene. Keeping stock in 1160 is inferred from them, and who tended it is not recorded. C.",
+            "it": "Le ossa animali altomedievali di Ca’ Vendramin Calergi mostrano pecore e capre tenute accanto alle case, per lo più fino all’età adulta per latte e lana (Fecchio 2023). Sono più antiche di questa scena. L’allevamento nel 1160 se ne deduce, e chi accudisse gli animali non è registrato. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -199,8 +218,8 @@
         "it": "facchino"
       },
       "description": {
-        "en": "A porter carrying a bale on his back between the boats and the market’s shops and stores.",
-        "it": "Un facchino che porta una balla sulla schiena tra le barche e le botteghe e i magazzini del mercato."
+        "en": "A porter carrying a bale on his back at the Rialto market.",
+        "it": "Un facchino che porta una balla sulla schiena al mercato di Rialto."
       },
       "years": [
         1051,
@@ -223,12 +242,11 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "A bale or sack about 0.4 × 0.35 × 0.55 m carried on the back. The size of the loads has not been measured here. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
-            "it": "Una balla o un sacco di circa 0,4 × 0,35 × 0,55 m portato sulla schiena. La misura dei carichi non è stata misurata qui. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+            "en": "A bale or sack about 0.4 × 0.35 × 0.55 m carried on the back. No source read describes the loads or how they were carried, so the load, the pose and their size are illustrative. C.",
+            "it": "Una balla o un sacco di circa 0,4 × 0,35 × 0,55 m portato sulla schiena. Nessuna fonte letta descrive i carichi o come si portavano, perciò il carico, la posa e la loro misura sono indicativi. C."
           },
           "sourceIds": [
-            "agazzi-2023",
-            "fecchio-2023"
+            "agazzi-2023"
           ]
         },
         "height": {
@@ -244,8 +262,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+            "en": "Plain undyed and earth-dyed wool and linen. Early medieval animal bones from Venice suggest sheep kept for wool (Fecchio 2023). No picture of working dress in the lagoon at this date has been read, so the clothes and colours are illustrative. C.",
+            "it": "Lana e lino semplici, grezzi o tinti con terre. Le ossa animali altomedievali di Venezia suggeriscono pecore tenute per la lana (Fecchio 2023). Nessuna immagine di abiti da lavoro in laguna a questa data è stata letta, perciò abiti e colori sono indicativi. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -254,11 +272,14 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "The Rialto market bank is recorded with shops in the Gradenigo division of 1051, and in 1097 the Aurio brothers gave a row of shops there to the doge and people (Agazzi). Goods came ashore there from the boats; the porters’ own guilds are recorded only from 1413. C.",
-            "it": "La riva del mercato di Rialto è registrata con botteghe nella divisione Gradenigo del 1051, e nel 1097 i fratelli Aurio vi donarono una fila di botteghe al doge e al popolo (Agazzi). Le merci vi scendevano dalle barche; le arti dei facchini sono registrate solo dal 1413. C."
+            "en": "Shops with landings stood on the Rialto bank in 1051 (Agazzi). In May 1097 the Aurio brothers gave the doge and people a row of shops “in the market of Rialto”. The row ended on the canal, with a way in and out and a mooring (Romanin). In February 1156 a plot at Rialto was given for a church of San Matteo (Corner), and Dorigo describes shops multiplying around it. Trade in 1160 is inferred from these records. No record read names porters. Carrying goods between boats and shops is inferred. C.",
+            "it": "Botteghe con approdi stavano sulla riva di Rialto nel 1051 (Agazzi). Nel maggio 1097 i fratelli Aurio donarono al doge e al popolo una fila di botteghe «nel mercato di Rialto». La fila terminava sul canale, con entrata, uscita e approdo (Romanin). Nel febbraio 1156 fu donato a Rialto un terreno per una chiesa di San Matteo (Corner), e Dorigo descrive il moltiplicarsi delle botteghe intorno. I commerci del 1160 si deducono da queste testimonianze. Nessun documento letto nomina facchini. Il trasporto delle merci tra barche e botteghe è dedotto. C."
           },
           "sourceIds": [
-            "agazzi-2023"
+            "agazzi-2023",
+            "romanin-1853",
+            "corner-san-matteo",
+            "dorigo-1995"
           ]
         }
       }
@@ -269,8 +290,8 @@
         "it": "pedone"
       },
       "description": {
-        "en": "A person walking or pausing in a public space. The route and the size of the crowd are illustrative.",
-        "it": "Una persona cammina o si ferma in uno spazio pubblico. Il percorso e la dimensione della folla sono indicativi."
+        "en": "A person walking or pausing at the Rialto market. The route and the size of the crowd are illustrative.",
+        "it": "Una persona cammina o si ferma al mercato di Rialto. Il percorso e la dimensione della folla sono indicativi."
       },
       "years": [
         1160,
@@ -317,8 +338,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+            "en": "Plain undyed and earth-dyed wool and linen. Early medieval animal bones from Venice suggest sheep kept for wool (Fecchio 2023). No picture of working dress in the lagoon at this date has been read, so the clothes and colours are illustrative. C.",
+            "it": "Lana e lino semplici, grezzi o tinti con terre. Le ossa animali altomedievali di Venezia suggeriscono pecore tenute per la lana (Fecchio 2023). Nessuna immagine di abiti da lavoro in laguna a questa data è stata letta, perciò abiti e colori sono indicativi. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -327,11 +348,13 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "A working market implies people coming and going at this date. The model infers their presence and makes no claim about any individual.",
-            "it": "Un mercato attivo implica un via vai di persone a questa data. Il modello ne deduce la presenza senza identificare singole persone."
+            "en": "In May 1097 the Aurio brothers gave the doge and people a row of shops “in the market of Rialto”. The row ended on the canal, with a way in and out and a mooring (Romanin). In February 1156 a plot at Rialto was given for a church of San Matteo (Corner), and Dorigo describes shops multiplying around it. Trade in 1160 is inferred from these records. A market implies people coming and going. No individual is recorded. C.",
+            "it": "Nel maggio 1097 i fratelli Aurio donarono al doge e al popolo una fila di botteghe «nel mercato di Rialto». La fila terminava sul canale, con entrata, uscita e approdo (Romanin). Nel febbraio 1156 fu donato a Rialto un terreno per una chiesa di San Matteo (Corner), e Dorigo descrive il moltiplicarsi delle botteghe intorno. I commerci del 1160 si deducono da queste testimonianze. Un mercato implica un via vai di persone. Nessun individuo è documentato. C."
           },
           "sourceIds": [
-            "agazzi-2023"
+            "romanin-1853",
+            "corner-san-matteo",
+            "dorigo-1995"
           ]
         }
       }
@@ -390,8 +413,8 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+            "en": "Plain undyed and earth-dyed wool and linen. Early medieval animal bones from Venice suggest sheep kept for wool (Fecchio 2023). No picture of working dress in the lagoon at this date has been read, so the clothes and colours are illustrative. C.",
+            "it": "Lana e lino semplici, grezzi o tinti con terre. Le ossa animali altomedievali di Venezia suggeriscono pecore tenute per la lana (Fecchio 2023). Nessuna immagine di abiti da lavoro in laguna a questa data è stata letta, perciò abiti e colori sono indicativi. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -499,12 +522,13 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "At the Rialto market, on the bank where goods came ashore, by San Giacomo, the market’s church, and behind the Gradenigo stalls on the Grand Canal: the market of shops stood here by 1051 (Agazzi), and by February 1156 its stalls had multiplied, so that San Matteo was founded on a tiny free plot among them (Dorigo). The spot and the number are a working sample. C.",
-          "it": "Al mercato di Rialto, sulla riva dove le merci scendevano a terra, presso San Giacomo, la chiesa del mercato, e dietro le botteghe dei Gradenigo sul Canal Grande: il mercato di botteghe stava qui nel 1051 (Agazzi), e nel febbraio 1156 le sue bancarelle si erano moltiplicate, tanto che San Matteo fu fondata su una minuscola area libera fra di esse (Dorigo). Il punto e il numero sono un campione indicativo. C."
+          "en": "On the open ground of the model’s market block, whose exact place is not recorded. Shops stood on this bank in 1051 (Agazzi), and the deed of May 1097 names the market of Rialto (Romanin). San Giacomo is recorded by 1152 (Agazzi). The plot given for San Matteo in 1156 lies outside this sample. The spots and the number of porters are a working sample. C.",
+          "it": "Sul suolo aperto del blocco del mercato nel modello, la cui posizione esatta non è documentata. Su questa riva stavano botteghe nel 1051 (Agazzi), e l’atto del maggio 1097 nomina il mercato di Rialto (Romanin). San Giacomo è attestata nel 1152 (Agazzi). Il terreno donato per San Matteo nel 1156 è fuori da questo campione. I punti e il numero dei facchini sono un campione indicativo. C."
         },
         "sourceIds": [
           "agazzi-2023",
-          "dorigo-1995"
+          "romanin-1853",
+          "corner-san-matteo"
         ]
       }
     },
@@ -522,11 +546,13 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "People approach and pause around the market of this edition. The sites follow the dated trade. Paths and headcounts are inferred.",
-          "it": "Le persone si avvicinano al mercato di questa edizione e si fermano nei dintorni. I luoghi seguono le attività documentate. Percorsi e numeri sono dedotti."
+          "en": "On the open ground of the model’s market block, whose exact place is not recorded. Shops stood on this bank in 1051 (Agazzi), and the deed of May 1097 names the market of Rialto (Romanin). San Giacomo is recorded by 1152 (Agazzi). The plot given for San Matteo in 1156 lies outside this sample. Paths and headcounts are inferred. C.",
+          "it": "Sul suolo aperto del blocco del mercato nel modello, la cui posizione esatta non è documentata. Su questa riva stavano botteghe nel 1051 (Agazzi), e l’atto del maggio 1097 nomina il mercato di Rialto (Romanin). San Giacomo è attestata nel 1152 (Agazzi). Il terreno donato per San Matteo nel 1156 è fuori da questo campione. Percorsi e numeri sono dedotti. C."
         },
         "sourceIds": [
-          "agazzi-2023"
+          "agazzi-2023",
+          "romanin-1853",
+          "corner-san-matteo"
         ]
       },
       "sites": [
@@ -566,12 +592,12 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Within 8 m of a house the conjectural settlement draws. The houses are conjectural, so their people go with the settlement when it is switched off. How many stand outside follows the city’s estimated residents at this date, as in every edition; that estimate is itself D. C.",
-          "it": "Entro 8 m da una casa che l’insediamento congetturale disegna. Le case sono congetturali, perciò le loro persone scompaiono con l’insediamento quando è spento. Quante persone stanno fuori segue la stima degli abitanti della città a questa data, come in ogni edizione; la stima stessa è D. C."
+          "en": "Within 8 m of a house the conjectural settlement draws. The houses are conjectural, so their people go with the settlement when it is switched off. The number at Rialto is a visual assumption (D), not an estimate of the city’s population: the settlement’s working number of Rialto households, at 5 people each, sampled at the same rate as the other editions. Buringh gives 4 to 5.5 people a household. Houses elsewhere in the lagoon, as at Torcello and Murano, have their own sample. The position is C.",
+          "it": "Entro 8 m da una casa che l’insediamento congetturale disegna. Le case sono congetturali, perciò le loro persone scompaiono con l’insediamento quando è spento. Il numero a Rialto è un’ipotesi visiva (D), non una stima della popolazione della città: il numero di lavoro delle famiglie di Rialto nell’insediamento, a 5 persone ciascuna, campionato nella stessa proporzione delle altre edizioni. Buringh indica da 4 a 5,5 persone per famiglia. Le case altrove in laguna, come a Torcello e a Murano, hanno un campione proprio. La posizione è C."
         },
         "sourceIds": [
-          "enciclopedia-italiana"
-        ]
+            "buringh-medieval-cities"
+          ]
       }
     }
   },
@@ -587,6 +613,24 @@
       "reason": {
         "en": "The people aboard boats, rowing or poling, belong to the boats of the edition and are not drawn here.",
         "it": "Le persone a bordo delle barche, ai remi o alla pertica, appartengono alle barche dell’edizione e non sono disegnate qui."
+      }
+    },
+    {
+      "reason": {
+        "en": "No builders are placed at San Marco. A charter of January 1152 says the campanile had been raised as far as its chapel. The belfry was built at some time between 1156 and 1172, so work in 1160 is uncertain.",
+        "it": "Nessun muratore è collocato a San Marco. Una carta del gennaio 1152 dice che il campanile era stato innalzato fino alla cappella. La cella campanaria fu costruita in un momento imprecisato tra il 1156 e il 1172, perciò un cantiere nel 1160 è incerto."
+      }
+    },
+    {
+      "reason": {
+        "en": "No shipyard workers are placed. A deed of 1178 mentions a private yard, and the state Arsenale is first recorded in 1220. No source read locates a yard in 1160.",
+        "it": "Nessun lavoratore è collocato in un cantiere navale. Un atto del 1178 ricorda uno squero privato e l’Arsenale di Stato è attestato per la prima volta nel 1220. Nessuna fonte letta localizza un cantiere nel 1160."
+      }
+    },
+    {
+      "reason": {
+        "en": "The scene has no season. The sources read do not say in which months the gardens were hoed or the goods carried.",
+        "it": "La scena non ha una stagione. Le fonti lette non dicono in quali mesi si zappavano gli orti o si trasportavano le merci."
       }
     }
   ]

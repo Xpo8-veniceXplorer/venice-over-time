@@ -101,14 +101,17 @@ test('dates and source scope hold for every resolved feature and appearance fiel
 })
 
 test('excavated material stays with the excavated part and leaves colour inferred', () => {
-  const footing = appearanceFor('c540', 'torcello-port-warehouse-footing')
-  const warehouse = appearanceFor('c540', 'torcello-port-warehouse')
+  const footing = appearanceFor('c700', 'torcello-port-warehouse-footing')
+  const warehouse = appearanceFor('c700', 'torcello-port-warehouse')
   const courtyard = appearanceFor('c540', 'lio-piccolo-brick-courtyard')
   assert.deepEqual(footing.wall, {
     value: 'reused-roman-brick', grade: 'A', sourceIds: ['torcello-scavata-area-5000'],
   })
   assert.equal(warehouse.wall.value, footing.wall.value)
   assert.equal(warehouse.wall.grade, 'C')
+  // The warehouse was built after 540, so that edition keeps no material record for it.
+  for (const id of ['torcello-port-warehouse-footing', 'torcello-port-warehouse'])
+    assert.deepEqual(appearanceFieldsFor('c540', id), [], id)
   assert.equal(courtyard.wall.value, 'unspecified')
   assert.equal(courtyard.wall.grade, 'D')
   assert.equal(courtyard.colour.grade, 'C')

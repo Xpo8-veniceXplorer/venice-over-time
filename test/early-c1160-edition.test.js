@@ -9,7 +9,7 @@ import { allPlaces, editions, nearestObservation, placeForEra } from '../src/cat
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
-import { earlyStory } from '../src/early-reader.js'
+import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { reliefHeight, terraces } from '../src/early-relief.js'
 import { earlyRoofForm } from '../src/early-roof-forms.js'
@@ -23,6 +23,59 @@ globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
 
 const packet = JSON.parse(readFileSync(new URL('../research/data/early-1160.json', import.meta.url), 'utf8'))
 const sites = new Map(earlySiteFeatures('c1160').features.map(feature => [feature.properties.id, feature]))
+
+test('Malamocco has one dated oath and one permission to transfer the see in both editions', () => {
+  const prior = JSON.parse(readFileSync(new URL('../research/data/early-1120.json', import.meta.url), 'utf8'))
+  for (const current of [prior, packet]) {
+    const anchors = current.anchors.filter(row => /Metamauco|New Malamocco|Chioggia Maggiore/.test(row.label.en))
+    for (const [id, year, leaf] of [['novo-metamauco-oath', 1107, 72], ['see-to-chioggia', 1110, 82]]) {
+      const event = anchors.find(row => row.id === id)
+      assert.deepEqual([event.earliest, event.latest, event.grade, event.secondaryOnly], [year, year, 'A', false])
+      assert.ok(event.sourceIds.some(key => current.sources[key].url.includes('bub_gb_jVY1AK4B_sgC/page/n' + leaf + '/')))
+    }
+    assert.equal(anchors.filter(row => row.sourceIds.includes('vianelli-1790')).length, 1)
+    assert.ok(!current.anchors.some(row => row.id === 'metamauco-lost'))
+  }
+  assert.ok(!prior.openItems.some(row => row.id === 'c1120-new-malamocco'))
+})
+
+test('the c. 1160 record separates the proposed years of the cut from the later peace terms', () => {
+  const cut = packet.anchors.find(row => row.id === 'brenta-1143')
+  assert.deepEqual([cut.earliest, cut.latest, cut.grade, cut.secondaryOnly], [1142, 1143, 'C', false])
+  assert.ok(cut.sourceIds.includes('brenta-pact'))
+  assert.match(cut.primaryRecord, /338.*damage.*no date/)
+  assert.match(cut.note, /1144 or 1146/)
+})
+
+test('San Gregorio keeps the marsh sale, way to church and later house in their own editions', () => {
+  const sale = packet.anchors.find(row => row.id === 'san-gregorio-marsh-1140')
+  assert.deepEqual([sale.earliest, sale.latest, sale.grade, sale.secondaryOnly], [1140, 1140, 'A', false])
+  const church = 'san-gregorio-early-church'
+  const district = 'medieval-dorsoduro-early'
+  for (const locale of /** @type {const} */ (['en', 'it'])) {
+    const before = earlyFeatureCard(church, 'c1120', 'forlati', locale)
+    const after = earlyFeatureCard(church, 'c1160', 'forlati', locale)
+    const later = earlyFeatureCard(district, 'c1200', 'forlati', locale)
+    assert.match(before, /1106/)
+    assert.doesNotMatch(before, /Vitale Cauco|bsb10004159[?]page=38[89]/)
+    assert.match(after, /1106.*1140.*Ugerio.*Vitale Cauco/s)
+    assert.match(after, locale === 'en' ? /bridge there if necessary/ : /All’occorrenza.*piede di un ponte/)
+    for (const src of sale.sourceIds) assert.ok(after.includes(packet.sources[src].url))
+    assert.doesNotMatch(after, /1165|Bona /)
+    assert.match(later, /1165.*Bona.*1197/s)
+    assert.match(later, /bsb10004159[?]page=391/)
+    for (const eraId of ['c1000', 'c1050', 'c1100', 'c1120', 'c1160']) {
+      const cell = earlyLandscape(eraId, 'working').features.find(f => f.properties.zone === 'san-gregorio-marsh')
+      assert.equal(cell.properties.classification, 'marsh')
+      assert.equal(cell.properties.grades.footprint, 'D')
+      const text = earlyLandscapeCard(cell.properties.id, { id: eraId, label: eraId }, { water: 'working' }, locale)
+      if (eraId === 'c1160') {
+        assert.match(text, /1140.*100.*150.*Canal Vigano.*25/s)
+        assert.ok(text.includes(packet.sources['gregorio-sale'].url))
+      } else assert.doesNotMatch(text, /Canal Vigano|bsb10004159[?]page=388/)
+    }
+  }
+})
 
 test('c. 1160 sits after c. 1120 and before c. 1200 wherever the editions are listed', () => {
   for (const list of [editions('en').map(({ id }) => id), earlyEditionIds, editionIds, reliefEditions, settlementEditions, peopleEditionIds,
@@ -82,6 +135,7 @@ test('each c. 1160 reading leaves out or draws its sites in both views, the mesh
   const ids = ['ducal-basilica-west', 'torcello-campanile', 'torcello-santa-fosca']
   const filled = 'c1160-rio-batario-filled'
   for (const [state, absent, drawn] of [[{}, [], false], [{ narthex: 'absent' }, ['ducal-basilica-west'], false],
+    [{ fosca: 'later' }, ['torcello-santa-fosca'], false],
     [{ torcello: 'cathedral-only' }, ['torcello-campanile', 'torcello-santa-fosca'], false], [{ batario: 'filled' }, [], true]]) {
     const alternative = alternativeReading('c1160', state)
     const { features } = earlySiteFeatures('c1160', 'dorigo', alternative)
@@ -109,16 +163,30 @@ test('the filled Rio Batario stands at the ground beside it, and the default rea
     const [ax, ay] = ring[i]
     return (ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)
   }).length % 2 === 1
-  // The point the review measured, in the channel between the basilica and San Geminiano.
-  const point = [12.3386, 45.4345]
-  assert.ok(inside(point))
+  // On the axis read from di Lenardo et al. (2025, fig. 1), registered on nine control points.
+  const studies = [[12.338597, 45.434118], [12.338529, 45.434268], [12.338426, 45.434508]]
+  for (const point of studies) assert.ok(inside(point), String(point))
+  // The Rio del Cappello beyond the axis was still water in the 1808 register, so the filling leaves it out.
+  const cappello = [12.33816, 45.434915]
+  assert.ok(!inside(cappello))
+  // The note gives the area drawn.
+  const [perLongitude, perLatitude] = [111195 * Math.cos(45.4343 * Math.PI / 180), 111195]
+  const area = Math.abs(ring.slice(1).reduce((/** @type {number} */ sum, /** @type {number[]} */ [bx, by], /** @type {number} */ i) => {
+    const [ax, ay] = ring[i].map((/** @type {number} */ value, /** @type {number} */ axis) => value - ring[0][axis])
+    return sum + ax * (by - ring[0][1]) - (bx - ring[0][0]) * ay
+  }, 0)) / 2 * perLongitude * perLatitude
+  const stated = Number(properties.note.en.match(/about ([\d,]+) m²/)?.[1].replace(',', ''))
+  assert.ok(Math.abs(area - stated) < 20, `${area.toFixed(0)} m² drawn, ${stated} m² in the note`)
   for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
     const ground = reliefHeight('c1160', water, properties.raisesTo, { reading: 'dorigo', arcades: alternative })
     assert.ok(ground > 0.5, `${water} ground ${ground}`)
-    assert.equal(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: '' }), 0, water)
-    assert.ok(Math.abs(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: alternative }) - ground) < 0.01, water)
-    // The square keeps its level, and the basin just beyond the rio's mouth and the palace dock stay water, in both readings.
-    for (const [place, at] of [['square', [12.3393, 45.4344]], ['basin', [12.33868, 45.4338]], ['dock', sites.get('c1160-ducal-dock').geometry.coordinates]]) {
+    for (const point of studies) {
+      assert.equal(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: '' }), 0, `${water} ${point}`)
+      assert.ok(Math.abs(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: alternative }) - ground) < 0.01, `${water} ${point}`)
+    }
+    // The square keeps its level, and the basin just beyond the rio's mouth, the palace dock and the Cappello stay water, in both readings.
+    for (const [place, at] of [['square', [12.3393, 45.4344]], ['basin', [12.33868, 45.4338]], ['dock', sites.get('c1160-ducal-dock').geometry.coordinates],
+      ['cappello', cappello]]) {
       const levels = ['', alternative].map(arcades => reliefHeight('c1160', water, at, { reading: 'dorigo', arcades }))
       assert.equal(levels[0], levels[1], `${water} ${place}`)
       assert.equal(levels[0] > 0.5, place === 'square', `${water} ${place}`)
@@ -148,7 +216,7 @@ test('the campanile stands at its full height without its head, the towers whole
 
 test('what must not appear at c. 1160', () => {
   const ids = [...sites.keys()]
-  for (const pattern of [/arsenale/, /ziani/, /farsetti/, /loredan/, /rialto-boats/, /patriarch/, /columns/, /procuratie/, /malamocco-new|new-malamocco/,
+  for (const pattern of [/arsenale/, /ziani/, /farsetti/, /loredan/, /rialto-boats/, /patriarch/, /columns/, /procuratie/, /malamocco-new|new-malamocco-(?:ground|blocks)/,
     /santa-scolastica/, /san-secondo/, /san-giacomo-in-paludo/, /san-clemente/, /carita.*1200/]) {
     assert.ok(!ids.some(id => pattern.test(id)), String(pattern))
   }
@@ -158,17 +226,24 @@ test('what must not appear at c. 1160', () => {
     const { roof } = appearanceFor('c1160', id)
     assert.notEqual(roof.value, 'clay-roof-tile', id)
   }
-  assert.equal(sites.get('santa-ternita-early-church').properties.kind, 'locator')
-  assert.equal(sites.get('san-matteo-di-rialto-early-church').properties.kind, 'building')
+  for (const id of ['santa-ternita-early-church', 'san-matteo-di-rialto-early-church']) assert.equal(sites.get(id).properties.kind, 'building', id)
+})
+
+test('c. 1160 dates San Daniele by the gift to Fruttuaria of 1138 (B), with its place on the western bank still inferred', () => {
+  const { grades, note, sourceIds } = sites.get('san-daniele-early-church').properties
+  assert.deepEqual([grades.position, grades.date], ['C', 'B'])
+  assert.ok(sourceIds.includes('corner-daniele-1138'))
+  assert.match(note.en, /1138.*Fruttuaria.*western bank.*inferred/)
+  assert.match(note.it, /1138.*Fruttuaria.*riva occidentale.*dedotto/)
 })
 
 test('the records the c. 1160 review corrected say what their sources support', () => {
   const record = id => /** @type {any} */ (earlySiteRecord(id, 'c1160')).properties
-  // The Donato ground and canal and the two pievi are carried back from c. 1200; the baptistery label and the Torcello
-  // groups are left out (settlement-1160.md, departures).
+  // The Donato ground and canal and the two pievi are carried back from c. 1200. The baptistery is a label only.
   for (const id of ['medieval-murano-donato-ground', 'medieval-murano-donato-channel']) assert.notEqual(sites.get(id)?.geometry.type, 'Point', id)
   for (const id of ['medieval-burano-pievi', 'medieval-mazzorbo-pieve']) assert.equal(sites.get(id)?.properties.kind, 'locator', id)
-  assert.ok(!sites.has('medieval-torcello-groups') && ![...sites.keys()].some(id => /baptistery/.test(id)))
+  assert.ok(!sites.has('medieval-torcello-groups'))
+  assert.equal(sites.get('torcello-baptistery')?.properties.kind, 'locator')
   // Ground has no height or roof; its settled surface is an inference (C), not a D, on a detailed record after 900.
   assert.deepEqual(['height', 'roof', 'appearance'].map(key => record('medieval-murano-donato-ground').grades[key]), ['N', 'N', 'C'])
   const mazzorbo = record('medieval-mazzorbo-pieve').note
@@ -177,7 +252,20 @@ test('the records the c. 1160 review corrected say what their sources support', 
   for (const water of /** @type {const} */ (['low', 'working', 'high'])) assert.equal(reliefHeight('c1160', water, [12.35775, 45.4578]), 0, water)
   assert.ok(!record('torcello-santa-fosca').note.en.includes('switches to it. The roofs'))
   assert.deepEqual(['san-salvador-early-church', 'san-toma-early-church'].map(id => record(id).grades.date), ['B', 'B'])
-  assert.ok(!/1109/.test(record('san-salvador-early-church').note.en) && /February 1109/.test(record('murano-san-salvatore-early-church').note.en))
+  for (const era of ['c1120', 'c1160']) {
+    const rialto = earlySiteRecord('san-salvador-early-church', era)
+    const murano = earlySiteRecord('murano-san-salvatore-early-church', era)
+    assert.equal(rialto.properties.grades.date, era === 'c1160' ? 'B' : 'C')
+    assert.ok(rialto.properties.sourceIds.includes('cipriano-land'))
+    assert.match(rialto.sources['cipriano-land'].url, /bsb10004161[?]page=204$/)
+    assert.ok(!murano.properties.sourceIds.includes('cipriano-land'))
+    for (const locale of ['en', 'it']) {
+      const text = rialto.properties.note[locale]
+      assert.match(text, /1109.*Pietro Gradenigo.*de confinio S. Salvatoris.*Murano.*San Salvador.*Rialto.*[(]C[)]/s)
+      assert.equal(/(?:March|marzo) 1153.*2153/s.test(text), era === 'c1160')
+      assert.doesNotMatch(murano.properties.note[locale], /1109|Gradenigo/)
+    }
+  }
   const dock = record('c1160-ducal-dock')
   assert.deepEqual([dock.kind, dock.grades.position, dock.grades.footprint, dock.grades.date], ['locator', 'C', 'N', 'C'])
   const square = era => /** @type {any} */ (earlyLandscape(era).features.find(({ properties }) => properties.zone === 'san-marco-campanile-ground')).properties
@@ -189,9 +277,11 @@ test('the records the c. 1160 review corrected say what their sources support', 
   assert.match(nicolo.sources['translatio-nicolai-278'].url, /ldpd_10824499_000\/page\/n435/)
   for (const locale of /** @type {const} */ (['en', 'it'])) {
     assert.match(nicolo.properties.note[locale], /278–280/)
-    assert.match(record('medieval-brenta-north-course').note[locale], /1143–1146/)
+    const brenta = record('medieval-brenta-north-course')
+    assert.match(brenta.note[locale], /Simonetti.*1142.*1143.*1143–1146/s)
+    assert.ok(['simonetti-2022', 'brenta-pact'].every(key => brenta.sourceIds.includes(key)))
     const malamocco = nearestObservation(/** @type {any} */ (placeForEra('c1160', 'early-malamocco', locale)), 1160)
-    assert.match(malamocco.text[locale], locale === 'en' ? /^By April 1110 the cathedral/ : /^Entro l’aprile 1110 la cattedrale/)
+    assert.match(malamocco.text[locale], /1159.*Bartolomeo Signolo.*San Nicolò.*Domenico Bugati.*1160.*1107.*Novo Metamauco/s)
   }
   // The church of 1141 is roofed in the colour of reused Roman flanged tiles.
   const donato = /** @type {any} */ (earlySceneLandmarks('c1160', [...sites.values()]).find(({ id }) => id === 'medieval-murano-donato-apse'))

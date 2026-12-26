@@ -21,7 +21,7 @@ import { footprintGround, onRelief, reliefHeight, reliefShown } from './early-re
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { attachGroundShadows } from './ground-relief.js'
-import { donatoId } from './murano-donato.js'
+import { donatoEras, donatoId } from './murano-donato.js'
 import { appearanceFor } from './period-materials.js'
 import { attachPeriodGround } from './period-ground.js'
 
@@ -157,8 +157,8 @@ export function earlyOrdinaryRoofs(eraId, features, water = 'working') {
 
 export function earlySceneLandmarks(eraId, features, reading, arcades = '', water = 'working') {
   return [
-    // The c. 1120 reading without the west narthex leaves out its façade with its site.
-    ...earlyDucalLandmarks(eraId, reading).filter(({ id }) => !['c1120', 'c1160'].includes(eraId) || id !== 'ducal-basilica-west' ||
+    // The c. 1100, c. 1120 and c. 1160 reading without the west narthex leaves out its brick façade with its site.
+    ...earlyDucalLandmarks(eraId, reading).filter(({ id }) => !['c1100', 'c1120', 'c1160'].includes(eraId) || id !== 'ducal-basilica-west' ||
       features.some(({ properties }) => properties.id === id)),
     ...earlyAltinumLandmarks(features),
     ...earlySanNicoloLandmarks(features),
@@ -173,16 +173,16 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
 }
 
 /**
- * The review grade of a part of Santi Maria e Donato's model in c. 1200 or c. 1346, from that edition's appearance record,
- * or undefined where the edition or the review mode has none.
+ * The review grade of a part of Santi Maria e Donato's model in c. 1160, c. 1200 or c. 1346, from that edition's
+ * appearance record, or undefined where the edition or the review mode has none.
  * @param {string} eraId @param {string | undefined} grade @param {string} tone
  */
 export function donatoPartGrade(eraId, grade, tone) {
-  if (!['c1200', 'c1346'].includes(eraId) || !['appearance', 'material', 'colour'].includes(grade ?? '')) return undefined
+  if (!donatoEras.includes(eraId) || !['appearance', 'material', 'colour'].includes(grade ?? '')) return undefined
   const appearance = appearanceFor(eraId, donatoId)
   // The plain nave and aisle walls are graded with the façade, and the roofs with their covering (period-materials.js).
   if (tone === 'donato-nave') return appearance.facade.grade
-  if (tone === 'donato-roof') return appearance.roof.grade
+  if (tone === 'donato-roof' || tone === 'donato-flanged-roof') return appearance.roof.grade
   if (grade !== 'material') return appearance.colour.grade
   return (tone === 'donato-marble' ? appearance.trim : appearance.wall).grade
 }

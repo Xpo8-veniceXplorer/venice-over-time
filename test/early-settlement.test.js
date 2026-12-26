@@ -7,7 +7,7 @@ import { buildEditions, editionInputs, editions, outputPath, reportText, seriali
 import { earlyBlockLayers, prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup, gableTriangles } from '../src/early-block-roofs.js'
 import { earlyBlockCard, earlyStory } from '../src/early-reader.js'
-import { placeSettlement, toLocal } from '../src/early-settlement-placement.js'
+import { heldGround, placeSettlement, settlementOwner, toLocal } from '../src/early-settlement-placement.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { editions as timeline } from '../src/catalog.js'
@@ -69,6 +69,40 @@ const cellsOf = (edition, level) => inputs[edition].terrain.editions[edition].fe
 const classAt = (cells, [x, y]) => cells.find(({ polygons }) => polygons.some(({ polygon, box: [w, s, e, n] }) =>
   x >= w && x <= e && y >= s && y <= n && inPolygon([x, y], polygon)))
 
+test('a settlement holds only ground reachable from one of its anchors without crossing the Grand Canal', () => {
+  const canal = [[0, -100], [0, 0], [0, 100]]
+  const west = { id: 'west', anchors: [[-2, 0]] }
+  const east = { id: 'east', anchors: [[20, 3], [8, 0]] }
+  const owner = settlementOwner([west, east], canal, 20)
+  assert.deepEqual(owner([1, 0]), { nucleus: east, distance: 7 })
+  assert.equal(owner([-1, 0]).nucleus, west)
+  assert.equal(settlementOwner([west], canal, 20)([1, 0]).nucleus, undefined)
+  assert.equal(owner([41, 3]).nucleus, undefined)
+  const holds = heldGround({
+    land: [[[[-10, -10], [10, -10], [10, 10], [-10, 10], [-10, -10]]]],
+    canalAxis: canal, nuclei: [west], report: [{ id: west.id, extentRadiusM: 10 }],
+  })
+  assert.equal(holds([-1, 1]), true)
+  assert.equal(holds([1, 1]), false)
+})
+
+test('all seven editions keep houses, sheds, yards and landings on their settlement’s side of the Grand Canal', () => {
+  const axis = JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago.json')).grandCanalAxis.map(toLocal)
+  const segments = axis.slice(1).map((point, i) => [axis[i], point])
+  for (const era of editions) {
+    const groups = new Map(inputs[era].data.nuclei.map(({ id, anchors, editions }) =>
+      [id, (editions[era]?.anchors ?? anchors ?? []).map(({ coordinate }) => toLocal(coordinate))]))
+    assert.deepEqual(groups.get('ca-foscari'), [toLocal([12.32641, 45.43455])])
+    for (const { properties: p, geometry } of outputs[era].features) {
+      if (!['roof-unit', 'landing', 'open-plot'].includes(p.kind) || p.building === 'stall' || p.item?.startsWith('bank-')) continue
+      const [a, , c] = geometry.coordinates[0].map(toLocal)
+      const middle = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]
+      const anchors = groups.get(p.setting)
+      assert.ok(anchors.some(at => !segments.some(([u, v]) => crosses(at, middle, u, v))), p.id)
+    }
+  }
+})
+
 let built
 const build = () => (built ??= buildEditions())
 
@@ -99,11 +133,18 @@ test('no conjectural house stands in water or marsh at the working water, and hi
           !settled.some(polygon => inPolygon(point, polygon)))
       assert.equal(Boolean(feature.properties.marsh_at_high), marsh, `${edition} ${feature.properties.id} at high water`)
     }
-    // A landing reaches out from the bank, off the firm ground.
+    // A landing reaches out from the bank, off the firm ground. Its ring starts at the outer end: a–b and c–d are the
+    // long sides, d–a is the tip and b–c the end at the bank, on the side of its house.
+    const houses = new Map(buildings(edition).map(feature => [feature.properties.id, feature]))
     for (const feature of landings(edition)) {
       const [a, b, c, d] = feature.geometry.coordinates[0].map(toLocal)
-      const end = [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2], start = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-      assert.ok([end, start].some(point => classAt(working, point)?.cls !== 'land'), `${edition} ${feature.properties.id}`)
+      const tip = [(d[0] + a[0]) / 2, (d[1] + a[1]) / 2], bank = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2]
+      const [p, , q] = houses.get(feature.properties.house).geometry.coordinates[0].map(toLocal)
+      const house = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+      const fromHouse = point => Math.hypot(point[0] - house[0], point[1] - house[1])
+      assert.ok(fromHouse(tip) > fromHouse(bank) + 3, `${edition} ${feature.properties.id} runs out from its house`)
+      const cell = classAt(working, tip)
+      assert.ok(cell && cell.cls !== 'land', `${edition} ${feature.properties.id} ends off the firm ground`)
     }
   }
 })
@@ -324,10 +365,11 @@ test('the reader offers the switch in both languages and each conjectural record
   const eras = timeline('en')
   const era = eras.find(({ id }) => id === 'c840')
   const blocks = prepareEarlyBlocks(outputs.c840)
+  assert.ok(!buildings('c840').some(({ properties }) => properties.building === 'elite'), 'no upper floor before 900')
   for (const locale of ['en', 'it']) {
     const story = earlyStory(era, undefined, undefined, readState('?era=c840&view=3d', eras, []), locale, '#', { gaps: [], citations: [] })
     assert.match(story, /data-early-settlement/)
-    for (const id of ['c840-olivolo-house-001', 'c840-olivolo-landing-001', 'c840-settlement-olivolo', 'c840-olivolo-elite-001']) {
+    for (const id of ['c840-olivolo-house-001', 'c840-olivolo-landing-001', 'c840-settlement-olivolo', 'c840-olivolo-shed-001']) {
       const card = earlyBlockCard(id, era, locale)
       assert.match(card, locale === 'en' ? /Conjectural/ : /congetturale|Approdo/, id)
       assert.match(card, /<dt>[^<]+<\/dt><dd><b>D<\/b>/, id)

@@ -158,6 +158,8 @@ test('listed parish churches and institutional parcels never become houses or op
     }
     assert.ok(parts(era).every(({ properties }) => !institutional.has(properties.id.slice(era.length + 1))), era)
     assert.ok(summary[era].churchSites['san-zaccaria'] || summary[era].dropped.institutional > 0, era)
+    assert.match(summary[era].churchSites['san-matteo-di-rialto'], /^roof-epfl1808-15907-/, era)
+    assert.ok(!parts(era).some(({ properties }) => properties.id.includes('epfl1808-15907-')), era)
   }
   assert.ok(summary.c1346.churchSites['santa-lucia'], 'the c. 1346 Santa Lucia parcel is reserved')
 })

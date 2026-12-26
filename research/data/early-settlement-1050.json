@@ -30,6 +30,16 @@
     "lagoon-c1050": {
       "title": "Rivoalto archipelago at c. 1050",
       "url": "research/data/early-lagoon/rivoalto-archipelago-c1050.json"
+    },
+    "mombelli-2020": {
+      "title": "Francesca Mombelli, San Pietro di Castello a Venezia: studio sulla ceramica tardoantica-altomedievale (MA thesis, Università Ca’ Foscari Venezia, 2020)",
+      "url": "https://unitesi.unive.it/retrieve/fa0d60e1-ff93-4589-aa87-4169aba7151f/872084-1236743.pdf",
+      "access": "Cited through research/data/early-pre1000/rialto-archaeology.json. Pages 8–14 (the trench) and 23–24 (the garden soils), after Tuzzato’s preliminary reports."
+    },
+    "gelichi-ferri-moine-2017": {
+      "title": "Sauro Gelichi, Margherita Ferri and Cecilia Moine, ‘Venezia e la laguna tra IX e X secolo’, in The Age of Affirmation (Brepols, 2017)",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "access": "Cited through research/data/early-pre1000/rialto-archaeology.json. Pages 93–96."
     }
   },
   "sharedParameters": {},
@@ -42,15 +52,15 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1050.json",
       "archipelagoHouseholds": {
-        "value": 1796,
+        "value": 1789,
         "range": [
           984,
           2648
         ],
         "grade": "D",
         "reason": {
-          "en": "No count exists for c. 1050. The working value is the sum of the Rialto nuclei: the 1,805 households of c. 1000, less 15 at Rialto Nova for the market ground of 1051, plus 6 at San Stin. The range is the sum of their ranges.",
-          "it": "Non esiste alcun conteggio per il 1050 circa. Il valore di lavoro è la somma dei nuclei di Rialto: i 1.805 nuclei familiari del 1000 circa, meno 15 a Rialto Nova per l’area del mercato del 1051, più 6 a San Stin. L’intervallo è la somma dei loro intervalli."
+          "en": "No count survives. From the c. 1000 target of 1,795 households the model subtracts 12 at Rialto Nova for the market ground of 1051 and adds six at San Stin. Of the resulting 1,789, the model places 1,777. The Ca’ Foscari bank lacks room for 12.",
+          "it": "Non si conserva alcun conteggio. Dai 1.795 nuclei familiari stimati per il 1000 circa il modello ne sottrae 12 a Rialto Nova per il mercato del 1051 e ne aggiunge sei a San Stin. Dei 1.789 così ottenuti ne colloca 1.777. Sulla riva di Ca’ Foscari manca lo spazio per 12."
         },
         "sourceIds": [
           "early-1050",
@@ -125,200 +135,200 @@
           },
           "polygon": [
             [
-              12.325469,
-              45.4439
+              12.325809,
+              45.44368
             ],
             [
-              12.3254624,
-              45.4439704
+              12.3258024,
+              45.4437504
             ],
             [
-              12.3254428,
-              45.4440397
+              12.3257828,
+              45.4438197
             ],
             [
-              12.3254105,
-              45.4441065
+              12.3257505,
+              45.4438865
             ],
             [
-              12.325366,
-              45.4441698
+              12.325706,
+              45.4439498
             ],
             [
-              12.3253101,
-              45.4442285
+              12.3256501,
+              45.4440085
             ],
             [
-              12.3252438,
-              45.4442815
+              12.3255838,
+              45.4440615
             ],
             [
-              12.3251681,
-              45.4443281
+              12.3255081,
+              45.4441081
             ],
             [
-              12.3250845,
-              45.4443673
+              12.3254245,
+              45.4441473
             ],
             [
-              12.3249943,
-              45.4443985
+              12.3253343,
+              45.4441785
             ],
             [
-              12.324899,
-              45.4444212
+              12.325239,
+              45.4442012
             ],
             [
-              12.3248004,
-              45.444435
+              12.3251404,
+              45.444215
             ],
             [
-              12.3247,
-              45.4444396
+              12.32504,
+              45.4442196
             ],
             [
-              12.3245996,
-              45.444435
+              12.3249396,
+              45.444215
             ],
             [
-              12.324501,
-              45.4444212
+              12.324841,
+              45.4442012
             ],
             [
-              12.3244057,
-              45.4443985
+              12.3247457,
+              45.4441785
             ],
             [
-              12.3243155,
-              45.4443673
+              12.3246555,
+              45.4441473
             ],
             [
-              12.3242319,
-              45.4443281
+              12.3245719,
+              45.4441081
             ],
             [
-              12.3241562,
-              45.4442815
+              12.3244962,
+              45.4440615
             ],
             [
-              12.3240899,
-              45.4442285
+              12.3244299,
+              45.4440085
             ],
             [
-              12.324034,
-              45.4441698
+              12.324374,
+              45.4439498
             ],
             [
-              12.3239895,
-              45.4441065
+              12.3243295,
+              45.4438865
             ],
             [
-              12.3239572,
-              45.4440397
+              12.3242972,
+              45.4438197
             ],
             [
-              12.3239376,
-              45.4439704
+              12.3242776,
+              45.4437504
             ],
             [
-              12.323931,
-              45.4439
+              12.324271,
+              45.44368
             ],
             [
-              12.3239376,
-              45.4438296
+              12.3242776,
+              45.4436096
             ],
             [
-              12.3239572,
-              45.4437603
+              12.3242972,
+              45.4435403
             ],
             [
-              12.3239895,
-              45.4436935
+              12.3243295,
+              45.4434735
             ],
             [
-              12.324034,
-              45.4436302
+              12.324374,
+              45.4434102
             ],
             [
-              12.3240899,
-              45.4435715
+              12.3244299,
+              45.4433515
             ],
             [
-              12.3241562,
-              45.4435185
+              12.3244962,
+              45.4432985
             ],
             [
-              12.3242319,
-              45.4434719
+              12.3245719,
+              45.4432519
             ],
             [
-              12.3243155,
-              45.4434327
+              12.3246555,
+              45.4432127
             ],
             [
-              12.3244057,
-              45.4434015
+              12.3247457,
+              45.4431815
             ],
             [
-              12.324501,
-              45.4433788
+              12.324841,
+              45.4431588
             ],
             [
-              12.3245996,
-              45.443365
+              12.3249396,
+              45.443145
             ],
             [
-              12.3247,
-              45.4433604
+              12.32504,
+              45.4431404
             ],
             [
-              12.3248004,
-              45.443365
+              12.3251404,
+              45.443145
             ],
             [
-              12.324899,
-              45.4433788
+              12.325239,
+              45.4431588
             ],
             [
-              12.3249943,
-              45.4434015
+              12.3253343,
+              45.4431815
             ],
             [
-              12.3250845,
-              45.4434327
+              12.3254245,
+              45.4432127
             ],
             [
-              12.3251681,
-              45.4434719
+              12.3255081,
+              45.4432519
             ],
             [
-              12.3252438,
-              45.4435185
+              12.3255838,
+              45.4432985
             ],
             [
-              12.3253101,
-              45.4435715
+              12.3256501,
+              45.4433515
             ],
             [
-              12.325366,
-              45.4436302
+              12.325706,
+              45.4434102
             ],
             [
-              12.3254105,
-              45.4436935
+              12.3257505,
+              45.4434735
             ],
             [
-              12.3254428,
-              45.4437603
+              12.3257828,
+              45.4435403
             ],
             [
-              12.3254624,
-              45.4438296
+              12.3258024,
+              45.4436096
             ],
             [
-              12.325469,
-              45.4439
+              12.325809,
+              45.44368
             ]
           ],
           "grade": {
@@ -374,6 +384,224 @@
             "en": "The forum of 942–959 stays on the San Bartolomeo bank at c. 1050, where the deed of 1112 still places it. Its extent is unknown, so it is a locator, and houses keep off the 40 × 50 m drawn for it at c. 1000, as at c. 1100.",
             "it": "Il foro del 942–959 resta sulla riva di San Bartolomeo al 1050 circa, dove lo colloca ancora l’atto del 1112. La sua estensione è ignota, perciò è un indicatore, e le case stanno lontane dai 40 × 50 m disegnati per esso al 1000 circa, come al 1100 circa."
           }
+        },
+        {
+          "id": "olivolo-trench-gardens",
+          "label": {
+            "en": "The garden soils of the Olivolo excavation",
+            "it": "I livelli di orto dello scavo di Olivolo"
+          },
+          "polygon": [
+            [
+              12.3605293,
+              45.4342436
+            ],
+            [
+              12.3605271,
+              45.4342671
+            ],
+            [
+              12.3605205,
+              45.4342903
+            ],
+            [
+              12.3605097,
+              45.4343126
+            ],
+            [
+              12.3604949,
+              45.4343337
+            ],
+            [
+              12.3604762,
+              45.4343533
+            ],
+            [
+              12.360454,
+              45.4343711
+            ],
+            [
+              12.3604288,
+              45.4343866
+            ],
+            [
+              12.3604008,
+              45.4343997
+            ],
+            [
+              12.3603707,
+              45.4344101
+            ],
+            [
+              12.3603389,
+              45.4344177
+            ],
+            [
+              12.3603059,
+              45.4344223
+            ],
+            [
+              12.3602724,
+              45.4344239
+            ],
+            [
+              12.3602389,
+              45.4344223
+            ],
+            [
+              12.3602059,
+              45.4344177
+            ],
+            [
+              12.3601741,
+              45.4344101
+            ],
+            [
+              12.360144,
+              45.4343997
+            ],
+            [
+              12.360116,
+              45.4343866
+            ],
+            [
+              12.3600908,
+              45.4343711
+            ],
+            [
+              12.3600686,
+              45.4343533
+            ],
+            [
+              12.3600499,
+              45.4343337
+            ],
+            [
+              12.3600351,
+              45.4343126
+            ],
+            [
+              12.3600243,
+              45.4342903
+            ],
+            [
+              12.3600177,
+              45.4342671
+            ],
+            [
+              12.3600155,
+              45.4342436
+            ],
+            [
+              12.3600177,
+              45.4342201
+            ],
+            [
+              12.3600243,
+              45.4341969
+            ],
+            [
+              12.3600351,
+              45.4341746
+            ],
+            [
+              12.3600499,
+              45.4341535
+            ],
+            [
+              12.3600686,
+              45.4341339
+            ],
+            [
+              12.3600908,
+              45.4341161
+            ],
+            [
+              12.360116,
+              45.4341006
+            ],
+            [
+              12.360144,
+              45.4340875
+            ],
+            [
+              12.3601741,
+              45.4340771
+            ],
+            [
+              12.3602059,
+              45.4340695
+            ],
+            [
+              12.3602389,
+              45.4340649
+            ],
+            [
+              12.3602724,
+              45.4340633
+            ],
+            [
+              12.3603059,
+              45.4340649
+            ],
+            [
+              12.3603389,
+              45.4340695
+            ],
+            [
+              12.3603707,
+              45.4340771
+            ],
+            [
+              12.3604008,
+              45.4340875
+            ],
+            [
+              12.3604288,
+              45.4341006
+            ],
+            [
+              12.360454,
+              45.4341161
+            ],
+            [
+              12.3604762,
+              45.4341339
+            ],
+            [
+              12.3604949,
+              45.4341535
+            ],
+            [
+              12.3605097,
+              45.4341746
+            ],
+            [
+              12.3605205,
+              45.4341969
+            ],
+            [
+              12.3605271,
+              45.4342201
+            ],
+            [
+              12.3605293,
+              45.4342436
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "reason": {
+            "en": "The trench south of the San Pietro di Castello apse found no building after the 8th century, only soils read as garden or orchard from the 9th to the 14th century (C). The published accounts give its distance from the church, about 15–20 m, but no surveyed outline, so the 20 m circle is the model’s own (D), round a point placed to about 30 m. No conjectural house, shed or landing stands in it. The houses beyond it remain estimates, not finds.",
+            "it": "Il saggio a sud dell’abside di San Pietro di Castello non ha trovato edifici posteriori all’VIII secolo, solo terreni interpretati come orto o frutteto dal IX al XIV secolo (C). Le pubblicazioni ne danno la distanza dalla chiesa, circa 15–20 m, ma nessun perimetro rilevato, perciò il cerchio di 20 m è del modello (D), attorno a un punto collocato con un margine di circa 30 m. Nessuna casa, annesso o approdo congetturale vi sorge. Le case all’esterno restano stime, non ritrovamenti."
+          },
+          "sourceIds": [
+            "mombelli-2020",
+            "gelichi-ferri-moine-2017",
+            "pre1000-rialto-archaeology"
+          ]
         }
       ],
       "lapsedZones": {
@@ -420,15 +648,15 @@
         },
         "massing": "default-on",
         "households": {
-          "value": 65,
+          "value": 63,
           "range": [
             40,
             120
           ],
           "grade": "D",
           "basis": {
-            "en": "The 80 households of c. 1000 (on 3.5 ha) less those on the market block of 1051 (0.63 ha), which the deed shows as stalls, solarii, empty ground and a garden: the hamlet keeps its c. 1000 density of 22.9 per ha on about 2.9 ha, 65 households.",
-            "it": "Gli 80 nuclei familiari del 1000 circa (su 3,5 ha) meno quelli sull’isolato del mercato del 1051 (0,63 ha), che l’atto mostra come botteghe, solari, terreno vacuo e un orto: l’abitato mantiene la densità del 1000 circa di 22,9 per ha su circa 2,9 ha, 65 nuclei."
+            "en": "The deed of 1051 records stalls, solarii, empty ground and a garden on the market block. After excluding it the model has 2.52 ha available on the Rialto Nova bank. At the c. 1000 density of 25 per hectare it holds 63 households.",
+            "it": "L’atto del 1051 registra botteghe, solari, terreno vacuo e un orto sull’isolato del mercato. Escluso l’isolato, il modello dispone di 2,52 ha sulla riva di Rialto Nova. Alla densità del 1000 circa, 25 nuclei familiari per ettaro, ne accoglie 63."
           },
           "sourceIds": [
             "early-1050",
@@ -436,7 +664,7 @@
           ]
         },
         "extentHa": {
-          "value": 2.9,
+          "value": 2.52,
           "range": [
             2,
             5
@@ -756,8 +984,8 @@
           "torcello": 5
         },
         "reason": {
-          "en": "At c. 1050, as at c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels; no count for c. 1050 is known. No galleys are drawn: none survives to give their form.",
-          "it": "Intorno al 1050, come intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi; non si conosce un numero per il 1050 circa. Nessuna galea è disegnata: non se ne conserva alcuna che ne dia la forma."
+          "en": "At c. 1050, as at c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels; no count for c. 1050 is known. No galleys are drawn: no Venetian galley of this date survives to give their form.",
+          "it": "Intorno al 1050, come intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi; non si conosce un numero per il 1050 circa. Nessuna galea è disegnata: non si conserva alcuna galea veneziana di quest’epoca che ne dia la forma."
         }
       }
     },
@@ -770,8 +998,8 @@
             {
               "use": "pen",
               "centre": [
-                12.32445,
-                45.4439
+                12.32479,
+                45.44368
               ],
               "bearingDeg": 90,
               "sizeM": [
@@ -782,8 +1010,8 @@
             {
               "use": "garden",
               "centre": [
-                12.324305,
-                45.444002
+                12.324645,
+                45.443782
               ],
               "bearingDeg": 135,
               "sizeM": [
@@ -794,8 +1022,8 @@
             {
               "use": "garden",
               "centre": [
-                12.324595,
-                45.443798
+                12.324935,
+                45.443578
               ],
               "bearingDeg": 135,
               "sizeM": [

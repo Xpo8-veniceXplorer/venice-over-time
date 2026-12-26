@@ -65,11 +65,12 @@ test('the Rialto archipelago draws every household of its nuclei at c. 1120, fro
   assert.equal(output.method, 'research/notes/early/settlement-1120.md')
   assert.deepEqual(Object.keys(output.inputs), ['research/data/early-settlement.json', 'research/data/early-settlement-1100.json',
     'research/data/early-settlement-1120.json', 'research/data/early-lagoon/geometry-c1120.json',
-    'research/data/early-lagoon/rivoalto-archipelago-c1120.json', 'earlySites'])
+    'research/data/early-lagoon/rivoalto-archipelago-c1120.json',
+    'research/data/early-lagoon/rivoalto-archipelago.json', 'earlySites'])
   assert.equal(JSON.parse(read('research/data/early-settlement-1120.json')).inherits, 'c1100')
 })
 
-test('the c. 1120 groups replace the five pre-fire estimates once and keep the other c. 1100 households', () => {
+test('the c. 1120 groups replace the six pre-fire estimates once and keep the other c. 1100 households', () => {
   const was = new Map(groupsOf(before).map(properties => [properties.setting, properties]))
   for (const [id, old] of was) {
     const now = group(id)
@@ -95,7 +96,9 @@ test('a church hamlet assessed at c. 1120 stands at 14 households per ha on the 
   // The nuclei placed before the new hamlets, and how far from its anchors each has a building.
   const older = data.nuclei.filter(({ editions }) => editions.c1120?.massing === 'default-on' && !editions.c1120.yields && !editions.c1120.market)
     .map(nucleus => ({ id: nucleus.id, anchors: (nucleus.editions.c1120.anchors ?? nucleus.anchors).map(({ coordinate }) => toLocal(coordinate)) }))
-  const reachOf = (point, { anchors }) => Math.min(...anchors.map(anchor => distance(point, anchor)))
+  const axis = edgesOf(JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago.json')).grandCanalAxis.map(toLocal))
+  const reachOf = (point, { anchors }) => Math.min(...anchors.map(anchor =>
+    axis.some(segment => crosses([point, anchor], segment)) ? Infinity : distance(point, anchor)))
   const holderReach = new Map(older.map(nucleus => [nucleus.id,
     Math.max(0, ...buildings.filter(({ properties }) => properties.setting === nucleus.id).map(building => reachOf(centroid(ringOf(building)), nucleus)))]))
   const fresh = groups.filter(group => group.disc_ground_ha !== undefined)
@@ -350,7 +353,7 @@ const special = { 'basilica-di-san-marco': 'ducal-basilica', 'san-pietro-di-cast
 const featureOf = id => special[id] ?? `${id}-early-church`
 const fires = packet.fires.lists
 
-test('c. 1120 draws each of the 48 selected churches, with its fire date in its record and its date graded from its status', () => {
+test('c. 1120 draws each of the 52 selected churches, with its fire date in its record and its date graded from its status', () => {
   const land = terrain.editions.c1120.features.filter(({ classes }) => classes[1] === 'land')
   // Records of 1120 or earlier make a church B; identifications and later records C. Murano's church keeps the B of the
   // charter of 999; San Servolo and San Nicolò al Lido keep their landmark grades, and San Nicolò dei Mendicoli's
@@ -366,8 +369,10 @@ test('c. 1120 draws each of the 48 selected churches, with its fire date in its 
     if (kind === 'building') assert.ok(probes(feature).every(point => land.some(({ geometry }) => inGeometry(point, geometry))), `${id} on land`)
   }
   // San Basso, beside San Marco, is a locator: a volume there could not stand level on its own ground.
-  assert.equal(sites.get('san-basso-early-church').properties.kind, 'locator')
-  assert.equal(rule.selectedIds.filter(id => sites.get(featureOf(id)).properties.kind === 'building').length, 47)
+  // San Teodoro has no separate volume after the Contarini rebuilding.
+  assert.deepEqual(rule.selectedIds.filter(id => sites.get(featureOf(id)).properties.kind === 'locator').toSorted(), ['san-basso', 'san-teodoro'])
+  assert.equal(rule.selectedIds.length, 52)
+  assert.equal(rule.selectedIds.filter(id => sites.get(featureOf(id)).properties.kind === 'building').length, 50)
   // Each church named in the fire notices carries its date of fire.
   const dates = { '1106-01-28': /28 January 1106/, '1106-04-05': /5 April 1106/, '1106-04-05-dandolo-only': /5 April 1106/, '1117-01-03': /3 January 1117/,
     '1120-12-17-after-edition': /17 December 1120/ }

@@ -15,7 +15,7 @@ import { palmieriNotes } from './early-palmieri-evidence.js'
 import { sanNicoloPacket } from './early-san-nicolo.js'
 import { arcadeFootprint, arcadeReading, arcadeRecord, arcadeSources, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donato1200Note, donatoId, donatoPacket } from './murano-donato.js'
-import { defaultChurchReading, inscriptionReading, torcelloInscription as torcello } from './state.js'
+import { defaultChurchReading, harbourReadings, inscriptionReading, torcelloInscription as torcello } from './state.js'
 
 const arcadeReferences = { ...medieval.sources, ...arcadeSources }
 const timberRecord = {
@@ -131,19 +131,22 @@ function propertiesForEra(properties, era) {
 }
 
 export const torcelloHouses = 'torcello-north-timber-houses'
+export const torcelloWarehouse = 'torcello-port-warehouse'
 
 // An omitted arcade reading includes all evidence records for the atlas inventories. The same argument
-// carries the edition's other alternative readings, such as the c. 540 Torcello houses, and at c. 1120 the sites its
-// readings leave out (state.js, c1120Readings).
+// carries the edition's other alternative readings, such as the c. 540 Torcello houses, and lists of sites to omit
+// from c. 1050 through c. 1160 (state.js, alternativeReading).
+// c. 1200 joins its two independent readings by commas: the possible Ca' Loredan and the Rialto boat bridge, whose record
+// names 'boat-bridge' as its alternative, so the default ferry reading draws no crossing structure.
+// c. 700 draws either the Torcello warehouse or, in the other reading, the timber house that replaced it on the same plan.
 // Only c. 840 offers the four San Marco plans. c. 1000 draws the one plan whose records list it, Dorigo's, whatever
 // reading the link carries, and its c. 1000 evidence clears the reading.
 function visible(properties, era, reading, arcades) {
   return (properties.eras.includes(era) || carried(era, properties.id)) &&
     (!properties.reading || era === 'c1000' || era === 'c1050' || properties.reading === reading) &&
-    (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
-    (era !== 'c1120' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
-    (era !== 'c1160' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
-    (era !== 'c1050' || arcades === undefined || !arcades.split(',').includes(properties.id)) &&
+    (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades.split(',').includes(arcadeReading)) &&
+    (era !== 'c700' || properties.id !== torcelloWarehouse || arcades === undefined || !arcades.split(',').includes(harbourReadings.c700)) &&
+    (arcades === undefined || !['c1050', 'c1100', 'c1120', 'c1160'].includes(era) || !arcades.split(',').includes(properties.id)) &&
     (!properties.alternative || arcades === undefined || arcades.split(',').includes(properties.alternative))
 }
 

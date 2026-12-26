@@ -16,6 +16,14 @@
       "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
       "rights": "Citation only. The publisher restricts redistribution of the PDF."
     },
+    "saame-venezia-35": {
+      "title": "Annamaria Pazienza (ed.) · SAAME, Venezia 35, May [999], n. 3",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-35/",
+      "rights": {
+        "en": "Source link only. Reproduction rights are unconfirmed.",
+        "it": "Solo collegamento alla fonte. Diritti di riproduzione da verificare."
+      }
+    },
     "history-walks-pact-localities": {
       "title": "History Walks Venice · Pactum Lotharii (840), translation and locality map",
       "url": "https://historywalksvenice.com/translation/pactum-lotharii-840/",
@@ -176,20 +184,21 @@
     {
       "id": "fossone",
       "latin": "Fossiones",
-      "status": "unlocated",
-      "coordinates": null,
+      "status": "placed",
+      "coordinates": [12.2457, 45.1099],
+      "coordinateSource": "https://www.openstreetmap.org/node/1245604481",
       "label": {
         "en": "Fossone",
         "it": "Fossone"
       },
       "note": {
-        "en": "The former settlement is associated with the Adige estuary. Its precise site is unresolved.",
-        "it": "L’antico abitato è associato alla foce dell’Adige. La sua posizione esatta resta incerta."
+        "en": "The pact names Fossiones. A later ruling, dated to May [999], mentions Fossones with Loreo. In note 3, Pazienza proposes modern Cavanella d’Adige, south of Chioggia. This gives an approximate location (C). The site of the ninth-century settlement is unknown.",
+        "it": "Il patto nomina Fossiones. Un placito successivo, datato al maggio [999], menziona Fossones insieme a Loreo. Nella nota 3 Pazienza propone l’odierna Cavanella d’Adige, a sud di Chioggia. La localizzazione è indicativa (C). Resta ignoto il sito dell’abitato del IX secolo."
       },
       "sourceIds": [
         "pactum-lotharii-840",
-        "castagnetti-1992",
-        "history-walks-pact-localities"
+        "saame-venezia-35",
+        "osm-locality-anchors"
       ]
     },
     {
@@ -284,8 +293,8 @@
         "it": "Civitas Nova · Cittanova"
       },
       "note": {
-        "en": "The historical centre is associated with the Cittanova area in Eraclea. The label is anchored near the modern hamlet, beyond the c. 840 scene.",
-        "it": "Il centro storico è associato alla zona di Cittanova, nel comune di Eraclea. L’etichetta si colloca presso la frazione attuale, oltre i limiti della scena dell’840 circa."
+        "en": "Clause 26 confirms an earlier boundary of Civitas Nova. The label points to the modern hamlet in Eraclea. The territorial boundary and medieval settlement are not traced.",
+        "it": "Il capitolo 26 conferma un confine precedente di Civitas Nova. L’etichetta indica la frazione attuale di Eraclea. La carta non traccia il confine né il perimetro dell’abitato medievale."
       },
       "sourceIds": [
         "pactum-lotharii-840",
@@ -323,8 +332,8 @@
         "it": "Equilo · Jesolo"
       },
       "note": {
-        "en": "Equilo is identified with Jesolo. The label uses modern Jesolo as an approximate anchor beyond the scene.",
-        "it": "Equilo è identificata con Jesolo. L’etichetta usa la Jesolo attuale come riferimento approssimativo oltre i limiti della scena."
+        "en": "Clause 25 regulates woodcutting by the inhabitants of Equilo. This entry uses modern Jesolo as its reference. The map’s directional label points towards the excavations at Le Mure.",
+        "it": "Il capitolo 25 regola il taglio della legna da parte degli abitanti di Equilo. Questa voce usa come riferimento la Jesolo attuale. L’etichetta direzionale sulla carta indica la zona degli scavi alle Mure."
       },
       "sourceIds": [
         "pactum-lotharii-840",

@@ -55,6 +55,23 @@ function checkParts(geometry) {
   })
 }
 
+// A site marker stands where the evidence gives a position but no plan. It is one point at ground level, and it
+// grades only its position and date.
+function locatorErrors({ geometry, properties: { height, base = 0, grades } }) {
+  const errors = []
+  const point = geometry.type === 'Point' ? geometry.coordinates : []
+  const [x, y] = point
+  if (point.length !== 2 || !point.every(Number.isFinite) || x < west || x > east || y < south || y > north) {
+    errors.push('invalid-locator-point')
+  }
+  if (height !== 0 || base !== 0) errors.push('locator-with-height')
+  if (evidenceAttributes.some(attribute =>
+    !(attribute === 'position' || attribute === 'date' ? /^[ACD]$/ : /^N$/).test(grades[attribute]))) {
+    errors.push('invalid-locator-grade')
+  }
+  return errors
+}
+
 function checkRecord(feature, era, rowSet, sources, { reading = defaultChurchReading, landscape = false }) {
   const { id, grades, label, note } = feature.properties
   const evidence = earlyEvidence({ eraId: era, id, reading })
@@ -71,11 +88,15 @@ function checkRecord(feature, era, rowSet, sources, { reading = defaultChurchRea
     errors.push('missing-or-different-source')
   }
   if (!label?.en || !label.it || (!landscape && (!note?.en || !note.it))) errors.push('missing-translation')
-  const invalidGrade = evidenceAttributes.some(attribute =>
-    !(attribute === 'roof' && grades.roof === 'N') && !/^[ACD]$/.test(grades[attribute]))
-  if (invalidGrade) errors.push(landscape ? 'invalid-terrain-grade' : 'invalid-pre-900-grade')
   const polygons = checkParts(feature.geometry)
-  if (!polygons.length) errors.push('missing-polygon')
+  if (!landscape && feature.properties.kind === 'locator') {
+    errors.push(...locatorErrors(feature))
+  } else {
+    const invalidGrade = evidenceAttributes.some(attribute =>
+      !(attribute === 'roof' && grades.roof === 'N') && !/^[ACD]$/.test(grades[attribute]))
+    if (invalidGrade) errors.push(landscape ? 'invalid-terrain-grade' : 'invalid-pre-900-grade')
+    if (!polygons.length) errors.push('missing-polygon')
+  }
   const placeholderAttributes = evidenceAttributes.filter(attribute => grades[attribute] === 'D')
   return {
     id, label, areaIds, sourceIds, grades, placeholderAttributes,
@@ -103,24 +124,28 @@ function pointInPolygon([x, y], rings) {
   return insideRing(rings[0]) && !rings.slice(1).some(insideRing)
 }
 
+export function checkSite(feature, era, rows, sources, reading = defaultChurchReading) {
+  const { properties } = feature
+  const record = checkRecord(feature, era, rows, sources, { reading })
+  // Before 900 a building may show schematic massing with height D (owner's rule, 27 Nov).
+  // Any other record with height D stays flat.
+  if (!Number.isFinite(properties.height) || properties.height < (properties.base ?? 0) ||
+      !Number.isFinite(properties.base ?? 0) ||
+      (properties.grades.height === 'D' && properties.height !== 0 && properties.kind !== 'building')) {
+    record.errors.push('inconsistent-extrusion')
+  }
+  return {
+    ...record, site: properties.site, reading: properties.reading ?? properties.alternative ?? null, kind: properties.kind,
+    baseM: properties.base ?? 0, heightM: properties.height, note: properties.note,
+  }
+}
+
 function siteRecords(era, rows, sources) {
   const records = []
   for (const [index, reading] of churchReadings.entries()) {
     for (const feature of earlySiteFeatures(era, reading).features) {
-      const { properties } = feature
-      if (index && !properties.reading) continue
-      const record = checkRecord(feature, era, rows, sources, { reading })
-      // Before 900 a building may show schematic massing with height D (owner's rule, 27 Nov).
-      // Any other record with height D stays flat.
-      if (!Number.isFinite(properties.height) || properties.height < (properties.base ?? 0) ||
-          !Number.isFinite(properties.base ?? 0) ||
-          (properties.grades.height === 'D' && properties.height !== 0 && properties.kind !== 'building')) {
-        record.errors.push('inconsistent-extrusion')
-      }
-      records.push({
-        ...record, site: properties.site, reading: properties.reading ?? properties.alternative ?? null, kind: properties.kind,
-        baseM: properties.base ?? 0, heightM: properties.height, note: properties.note,
-      })
+      if (index && !feature.properties.reading) continue
+      records.push(checkSite(feature, era, rows, sources, reading))
     }
   }
   return records

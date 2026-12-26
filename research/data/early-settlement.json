@@ -68,6 +68,16 @@
       "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf",
       "access": "Full chapter read online, 9 December 2026. Pages 59–60 (Area 5000), 72–75 (Area 1000) and 87–89 (Area 6000)."
     },
+    "calaon-2013": {
+      "title": "Diego Calaon, Torcello abitata (guide to the Museo di Torcello, 2013), Italian and English",
+      "url": "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf",
+      "access": "Read online, 26 December 2026. Pages 61–66 (the two-storey houses of the 10th–11th century), 67 and 71 (the port warehouse of the 6th–7th century) and 115 (English text)."
+    },
+    "forti-thesis": {
+      "title": "Forti, doctoral thesis, Università Ca’ Foscari Venezia (revised Torcello sequence)",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "access": "Cited through research/notes/early/early-700-840.md and pre1000/followups-and-recent.md. § 4.11.1.2, pp. 96–97 (Area 5000: port in use at least to the mid-8th century, houses from then to the end of the 9th) and § 4.11.1.5 (Area 1000: houses of the 11th–13th century)."
+    },
     "gelichi-calaon-comacchio": {
       "title": "Sauro Gelichi, Diego Calaon, Claudio Negrelli and Elena Grandi, ‘The Mediterranean emporium of Comacchio and early medieval European trade’, Vita Antiqua",
       "url": "https://vitaantiqua.org.ua/wp-content/uploads/2017/03/15VABYZGelichi-1.pdf",
@@ -82,6 +92,16 @@
       "title": "Sauro Gelichi, ‘L’archeologia nella laguna veneziana e la nascita di una nuova città’, Reti Medievali Rivista 11 (2010)",
       "url": "https://doi.org/10.6092/1593-2214/53",
       "access": "Cited through research/notes/early/early-700-840.md."
+    },
+    "ardizzon-1996": {
+      "title": "V. Ardizzon, ‘Recipienti in ceramica grezza da San Pietro di Castello (Venezia)’, in Le ceramiche altomedievali in Italia settentrionale (SAP, 1996)",
+      "url": "https://www.saplibri.it/download/534/5b62ee48e840/07-ceramiche-altomed-in-italia-settentrionale.pdf",
+      "access": "Cited through research/data/early-pre1000/rialto-archaeology.json. Pages 36–38 (the square room and its abandonment)."
+    },
+    "mombelli-2020": {
+      "title": "Francesca Mombelli, San Pietro di Castello a Venezia: studio sulla ceramica tardoantica-altomedievale (MA thesis, Università Ca’ Foscari Venezia, 2020)",
+      "url": "https://unitesi.unive.it/retrieve/fa0d60e1-ff93-4589-aa87-4169aba7151f/872084-1236743.pdf",
+      "access": "Cited through research/data/early-pre1000/rialto-archaeology.json. Pages 8–14 (the trench) and 20–24 (the square building and the garden soils), after Tuzzato’s preliminary reports."
     },
     "gliozzo-2025": {
       "title": "Elisabetta Gliozzo, Margherita Ferri and Elisa Braschi, Archaeological and Anthropological Sciences (2025)",
@@ -128,10 +148,10 @@
       "url": "https://it.wikipedia.org/wiki/Poveglia",
       "access": "Coordinates read through the Wikipedia API, 9 December 2026."
     },
-    "itwiki-san-servolo": {
-      "title": "Italian Wikipedia, ‘San Servolo’",
-      "url": "https://it.wikipedia.org/wiki/San_Servolo",
-      "access": "Coordinates read through the Wikipedia API, 9 December 2026."
+    "servolo-fills": {
+      "title": "Città metropolitana di Venezia · Isola di San Servolo",
+      "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo",
+      "access": "The authority places later fills south of the old island. The convent of 1734–59 helps locate the older ground (islands/minor-islands.json)."
     },
     "itwiki-san-lorenzo": {
       "title": "Italian Wikipedia, ‘Chiesa di San Lorenzo (Venezia)’",
@@ -206,7 +226,7 @@
     "saame-venezia-2": {
       "title": "SAAME, Documenti veneziani, Venezia 2 (acts dated at Rivoalto, 819)",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
-      "access": "Cited through research/notes/early/pre1000/island-geography.md."
+      "access": "Read in the SAAME edition, including the estate, immunities and note 6 on Dogaletto and the disputed privileges."
     },
     "bortoletto-2001": {
       "title": "Bortoletto, Insula Quaderni 7 (2001), on the early Rialto",
@@ -257,6 +277,26 @@
       "title": "Rivoalto archipelago at c. 1000 (generated)",
       "url": "research/data/early-lagoon/rivoalto-archipelago-c1000.json",
       "access": "Repository file. The made ground of c. 1000 round the places the research adds, and the discs where it puts no house before 1000."
+    },
+    "saame-venezia-30": {
+      "title": "SAAME · Documenti veneziani, Venezia 30, 1 July [996]",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-30/",
+      "access": "Latin text and historical notes. The brothers are from Poveglia. The act names canals and marshes of San Zaccaria."
+    },
+    "mira-dogaletto": {
+      "title": "Comune di Mira, Sito Archeologico Abbazia dei SS. Ilario e Benedetto",
+      "url": "https://www.comune.mira.ve.it/vivere-il-comune/luoghi/sito-archeologico-abbazia-dei-ss-ilario-e-benedetto/",
+      "access": "Municipal site marker and excavation notice. Late tenth-century ecclesiastical structures and cemetery, followed by a larger church."
+    },
+    "torcello-1961": {
+      "title": "Ricerche nell’area della cattedrale, in Bollettino dell’Istituto di Storia della Società e dello Stato Veneziano III",
+      "url": "https://www.cini.it/wp-content/uploads/2026/10/Bollettino_3.pdf",
+      "access": "Preliminary report on the 1961 excavations at Torcello, read at pp. 37–44, with Bognetti’s introduction in the same volume. Cited for the round glass furnace west of Santa Fosca, the brick paving above it, the unbuilt ground nearby and 32 graves dated provisionally to the eleventh and twelfth centuries."
+    },
+    "torcello-1962": {
+      "title": "Ricerche archeologiche a Torcello nel 1962. Relazione provvisoria, in Bollettino dell’Istituto di Storia della Società e dello Stato Veneziano V–VI",
+      "url": "https://www.cini.it/wp-content/uploads/2026/10/Bollettino_5-6.pdf",
+      "access": "Preliminary report on the 1962 season, pp. 3–14, with a plan of the trench beside Santa Fosca (fig. 1). Cited for the rest of the glass workshop, 27 more graves, the wider range proposed for the cemetery and the position of the trench, measured from the plan. The plan is not reproduced."
     }
   },
   "nuclei": [
@@ -371,7 +411,6 @@
             ],
             "grade": "D"
           },
-          "elite": 1,
           "densityMaxPerHa": 30
         },
         "c1000": {
@@ -707,8 +746,8 @@
         "c1000": {
           "state": "present",
           "text": {
-            "en": "Burned in 976 with San Marco and repaired. Drawn as a generic early church beside the basilica, in early-rivoalto.json.",
-            "it": "Bruciata nel 976 con San Marco e restaurata. Disegnata come chiesa altomedievale tipo accanto alla basilica, in early-rivoalto.json."
+            "en": "A late chronicle reports repairs after the fire of 976. The model assumes the church returned to use (C).",
+            "it": "Una cronaca tarda riferisce di restauri dopo l’incendio del 976. Il modello ipotizza la ripresa del culto (C)."
           }
         }
       },
@@ -879,8 +918,7 @@
               4.5
             ],
             "grade": "D"
-          },
-          "elite": 1
+          }
         },
         "c1000": {
           "state": "present",
@@ -1024,8 +1062,7 @@
               4.5
             ],
             "grade": "D"
-          },
-          "elite": 1
+          }
         },
         "c1000": {
           "state": "present",
@@ -1144,8 +1181,8 @@
         "c700": {
           "state": "present",
           "text": {
-            "en": "Excavated building linked to the lagoon by roads, replaced in the early 8th century.",
-            "it": "Edificio scavato collegato alla laguna da strade, sostituito all’inizio dell’VIII secolo."
+            "en": "An excavated square building on footings of reused brick, about 7 m a side, south of the present church’s apse. Its published dates differ, from the first half of the 7th century to the early 8th, so its presence at c. 700 is C.",
+            "it": "Un edificio quadrato scavato, su fondazioni di laterizi di reimpiego, di circa 7 m di lato, a sud dell’abside della chiesa attuale. Le date pubblicate divergono, dalla prima metà del VII secolo all’inizio dell’VIII, perciò la sua presenza nel 700 circa è di grado C."
           },
           "massing": "default-on",
           "households": {
@@ -1156,8 +1193,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "The synthesis gives the archipelago about 35 households (30–40), the largest groups at Olivolo and San Geminiano. The excavation found a large building and one timber hut; the research estimates two to five huts round them. Olivolo takes the balance after San Geminiano’s 10, so most of its 25 households are an extrapolation over the unexcavated rest of the island, not houses the excavation found.",
-              "it": "La sintesi assegna all’arcipelago circa 35 nuclei familiari (30–40), con i gruppi maggiori a Olivolo e a San Geminiano. Lo scavo ha trovato un grande edificio e una capanna di legno; la ricerca stima da due a cinque capanne attorno. Olivolo prende il resto dopo i 10 di San Geminiano, perciò la maggior parte dei suoi 25 nuclei familiari è un’estrapolazione sul resto dell’isola non scavato, non case trovate dallo scavo."
+              "en": "The synthesis gives the archipelago about 35 households (30–40), the largest groups at Olivolo and San Geminiano. The excavation found one square building over an older, smaller post-built structure, which is not drawn; the research estimates two to five huts round the building. Olivolo takes the balance after San Geminiano’s 10, so most of its 25 households are an extrapolation over the unexcavated rest of the island, not houses the excavation found.",
+              "it": "La sintesi assegna all’arcipelago circa 35 nuclei familiari (30–40), con i gruppi maggiori a Olivolo e a San Geminiano. Lo scavo ha trovato un edificio quadrato sopra una struttura su pali più antica e più piccola, che non è disegnata; la ricerca stima da due a cinque capanne attorno all’edificio. Olivolo prende il resto dopo i 10 di San Geminiano, perciò la maggior parte dei suoi 25 nuclei familiari è un’estrapolazione sul resto dell’isola non scavato, non case trovate dallo scavo."
             },
             "sourceIds": [
               "synthesis-pre1000",
@@ -1174,6 +1211,58 @@
             "grade": "D"
           },
           "large": 1,
+          "fixedBuildings": [
+            {
+              "id": "olivolo-trench-building",
+              "count": 1,
+              "centre": [
+                12.3602724,
+                45.4342436
+              ],
+              "bearingDeg": 0,
+              "walls": "timber",
+              "grades": {
+                "position": "C",
+                "footprint": "C",
+                "height": "D",
+                "roof": "D",
+                "appearance": "C",
+                "date": "C"
+              },
+              "reasoning": {
+                "position": {
+                  "en": "The building stands where the excavation is placed, about 15 m south of the apse of San Pietro di Castello. The accounts read give no surveyed coordinates, so the point is good to about 30 m (C). None gives a bearing: the sides are drawn north–south and east–west by assumption.",
+                  "it": "L’edificio sorge dove si colloca lo scavo, circa 15 m a sud dell’abside di San Pietro di Castello. Le pubblicazioni lette non danno coordinate rilevate, perciò il punto ha un margine di circa 30 m (C). Nessuna indica l’orientamento: i lati sono disegnati nord–sud ed est–ovest per ipotesi."
+                },
+                "footprint": {
+                  "en": "Ardizzon gives one square room, found with its whole perimeter, 5.70 × 5.70 m inside. Tuzzato, as Mombelli reports, gives sides of about 7 m without saying where they were measured. The model reads the 7 m as the outside, which implies walls of about 0.65 m (our inference, C). A room was added later on the west; its size is unpublished and nothing shows that it stood by c. 700, so it is left out. The older post-built structure of 3.4–3.6 m a side lies beneath this building and is not drawn.",
+                  "it": "Ardizzon descrive un vano quadrato, trovato con l’intero perimetro, di 5,70 × 5,70 m all’interno. Tuzzato, riportato da Mombelli, indica lati di circa 7 m senza precisare dove siano misurati. Il modello legge i 7 m come misura esterna, il che implica muri di circa 0,65 m (nostra deduzione, C). Più tardi fu aggiunto un vano a ovest: le sue misure non sono pubblicate e nulla mostra che esistesse già nel 700 circa, perciò è omesso. La struttura su pali più antica, di 3,4–3,6 m di lato, sta sotto questo edificio e non è disegnata."
+                },
+                "height": {
+                  "en": "No source read gives a height or a floor level. One storey with eaves at 2.8 m is the model’s estimate (D).",
+                  "it": "Nessuna fonte letta dà l’altezza o la quota del pavimento. Un solo piano con gronda a 2,8 m è una stima del modello (D)."
+                },
+                "roof": {
+                  "en": "No source read describes the roof. The gable of reed thatch at 50° follows the model’s rule for ordinary houses (D). The reused roof tile was found in the footings and does not show a tiled roof.",
+                  "it": "Nessuna fonte letta descrive il tetto. Le due falde in canna palustre a 50° seguono la regola del modello per le case comuni (D). Le tegole di reimpiego provengono dalle fondazioni e non dimostrano un tetto di tegole."
+                },
+                "appearance": {
+                  "en": "The footings are of reused Roman brick, roof tile and stone bonded with clay. The walls above were probably timber (Gliozzo, Ferri and Braschi), so they are drawn in timber (C). The footing is not modelled separately, and the colour is unknown (D).",
+                  "it": "Le fondazioni sono di laterizi romani, tegole e pietre di reimpiego legati con argilla. L’alzato era probabilmente in legno (Gliozzo, Ferri e Braschi), perciò è disegnato in legno (C). La fondazione non è modellata a parte e il colore è ignoto (D)."
+                },
+                "date": {
+                  "en": "Tuzzato dated the square building to the first half of the 7th century. The revised sequence puts the new building with at least two rooms from the early 8th to the early 9th century, replacing one that was dismantled. c. 700 falls between the two datings, so its presence is C. It was abandoned around the time the cathedral was built, before or after it according to the account, and is not drawn at c. 840.",
+                  "it": "Tuzzato datò l’edificio quadrato alla prima metà del VII secolo. La sequenza rivista colloca il nuovo edificio, di almeno due vani, dall’inizio dell’VIII all’inizio del IX secolo, al posto di uno smantellato. Il 700 circa cade tra le due datazioni, perciò la sua presenza è di grado C. Fu abbandonato intorno alla costruzione della cattedrale, prima o dopo secondo gli autori, e non è disegnato nell’840 circa."
+                }
+              },
+              "sourceIds": [
+                "pre1000-rialto-archaeology",
+                "ardizzon-1996",
+                "mombelli-2020",
+                "gliozzo-2025"
+              ]
+            }
+          ],
           "dateGrade": "C"
         },
         "c840": {
@@ -1207,8 +1296,7 @@
               6
             ],
             "grade": "D"
-          },
-          "elite": 1
+          }
         },
         "c1000": {
           "state": "present",
@@ -1365,8 +1453,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
-              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+              "en": "The model allows up to 25 households per hectare. On the bank of the Grand Canal where the courtyard was excavated, only 33 of the proposed 45 households fit.",
+              "it": "Il modello prevede fino a 25 nuclei familiari per ettaro. Sulla riva del Canal Grande dove è stato scavato il cortile c’è spazio solo per 33 dei 45 nuclei ipotizzati."
             },
             "sourceIds": [
               "synthesis-pre1000",
@@ -1389,11 +1477,11 @@
         }
       },
       "coordinate": [
-        12.3266,
-        45.4345
+        12.32641,
+        45.43455
       ],
-      "coordinateMethod": "Palace locator in early-700-840.md",
-      "coordinateSourceId": "early-700-840",
+      "coordinateMethod": "The courtyard reclamation shown in early-rivoalto.json, positioned relative to the palace using Meadows et al., fig. 1 (research/notes/early/rivoalto.md).",
+      "coordinateSourceId": "early-rivoalto",
       "radiusM": 40,
       "firstSecureDate": {
         "earliest": 610,
@@ -1407,7 +1495,8 @@
         "early-700-840",
         "synthesis-pre1000",
         "pre1000-rialto-archaeology",
-        "meadows-2012"
+        "meadows-2012",
+        "early-rivoalto"
       ],
       "grades": {
         "position": "C",
@@ -1424,10 +1513,10 @@
             "it": "lo scavo di Ca’ Foscari"
           },
           "coordinate": [
-            12.3266,
-            45.4345
+            12.32641,
+            45.43455
           ],
-          "sourceId": "early-700-840"
+          "sourceId": "early-rivoalto"
         }
       ]
     },
@@ -1834,8 +1923,7 @@
               4.5
             ],
             "grade": "D"
-          },
-          "elite": 1
+          }
         },
         "c1000": {
           "state": "present",
@@ -2006,8 +2094,7 @@
               4.5
             ],
             "grade": "D"
-          },
-          "elite": 1
+          }
         },
         "c1000": {
           "state": "present",
@@ -2671,15 +2758,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 80,
+            "value": 75,
             "range": [
               40,
               120
             ],
             "grade": "D",
             "basis": {
-              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The island geography adds the Rialto Nova island at c. 1000.",
-              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La geografia delle isole aggiunge l’isola di Rialto Nova intorno al 1000."
+              "en": "The island and San Silvestro together have about 3 ha available on this bank of the Grand Canal. At the upper density of 25 households per hectare the model fits 75.",
+              "it": "L’isola e San Silvestro dispongono insieme di circa 3 ha su questa riva del Canal Grande. Alla densità massima di 25 nuclei familiari per ettaro il modello ne colloca 75."
             },
             "sourceIds": [
               "synthesis-pre1000",
@@ -2816,8 +2903,8 @@
         "earliest": null,
         "latest": null,
         "text": {
-          "en": "Inferred from the island pattern of c. 1000; both churches are first recorded when they burned in 1105.",
-          "it": "Dedotto dal disegno delle isole intorno al 1000; entrambe le chiese compaiono per la prima volta nell’incendio del 1105."
+          "en": "Inferred from the islands of c. 1000. A deed of February 1070 names the priest of San Cassiano. Both churches burned on 28 January 1106.",
+          "it": "Dedotto dalle isole del 1000 circa. Un atto del febbraio 1070 nomina il pievano di San Cassiano. Entrambe le chiese bruciarono il 28 gennaio 1106."
         }
       },
       "sourceIds": [
@@ -2984,15 +3071,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 55,
+            "value": 50,
             "range": [
               40,
               120
             ],
             "grade": "D",
             "basis": {
-              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
-              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+              "en": "On the San Zan Degolà bank of the Grand Canal about 2.04 ha are available. The model fits 50 households within the upper density of 25 per hectare.",
+              "it": "Sulla riva del Canal Grande di San Zan Degolà sono disponibili circa 2,04 ha. Il modello vi colloca 50 nuclei familiari entro il limite di 25 per ettaro."
             },
             "sourceIds": [
               "synthesis-pre1000",
@@ -3367,43 +3454,45 @@
         "c700": {
           "state": "absent",
           "text": {
-            "en": "No record.",
-            "it": "Nessuna attestazione."
+            "en": "Earlier finds at Dogaletto do not establish the presence of a monastery around 700.",
+            "it": "I reperti più antichi di Dogaletto non attestano la presenza di un monastero intorno al 700."
           }
         },
         "c840": {
           "state": "label",
           "text": {
-            "en": "Monastery on the mainland edge; chapel given in 819, works unfinished in [829]. It lies west of the terrain of the scene, so it is an edge label.",
-            "it": "Monastero sul margine di terraferma; cappella donata nell’819, lavori incompiuti nel [829]. Si trova a ovest del terreno della scena, perciò è un’etichetta di bordo."
+            "en": "The gift of 819, the stone assigned in the will of about 829 and a bequest in 853 suggest an active monastery around 840. Its label points west, beyond the terrain.",
+            "it": "Il dono dell’819, la pietra destinata nel testamento dell’829 circa e un lascito dell’853 fanno pensare a un monastero attivo intorno all’840. L’etichetta punta a ovest, oltre il terreno."
           }
         },
         "c1000": {
           "state": "label",
           "text": {
-            "en": "The ducal monastery on the mainland edge, where 10th-century doges were buried. West of the terrain of the scene, so an edge label.",
-            "it": "Il monastero ducale sul margine di terraferma, dove furono sepolti dogi del X secolo. A ovest del terreno della scena, perciò un’etichetta sul bordo."
+            "en": "Church buildings and a cemetery date from the late tenth century at Dogaletto. The label points beyond the western edge of the terrain.",
+            "it": "A Dogaletto gli edifici di culto e il cimitero risalgono alla fine del X secolo. L’etichetta punta oltre il margine occidentale del terreno."
           }
         }
       },
       "coordinate": [
-        12.198,
-        45.417
+        12.2013,
+        45.4178
       ],
-      "coordinateMethod": "early-sant-ilario",
-      "coordinateSourceId": "early-editions",
+      "coordinateMethod": "Rounded municipal site marker at Dogaletto di Mira. The radius covers uncertainty in the position of the early chapel.",
+      "coordinateSourceId": "mira-dogaletto",
       "radiusM": 300,
       "firstSecureDate": {
         "earliest": 819,
-        "latest": 829,
+        "latest": 819,
         "text": {
-          "en": "Agnello’s donation of 819, read through Castagnetti; stone for its works in the will of [829], whose dating SAAME calls very uncertain.",
-          "it": "Donazione di Agnello dell’819, letta tramite Castagnetti; pietra per i lavori nel testamento del [829], la cui datazione SAAME definisce assai incerta."
+          "en": "The Particiaci gave the chapel on the Una to San Servolo in May 819. The date of Giustiniano’s later will is uncertain.",
+          "it": "I Particiaci donarono la cappella sull’Una a San Servolo nel maggio 819. La data del successivo testamento di Giustiniano è incerta."
         }
       },
       "sourceIds": [
-        "castagnetti-1992",
+        "saame-venezia-2",
         "saame-venezia-4",
+        "saame-venezia-5",
+        "mira-dogaletto",
         "pre1000-southern-lagoon"
       ],
       "grades": {
@@ -3442,11 +3531,11 @@
         }
       },
       "coordinate": [
-        12.357473,
-        45.418516
+        12.3563,
+        45.4199
       ],
-      "coordinateMethod": "Island centre",
-      "coordinateSourceId": "itwiki-san-servolo",
+      "coordinateMethod": "Approximate centre of the convent ground in the pre-1822 island model, north of the later fills. The church site is unknown.",
+      "coordinateSourceId": "servolo-fills",
       "radiusM": 150,
       "firstSecureDate": {
         "earliest": 819,
@@ -3475,8 +3564,8 @@
         "c700": {
           "state": "present",
           "text": {
-            "en": "Early timber housing in Area 5000 beside the quay.",
-            "it": "Prime case lignee nell’Area 5000 accanto al molo."
+            "en": "In Area 5000 timber houses replaced the port warehouse on the same spot. The 2014 excavation report dates the first to the beginning of the 8th century, the revised sequence to the middle of it. Around 700 the map therefore draws the warehouse and offers the first house as an alternative. The one-storey houses around it are conjectural.",
+            "it": "Nell’Area 5000 le case lignee sostituirono il magazzino portuale nello stesso punto. La relazione di scavo del 2014 data la prima all’inizio dell’VIII secolo, la sequenza riveduta alla metà del secolo. Intorno al 700 la mappa disegna perciò il magazzino e propone la prima casa come alternativa. Le case a un piano circostanti sono congetturali."
           },
           "massing": "default-on",
           "households": {
@@ -3509,8 +3598,8 @@
         "c840": {
           "state": "present",
           "text": {
-            "en": "Houses on clay make-up with canal access.",
-            "it": "Case su riporti d’argilla con accesso dal canale."
+            "en": "By around 840 timber houses on clay make-up had replaced the port warehouse in Area 5000. The 2014 excavation report ends them in the late 8th or early 9th century, the revised sequence at the end of the 9th. The houses drawn are conjectural and have one storey: the house in Area 1000 thought to have had an upper floor is later.",
+            "it": "Intorno all’840 case lignee su riporti d’argilla avevano ormai sostituito il magazzino portuale nell’Area 5000. La relazione di scavo del 2014 ne pone la fine tra il tardo VIII e l’inizio del IX secolo, la sequenza riveduta alla fine del IX. Le case disegnate sono congetturali e hanno un solo piano: la casa dell’Area 1000 per cui si ipotizza un piano superiore è più tarda."
           },
           "massing": "default-on",
           "households": {
@@ -3539,7 +3628,6 @@
             ],
             "grade": "D"
           },
-          "elite": 1,
           "densityMaxPerHa": 25
         },
         "c1000": {
@@ -3588,7 +3676,6 @@
         "file": "research/data/early-north.json",
         "featureIds": [
           "torcello-cathedral-first",
-          "torcello-baptistery-first",
           "torcello-canal-housing-evidence",
           "torcello-port-bank-evidence"
         ]
@@ -3597,12 +3684,13 @@
         "earliest": 700,
         "latest": 720,
         "text": {
-          "en": "First timber house at the beginning of the 8th century (excavation matrix).",
-          "it": "Prima casa lignea all’inizio dell’VIII secolo (matrice di scavo)."
+          "en": "First timber houses in Areas 5000 and 6000 at the beginning of the 8th century (2014 excavation matrix). The revised sequence starts those of Area 5000 in the mid-8th.",
+          "it": "Prime case lignee nelle Aree 5000 e 6000 all’inizio dell’VIII secolo (matrice di scavo del 2014). La sequenza riveduta fa iniziare quelle dell’Area 5000 alla metà dell’VIII."
         }
       },
       "sourceIds": [
         "torcello-scavata-2",
+        "forti-thesis",
         "early-north",
         "early-700-840",
         "pre1000-northern-lagoon",
@@ -3677,8 +3765,7 @@
       "detailedSite": {
         "file": "research/data/early-north.json",
         "featureIds": [
-          "torcello-cathedral-first",
-          "torcello-baptistery-first"
+          "torcello-cathedral-first"
         ]
       },
       "coordinate": [
@@ -3925,8 +4012,8 @@
         "c1000": {
           "state": "label",
           "text": {
-            "en": "The Capello family acts here from 960. The c. 1000 terrain draws no firm ground on the island, so Mazzorbo is a label.",
-            "it": "La famiglia Capello vi agisce dal 960. Il terreno del 1000 circa non disegna terreno solido sull’isola, perciò Mazzorbo è un’etichetta."
+            "en": "Castagnetti associates the Capello family with Mazzorbo and dates their participation in public acts from 960. The acts do not place their houses. The c. 1000 model shows no firm ground here, so Mazzorbo is a label.",
+            "it": "Castagnetti collega i Capello a Mazzorbo e ne documenta la partecipazione ad atti pubblici dal 960. Gli atti non localizzano le case. Il modello del 1000 circa non mostra qui suolo stabile e Mazzorbo resta un’etichetta."
           }
         }
       },
@@ -3938,11 +4025,11 @@
       "coordinateSourceId": "itwiki-mazzorbo",
       "radiusM": 300,
       "firstSecureDate": {
-        "earliest": null,
-        "latest": null,
+        "earliest": 1064,
+        "latest": 1064,
         "text": {
-          "en": "Castagnetti lists it among the main Torcello islands without a date.",
-          "it": "Castagnetti la elenca tra le isole maggiori torcellane senza data."
+          "en": "The privilege of 30 June 1064 lists the pieve of Mazzorbo. The earlier link with the Capello family only suggests a community around 1000.",
+          "it": "Il privilegio del 30 giugno 1064 elenca la pieve di Mazzorbo. Il legame più antico con i Capello permette solo di ipotizzare una comunità intorno al Mille."
         }
       },
       "sourceIds": [
@@ -3950,7 +4037,7 @@
       ],
       "grades": {
         "position": "C",
-        "date": "D"
+        "date": "C"
       }
     },
     {
@@ -3973,65 +4060,18 @@
         "c840": {
           "state": "present",
           "text": {
-            "en": "Named in the 840 pact.",
-            "it": "Nominata nel patto dell’840."
+            "en": "The pact names the community of Ammiana. No houses of this date have been identified on San Lorenzo.",
+            "it": "Il patto nomina la comunità di Ammiana. A San Lorenzo non sono state individuate case di quest’epoca."
           },
-          "massing": "default-on",
-          "households": {
-            "value": 17,
-            "range": [
-              10,
-              25
-            ],
-            "grade": "D",
-            "basis": {
-              "en": "The packet value of 10–25 houses, kept by the northern-lagoon note for c. 840, estimates the wider community the pact names. The model draws only the San Lorenzo islet, so its 0.5 ha holds a subset of them.",
-              "it": "Il valore del pacchetto di 10–25 case, confermato per l’840 circa dalla nota sulla laguna nord, stima la comunità più ampia nominata dal patto. Il modello disegna solo l’isolotto di San Lorenzo, i cui 0,5 ha ne accolgono una parte."
-            },
-            "sourceIds": [
-              "pre1000-northern-lagoon",
-              "pactum-lotharii-840"
-            ]
-          },
-          "extentHa": {
-            "value": 1.1,
-            "range": [
-              0.85,
-              1.7
-            ],
-            "grade": "D"
-          }
+          "massing": "optional-off"
         },
         "c1000": {
           "state": "present",
           "text": {
-            "en": "Tithe payers under Orseolo; the parish church islet with house groups, mills and fish ponds.",
-            "it": "Contribuenti delle decime sotto Orseolo; l’isolotto della chiesa parrocchiale con gruppi di case, mulini e peschiere."
+            "en": "The tithe list names people from Ammiana. It gives no location for houses within the island group.",
+            "it": "L’elenco delle decime nomina persone di Ammiana. Non indica dove sorgessero le case nel gruppo di isole."
           },
-          "massing": "default-on",
-          "households": {
-            "value": 25,
-            "range": [
-              10,
-              40
-            ],
-            "grade": "D",
-            "basis": {
-              "en": "The northern-lagoon value of 10–40 houses at c. 1000.",
-              "it": "Il valore per la laguna nord di 10–40 case intorno al 1000."
-            },
-            "sourceIds": [
-              "pre1000-northern-lagoon"
-            ]
-          },
-          "extentHa": {
-            "value": 1.4,
-            "range": [
-              1,
-              2
-            ],
-            "grade": "D"
-          }
+          "massing": "optional-off"
         }
       },
       "coordinate": [
@@ -4045,8 +4085,8 @@
         "earliest": 840,
         "latest": 840,
         "text": {
-          "en": "Pactum Lotharii; earlier phases from excavation.",
-          "it": "Pactum Lotharii; fasi precedenti dallo scavo."
+          "en": "The 840 pact names the inhabitants of the Ammiana group. It does not locate their homes on San Lorenzo.",
+          "it": "Il patto dell’840 nomina gli abitanti del gruppo di Ammiana. Non localizza le loro case a San Lorenzo."
         }
       },
       "sourceIds": [
@@ -4095,8 +4135,8 @@
         "c840": {
           "state": "label",
           "text": {
-            "en": "Former seat, burned c. 829. Not located.",
-            "it": "Antica sede, incendiata intorno all’829. Non localizzata."
+            "en": "Former seat burned by the doge, about 831 in Monticolo’s chronology. Its site is unknown.",
+            "it": "Antica sede incendiata dal doge, intorno all’831 nella cronologia di Monticolo. Il sito è ignoto."
           }
         },
         "c1000": {
@@ -4143,17 +4183,17 @@
           }
         },
         "c840": {
-          "state": "label",
+          "state": "absent",
           "text": {
-            "en": "Dorigo cites 9th-century land grants here.",
-            "it": "Dorigo cita assegnazioni di terre del IX secolo."
+            "en": "Dorigo mentions grants in the ninth century. None checked places the community here by 840.",
+            "it": "Dorigo menziona assegnazioni di terre nel IX secolo. Nessuna delle fonti verificate attesta qui la comunità entro l’840."
           }
         },
         "c1000": {
           "state": "label",
           "text": {
-            "en": "Its fishing waters were leased in 996.",
-            "it": "Le sue acque da pesca furono date in concessione nel 996."
+            "en": "Three brothers from Poveglia leased fishing and fowling rights from San Zaccaria in 996. The island is a locator only.",
+            "it": "Nel 996 tre fratelli di Poveglia presero in concessione da San Zaccaria diritti di pesca e uccellagione. Il punto indica soltanto l’isola."
           }
         }
       },
@@ -4165,14 +4205,15 @@
       "coordinateSourceId": "itwiki-poveglia",
       "radiusM": 200,
       "firstSecureDate": {
-        "earliest": 800,
-        "latest": 899,
+        "earliest": 996,
+        "latest": 996,
         "text": {
-          "en": "9th-century grants (Dorigo); named by John the Deacon c. 1000.",
-          "it": "Assegnazioni del IX secolo (Dorigo); nominata da Giovanni diacono intorno al 1000."
+          "en": "The lease of 1 July [996] names three brothers de Pupilia. John the Deacon lists the island around 1000.",
+          "it": "La concessione del 1° luglio [996] nomina tre fratelli de Pupilia. Giovanni Diacono elenca l’isola intorno al Mille."
         }
       },
       "sourceIds": [
+        "saame-venezia-30",
         "dorigo-1995",
         "castagnetti-1992"
       ],
@@ -4219,18 +4260,19 @@
       "id": "torcello-area-5000",
       "date": {
         "earliest": 700,
-        "latest": 820
+        "latest": 900
       },
       "text": {
-        "en": "Post-framed house on a clay floor with a central hearth of reused stone and brick, 1.1 m a side. Short side a little under 3 m.",
-        "it": "Casa a telaio di pali su piano d’argilla con focolare centrale di pietre e laterizi di reimpiego, lato 1,1 m. Lato corto poco meno di 3 m."
+        "en": "Post-framed house on a clay floor with a central hearth of reused stone and brick, 1.1 m a side. Short side a little under 3 m. It stood over the stripped port warehouse. The 2014 matrix dates the houses from the beginning of the 8th to the late 8th or early 9th century, the revised sequence from the mid-8th to the end of the 9th.",
+        "it": "Casa a telaio di pali su piano d’argilla con focolare centrale di pietre e laterizi di reimpiego, lato 1,1 m. Lato corto poco meno di 3 m. Sorgeva sul magazzino portuale demolito. La matrice del 2014 data le case dall’inizio dell’VIII al tardo VIII o inizio IX secolo, la sequenza riveduta dalla metà dell’VIII alla fine del IX."
       },
       "dimensionsM": {
         "shortSideMax": 3.0,
         "hearthSide": 1.1
       },
       "sourceIds": [
-        "torcello-scavata-2"
+        "torcello-scavata-2",
+        "forti-thesis"
       ],
       "pages": "59–60",
       "grade": "A for the excavated part"
@@ -4238,12 +4280,12 @@
     {
       "id": "torcello-area-1000-period-vii",
       "date": {
-        "earliest": 800,
-        "latest": 1100
+        "earliest": 875,
+        "latest": 1300
       },
       "text": {
-        "en": "Two-room house of 9 × 5 m on raised clay fill, rooms 4.5 × 5 m. Six posts 30–40 cm across at the corners and mid-sides suggest an upper floor. Post walls with reed matting and plaster. Plank floor over clay. Faces a canal, entered from a boat. At least five or six houses share a well-cistern of about 25 × 40 m. Plots marked by small ditches and upright reused stones; yards as courts.",
-        "it": "Casa di due vani di 9 × 5 m su riporto d’argilla, vani di 4,5 × 5 m. Sei pali di 30–40 cm agli angoli e a metà dei lati lunghi fanno ipotizzare un primo piano. Pareti di pali con incannucciato e intonaco. Assito sopra l’argilla. Affaccio sul canale, accesso dalla barca. Almeno cinque o sei case condividono un pozzo-cisterna di circa 25 × 40 m. Lotti segnati da canalini di scolo e pietre di reimpiego infisse; aree esterne a cortile."
+        "en": "Two-room house of 9 × 5 m on raised clay fill, rooms 4.5 × 5 m. Six posts 30–40 cm across at the corners and mid-sides suggest an upper floor. Post walls with reed matting and plaster. Plank floor over clay. Faces a canal, entered from a boat. At least five or six houses share a well-cistern of about 25 × 40 m. Plots marked by small ditches and upright reused stones; yards as courts. The date is contested: late 9th or early 10th to the end of the 11th century (2014 report), 10th–11th (museum guide) or 11th–13th (revised sequence). None reaches back to 840, so neither the plan nor the upper floor is evidence for c. 840.",
+        "it": "Casa di due vani di 9 × 5 m su riporto d’argilla, vani di 4,5 × 5 m. Sei pali di 30–40 cm agli angoli e a metà dei lati lunghi fanno ipotizzare un primo piano. Pareti di pali con incannucciato e intonaco. Assito sopra l’argilla. Affaccio sul canale, accesso dalla barca. Almeno cinque o sei case condividono un pozzo-cisterna di circa 25 × 40 m. Lotti segnati da canalini di scolo e pietre di reimpiego infisse; aree esterne a cortile. La datazione è controversa: dal tardo IX o inizio X alla fine dell’XI secolo (relazione del 2014), X–XI (guida del museo) o XI–XIII (sequenza riveduta). Nessuna risale all’840, perciò né la pianta né il piano superiore valgono come prova per l’840 circa."
       },
       "dimensionsM": {
         "length": 9,
@@ -4258,10 +4300,12 @@
         ]
       },
       "sourceIds": [
-        "torcello-scavata-2"
+        "torcello-scavata-2",
+        "calaon-2013",
+        "forti-thesis"
       ],
       "pages": "72–75",
-      "grade": "A for the excavated plan; C for the upper floor"
+      "grade": "A for the excavated plan; C for the upper floor and the date"
     },
     {
       "id": "torcello-area-6000",
@@ -4475,8 +4519,8 @@
         "shingleShare": "D"
       },
       "reason": {
-        "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, the elite houses among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
-        "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case eminenti; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
+        "en": "Gabled reed thatch at 50° on about 90% of buildings and shingle at 40° on the rest, with the two-level houses of later editions among them; no clay tile on any house before 1100. The deeds name straw and shingle, Comacchio has thatch, and lagoon thatch is marsh reed. The eaves overhang 0.4 m.",
+        "it": "Tetti a due falde in canna palustre a 50° su circa il 90% degli edifici e scandole a 40° sugli altri, tra cui le case a due livelli delle edizioni successive; nessun coppo su alcuna casa prima del 1100. Gli atti nominano paglia e scandole, a Comacchio si trova la copertura vegetale e in laguna la paglia è canna di palude. La gronda sporge di 0,4 m."
       },
       "sourceIds": [
         "pre1000-houses",
@@ -4577,8 +4621,8 @@
       "maxDepthM": 600,
       "grade": "D",
       "text": {
-        "en": "Each nucleus fills the slots nearest its anchors, a row further back counting as 15 m further away, up to the edge of its largest extent, within the uncertainty of its position plus the radius of that extent, and never beyond 300 m. It holds no more households than its firm ground carries at the highest density of its range. The first three rows on water banks come first, then those on marsh edges. Only when those are full do deeper rows, 11 m apart and still facing the bank, take the remaining houses, as where the terrain model draws no creek near a church. Buildings keep 1 m apart and 2 m from any detailed site or never-before-1000 zone. A slot nearer another nucleus’s anchors belongs to that nucleus.",
-        "it": "Ogni nucleo occupa i posti più vicini ai suoi punti di riferimento, contando una fila più arretrata come 15 m più lontana, fino al limite della sua estensione massima, entro l’incertezza della sua posizione più il raggio di quell’estensione, e mai oltre 300 m. Non accoglie più nuclei familiari di quanti il suo terreno solido ne regga alla densità massima del suo intervallo. Vengono prima le tre file sulle rive d’acqua, poi quelle sui margini di barena. Solo quando sono piene, file più interne, distanti 11 m e sempre rivolte alla riva, accolgono le case restanti, come dove il modello del terreno non disegna canali vicino a una chiesa. Gli edifici restano a 1 m l’uno dall’altro e a 2 m da ogni sito di dettaglio e da ogni zona senza case prima del 1000. Un posto più vicino ai riferimenti di un altro nucleo appartiene a quel nucleo."
+        "en": "Each nucleus fills the slots nearest its anchors, a row further back counting as 15 m further away, up to the edge of its largest extent, within the uncertainty of its position plus the radius of that extent, and never beyond 300 m. It holds no more households than its firm ground carries at the highest density of its range. The first three rows on water banks come first, then those on marsh edges. Only when those are full do deeper rows, 11 m apart and still facing the bank, take the remaining houses, as where the terrain model draws no creek near a church. Buildings keep 1 m apart and 2 m from any detailed site or never-before-1000 zone. A slot belongs to the nearest anchor on its side of the Grand Canal. The straight line from the slot to the anchor must stay clear of the modelled centre line.",
+        "it": "Ogni nucleo occupa i posti più vicini ai suoi punti di riferimento, contando una fila più arretrata come 15 m più lontana, fino al limite della sua estensione massima, entro l’incertezza della sua posizione più il raggio di quell’estensione, e mai oltre 300 m. Non accoglie più nuclei familiari di quanti il suo terreno solido ne regga alla densità massima del suo intervallo. Vengono prima le tre file sulle rive d’acqua, poi quelle sui margini di barena. Solo quando sono piene, file più interne, distanti 11 m e sempre rivolte alla riva, accolgono le case restanti, come dove il modello del terreno non disegna canali vicino a una chiesa. Gli edifici restano a 1 m l’uno dall’altro e a 2 m da ogni sito di dettaglio e da ogni zona senza case prima del 1000. Ogni posto spetta al punto di riferimento più vicino sulla stessa riva del Canal Grande. Il segmento fra i due punti non deve intersecare l’asse del canale nel modello."
       }
     },
     "c700": {
@@ -4617,20 +4661,22 @@
       "largeBuilding": {
         "footprintM": [
           7,
-          10
+          7
         ],
         "eavesM": 2.8,
         "storeys": 1,
         "grade": {
-          "footprint": "D",
+          "footprint": "C",
           "height": "D"
         },
         "reason": {
-          "en": "The Olivolo building on footings of reused brick, about 7 m square and later about 7 × 10 m as excavated. It is drawn at the slot nearest the church, not at the trench.",
-          "it": "L’edificio di Olivolo su fondazioni di laterizi di reimpiego, di circa 7 m di lato e poi di circa 7 × 10 m come scavato. È disegnato nel posto più vicino alla chiesa, non nella trincea."
+          "en": "The excavated Olivolo building is drawn 7 m square at the trench: 5.70 m inside as published, with sides of about 7 m read as the outside (C). The room later added on its west, of unpublished size, is left out. The eaves height is D.",
+          "it": "L’edificio scavato di Olivolo è disegnato con lati di 7 m presso il saggio di scavo: 5,70 m all’interno secondo la pubblicazione, con lati di circa 7 m letti come misura esterna (C). Il vano aggiunto più tardi a ovest, di misure non pubblicate, è omesso. L’altezza di gronda è di grado D."
         },
         "sourceIds": [
           "pre1000-rialto-archaeology",
+          "ardizzon-1996",
+          "mombelli-2020",
           "gliozzo-2025"
         ]
       },
@@ -4642,8 +4688,8 @@
         ],
         "grade": "D",
         "reason": {
-          "en": "Plots of 8–15 m along the bank, as in Dorigo’s plot type and the Torcello ditches.",
-          "it": "Lotti di 8–15 m lungo la riva, come nel tipo di lotto di Dorigo e nei canalini di Torcello."
+          "en": "Plots of 8–15 m along the bank, after Dorigo’s plot type, which rests on later deeds. No plot width of c. 700 is known. The plot ditches of Area 1000 at Torcello are later and are not used.",
+          "it": "Lotti di 8–15 m lungo la riva, secondo il tipo di lotto di Dorigo, che si basa su atti più tardi. Non si conosce alcuna larghezza di lotto del 700 circa. I canalini di lotto dell’Area 1000 di Torcello sono più tardi e non sono usati."
         },
         "sourceIds": [
           "pre1000-houses",
@@ -4691,7 +4737,20 @@
           "synthesis-pre1000"
         ]
       },
-      "elite": null
+      "elite": null,
+      "lapsedZones": {
+        "ids": [
+          "torcello-santa-fosca-trench"
+        ],
+        "reason": {
+          "en": "The exclusion for the later paving and burials starts at c. 840.",
+          "it": "L’esclusione per la pavimentazione e le sepolture successive inizia intorno all’840."
+        },
+        "sourceIds": [
+          "torcello-1961",
+          "torcello-1962"
+        ]
+      }
     },
     "c840": {
       "archipelagoHouseholds": {
@@ -4725,43 +4784,17 @@
           "pre1000-houses"
         ]
       },
-      "elite": {
-        "where": "one in each nucleus with a working value of 45 households or more",
-        "footprintM": [
-          5,
-          9
-        ],
-        "storeys": 2,
-        "eavesM": [
-          4.5,
-          5.5
-        ],
-        "drawnEavesM": 5.0,
-        "roof": "shingle",
-        "grade": {
-          "form": "C",
-          "share": "D"
-        },
-        "reason": {
-          "en": "A two-level house of 9 × 5 m with an upper floor, as the Torcello Area 1000 house, roofed with shingle. At c. 840 only elite houses have two levels; Theophylact of Torcello had a house with stone in [829]. The ducal palace is the detailed site, not an elite house.",
-          "it": "Una casa su due livelli di 9 × 5 m con un piano superiore, come la casa dell’Area 1000 di Torcello, coperta di scandole. Nell’840 circa solo le case eminenti hanno due livelli; Teofilatto di Torcello aveva una casa con pietra nel [829]. Il palazzo ducale è il sito di dettaglio, non una casa eminente."
-        },
-        "sourceIds": [
-          "pre1000-houses",
-          "saame-venezia-4",
-          "torcello-scavata-2"
-        ]
-      },
+      "elite": null,
       "frontageM": {
         "value": 9,
         "range": [
           8,
           10
         ],
-        "grade": "C",
+        "grade": "D",
         "reason": {
-          "en": "8–10 m of bank for each house at c. 840.",
-          "it": "8–10 m di riva per ogni casa nell’840 circa."
+          "en": "8–10 m of bank for each house at c. 840, a value carried over from elsewhere (D). Early medieval riverbank parcels at Dorestad measure 9.2–9.4 m. The plots of 8–10 m at Torcello belong to the 10th–11th century or later.",
+          "it": "8–10 m di riva per ogni casa nell’840 circa, un valore ripreso da altri contesti (D). I lotti altomedievali sulla riva del fiume a Dorestad misurano 9,2–9,4 m. I lotti di 8–10 m a Torcello sono del X–XI secolo o più tardi."
         },
         "sourceIds": [
           "synthesis-pre1000"
@@ -5038,200 +5071,200 @@
           },
           "polygon": [
             [
-              12.325469,
-              45.4439
+              12.325809,
+              45.44368
             ],
             [
-              12.3254624,
-              45.4439704
+              12.3258024,
+              45.4437504
             ],
             [
-              12.3254428,
-              45.4440397
+              12.3257828,
+              45.4438197
             ],
             [
-              12.3254105,
-              45.4441065
+              12.3257505,
+              45.4438865
             ],
             [
-              12.325366,
-              45.4441698
+              12.325706,
+              45.4439498
             ],
             [
-              12.3253101,
-              45.4442285
+              12.3256501,
+              45.4440085
             ],
             [
-              12.3252438,
-              45.4442815
+              12.3255838,
+              45.4440615
             ],
             [
-              12.3251681,
-              45.4443281
+              12.3255081,
+              45.4441081
             ],
             [
-              12.3250845,
-              45.4443673
+              12.3254245,
+              45.4441473
             ],
             [
-              12.3249943,
-              45.4443985
+              12.3253343,
+              45.4441785
             ],
             [
-              12.324899,
-              45.4444212
+              12.325239,
+              45.4442012
             ],
             [
-              12.3248004,
-              45.444435
+              12.3251404,
+              45.444215
             ],
             [
-              12.3247,
-              45.4444396
+              12.32504,
+              45.4442196
             ],
             [
-              12.3245996,
-              45.444435
+              12.3249396,
+              45.444215
             ],
             [
-              12.324501,
-              45.4444212
+              12.324841,
+              45.4442012
             ],
             [
-              12.3244057,
-              45.4443985
+              12.3247457,
+              45.4441785
             ],
             [
-              12.3243155,
-              45.4443673
+              12.3246555,
+              45.4441473
             ],
             [
-              12.3242319,
-              45.4443281
+              12.3245719,
+              45.4441081
             ],
             [
-              12.3241562,
-              45.4442815
+              12.3244962,
+              45.4440615
             ],
             [
-              12.3240899,
-              45.4442285
+              12.3244299,
+              45.4440085
             ],
             [
-              12.324034,
-              45.4441698
+              12.324374,
+              45.4439498
             ],
             [
-              12.3239895,
-              45.4441065
+              12.3243295,
+              45.4438865
             ],
             [
-              12.3239572,
-              45.4440397
+              12.3242972,
+              45.4438197
             ],
             [
-              12.3239376,
-              45.4439704
+              12.3242776,
+              45.4437504
             ],
             [
-              12.323931,
-              45.4439
+              12.324271,
+              45.44368
             ],
             [
-              12.3239376,
-              45.4438296
+              12.3242776,
+              45.4436096
             ],
             [
-              12.3239572,
-              45.4437603
+              12.3242972,
+              45.4435403
             ],
             [
-              12.3239895,
-              45.4436935
+              12.3243295,
+              45.4434735
             ],
             [
-              12.324034,
-              45.4436302
+              12.324374,
+              45.4434102
             ],
             [
-              12.3240899,
-              45.4435715
+              12.3244299,
+              45.4433515
             ],
             [
-              12.3241562,
-              45.4435185
+              12.3244962,
+              45.4432985
             ],
             [
-              12.3242319,
-              45.4434719
+              12.3245719,
+              45.4432519
             ],
             [
-              12.3243155,
-              45.4434327
+              12.3246555,
+              45.4432127
             ],
             [
-              12.3244057,
-              45.4434015
+              12.3247457,
+              45.4431815
             ],
             [
-              12.324501,
-              45.4433788
+              12.324841,
+              45.4431588
             ],
             [
-              12.3245996,
-              45.443365
+              12.3249396,
+              45.443145
             ],
             [
-              12.3247,
-              45.4433604
+              12.32504,
+              45.4431404
             ],
             [
-              12.3248004,
-              45.443365
+              12.3251404,
+              45.443145
             ],
             [
-              12.324899,
-              45.4433788
+              12.325239,
+              45.4431588
             ],
             [
-              12.3249943,
-              45.4434015
+              12.3253343,
+              45.4431815
             ],
             [
-              12.3250845,
-              45.4434327
+              12.3254245,
+              45.4432127
             ],
             [
-              12.3251681,
-              45.4434719
+              12.3255081,
+              45.4432519
             ],
             [
-              12.3252438,
-              45.4435185
+              12.3255838,
+              45.4432985
             ],
             [
-              12.3253101,
-              45.4435715
+              12.3256501,
+              45.4433515
             ],
             [
-              12.325366,
-              45.4436302
+              12.325706,
+              45.4434102
             ],
             [
-              12.3254105,
-              45.4436935
+              12.3257505,
+              45.4434735
             ],
             [
-              12.3254428,
-              45.4437603
+              12.3257828,
+              45.4435403
             ],
             [
-              12.3254624,
-              45.4438296
+              12.3258024,
+              45.4436096
             ],
             [
-              12.325469,
-              45.4439
+              12.325809,
+              45.44368
             ]
           ],
           "grade": {
@@ -5553,6 +5586,47 @@
           "pre1000-island-geography",
           "synthesis-pre1000"
         ]
+      },
+      {
+        "id": "torcello-santa-fosca-trench",
+        "label": {
+          "en": "Excavation west of Santa Fosca",
+          "it": "Scavo a ovest di Santa Fosca"
+        },
+        "polygon": [
+          [
+            12.4184,
+            45.498381
+          ],
+          [
+            12.418476,
+            45.498477
+          ],
+          [
+            12.418702,
+            45.498376
+          ],
+          [
+            12.418626,
+            45.49828
+          ],
+          [
+            12.4184,
+            45.498381
+          ]
+        ],
+        "grade": {
+          "presence": "A",
+          "outline": "C"
+        },
+        "reason": {
+          "en": "The 1961–62 excavations revealed a glass workshop, then paving and graves. The model keeps houses and landings off the trench, allowing 3 m for its location from the published plan.",
+          "it": "Negli scavi del 1961–62 emersero una vetreria, poi una pavimentazione e tombe. Il modello esclude case e approdi dallo scavo, con un margine di 3 m per la posizione ricavata dalla pianta pubblicata."
+        },
+        "sourceIds": [
+          "torcello-1961",
+          "torcello-1962"
+        ]
       }
     ]
   },
@@ -5632,14 +5706,14 @@
   ],
   "notShown": {
     "en": [
-      "Tiled roofscapes and masonry houses, except reused brick footings and the elite houses named in the parameters.",
+      "Tiled roofscapes and masonry houses, except reused brick footings.",
       "Continuous street fronts and Venetian well-heads in Rialto in c. 840.",
       "Houses in the never-before-1000 zones of the parameters: north Cannaregio, the Giudecca, west Dorsoduro, the San Gregorio marsh interior, the Luprio–Dorsoduro marsh, the Frari–San Tomà ponds and east Castello beyond Olivolo.",
       "Massing at Gemine, Luprio, Canaleclo and Metamauco, which are labels.",
       "Massing at Burano in c. 840 and the other optional clusters, which are not drawn."
     ],
     "it": [
-      "Coperture in coppi e case in muratura, salvo fondazioni in laterizio di reimpiego e le case eminenti indicate nei parametri.",
+      "Coperture in coppi e case in muratura, salvo fondazioni in laterizio di reimpiego.",
       "Fronti stradali continui e vere da pozzo veneziane a Rialto nell’840 circa.",
       "Case nelle zone dei parametri dove non ne sorsero prima del 1000: Cannaregio settentrionale, la Giudecca, Dorsoduro occidentale, l’interno della palude di San Gregorio, la barena tra Luprio e Dorsoduro, gli stagni tra i Frari e San Tomà e Castello orientale oltre Olivolo.",
       "Volumi a Gemine, Luprio, Canaleclo e Metamauco, che sono etichette.",
@@ -5706,14 +5780,14 @@
   ],
   "waterAndYards": {
     "note": {
-      "en": "Boats, reed fish fences, gardens and stock pens drawn with the conjectural houses of c. 700 and c. 840, from the land-and-water, visual-references, houses and follow-up themes of the pre-1000 research. Counts, sizes and positions are D unless marked. They are counted from the households drawn at each nucleus, and they switch on and off with the houses.",
-      "it": "Barche, chiusure da pesca in canne, orti e recinti per gli animali disegnati con le case congetturali del 700 e dell’840 circa, dai temi della ricerca sul periodo anteriore al 1000 dedicati a terre e acque, riferimenti visivi, case e approfondimenti. Numeri, misure e posizioni sono di grado D salvo indicazione. Il loro numero dipende dai nuclei familiari disegnati in ciascun abitato, e si attivano e disattivano con le case."
+      "en": "Boats, reed fish fences, gardens and stock pens drawn with the conjectural houses of c. 700 and c. 840, from the land-and-water, visual-references, houses and follow-up themes of the pre-1000 research. Counts, sizes and positions are D unless marked. Moored boats, fences, gardens and pens are counted from the households drawn at each nucleus; boats under way and ships follow the land-and-water theme’s estimates for each place. All switch on and off with the houses.",
+      "it": "Barche, chiusure da pesca in canne, orti e recinti per gli animali disegnati con le case congetturali del 700 e dell’840 circa, dai temi della ricerca sul periodo anteriore al 1000 dedicati a terre e acque, riferimenti visivi, case e approfondimenti. Numeri, misure e posizioni sono di grado D salvo indicazione. Il numero di barche ormeggiate, chiusure da pesca, orti e recinti dipende dai nuclei familiari disegnati in ciascun abitato; quello delle barche in navigazione e delle navi segue le stime del tema su terre e acque per ciascun luogo. Tutti si attivano e disattivano con le case."
     },
     "sources": {
       "pre1000-land-water": {
         "title": "Land and water between the early settlements, 6th century to c. 1100",
         "url": "research/notes/early/pre1000/land-and-water-use.md",
-        "access": "Repository note. Boat and ship types with their sizes, the counts of boats in view, reed fish fences, gardens, walled vineyards, stake pens, and why no salt pan is drawn before 958."
+        "access": "Repository note. Boat and ship types with their sizes, the estimated counts of boats in view (D), reed fish fences, gardens, walled vineyards, stake pens, and why no salt pan is drawn before 958."
       },
       "pre1000-visual-references": {
         "title": "Visual references for the lagoon before 1000",
@@ -5738,7 +5812,22 @@
       "pulak-2015": {
         "title": "Cemal Pulak, Rebecca Ingram and Michael Jones, ‘Eight Byzantine shipwrecks from the Theodosian Harbour excavations at Yenikapı in Istanbul’ (2015)",
         "url": "https://doi.org/10.1111/1095-9270.12083",
-        "access": "Cited through research/notes/early/pre1000/land-and-water-use.md. Small coasters of 10–11.2 × 3.5–3.8 m and merchant ships of the 7th–10th century."
+        "access": "Cited through research/notes/early/pre1000/land-and-water-use.md. Small coasters of 10–11.2 × 3.5–3.8 m and merchant ships of the 7th–10th century. The excavators presume a fuller bow for Yenikapı 5."
+      },
+      "helfman-2024": {
+        "title": "Nathan Helfman, Deborah Cvikel and Josef Rott, ‘Revisiting the Serçe Limanı Sail Plan’ (2024)",
+        "url": "https://doi.org/10.3390/jmse12060937",
+        "access": "Cited through research/notes/early/gaps-lagoon-medieval-sites.md. The reconstructed hull of 15.66 × 5.2 m, and one lateen sail proposed in place of the earlier reconstruction’s two."
+      },
+      "pryor-2002": {
+        "title": "John H. Pryor, review of Lillian Ray Martin, The Art and Archaeology of Venetian Ships and Boats (2002)",
+        "url": "https://scholarworks.iu.edu/journals/index.php/tmr/article/view/15349",
+        "access": "Cited through research/notes/early/gaps-lagoon-medieval-sites.md. Defends the lateen rigging of the ship in the Pala d’Oro enamel of St Mark’s translation and compares the image with Byzantine manuscripts. It does not identify the hull as Venetian."
+      },
+      "klein-2010": {
+        "title": "Holger A. Klein, ‘Refashioning Byzantium in Venice, ca. 1200–1400’ (2010)",
+        "url": "https://arthistory.columbia.edu/sites/arthistory.columbia.edu/files/content/faculty/pdfs/klein/SanMarco-offprint.pdf",
+        "access": "Cited through research/notes/early/gaps-lagoon-medieval-sites.md. Reports that Doge Ordelaffo Falier is said to have ordered the Pala d’Oro in Constantinople in 1105, and that scholars disagree on which surviving enamels belonged to it."
       },
       "john-deacon": {
         "title": "Giovanni Monticolo (ed.), Cronache veneziane antichissime I (1890): John the Deacon",
@@ -5748,7 +5837,7 @@
       "zug-tucci-1992": {
         "title": "Hannelore Zug Tucci, ‘Pesca e caccia in laguna’, in Storia di Venezia I (Treccani, 1992)",
         "url": "https://www.treccani.it/enciclopedia/pesca-e-caccia-in-laguna_(Storia-di-Venezia)/",
-        "access": "Cited through research/notes/early/pre1000/land-and-water-use.md. Fishing waters closed with grisiole, fences of reeds set upright and close."
+        "access": "Full text and notes. Note 19 cites a witness to closing waters in 1058. Note 20 cites the use of grisiole in 1196 between Ammiana and Costanziaco."
       },
       "rossi-2023": {
         "title": "Rossi et al., ‘Palazzo Priuli Manfrin a Cannaregio: nuovi dati per la prima Venezia’, Archeologia Veneta XLVI (2023)",
@@ -5768,7 +5857,22 @@
       "housley-2004": {
         "title": "Housley, Ammerman and McClennen, ‘That sinking feeling’ (2004)",
         "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
-        "access": "Cited through research/notes/early/pre1000/land-and-water-use.md. Ships keep to the deep channels; only small boats cross the flats."
+        "access": "Cited through research/notes/early/pre1000/land-and-water-use.md. Ships keep to the deep channels; only small boats cross the flats, except at extreme low tide."
+      },
+      "ozsait-kocabas-2021": {
+        "title": "Işıl Özsait-Kocabaş, ‘Reconstruction of the Byzantine shipwreck Yenikapı 12’, Archaeonautica 21 (2021), pp. 283–288",
+        "url": "https://doi.org/10.4000/archaeonautica.2469",
+        "access": "The two quarter rudders are a reconstruction by comparison with images and earlier models. No steering gear survived in the wreck."
+      },
+      "whitewright-2009": {
+        "title": "Julian Whitewright · The Mediterranean Lateen Sail in Late Antiquity (2009)",
+        "url": "https://doi.org/10.1111/j.1095-9270.2008.00213.x",
+        "access": "Lateen and settee yards in Mediterranean images, p. 100. Their proportions are inferred, not measured."
+      },
+      "barkai-kahanov-2007": {
+        "title": "Ofra Barkai and Yaacov Kahanov · The Tantura F Shipwreck, Israel (2007)",
+        "url": "https://dor.huji.ac.il/Download/Article/Tantura_F_Shipwreck_IJNA36-1.pdf",
+        "access": "Reconstructed hull dimensions. Its use for trade is uncertain."
       }
     },
     "boats": {
@@ -5780,8 +5884,8 @@
         ],
         "grade": "D",
         "reason": {
-          "en": "One small boat for every one to two households drawn, one for every one and a half as the working value: the land-and-water theme’s count of small boats moored at house landings, and the synthesis’s “small boats moored at most houses”. Calaon and Dorigo both have every house on the water with its own landing.",
-          "it": "Una piccola barca ogni uno o due nuclei familiari disegnati, una ogni uno e mezzo come valore di lavoro: è il numero di barche ormeggiate agli approdi delle case del tema su terre e acque, e le «piccole barche ormeggiate presso la maggior parte delle case» della sintesi. Per Calaon e per Dorigo ogni casa stava sull’acqua con il proprio approdo."
+          "en": "The map seeks one small boat for every one to two households drawn, one for every one and a half as the working value, and draws fewer where the landings lack room: the land-and-water theme’s estimate of small boats moored at house landings, and the synthesis’s “small boats moored at most houses”. Calaon and Dorigo both have every house on the water with its own landing.",
+          "it": "La mappa cerca di collocare una piccola barca ogni uno o due nuclei familiari disegnati, una ogni uno e mezzo come valore di lavoro, e ne disegna meno dove agli approdi manca spazio: è la stima delle barche ormeggiate agli approdi delle case del tema su terre e acque, e le «piccole barche ormeggiate presso la maggior parte delle case» della sintesi. Per Calaon e per Dorigo ogni casa stava sull’acqua con il proprio approdo."
         },
         "sourceIds": [
           "pre1000-land-water",
@@ -5791,12 +5895,12 @@
       },
       "perLandingMax": 2,
       "mooring": {
-        "offBankM": 0.8,
+        "offBankM": 2.8,
         "gapM": 0.4,
         "grade": "D",
         "reason": {
-          "en": "Each boat lies alongside the landing of a conjectural house, or across its head, wholly on open water or tidal flat at the working level. A landing takes a second boat on its other side only while the nucleus still needs boats. A landing that faces marsh has its boat drawn up on the marsh beside it, as boats were left at low water.",
-          "it": "Ogni barca è ormeggiata lungo l’approdo di una casa congetturale, o di traverso alla sua testata, interamente su acqua aperta o velma al livello di riferimento. Un approdo riceve una seconda barca sull’altro lato solo se il nucleo ne richiede ancora. Un approdo rivolto a una barena ha la sua barca tirata in secco sulla barena accanto, come si lasciavano le barche con la bassa marea."
+          "en": "Each boat lies alongside the landing of a conjectural house, or across its head, wholly on open water or tidal flat at the working level. A landing takes a second boat only while the nucleus still needs boats. Where a landing has no free place on water but has one on marsh, the boat is drawn up on the marsh. The place is conjectural (D): no source records where these households kept their boats. A moored or drawn-up boat does not show that its landing could be reached by boat at every tide; the map does not test that.",
+          "it": "Ogni barca sta lungo l’approdo di una casa congetturale, o di traverso alla sua testata, interamente su acqua aperta o velma al livello di riferimento. Un approdo riceve una seconda barca solo se il nucleo ne richiede ancora. Dove un approdo non ha posto libero sull’acqua ma ne ha sulla barena, la barca è tirata in secco sulla barena. Il posto è congetturale (D): nessuna fonte registra dove queste famiglie tenessero le barche. Una barca ormeggiata o tirata in secco non dimostra che il suo approdo fosse raggiungibile in barca con ogni marea; la mappa non lo verifica."
         },
         "sourceIds": [
           "pre1000-land-water",
@@ -5861,8 +5965,8 @@
       },
       "reason": {
         "kinds": {
-          "en": "Two kinds, half each, as the visual-references theme gives for c. 700 and c. 840: logboats and flat plank boats. The footprint is graded D because the plank boat’s size is inferred; the logboat’s is C.",
-          "it": "Due tipi, metà ciascuno, come indica il tema dei riferimenti visivi per il 700 e l’840 circa: piroghe monossili e barche piatte in tavole. La sagoma ha grado D perché la misura della barca in tavole è dedotta; quella della piroga è di grado C."
+          "en": "Two kinds, which the visual-references theme gives for c. 700 and c. 840: logboats and flat plank boats. No source gives their proportions; an even split is assumed (D). The footprint is graded D because the plank boat’s size is inferred; the logboat’s is C.",
+          "it": "Due tipi, indicati dal tema dei riferimenti visivi per il 700 e l’840 circa: piroghe monossili e barche piatte in tavole. Nessuna fonte ne dà le proporzioni; si assume una divisione a metà (D). La sagoma ha grado D perché la misura della barca in tavole è dedotta; quella della piroga è di grado C."
         },
         "height": {
           "en": "Freeboard of 0.3 m for the logboat and 0.4 m for the plank boat above the water; no hull side survives to its full height (D).",
@@ -5893,8 +5997,8 @@
           "torcello"
         ],
         "reason": {
-          "en": "Torcello at c. 700: 5–15 small boats under way, the land-and-water theme’s count; it gives none for the Rialto group at this date.",
-          "it": "Torcello nel 700 circa: 5–15 piccole barche in navigazione, il numero del tema su terre e acque; per il gruppo di Rialto a questa data non ne indica."
+          "en": "Torcello at c. 700: 5–15 small boats under way, the land-and-water theme’s estimate (D). For the Rialto group it gives 4–12, a conditional estimate scaled from Torcello’s by households and dependent on water and landings; the map does not draw those boats.",
+          "it": "Torcello nel 700 circa: 5–15 piccole barche in navigazione, la stima del tema su terre e acque (D). Per il gruppo di Rialto ne indica 4–12, una stima condizionale ricavata da quella di Torcello in proporzione ai nuclei familiari e subordinata alla presenza di acqua e approdi; la mappa non disegna quelle barche."
         }
       },
       "c840": {
@@ -5905,8 +6009,8 @@
         ],
         "area": "rivoalto",
         "reason": {
-          "en": "Rialto and the basin at c. 840: 5–15 small boats under way, the land-and-water theme’s count; it gives none for Torcello at this date.",
-          "it": "Rialto e il bacino nell’840 circa: 5–15 piccole barche in navigazione, il numero del tema su terre e acque; per Torcello a questa data non ne indica."
+          "en": "Rialto and the basin at c. 840: 5–15 small boats under way, the land-and-water theme’s estimate (D). For Torcello it gives 9–22, a conditional estimate interpolated by households between its c. 700 and c. 1000 figures and dependent on water and landings; the map does not draw those boats.",
+          "it": "Rialto e il bacino nell’840 circa: 5–15 piccole barche in navigazione, la stima del tema su terre e acque (D). Per Torcello ne indica 9–22, una stima condizionale interpolata in base ai nuclei familiari tra i valori del 700 e del 1000 circa e subordinata alla presenza di acqua e approdi; la mappa non disegna quelle barche."
         }
       },
       "c1000": [
@@ -5918,8 +6022,8 @@
           ],
           "area": "rivoalto",
           "reason": {
-            "en": "Rialto and the basin at c. 1000: 15–40 small boats under way, the land-and-water theme’s count.",
-            "it": "Rialto e il bacino intorno al 1000: 15–40 piccole barche in navigazione, il numero del tema su terre e acque."
+            "en": "Rialto and the basin at c. 1000: 15–40 small boats under way, the land-and-water theme’s estimate (D).",
+            "it": "Rialto e il bacino intorno al 1000: 15–40 piccole barche in navigazione, la stima del tema su terre e acque (D)."
           }
         },
         {
@@ -5932,8 +6036,8 @@
             "torcello"
           ],
           "reason": {
-            "en": "Torcello at c. 1000: 10–25 small boats under way.",
-            "it": "Torcello intorno al 1000: 10–25 piccole barche in navigazione."
+            "en": "Torcello at c. 1000: 10–25 small boats under way, from the same estimate (D).",
+            "it": "Torcello intorno al 1000: 10–25 piccole barche in navigazione, dalla stessa stima (D)."
           }
         }
       ],
@@ -5944,14 +6048,14 @@
           16,
           20
         ],
-        "clearM": 2,
+        "clearM": 3.4,
         "spacingM": 40,
         "sampleM": 15,
         "reachM": 400,
         "grade": "D",
         "reason": {
-          "en": "On channels and tidal flats within 400 m of the nuclei, 8–20 m off a bank and at least 2 m clear of it, heading along the bank, 40 m or more apart. Only small boats cross the flats.",
-          "it": "Su canali e velme entro 400 m dai nuclei, a 8–20 m da una riva e ad almeno 2 m da essa, con la prua lungo la riva, ad almeno 40 m l’una dall’altra. Solo le piccole barche attraversano le velme."
+          "en": "The places are conjectural (D), chosen by a fixed draw within 400 m of the nuclei, 8–20 m off a bank, heading along it and 40 m or more apart. The model leaves 3.4 m of clear water around the hull so the bank slope on the relief grid stays clear of it. A boat under way is drawn only on channels and tidal flats that the terrain model joins to the open sea at the working level and that keep at least 10 cm of water at its low level. It is never drawn on marsh or in a closed, diked basin. The 10 cm is a drawing rule inferred from the hulls as drawn; no source records how deep these boats sat in the water. Small boats could cross the flats, except at extreme low tide (C).",
+          "it": "Le posizioni sono congetturali (D), scelte con un sorteggio fisso entro 400 m dai nuclei, a 8–20 m da una riva, con la prua lungo di essa e ad almeno 40 m l’una dall’altra. Il modello lascia 3,4 m di acqua libera attorno allo scafo per evitare la pendenza della riva sulla griglia del rilievo. Una barca in navigazione è disegnata solo su canali e velme che il modello del terreno collega al mare aperto al livello di riferimento e che conservano almeno 10 cm d’acqua al suo livello basso. Non è mai disegnata sulla barena né in un bacino chiuso da argini. I 10 cm sono una regola di disegno dedotta dagli scafi così come disegnati; nessuna fonte registra quanto queste barche pescassero. Le piccole barche potevano attraversare le velme, tranne che con marea eccezionalmente bassa (C)."
         }
       },
       "sourceIds": [
@@ -5979,7 +6083,7 @@
             "it": "nave mercantile"
           },
           "lengthM": 15,
-          "beamM": 4.4,
+          "beamM": 5,
           "freeboardM": 1.3,
           "mastM": 10.5
         }
@@ -6030,8 +6134,8 @@
           "torcello": 5
         },
         "reason": {
-          "en": "At c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels, none in the small creeks. No galleys are drawn: none survives to give their form.",
-          "it": "Intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi, nessuna nei rii minori. Nessuna galea è disegnata: non se ne conserva alcuna che ne dia la forma."
+          "en": "At c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello, the land-and-water theme’s estimate (D). The working values are eight and five, along the deep channels, none in the small creeks. No galleys are drawn: no Venetian galley of this date survives to give their form.",
+          "it": "Intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello, la stima del tema su terre e acque (D). I valori di lavoro sono otto e cinque, lungo i canali profondi, nessuna nei rii minori. Nessuna galea è disegnata: non si conserva alcuna galea veneziana di quest’epoca che ne dia la forma."
         }
       },
       "placement": {
@@ -6053,32 +6157,38 @@
       },
       "reason": {
         "position": {
-          "en": "Moored along a deep channel, never in a small creek, as near the nucleus as the water allows. Ships keep to channels deep enough for them.",
-          "it": "Ormeggiate lungo un canale profondo, mai in un rio minore, il più vicino al nucleo che l’acqua consenta. Le navi restano nei canali abbastanza profondi."
+          "en": "Moored along a channel that the terrain model joins to the open sea through other channels, never in a small creek, as near the nucleus as the water allows. The berths are conjectural (D). Ships kept to channels deep enough for them (C), but no source gives the depth at these berths.",
+          "it": "Ormeggiate lungo un canale che il modello del terreno collega al mare aperto attraverso altri canali, mai in un rio minore, il più vicino al nucleo che l’acqua consenta. Gli ormeggi sono congetturali (D). Le navi restavano nei canali abbastanza profondi (C), ma nessuna fonte dà la profondità in questi ormeggi."
         },
         "size": {
-          "en": "A small coaster of 11 × 3.6 m and a merchant ship of 15 × 4.4 m, after the 7th–10th-century wrecks of Yenikapı, Bozburun and Serçe Limanı (C by comparison).",
-          "it": "Una piccola nave da cabotaggio di 11 × 3,6 m e una nave mercantile di 15 × 4,4 m, sul modello dei relitti del VII–X secolo di Yenikapı, Bozburun e Serçe Limanı (C per confronto)."
+          "en": "The coaster (11 × 3.6 m) follows Yenikapı 11, of the early 7th century. The merchant ship (15 × 5 m) follows estimates for Tantura F and Yenikapı 23 (C by comparison). Later comparisons are Yenikapı 5, of the late 10th century, about 14.5 × 5 m, and Serçe Limanı, of about 1025, 15.66 × 5.2 m. We assume the same two sizes at all seven dates. None of these wrecks is as late as c. 1100, c. 1120 or c. 1160, and no Venetian wreck fixes the dimensions. The narrower Yenikapı 14 shows how much hulls could vary. The hull is drawn fuller at the bow than at the stern by analogy with Yenikapı 5, whose excavators presume a fuller bow. The exact taper is a drawing choice (D).",
+          "it": "La nave da cabotaggio (11 × 3,6 m) si basa su Yenikapı 11, dell’inizio del VII secolo. La nave mercantile (15 × 5 m) segue le stime per Tantura F e Yenikapı 23 (C per confronto). Per i secoli successivi si confrontano Yenikapı 5, della fine del X secolo, circa 14,5 × 5 m, e Serçe Limanı, del 1025 circa, 15,66 × 5,2 m. Assumiamo le stesse due misure per tutte e sette le date. Nessuno di questi relitti arriva al 1100, al 1120 o al 1160 circa e nessun relitto veneziano documenta le dimensioni. Lo scafo più stretto di Yenikapı 14 mostra quanto le proporzioni potessero variare. Lo scafo è disegnato più pieno a prua che a poppa per analogia con Yenikapı 5, di cui gli archeologi presumono una prua più piena. L’esatta rastremazione è una scelta di disegno (D)."
         },
         "height": {
-          "en": "Freeboard of 1.0 and 1.3 m and a single mast with its yard across, drawn schematically after the square-sailed ships of the Classe mosaic; no sail is set (D). The Padovetere barge’s freeboard of about 0.9 m is the nearest measured value.",
-          "it": "Bordo libero di 1,0 e 1,3 m e un solo albero con il pennone di traverso, disegnati in modo schematico sulle navi a vela quadra del mosaico di Classe; nessuna vela è spiegata (D). Il bordo libero di circa 0,9 m della chiatta di Padovetere è il valore misurato più vicino."
+          "en": "The lateen yard is as long as the hull (C by comparison with late-antique Mediterranean images). It rises towards the stern. Later parallels include reconstructions of Serçe Limanı and a ship pictured on the Pala d’Oro, a Byzantine enamel now in Venice. The enamel supports the type of rig, but does not prove that the ship had a Venetian hull. The bare yard is shown raised, with no sail set, as a display choice: a moored ship could have lowered it. The single mast, the exact size and rake of the yard and the freeboards of 1 and 1.3 m are also drawing choices (D). The hooked masthead seen in images of lateen ships, the halyards and the stays are omitted. The two quarter rudders follow the reconstruction of Yenikapı 12, a ninth-century ship whose steering gear did not survive (C by comparison). Their size, position and rake are conjectural (D).",
+          "it": "L’antenna della vela latina è lunga quanto lo scafo (C per confronto con immagini mediterranee tardoantiche). Sale verso poppa. Confronti più tardi sono le ricostruzioni di Serçe Limanı e una nave raffigurata sulla Pala d’Oro, in uno smalto bizantino oggi a Venezia. Lo smalto sostiene il tipo di attrezzatura, ma non prova che la nave avesse uno scafo veneziano. L’antenna nuda è mostrata issata, senza vela spiegata, per scelta di rappresentazione: una nave ormeggiata poteva averla ammainata. Anche l’albero unico, le misure esatte e l’inclinazione dell’antenna e i bordi liberi di 1 e 1,3 m sono scelte di disegno (D). Sono omessi la testa d’albero a uncino, visibile nelle immagini di navi a vela latina, le drizze e gli stralli. I due timoni laterali seguono la ricostruzione di Yenikapı 12, nave del IX secolo di cui non si sono conservati gli organi di governo (C per confronto). Dimensioni, posizione e inclinazione sono ipotetiche (D)."
         },
         "appearance": {
           "en": "Bare timber (C for the material); the colour is D.",
           "it": "Legno nudo (C per il materiale); il colore è di grado D."
         },
         "date": {
-          "en": "Ships of these types are dated by their wrecks to the 7th–11th century; John the Deacon has sixty Venetian ships sail for Taranto about 840 (C).",
-          "it": "Navi di questi tipi sono datate dai relitti tra VII e XI secolo; secondo Giovanni Diacono sessanta navi veneziane salparono per Taranto intorno all’840 (C)."
+          "en": "The comparison wrecks date from the 7th to the early 11th century. Using their types at c. 1100, c. 1120 and c. 1160 is an assumption. John the Deacon has sixty Venetian ships sail for Taranto about 840 (C), but does not describe their hulls.",
+          "it": "I relitti di confronto risalgono al periodo tra il VII e l’inizio dell’XI secolo. L’uso dei loro tipi per il 1100, il 1120 e il 1160 circa è un’ipotesi. Secondo Giovanni Diacono sessanta navi veneziane salparono per Taranto intorno all’840 (C), ma il cronista non ne descrive gli scafi."
         }
       },
       "sourceIds": [
         "pre1000-land-water",
         "pre1000-visual-references",
         "pulak-2015",
+        "helfman-2024",
+        "pryor-2002",
+        "klein-2010",
         "john-deacon",
-        "housley-2004"
+        "housley-2004",
+        "ozsait-kocabas-2021",
+        "whitewright-2009",
+        "barkai-kahanov-2007"
       ]
     },
     "fishFences": {
@@ -6090,12 +6200,13 @@
         ],
         "grade": "D",
         "reason": {
-          "en": "One reed fish fence for every 15 households drawn (10–30). No count survives before 1000: the doge’s fishermen are named in 819, the people of the lagoon lived on fish in Cassiodorus, and the Poveglia lease of 996 names five fishing waters, each closed with fences. The rate gives several fences on the flats round each larger nucleus.",
-          "it": "Una chiusura da pesca in canne ogni 15 nuclei familiari disegnati (10–30). Prima del 1000 non si conserva alcun numero: i pescatori del doge sono nominati nell’819, secondo Cassiodoro la gente della laguna viveva di pesce, e la concessione di Poveglia del 996 nomina cinque acque da pesca, ciascuna chiusa da graticci. Il rapporto dà alcune chiusure sulle velme intorno a ogni nucleo maggiore."
+          "en": "The model allows one reed fence for every 15 households drawn, within a range of 10 to 30. The 996 lease to three brothers from Poveglia names waters of San Zaccaria and grants fishing rights. It gives no number of fences or households.",
+          "it": "Il modello prevede un graticcio di canne ogni 15 nuclei familiari disegnati, entro un intervallo da 10 a 30. La concessione del 996 a tre fratelli di Poveglia nomina acque di San Zaccaria e accorda diritti di pesca. Non indica il numero di graticci o di famiglie."
         },
         "sourceIds": [
           "pre1000-land-water",
-          "zug-tucci-1992"
+          "zug-tucci-1992",
+          "saame-venezia-30"
         ]
       },
       "lengthsM": [
@@ -6149,8 +6260,8 @@
           "it": "Canna di laguna (C per il materiale, dalle grisiole dei documenti più tardi e dai lunghi graticci di canne del Carpaccio); il colore è di grado D."
         },
         "date": {
-          "en": "The type is known from documents of 996 and after and from later practice (C for the type). Its use at c. 700 and c. 840 is inferred from the fishermen of 819 (D).",
-          "it": "Il tipo è noto da documenti dal 996 in poi e dalla pratica successiva (C per il tipo). Il suo uso nel 700 e nell’840 circa è dedotto dai pescatori dell’819 (D)."
+          "en": "A witness in 1058 describes closing fishing waters. A record of 1196 names reed fences (grisiole) between Ammiana and Costanziaco. The fences drawn here are conjectural. Neither the fishermen recorded in 819 nor the fishing rights leased in 996 establish the use of fences.",
+          "it": "Un testimone del 1058 descrive la chiusura di acque da pesca. Un documento del 1196 menziona graticci di canne (grisiole) tra Ammiana e Costanziaco. I graticci disegnati qui sono congetturali. Né la menzione dei pescatori nell’819 né la concessione dei diritti di pesca nel 996 provano l’uso di graticci."
         }
       },
       "sourceIds": [
@@ -6345,8 +6456,8 @@
             {
               "use": "pen",
               "centre": [
-                12.32445,
-                45.4439
+                12.32479,
+                45.44368
               ],
               "bearingDeg": 90,
               "sizeM": [
@@ -6357,8 +6468,8 @@
             {
               "use": "garden",
               "centre": [
-                12.324305,
-                45.444002
+                12.324645,
+                45.443782
               ],
               "bearingDeg": 135,
               "sizeM": [
@@ -6369,8 +6480,8 @@
             {
               "use": "garden",
               "centre": [
-                12.324595,
-                45.443798
+                12.324935,
+                45.443578
               ],
               "bearingDeg": 135,
               "sizeM": [
@@ -6387,8 +6498,8 @@
       },
       "reason": {
         "position": {
-          "en": "In the courtyard about 20 m west of the palace, where the excavation found the pen (C). The pen follows the east–west line of its fence, and the two gardens lie beside it along the bank, a layout that is illustrative.",
-          "it": "Nel cortile circa 20 m a ovest del palazzo, dove lo scavo ha trovato il recinto (C). Il recinto segue la linea est–ovest del suo steccato, e i due orti gli stanno accanto lungo la riva, in una disposizione indicativa."
+          "en": "At courtyard pit PT02, where the excavators found the stakes interpreted as a pen (C). The pen follows the east–west line of its fence, and the two gardens lie beside it along the bank, a layout that is illustrative.",
+          "it": "Nella fossa PT02 del cortile, dove gli scavi hanno messo in luce i pali interpretati come recinto (C). Il recinto segue la linea est–ovest del suo steccato, e i due orti gli stanno accanto lungo la riva, in una disposizione indicativa."
         },
         "date": {
           "en": "Radiocarbon dates the reed surface to 893–1155 and the stake pen to 892–1152 (A for the dates). That the plot held gardens and a pen at c. 1000 is the excavators’ reading, and the plots drawn are inferred (C).",

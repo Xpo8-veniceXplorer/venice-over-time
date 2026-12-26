@@ -22,8 +22,8 @@
     "latest": 1051,
     "grade": "C",
     "text": {
-      "en": "c. 1050 shows the state the records document by July 1051. c. 1000 already shows the records to 1008. The Gradenigo division of July 1051 is admitted because a division shares out property that already stands: the deed says the solarii and stalls came from the brothers' father and uncle, and Dorigo reads the holding as old. The foundation of San Nicolò al Lido in 1053 is the first record excluded.",
-      "it": "Il 1050 circa mostra lo stato documentato entro il luglio 1051. Il 1000 circa mostra già le fonti fino al 1008. La divisione Gradenigo del luglio 1051 è ammessa perché una divisione ripartisce beni già esistenti: l’atto dice che solari e botteghe venivano dal padre e dallo zio dei fratelli, e Dorigo legge il possesso come antico. La fondazione di San Nicolò al Lido nel 1053 è la prima fonte esclusa."
+      "en": "c. 1050 shows the state the records document by July 1051. c. 1000 already shows the records to 1008. The Gradenigo division of July 1051 is admitted because a division shares out property that already stands: the deed says the solarii and stalls came from the brothers' father and uncle, and Dorigo reads the holding as old. The decree of 1052 recalling a meeting at Altino falls outside this window. The first excluded building project is San Nicolò al Lido in 1053.",
+      "it": "Il 1050 circa mostra lo stato documentato entro il luglio 1051. Il 1000 circa mostra già le fonti fino al 1008. La divisione Gradenigo del luglio 1051 è ammessa perché una divisione ripartisce beni già esistenti: l’atto dice che solari e botteghe venivano dal padre e dallo zio dei fratelli, e Dorigo legge il possesso come antico. Il decreto del 1052 che ricorda un incontro ad Altino è fuori da questo intervallo. Il primo cantiere escluso è San Nicolò al Lido nel 1053."
     }
   },
   "statusLegend": {
@@ -59,6 +59,11 @@
       "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf",
       "access": "Publisher's PDF read, 12 December 2026, pp. 4–7. Texts CC BY 4.0."
     },
+    "saame-venezia-25": {
+      "title": "Grant of San Giorgio Maggiore to Giovanni Morosini (982) · SAAME, Venezia 25",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-25/",
+      "access": "Latin edition read online, 26 December 2026. The text survives in an authenticated copy of September 1063."
+    },
     "saame-murano-999": {
       "title": "SAAME, Documenti Veneziani, Venezia 34 (Cessi II, no. 87)",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-34/",
@@ -67,7 +72,7 @@
     "saame-san-servolo-819": {
       "title": "SAAME, Documenti Veneziani, Venezia 2",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
-      "access": "Read for the pre-1000 church note; cited here through it."
+      "access": "May 819 charter, including the continued staffing of San Servolo, checked in the SAAME edition."
     },
     "procuratoria-campanile": {
       "title": "Procuratoria di San Marco, ‘Campanile’",
@@ -82,7 +87,7 @@
     "corner-1758": {
       "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758)",
       "url": "https://archive.org/details/notiziestoriched00corn",
-      "access": "OCR text read, 12 December 2026: Murano, ‘Chiesa di S. Stefano, Parrocchia’; San Stin. Secondary."
+      "access": "OCR text read, 12 December 2026: Murano, ‘Chiesa di S. Stefano, Parrocchia’; San Stin. Sant’Eufemia (p. 437) and Santi Biagio e Cataldo (pp. 526–527) read in the OCR text, 26 December 2026. Secondary."
     },
     "corner-san-secondo": {
       "title": "Flaminio Corner, Notizie storiche (1758), p. 274, San Secondo",
@@ -93,11 +98,6 @@
       "title": "Ermolao Paoletti, Il fiore di Venezia I (1837), pp. 132–133",
       "url": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
       "access": "Read for the Burano–Torcello register. Secondary."
-    },
-    "itwiki-san-giacomo-in-paludo": {
-      "title": "Italian Wikipedia, ‘San Giacomo in Paludo’",
-      "url": "https://it.wikipedia.org/wiki/San_Giacomo_in_Paludo",
-      "access": "Read through the Wikipedia API, 12 December 2026. Secondary."
     },
     "itwiki-san-nicolo-lido": {
       "title": "Italian Wikipedia, ‘Chiesa di San Nicolò (Venezia, Lido)’",
@@ -223,6 +223,116 @@
       "title": "Archaeology of the Rialto archipelago, 5th century to c. 1100",
       "url": "research/notes/early/pre1000/rialto-archaeology.md",
       "access": "Repository note. Dated patches at c. 700, the Olivolo building, San Geminiano and the work huts at the reclamation patches."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "access": "Latin texts of the Torcello privileges, pp. 441–444. For the date of the second text see Kehr, VII/2, p. 90 no. 9."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
+    },
+    "john-san-servolo-1001": {
+      "title": "Giovanni Diacono, Cronaca veneziana, ed. Monticolo, p. 162, lines 5–19",
+      "url": "https://archive.org/details/cronachevenezian00mont/page/n205/mode/1up",
+      "access": "Page image of the 1890 edition. Otto III lands at San Servolo after dark."
+    },
+    "corner-servolo-grant": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 107–108, grant of San Servolo to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+      "access": "Read in the page image of the 1749 edition."
+    },
+    "corner-servolo-date": {
+      "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+      "access": "Read in the page image of the 1749 edition."
+    },
+    "corner-trovaso-1041": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 240–242, agreement over Santi Gervasio e Protasio, June 1041",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n264/mode/1up",
+      "access": "Read in the page images of the 1749 edition. Corner prints an old copy in the patriarchal archive that lacks the subscriptions (p. 242, note a)."
+    },
+    "murano-1054": {
+      "title": "Ughelli · Italia sacra V, coll. 1371–1372",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-promises": {
+      "title": "Ughelli · Italia sacra V, coll. 1373–1374",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-decree": {
+      "title": "Ughelli · Italia sacra V, coll. 1375–1376",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n788/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "corner-stefano": {
+      "title": "Corner · Notizie storiche (1758), p. 620",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n703/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "altino-oath": {
+      "title": "Corner · Ecclesiae Venetae XIV, p. 395",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=401",
+      "access": "Read on the page image of the printed edition."
+    },
+    "altino-decree": {
+      "title": "Corner · Ecclesiae Venetae XIV, p. 396",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=402",
+      "access": "Read on the page image of the printed edition."
+    },
+    "santa-fosca-gift": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 93",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
+      "access": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
+    "corner-carita": {
+      "title": "Corner · Ecclesiae Venetae V (1749), pp. 157–159, Santa Maria della Carità: Dandolo’s notice, the letters of Calixtus II and Innocent II, and the Polani deed of 1142",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n178/mode/1up",
+      "access": "Page images of pp. 157–159 checked by the coordinator and the library’s OCR read, 26 December 2026. Corner takes both papal letters and the deed from Pennotti’s history of the regular canons. He introduces the deed with a date in July 1142, but its text reads June, so only the year is used."
+    },
+    "niero-2008": {
+      "title": "Marina Niero, ‘L’area del monastero dei Santi Cosma e Damiano alla Giudecca’ (2008)",
+      "url": "https://iris.unive.it/handle/10278/42710",
+      "access": "Archived copy of the author’s version read, 26 December 2026. It cites the grant of 15 August 1236 (Procuratori di San Marco, Misti) and the deed of 14 August 1244 (Sant’Andrea di Zirada); neither original was read. Dorigo dates the grant 17 August."
+    },
+    "asve-biagio-cataldo": {
+      "title": "Archivio di Stato di Venezia, institution record, Santi Biagio e Cataldo della Giudecca",
+      "url": "https://web.archive.org/web/20150518085402/http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Chiave=710&Tipo=ente",
+      "access": "Archived record read, 26 December 2026. It quotes Da Mosto, L’Archivio di Stato di Venezia, II, p. 125; the printed page was not read. Secondary."
+    },
+    "corner-secondo-1089": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 31, grant to Santi Secondo ed Erasmo, September 1089",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n47/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Vitale Falier’s grant, indiction 13, from a copy of 1276 quoted in a judgment of 1284. It names the church and those who live there, not nuns or the island."
+    },
+    "corner-secondo-1089-end": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 32, end of the grant of 1089 and judgment of 1284",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n48/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. The judgment traces the convent’s claimed water in a way that fits the present island."
+    },
+    "dandolo-clemente": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, p. 239, San Clemente",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/239/mode/1up",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. A 14th-century chronicle; the entry is a marginal addition without its own date."
+    },
+    "dandolo-paludo": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, p. 241, San Giacomo in Paludo",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/241/mode/1up",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. A 14th-century chronicle."
+    },
+    "cicogna-paludo": {
+      "title": "Emmanuele Antonio Cicogna, Delle inscrizioni veneziane V (1842), p. 493, San Jacopo di Paludo",
+      "url": "https://archive.org/details/delleinscrizioni05cico/page/n502/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Corrects Corner’s 1046 to 1146 from the chronicles. Cites no charter."
+    },
+    "corner-paludo": {
+      "title": "Flaminio Corner, Notizie storiche (1758), p. 664, San Giacomo di Paludo",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n749/mode/1up",
+      "access": "Read through research/notes/registers/answers-2026-12-14-c1000-c1100.md. Prints 1046 beside Polani’s sixteenth year, a century too early."
     }
   },
   "anchors": [
@@ -307,11 +417,12 @@
       "primaryRecord": "John the Deacon, pp. 162–163",
       "sourceIds": [
         "churches-and-elite",
-        "john-the-deacon"
+        "john-the-deacon",
+        "john-san-servolo-1001"
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "Read through the atlas's pre-1000 church note."
+      "note": "The night landing at San Servolo and the meeting with the doge are on p. 162, checked in the printed edition."
     },
     {
       "id": "san-zan-degola-1007",
@@ -380,8 +491,8 @@
     {
       "id": "san-secondo-1034",
       "label": {
-        "en": "Nunnery on San Secondo built by the Baffo",
-        "it": "Monastero femminile di San Secondo costruito dai Baffo"
+        "en": "Nunnery on San Secondo built by the Baffo, by tradition",
+        "it": "Monastero femminile di San Secondo costruito dai Baffo, secondo la tradizione"
       },
       "earliest": 1034,
       "latest": 1034,
@@ -391,7 +502,7 @@
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "Revenues granted by Vitale Falier on 7 September 1089."
+      "note": "Corner reports the date from old traditions. The first record of the church is the grant of September 1089."
     },
     {
       "id": "badoer-1038",
@@ -411,21 +522,20 @@
       "note": "First deed with masonry and first well: a house with walls, an arch, a portico, a vault with kitchen and heated room, an upper floor with a heated room, a boathouse and a court with a well, oven and flour store; vineyards, a ditch with boundary markers, a common calle 5 feet wide, a water mill and its lake, the public rio of San Stefano and the vineyard of the church of San Stefano. Dorigo's note 6 prints ‘2 (4) aprile’."
     },
     {
-      "id": "san-giacomo-in-paludo-1046",
+      "id": "san-trovaso-1041",
       "label": {
-        "en": "Marsh granted to Giovanni Trono of Mazzorbo for a pilgrims' hospice, later San Giacomo in Paludo",
-        "it": "Palude concessa a Giovanni Trono di Mazzorbo per un ospizio di pellegrini, poi San Giacomo in Paludo"
+        "en": "Agreement over the church of Santi Gervasio e Protasio (San Trovaso)",
+        "it": "Accordo sulla chiesa dei Santi Gervasio e Protasio (San Trovaso)"
       },
-      "earliest": 1046,
-      "latest": 1046,
-      "primaryRecord": null,
+      "earliest": 1041,
+      "latest": 1041,
+      "primaryRecord": "Agreement between the patriarch of Grado and the bishop of Olivolo, Rialto, June 1041, indiction 9; printed by Corner from an old copy without subscriptions",
       "sourceIds": [
-        "paoletti-1837",
-        "itwiki-san-giacomo-in-paludo"
+        "corner-trovaso-1041"
       ],
-      "grade": "C",
-      "secondaryOnly": true,
-      "note": "A grant of marsh, not a dated building."
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "‘Anno … millesimo quadragesimo primo mensis Junii Indictione nona Rivoalto’. The indiction agrees with June 1041. The text places the start of the dispute in the time of Doge Domenico Flabianico; it does not say that he was still doge in June. The parties met at the church of San Silvestro and agreed to hold the church jointly and to choose and invest its vicar together. Rivoalto is where the act is dated, not the site of the church, which the text puts ‘de rivo mennolario’, a rio not located here."
     },
     {
       "id": "castello-salt-pans-1046",
@@ -476,6 +586,24 @@
       "grade": "B",
       "secondaryOnly": false,
       "note": "Solarii with stalls on the Rialto canal, 78 feet of frontage in two shares (58½ and 19½), against the rio of San Giovanni Confessore and the stalls of the heirs of Stefano Aurio; a common calle 3½ feet wide and a main common calle beside Pietro's garden; butchers' stalls with empty ground to the canal kept undivided; a vineyard on Murano; a place in the church of San Giovanni, in the scuola of Santa Maria. Earliest record of San Giovanni Elemosinario."
+    },
+    {
+      "id": "altino-oath-1052",
+      "label": {
+        "en": "Treviso decree recalling the oath at Altino",
+        "it": "Decreto di Treviso che ricorda il giuramento ad Altino"
+      },
+      "earliest": 1052,
+      "latest": 1052,
+      "primaryRecord": "Bishop Rotero of Treviso’s decree for Abbot Martino of Sant’Ilario, printed by Corner XIV, pp. 394–396.",
+      "sourceIds": [
+        "altino-oath",
+        "altino-decree"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The date is that of the decree issued at Treviso. The meeting at Altino took place on 14 January, with no separate year. Neither a building nor the exact site is specified.",
+      "afterWindow": true
     },
     {
       "id": "castello-salt-pans-1106",
@@ -550,6 +678,24 @@
       "afterWindow": true
     },
     {
+      "id": "murano-chapels-1054",
+      "label": {
+        "en": "The duties of four churches towards Santa Maria of Murano",
+        "it": "Gli obblighi di quattro chiese verso Santa Maria di Murano"
+      },
+      "earliest": 1054,
+      "latest": 1054,
+      "primaryRecord": "Record of January 1053 Venetian style, indiction VII, transcribed in the January 1153 judgment at Rialto, Ughelli V, cols. 1371–1373.",
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Santo Stefano and San Martino are named alongside Sant’Erasmo on the shore and a San Cipriano. The last name cannot locate the later priory from Metamauco.",
+      "afterWindow": true
+    },
+    {
       "id": "murano-santo-stefano-1063",
       "label": {
         "en": "Promise of the vicars of Santo Stefano di Murano to the pieve",
@@ -557,32 +703,34 @@
       },
       "earliest": 1063,
       "latest": 1063,
-      "primaryRecord": "Cartula promissionis produced in a trial of the mid-12th century (Ughelli, Italia sacra V, col. 1374)",
+      "primaryRecord": "Promise of October 1063, quoted in the judgment of January 1153, Ughelli V, col. 1374.",
       "sourceIds": [
-        "castagnetti-1992",
-        "corner-1758"
+        "murano-promises",
+        "castagnetti-1992"
       ],
-      "grade": "C",
+      "grade": "A",
       "secondaryOnly": false,
       "afterWindow": true,
-      "note": "First record of the church. Corner dates the church to about the beginning of the 11th century, without a source."
+      "note": "The promise names the vicars of Santo Stefano. A record of January 1054 already names the church."
     },
     {
       "id": "torcello-pievi-1064",
       "label": {
-        "en": "The pievi of the diocese of Torcello (Ammiana, Costanziaco, Burano, Mazzorbo, Murano, the Lido Maggiore)",
-        "it": "Le pievi della diocesi di Torcello (Ammiana, Costanziaco, Burano, Mazzorbo, Murano, il lido Maggiore)"
+        "en": "The seven pievi of Torcello (Lido Bovense, Ammiana, Costanziaco, two at Burano, Mazzorbo and Murano)",
+        "it": "Le sette pievi di Torcello (lido Bovense, Ammiana, Costanziaco, due a Burano, Mazzorbo e Murano)"
       },
       "earliest": 1064,
       "latest": 1064,
-      "primaryRecord": "Papal privilege, 30 June 1064 (Kehr VII/2, p. 90 nr. 9)",
+      "primaryRecord": "Alexander II to Urso, bishop of Torcello, 30 June 1064 (Besta, pp. 443–444, with the date restored by Kehr VII/2, p. 90 no. 9).",
       "sourceIds": [
+        "besta-torcello",
+        "kehr-torcello",
         "castagnetti-1992"
       ],
-      "grade": "B",
+      "grade": "A",
       "secondaryOnly": false,
       "afterWindow": true,
-      "note": "‘menzionate già’: the pievi are older, by an unknown span."
+      "note": "The list includes churches built and to be built (constructas et construendas). The date is that of the list. The privilege neither dates individual foundations nor locates their buildings."
     },
     {
       "id": "confinium-1067",
@@ -605,19 +753,21 @@
     {
       "id": "murano-san-salvatore",
       "label": {
-        "en": "San Salvatore di Murano, built by the judge Domenico Mauro",
-        "it": "San Salvatore di Murano, fatto costruire dal giudice Domenico Mauro"
+        "en": "San Salvatore’s obligations to Santa Maria on Murano",
+        "it": "Gli obblighi di San Salvatore verso Santa Maria a Murano"
       },
       "earliest": 1068,
       "latest": 1068,
-      "primaryRecord": "Sentence of April 1068 (Ughelli V, coll. 1374–1375)",
+      "primaryRecord": "April 1068 decree in the judgment of January 1153, Ughelli V, cols. 1374–1375.",
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
         "castagnetti-1992"
       ],
-      "grade": "C",
+      "grade": "A",
       "secondaryOnly": false,
       "afterWindow": true,
-      "note": "Built before 1068."
+      "note": "The margin corrects 1078 to 1068, consistent with indiction VI. The church was already built by the judge Domenico Mauro. Its foundation year is unknown."
     },
     {
       "id": "san-benetto-1069",
@@ -667,6 +817,58 @@
       "secondaryOnly": true,
       "afterWindow": true,
       "note": "Unsourced. If true, a tower stood before 1071; no date or form is known, so none is drawn."
+    },
+    {
+      "id": "san-secondo-1089",
+      "label": {
+        "en": "San Secondo first recorded: Vitale Falier’s grant to the church of Santi Secondo ed Erasmo",
+        "it": "Prima attestazione di San Secondo: la concessione di Vitale Falier alla chiesa dei Santi Secondo ed Erasmo"
+      },
+      "earliest": 1089,
+      "latest": 1089,
+      "primaryRecord": "Grant of September 1089, indiction 13, in a copy of 1276 quoted in a judgment of 1284",
+      "sourceIds": [
+        "corner-secondo-1089",
+        "corner-secondo-1089-end"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Grade A is for the date. The grant names the church and those who live there, but no nuns or island; the position is C. After the window."
+    },
+    {
+      "id": "san-clemente-1141",
+      "label": {
+        "en": "Pietro Gatileso’s church and pilgrims’ hospice of San Clemente, on the Canal Orfano",
+        "it": "La chiesa e l’ospizio per pellegrini di San Clemente, fondati da Pietro Gatileso sul Canal Orfano"
+      },
+      "earliest": 1141,
+      "latest": 1143,
+      "primaryRecord": null,
+      "sourceIds": [
+        "dandolo-clemente"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Dandolo’s marginal addition has no date of its own. It stands between Doge Polani’s eleventh and thirteenth years, about 1141–1143. Corner gives 1141 on Dandolo’s authority."
+    },
+    {
+      "id": "san-giacomo-in-paludo-1146",
+      "label": {
+        "en": "Marsh granted to Giovanni Trono of Mazzorbo for a pilgrims’ hospice, later San Giacomo in Paludo",
+        "it": "Palude concessa a Giovanni Trono di Mazzorbo per un ospizio di pellegrini, poi San Giacomo in Paludo"
+      },
+      "earliest": 1146,
+      "latest": 1146,
+      "primaryRecord": null,
+      "sourceIds": [
+        "dandolo-paludo",
+        "cicogna-paludo",
+        "corner-paludo",
+        "paoletti-1837"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "About 1146: Dandolo dates Orso Badoer’s grant to the sixteenth year of Doge Pietro Polani, who took office in 1130. No charter read confirms the year. Corner’s 1046 is a century too early. A grant of marsh, not a dated building. Paoletti repeats Corner’s year."
     }
   ],
   "landmarks": [
@@ -751,20 +953,20 @@
         "it": "San Teodoro"
       },
       "c1000": {
-        "en": "Repaired after 976.",
-        "it": "Restaurato dopo il 976."
+        "en": "A late chronicle reports repairs after the fire of 976. The model assumes the church returned to use (C).",
+        "it": "Una cronaca tarda riferisce di restauri dopo l’incendio del 976. Il modello ipotizza la ripresa del culto (C)."
       },
       "c1050": {
-        "en": "Standing; generic church as at c. 1000.",
-        "it": "Esistente; chiesa generica come intorno al 1000."
+        "en": "Shown as a generic church, its survival inferred (C).",
+        "it": "Chiesa di tipo generico, la cui sopravvivenza è ipotetica (C)."
       },
       "c1100": {
-        "en": "Standing.",
-        "it": "Esistente."
+        "en": "Probably pulled down or absorbed into San Marco (C). Only its approximate site is marked.",
+        "it": "Probabilmente demolita o incorporata in San Marco (C). Si indica solo il sito approssimativo."
       },
       "grades": {
         "position": "C",
-        "date": "B"
+        "date": "C"
       },
       "sourceIds": [
         "lorenzoni-1992"
@@ -1040,8 +1242,8 @@
         "it": "San Giorgio Maggiore"
       },
       "c1000": {
-        "en": "Benedictine from 982.",
-        "it": "Benedettino dal 982."
+        "en": "Granted on 20 December 982 to the monk Giovanni Morosini to become a Benedictine monastery, with the lake where a palace mill had stood and the stones lying there.",
+        "it": "Concesso il 20 dicembre 982 al monaco Giovanni Morosini perché diventasse un monastero benedettino, con il lago dove sorgeva un mulino del palazzo e le pietre che vi giacevano."
       },
       "c1050": {
         "en": "Same; generic church.",
@@ -1056,6 +1258,7 @@
         "date": "B"
       },
       "sourceIds": [
+        "saame-venezia-25",
         "lorenzoni-1992"
       ],
       "placeId": "san-giorgio-maggiore"
@@ -1075,8 +1278,8 @@
         "it": "Uguale."
       },
       "c1100": {
-        "en": "Same, before the fire of 1105 or 1106.",
-        "it": "Uguale, prima dell’incendio del 1105 o 1106."
+        "en": "Church and convent before the fire of 5 April 1106.",
+        "it": "Chiesa e monastero prima dell’incendio del 5 aprile 1106."
       },
       "grades": {
         "position": "C",
@@ -1125,16 +1328,16 @@
         "it": "San Servolo"
       },
       "c1000": {
-        "en": "Monastery church of 819; generic church.",
-        "it": "Chiesa del monastero dell’819; chiesa generica."
+        "en": "Monastic church recorded in 819 and 1001.",
+        "it": "Chiesa del monastero attestata nell’819 e nel 1001."
       },
       "c1050": {
-        "en": "Same.",
-        "it": "Uguale."
+        "en": "The church probably remained in use. The model uses a generic plan.",
+        "it": "La chiesa era probabilmente ancora in uso. Il modello adotta una pianta tipo."
       },
       "c1100": {
-        "en": "Same.",
-        "it": "Uguale."
+        "en": "The church appears in the grant of 1109 or 1110.",
+        "it": "La chiesa compare nella concessione del 1109 o 1110."
       },
       "grades": {
         "position": "C",
@@ -1142,7 +1345,10 @@
       },
       "sourceIds": [
         "saame-san-servolo-819",
-        "churches-and-elite"
+        "churches-and-elite",
+        "john-san-servolo-1001",
+        "corner-servolo-grant",
+        "corner-servolo-date"
       ]
     },
     {
@@ -1219,8 +1425,8 @@
         "it": "Assenti."
       },
       "c1100": {
-        "en": "Drawn since corrections B, in their c. 1120 forms (C).",
-        "it": "Disegnati dalle correzioni B, nelle forme del 1120 circa (C)."
+        "en": "Both drawn by default (C).",
+        "it": "Entrambi disegnati nella lettura predefinita (C)."
       },
       "grades": {
         "date": "C"
@@ -1228,11 +1434,12 @@
       "sourceIds": [
         "lorenzoni-1992",
         "dorigo-1995",
-        "settlement-1100"
+        "settlement-1100",
+        "santa-fosca-gift"
       ],
       "note": {
-        "en": "The regional record dates the standing campanile only to the 11th century, so it may stand before or after 1050, and Lorenzoni's proposal puts Santa Fosca in the Orseolo works, though the Santa Fosca of 1011 may be an earlier church; Dorigo puts its apses after the import of the Contarini design. Both stay absent at c. 1050 and stand by c. 1100, when the 11th century has ended (corrections B).",
-        "it": "La scheda regionale data il campanile conservato soltanto all’XI secolo, perciò può essere anteriore o posteriore al 1050, e la proposta di Lorenzoni pone Santa Fosca nel cantiere orseoliano, benché la Santa Fosca del 1011 possa essere una chiesa precedente; Dorigo ne colloca le absidi dopo l’importazione del progetto contariniano. Entrambi restano assenti intorno al 1050 ed esistono intorno al 1100, finito l’XI secolo (correzioni B)."
+        "en": "The regional record dates the campanile to the 11th century without specifying a phase. The deed of January 1011/12 names Santa Fosca without describing it. Lorenzoni assigns the church to the Orseolo works. Dorigo puts its apses after the arrival of the Contarini design. Around 1050 the map leaves both buildings out. Their presence around 1100 is inferred.",
+        "it": "La scheda regionale data il campanile all’XI secolo senza distinguere le fasi. L’atto del gennaio 1011/12 nomina Santa Fosca senza descriverla. Lorenzoni assegna la chiesa al cantiere orseoliano. Dorigo colloca le absidi dopo l’arrivo del progetto contariniano. La carta omette entrambi gli edifici intorno al 1050. La loro presenza intorno al 1100 è dedotta."
       }
     },
     {
@@ -1303,24 +1510,25 @@
         "it": "Non disegnata."
       },
       "c1050": {
-        "en": "Held: probable, not drawn.",
-        "it": "Sospesa: probabile, non disegnata."
+        "en": "Probable. A marker near Campo Santo Stefano.",
+        "it": "Probabile. Un punto presso campo Santo Stefano."
       },
       "c1100": {
-        "en": "Not drawn.",
-        "it": "Non disegnata."
+        "en": "Marker near Campo Santo Stefano.",
+        "it": "Punto presso campo Santo Stefano."
       },
       "grades": {
         "date": "C"
       },
       "sourceIds": [
-        "castagnetti-1992",
-        "corner-1758"
+        "murano-1054",
+        "murano-promises",
+        "corner-stefano"
       ],
       "placeId": "early-murano",
       "note": {
-        "en": "First record 1063; no locator read. Drawing it needs c. 1100 to draw it too.",
-        "it": "Prima attestazione 1063; nessun localizzatore letto. Per disegnarla occorre che la disegni anche il 1100 circa."
+        "en": "A record of January 1054 preserved in a judgment of 1153 describes the customary duties of the vicar of Santo Stefano at Santa Maria. Some witnesses recalled sixty to seventy years of service. The church probably existed around 1050 (date C). The approximate location follows Campo Santo Stefano. The model shows marsh here at high water. The plan is unknown.",
+        "it": "Un atto del gennaio 1054 conservato in una sentenza del 1153 descrive gli obblighi consueti del vicario di Santo Stefano presso Santa Maria. Alcuni testimoni ricordavano da sessanta a settant’anni di servizio. La chiesa esisteva probabilmente già intorno al 1050 (data C). La posizione approssimativa segue campo Santo Stefano. Con l’acqua alta il modello mostra qui una barena. La pianta è ignota."
       }
     },
     {
@@ -1414,28 +1622,33 @@
     {
       "id": "minor-islands",
       "name": {
-        "en": "San Secondo and San Giacomo in Paludo",
-        "it": "San Secondo e San Giacomo in Paludo"
+        "en": "San Secondo, San Clemente and San Giacomo in Paludo",
+        "it": "San Secondo, San Clemente e San Giacomo in Paludo"
       },
       "c1000": {
         "en": "Absent.",
         "it": "Assenti."
       },
       "c1050": {
-        "en": "Not drawn: 1034 and 1046 rest on later accounts, and c. 1100 does not draw them.",
-        "it": "Non disegnati: il 1034 e il 1046 si basano su resoconti tardi, e il 1100 circa non li disegna."
+        "en": "Not shown. San Secondo’s foundation in 1034 is tradition. San Clemente (about 1141–1143) and San Giacomo in Paludo (marsh granted about 1146) are later.",
+        "it": "Non mostrati. La fondazione di San Secondo nel 1034 è tradizione. San Clemente (1141–1143 circa) e San Giacomo in Paludo (palude concessa intorno al 1146) sono successivi."
       },
       "c1100": {
-        "en": "Not drawn.",
-        "it": "Non disegnati."
+        "en": "San Secondo is a point without a volume: its church is recorded in September 1089. San Clemente and San Giacomo in Paludo are absent.",
+        "it": "San Secondo è un punto senza volume: la chiesa è attestata nel settembre 1089. San Clemente e San Giacomo in Paludo sono assenti."
       },
       "grades": {
         "date": "C"
       },
       "sourceIds": [
         "corner-san-secondo",
-        "paoletti-1837",
-        "itwiki-san-giacomo-in-paludo"
+        "corner-secondo-1089",
+        "corner-secondo-1089-end",
+        "dandolo-clemente",
+        "dandolo-paludo",
+        "cicogna-paludo",
+        "corner-paludo",
+        "paoletti-1837"
       ]
     }
   ],
@@ -1454,7 +1667,7 @@
       "id": "san-teodoro",
       "name": "San Teodoro",
       "c1050": "yes",
-      "evidence": "Burned 976.",
+      "evidence": "Fire in 976 (B). Repaired according to a late chronicle (C). Probably pulled down or incorporated in San Marco during the rebuilding begun in 1063 (C).",
       "sourceIds": [
         "lorenzoni-1992"
       ],
@@ -1587,8 +1800,9 @@
       "id": "san-giorgio-maggiore",
       "name": "San Giorgio Maggiore",
       "c1050": "yes",
-      "evidence": "Grant of 982.",
+      "evidence": "20 December 982: the doge grants the church to the monk Giovanni Morosini to become a Benedictine monastery. The grant includes the lake ‘ubi antea fuit molinum ius nostri palacii, cum totis petris que ibi reiacere videntur’, where Morosini is to build a water mill as before. The palace mill was therefore already gone, and only its stones lay there.",
       "sourceIds": [
+        "saame-venezia-25",
         "lorenzoni-1992"
       ]
     },
@@ -1907,18 +2121,29 @@
     {
       "id": "san-trovaso",
       "name": "San Trovaso",
-      "c1050": "unknown",
-      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "c1050": "yes",
+      "evidence": "June 1041, indiction 9: the patriarch of Grado and the bishop of Olivolo settle their dispute over the ‘Basilica Sanctorum Martyrum Gervasii & Protasii de rivo mennolario’. The vicar’s duties follow those of ‘sui decessores ejusdem Ecclesiae Vicarii’, so the church was already served before 1041. Corner prints a copy without subscriptions and defends it as genuine. The clause on keeping the church ‘tam in muris quam in tectis sive in parietibus & in ripis’ gives no plan, size or material. Corner’s rebuilding of 1028 by the Barbarigo and Caravello families comes from later chronicles and is not used. The link with the later church of San Trovaso rests on the dedication and is uncertain, because the ‘rivo mennolario’ is not yet located. The later parish core is an inferred position (C).",
       "sourceIds": [
-        "medieval-edges"
-      ]
+        "corner-trovaso-1041"
+      ],
+      "siteRecord": "c1050-san-trovaso-church",
+      "disc": true,
+      "hold": {
+        "drawn": "position-only",
+        "reason": {
+          "en": "The agreement of June 1041 attests the church but gives no plan and names a rio not yet located. Only a point is drawn, at the later parish core, and its link with the church of 1041 is uncertain. The 60 m disc there covers tidal flats and a little ground already made, so it adds no made ground.",
+          "it": "L’accordo del giugno 1041 attesta la chiesa, ma non ne descrive la pianta e nomina un rio non ancora localizzato. È disegnato solo un punto, sul nucleo parrocchiale successivo, e il suo legame con la chiesa del 1041 è incerto. Il disco di 60 m copre piane di marea e un po’ di terreno già colmato, perciò non aggiunge altro terreno."
+        }
+      }
     },
     {
       "id": "sant-eufemia",
       "name": "Sant’Eufemia",
       "c1050": "unknown",
-      "evidence": "First record in medieval-edges.json is in the 12th–14th centuries, or unresolved; earlier dates are tradition.",
+      "evidence": "No record by July 1051 was found. The foundation dates are later and disagree: Corner (p. 437) reports that Sansovino gives 952 in one place and the reign of Doge Orso Partecipazio in another. The furriers’ grant of August 1236 does not name the church. The first record is the confinium of Sant’Eufemia in a deed of 14 August 1244, cited by Niero. Not drawn.",
       "sourceIds": [
+        "niero-2008",
+        "corner-1758",
         "medieval-edges"
       ]
     },
@@ -1926,13 +2151,14 @@
       "id": "san-samuele",
       "name": "San Samuele",
       "c1050": "probable",
-      "evidence": "Excavated floors and structures of the 9th–11th centuries (Fozzati, through the church note). The c. 1000 build draws it as probable.",
+      "evidence": "Excavated floors and structures of the 9th–11th centuries (Fozzati, through the church note). The c. 1000 build draws it as probable. Alexander II names the chapel in 1064, after this edition’s July 1051 cutoff.",
       "sourceIds": [
         "churches-and-elite",
-        "medieval-edges"
+        "medieval-edges",
+        "besta-torcello",
+        "kehr-torcello"
       ],
-      "disc": false,
-      "discReason": "No c. 1100 disc in early-1000-1100.json; it keeps its c. 1000 made ground."
+      "disc": true
     },
     {
       "id": "san-pantalon",
@@ -1947,17 +2173,20 @@
       "id": "santa-maria-della-carita",
       "name": "Santa Maria della Carità",
       "c1050": "no",
-      "evidence": "Founded 1109.",
+      "evidence": "Not yet founded. A letter of Calixtus II (24 July, no year, commonly 1121) sends a stone for a church still to be built. The first clear evidence of a building is a deed of 1142. The gift of 1109 concerns Santa Croce in Luprio.",
       "sourceIds": [
-        "medieval-edges"
+        "corner-carita"
       ]
     },
     {
       "id": "santi-biagio-e-cataldo",
       "name": "Santi Biagio e Cataldo",
-      "c1050": "no",
-      "evidence": "Consecrated 1188.",
+      "c1050": "unknown",
+      "evidence": "No record by July 1051 was found. A church of San Biagio and a pilgrims’ house from the end of the 10th century are a later tradition: Corner (pp. 526–527) and Da Mosto give it without citing a document. The church was consecrated in 1188. Corner reports a public instrument of the act, later cut in marble, which names a hospital there; its text was not read. A consecration does not date the first building, so an earlier church is neither shown nor excluded. The monastery is later: Da Mosto dates its foundation to 1222, Corner places it after that year’s war without a date, and the furriers’ grant of August 1236 already names the ‘monasterium Sancti Blasii’ (Niero). Not drawn.",
       "sourceIds": [
+        "corner-1758",
+        "asve-biagio-cataldo",
+        "niero-2008",
         "medieval-edges"
       ]
     },
@@ -1983,10 +2212,13 @@
       "id": "san-servolo",
       "name": "San Servolo",
       "c1050": "yes",
-      "evidence": "Monastery of 819; Otto III landed at its church in 1001.",
+      "evidence": "Monks and worship recorded in 819. Otto III landed at the church in 1001. The grant of February 1109 or 1110 names it again.",
       "sourceIds": [
         "saame-san-servolo-819",
-        "churches-and-elite"
+        "churches-and-elite",
+        "john-san-servolo-1001",
+        "corner-servolo-grant",
+        "corner-servolo-date"
       ],
       "siteRecord": "san-servolo-early-church",
       "disc": false,
@@ -2000,25 +2232,35 @@
       "sourceIds": [
         "churches-and-elite"
       ],
-      "siteRecord": "san-paternian-early-church",
-      "disc": false,
-      "discReason": "Not in early-1000-1100.json, so no c. 1100 disc. It stays a locator: the terrain draws marsh at its 1808 parcel 1264."
+      "siteRecord": "san-paternian-early-church"
     },
     {
       "id": "murano-santo-stefano",
       "name": "Santo Stefano di Murano",
       "c1050": "probable",
-      "evidence": "Promise of its vicars to the pieve in 1063, produced in a trial of the mid-12th century (Castagnetti, n. 215, from Ughelli V, col. 1374). Corner: built about the beginning of the 11th century, without a source.",
+      "evidence": "The January 1054 record describes established obligations. The promise of 1063 again names Santo Stefano. Corner’s attribution to the start of the eleventh century is undated.",
       "sourceIds": [
-        "castagnetti-1992",
-        "corner-1758"
+        "murano-1054",
+        "murano-promises",
+        "corner-stefano"
       ],
-      "hold": {
-        "drawn": false,
-        "reason": {
-          "en": "No locator for the demolished church was read, and c. 1100 does not draw it. Draw it at c. 1050 only together with c. 1100, where its record of 1063 makes it yes (C).",
-          "it": "Non è stato letto alcun localizzatore della chiesa demolita, e il 1100 circa non la disegna. Va disegnata al 1050 circa solo insieme al 1100 circa, dove l’attestazione del 1063 la rende yes (C)."
-        }
+      "locator": {
+        "featureId": "medieval-murano-santo-stefano",
+        "method": "The approximate location follows Campo Santo Stefano."
+      }
+    },
+    {
+      "id": "murano-san-martino",
+      "name": "San Martino di Murano",
+      "c1050": "probable",
+      "evidence": "The record of January 1054 describes customary duties of the vicar at Santa Maria.",
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises"
+      ],
+      "locator": {
+        "featureId": "medieval-murano-san-martino",
+        "method": "The approximate location follows Fondamenta San Martino."
       }
     },
     {
@@ -2027,6 +2269,8 @@
       "c1050": "unknown",
       "evidence": "Built by the judge Domenico Mauro before the sentence of April 1068.",
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
         "castagnetti-1992"
       ]
     }
@@ -2052,8 +2296,8 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 60 m round each church whose c. 1050 status is yes, yes-c or probable and that also has a c. 1100 disc in early-1000-1100.json: 19 churches. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it. As at c. 1100, a disc fills only the archipelago's marsh, so the discs at San Giorgio and Murano add nothing.",
-            "it": "Disco di 60 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1050 circa che abbia anche un disco del 1100 circa in early-1000-1100.json: 19 chiese. Sessanta metri è il raggio fissato dal pacchetto del 1000 circa; il disco di 80 m del 1100 circa, con lo stesso centro, lo contiene. Come al 1100 circa, un disco colma solo le barene dell’arcipelago, perciò i dischi di San Giorgio e di Murano non aggiungono nulla."
+            "en": "Disc of 60 m round each church whose c. 1050 status is yes, yes-c or probable and that also has a c. 1100 disc in early-1000-1100.json: 22 churches. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it. As at c. 1100, a disc fills only the archipelago's marsh, so the discs at San Giorgio, Murano and San Trovaso add nothing. The San Trovaso disc follows the selection rule and is no evidence of a precinct. The fill at San Paternian follows the same rule (D). It does not date a reclamation or establish the plan of the church.",
+            "it": "Disco di 60 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1050 circa che abbia anche un disco del 1100 circa in early-1000-1100.json: 22 chiese. Sessanta metri è il raggio fissato dal pacchetto del 1000 circa; il disco di 80 m del 1100 circa, con lo stesso centro, lo contiene. Come al 1100 circa, un disco colma solo le barene dell’arcipelago, perciò i dischi di San Giorgio, di Murano e di San Trovaso non aggiungono nulla. Il disco di San Trovaso segue la regola di selezione e non prova l’esistenza di un recinto. Il riporto a San Paternian segue lo stesso criterio (D). Non permette di datare una bonifica né di ricostruire la pianta della chiesa."
           },
           "eligibleStatuses": [
             "yes",
@@ -2081,13 +2325,15 @@
             "san-stin",
             "san-giovanni-elemosinario",
             "san-silvestro",
-            "santa-maria-formosa"
+            "santa-maria-formosa",
+            "san-samuele",
+            "san-trovaso",
+            "san-paternian"
           ],
           "noDisc": {
             "san-servolo": "No c. 1100 disc; an island church.",
-            "san-paternian": "No c. 1100 disc; stays a locator on marsh.",
-            "san-samuele": "No c. 1100 disc; keeps its c. 1000 made ground.",
-            "murano-santo-stefano": "Held; no locator."
+            "murano-santo-stefano": "First dated mention in January 1054. An inferred marker adds no ground.",
+            "murano-san-martino": "First dated mention in January 1054. An inferred marker adds no ground."
           },
           "fill": {
             "surfaceM": 0.45,
@@ -2271,8 +2517,8 @@
       "conditionalOn": "builtGround.c1050.parts.c1000-ground",
       "grade": "C (the count of 300); D (the extent, which is conjectural, and the depth). The derived density is D.",
       "note": {
-        "en": "The civitas keeps its c. 1000 extent and households at c. 1050, so the inference of c. 1000 stands; the c. 1000 build drew the strip at 25–40 per ha (33.4 drawn).",
-        "it": "La civitas mantiene al 1050 circa l’estensione e i nuclei familiari del 1000 circa, perciò l’inferenza del 1000 circa resta valida; la costruzione del 1000 circa ha disegnato la fascia a 25–40 per ha (33,4 disegnati)."
+        "en": "The model keeps the 450 households of the civitas within the same range of 25–40 per hectare. The ground available gives 33.8 per hectare around 1000 and 33.4 around 1050.",
+        "it": "Il modello mantiene i 450 nuclei familiari della civitas entro lo stesso intervallo di 25–40 per ettaro. Sul terreno disponibile la densità è di 33,8 nuclei per ettaro intorno al 1000 e di 33,4 intorno al 1050."
       }
     },
     "parameters": {
@@ -2609,8 +2855,8 @@
         },
         "nuclei": {
           "rule": {
-            "en": "Each of these 21 nuclei, whose editions.c1000.massing is default-on, takes editions.c1050 equal to its editions.c1000 entry, every field unchanged (state, text, massing, households, extentHa, densityMaxPerHa, rows, anchors where given), except the entries under nuclei below, which replace it whole.",
-            "it": "Ciascuno di questi 21 nuclei, con editions.c1000.massing default-on, prende editions.c1050 uguale alla sua voce editions.c1000, ogni campo invariato (state, text, massing, households, extentHa, densityMaxPerHa, rows, anchors dove indicati), tranne le voci sotto nuclei, che la sostituiscono per intero."
+            "en": "Each of these 20 nuclei, whose editions.c1000.massing is default-on, takes editions.c1050 equal to its editions.c1000 entry, every field unchanged (state, text, massing, households, extentHa, densityMaxPerHa, rows, anchors where given), except the entries under nuclei below, which replace it whole.",
+            "it": "Ciascuno di questi 20 nuclei, con editions.c1000.massing default-on, prende editions.c1050 uguale alla sua voce editions.c1000, ogni campo invariato (state, text, massing, households, extentHa, densityMaxPerHa, rows, anchors dove indicati), tranne le voci sotto nuclei, che la sostituiscono per intero."
           },
           "ids": [
             "civitas-strip",
@@ -2632,8 +2878,7 @@
             "san-giacomo-dall-orio",
             "san-zan-degola",
             "torcello",
-            "murano",
-            "ammiana"
+            "murano"
           ]
         },
         "waterAndYards": {
@@ -2654,15 +2899,15 @@
             "it": "Nome di file proposto: il terreno del 1050 circa non esiste ancora. Il costruttore lo scrive come build.py scrive geometry-c1100.json."
           },
           "archipelagoHouseholds": {
-            "value": 1796,
+            "value": 1789,
             "range": [
               984,
               2648
             ],
             "grade": "D",
             "reason": {
-              "en": "No count exists for c. 1050. The working value is the sum of the Rialto nuclei: the 1,805 households of c. 1000, less 15 at Rialto Nova for the market ground of 1051, plus 6 at San Stin. The range is the sum of their ranges.",
-              "it": "Non esiste alcun conteggio per il 1050 circa. Il valore di lavoro è la somma dei nuclei di Rialto: i 1.805 nuclei familiari del 1000 circa, meno 15 a Rialto Nova per l’area del mercato del 1051, più 6 a San Stin. L’intervallo è la somma dei loro intervalli."
+              "en": "No count survives. From the c. 1000 target of 1,795 households the model subtracts 12 at Rialto Nova for the market ground of 1051 and adds six at San Stin. Of the resulting 1,789, the model places 1,777. The Ca’ Foscari bank lacks room for 12.",
+              "it": "Non si conserva alcun conteggio. Dai 1.795 nuclei familiari stimati per il 1000 circa il modello ne sottrae 12 a Rialto Nova per il mercato del 1051 e ne aggiunge sei a San Stin. Dei 1.789 così ottenuti ne colloca 1.777. Sulla riva di Ca’ Foscari manca lo spazio per 12."
             },
             "sourceIds": [
               "early-settlement",
@@ -2737,200 +2982,200 @@
               },
               "polygon": [
                 [
-                  12.325469,
-                  45.4439
+                  12.325809,
+                  45.44368
                 ],
                 [
-                  12.3254624,
-                  45.4439704
+                  12.3258024,
+                  45.4437504
                 ],
                 [
-                  12.3254428,
-                  45.4440397
+                  12.3257828,
+                  45.4438197
                 ],
                 [
-                  12.3254105,
-                  45.4441065
+                  12.3257505,
+                  45.4438865
                 ],
                 [
-                  12.325366,
-                  45.4441698
+                  12.325706,
+                  45.4439498
                 ],
                 [
-                  12.3253101,
-                  45.4442285
+                  12.3256501,
+                  45.4440085
                 ],
                 [
-                  12.3252438,
-                  45.4442815
+                  12.3255838,
+                  45.4440615
                 ],
                 [
-                  12.3251681,
-                  45.4443281
+                  12.3255081,
+                  45.4441081
                 ],
                 [
-                  12.3250845,
-                  45.4443673
+                  12.3254245,
+                  45.4441473
                 ],
                 [
-                  12.3249943,
-                  45.4443985
+                  12.3253343,
+                  45.4441785
                 ],
                 [
-                  12.324899,
-                  45.4444212
+                  12.325239,
+                  45.4442012
                 ],
                 [
-                  12.3248004,
-                  45.444435
+                  12.3251404,
+                  45.444215
                 ],
                 [
-                  12.3247,
-                  45.4444396
+                  12.32504,
+                  45.4442196
                 ],
                 [
-                  12.3245996,
-                  45.444435
+                  12.3249396,
+                  45.444215
                 ],
                 [
-                  12.324501,
-                  45.4444212
+                  12.324841,
+                  45.4442012
                 ],
                 [
-                  12.3244057,
-                  45.4443985
+                  12.3247457,
+                  45.4441785
                 ],
                 [
-                  12.3243155,
-                  45.4443673
+                  12.3246555,
+                  45.4441473
                 ],
                 [
-                  12.3242319,
-                  45.4443281
+                  12.3245719,
+                  45.4441081
                 ],
                 [
-                  12.3241562,
-                  45.4442815
+                  12.3244962,
+                  45.4440615
                 ],
                 [
-                  12.3240899,
-                  45.4442285
+                  12.3244299,
+                  45.4440085
                 ],
                 [
-                  12.324034,
-                  45.4441698
+                  12.324374,
+                  45.4439498
                 ],
                 [
-                  12.3239895,
-                  45.4441065
+                  12.3243295,
+                  45.4438865
                 ],
                 [
-                  12.3239572,
-                  45.4440397
+                  12.3242972,
+                  45.4438197
                 ],
                 [
-                  12.3239376,
-                  45.4439704
+                  12.3242776,
+                  45.4437504
                 ],
                 [
-                  12.323931,
-                  45.4439
+                  12.324271,
+                  45.44368
                 ],
                 [
-                  12.3239376,
-                  45.4438296
+                  12.3242776,
+                  45.4436096
                 ],
                 [
-                  12.3239572,
-                  45.4437603
+                  12.3242972,
+                  45.4435403
                 ],
                 [
-                  12.3239895,
-                  45.4436935
+                  12.3243295,
+                  45.4434735
                 ],
                 [
-                  12.324034,
-                  45.4436302
+                  12.324374,
+                  45.4434102
                 ],
                 [
-                  12.3240899,
-                  45.4435715
+                  12.3244299,
+                  45.4433515
                 ],
                 [
-                  12.3241562,
-                  45.4435185
+                  12.3244962,
+                  45.4432985
                 ],
                 [
-                  12.3242319,
-                  45.4434719
+                  12.3245719,
+                  45.4432519
                 ],
                 [
-                  12.3243155,
-                  45.4434327
+                  12.3246555,
+                  45.4432127
                 ],
                 [
-                  12.3244057,
-                  45.4434015
+                  12.3247457,
+                  45.4431815
                 ],
                 [
-                  12.324501,
-                  45.4433788
+                  12.324841,
+                  45.4431588
                 ],
                 [
-                  12.3245996,
-                  45.443365
+                  12.3249396,
+                  45.443145
                 ],
                 [
-                  12.3247,
-                  45.4433604
+                  12.32504,
+                  45.4431404
                 ],
                 [
-                  12.3248004,
-                  45.443365
+                  12.3251404,
+                  45.443145
                 ],
                 [
-                  12.324899,
-                  45.4433788
+                  12.325239,
+                  45.4431588
                 ],
                 [
-                  12.3249943,
-                  45.4434015
+                  12.3253343,
+                  45.4431815
                 ],
                 [
-                  12.3250845,
-                  45.4434327
+                  12.3254245,
+                  45.4432127
                 ],
                 [
-                  12.3251681,
-                  45.4434719
+                  12.3255081,
+                  45.4432519
                 ],
                 [
-                  12.3252438,
-                  45.4435185
+                  12.3255838,
+                  45.4432985
                 ],
                 [
-                  12.3253101,
-                  45.4435715
+                  12.3256501,
+                  45.4433515
                 ],
                 [
-                  12.325366,
-                  45.4436302
+                  12.325706,
+                  45.4434102
                 ],
                 [
-                  12.3254105,
-                  45.4436935
+                  12.3257505,
+                  45.4434735
                 ],
                 [
-                  12.3254428,
-                  45.4437603
+                  12.3257828,
+                  45.4435403
                 ],
                 [
-                  12.3254624,
-                  45.4438296
+                  12.3258024,
+                  45.4436096
                 ],
                 [
-                  12.325469,
-                  45.4439
+                  12.325809,
+                  45.44368
                 ]
               ],
               "grade": {
@@ -3000,15 +3245,15 @@
             },
             "massing": "default-on",
             "households": {
-              "value": 65,
+              "value": 63,
               "range": [
                 40,
                 120
               ],
               "grade": "D",
               "basis": {
-                "en": "The 80 households of c. 1000 (on 3.5 ha) less those on the market block of 1051 (0.63 ha), which the deed shows as stalls, solarii, empty ground and a garden: the hamlet keeps its c. 1000 density of 22.9 per ha on about 2.9 ha, 65 households.",
-                "it": "Gli 80 nuclei familiari del 1000 circa (su 3,5 ha) meno quelli sull’isolato del mercato del 1051 (0,63 ha), che l’atto mostra come botteghe, solari, terreno vacuo e un orto: l’abitato mantiene la densità del 1000 circa di 22,9 per ha su circa 2,9 ha, 65 nuclei."
+                "en": "The deed of 1051 records stalls, solarii, empty ground and a garden on the market block. After excluding it the model has 2.52 ha available on the Rialto Nova bank. At the c. 1000 density of 25 per hectare it holds 63 households.",
+                "it": "L’atto del 1051 registra botteghe, solari, terreno vacuo e un orto sull’isolato del mercato. Escluso l’isolato, il modello dispone di 2,52 ha sulla riva di Rialto Nova. Alla densità del 1000 circa, 25 nuclei familiari per ettaro, ne accoglie 63."
               },
               "sourceIds": [
                 "early-settlement",
@@ -3016,7 +3261,7 @@
               ]
             },
             "extentHa": {
-              "value": 2.9,
+              "value": 2.52,
               "range": [
                 2,
                 5
@@ -3328,8 +3573,8 @@
                 {
                   "use": "pen",
                   "centre": [
-                    12.32445,
-                    45.4439
+                    12.32479,
+                    45.44368
                   ],
                   "bearingDeg": 90,
                   "sizeM": [
@@ -3340,8 +3585,8 @@
                 {
                   "use": "garden",
                   "centre": [
-                    12.324305,
-                    45.444002
+                    12.324645,
+                    45.443782
                   ],
                   "bearingDeg": 135,
                   "sizeM": [
@@ -3352,8 +3597,8 @@
                 {
                   "use": "garden",
                   "centre": [
-                    12.324595,
-                    45.443798
+                    12.324935,
+                    45.443578
                   ],
                   "bearingDeg": 135,
                   "sizeM": [
@@ -3375,9 +3620,9 @@
   "terrain": {
     "water": {
       "year": 1050,
-      "workingM": -0.68,
-      "lowM": -0.93,
-      "highM": -0.44,
+      "workingM": -0.72,
+      "lowM": -0.97,
+      "highM": -0.48,
       "grade": "D",
       "note": {
         "en": "The linear fit of sea-levels.json at 1050, about 2 cm above c. 1000; the builder's run of scripts/early-sea-levels.mjs governs the values.",
@@ -3388,8 +3633,8 @@
       ]
     },
     "notYet": {
-      "en": "No San Nicolò shore (1053–1063). No salt-pan complex between the rio dell’Arsenal and the rio di Castello (1106). The Brenta reaches the lagoon only after 1143.",
-      "it": "Nessuna riva di San Nicolò (1053–1063). Nessun fondamento di saline tra il rio dell’Arsenal e il rio di Castello (1106). Il Brenta raggiunge la laguna solo dopo il 1143."
+      "en": "No San Nicolò shore (1053–1063). No salt-pan complex between the rio dell’Arsenal and the rio di Castello (1106). No later Brenta inflow near Fusina is drawn.",
+      "it": "Nessuna riva di San Nicolò (1053–1063). Nessun fondamento di saline tra il rio dell’Arsenal e il rio di Castello (1106). Non si disegna la successiva immissione del Brenta presso Fusina."
     },
     "saltPans": [
       {
@@ -3470,8 +3715,8 @@
     {
       "id": "murano-santo-stefano",
       "text": {
-        "en": "Santo Stefano di Murano is probable at c. 1050 and yes (C) at c. 1100 but has no locator and is drawn at neither; draw it in both or neither.",
-        "it": "Santo Stefano di Murano è probabile al 1050 circa e yes (C) al 1100 circa ma non ha localizzatore e non è disegnata in nessuna delle due; va disegnata in entrambe o in nessuna."
+        "en": "The January 1054 record describes customary duties at Santo Stefano and San Martino. Their presence by July 1051 and their original sites remain uncertain.",
+        "it": "Il documento del gennaio 1054 descrive obblighi consueti di Santo Stefano e San Martino. Restano incerte la loro presenza entro il luglio 1051 e le ubicazioni originarie."
       }
     },
     {
@@ -3489,10 +3734,10 @@
       }
     },
     {
-      "id": "minor-island-labels",
+      "id": "san-secondo-before-1089",
       "text": {
-        "en": "San Secondo (1034) and San Giacomo in Paludo (1046) rest on later accounts and are drawn at neither c. 1050 nor c. 1100; add them as labels to both together or to neither.",
-        "it": "San Secondo (1034) e San Giacomo in Paludo (1046) si basano su resoconti tardi e non sono disegnati né al 1050 né al 1100 circa; vanno aggiunti come etichette a entrambe le edizioni o a nessuna."
+        "en": "Whether San Secondo’s nunnery stood by July 1051. The foundation in 1034 is tradition, and no record earlier than September 1089 was found. Default: not shown at c. 1050.",
+        "it": "Se il monastero di San Secondo esistesse entro il luglio 1051. La fondazione nel 1034 è tradizione e non è stata trovata alcuna attestazione anteriore al settembre 1089. Predefinito: non mostrato intorno al 1050."
       }
     },
     {

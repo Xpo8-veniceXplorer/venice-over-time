@@ -6,9 +6,10 @@ import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 import { Matrix4, Raycaster, Scene, Vector3 } from 'three'
 import {
-  cityTarget, editionYear, groundContext, inCity, peopleEditions, peopleOutputPath, placePeople, readPeopleRecord as record,
-  shippedPeople,
+  cityTarget, editionYear, groundContext, inCity, inEditionCity, peopleEditions, peopleOutputPath, placePeople,
+  readPeopleRecord as record, settlementEditions, shippedPeople,
 } from '../scripts/people.mjs'
+import { editionInputs } from '../scripts/early-settlement.mjs'
 import { toLocal } from '../scripts/boats.mjs'
 import { figureGeometry, figureReach, poses, walkingPoseTypes } from '../src/figure-forms.js'
 import { personCard, personEvidence, personGrade, personPlacement } from '../src/people-evidence.js'
@@ -21,13 +22,42 @@ globalThis.location ??= new URL('https://example.org')
 const recorded = readdirSync(new URL('../research/data/people/', import.meta.url)).map(name => name.replace(/\.json$/, ''))
 const editions = peopleEditions.filter(id => recorded.includes(id))
 const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
+const settlementFeatures = id => JSON.parse(readFileSync(new URL(`../research/data/early-settlement-${id}.geojson`, import.meta.url), 'utf8'))
+  .features.map(({ properties }) => properties)
+const rialtoGroups = features => features.filter(({ kind, area }) => kind === 'block-group' && area === 'rivoalto')
+// The working number of Rialto households, from the settlement's research inputs and not from the crowd's own reading: the
+// archipelago's recorded value, or the sum of its nuclei where the edition says so.
+const workingHouseholds = id => {
+  const { fromNuclei, value } = editionInputs(id).data.parameters[id].archipelagoHouseholds
+  return fromNuclei ? rialtoGroups(settlementFeatures(id)).reduce((sum, group) => sum + group.households_target, 0) : value
+}
+// Whether a shipped person counts in the historic city. In a settlement edition the people of a Rialto nucleus's houses,
+// gardens and pens count wherever they stand, since the modern outline cuts Olivolo. Everyone else counts by the outline.
+const cityCounter = id => {
+  const rialto = new Set()
+  if (settlementEditions.includes(id)) {
+    const features = settlementFeatures(id)
+    const groups = new Set(rialtoGroups(features).map(group => group.id))
+    for (const { kind, id: anchor, block_id: group } of features) {
+      if (['roof-unit', 'open-plot'].includes(kind) && groups.has(group)) rialto.add(anchor)
+    }
+  }
+  return (anchor, x, y) => rialto.has(anchor) || inCity(x, y)
+}
+// The porters of c. 1100 from west to east, starting with one who walks 6 m, so panning east leaves that one behind first.
+const walkingPorters = () => {
+  const baked = shipped('c1100')
+  const porters = baked.people.filter(row => row[1] === 'porter').sort((a, b) => a[2] - b[2])
+  return { ...baked, people: porters.slice(porters.findIndex(row => row[8] === 6)) }
+}
 const bilingual = value => typeof value?.en === 'string' && value.en.length > 3 && typeof value?.it === 'string' && value.it.length > 3
 
-test('the switch, the bake and the renderer name the same editions, and each has a record and shipped people', () => {
+test('all editions have a people record and only those with figures offer the switch', () => {
   assert.deepEqual([...peopleEditionIds].sort(), [...peopleEditions].sort())
   assert.deepEqual([...recorded].sort(), [...peopleEditionIds].sort(), 'every edition with people has a record')
-  for (const id of recorded) assert.ok(hasPeople(id), id)
+  for (const id of recorded) assert.equal(hasPeople(id), shipped(id).people.length > 0, id)
   assert.equal(hasPeople('c1500'), false)
+  assert.deepEqual(peopleEditionIds.filter(id => !hasPeople(id)), ['421', 'c540'])
   for (const id of editions) {
     assert.ok(existsSync(peopleOutputPath(id)), id + ': run node scripts/people.mjs ' + id)
     assert.deepEqual(shipped(id).record, record(id), id + ': the shipped record is stale, run node scripts/people.mjs ' + id)
@@ -47,10 +77,31 @@ test('the population table gives every edition a graded, sourced number of resid
     assert.ok(row.sourceIds.length, id)
     for (const source of row.sourceIds) assert.ok(bilingual(table.sources[source]?.title) && /^https:\/\//.test(table.sources[source].url), `${id} ${source}`)
   }
-  // Today draws 13,000, and every other edition in proportion to its residents.
+  // Today draws 13,000, and every other edition in proportion to its residents, but for the seven settlement editions.
   assert.equal(cityTarget('today'), 13000)
-  for (const id of peopleEditions) {
+  assert.deepEqual(settlementEditions, ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160'])
+  for (const id of peopleEditions.filter(id => !settlementEditions.includes(id))) {
     assert.ok(Math.abs(cityTarget(id) - 13000 * table.editions[id].population / table.editions.today.population) <= 0.5, id)
+  }
+})
+
+test('c. 700 to c. 1160 draw the working Rialto households at five people each, sampled at today’s rate', () => {
+  const { editions: { today } } = JSON.parse(readFileSync(new URL('../research/data/city-population.json', import.meta.url), 'utf8'))
+  for (const id of settlementEditions) {
+    const households = workingHouseholds(id)
+    assert.ok(Number.isInteger(households) && households > 0, id)
+    assert.equal(cityTarget(id), Math.round(households * 5 * 13000 / today.population), `${id}: ${households} households`)
+  }
+})
+
+test('Olivolo counts whole in the settlement editions only, and every other edition keeps the modern outline', () => {
+  const beyond = groundContext('c1160', record('c1160')).houses.filter(({ id, x, y }) => id.startsWith('c1160-olivolo-') && !inCity(x, y))
+  assert.ok(beyond.length, 'the modern outline cuts Olivolo')
+  for (const { id, x, y } of beyond) {
+    assert.equal(inEditionCity('c1160', id, x, y), true, id)
+    for (const other of peopleEditions.filter(edition => !settlementEditions.includes(edition))) {
+      assert.equal(inEditionCity(other, id, x, y), false, `${other} ${id}`)
+    }
   }
 })
 
@@ -58,16 +109,19 @@ test('each edition draws its share of the city’s residents, and the medieval a
   for (const id of editions) {
     const { people, city } = shipped(id)
     assert.equal(city.target, cityTarget(id), id + ': the shipped target is stale, run node scripts/people.mjs ' + id)
-    const inside = people.filter(row => inCity(...toLocal([row[2], row[3]]))).length
+    const counts = cityCounter(id)
+    const inside = people.filter(row => counts(row[6], ...toLocal([row[2], row[3]]))).length
     assert.equal(inside, city.placed, id)
     // The bake aims above the target and leaves out the surplus, so the city holds its target exactly; Today holds 13,000.
     assert.equal(inside, city.target, `${id}: ${inside} people in the city against ${city.target}`)
     if (id === 'today') assert.equal(inside, 13000)
     // A passer-by who starts in the city walks in it: the middle and the end of every walk stay in the city.
     const { record: data } = shipped(id)
-    for (const row of people.filter(row => data.rules[row[5]]?.crowd && row[8] && inCity(...toLocal([row[2], row[3]])))) {
+    for (const row of people.filter(row => data.rules[row[5]]?.crowd && row[8] && counts(row[6], ...toLocal([row[2], row[3]])))) {
       const [x, y] = toLocal([row[2], row[3]]), angle = row[4] * Math.PI / 180
-      for (const share of [0.5, 1]) assert.ok(inCity(x + share * row[8] * Math.sin(angle), y + share * row[8] * Math.cos(angle)), `${row[0]} walks out of the city`)
+      for (const share of [0.5, 1]) {
+        assert.ok(counts(row[6], x + share * row[8] * Math.sin(angle), y + share * row[8] * Math.cos(angle)), `${row[0]} walks out of the city`)
+      }
     }
     if (editionYear(id) >= 1200) {
       assert.ok(people.filter(row => row[1] === 'pedestrian' && row[8]).length >= 40, id + ': walking pedestrians')
@@ -137,6 +191,28 @@ for (const id of editions) {
   })
 }
 
+test('no one is drawn in 421 or c. 540, when no source places work securely enough', () => {
+  for (const id of ['421', 'c540']) {
+    assert.deepEqual(shipped(id).people, [], id)
+    assert.deepEqual(shipped(id).stats, {}, id)
+  }
+})
+
+test('an edition with no one at work mounts, moves and clears without an error', () => {
+  const handlers = new Map()
+  const map = {
+    getCenter: () => ({ lng: 12.4, lat: 45.5 }), getZoom: () => 17, getPixelRatio: () => 1,
+    on: (event, handler) => handlers.set(event, handler), off: event => handlers.delete(event), triggerRepaint: () => {},
+  }
+  const scene = new Scene()
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([12.4, 45.5])
+  const remove = mountPeople(/** @type {any} */ (map), scene, shipped('421'), origin, origin.meterInMercatorCoordinateUnits(), { settlement: true })
+  handlers.get('move')?.()
+  assert.ok(scene.children.every(child => !child.visible), 'nothing is drawn')
+  remove()
+  assert.equal(scene.children.length, 0)
+})
+
 test('the Royal Gardens are closed to public foot traffic in 1846', () => {
   const { open } = groundContext('1846', record('1846'))
   assert.equal(open(...toLocal([12.338833, 45.4330338]), 0.4), false)
@@ -146,7 +222,7 @@ test('the Royal Gardens are closed to public foot traffic in 1846', () => {
 })
 
 test('the placement repeats exactly', () => {
-  for (const id of editions.slice(0, 2)) {
+  for (const id of editions.slice(0, 3)) {
     const data = record(id)
     const once = shippedPeople(placePeople(data, groundContext(id, data)).people)
     assert.deepEqual(once, shipped(id).people, id)
@@ -217,8 +293,10 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   t.mock.timers.enable({ apis: ['setTimeout'] })
   let now = 0, frames = 0, readings = 0, x = 100, zoom = 18
   t.mock.method(performance, 'now', () => now)
-  const baked = shipped('421')
+  const baked = walkingPorters()
   const [row] = baked.people
+  // The bearing sets where in the stride the walk starts. This one has the legs apart when the shin is picked below.
+  row[4] = 115
   const [lng, lat] = row.slice(2, 4)
   let center = { lng, lat }
   const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
@@ -322,7 +400,7 @@ for (const edge of [undefined, 5]) test(`a walker who pans into view after the c
   t.mock.timers.enable({ apis: ['setTimeout'] })
   let now = 0, away = false
   t.mock.method(performance, 'now', () => now)
-  const baked = shipped('421')
+  const baked = walkingPorters()
   const [row] = baked.people
   const [lng, lat] = row.slice(2, 4)
   const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
@@ -384,7 +462,7 @@ test('every graded attribute but the roof names the sources its reasoning rests 
 })
 
 test('people show at every zoom, with dots beyond the detailed figures and no duplicates', () => {
-  const baked = shipped('c540')
+  const baked = shipped('c700')
   const [first] = baked.people.map(personPlacement)
   const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
   const scale = origin.meterInMercatorCoordinateUnits()
@@ -434,6 +512,33 @@ test('people show at every zoom, with dots beyond the detailed figures and no du
   clear()
   assert.equal(scene.children.length, 0)
 })
+
+for (const id of settlementEditions) {
+  test(`${id}: everyone shipped is drawn once, and hiding the settlement leaves only the people of dated sites`, () => {
+    const baked = shipped(id)
+    const [first] = baked.people.map(personPlacement)
+    const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
+    const drawn = (zoom, settlement) => {
+      const map = {
+        getCenter: () => ({ lng: first.coordinate[0], lat: first.coordinate[1] }), getZoom: () => zoom, getPixelRatio: () => 1,
+        on: () => {}, off: () => {}, triggerRepaint: () => {},
+      }
+      const scene = new Scene()
+      const remove = mountPeople(/** @type {any} */ (map), scene, baked, origin, origin.meterInMercatorCoordinateUnits(), { settlement })
+      const dots = /** @type {import('three').Points | undefined} */ (scene.getObjectByName('people/dots'))
+      const figures = scene.children.filter(child => child !== dots && child.visible)
+        .reduce((sum, mesh) => sum + /** @type {any} */ (mesh).count, 0)
+      const shown = dots?.visible ? dots.geometry.getAttribute('shown').array.reduce((sum, value) => sum + value, 0) : 0
+      remove()
+      return figures + shown
+    }
+    const dated = baked.people.filter(row => baked.record.rules[row[5]]?.anchors === 'sites').length
+    for (const zoom of [11, 18]) {
+      assert.equal(drawn(zoom, true), baked.people.length, `zoom ${zoom}`)
+      assert.equal(drawn(zoom, false), dated, `zoom ${zoom}, settlement hidden`)
+    }
+  })
+}
 
 test('a link keeps the people switched off, and a link without it draws them', () => {
   const eras = [{ id: '1500', mode: 'print', label: '1500', title: '' }]

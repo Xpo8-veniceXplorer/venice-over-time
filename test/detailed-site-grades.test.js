@@ -159,7 +159,7 @@ test('San Stae in c. 1346 is a label without a drawn form in either language', (
   }
 })
 
-test('at c. 1000 the ducal centre and Torcello draw footprints without height, and take no grade D', () => {
+test('at c. 1000 the ducal centre and Torcello mark sites without height, and take no grade D', () => {
   const era = 'c1000'
   const seen = new Set()
   for (const reading of churchReadings) {
@@ -169,8 +169,8 @@ test('at c. 1000 the ducal centre and Torcello draw footprints without height, a
       if (!sites.length) continue
       seen.add(properties.site)
       const { id, kind, grades, height } = properties
-      // No source gives a height after 900, so each is a plan on the ground.
-      assert.deepEqual([kind, height], ['surface', 0], id)
+      // Only the position of the baptistery is known. The other sites have plans on the ground.
+      assert.deepEqual([kind, height], [id === 'torcello-baptistery' ? 'locator' : 'surface', 0], id)
       for (const attribute of evidenceAttributes) {
         const grade = grades[attribute]
         assert.match(grade, /^[ABCN]$/, `${era}/${id}/${attribute}`)

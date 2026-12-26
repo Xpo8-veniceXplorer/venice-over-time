@@ -2,7 +2,8 @@ import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
 import { URL, fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
-import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
+import { earlyEditionIds } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { evidenceAttributes } from '../src/evidence-editions.js'
 import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
@@ -60,7 +61,9 @@ const siteAreas = {
   'san-giovanni-elemosinario': ['san-polo'],
   'san-benetto': ['san-marco'],
   'sant-agostin': ['san-polo'],
+  'sant-aponal': ['san-polo'],
   'san-giacomo-di-rialto': ['san-polo'],
+  'san-giacomo-dall-orio': ['santa-croce'],
   'san-cassiano': ['san-polo'],
   'santa-maria-mater-domini': ['santa-croce'],
   'sant-agata-san-boldo': ['san-polo'],
@@ -80,6 +83,7 @@ const siteAreas = {
   'angelo-raffaele': ['dorsoduro'],
   'san-nicolo-dei-mendicoli': ['dorsoduro'],
   'san-marcuola': ['cannaregio'],
+  'san-simeone-profeta': ['santa-croce'],
   'san-lio': ['castello'],
   'san-salvador': ['san-marco'],
   'santa-croce-di-luprio': ['santa-croce'],
@@ -123,8 +127,10 @@ const landscapeAreas = {
   altinum: [north],
   ammiana: [north],
   'ammiana-motta': [north],
+  'ammiana-gardens': [north],
   costanziaco: [north],
   'costanziaco-la-cura': [north],
+  'dossa-channel': [north],
   'dorsoduro-flats': ['dorsoduro'],
   'early-church-ground': ['castello', 'dorsoduro'],
   'east-barrier': [north, edge],
@@ -150,6 +156,7 @@ const landscapeAreas = {
   'northern-margin': [north],
   olivolo: ['castello'],
   'olivolo-channel': ['castello'],
+  'san-pietro-canal': ['castello'],
   'rialto-east-bank': ['san-marco'],
   'rialto-west-bank': ['san-polo'],
   'rivoalto-channel': ['cannaregio', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce'],
@@ -168,7 +175,9 @@ const landscapeAreas = {
   'san-giorgio-marsh': ['san-marco'],
   'san-giorgio-mill-lake': ['san-marco'],
   'san-marco-campanile-ground': ['san-marco'],
+  'priuli-manfrin-marsh': ['cannaregio'],
   'priuli-manfrin-bank': ['cannaregio'],
+  'san-servolo-ground': ['castello'],
   'rivoalto-north': ['cannaregio', 'santa-croce'],
   'rivoalto-south': ['san-marco', 'san-polo'],
   'san-francesco-bank': [north],
@@ -176,10 +185,12 @@ const landscapeAreas = {
   'san-marco-basin': ['castello', 'dorsoduro', 'san-marco'],
   'san-marco-settlement-ground': ['san-marco'],
   'san-marco-tidal-basin': ['san-marco'],
+  'rio-batario': ['san-marco'],
   'san-nicolo-inlet': [edge],
   'san-nicolo-shore': [edge],
   'sant-erasmo': [north],
   'sant-erasmo-inlet': [north],
+  'sant-erasmo-port': [north, edge],
   'sile-inflow': [north],
   'torcello-channel': [north],
   'torcello-delta': [north],
@@ -188,10 +199,10 @@ const landscapeAreas = {
   'torcello-shore': [north],
   'treporti-flats': [north],
   'western-flats': [edge],
-  'piave-vecchia': [north],
   'torcello-cathedral-ground': [north],
   'brenta-sant-ilario': [edge],
   'brenta-southern': [edge],
+  'fusina-embankment': [edge],
   ...Object.fromEntries(city.map(area => ['built-ground-' + area, [area]])),
   'san-francesco-monastery-ground': [north],
 }
@@ -206,7 +217,7 @@ const rialtoAreas = {
 }
 
 // Before c. 1200 the Rivoalto row holds the ground of all seven city areas (src/early-editions.js).
-const rivoaltoEras = new Set(earlyCoverageRows.filter(row => row.areaId === 'rivoalto').map(row => row.eraId))
+const rivoaltoEras = new Set(earlyReviewRows.filter(row => row.areaId === 'rivoalto').map(row => row.eraId))
 
 function featureAreas(era, owners, key) {
   if (!owners) throw new Error('Missing historical coverage ownership: ' + key)
@@ -299,7 +310,7 @@ export function earlyEvidence({ eraId, id, reading = defaultChurchReading, water
 
 export function earlyInventory() {
   const sources = {}
-  const rows = earlyCoverageRows.map(row => ({
+  const rows = earlyReviewRows.map(row => ({
     ...row,
     review: reviewWithReportLinks(row.review, './'),
     featureIds: [],

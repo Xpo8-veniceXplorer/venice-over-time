@@ -49,13 +49,58 @@ The CTR raster of element 128093 (1994) is read through the regional WMS at 0.39
 
 ## Santi Maria e Donato
 
-The c. 1200 and c. 1346 model in [`early-donato.js`](../../../src/early-donato.js) is unchanged. From 1500 the church and the bell tower are two landmark models in [`murano-donato-editions.js`](../../../src/murano-donato-editions.js), each with its own evidence card. Their plans are the input's site clearances, which keep every island wall off the models in every edition, Today included ([island bake](islands-bake.md)).
+The c. 1160, c. 1200 and c. 1346 model joins the apse in [`early-donato.js`](../../../src/early-donato.js) to the body in [`murano-donato.js`](../../../src/murano-donato.js). Rahtgens (1903; [Getty copy](https://archive.org/details/sdonatozumuranou00raht), [Google copy](https://archive.org/details/sdonatozumurano00rahtgoog)) assigns the choir, nave and transept to one campaign in the first half of the twelfth century, with the choir in its second quarter (pp. 71–72, 96). He reads the pavement inscription as 1140 and takes it as the campaign's end (p. 96); the atlas dates the inscription to September 1141. That dates the building. It does not date the levels, which come from two later sets of drawings: Forcellini's survey of 1862, before the restoration, which Rahtgens reprints as copies (p. 13, note; figs. 3a–8a, pp. 14–20), and the restored church (figs. 3–9, pp. 15–21). Every early dimension is therefore inferred at C for c. 1160, c. 1200 and c. 1346.
+
+**Body.** The early model takes the width, wall heights, ridges and transept in the table below, over a length of 37.6 m to the chapel fronts. The transept does not project beyond the aisles (p. 42). The model makes it 8.9 m deep on the outside, from 17.8 to 8.9 m behind the chapel fronts. Rahtgens prints 7.55 m for its clear width before the restoration (p. 43). The main ridge runs unbroken over the crossing at 17.1 m, and the transept ridge crosses it at 17 m. The early model omits the later annexes and keeps the walls behind the apse plain.
+
+**Early apse.** The plan keeps the seven plinth faces Ruskin measured, which Rahtgens repeats (p. 61) and which the restoration made equal (p. 61, note). The levels are read off Forcellini's drawings of 1862 (figs. 5a–7a, pp. 17–19), in metres above the ground, and match the `early` levels in the code:
+
+| Part | Level in the model |
+| --- | --- |
+| Plinth top | 0.21 m |
+| Lower shafts; spring of the lower arches | 0.5 to 2.18 m; 2.43 m |
+| Foot of the inlaid triangles; foot of the string course | 4.32 m; 4.62 m |
+| Gallery floor | 5.65 m |
+| Upper shafts; spring of the upper arches | 5.9 to 7.4 m; 7.7 m |
+| Top of the cornice; roof foot above the raised course | 9.65 m; 10.1 m |
+| Tip of the roof | 13.3 m |
+
+One wall closes the niches and the gallery, 3.4 m in front of the chapel fronts at the middle bay and 0.95 m behind the plinth face. Its five middle faces come to 1.88–2.01 m, within 0.1 m of the 1.91–2.05 m Rahtgens measured on the old gallery wall (p. 61, note). The 0.45 m course between cornice and roof stood until the restoration, which took it down and did not rebuild it (p. 27).
+
+**Apse roof and east walls.** The drawings of 1862 set the east end in two planes: the low walls of the side chapels, and the high choir gable behind them. The apse roof runs back over the chapel line to the high gable.
+
+| Reading | Value | Basis |
+| --- | --- | --- |
+| Plinth in front of the low chapel wall | 4.35 m | Ruskin's seven faces, as modeled; the apse front on fig. 5a stands about 4.0–4.1 m out |
+| Plinth in front of the high gable | 6.0–6.5 m | Figs. 5a and 7a |
+| High gable behind the low chapel wall | 1.95 m, selected | Fig. 5a gives 1.8–2.0 m, depending on which line of the chapel wall is taken |
+| Roof foot and tip | 10.1 m and 13.3 m | Fig. 7a gives about 10.1 m and 13.2 m |
+| Pitch | about 26° | The slope drawn on fig. 7a; a rise of 3.2 m over the 4.55 m eaves projection and the 1.95 m setback gives the same |
+
+The model follows these values: the chapel fronts are its zero line, and the high choir wall, the main gable and the tip of the roof stand 1.95 m behind them. Between the chapels, plain brick fills the 1.95 m from the chapel wall heads at 7.1 m up to the roof foot, and the roof runs back over it. That fill is inferred. The editions from 1500 keep both walls in one plane.
+
+**Alternatives for the early apse.**
+
+- One east wall at the chapel line, with the tip on it, would make the same 3.2 m rise over 4.55 m, a pitch of about 35°. Fig. 7a does not show that.
+- The restored section (fig. 7, p. 19) has no raised course. Its roof starts at about 9.8 m and climbs at about 32°. It shows the nineteenth-century roof, so the early editions follow fig. 7a.
+- The raised course may itself be later than the twelfth century. Without it the roof would start at the cornice, at 9.65 m.
+- The levels used from 1500 (gallery floor 5 m, cornice 8.9 m, tip 10.3 m) are estimates from a photograph and are not used here.
+
+**Limits for c. 1160.**
+
+- Rahtgens prints no height for any of these parts of the church. The levels are scaled from drawings at 1:250, so they are readings and not his figures. On the Getty copy's page images the scale bars of pp. 17 and 19 give about 55 px a metre, and one drawn line is 2–4 px wide (0.04–0.07 m). Readings of the same edge on two figures differ by 0.1 m or more, so the second decimal is not evidence.
+- The 1862 figures are copies of Forcellini's drawings (p. 13, note), not the drawings themselves. Fig. 5a had large window pairs pencilled in on the original (p. 22), so not every line on these drawings need record the standing church.
+- The survey of 1862 records the church after the alterations that began in the 1690s (pp. 11–12). The restoration then rebuilt the nave, the transept's south front and west wall, and its north front from about 10 m up (p. 21). The levels of the restored church are not independent evidence for the twelfth century in those parts.
+- The open timber roof belongs to the fourteenth or fifteenth century (p. 75), so the ridges and pitches of c. 1160 are inferred. No source read dates the apse roof. Rahtgens compares the raised course with an original one at Santa Fosca (p. 27) but does not date Murano's.
+- The transept had early blind arches, windows and a zigzag frieze (pp. 22, 51), which the model leaves out.
+
+From 1500 the church and the bell tower are two landmark models in [`murano-donato-editions.js`](../../../src/murano-donato-editions.js), each with its own evidence card. Their apse keeps the earlier estimates from Ponti's photograph, a gallery floor at 5 m, a cornice at 8.9 m and a roof tip at 10.3 m, and does not follow the readings of 1862 above. Their plans are the input's site clearances, which keep every island wall off the models in every edition, Today included ([island bake](islands-bake.md)).
 
 | Measurement | Value | Source |
 | --- | --- | --- |
 | Width | 24.1 m | West elevation, Rahtgens fig. 4, 1:250; the 2010 survey outline measures 24.2 m |
 | Aisle eaves, clerestory foot, clerestory eaves, gable apex | 7.1, 10, 14.3 and 17.1 m | Rahtgens fig. 4; Forcellini's elevation of 1862 (fig. 4a) agrees within 0.2 m |
-| Transept | 9 m deep, eaves 14.2 m, ridge 17 m, across the church | Fig. 3a and the level top of its south arm on fig. 4 |
+| Transept | 8.9 m deep, eaves 14.2 m, ridge 17 m, across the church | Fig. 3a and the level top of its south arm on fig. 4 |
 | South range of the sacristy and baptistery | 5.3 m deep lean-to, 9.5 m to 7.2 m, along the choir and transept | Forcellini's plan and transept section (figs. 3a and 8a) |
 | Cappella Filomena (1838) | 4.2 × 6.1 m, eaves 8.1 m, hipped roof to 9.7 m | Fig. 4a and the plan |
 | Bell tower | 45 m, 8.5 × 8.1 m, 8.5 m off the church's south-west corner and turned against it | Rahtgens p. 92; the 2010 outline; the 8.07 m belfry plan (fig. 99) |
@@ -72,7 +117,7 @@ The scale bars of figs. 4, 8 and 8a read 94 px a metre on the Internet Archive p
 | c. 1886 | Restored: the south side cleared. The sacristy and baptistery chapel built on the north side stand as ordinary buildings. | C C C C C C | C C C C C C |
 | 1913, 1997, Today | Restored | C C C C C C | C C C C C C |
 
-No attribute of the site is D. The height and roof form of the church are A only in c. 1863: Forcellini measured them in 1862, and the church stood closed and unchanged between the emergency works of 1858 and the works let in 1866, so his survey is the state of that edition. Rahtgens' survey of about 1903 falls in no edition, so it carries to c. 1886, 1913, 1997 and Today at C. The roof covering is not named by any source read and is drawn as tile, from type, which the appearance grades C. Naya's photograph of the 1880s shows only the restored apse, so in c. 1886 the apse's form and its brick and marble are B, while the other fronts rest on Ruskin's and Rahtgens' descriptions and the colours and covering are inferred; the appearance as a whole is C. The clock fitted in the tower in 1673 is not drawn from c. 1729: no source read gives its position or size. The side walls take the restored windows only from c. 1886; before the restoration no measured drawing places their openings, so they are drawn plain.
+No attribute of the site is D. The height and roof form of the church are A only in c. 1863: Forcellini measured them in 1862, and the church stood closed and unchanged between the emergency works of 1858 and the works let in 1866, so his survey is the state of that edition. Those grades rest on the body: the apse of that edition still stands at the lower estimated levels. Rahtgens' survey of about 1903 falls in no edition, so it carries to c. 1886, 1913, 1997 and Today at C. The roof covering is not named by any source read and is drawn as tile, from type, which the appearance grades C. Naya's photograph of the 1880s shows only the restored apse, so in c. 1886 the apse's form and its brick and marble are B, while the other fronts rest on Ruskin's and Rahtgens' descriptions and the colours and covering are inferred; the appearance as a whole is C. The clock fitted in the tower in 1673 is not drawn from c. 1729: no source read gives its position or size. The side walls take the restored windows only from c. 1886; before the restoration no measured drawing places their openings, so they are drawn plain.
 
 ## The lighthouse
 

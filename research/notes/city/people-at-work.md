@@ -1,8 +1,8 @@
 # People at work
 
-Each edition draws a sample of outdoor workers, including water carriers at the wellheads, porters on the market banks, sellers in the Rialto markets, masons on dated building sites, street cleaners, and before 1200 the gardeners and herders of the conjectural settlement. The work follows the edition’s dated sources. Pedestrians join them from c. 1100, and from 1500 passers-by walk the streets and quays of the whole city. The people aboard boats belong to the boats of each edition ([boats method](boats-method.md)) and are not drawn here. The layer is on by default, and the **People** switch in the map's tools hides or shows it. A link with `people=hidden` keeps it off.
+Each edition from c. 700 draws a sample of outdoor workers, including water carriers at the wellheads, porters on the market banks, sellers in the Rialto markets, masons on dated building sites, street cleaners, and before 1200 the gardeners and herders of the conjectural settlement. The work follows the edition’s dated sources. Pedestrians join them from c. 1100, and from 1500 passers-by walk the streets and quays of the whole city. The people aboard boats belong to the boats of each edition ([boats method](boats-method.md)) and are not drawn here. The records for 421 and c. 540 place nobody, so those maps have no **People** switch. In the other editions the layer is on by default, and the switch in the map's tools hides or shows it. A link with `people=hidden` keeps it off.
 
-The passers-by of each edition are in proportion to the city’s residents at its date ([crowd size](#crowd-size)); the work groups are a sample. Neither shows the footfall at any one place, and the cards say the group sizes are illustrative in both languages. Indoor work is omitted.
+The crowd follows the city’s residents at each date, except from c. 700 to c. 1160, when it follows the conjectural houses the map draws ([crowd size](#crowd-size)). The work groups are a sample. Neither shows the footfall at any one place, and the cards say the group sizes are illustrative in both languages. Indoor work is omitted.
 
 ## Scale
 
@@ -56,27 +56,53 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 
 ## Drawing
 
-[`src/figure-forms.js`](../../../src/figure-forms.js) builds a low figure in metres for each pose. [`src/people.js`](../../../src/people.js) draws one instanced mesh per kind of work or pedestrian outfit, with four illustrative shirt colours per period, on the city's street level from 1500, on the flat ground of c. 1200 and c. 1346, and on the relief before 1200. 421 draws its 3D scene for its people alone. Before 1500 the people stand at the working water only, as the boats do, and the people of the settlement's gardens and pens go with its houses when they are switched off. In the inspection modes each person takes the colour of its grade for the inspected attribute. Selecting a person opens its record.
+[`src/figure-forms.js`](../../../src/figure-forms.js) builds a low figure in metres for each pose. [`src/people.js`](../../../src/people.js) draws one instanced mesh per kind of work or pedestrian outfit, with four illustrative shirt colours per period, on the city's street level from 1500, on the flat ground of c. 1200 and c. 1346, and on the relief before 1200. Before 1500 the people stand at the working water only, as the boats do, and the people of the settlement's gardens and pens go with its houses when they are switched off. In the inspection modes each person takes the colour of its grade for the inspected attribute. Selecting a person opens its record.
 
 ## Crowd size
 
-Today draws 13,000 people in the historic city, the owner's choice of 14 December 2026. Every other edition draws 13,000 × its residents ÷ today's 47,625, from the sourced and graded [population table](../../data/city-population.json): about one figure for every 3.7 residents. The historic city is the seven city areas, so the lagoon islands, Altinum, Torcello and Lio Piccolo keep their own samples. Only the passer-by rules carry `crowd`: the streets, campi, crossings, Rialto market-goers, San Marco and, from c. 700 to c. 1160, the people round the houses. The bake scales their counts in the city together by one factor. The work groups and the figures placed one by one keep their samples, so a trade does not grow with the city.
+Today draws 13,000 people in the historic city, the owner's choice of 14 December 2026, for 47,625 residents: about one figure for every 3.7. Every other edition draws at that rate. What the rate applies to depends on the date:
 
-- **c. 700 to c. 1160.** The `houses` rule stands residents within 8 m of the houses of the conjectural settlement. They go with the settlement when it is switched off.
+- **421, c. 540 and from c. 1200:** the residents in the sourced and graded [population table](../../data/city-population.json). Target = 13,000 × residents ÷ 47,625.
+- **c. 700 to c. 1160:** the working number of Rialto households in the edition's conjectural settlement, at five people each. Target = 13,000 × (households × 5) ÷ 47,625, or about 1.36 figures a household.
+
+The historic city is the seven city areas. From c. 700 to c. 1160 it also takes in every house, garden and pen of the Rialto settlements, because the modern outline cuts through Olivolo. Workers and residents elsewhere in the lagoon, including Torcello, are a separate sample. Only the passer-by rules carry `crowd`: the streets, campi, crossings, Rialto market-goers, San Marco and, from c. 700 to c. 1160, the people round the houses. The bake scales their counts in the city together by one factor, so that they and the work groups in the city make up the target. The work groups and the figures placed one by one keep their samples, so a trade does not grow with the city.
+
+- **c. 700 to c. 1160.** The `houses` rule stands residents within 8 m of the houses of the conjectural settlement. Each household has one house to stand by, never its shed, and residents keep off the marsh. They go with the settlement when it is switched off.
 - **c. 1200 and c. 1346.** The `ways` rule walks the medieval streets. No bridge of these dates has been inventoried, and the campi are located from the 1500 view, so neither has crossing or campo groups; the records list both as exclusions.
 - **Crowding.** In the busiest editions the passers-by share the same streets four times over, so fewer walks reach their full length: from 1500 to 1913 about two thirds walk, averaging 6.5–7 m, against nine in ten and 11 m today.
+
+### c. 700 to c. 1160: the houses drawn
+
+The crowd of these editions is a visual assumption (D), not an estimate of the city's population. It keeps the number of people in step with the houses on the map.
+
+- **Households.** The bake reads `summary.rivoaltoHouseholds.workingValue` from the edition's generated settlement, `research/data/early-settlement-<edition>.geojson`. This is the working number, which can differ slightly from the number of households that find room. Every household count is conjectural (D).
+- **Five people each.** The [written-record model](../early/pre1000/written-record-demography.md#population-and-house-count-model-per-edition) takes 5 people a house, range 4–6. It rests on Buringh's 4–5.5 people a hearth in medieval cities and on the 4.2–5.0 a house implied by Calaon's maximum for Torcello, Mazzorbo and Burano. Neither measures households at Rialto. The range alone moves the target 20% either way, before the wider uncertainty in the number of households.
+- **The sampling rate.** One figure for every 3.7 people comes from the owner's choice for Today. No source says what share of early residents was outdoors.
+
+The population table keeps its own estimates for these dates. They were made separately from the houses drawn, though some of the sources overlap, and they do not set the crowd.
+
+| Edition | Working Rialto households | Estimate in the population table (range) | Basis of the estimate | Grade of both |
+| --- | --- | ---: | --- | --- |
+| c. 700 | 35 (30–40) | 750 (0–1,500) | Middle of the written-record range | D |
+| c. 840 | 400 (300–600) | 3,000 (1,500–5,000) | The fleet and pact of 840, and Buringh's rule | D |
+| c. 1000 | 1,800 (1,200–2,400) | 12,000 (8,000–20,000) | The fire of 976, parishes, Torcello's houses and tax lists | D |
+| c. 1050 | Set in the [c. 1050 data](../../data/early-settlement-1050.json) | 17,100 | Growth curve | D |
+| c. 1100 | Set in the [c. 1100 data](../../data/early-settlement-1100.json) | 24,400 (20,000–40,000) | Growth curve; range from the growth of the confinia | D |
+| c. 1120 | Set in the [c. 1120 data](../../data/early-settlement-1120.json) | 28,200 | Growth curve | D |
+| c. 1160 | Sum of the settlements' targets | 37,500 | Growth curve | D |
+
+The first three household counts are set in the [settlement data](../../data/early-settlement.json), from the [synthesis](../early/pre1000/synthesis.md). The next three are set as `archipelagoHouseholds` in their own data files. For c. 1160 the generator adds up the targets of the Rialto settlements, so the count depends on the ground. A change to any of them reaches the crowd only after the settlement and then the people are regenerated. The target, the number placed and the crowd scale of every edition are under `city` in `public/city/people/<edition>.json`.
+
+**No demographic series exists for these dates.** No text before 1100 gives a population for Venice, and no count has been found for c. 1100, c. 1120 or c. 1160. The four figures on the growth curve are points on one line, from a working value of 12,000 in 1000 to the 133,000 the Enciclopedia Italiana gives for 1338. They are not four observations. The households are no series either: they follow the ground, the churches and the densities the model assumes. Dividing the population estimate by the households does not give a household size, and a change in the crowd between two of these editions does not measure growth.
+
+### c. 1200 and later: the population table
+
+c. 1200 has no generated settlement with numbered households. Its city is drawn as medieval block groups, so there is no household count to multiply, and its crowd uses the table's 49,800 residents (D). That figure is the same growth curve run to 1200. It lies near Buringh's 47,000 and below Chandler's 70,000, two published series that the [written-record note](../early/pre1000/written-record-demography.md) finds weak. The jump in the crowd from c. 1160 to c. 1200 therefore comes mostly from the change of method. It is not evidence of sudden growth. For c. 1346 the table takes the standard estimate for 1338, and from 1500 it rests on counts, or on figures worked out between them.
 
 | Edition | Residents | Grade | Target | Placed | Crowd scale |
 | --- | ---: | --- | ---: | ---: | ---: |
 | 421 | 0 | D | 0 | 0 | 1 |
 | c. 540 | 0 | D | 0 | 0 | 1 |
-| c. 700 | 750 | D | 205 | 205 | 4.9746 |
-| c. 840 | 3,000 | D | 819 | 819 | 0.7763 |
-| c. 1000 | 12,000 | D | 3,276 | 3,276 | 0.6834 |
-| c. 1050 | 17,100 | D | 4,668 | 4,668 | 1.1114 |
-| c. 1100 | 24,400 | D | 6,660 | 6,660 | 1.5468 |
-| c. 1120 | 28,200 | D | 7,698 | 7,698 | 1.6998 |
-| c. 1160 | 37,500 | D | 10,236 | 10,236 | 2.2732 |
 | c. 1200 | 49,800 | D | 13,594 | 13,594 | 2.2505 |
 | c. 1346 | 115,000 | C | 31,391 | 31,391 | 4.8303 |
 | 1500 | 115,000 | B | 31,391 | 31,391 | 3.6023 |
@@ -89,21 +115,23 @@ Today draws 13,000 people in the historic city, the owner's choice of 14 Decembe
 | 1997 | 68,600 | A | 18,725 | 18,725 | 1.3882 |
 | Today | 47,625 | A | 13,000 | 13,000 | 0.9633 |
 
-421 and c. 540 have no residents in the future city, so they draw no one there. The bake aims 3% above each target and leaves out the surplus passers-by in a seeded order, so every edition holds its target exactly.
+For 421 and c. 540 the atlas has no secure evidence of settlement in the future historic centre. The estimate of zero there is a modelling assumption (D). The bake aims 3% above each target and leaves out the surplus passers-by in a seeded order, so that the city holds its target exactly.
 
 ## Editions
 
-The totals include the passers-by and the islands. The last column lists the trades.
+The totals include the passers-by and the islands. The last column lists the trades. From c. 700 to c. 1160 the total depends on the generated settlement: it is the length of `people` in `public/city/people/<edition>.json`.
 
 | Edition | People | Kinds of work |
 | --- | ---: | --- |
-| 421 | 24 | Porters at Altinum's harbour gate |
-| c. 540 | 71 | Porters at Altinum and on Torcello's quay; salt workers and fishers at Lio Piccolo, conjectural |
-| c. 700 | 291 | Gardeners and herders of the conjectural settlement |
-| c. 840 | 1341 | Gardeners and herders of the conjectural settlement |
-| c. 1000 | 4025 | Gardeners and herders of the conjectural settlement |
-| c. 1100 | 7463 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
-| c. 1120 | 8495 | Gardeners, herders and workers at the Rialto market |
+| 421 | 0 | No workplace located securely enough for this date |
+| c. 540 | 0 | No work placed securely enough at Torcello, Lio Piccolo or Altinum for this date |
+| c. 700 | See the baked file | Gardeners and herders of the conjectural settlement and carriers at Torcello |
+| c. 840 | See the baked file | Gardeners and herders of the conjectural settlement and carriers at Torcello |
+| c. 1000 | See the baked file | Gardeners and herders of the conjectural settlement and carriers at Torcello |
+| c. 1050 | See the baked file | Gardeners and herders of the conjectural settlement and carriers at Torcello |
+| c. 1100 | See the baked file | Gardeners, herders, porters at Rialto and carriers at Torcello and San Nicolò |
+| c. 1120 | See the baked file | Gardeners, herders, porters at Rialto and carriers at Torcello and San Nicolò |
+| c. 1160 | See the baked file | Gardeners, herders, workers at the Rialto market and carriers at San Nicolò |
 | c. 1200 | 13606 | Porters at the Rialto market |
 | c. 1346 | 31412 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
 | 1500 | 31426 | Water carriers, Rialto porters, vegetable sellers and fishmongers |
@@ -116,7 +144,14 @@ The totals include the passers-by and the islands. The last column lists the tra
 
 ### 421 and c. 540
 
-No picture survives from before 900, so these people rest on archaeology and documents. Porters stand at the harbour gate of Altinum, a river port whose gate stood on the canal across the city ([ArcheoVeneto](https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144)). In c. 540 more stand on Torcello's late antique quay by the port warehouse ([Calaon 2019](https://iris.unive.it/handle/10278/3725838)). Cassiodorus tells the maritime tribunes in 537–538 that their whole effort goes into the salt pans and that they live chiefly on fish ([Variae XII.24](https://fontesistrie.eu/537_CV3)), so salt workers with rakes and fishers with the catch stand at Lio Piccolo, beside the salt works and fish pond the atlas draws by conjecture. Those pans lie on tidal flat below the working water, so the workers stand on the island's dry shore next to them, and the card marks them conjectural.
+The 421 map draws no workers. Neither early edition puts porters at the Roman harbour gate of Altinum. Its channel had filled in the early second century and a kiln replaced the warehouse in the third or fourth. Bank works reported just west of the gate suggest fifth-century activity. Neither the exact work sites nor any sixth-century use of the landing is known ([ArcheoVeneto](https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144), [Paiano and Delpozzo, § 2.3](https://hdl.handle.net/10278/5118007)). A possible warehouse at [I Portoni](../early/north.md#altinum) may belong to the late Roman period. It gives no firm date for loading at that site either.
+
+The c. 540 map draws no workers either. Evidence that people lived in a place does not show what work they did, or where they did it. A figure at work needs a source that puts that work at that place around that date.
+
+- **Torcello.** Excavators report small sixth-century timber houses north of the basilica ([Housley et al. 2004, pp. 148–150](https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf)). Calaon assigns the earlier reused-brick footings there to the warehouse. That dispute is about the buildings, not about whether the island was inhabited. The excavated warehouse wall dates from the late sixth or early seventh century ([Trombin, pp. 151–152](https://iris.unive.it/retrieve/e4239ddb-a21f-7180-e053-3705fe0a3322/Cap%203%264%20from%20Torcello%20scavata.%20Patrimonio%20Condiviso_2_Calaon_Biscontin_Zendri_reduced%20208_393-2.pdf)). The quay’s date is disputed. Calaon’s 2014 matrix puts it in the first half of the sixth century, inferred from the phase that followed, and Forti puts it in the late sixth or early seventh ([Forti, pp. 96–97](https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf)). The port as a whole is dated from the late fifth century through the sixth ([Calaon et al. 2019](https://iris.unive.it/handle/10278/3725838)). None of this places porters on the bank around 540. East of the cathedral, a timber hut is read as the home of a small fishing community. Its finds begin at the end of the sixth century, and the excavators place the community there from some time before that ([Fozzati 2014, §§ 5.1–5.2](https://repository.regione.veneto.it/public/0cda777720153164734b21c6347cccca.php?dl=true&lang=it)). That is the closest evidence for a trade at Torcello, but it does not reach 540 securely.
+- **Lio Piccolo.** Cassiodorus tells the maritime tribunes in 537–538 that their whole effort goes into the salt pans and that they live chiefly on fish ([Variae XII.24](https://fontesistrie.eu/537_CV3)). He names no site, so the letter supports both trades in the region only. Ca’ Foscari places banks for salt and fishing across the Canale Rigà from the villa and suggests use through the sixth century, without a plan or dated sample ([Ca’ Foscari 2024](https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=15692&cHash=e05a2d0a3abd3035591879556b2bb316)). The salt works and fish pond on the map are conjectural, and they do not place workers there.
+
+The empty layer does not mean that either place was empty. The [Torcello and Lio Piccolo evidence](../early/early-421-540.md#torcello) gives the full sequence.
 
 ### c. 700 to c. 1100
 
@@ -155,7 +190,7 @@ Porters push hand carts at Rialto, as licensed porters with numbered carts do ([
 - No series measures the stature of Venetians at any date. The heights come from central Italy before 1500 and from Italian conscripts after 1854.
 - Most positions are C. A rule places people at an anchor a source dates, not where any one person stood.
 - The work groups are a working sample, not a census. The numbers at each anchor are chosen to read as work in progress, and the reader says so.
-- The passers-by follow the population table, which is a count only from 1509 and an estimate, graded D, before 1338. Where people stand and walk within the city is illustrative.
+- From c. 700 to c. 1160 the crowd follows conjectural households at an assumed five people each (D). It is no evidence of population. From c. 1200 it follows the population table, which rests on counts only from 1509. The table's figure for c. 1200 is an estimate graded D. Where people stand and walk within the city is illustrative.
 - Dress and colours are illustrative everywhere. No colour source of working dress has been read for any edition, and from 1846 no source of the dress at all, so its appearance is D.
 - Work done indoors, such as weaving, glassmaking and the Arsenale's yards, and work on the water are left out.
 - The streets are today's public ways. A way that crosses the edition's water or buildings drops out, but no stretch is checked against a dated plan. A modern way through a courtyard or garden that the edition does not draw as closed can still carry passers-by.

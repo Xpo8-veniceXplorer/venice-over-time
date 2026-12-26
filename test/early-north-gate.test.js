@@ -94,6 +94,19 @@ test('the episcopal hall is a volume only in c. 540', () => {
   const former = visibleFeature('altinum-episcopal-spoliation', 'c700')
   assert.deepEqual(former.geometry, first.geometry)
   assert.deepEqual(former.properties.eras, ['c700'])
+  for (const { properties: p } of [first, hall, former]) {
+    assert.ok(p.sourceIds.includes('altinum-late-church'))
+    assert.ok(p.sourceIds.includes('altinum-hall-interview'))
+    assert.equal(p.grades.date, 'C')
+    assert.equal(p.grades.appearance, 'C')
+  }
+  for (const { properties: p } of [first, hall]) {
+    for (const text of Object.values(p.note)) assert.match(text, /30 × 20 m.*32 × 20 m/)
+    assert.match(p.note.en, /trachyte/)
+    assert.match(p.note.it, /trachite/)
+  }
+  assert.match(former.properties.note.en, /foundations at the end.*separate events/)
+  assert.match(former.properties.note.it, /fondazioni alla fine.*interventi distinti/)
 })
 
 test('the inferred episcopal gable fits the c. 540 hall and appears only in that edition', () => {

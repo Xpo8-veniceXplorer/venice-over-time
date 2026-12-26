@@ -28,8 +28,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "When the churches burned in 1106 and 1117 were rebuilt is unknown. Corner says many rose again from their ashes but gives no dates, and Dorigo dates San Zaccaria’s rebuilding only as “perhaps after 1106”. The scene draws each as a generic church marking presence.",
-      "it": "Non si sa quando furono ricostruite le chiese bruciate nel 1106 e nel 1117. Corner dice che molte risorsero dalle ceneri ma non dà date, e Dorigo data la ricostruzione di San Zaccaria solo «forse dopo il 1106». La scena le disegna come chiese generiche che ne segnano la presenza."
+      "en": "Which churches had been rebuilt by c. 1120 after the fires of 1106 and 1117? San Zaccaria may have been nearing completion under Vita Michiel (Trevisan), though Dorigo favours a later date for both San Zaccaria and San Lorenzo. The map gives San Zaccaria an estimated volume and San Lorenzo a generic church.",
+      "it": "Quali chiese erano già ricostruite intorno al 1120 dopo gli incendi del 1106 e del 1117? A San Zaccaria i lavori potevano essere quasi conclusi sotto Vita Michiel (Trevisan), ma Dorigo propone una data più tarda sia per San Zaccaria sia per San Lorenzo. La carta dà a San Zaccaria un volume stimato e a San Lorenzo una chiesa generica."
     },
     "settle": {
       "en": "Consecration records, inscriptions or deeds that date the rebuilding of individual churches between 1106 and 1160.",
@@ -39,10 +39,10 @@
       "research/notes/early/early-1120.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Trevisan (2016, pp. 54–66) dates San Zaccaria’s Romanesque church as one building begun just after the 1106 fire, perhaps in 1107, and probably finished under Abbess Vita Michiel (1116–1124). He notes San Lorenzo’s phase after 1106 and fire traces in its excavation. Moscardo (2023) dates San Nicolò dei Mendicoli’s present church to the start of the second half of the 12th century. No date was found for the other churches.",
-        "it": "Trevisan (2016, pp. 54–66) data la chiesa romanica di San Zaccaria come un unico edificio iniziato subito dopo l’incendio del 1106, forse nel 1107, e compiuto probabilmente sotto la badessa Vita Michiel (1116–1124). Ricorda la fase di San Lorenzo posteriore al 1106 e le tracce dell’incendio nel suo scavo. Moscardo (2023) data la chiesa attuale di San Nicolò dei Mendicoli all’inizio della seconda metà del XII secolo. Per le altre chiese non si è trovata alcuna data."
+        "en": "Trevisan (2016, pp. 54–66) dates San Zaccaria’s Romanesque church as one building begun just after the 1106 fire, perhaps in 1107, and probably finished under Abbess Vita Michiel (1116–1124). He notes San Lorenzo’s phase after 1106 and fire traces in its excavation. Moscardo (2023) dates San Nicolò dei Mendicoli’s present church to the start of the second half of the 12th century. At Sant’Agostin the excavator places foundations of a 12th-century church after a great fire, without a year (Bortoletto 2000, p. 14). No date was found for the other churches.",
+        "it": "Trevisan (2016, pp. 54–66) data la chiesa romanica di San Zaccaria come un unico edificio iniziato subito dopo l’incendio del 1106, forse nel 1107, e compiuto probabilmente sotto la badessa Vita Michiel (1116–1124). Ricorda la fase di San Lorenzo posteriore al 1106 e le tracce dell’incendio nel suo scavo. Moscardo (2023) data la chiesa attuale di San Nicolò dei Mendicoli all’inizio della seconda metà del XII secolo. A Sant’Agostin l’archeologo colloca le fondazioni di una chiesa del XII secolo dopo un grande incendio, senza indicare l’anno (Bortoletto 2000, p. 14). Per le altre chiese non si è trovata alcuna data."
       },
       "next": {
         "en": "Read De Min (1994, 1999) on San Lorenzo and Dorigo, Venezia romanica (2003), pp. 84–93, for the other churches.",
@@ -50,7 +50,8 @@
       },
       "sources": [
         "https://air.uniud.it/handle/11390/1088669",
-        "https://doi.org/10.12876/ocnus3109"
+        "https://doi.org/10.12876/ocnus3109",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q05-03.pdf"
       ]
     }
   },
@@ -61,8 +62,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "c. 1120 draws the west narthex of the c. 1200 edition in bare brick at date C, on Dandolo’s burial of Doge Vitale Michiel “in atrio ducalis capele” in 1102, Lorenzoni’s view that the Contarini building probably had its atrium, and the Procuratoria’s façade remains of the 11th or early 12th century. c. 1100 stays without it because the record dates from 1102. No source dates the narthex’s fabric, so the reading without it stays switchable.",
-      "it": "Il 1120 circa disegna il nartece occidentale dell’edizione del 1200 in laterizio a vista con data C, sulla base della sepoltura del doge Vitale Michiel «in atrio ducalis capele» nel 1102 riferita da Dandolo, dell’opinione di Lorenzoni che l’edificio contariniano avesse probabilmente l’atrio e dei resti della facciata dell’XI o del primo XII secolo conservati dalla Procuratoria. Il 1100 circa ne resta privo perché la fonte è del 1102. Nessuna fonte data le murature del nartece, perciò la lettura senza nartece resta selezionabile."
+      "en": "c. 1120 draws the west narthex of the c. 1200 edition in bare brick at date C, on Dandolo’s burial of Doge Vitale Michiel “in atrio ducalis capele” in 1102, Lorenzoni’s view that the Contarini building probably had its atrium, and the Procuratoria’s façade remains of the 11th or early 12th century. c. 1100 now draws it by default too, at C and with the same switch, because Zuliani puts the atrium in Contarini’s programme. No source dates the narthex’s fabric, so the reading without it stays switchable.",
+      "it": "Il 1120 circa disegna il nartece occidentale dell’edizione del 1200 in laterizio a vista con data C, sulla base della sepoltura del doge Vitale Michiel «in atrio ducalis capele» nel 1102 riferita da Dandolo, dell’opinione di Lorenzoni che l’edificio contariniano avesse probabilmente l’atrio e dei resti della facciata dell’XI o del primo XII secolo conservati dalla Procuratoria. Ora anche il 1100 circa lo disegna per impostazione predefinita, con grado C e la stessa scelta, perché Zuliani pone l’atrio nel programma di Contarini. Nessuna fonte data le murature del nartece, perciò la lettura senza nartece resta selezionabile."
     },
     "settle": {
       "en": "A fabric study or the Procuratoria’s dating of the west narthex, or the original position of the doges’ tombs of 1096–1102.",
@@ -72,10 +73,10 @@
       "research/notes/early/early-1120.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Cantone (2016, pp. 143–145) summarises the building phases. Zuliani puts the atrium in Contarini’s programme at the end of the 11th century, Polacco adds the narthex in the early 12th century, and Demus dates the porch mosaics to the last quarter of the 11th century. Leo da Molino gave the porch door in 1112. Only Polacco’s reading might put the narthex after 1120.",
-        "it": "Cantone (2016, pp. 143–145) riassume le fasi costruttive. Zuliani pone l’atrio nel programma di Contarini alla fine dell’XI secolo, Polacco aggiunge il nartece nel primo XII secolo e Demus data i mosaici del portale all’ultimo quarto dell’XI secolo. Leone da Molin donò la porta del portale nel 1112. Solo la lettura di Polacco potrebbe porre il nartece dopo il 1120."
+        "en": "Cantone (2016, pp. 144 and 146) summarises the building phases. Zuliani puts the atrium in Contarini’s programme, and she cites him for its building at the end of the 11th century. Polacco has the inner portal serve as a façade portal until a change in the early 12th century joined it to an outer one. Demus dates the inner portal’s mosaics to the last quarter of the 11th century, which does not date the narthex. Leo da Molino commissioned the portal’s door in 1112. Only Polacco’s reading might put the narthex after 1120.",
+        "it": "Cantone (2016, pp. 144 e 146) riassume le fasi costruttive. Zuliani pone l’atrio nel programma di Contarini, e Cantone lo cita per la sua costruzione alla fine dell’XI secolo. Per Polacco il portale interno fu un portale di facciata finché una modifica dell’inizio del XII secolo lo collegò a uno esterno. Demus data i mosaici del portale interno all’ultimo quarto dell’XI secolo, il che non data il nartece. Leone da Molin commissionò la porta del portale nel 1112. Solo la lettura di Polacco potrebbe porre il nartece dopo il 1120."
       },
       "next": {
         "en": "Read Zuliani, Veneto romanico (2008), p. 50, and Polacco, La basilica d’oro (1991), pp. 30–34, for the date of the narthex.",
@@ -98,69 +99,35 @@
     ],
     "status": "contested",
     "text": {
-      "en": "c. 1120 draws the Torcello campanile and Santa Fosca in their c. 1200 forms at date C. The campanile’s 11th-century date rests on the regional record after Lorenzetti (1939), which dates no stage separately; Santa Fosca’s rests on Lorenzoni’s proposal of the first half of the 11th century, against a traditional 12th-century date that no source read in the atlas supports. The same datings put both before 1100, and since corrections B c. 1100 draws both too, so the default is the same from c. 1100 on. The later date stays the switchable alternative at c. 1120; c. 1100 has no switch and states it in its card.",
-      "it": "Il 1120 circa disegna il campanile di Torcello e Santa Fosca nelle forme del 1200 con data C. La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti (1939), che non data le singole fasi; quella di Santa Fosca sulla proposta di Lorenzoni per la prima metà dell’XI secolo, contro una datazione tradizionale al XII secolo che nessuna fonte letta nell’atlante sostiene. Le stesse datazioni li collocano entrambi prima del 1100, e dalle correzioni B li disegna anche il 1100 circa, perciò il predefinito è lo stesso dal 1100 in poi. La datazione più tarda resta l’alternativa selezionabile al 1120 circa; il 1100 circa non ha un selettore e la indica nella sua scheda."
+      "en": "The campanile is dated to the 11th century as a whole. The deed of January 1011/12 names Santa Fosca without describing it. Lorenzoni’s early date for the Greek-cross church is the default. A later reading follows Forlati and Brunetti (1937) and omits this form in c. 1100, c. 1120 and c. 1160. Both readings show it by c. 1200 (C).",
+      "it": "Il campanile nel suo insieme è datato all’XI secolo. L’atto del gennaio 1011/12 nomina Santa Fosca senza descriverla. La datazione alta di Lorenzoni per la chiesa a croce greca è la lettura predefinita. Quella più tarda di Forlati e Brunetti (1937) omette questa forma nel 1100, 1120 e 1160 circa. Entrambe la mostrano intorno al 1200 (C)."
     },
     "settle": {
-      "en": "A fabric study or dated record of the campanile and of Santa Fosca.",
-      "it": "Uno studio delle murature o una fonte datata del campanile e di Santa Fosca."
+      "en": "A dated building phase for the tower and a study tying the apse cornice to a construction phase of the Greek-cross church.",
+      "it": "Una fase datata del campanile e uno studio che colleghi la cornice absidale a una fase costruttiva della chiesa a croce greca."
     },
     "notes": [
       "research/notes/early/early-1120.md",
-      "research/notes/early/settlement-1100.md"
+      "research/notes/early/settlement-1100.md",
+      "research/notes/registers/answers-2026-12-14-c1120-c1160.md",
+      "research/notes/registers/northern-lagoon.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Trevisan (2016, pp. 64–66) gives Santa Fosca’s apse cornice, with Caorle and San Zaccaria, to one atelier of about 1095–1125. He reports that Tigler (2013) puts Santa Fosca in the second quarter of the 12th century. Both building studies date it after Lorenzoni’s first half of the 11th century, so its presence at c. 1100 is doubtful and at c. 1120 open. Nothing dates the campanile.",
-        "it": "Trevisan (2016, pp. 64–66) attribuisce la cornice absidale di Santa Fosca, con Caorle e San Zaccaria, a un’unica bottega del 1095–1125 circa. Riferisce che Tigler (2013) pone Santa Fosca nel secondo quarto del XII secolo. Entrambi gli studi la datano dopo la prima metà dell’XI secolo di Lorenzoni, perciò la sua presenza intorno al 1100 è dubbia e intorno al 1120 aperta. Nulla data il campanile."
+        "en": "Trevisan (2016, pp. 64–66) dates the apse cornice by comparison with Caorle and San Zaccaria to the late 11th or first quarter of the 12th century. This range includes both 1100 and 1120 and cannot date the entire church. He reports Tigler’s proposal of the second quarter of the 12th century. Forlati and Brunetti explicitly date the Greek-cross church to the late 12th century. Neither the gift of 1011/12 nor the fishing testimony of 1128 and 1137 dates the masonry.",
+        "it": "Trevisan (2016, pp. 64–66) data la cornice absidale, per confronto con Caorle e San Zaccaria, fra la fine dell’XI e il primo quarto del XII secolo. L’intervallo comprende il 1100 e il 1120 e non data l’intera chiesa. Riferisce la proposta di Tigler del secondo quarto del XII secolo. Forlati e Brunetti datano esplicitamente la chiesa a croce greca alla fine del XII secolo. Né la donazione del 1011/12 né le testimonianze sulla pesca del 1128 e del 1137 datano le murature."
       },
       "next": {
-        "en": "Read Tigler 2013, pp. 269–271, and find a dated study of the campanile.",
-        "it": "Leggere Tigler 2013, pp. 269–271, e trovare uno studio datato del campanile."
+        "en": "Read Tigler (2013, pp. 269–271) directly and seek an excavation or fabric study dating the walls and stages of the tower.",
+        "it": "Leggere direttamente Tigler (2013, pp. 269–271) e cercare uno scavo o uno studio degli alzati che dati le murature e le fasi del campanile."
       },
       "sources": [
-        "https://air.uniud.it/handle/11390/1088669"
-      ]
-    }
-  },
-  {
-    "id": "c1120-new-malamocco",
-    "areaEditions": [
-      "lido-mainland-edge/c1100"
-    ],
-    "places": [
-      "early-malamocco"
-    ],
-    "status": "source",
-    "text": {
-      "en": "No dated record read places New Malamocco before 1120. The date of 1107 for it, and the bishop’s stay there before Chioggia, rest on Italian Wikipedia and on secondary accounts. The c. 1120 scene draws no houses there.",
-      "it": "Nessun documento datato letto colloca Malamocco nuova prima del 1120. La data del 1107 e la permanenza del vescovo prima di Chioggia si fondano su Wikipedia in italiano e su resoconti secondari. La scena del 1120 circa non vi disegna case."
-    },
-    "settle": {
-      "en": "A deed or decree before 1125 that names Methamaucum novum or places people of Metamauco on the present site.",
-      "it": "Un atto o decreto anteriore al 1125 che nomini Methamaucum novum o collochi abitanti di Metamauco nel sito attuale."
-    },
-    "notes": [
-      "research/notes/early/early-1120.md",
-      "research/notes/registers/lido-mainland-edge.md"
-    ],
-    "work": {
-      "checked": "2026-12-14",
-      "result": {
-        "en": "No record of Methamaucum novum was found in Corner’s printed deeds of 1108–1109 or in his Notizie. The “1107” probably comes from Bishop Stefano Badoer’s oath of 1107 as bishop of Malamocco (Corner, Notizie, p. 672). That concerns the bishop’s title, not a village. Gloria’s Codice diplomatico padovano for 1101–1183 has no entry for Malamocco or Metamauco in its index (pp. 584–590). Kehr’s notice of the see (IP VII/2, p. 116) records only the monasteries’ move from Metamauco early in the 12th century.",
-        "it": "Nei documenti del 1108–1109 stampati da Corner e nelle sue Notizie non si è trovata alcuna attestazione di Methamaucum novum. Il «1107» deriva probabilmente dal giuramento del vescovo Stefano Badoer, nel 1107, come vescovo di Malamocco (Corner, Notizie, p. 672). Riguarda il titolo del vescovo, non un villaggio. Il Codice diplomatico padovano di Gloria per il 1101–1183 non ha voci per Malamocco o Metamauco nel suo indice (pp. 584–590). La scheda di Kehr sulla sede (IP VII/2, p. 116) registra solo il trasferimento dei monasteri da Metamauco all’inizio del XII secolo."
-      },
-      "next": {
-        "en": "Search Lanfranchi’s San Giorgio Maggiore volumes (1968) and Coleti’s San Moisè documents (1758), p. 33, which Kehr cites for a will of 1123, for a 12th-century record of Malamocco on the Lido.",
-        "it": "Cercare nei volumi di Lanfranchi su San Giorgio Maggiore (1968) e nei documenti di San Moisè di Coleti (1758), p. 33, citati da Kehr per un testamento del 1123, un documento del XII secolo su Malamocco al Lido."
-      },
-      "sources": [
-        "https://archive.org/details/notiziestoriched00corn",
-        "https://babel.hathitrust.org/cgi/pt?id=hvd.hxj8vk&seq=200",
-        "https://archive.org/details/ecclesiaeveneta00pasqgoog",
-        "https://www.digitale-sammlungen.de/en/view/bsb11500987?page=139",
-        "https://babel.hathitrust.org/cgi/pt?id=uc1.%24c153747&seq=544"
+        "https://air.uniud.it/handle/11390/1088669",
+        "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/",
+        "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+        "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
+        "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnJLKbj7/full/1600,/0/default.jpg"
       ]
     }
   },
@@ -176,8 +143,8 @@
       "it": "Hocquet data una salina tra il rio dell’Arsenal e il rio di Castello al 1106–1181 e la fine delle saline di Luprio a poco dopo il 1107. Il terreno del 1120 circa aggiunge il complesso del 1106 a Castello, mantiene presenti con geometria sospesa le saline distinte che Hocquet registra a Castello prima dell’agosto 1046 e toglie il complesso di Luprio, ma l’estensione del complesso di Castello è quella consueta dell’atlante di 10–15 ha e il rio di Castello è inteso come il canale di San Pietro."
     },
     "settle": {
-      "en": "The deeds behind Hocquet’s note 9, which may give the salt pan’s bounds and name the rio.",
-      "it": "Gli atti citati nella nota 9 di Hocquet, che potrebbero dare i confini della salina e nominare il rio."
+      "en": "Hocquet’s article of 1969–70, pp. 568–569, and the deed behind it, which may give the salt pan’s bounds and name the rio.",
+      "it": "L’articolo di Hocquet del 1969–70, pp. 568–569, e l’atto su cui si basa, che potrebbe dare i confini della salina e nominare il rio."
     },
     "notes": [
       "research/notes/early/early-1120.md"
@@ -241,8 +208,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "No population is known for c. 1120. The households follow the c. 1100 densities on the ground each nucleus holds, with new hamlets at 14 per ha round the churches first recorded in the fire notices.",
-      "it": "Non si conosce alcuna popolazione per il 1120 circa. I nuclei familiari seguono le densità del 1100 sul terreno di ciascun nucleo, con nuovi abitati a 14 per ha attorno alle chiese attestate per la prima volta nelle notizie degli incendi."
+      "en": "No population is known for c. 1120. The households follow the c. 1100 densities on the ground each nucleus holds, with hamlets at 14 per ha round fourteen churches, most of them named in the fire notices.",
+      "it": "Non si conosce alcuna popolazione per il 1120 circa. I nuclei familiari seguono le densità del 1100 sul terreno di ciascun nucleo, con abitati a 14 per ha attorno a quattordici chiese, quasi tutte nominate nelle notizie degli incendi."
     },
     "settle": {
       "en": "A count of households, hearths or tithe payers for Rivoalto around 1120.",
@@ -321,8 +288,8 @@
     "work": {
       "checked": "2026-12-14",
       "result": {
-        "en": "The 1109 gift is not in print. Corner (Ecclesiae Venetae IX, p. 312) dates it only from Dandolo, and Kehr (IP VII/2, p. 192) finds no surviving privilege. Corner’s San Lio list takes the 1109 vicar from Dandolo, then jumps to a pievano of 1316. Dandolo calls the Metamauco nuns’ house “Sancti Leonis” in the next paragraph. The San Servolo grant of 1109 names the nuns “Sancti Bassi & Sancti Leonis de Methamauco”.",
-        "it": "La donazione del 1109 non è stampata. Corner (Ecclesiae Venetae IX, p. 312) la data solo da Dandolo, e Kehr (IP VII/2, p. 192) non trova alcun privilegio superstite. L’elenco di Corner per San Lio ricava il vicario del 1109 da Dandolo e passa poi a un pievano del 1316. Dandolo chiama «Sancti Leonis» il monastero delle monache di Metamauco nel paragrafo successivo. La concessione di San Servolo del 1109 nomina le monache «Sancti Bassi & Sancti Leonis de Methamauco»."
+        "en": "The 1109 gift is not in print. Corner (Ecclesiae Venetae IX, p. 312) dates it only from Dandolo, and Kehr (IP VII/2, p. 192) finds no surviving privilege. Corner’s San Lio list takes the 1109 vicar from Dandolo, then jumps to a pievano of 1316. Dandolo calls the Metamauco nuns’ house “Sancti Leonis” in the next paragraph. The San Servolo grant of 1109 or 1110 names the nuns “Sancti Bassi & Sancti Leonis de Methamauco”.",
+        "it": "La donazione del 1109 non è stampata. Corner (Ecclesiae Venetae IX, p. 312) la data solo da Dandolo, e Kehr (IP VII/2, p. 192) non trova alcun privilegio superstite. L’elenco di Corner per San Lio ricava il vicario del 1109 da Dandolo e passa poi a un pievano del 1316. Dandolo chiama «Sancti Leonis» il monastero delle monache di Metamauco nel paragrafo successivo. La concessione di San Servolo del 1109 o 1110 nomina le monache «Sancti Bassi & Sancti Leonis de Methamauco»."
       },
       "next": {
         "en": "Find a deed naming San Lio or its confinio before 1125 in the Codice diplomatico veneziano.",
@@ -344,8 +311,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Only a tourism page says over a hundred nuns of San Zaccaria died in the fire of 1105 or 1106. The annals, Dandolo and Corner’s San Zaccaria chapter say the church and convent burned and name no deaths.",
-      "it": "Solo una pagina turistica dice che oltre cento monache di San Zaccaria morirono nell’incendio del 1105 o 1106. Gli annali, Dandolo e il capitolo di Corner su San Zaccaria dicono che bruciarono chiesa e monastero e non nominano morti."
+      "en": "Did a hundred nuns die in the fire at San Zaccaria on 5 April 1106? Tassini reports it as hearsay. Neither the annals nor Dandolo nor Corner records a death there.",
+      "it": "Morirono cento monache nell’incendio di San Zaccaria del 5 aprile 1106? Tassini riferisce la voce come tale. Né gli annali né Dandolo né Corner ricordano vittime in quel luogo."
     },
     "settle": {
       "en": "The chronicle or necrology the tourism page follows.",
@@ -370,5 +337,55 @@
         "https://archive.org/details/venetiacittnobil00sans"
       ]
     }
+  },
+  {
+    "id": "c1120-san-servolo-indiction",
+    "areaEditions": [
+      "lido-mainland-edge/c1120",
+      "lido-mainland-edge/c1160"
+    ],
+    "places": [
+      "early-san-servolo",
+      "early-malamocco",
+      "early-sant-ilario"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Corner prints February 1109 with indiction II in the grant of San Servolo to Abbess Vita. His commentary gives indiction III and converts the same Venetian year to February 1110. The grant does not date the nuns’ arrival.",
+      "it": "Corner stampa febbraio 1109 con indizione II nella concessione di San Servolo alla badessa Vita. Nel commento indica l’indizione III e converte lo stesso anno veneziano nel febbraio 1110. La concessione non data l’arrivo delle monache."
+    },
+    "settle": {
+      "en": "Compare the year and indiction in the exemplar from Santa Maria dell’Umiltà or an independent critical edition. A separate dated record of occupation would establish when the community had moved.",
+      "it": "Confrontare anno e indizione nell’esemplare di Santa Maria dell’Umiltà o in un’edizione critica indipendente. Un’attestazione datata della presenza delle monache chiarirebbe quando la comunità si era trasferita."
+    },
+    "notes": [
+      "research/notes/registers/answers-2026-12-14-c1120-c1160.md",
+      "research/notes/registers/islands-minor.md",
+      "research/notes/early/early-1120.md"
+    ]
+  },
+  {
+    "id": "c1120-gradenigo-parish",
+    "areaEditions": [
+      "rivoalto/c1120",
+      "northern-lagoon/c1120"
+    ],
+    "places": [
+      "early-murano"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Pietro Gradenigo gave land on Murano in 1109. The deed calls him a judge from San Salvatore. The family’s ties to Rialto suggest San Salvador there, but Murano had a church of the same name. The privileges of 1141 and 1148 place San Salvador in Rivoalto, but they do not say where this judge lived.",
+      "it": "Nel 1109 Pietro Gradenigo donò un terreno a Murano. L’atto lo dice giudice della contrada di San Salvatore. I legami della famiglia con Rialto suggeriscono San Salvador a Rialto, ma esisteva una chiesa omonima anche a Murano. I privilegi del 1141 e del 1148 collocano San Salvador in Rivoalto, ma non dicono dove abitasse questo giudice."
+    },
+    "settle": {
+      "en": "A deed naming the same judge and locating his home in the parish of San Salvador at Rialto or San Salvatore on Murano.",
+      "it": "Un atto che nomini lo stesso giudice e ne localizzi la casa nella contrada di San Salvador a Rialto o di San Salvatore a Murano."
+    },
+    "notes": [
+      "research/notes/registers/islands-murano.md",
+      "research/notes/early/early-1120.md",
+      "research/notes/early/settlement-1160.md"
+    ]
   }
 ]

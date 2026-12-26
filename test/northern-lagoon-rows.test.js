@@ -65,7 +65,7 @@ test('northern terrain to c. 1000 and roofless sites before 900 grade the roof n
     for (const id of ids) assert.equal(earlySiteRecord(id, eraId).properties.grades.roof, 'N', `${eraId}/${id}`)
   }
   // Buildings whose roof form is unknown keep D.
-  for (const [eraId, id] of [['421', 'altinum-odeon'], ['421', 'lio-piccolo-timber-building'], ['c540', 'torcello-port-warehouse'],
+  for (const [eraId, id] of [['421', 'altinum-odeon'], ['421', 'lio-piccolo-timber-building'], ['c700', 'torcello-port-warehouse'],
     ['c700', 'torcello-canal-housing-evidence'], ['c840', 'torcello-cathedral-first']]) {
     assert.equal(earlySiteRecord(id, eraId).properties.grades.roof, 'D', `${eraId}/${id}`)
   }
@@ -97,6 +97,58 @@ test('the Equilo label cites the pages that describe the fifth-century structure
   assert.match(JSON.stringify(place), /pp\. 160 and 181/)
 })
 
+test('northeastern cards separate the 840 pact, the will and the later land records', () => {
+  for (const locale of ['en', 'it']) {
+    const it = locale === 'it'
+    const eras = editions(locale)
+    const story = (id, name, type = 'edge') => {
+      const era = eras.find(e => e.id === id)
+      const place = placeForEra(era, 'early-' + name, locale)
+      assert.equal(place.type, type)
+      const obs = nearestObservation(place, era.year)
+      assert.equal(obs.year, era.year)
+      const state = readState(`?era=${id}&place=${place.id}`, eras, allPlaces)
+      assert.equal(state.place, place.id)
+      return earlyStory(era, place, obs, state, locale, '/')
+    }
+    for (const id of ['421', 'c540']) {
+      assert.equal(placeForEra(id, 'early-cittanova', locale).name, it ? 'Sito di Cittanova' : 'Cittanova site')
+    }
+    assert.match(story('421', 'cittanova'), it ? /fossi di drenaggio/ : /drainage ditches/)
+    assert.match(story('c540', 'cittanova'), it ? /palizzata.*banchina lignea/ : /palisade.*timber quay/)
+    assert.match(story('c700', 'cittanova'), it ? /Moizzi.*pettine d’osso/ : /Moizzi.*bone comb/)
+    assert.match(story('c540', 'equilo'), it ? /lavorazione del ferro.*donatori/i : /ironworking.*donors/i)
+    assert.match(story('c700', 'equilo'), it ? /cimitero.*anfore orientali/i : /cemetery.*eastern amphorae/i)
+    for (const name of ['equilo', 'cittanova']) {
+      const note = story('c840', name)
+      assert.ok(note.includes('https://fontesistrie.eu/840_PL'))
+      assert.ok(note.includes('https://saame.it/fonte/documenti-veneziani-venezia-4/'))
+      assert.match(note, name === 'equilo' ? /25.*Sant’Ilario.*San Marco/s : /26.*829/s)
+    }
+    assert.match(story('c1000', 'equilo'), /979–991.*Stavilo.*Acquilo/)
+    const boundary = story('c1000', 'cittanova')
+    assert.match(boundary, it ? /pesca e la caccia/ : /fishing and hunting/)
+    assert.match(boundary, /995.*Civitas Nova.*Heracliana.*Formiclinus.*998/)
+    for (const n of [13, 15]) assert.ok(boundary.includes(`placiti-veneti-veneto-${n}/`))
+    const vineyard = story('c1000', 'altinum', 'locator')
+    assert.match(vineyard, /Truno Pitulo.*994.*1024.*999/)
+    assert.ok(vineyard.includes('3adc65a8-7556-4e50-9bb5-051c87bba9e3'))
+    assert.ok(vineyard.includes('documenti-veneziani-venezia-34/'))
+    const cemetery = story('c1000', 'ammiana', 'site')
+    assert.match(cemetery, it ? /900.*Santo Stefano.*San Felice.*altra isola.*falso/ : /900.*Santo Stefano.*San Felice.*different island.*forgery/)
+    for (const n of [7, 12]) assert.ok(cemetery.includes(`documenti-veneziani-venezia-${n}/`))
+    assert.match(story('c1050', 'cittanova'), it ? /1024.*data è discussa/ : /1024.*date is disputed/)
+    for (const era of ['c1120', 'c1160', 'c1200', 'c1346']) {
+      const office = placeForEra(era, 'early-cittanova', locale).observations[0]
+      assert.equal(office.year, 1106)
+      assert.match(office.text[locale], it ? /marzo 1106.*gastaldo/ : /March 1106.*gastaldo/)
+    }
+    assert.match(story('c1200', 'equilo'), it
+      ? /fine dell’XI e il XII secolo.*VI o VII secolo.*670–710.*nesso è incerto/s
+      : /late eleventh or twelfth century.*sixth or seventh century.*670–710.*connection is uncertain/s)
+  }
+})
+
 test('the San Francesco del Deserto terrain cards no longer credit radiocarbon with the palisade phases', () => {
   for (const eraId of eras) {
     for (const locale of ['en', 'it']) {
@@ -112,21 +164,39 @@ test('the San Francesco del Deserto terrain cards no longer credit radiocarbon w
   }
 })
 
-test('c. 540 Torcello follows Calaon’s warehouse reading and switches on the earlier timber houses', () => {
-  const sceneIds = arcades => earlyStyle('c540', { arcades }).sources['early-sites'].data.features.map(({ properties }) => properties.id)
-  assert.ok(!sceneIds('').includes(torcelloHouses))
-  assert.ok(sceneIds('').includes('torcello-port-warehouse'))
-  assert.ok(sceneIds('').includes('torcello-port-bank'))
-  assert.ok(sceneIds(torcelloHouseReading).includes(torcelloHouses))
-  // The quay and the Area 5000 warehouse rest on their own excavation, so they stay in both readings.
-  assert.deepEqual(sceneIds(torcelloHouseReading).filter(id => id !== torcelloHouses), sceneIds(''))
-  // Inventories keep every evidence record and mark the houses as the alternative they are.
-  assert.ok(earlySiteFeatures('c540').features.some(({ properties }) => properties.id === torcelloHouses))
-  const row = earlyInventory().rows.find(row => row.eraId === 'c540' && row.areaId === 'northern-lagoon')
-  assert.deepEqual(row.alternatives, { [torcelloHouseReading]: [torcelloHouses] })
-  const audited = auditEarlyPolygons().editions.find(({ eraId }) => eraId === 'c540')
-  assert.equal(audited.sites.find(({ id }) => id === torcelloHouses).reading, torcelloHouseReading)
-  assert.equal(audited.totals.alternativeFeatures, 1)
+test('Torcello draws no port in c. 540 by default, the warehouse and quay in c. 700, and each alternative on its own', () => {
+  const sceneIds = (eraId, arcades) => earlyStyle(eraId, { arcades }).sources['early-sites'].data.features.map(({ properties }) => properties.id)
+  const inventory = earlyInventory()
+  const audit = auditEarlyPolygons()
+  const warehouse = 'torcello-port-warehouse'
+  const alternatives = {
+    c540: [torcelloHouses, 'torcello-port-bank'],
+    c700: ['torcello-canal-housing-evidence'],
+  }
+  assert.equal(earlySiteRecord(torcelloHouses, 'c540').properties.alternative, torcelloHouseReading)
+  for (const [eraId, ids] of Object.entries(alternatives)) {
+    const base = sceneIds(eraId, '')
+    // Inventories keep every evidence record and mark each alternative with its own reading.
+    const row = inventory.rows.find(row => row.eraId === eraId && row.areaId === 'northern-lagoon')
+    const audited = audit.editions.find(edition => edition.eraId === eraId)
+    const readings = {}
+    for (const id of ids) {
+      const { alternative } = earlySiteRecord(id, eraId).properties
+      assert.ok(alternative, id)
+      readings[alternative] = [id]
+      assert.ok(!base.includes(id), id)
+      const selected = sceneIds(eraId, alternative)
+      assert.ok(selected.includes(id), id)
+      // The c. 700 house stands on the warehouse's plan, so its reading replaces the warehouse.
+      assert.deepEqual(selected.filter(other => other !== id), base.filter(other => eraId !== 'c700' || other !== warehouse), id)
+      assert.equal(audited.sites.find(site => site.id === id).reading, alternative, id)
+    }
+    assert.deepEqual(row.alternatives, readings, eraId)
+    assert.equal(audited.totals.alternativeFeatures, ids.length, eraId)
+  }
+  // The warehouse was built after 540, so no c. 540 reading or inventory holds it.
+  assert.ok(!earlySiteFeatures('c540').features.some(({ properties }) => properties.id === warehouse))
+  for (const id of [warehouse, 'torcello-port-bank-evidence']) assert.ok(sceneIds('c700', '').includes(id), id)
   for (const eraId of ['421', 'c700', 'c840']) assert.deepEqual(earlyStyle(eraId, { arcades: torcelloHouseReading }), earlyStyle(eraId))
 
   for (const locale of ['en', 'it']) {
@@ -150,9 +220,10 @@ test('c. 540 Torcello follows Calaon’s warehouse reading and switches on the e
     for (const houses of ['', torcelloHouseReading]) {
       const card = earlyStory(era, place, nearestObservation(place, era.year), { ...start, houses }, locale, '#')
       assert.match(card, /data-torcello-houses/)
-      assert.match(card, locale === 'it' ? /Calaon riconduce.*Area 5000 e compare quindi in entrambe le letture/ : /Calaon identifies these earlier reused-brick structures.*Area 5000, so it appears in both readings/)
+      assert.match(card, locale === 'it' ? /Calaon riconduce.*muro 5119[^.]*fine del VI e l’inizio del VII secolo[^.]*entrambe le letture del 540 circa lo omettono/
+        : /Calaon identifies these earlier reused-brick structures.*wall 5119[^.]*late sixth or early seventh century[^.]*both readings of c\. 540 leave it out/)
       assert.equal(card.includes(`data-review-feature="${torcelloHouses}"`), Boolean(houses))
-      // The card cites the separate Area 5000 excavation that keeps the warehouse in both readings.
+      // The card cites the Area 5000 excavation behind the disputed quay.
       assert.match(card, /Torcello Scavata 2 \(2014\), §§ 2\.3\.2\.3–5/)
       const review = earlyReview(era, { ...start, houses }, locale)
       assert.equal(review.includes(`value="${torcelloHouses}"`), Boolean(houses))

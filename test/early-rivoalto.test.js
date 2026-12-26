@@ -36,14 +36,14 @@ test('the 10 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audit
 
 test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 and c. 840', () => {
   const { rows } = earlyInventory()
-  // c. 700 adds the San Geminiano and San Moisè ground, c. 840 the ground of the early churches.
-  for (const [era, cells] of [['c700', 11], ['c840', 13]]) {
+  // c. 840 also has the excavated brushwood marsh at Palazzo Priuli Manfrin.
+  for (const [era, cells] of [['c700', 11], ['c840', 14]]) {
     const row = rows.find(({ eraId, areaId }) => eraId === era && areaId === 'rivoalto')
     const terrain = earlyLandscape(era).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
     assert.equal(terrain.length, cells, era)
     for (const { properties: { id, grades } } of terrain) {
       assert.equal(grades.roof, 'N', id)
-      assert.equal(grades.date, 'D', id)
+      assert.equal(grades.date, id === 'c840-priuli-manfrin-marsh-1' ? 'C' : 'D', id)
       if (id.endsWith('-rivoalto-creeks-1') || id.endsWith('-lagoon-channels-1')) {
         assert.equal(grades.position, 'D', id)
       }
@@ -69,8 +69,14 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     const state = { water: 'working', reading: 'forlati', terrainReference: false }
     const markup = earlyEditionNotes(era, locale)
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
-    assert.match(markup, /70[,.]43 km²/)
-    assert.match(markup, /Sanudo.*1514.*1152/)
+    assert.match(markup, /72[,.]23 km²/)
+    assert.match(markup, /Sanudo.*1514.*25 (March|marzo) 421/)
+    assert.match(markup, /Agazzi.*1152.*Lanfranchi.*Navigaiosum/)
+    for (const witness of ['arca.irht.cnrs.fr/iiif/65926/canvas/canvas-2205634/view',
+      'digi.vatlib.it/view/MSS_Vat.lat.5273/0023', 'archive.org/details/idiariidimarinos17sanu/page/n242/mode/1up']) {
+      assert.ok(markup.includes(witness), witness)
+    }
+    assert.match(markup, locale === 'en' ? /year alone.*25 March/ : /solo anno.*25 marzo/)
     assert.doesNotMatch(markup, /wikipedia\.org\/wiki\/Chiesa_di_San_Giacomo_di_Rialto/)
     for (const id of ['ponte-di-rialto', 'piazza-san-marco']) {
       const place = placeForEra(era, id, locale)
@@ -110,6 +116,69 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     assert.doesNotMatch(earlyEditionNotes(later, locale), localArea)
     const gaps = earlyCoverageRows.find(({ areaId, eraId }) => areaId === 'rivoalto' && eraId === '421').gaps
     assert.match(gaps.map(gap => gap[locale]).join(' '), localArea)
+  }
+})
+
+test('Rivoalto pins distinguish a regional description, dated timber and the inhabitants named in 840', () => {
+  for (const locale of ['en', 'it']) {
+    const [, coast, reclamation, ducal] = earlyEditions(locale)
+    const card = (era, id, reading = 'dorigo') => {
+      const place = placeForEra(era, id, locale)
+      const observation = nearestObservation(place, era.year)
+      assert.notEqual(observation.text[locale], era.depiction, id)
+      return earlyStory(era, place, observation, { water: 'working', reading }, locale, '/').split('<div class="model-actions story-actions">')[0]
+    }
+    const tidal = card(coast, 'ponte-di-rialto')
+    assert.match(tidal, locale === 'en' ? /537–538.*does not locate.*Rivoalto/ : /537–538.*non localizza.*Rivoalto/)
+    assert.match(tidal, /fontesistrie.eu\/537_CV3/)
+    const bank = card(reclamation, 'ponte-di-rialto')
+    assert.match(bank, locale === 'en' ? /Malibran.*seventh century.*market/ : /Malibran.*VII secolo.*mercato/)
+    assert.match(bank, /hal.science\/hal-02143854/)
+    const timbers = card(reclamation, 'teatro-malibran')
+    assert.match(timbers, /661\/662.*± 21/)
+    assert.match(timbers, /data-review-feature="malibran-reclamation"/)
+    const islands = card(ducal, 'ponte-di-rialto')
+    assert.match(islands, /Rivoalti/)
+    assert.match(islands, /fontesistrie.eu\/840_PL/)
+    const palace = card(ducal, 'palazzo-ducale')
+    assert.match(palace, /MUVE.*(10th–11th|X e XI)/)
+    assert.match(palace, /data-review-feature="ducal-castrum"/)
+    for (const reading of churchReadings) {
+      const church = card(ducal, 'basilica-di-san-marco', reading)
+      assert.match(church, /829.*San Zaccaria/)
+      assert.match(church, /documenti-veneziani-venezia-4/)
+      assert.ok(church.includes(`data-review-feature="ducal-first-${reading}"`))
+    }
+  }
+})
+
+test('Ca’ Foscari distinguishes the excavated sequence, residual coin and undated waterfront from the scenes', () => {
+  for (const locale of ['en', 'it']) {
+    const bank = earlyFeatureCard('ca-foscari-reclamation', 'c700', undefined, locale)
+    const ground = earlyFeatureCard('ca-foscari-reclaimed-ground', 'c840', undefined, locale)
+    assert.match(bank, /610–665.*690–770.*1[.,]8 m.*(natural ground|terreno naturale).*ZMPS/)
+    assert.match(ground, /0[.,]2 m.*518–522.*P226.*675–780.*1[.,]3 m.*(13th century|XIII secolo).*ZMPS/)
+    assert.match(ground, locale === 'en' ? /dates neither waterfront/ : /non data nessuna delle due rive/)
+  }
+})
+
+test('the 2002 calibration applies to bark-edge piles, separately from the estimated rings of US1282', () => {
+  for (const locale of ['en', 'it']) {
+    const malibran = earlyFeatureCard('malibran-reclamation', 'c700', undefined, locale)
+    const cinema = earlyFeatureCard('ex-cinema-reclamation', 'c700', undefined, locale)
+    for (const card of [malibran, cinema]) {
+      assert.match(card, /699 ± 21/)
+      assert.match(card, /hal.science\/hal-02143854/)
+    }
+    assert.match(malibran, /212.*661\/662.*227.*15 (years|anni)/)
+    assert.match(malibran, locale === 'en' ? /2012.*oak.*supplement.*elm/ : /2012.*quercia.*supplemento.*olmo/)
+    assert.match(cinema, /691\/692.*US1282.*202–231/)
+    for (const id of ['san-moise-early-church', 'san-gregorio-early-church']) {
+      const card = earlyFeatureCard(id, 'c840', undefined, locale)
+      assert.match(card, /36.*SAAME/)
+      assert.match(card, /saame.it\/fonte\/documenti-veneziani\//)
+      assert.equal(earlySiteRecord(id, 'c840').properties.grades.date, 'C')
+    }
   }
 })
 
@@ -174,7 +243,7 @@ const insideRings = ([x, y], rings) => {
   }, false)
   return insideRing(rings[0]) && !rings.slice(1).some(insideRing)
 }
-const covers = (geometry, point) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+const covers = (geometry, point) => geometry.type !== 'Point' && (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
   .some(rings => insideRings(point, rings))
 const centroid = ([ring]) => [0, 1].map(axis =>
   ring.slice(0, -1).reduce((sum, point) => sum + point[axis], 0) / (ring.length - 1))
@@ -348,7 +417,7 @@ test('ordinary 3D keeps c. 700 excavation evidence off the terrain and c. 840 Ol
   }
 })
 
-test('the c. 840 reader retains eighteen communities with attributed anchors and four text-only entries', () => {
+test('the c. 840 reader retains eighteen communities with attributed anchors and three text-only entries', () => {
   const [west, south, east, north] = earlyBounds
   const unlocated = []
   let inBounds = 0
@@ -376,17 +445,53 @@ test('the c. 840 reader retains eighteen communities with attributed anchors and
       assert.match(coordinateSource, /^https:\/\/www\.openstreetmap\.org\/(node|relation)\/\d+$/, id)
     }
   }
-  assert.deepEqual(unlocated, ['metamauco', 'albiola', 'fossone', 'fines'])
+  assert.deepEqual(unlocated, ['metamauco', 'albiola', 'fines'])
   assert.equal(inBounds, 6)
-  assert.equal(offScene, 8)
+  assert.equal(offScene, 9)
+  const fossone = pact.places.find(place => place.id === 'fossone')
+  assert.deepEqual(fossone.coordinates, [12.2457, 45.1099])
+  assert.equal(fossone.coordinateSource, 'https://www.openstreetmap.org/node/1245604481')
   for (const locale of ['en', 'it']) {
     for (const era of earlyEditions(locale)) {
       const notes = earlyEditionNotes(era, locale)
       assert.equal(notes.includes('data-early-pact'), era.id === 'c840', era.id)
-      if (era.id === 'c840') assert.deepEqual(
+      if (era.id !== 'c840') continue
+      assert.match(notes, /880.*Armatus de Luprius.*Vigilius de Geminis/s)
+      assert.ok(notes.includes('https://saame.it/fonte/documenti-veneziani-venezia-6/'))
+      assert.doesNotMatch(notes.match(/<details data-early-pact>.*?<\/details>/s)[0], /de Luprius|de Geminis/)
+      const entry = notes.match(/<li><b>Fossone<\/b>.*?<\/li>/s)?.[0]
+      assert.match(entry, /Fossiones.*999.*Fossones.*Cavanella d’Adige.*\(C\)/s)
+      assert.match(entry, locale === 'it' ? /ignoto.*IX secolo/ : /ninth-century settlement is unknown/)
+      assert.ok(entry.includes('https://saame.it/fonte/documenti-veneziani-venezia-35/'))
+      assert.deepEqual(
         [...notes.matchAll(/<i lang="la">([^<]+)<\/i>/g)].map(match => match[1]),
         pact.places.map(({ latin }) => latin),
       )
+    }
+  }
+})
+
+test('San Matteo di Rialto stays in c. 1200 and c. 1346 on the gift of 1166, with a height scaled from San Nicolò', () => {
+  const id = 'san-matteo-di-rialto-church'
+  for (const era of earlyEditionIds) assert.equal(Boolean(earlySiteRecord(id, era)), ['c1200', 'c1346'].includes(era), era)
+  const { geometry, properties } = rivoalto.features.find(feature => feature.properties.id === id)
+  const [ring] = geometry.coordinates
+  const metres = ([x1, y1], [x2, y2]) =>
+    Math.hypot((x2 - x1) * 111320 * Math.cos(y1 * Math.PI / 180), (y2 - y1) * 111320)
+  const [length, width] = [metres(ring[0], ring[1]), metres(ring[1], ring[2])]
+  assert.ok(metres(centroid(geometry.coordinates), [12.3333385, 45.4387758]) < 0.05)
+  // San Nicolò al Lido: nave beam seats at about 9 m in a basilica of about 23 × 14 m.
+  assert.ok(properties.height >= 9 * length / 23 - 0.05 && properties.height <= 9 * width / 14)
+  assert.deepEqual(properties.grades, {
+    position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'B',
+  })
+  for (const era of ['c1200', 'c1346']) {
+    for (const locale of ['en', 'it']) {
+      const card = earlyFeatureCard(id, era, undefined, locale)
+      assert.match(card, locale === 'en'
+        ? /September 1166.*only promises a church.*1312.*1347.*No medieval plan or height is recorded/
+        : /settembre 1166.*promette soltanto una chiesa.*1312.*1347.*Non è documentata alcuna pianta o altezza medievale/)
+      for (const key of properties.sourceIds) assert.ok(card.includes(rivoalto.sources[key].url), key)
     }
   }
 })

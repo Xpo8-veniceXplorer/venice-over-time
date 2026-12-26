@@ -10,7 +10,8 @@ import { editionIds } from '../scripts/research-directory.mjs'
 import { rows as rightsRows, rowsFor } from '../scripts/rights-check.mjs'
 import { allPlaces, editions, nearestObservation, placeForEra, placesForEra } from '../src/catalog.js'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
-import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
@@ -47,7 +48,7 @@ test('c. 1120 sits between c. 1100 and c. 1200 wherever the editions are listed'
   between(settlementEditions, 'conjectural houses')
   between(lidoMainlandAreaEditions, 'Lido area')
   between(Object.keys(appearance.editions), 'appearance')
-  between([...new Set(earlyCoverageRows.map(row => row.eraId))], 'coverage rows')
+  between([...new Set(earlyReviewRows.map(row => row.eraId))], 'coverage rows')
   assert.deepEqual(packet.proposedEditions, ['c1120'])
   const timeline = editions('en')
   const positions = timelinePositions(timeline.map(({ year }) => year))
@@ -68,7 +69,7 @@ test('c. 1120 takes the packet’s title and note in both languages', () => {
 })
 
 test('c. 1120 has the three lagoon rows of c. 1100, each open until its independent review passes', () => {
-  const rows = earlyCoverageRows.filter(row => row.eraId === 'c1120')
+  const rows = earlyReviewRows.filter(row => row.eraId === 'c1120')
   assert.deepEqual(rows.map(row => row.areaId), ['rivoalto', 'northern-lagoon', 'lido-mainland-edge'])
   for (const row of rows) {
     assert.equal(row.status, row.review.independent.status === 'passed' ? 'reviewed' : 'open', row.areaId)
@@ -106,6 +107,72 @@ test('the c. 1120 churches, market, mint and salt pans belong to the Rivoalto ro
   assert.deepEqual(earlyEvidence({ eraId: 'c1120', id: 'medieval-lido-san-nicolo-church' }).areaIds, ['lido-mainland-edge'])
 })
 
+// The date grade of each church that c. 1120 keeps from c. 1100 (research/data/early-c1100-sites.json).
+const recordedChurches = {
+  'san-cassiano-early-church': 'B',
+  'san-trovaso-early-church': 'B',
+  'san-marcuola-early-church': 'B',
+  'sant-agnese-early-church': 'B',
+  'san-simeone-profeta-early-church': 'C',
+  'san-daniele-early-church': 'C',
+  'san-toma-early-church': 'B',
+}
+
+for (const [id, date] of Object.entries(recordedChurches)) {
+  test(`c. 1120 keeps ${id} from c. 1100 once, with its own note and date grade ${date} in both languages`, () => {
+    const inEdition = era => earlySiteFeatures(era).features.filter(({ properties }) => properties.id === id)
+    const [before] = inEdition('c1100')
+    const found = inEdition('c1120')
+    assert.ok(before, 'drawn at c. 1100')
+    assert.equal(found.length, 1)
+    assert.deepEqual(found[0].geometry, before.geometry)
+    const { grades, note } = found[0].properties
+    assert.deepEqual(grades, { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date })
+    assert.match(note.en, new RegExp(`date ${date}\\)`))
+    assert.match(note.it, new RegExp(`data ${date}\\)`))
+    for (const locale of ['en', 'it']) assert.notEqual(note[locale], before.properties.note[locale], locale)
+    // Each church has a record before 1100 that names or implies it, so no note may say that nothing earlier was read.
+    assert.doesNotMatch(note.en, /no earlier record/i)
+    assert.doesNotMatch(note.it, /alcuna (attestazione|fonte) precedente/i)
+    assert.deepEqual(earlyEvidence({ eraId: 'c1120', id }).areaIds, ['rivoalto'])
+  })
+}
+
+test('c. 1120 keeps San Daniele tentative, with no monastery or lake', () => {
+  assert.deepEqual([...sites.keys()].filter(id => /daniele/.test(id)), ['san-daniele-early-church'])
+  assert.ok(!earlyLandscape('c1120').features.some(({ properties }) => /daniele/.test(properties.zone)))
+  const { note, sourceIds } = sites.get('san-daniele-early-church').properties
+  for (const id of ['corner-daniele-1084', 'corner-daniele-1119']) assert.ok(sourceIds.includes(id), id)
+  assert.match(note.en, /1084.*1119.*Neither record says where the church stood.*inference/)
+  assert.match(note.it, /1084.*1119.*Nessuno dei due documenti dice dove sorgesse la chiesa.*inferenza/)
+  assert.doesNotMatch(note.en, /monaster|Cistercian|\blake\b/i)
+  assert.doesNotMatch(note.it, /monaster|cistercens|\blago\b/i)
+})
+
+test('c. 1120 dates San Tomà by the confinio of 1110 (B), and says that no record describes the building', () => {
+  const { note, sourceIds } = sites.get('san-toma-early-church').properties
+  for (const id of ['gelichi-ferri-moine-2017', 'corner-toma-1110', 'corner-toma-1110-date', 'dorigo-1995-buildings']) assert.ok(sourceIds.includes(id), id)
+  assert.match(note.en, /1096.*1110.*confinio S\. Thome.*1121.*date B\).*no record describes the building/)
+  assert.match(note.it, /1096.*1110.*confinio S\. Thome.*1121.*data B\).*nessuna fonte descrive l’edificio/)
+})
+
+test('San Giacomo dall’Orio stands from c. 1120, dated by the confinium in Luprio of March 1120 (B), in unknown materials', () => {
+  const id = 'san-giacomo-dall-orio-early-church'
+  for (const era of ['c1120', 'c1160']) {
+    const found = earlySiteFeatures(era).features.filter(({ properties }) => properties.id === id)
+    assert.equal(found.length, 1, era)
+    const { kind, grades, note } = found[0].properties
+    assert.equal(kind, 'building', era)
+    assert.deepEqual(grades, { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date: 'B' }, era)
+    for (const locale of ['en', 'it']) {
+      assert.match(note[locale], /1120/, `${era} ${locale}`)
+      assert.match(note[locale], /Luprio/, `${era} ${locale}`)
+    }
+    const { wall, roof } = appearanceFor(era, id)
+    assert.deepEqual([wall.value, wall.grade, roof.value, roof.grade], ['unspecified', 'D', 'unspecified', 'D'], era)
+  }
+})
+
 test('the reader and the catalogue open every c. 1120 place, terrain cell and review without throwing', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
@@ -127,23 +194,26 @@ test('the reader and the catalogue open every c. 1120 place, terrain cell and re
     for (const areaId of ['rivoalto', 'northern-lagoon', 'lido-mainland-edge']) assert.ok(review.includes(`data-area-id="${areaId}"`))
     const card = earlyLandscapeCard('c1120-rivoalto-made-ground-1', era, { water: 'working' }, locale)
     assert.match(card, locale === 'en' ? /Made ground of c\. 1120/ : /Terreni di riporto del 1120 circa/)
-    // The pin keeps the present-day village's name, and its card tells how old Metamauco was lost and the see moved to
-    // Chioggia, crediting its source in the reader's language.
+    // The name of the new settlement predates the decree concerning the old cathedral.
     const malamocco = placeForEra(era, 'early-malamocco', locale)
-    assert.equal(malamocco.name, locale === 'en' ? 'Present-day Malamocco' : 'Malamocco attuale')
+    assert.equal(malamocco.name, locale === 'en' ? 'New Malamocco' : 'Malamocco nuova')
     const story = earlyStory(era, malamocco, malamocco.observations[0], readState('?era=c1120&place=early-malamocco', eras, allPlaces), locale, '/')
-    assert.ok(story.includes(h(locale === 'en' ? 'Old Metamauco lost to the sea' : 'L’antica Metamauco perduta in mare')))
+    assert.ok(story.includes(h(locale === 'en' ? 'New Malamocco and the submerged cathedral' : 'Malamocco nuova e la cattedrale sommersa')))
+    assert.match(story, /1107.*Stefano Badoer.*Novo Metamauco.*1110.*Chioggia Maggiore/s)
+    for (const leaf of [72, 82, 83]) assert.ok(story.includes('bub_gb_jVY1AK4B_sgC/page/n' + leaf + '/'))
+    assert.ok(story.includes('bsb10004153?page=85'))
     assert.ok(story.includes(h(locale === 'en' ? 'Vianelli · The decree of 1110' : 'Vianelli · Il decreto del 1110')))
-    // The Fusina card cites Dandolo for the battle of 1110 and Bondesan and Furlanetto for the Brenta's cut of 1143, and
-    // the Sant’Ilario card keeps Lorenzoni beside Corner.
+    // The battle and the later diversion are distinct. The abbey card links both ends of Henry V’s privilege.
     const cited = id => {
       const [entry] = placeForEra(era, id, locale).observations
       return [entry.url, ...(entry.citations ?? []).map(({ url }) => url)]
     }
     for (const url of ['https://archive.org/details/rerumitalicarums121card/page/227/mode/1up', 'https://doi.org/10.4000/geomorphologie.9815']) assert.ok(cited('early-fusina').includes(url), url)
     assert.deepEqual(cited('early-sant-ilario'), [
-      'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
-      'https://archive.org/details/notiziestoriched00corn',
+      'https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up',
+      'https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up',
+      'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=383',
+      'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=385',
     ])
   }
 })
@@ -248,7 +318,7 @@ test('what must not appear at c. 1120', () => {
   assert.ok(!terrain.some(({ properties }) => /malamocco|metamauco/.test(properties.zone) && !/inlet/.test(properties.zone)), 'Metamauco terrain')
   assert.ok(!settlement('c1120').features.some(({ properties }) => /malamocco/.test(properties.setting ?? '')))
   // No Arsenale, Rialto bridge, Carità, or the foundations after 1120.
-  for (const pattern of [/arsenale/, /rialto-(boats|timber|bridge)/, /carita/, /donato/, /clemente/, /santo-spirito/, /san-daniele/, /broglio/, /scolastica/, /san-secondo/, /paludo/]) {
+  for (const pattern of [/arsenale/, /rialto-(boats|timber|bridge)/, /carita/, /donato/, /clemente/, /santo-spirito/, /san-daniele-(?!early-church$)/, /broglio/, /scolastica/, /san-secondo/, /paludo/]) {
     assert.ok(!ids.some(id => pattern.test(id)), String(pattern))
   }
   assert.equal(placeForEra('c1120', 'ponte-di-rialto', 'en').type, 'locator')
@@ -304,7 +374,7 @@ test('the two contested c. 1120 readings switch from the reader and restore from
     const eras = editions(locale)
     const era = eras.find(({ id }) => id === 'c1120')
     for (const [key, placeId, other] of [['narthex', 'basilica-di-san-marco', /Without the narthex|Senza nartece/],
-      ['fosca', 'early-torcello', /Traditional 12th-century date|Datazione tradizionale al XII secolo/]]) {
+      ['fosca', 'early-torcello', /Late 12th century .*Forlati and Brunetti|Fine del XII secolo .*Forlati e Brunetti/]]) {
       const { value, site } = c1120Readings[key]
       const start = readState(`?era=c1120&place=${placeId}&view=3d&${key}=invalid`, eras, allPlaces)
       assert.equal(start[key], '', `${key} invalid`)
@@ -316,7 +386,7 @@ test('the two contested c. 1120 readings switch from the reader and restore from
       assert.match(story(start), other)
       assert.ok(story(start).includes(`data-review-feature="${site}"`))
       const { sources } = earlySiteRecord(site, 'c1120')
-      const cited = key === 'narthex' ? ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'] : ['lorenzoni-1992', 'lorenzoni-2000-venezia']
+      const cited = key === 'narthex' ? ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'] : ['lorenzoni-1992', 'torcello-forlati-brunetti-1937', 'santa-fosca-gift']
       for (const id of cited) assert.ok(story(start).includes(`href="${h(sources[id].url)}"`), `${key} cites ${id}`)
       // The link carries the other reading, and opening it restores it.
       const url = stateURL({ ...start, [key]: value }, 'https://example.org' + path)
@@ -326,8 +396,9 @@ test('the two contested c. 1120 readings switch from the reader and restore from
       assert.ok(story(reopen).includes(`value="${value}" selected>`))
       assert.ok(!story(reopen).includes(`data-review-feature="${site}"`))
       assert.equal(alternativeReading('c1120', reopen), site)
-      // Another edition drops the parameter, and so does an edition opened with it.
-      assert.equal(stateURL({ ...reopen, era: 'c1100' }, url).searchParams.has(key), false)
+      // Both readings also apply at c. 1100, and neither at c. 1050.
+      assert.equal(stateURL({ ...reopen, era: 'c1100' }, url).searchParams.get(key), value)
+      assert.equal(stateURL({ ...reopen, era: 'c1050' }, url).searchParams.has(key), false)
       assert.equal(readState(`?era=c1200&${key}=${value}`, eras, allPlaces)[key], '')
       // Comparing c. 1120 with today keeps it.
       const today = stateURL({ ...reopen, era: 'today', view: 'today', compareFrom: 'c1120', compareView: '3d' }, url)
@@ -338,6 +409,57 @@ test('the two contested c. 1120 readings switch from the reader and restore from
     assert.equal(alternativeReading('c1120', both), 'ducal-basilica-west,torcello-santa-fosca')
     assert.equal(alternativeReading('c1120', readState('?era=c1120&view=3d', eras, allPlaces)), '')
   }
+})
+
+test('the later dating of Santa Fosca keeps the tower in every affected edition and in shared comparisons', () => {
+  const site = 'torcello-santa-fosca'
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const href = 'https://example.org' + (locale === 'it' ? '/it/' : '/')
+    for (const id of ['c1100', 'c1120', 'c1160']) {
+      const era = eras.find(e => e.id === id)
+      const place = placeForEra(era, 'early-torcello', locale)
+      const state = readState('?era=' + id + '&view=3d&place=early-torcello&fosca=later', eras, allPlaces)
+      assert.equal(alternativeReading(id, state), site)
+      assert.equal(earlySiteRecord(site, id, 'dorigo', site), undefined)
+      assert.ok(earlySiteRecord('torcello-campanile', id, 'dorigo', site))
+      const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, href)
+      assert.ok(story.includes('value="later" selected>'))
+      assert.match(story, /Forlati.*Brunetti/s)
+      assert.match(story, /Trevisan.*1095–1125.*Tigler/s)
+      assert.ok(story.includes('https://air.uniud.it/handle/11390/1088669'))
+      assert.match(story, /1011\/12/)
+      assert.ok(!story.includes('data-review-feature="' + site + '"'))
+      assert.ok(story.includes('torcello_(Enciclopedia-Italiana)'))
+      assert.ok(!story.includes('no source read') && !story.includes('nessuna fonte letta'))
+      const normal = stateURL(state, href)
+      const today = stateURL({ ...state, era: 'today', view: 'today', compareFrom: id, compareView: 'flat' }, normal)
+      for (const url of [normal, today]) assert.equal(readState(url.search, eras, allPlaces).fosca, 'later')
+      for (const era of ['c1050', 'c1200', 'c1346']) {
+        assert.ok(!stateURL({ ...state, era }, normal).searchParams.has('fosca'))
+        assert.equal(readState('?era=' + era + '&fosca=later', eras, allPlaces).fosca, '')
+      }
+    }
+    const full = readState('?era=c1160&view=3d&torcello=cathedral-only&fosca=later&batario=filled', eras, allPlaces)
+    assert.equal(full.fosca, '')
+    assert.equal(alternativeReading('c1160', full), 'torcello-campanile,torcello-santa-fosca,batario-filled-1156')
+    assert.ok(!stateURL(full, href).searchParams.has('fosca'))
+  }
+})
+
+test('the c. 1100 Santa Fosca choice changes only that building in plan, 3D and relief', () => {
+  const id = 'torcello-santa-fosca'
+  const era = 'c1100'
+  for (const flat of [true, false]) {
+    const sites = arcades => earlyStyle(era, { flat, arcades }).sources['early-sites'].data.features.map(f => f.properties.id)
+    assert.ok(sites('').includes(id))
+    assert.deepEqual(sites(id), sites('').filter(site => site !== id))
+  }
+  const features = earlySiteFeatures(era, 'dorigo', id).features
+  const meshes = earlySceneLandmarks(era, features, 'dorigo', id).map(m => m.id)
+  assert.ok(meshes.includes('torcello-campanile') && !meshes.includes(id))
+  const count = arcades => terraces(era, 'working', { reading: 'dorigo', arcades }).flatMap(t => t.footprints).length
+  assert.equal(count(id), count('') - 1)
 })
 
 test('each c. 1120 reading leaves its site out of the flat view, the 3D meshes and the relief', () => {

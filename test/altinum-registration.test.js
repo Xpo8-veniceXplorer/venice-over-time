@@ -56,7 +56,8 @@ test('the controls name both sources, and the sources cite the controls', () => 
 test('Altinum in 421 and c. 540 has no placeholder grade outside height and roof', () => {
   const imaged = ['altinum-city-wall', 'altinum-theatre', 'altinum-odeon', 'altinum-amphitheatre', 'altinum-canal-alignment']
   const expected = era => [
-    ...imaged.map(id => [id, { position: 'A', footprint: 'A', appearance: 'C', date: 'C' }]),
+    ...imaged.map(id => [id, { position: 'A', footprint: ['altinum-theatre', 'altinum-odeon'].includes(id) ? 'C' : 'A',
+      appearance: 'C', date: 'C' }]),
     ['altinum-forum', { position: 'C', footprint: 'C', appearance: 'C', date: 'C' }],
     ['altinum-harbour-gate', { position: 'C', footprint: 'C', appearance: 'C', date: 'C' }],
     ...(era === '421'

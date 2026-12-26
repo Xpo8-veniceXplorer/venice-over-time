@@ -12232,7 +12232,7 @@
         {
           "title": "Wikipedia (it), Chiesa di San Moisè",
           "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Mois%C3%A8&oldid=150720917",
-          "note": "The three-aisled church built after the fire of 1105 appears in de’ Barbari’s view. The last rebuilding came in 1632, paid for by the Fini family, and spared the bell tower; the façade dates from 1668.",
+          "note": "The entry has a three-aisled church built in 1105 after the great fire and shown in de’ Barbari’s view; the Annales Venetici breves (MGH SS 14, p. 70) date that fire 5 April 1106 and give no date for the rebuilding. The last rebuilding came in 1632, paid for by the Fini family, and spared the bell tower; the façade dates from 1668.",
           "independent": true
         },
         {
@@ -12258,7 +12258,10 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Corner (1758), Moschini (1815) and the encyclopaedia independently give 1632 for the start of the rebuilding. The encyclopaedia dates the façade to 1668, but Moschini has Girolamo Fini fund it only from 1688, so the end is in conflict.",
+      "dateNote": {
+        "en": "Corner (1758), Moschini (1815) and the encyclopaedia independently give 1632 for the start of the rebuilding. The encyclopaedia dates the façade to 1668, but Moschini has Girolamo Fini fund it only from 1688, so the end is in conflict.",
+        "it": "Corner (1758), Moschini (1815) e l’enciclopedia indicano indipendentemente il 1632 per l’inizio della ricostruzione. L’enciclopedia data la facciata al 1668, ma secondo Moschini Girolamo Fini la finanziò solo dal 1688, perciò la data finale è controversa."
+      },
       "effect": {
         "before": [
           0
@@ -13880,7 +13883,10 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "The encyclopaedia (demolition in 1806, rebuilding from 1807) and the 1847 Venezia e le sue lagune (raised from the foundations in 1806) independently support the start. Moschini (1815) describes the new church with its façade unfinished. The end is in conflict: reconsecrated in 1818 in the encyclopaedia, consecrated on 4 May 1820 in Levi (1890).",
+      "dateNote": {
+        "en": "The encyclopaedia (demolition in 1806, rebuilding from 1807) and the 1847 Venezia e le sue lagune (raised from the foundations in 1806) independently support the start. Moschini (1815) describes the new church with its façade unfinished. The end is in conflict: reconsecrated in 1818 in the encyclopaedia, consecrated on 4 May 1820 in Levi (1890).",
+        "it": "L’enciclopedia (demolizione nel 1806, ricostruzione dal 1807) e Venezia e le sue lagune del 1847 (rialzata dalle fondamenta nel 1806) sostengono indipendentemente la data iniziale. Moschini (1815) descrive la nuova chiesa con la facciata incompiuta. La data finale è controversa: riconsacrata nel 1818 secondo l’enciclopedia, consacrata il 4 maggio 1820 secondo Levi (1890)."
+      },
       "effect": {
         "before": [
           0,
@@ -15238,7 +15244,7 @@
         {
           "title": "Wikipedia (it), Chiesa di San Samuele",
           "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Samuele&oldid=141188051",
-          "note": "Built around 1000, destroyed by two fires early in the twelfth century and rebuilt, the church was almost completely restructured in 1685."
+          "note": "Built around 1000, destroyed by two fires early in the twelfth century and rebuilt, the church was almost completely restructured in 1685. The Annales Venetici breves (MGH SS 14, pp. 70–71) record two fires that burned it, on 5 April 1106 and in December 1167, so the second was not early in the century."
         },
         {
           "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 209",
@@ -15257,7 +15263,10 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Corner (1758), followed by Levi (1890), has the church renewed almost entirely in 1683; the encyclopaedia gives 1685 in wording that follows Corner. The range covers both readings.",
+      "dateNote": {
+        "en": "Corner (1758), followed by Levi (1890), has the church renewed almost entirely in 1683; the encyclopaedia gives 1685 in wording that follows Corner. The range covers both readings.",
+        "it": "Corner (1758), seguito da Levi (1890), dice la chiesa rinnovata quasi per intero nel 1683; l’enciclopedia indica il 1685 con parole che seguono Corner. L’intervallo comprende entrambe le letture."
+      },
       "effect": {
         "before": [
           0
@@ -15292,7 +15301,7 @@
         {
           "title": "Wikipedia (it), Chiesa di Santa Maria del Giglio (Venezia)",
           "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_del_Giglio_(Venezia)&oldid=149823321",
-          "note": "Rebuilt in 966 and 1105 after fires, the church took its present appearance after the restoration of 1680; its façade is Giuseppe Sardi’s.",
+          "note": "The entry has the church rebuilt in 966 and 1105 after fires; it took its present appearance after the restoration of 1680, and its façade is Giuseppe Sardi’s. The first fire was in the revolt against Pietro IV Candiano, in 976 (Dandolo, ed. Pastorello, pp. 179–180); the Annales Venetici breves (MGH SS 14, p. 70) date that fire 5 April 1106. Neither gives a date for a rebuilding.",
           "independent": true
         },
         {
@@ -15313,7 +15322,10 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Corner (1758) and the encyclopaedia independently give 1680 for the rebuilding. Corner alone has it finished within three years, about 1683, so the end rests on one source.",
+      "dateNote": {
+        "en": "Corner (1758) and the encyclopaedia independently give 1680 for the rebuilding. Corner alone has it finished within three years, about 1683, so the end rests on one source.",
+        "it": "Corner (1758) e l’enciclopedia indicano indipendentemente il 1680 per la ricostruzione. Solo Corner la dice compiuta entro tre anni, verso il 1683, perciò la data finale si basa su una sola fonte."
+      },
       "effect": {
         "before": [
           0

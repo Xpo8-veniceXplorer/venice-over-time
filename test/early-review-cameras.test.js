@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { plannedReviewRecords } from '../scripts/review-cameras.mjs'
 import { allPlaces, editions, legacyEditions, placesForEra } from '../src/catalog.js'
 import { coverageRows } from '../src/city-evidence.js'
-import { earlyCoverageRows } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera } from '../src/review-cameras.js'
 import { churchReadings, defaultChurchReading, readState, stateURL } from '../src/state.js'
@@ -14,7 +14,7 @@ const photos = early.flatMap(row => row.photos)
 
 test('gallery adds the 45 early coverage rows and retains the 307 legacy photos and adds two Piazza views', () => {
   assert.equal(early.length, 45)
-  assert.deepEqual(early.map(row => [row.area,row.eraId]), earlyCoverageRows.map(row => [row.areaId,row.eraId]))
+  assert.deepEqual(early.map(row => [row.area,row.eraId]), earlyReviewRows.map(row => [row.areaId,row.eraId]))
   const legacyRows = records.filter(row => !row.eraId)
   const legacy = legacyRows.flatMap(row => row.photos)
   const districts = legacyRows.filter(row => row.area)
@@ -27,7 +27,7 @@ test('gallery adds the 45 early coverage rows and retains the 307 legacy photos 
   assert.equal(legacy.length + photos.length, 698)
   assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
   assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
-  assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.independent.status))
+  assert.deepEqual(early.map(row => row.state), earlyReviewRows.map(row => row.review.independent.status))
 })
 
 test('early overview and boundary cameras repeat by area', () => {
@@ -107,7 +107,7 @@ test('northern review frames follow the published sites and describe the dated e
       assert.match(torcello.caption, /church floor.*baptistery/)
       const port = row.photos.find(photo => photo.approach === 'torcello port')
       assert.equal(port?.place, 'early-torcello')
-      assert.match(port.caption, row.eraId === 'c700' ? /quay and housing find locations/ : /Area 5000.*stripping and abandonment/)
+      assert.match(port.caption, row.eraId === 'c700' ? /stone quay and warehouse occupy Area 5000.*timber house replaces the warehouse/ : /Area 5000.*stripping and abandonment/)
       assert.equal(row.photos.find(photo => photo.approach === 'ammiana')?.place, 'early-ammiana')
     }
     if (row.eraId === 'c1000') {

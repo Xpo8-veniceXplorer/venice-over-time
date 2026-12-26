@@ -2,18 +2,19 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { Color, createExpression, featureFilter } from '@maplibre/maplibre-gl-style-spec'
-import { allPlaces, editions } from '../src/catalog.js'
-import { earlyPlaces } from '../src/early-editions.js'
+import { allPlaces, editions, placeForEra } from '../src/catalog.js'
+import { earlyCoverageRows, earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
-import { earlyDorsoduroRoofs, earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
+import { earlyDorsoduroRoofs, earlyOrdinaryRoofs, earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { rooflessEarlyVolume } from '../src/early-roof-forms.js'
-import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
+import { earlyFeatureCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
 import { finishLandmarkMesh } from '../src/engraving.js'
 import { gradeColors } from '../src/grade-colors.js'
+import { arcadeReading, loredan } from '../src/grand-canal-arcades.js'
 import { periodMaterials } from '../src/period-materials.js'
-import { readState } from '../src/state.js'
+import { alternativeReading, readState, stateURL } from '../src/state.js'
 
 import medieval from '../research/data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
@@ -70,10 +71,11 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.ok(eras.every(era => ['c1200', 'c1346'].includes(era)), id)
     assert.ok(types.includes(kind), id)
     assert.deepEqual(Object.keys(grades).sort(), attributes, id)
+    const flatPlan = id === 'medieval-fusina-embankment' || id === 'medieval-brenta-south-course'
     assert.ok(Object.entries(grades).every(([attribute, grade]) =>
       /^[A-D]$/.test(grade) || (grade === 'N' && (kind === 'locator' ? !['position', 'date'].includes(attribute)
-        : attribute === 'roof' && (height === 0 || rooflessEarlyVolume(properties))))), id)
-    assert.equal(grades.date, unresolvedShapes.has(id) ? 'D' : 'C', id)
+        : attribute === 'height' && flatPlan && height === 0 || attribute === 'roof' && (height === 0 || rooflessEarlyVolume(properties))))), id)
+    assert.equal(grades.date, unresolvedShapes.has(id) ? 'D' : id === 'medieval-fusina-embankment' ? 'A' : 'C', id)
     if (unresolvedShapes.has(id)) assert.equal(grades.footprint, 'D', id)
     assert.ok(Number.isFinite(height) && height >= 0 && Number.isFinite(base) && base >= 0 && base <= height, id)
     if (['land', 'water', 'marsh'].includes(kind)) assert.equal(height, 0, id)
@@ -81,7 +83,9 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.ok(sourceIds.length && sourceIds.length === new Set(sourceIds).size, id)
     for (const sourceId of new Set([...sourceIds, ...(c1200SiteEvidence[id]?.sourceIds ?? []), ...(c1346SiteEvidence[id]?.sourceIds ?? [])])) {
       const source = sources[sourceId]
-      assert.ok(source?.title.trim() && source.rights.trim(), sourceId)
+      assert.ok(source?.title.trim(), sourceId)
+      const { rights } = source
+      assert.ok(typeof rights === 'string' ? rights.trim() : rights.en.trim() && rights.it.trim(), sourceId)
       assert.equal(new URL(source.url).protocol, 'https:', sourceId)
       cited.add(sourceId)
     }
@@ -108,6 +112,61 @@ test('medieval features have closed local geometry and bilingual evidence', () =
   for (const id of Object.keys(c1200SiteEvidence)) assert.ok(byId.get(id)?.properties.eras.includes('c1200'), id)
   for (const id of Object.keys(c1346SiteEvidence)) assert.ok(byId.get(id)?.properties.eras.includes('c1346'), id)
   assert.deepEqual([...cited].sort(), Object.keys(sources).sort())
+})
+
+test('the oath, the church and the village blocks enter the Malamocco cards at different dates', () => {
+  const church = 'medieval-new-malamocco-santa-maria'
+  const ground = 'medieval-new-malamocco-ground'
+  const blocks = 'medieval-new-malamocco-blocks'
+  const position = [12.33831, 45.37245]
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const year of [840, 1000, 1050, 1100, 1120, 1160, 1200, 1346]) {
+      const era = eras.find(edition => edition.id === 'c' + year)
+      const village = placeForEra(era, 'early-malamocco', locale)
+      assert.equal(village.name, year < 1107
+        ? locale === 'en' ? 'Present-day Malamocco' : 'Malamocco attuale'
+        : locale === 'en' ? 'New Malamocco' : 'Malamocco nuova')
+      const [entry] = village.observations
+      assert.equal(entry.year, year)
+      const state = readState('?era=' + era.id + '&place=early-malamocco', eras, allPlaces)
+      const card = earlyStory(era, village, entry, state, locale, '/')
+      for (const id of [church, ground, blocks]) {
+        const included = year >= (id === church ? 1160 : 1200)
+        assert.equal(card.includes('data-review-feature="' + id + '"'), included, id + era.id)
+        assert.equal(Boolean(earlySiteRecord(id, era.id)), included, id + era.id)
+      }
+      if (year === 1120) assert.match(entry.text[locale], /1107.*Novo Metamauco.*1110.*Chioggia Maggiore/s)
+      if (year < 1160) continue
+      const coverage = earlyCoverageRows.find(row => row.areaId === 'lido-mainland-edge' && row.eraId === era.id)
+      assert.match(coverage.geometry[locale], /Santa Maria/)
+      if (year === 1160) assert.match(coverage.gaps[0][locale], /1159–60.*Santa Maria/)
+      const record = earlySiteRecord(church, era.id)
+      const feature = earlySiteFeatures(era.id).features.find(f => f.properties.id === church)
+      assert.deepEqual(feature.geometry, { type: 'Point', coordinates: position })
+      const { kind, height, grades, sourceIds, note } = record.properties
+      assert.equal(kind, 'locator')
+      assert.equal(height, 0)
+      assert.deepEqual(grades, { position: 'C', footprint: 'N', height: 'N', roof: 'N', appearance: 'N', date: year === 1160 ? 'B' : 'C' })
+      assert.ok(sourceIds.every(id => record.sources[id]?.url))
+      assert.equal(sourceIds.includes('med-malamocco-parish'), year === 1346)
+      const evidence = earlyFeatureCard(church, era.id, undefined, locale)
+      for (const n of [74, 76, 77]) assert.ok(evidence.includes('bub_gb_jVY1AK4B_sgC/page/n' + n + '/'))
+      if (year === 1160) {
+        assert.match(note[locale], /Bartolomeo Signolo/)
+        assert.match(note[locale], /1159.*1160.*Domenico Bugati.*Levi/s)
+      }
+      if (year === 1200) assert.match(entry.text[locale], /1107.*1159–60.*Santa Maria.*1191.*1200/s)
+      if (year === 1346) assert.match(entry.text[locale], /1159–60.*1284.*1307.*1300.*1346/s)
+      if (year !== 1346) assert.doesNotMatch(note[locale], /1300|1346/)
+      if (year < 1200) continue
+      for (const id of [ground, blocks]) {
+        const site = earlySiteRecord(id, era.id).properties
+        assert.ok(site.sourceIds.includes('med-malamocco-oath') && site.sourceIds.includes('med-malamocco-waters'))
+        assert.equal(site.sourceIds.includes('med-malamocco-parish'), year === 1346)
+      }
+    }
+  }
 })
 
 test('c. 1346 Malamocco grades location and date at village scale in the map and both cards', () => {
@@ -190,9 +249,9 @@ test('dated records support inferred phases in the bilingual evidence notes', ()
     ['san-daniele-lake', 'med-commemoriali', ['1220', '1200']],
     ['arsenale-nuovo', 'med-commemoriali', ['1325', '1326', '1346']],
     ['rialto-timber-decks', 'med-rialto', ['1255', '1310', '1346']],
-    ['brenta-north-course', 'med-brenta', ['1143', '1200']],
-    ['brenta-south-course', 'med-brenta', ['1324', '1346']],
-    ['fusina-embankment', 'med-dalpaos', ['1330', '1346']],
+    ['brenta-north-course', 'med-brenta', ['1143', '1191', '1200']],
+    ['brenta-south-course', 'med-atlante-brenta', ['1324', '1327', '1346', '1438–39']],
+    ['fusina-embankment', 'med-zendrini', ['1324', '1327', '1329', '1339', '1346']],
     ['zanipolo-gothic-works', 'med-zanipolo', ['1333', '1368', '1346']],
     ['frari-rio', 'med-frari', ['1250', '1346']],
     ['frari-older-church', 'med-frari', ['1250', '1346']],
@@ -203,6 +262,29 @@ test('dated records support inferred phases in the bilingual evidence notes', ()
     assert.ok(sourceIds.includes(sourceId), id)
     for (const year of years) {
       assert.ok(note.en.includes(year) && note.it.includes(year), id + ' ' + year)
+    }
+  }
+})
+
+test('the recorded embankment and inferred river path have separate dates and no modelled heights', () => {
+  for (const [name, date] of [['fusina-embankment', 'A'], ['brenta-south-course', 'C']]) {
+    const { id, grades, sourceIds } = get(name).properties
+    assert.deepEqual(grades, { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date })
+    assert.equal(earlySiteRecord(id, 'c1200'), undefined)
+    assert.deepEqual(earlySiteRecord(id, 'c1346').properties.grades, grades)
+    for (const locale of ['en', 'it']) {
+      const card = earlyFeatureCard(id, 'c1346', undefined, locale)
+      const none = locale === 'en' ? 'Not applicable' : 'Non applicabile'
+      assert.deepEqual([...card.matchAll(/<dd>(.*?)<\/dd>/g)].map(m => m[1]), ['C', 'C', none, none, 'C', date])
+      assert.doesNotMatch(card, /1330/)
+      for (const key of ['med-zendrini', 'med-atlante-brenta']) {
+        assert.ok(sourceIds.includes(key))
+        assert.ok(card.includes(sources[key].url) && card.includes(sources[key].rights[locale]))
+      }
+      if (date === 'A') {
+        assert.match(card, /Volpatico/)
+        assert.match(card, locale === 'en' ? /called for a raise of two and a half feet/ : /chiesero il rialzo di due piedi e mezzo/)
+      } else assert.match(card, /Volpego/)
     }
   }
 })
@@ -295,6 +377,85 @@ test('Rialto changes from a bank-to-bank boat crossing to an open movable centre
   for (const span of ['rialto-timber-piles', 'rialto-timber-decks', 'rialto-timber-leaves']) {
     assert.ok(!appears(span, 'c1200') && appears(span, 'c1346'), span)
     assert.ok(!covers(span, center), span)
+  }
+})
+
+// The c. 1200 readings: Ca' Loredan (arcades) and the Rialto boat bridge (crossing), each on or off.
+const boats = 'medieval-rialto-boats'
+const boatBridge = 'boat-bridge'
+const crossingCases = [
+  { arcades: '', crossing: '', query: '' },
+  { arcades: arcadeReading, crossing: '', query: '&arcades=' + arcadeReading },
+  { arcades: '', crossing: boatBridge, query: '&crossing=' + boatBridge },
+  { arcades: arcadeReading, crossing: boatBridge, query: `&arcades=${arcadeReading}&crossing=${boatBridge}` },
+]
+const optional = collection => collection.map(({ id, properties }) => properties?.id ?? id)
+  .filter(id => id === loredan || id === boats).sort()
+
+test('the c. 1200 boat bridge and Ca’ Loredan switch independently in the records, both map views and the meshes', () => {
+  assert.equal(get('rialto-boats').properties.alternative, boatBridge)
+  const all = optional(earlySiteFeatures('c1200').features)
+  assert.deepEqual(all, [loredan, boats].sort())
+  const rest = collection => collection.map(({ properties }) => properties.id).filter(id => !all.includes(id))
+  const inventory = rest(earlySiteFeatures('c1200').features)
+  for (const { arcades, crossing } of crossingCases) {
+    const readings = [arcades, crossing].filter(Boolean)
+    const expected = [arcades && loredan, crossing && boats].filter(Boolean).sort()
+    for (const reading of new Set([readings.join(','), readings.toReversed().join(',')])) {
+      const { features } = earlySiteFeatures('c1200', undefined, reading)
+      assert.deepEqual(optional(features), expected, reading)
+      assert.deepEqual(rest(features), inventory, reading)
+      for (const id of all) {
+        assert.equal(Boolean(earlySiteRecord(id, 'c1200', undefined, reading)), expected.includes(id), `${id} ${reading}`)
+      }
+      // The boats are an extruded site and never a mesh, so only Ca' Loredan may appear among the landmarks.
+      assert.deepEqual(optional(earlySceneLandmarks('c1200', features, undefined, reading)), arcades ? [loredan] : [], reading)
+      for (const flat of [false, true]) {
+        const style = earlyStyle('c1200', { flat, arcades: reading })
+        assert.deepEqual(optional(style.sources['early-sites'].data.features), expected, `${reading} flat ${flat}`)
+        // No other source or layer may keep a bridge that the reading leaves out.
+        if (!crossing) assert.ok(!Object.values(style.sources).some(({ data }) =>
+          data?.features?.some(({ properties }) => properties?.id === boats)), `${reading} flat ${flat}`)
+      }
+    }
+  }
+  for (const id of all) assert.ok(earlySiteRecord(id, 'c1200'), id)
+})
+
+test('links carry the c. 1200 crossing and arcade readings separately and default to the ferry', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const { arcades, crossing, query } of crossingCases) {
+      const state = readState('?era=c1200&view=3d' + query, eras, allPlaces)
+      assert.deepEqual([state.arcades, state.crossing], [arcades, crossing], query)
+      const readings = alternativeReading('c1200', state).split(',').filter(Boolean).sort()
+      assert.deepEqual(readings, [arcades, crossing].filter(Boolean).sort(), query)
+      const url = stateURL(state, 'https://example.org/')
+      assert.equal(url.searchParams.get('arcades'), arcades || null, query)
+      assert.equal(url.searchParams.get('crossing'), crossing || null, query)
+      const reopened = readState(url.search, eras, allPlaces)
+      assert.deepEqual([reopened.arcades, reopened.crossing], [arcades, crossing], query)
+    }
+    for (const value of ['ferry', 'unknown', '']) {
+      assert.equal(readState('?era=c1200&view=3d&crossing=' + value, eras, allPlaces).crossing, '', value)
+    }
+    for (const era of ['c1160', 'c1346']) {
+      const state = readState(`?era=${era}&view=3d&crossing=${boatBridge}`, eras, allPlaces)
+      assert.equal(state.crossing, '', era)
+      assert.equal(stateURL(state, 'https://example.org/').searchParams.get('crossing'), null, era)
+    }
+  }
+})
+
+test('the c. 1200 readings leave the c. 1346 timber bridge unchanged', () => {
+  const inventory = earlySiteFeatures('c1346')
+  const spans = ['medieval-rialto-timber-decks', 'medieval-rialto-timber-leaves', 'medieval-rialto-timber-piles']
+  for (const reading of ['', arcadeReading, boatBridge, `${arcadeReading},${boatBridge}`]) {
+    const sites = earlySiteFeatures('c1346', undefined, reading)
+    assert.deepEqual(sites, inventory, reading)
+    const ids = sites.features.map(({ properties }) => properties.id)
+    assert.ok(spans.every(id => ids.includes(id)) && !ids.includes(boats), reading)
+    assert.equal(earlySiteRecord(boats, 'c1346', undefined, reading), undefined, reading)
   }
 })
 
