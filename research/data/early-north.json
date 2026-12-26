@@ -181,6 +181,14 @@
       "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern canal reference for the authored locality anchor.",
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
+    "ammiana-fishery-1195": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 344",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=354",
+      "rights": {
+        "en": "Grant of 15 May 1195, cited for fishing dues and the two women of San Lorenzo named in the consent.",
+        "it": "Concessione del 15 maggio 1195, citata per il canone di pesca e per le due donne di San Lorenzo che diedero l’assenso."
+      }
+    },
     "ammiana-excavations": {
       "title": "Gelichi and Moine (eds.), Isole fortunate? Scavo di San Lorenzo di Ammiana (2012)",
       "url": "https://iris.unive.it/handle/10278/40762",
@@ -2721,8 +2729,8 @@
           "it": "San Lorenzo di Ammiana · Sito del monastero benedettino"
         },
         "note": {
-          "en": "In 1185 the bishop of Torcello granted the existing church and its appurtenances to two women to found a Benedictine nunnery. The community occupied the islet until 1438. In 2007 archaeologists surveyed surviving foundations and a few courses of stone and thin-brick masonry (altinelle) in the northwest sector. Moine interprets part of the complex as buildings around a cloister. The identification of the church among the excavated remains is uncertain. The marker locates the site. The layout, height, roofs and exterior finishes around 1200 and 1346 remain unresolved.",
-          "it": "Nel 1185 il vescovo di Torcello concesse la chiesa preesistente e le sue pertinenze a due donne perché fondassero un monastero benedettino femminile. La comunità occupò l’isolotto fino al 1438. Nel 2007 gli archeologi rilevarono nel settore nord-occidentale murature in pietra e laterizi sottili (altinelle), conservate in fondazione e per pochi corsi in alzato. Moine interpreta parte del complesso come un insieme di edifici attorno a un chiostro. Resta incerta l’identificazione della chiesa fra le strutture scavate. Il simbolo localizza il sito. Restano da accertare la disposizione degli edifici, gli alzati, le coperture e le finiture esterne intorno al 1200 e al 1346."
+          "en": "In 1185 the bishop of Torcello granted the existing church and its appurtenances to two women to found a Benedictine nunnery. In 1195 Agnes and Hengilmota of San Lorenzo consented to the grant of Sant’Angelo. The 24 soldi paid for fishing in San Lorenzo’s waters helped support that separate house. The community occupied the islet until 1438. In 2007 archaeologists surveyed surviving foundations and a few courses of stone and thin-brick masonry (altinelle) in the northwest sector. Moine interprets part of the complex as buildings around a cloister. The identification of the church among the excavated remains is uncertain. The marker locates the site. The layout, height, roofs and exterior finishes around 1200 and 1346 remain unresolved.",
+          "it": "Nel 1185 il vescovo di Torcello concesse la chiesa preesistente e le sue pertinenze a due donne perché fondassero un monastero benedettino femminile. Nel 1195 Agnese ed Engilmota di San Lorenzo acconsentirono alla concessione di Sant’Angelo. I 24 soldi versati per la pesca nelle acque di San Lorenzo contribuivano a sostenere quella comunità distinta. La comunità occupò l’isolotto fino al 1438. Nel 2007 gli archeologi rilevarono nel settore nord-occidentale murature in pietra e laterizi sottili (altinelle), conservate in fondazione e per pochi corsi in alzato. Moine interpreta parte del complesso come un insieme di edifici attorno a un chiostro. Resta incerta l’identificazione della chiesa fra le strutture scavate. Il simbolo localizza il sito. Restano da accertare la disposizione degli edifici, gli alzati, le coperture e le finiture esterne intorno al 1200 e al 1346."
         },
         "grades": {
           "position": "C",
@@ -2733,6 +2741,7 @@
           "date": "C"
         },
         "sourceIds": [
+          "ammiana-fishery-1195",
           "ammiana-excavations",
           "ammiana-2007-uts1000",
           "ammiana-moine-plan",
