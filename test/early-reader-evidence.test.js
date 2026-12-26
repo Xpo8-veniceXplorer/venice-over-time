@@ -101,7 +101,7 @@ test('Valerio’s see at Torcello and the mill gift do not change the earlier ch
   const { sources, properties } = earlySiteRecord(id, 'c1000')
   const charter = sources['torcello-gift-1001'].url
   assert.equal(properties.height, 0)
-  assert.equal(properties.grades.date, 'B')
+  assert.equal(properties.grades.date, 'C')
   for (const locale of ['en', 'it']) {
     const card = placeForEra('c1000', 'early-torcello', locale).observations[0]
     assert.match(card.text[locale], /999.*Valerio.*1001.*(three working mill wheels|tre ruote di mulino).*Pietro II.*1008.*1007/)
@@ -155,25 +155,41 @@ test('Torcello readings change only the first church note, date, date grade and 
         ? /1° settembre al 5 ottobre 639.*grado A riguarda solo la data della dedicazione.*1895.*reimpiego.*ambulacro.*facciata.*Torcello \(C\).*pavimento.*\(C\)/
         : /1 September to 5 October 639.*Grade A applies only to the dedication date.*1895.*reused.*ambulatory.*façade.*Torcello remains inferred \(C\).*floor \(C\)/)
       assert.ok(card.includes('3734543/1/VENEZIA%208%20DE%20RUBEIS.pdf'))
-      for (const alternative of ['gelichi', 'cessi'])
-        assert.doesNotMatch(earlyFeatureCard(id, era, undefined, locale, '', alternative), /De Rubeis/)
+      // De Rubeis also co-wrote the 2020 wall study, which every reading cites. Only the default cites the inscription paper.
+      for (const alternative of ['gelichi', 'cessi']) {
+        const study = escape(record(id, alternative).sources['torcello-fabric-2020'].title)
+        const other = earlyFeatureCard(id, era, undefined, locale, '', alternative)
+        assert.ok(other.includes(study))
+        assert.doesNotMatch(other.replaceAll(study, ''), /De Rubeis|DE%20RUBEIS/)
+      }
     }
-    for (const [inscription, date, grade, text] of [
-      ['lazzarini-pertusi', '639 (dedication under this reading)', 'A', /link to Torcello remains inferred/],
-      ['cessi', 'Late seventh or early eighth century', 'C', /reused at Torcello/],
-      ['gelichi', 'Late seventh or early eighth century', 'C', /questions the stone’s origin and authenticity/],
+    for (const [inscription, grade, texts] of [
+      ['lazzarini-pertusi', 'A', {
+        en: ['639 (dedication under this reading)', /link to Torcello remains inferred/],
+        it: ['639 (dedicazione secondo questa lettura)', /Restano ipotetiche[^.]*attribuzione a Torcello/],
+      }],
+      ['cessi', 'C', {
+        en: ['Late seventh or early eighth century', /reused at Torcello.*1944[^.]*could not be checked directly online/],
+        it: ['Fine del VII o inizio dell’VIII secolo', /reimpiegata a Torcello.*Non è stato possibile consultare direttamente online[^.]*Cessi del 1944/],
+      }],
+      ['gelichi', 'C', {
+        en: ['Late seventh or early eighth century', /questions the stone’s origin and authenticity/],
+        it: ['Fine del VII o inizio dell’VIII secolo', /mette in dubbio la provenienza e l’autenticità della pietra/],
+      }],
     ]) {
       for (const [index, site] of sites.entries()) {
         const selected = record(site.id, inscription)
         if (site.id === id) assert.deepEqual(withoutReading(selected), withoutReading(baseline[index]))
         else assert.deepEqual(selected, baseline[index])
       }
-      const card = earlyFeatureCard(id, era, undefined, 'en', '', inscription)
-      assert.match(card, text)
-      assert.ok(card.includes(`${date} · ${grade}`))
-      assert.match(card, /<dt>Date<\/dt><dd>C<\/dd>/)
       const { sources, properties } = record(id, inscription)
-      for (const sourceId of properties.sourceIds) assert.ok(card.includes(escape(sources[sourceId].url)))
+      for (const [locale, [date, text]] of Object.entries(texts)) {
+        const card = earlyFeatureCard(id, era, undefined, locale, '', inscription)
+        assert.match(card, text)
+        assert.ok(card.includes(`${date} · ${grade}`))
+        assert.match(card, locale === 'it' ? /<dt>Data<\/dt><dd>C<\/dd>/ : /<dt>Date<\/dt><dd>C<\/dd>/)
+        for (const sourceId of properties.sourceIds) assert.ok(card.includes(escape(sources[sourceId].url)))
+      }
     }
   }
 })
@@ -292,7 +308,7 @@ test('northern place notes open the edition’s archaeological record and retain
   const torcello1000 = earlySiteRecord('torcello-cathedral-first', 'c1000') ? 'torcello-cathedral-first' : null
   const cases = [
     ['altinum', ['altinum-episcopal-church-site', 'altinum-episcopal-church', 'altinum-episcopal-spoliation']],
-    ['torcello', ['torcello-late-roman-occupation', 'torcello-port-warehouse', 'torcello-cathedral-first',
+    ['torcello', ['torcello-late-roman-occupation', null, 'torcello-cathedral-first',
       'torcello-cathedral-first', torcello1000, 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo',
       'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo']],
     ['ammiana', ['ammiana-late-roman-villa', 'ammiana-reclamation', 'ammiana-cemetery',
@@ -597,7 +613,8 @@ test('sensitive terrain cards show the mapped class, uncertainty and localized d
 
 test('deeper water over the open basin is distinct from a named channel', () => {
   for (const locale of ['en', 'it']) {
-    for (const [eraId, water] of [['c1160', 'high'], ['c1200', 'working'], ['c1346', 'working']]) {
+    // The flats of the basin are under deep water only at the high level.
+    for (const [eraId, water] of [['c1160', 'high'], ['c1200', 'high'], ['c1346', 'high']]) {
       const era = editions(locale).find(item => item.id === eraId)
       const cells = earlyLandscape(eraId, water).features
       const card = zone => earlyLandscapeCard(cells.find(f => f.properties.zone === zone).id, era, { water }, locale)
@@ -606,6 +623,45 @@ test('deeper water over the open basin is distinct from a named channel', () => 
     }
   }
 })
+
+for (const eraId of ['c1200', 'c1346']) {
+  test(`${eraId} basin cards state each schematic depth, credit the 2002 survey and grade the channels D`, () => {
+    const survey = escape(earlyLandscapeSources.bathymetry2002.url)
+    const working = earlyLandscape(eraId).features
+    const channels = working.filter(({ properties }) => properties.zone === 'lagoon-channels')
+    const flats = working.filter(({ properties }) => properties.zone === 'lagoon' && properties.classification !== 'channel')
+    const whole = working.filter(({ properties }) => properties.zone === 'lagoon' && properties.classification === 'channel')
+    assert.ok(channels.length, 'channels')
+    assert.ok(flats.length, 'flats')
+    for (const [locale, positionLabel, dateLabel, uncertain] of [
+      ['en', 'Position', 'Date', /schematic|uncertain|unresolved|conjectur|approximate/i],
+      ['it', 'Posizione', 'Data', /schematic|incert|ipotetic|ipotizzat|congettural|approssimativ/i],
+    ]) {
+      const era = editions(locale).find(item => item.id === eraId)
+      // The depth in metres as each language writes it: 1.6 m or 1,60 m.
+      const states = depth => new RegExp(`(?<![\\d.,])${String(depth).replace('.', locale === 'it' ? ',' : '\\.')}0?\\s(?:m|metres|metri)(?![\\p{L}²])(?!\\sZMPS)`, 'u')
+      const grade = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`
+      for (const water of ['low', 'working', 'high']) {
+        const card = ({ id }) => earlyLandscapeCard(id, era, { water }, locale)
+        for (const cell of [...channels, ...flats]) {
+          const markup = card(cell)
+          const depth = Math.round(100 * (earlySeaLevels[eraId].working - cell.properties.surfaceM)) / 100
+          const at = `${cell.id} ${locale} ${water}`
+          assert.match(markup, states(depth), `${at}: depth ${depth}`)
+          assert.ok(markup.includes(survey), `${at}: credit`)
+          assert.match(cell.properties.note[locale], uncertain, `${at}: uncertainty`)
+        }
+        for (const cell of channels) {
+          const markup = card(cell)
+          assert.ok(markup.includes(grade(positionLabel, 'D')), `${cell.id} ${locale} ${water}: position`)
+          assert.ok(markup.includes(grade(dateLabel, 'D')), `${cell.id} ${locale} ${water}: date`)
+        }
+        // A patch with no flats keeps the deeper bed, so its card gives no shallow depth.
+        for (const cell of whole) assert.doesNotMatch(card(cell), states(0.25), `${cell.id} ${locale} ${water}`)
+      }
+    }
+  })
+}
 
 test('terrain sources show the translated notes with their original citations', () => {
   for (const locale of ['en', 'it']) {
@@ -668,7 +724,7 @@ test('early appearance evidence follows exact dated volumes and modeled finishes
       const evidence = markup.split('<details data-appearance-evidence>')[1]
       return [...(evidence ?? '').split('</dl>')[0].matchAll(/<dt>([^<]+)<[/]dt>/g)].map(match => match[1])
     }
-    assert.deepEqual(fields('torcello-port-warehouse', 'c540'), [wall, roof, colour,
+    assert.deepEqual(fields('torcello-port-warehouse', 'c700'), [wall, roof, colour,
       locale === 'it' ? 'Materiale dell’alzato superiore' : 'Upper wall material'])
     assert.deepEqual(fields('torcello-north-timber-houses', 'c540', 'forlati', torcelloHouseReading), [wall, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1200'), [wall, roof, colour])
@@ -678,6 +734,23 @@ test('early appearance evidence follows exact dated volumes and modeled finishes
     assert.deepEqual(fields('lio-piccolo-brick-courtyard', 'c540'), [wall])
     assert.deepEqual(fields('ducal-gothic-basin-works', 'c1346'), [])
     assert.deepEqual(fields('ducal-basilica-west-marble', 'c1200'), [])
+  }
+})
+
+test('Santi Maria e Donato cards show the marble trim, inferred at c. 1160 and recorded at c. 1200 and c. 1346', () => {
+  for (const [locale, wall, trim, brick, marble, grades, carried, standing] of [
+    ['en', 'Wall material', 'Trim material', 'Masonry', 'Marble', { B: 'Depicted', C: 'Inferred' },
+      'The marble shafts and inlay of the standing apse are carried back to the church of 1141.', 'The apse has marble shafts and inlay.'],
+    ['it', 'Materiale dei muri', 'Materiale delle cornici', 'Muratura', 'Marmo', { B: 'Raffigurato', C: 'Inferito' },
+      'I fusti e gli intarsi marmorei dell’abside conservata sono riportati alla chiesa del 1141.', 'L’abside presenta fusti e intarsi in marmo.'],
+  ]) {
+    for (const [era, grade, note] of [['c1160', 'C', carried], ['c1200', 'B', standing], ['c1346', 'B', standing]]) {
+      const card = earlyFeatureCard('medieval-murano-donato-apse', era, undefined, locale)
+      const row = field => card.split(`<dt>${field}</dt>`)[1]?.split('</dd>')[0] ?? ''
+      assert.ok(row(wall).includes(`<summary>${brick} · B · ${grades.B}</summary>`), `${era} ${locale} wall`)
+      assert.ok(row(trim).includes(`<summary>${marble} · ${grade} · ${grades[grade]}</summary>`), `${era} ${locale} trim`)
+      assert.ok(row(trim).includes(note), `${era} ${locale} trim note`)
+    }
   }
 })
 

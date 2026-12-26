@@ -601,7 +601,10 @@ test('the early inventory exhausts delivered geometry and separates church readi
   assert.ok(row('c1346', 'san-marco').featureIds.includes('medieval-san-giorgio-monastic-ground'))
   assert.ok(row('c1346', 'san-marco').featureIds.includes('medieval-rialto-east-bank'))
   assert.ok(!row('c1346', 'san-polo').featureIds.includes('medieval-rialto-east-bank'))
-  assert.ok(row('c540', 'northern-lagoon').featureIds.includes('torcello-port-warehouse'))
+  assert.ok(!row('c540', 'northern-lagoon').featureIds.includes('torcello-port-warehouse'))
+  assert.ok(row('c700', 'northern-lagoon').featureIds.includes('torcello-port-warehouse'))
+  assert.deepEqual(row('c540', 'northern-lagoon').alternatives['early-quay'], ['torcello-port-bank'])
+  assert.deepEqual(row('c700', 'northern-lagoon').alternatives['early-timber-house'], ['torcello-canal-housing-evidence'])
   assert.equal(row('c840', 'lido-mainland-edge').featureIds.length, 0)
 })
 

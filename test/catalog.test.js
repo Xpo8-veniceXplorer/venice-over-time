@@ -124,7 +124,7 @@ test('the northern place notes follow the evidence available in each edition', (
     ],
     torcello: [
       [/Fifth-century walls.*near the later cathedral/, /Muri del V secolo.*presso la futura cattedrale/],
-      [/25 × 11 m is inferred/, /25 × 11 m del magazzino è ipotetica/],
+      [/no quay or warehouse.*late sixth or early seventh century/, /né molo né magazzino.*fine del VI e l’inizio del VII secolo/],
       [/separate Area 6000.*plank floor.*639 inscription to Torcello remains disputed/,
         /distinto saggio dell’Area 6000.*assito.*epigrafe del 639 resta discussa/],
       [/stripping and abandonment.*early ninth century.*864–867/,

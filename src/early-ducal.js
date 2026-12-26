@@ -271,10 +271,9 @@ export function earlyDucalLandmarks(eraId, reading = defaultChurchReading) {
     return [{ id: 'ducal-first-' + selected, coordinate: ducalAnchor, bearing, pickable: true,
       build: overview => firstChurch(selected, overview) }]
   }
-  // c. 1100 draws the Contarini church of 1094 with the low brick domes of c. 1200 and its west door, and none of the later works.
-  if (eraId === 'c1100') return [{ id: 'ducal-basilica', coordinate: ducalAnchor, bearing, build: overview => contariniRoof(false, overview) }]
-  // c. 1120 adds the bare brick west narthex of c. 1200, without its later marble and bronze.
-  if (eraId === 'c1120') return [
+  // c. 1100 and c. 1120 draw the Contarini church of 1094 with the low brick domes and bare brick west narthex of c. 1200,
+  // without the later marble and bronze.
+  if (eraId === 'c1100' || eraId === 'c1120') return [
     { id: 'ducal-basilica', coordinate: ducalAnchor, bearing, build: overview => contariniRoof(false, overview) },
     { id: 'ducal-basilica-west', coordinate: ducalAnchor, bearing, build: overview => westFront(false, overview) },
   ]

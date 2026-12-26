@@ -9,7 +9,7 @@
   "proposedEditions": [
     "c1120"
   ],
-  "editionIdNote": "scripts/research-directory.mjs does not list c1120 yet; the id here is a proposal.",
+  "editionIdNote": "scripts/research-directory.mjs lists c1120.",
   "window": {
     "en": "The scene shows the city about 1116–1120: after the fires of 1106, the loss of Metamauco’s cathedral by April 1110, Henry V’s stay in the ducal palace in 1116 and the earthquake fire of 3 January 1117, and before the fire at San Pietro di Castello on 17 December 1120. A record dated 1120 or earlier makes a church yes; a record of 1121–1125 that implies an older church makes it probable.",
     "it": "La scena mostra la città intorno al 1116–1120: dopo gli incendi del 1106, la perdita della cattedrale di Metamauco entro l’aprile 1110, il soggiorno di Enrico V nel palazzo ducale nel 1116 e l’incendio del terremoto del 3 gennaio 1117, e prima dell’incendio di San Pietro di Castello del 17 dicembre 1120. Una fonte del 1120 o anteriore rende una chiesa yes; una fonte del 1121–1125 che implica una chiesa più antica la rende probable.",
@@ -19,16 +19,16 @@
   "statusLegend": {
     "yes": "A record or contemporary chronicle dated at or before 1120.",
     "yes-c": "As yes, but the record is known only through a later chronicle or a secondary summary.",
-    "probable": "A record of 1121–1125, or a tradition with dated fabric, implies an older church.",
+    "probable": "A record of 1121–1125, or a tradition with dated fabric, implies an older church, or an earlier record names a church whose identification is not certain.",
     "unknown": "First record after 1125; earlier dates are tradition only.",
     "no": "Founded after the edition."
   },
   "statusCounts": {
-    "yes": 43,
-    "yes-c": 8,
+    "yes": 48,
+    "yes-c": 7,
     "probable": 2,
-    "unknown": 14,
-    "no": 4
+    "unknown": 13,
+    "no": 3
   },
   "sources": {
     "annales-venetici-breves": {
@@ -209,7 +209,7 @@
     "agazzi-2023": {
       "title": "Michela Agazzi, ‘The Medieval Rialto’, in Layers of Venice (Edizioni Ca’ Foscari, 2023)",
       "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
-      "access": "Read by the c. 1050 and c. 1100 research; not reopened here."
+      "access": "P. 6, on the San Silvestro vineyard, read 26 December 2026."
     },
     "castagnetti-1992": {
       "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
@@ -370,6 +370,191 @@
       "title": "Gianpaolo Trevisan, ‘Le fasi antiche della chiesa di San Zaccaria’, in «In centro et oculis urbis nostre» (2016), pp. 53–74",
       "url": "https://air.uniud.it/handle/11390/1088669",
       "access": "The research log of 14 December 2026 records the reading of pp. 54–66. Direct access to the Udine copy was unavailable on recheck."
+    },
+    "corner-marcuola-1070": {
+      "title": "Corner · Supplementa, XIV (1749), p. 42",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=48",
+      "access": "As in early-1000-1100.json, which records the reading and the conflict between the year and the indiction."
+    },
+    "besta-1899": {
+      "title": "Enrico Besta, L’Ateneo veneto 22/1 (1899), p. 184",
+      "url": "https://archive.org/details/lateneovenetorivista22a/page/n191/mode/1up",
+      "access": "As in early-1000-1100.json. Besta cites the deed of October 1090; the deed itself was not seen."
+    },
+    "corner-trovaso-1041": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 240–242, agreement over Santi Gervasio e Protasio, June 1041",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n264/mode/1up",
+      "access": "As in early-1050.json. Corner prints an old copy that lacks the subscriptions."
+    },
+    "corner-cassiano-1070": {
+      "title": "Corner · Ecclesiae Venetae III (1749), pp. 59–60, Patriarch Domenico Marango’s grant to Domenico Barucio, February 1069 more veneto (1070)",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=79",
+      "access": "Read on the page images, 26 December 2026. Corner prints from the original in the archive of San Silvestro. P. 60 also prints Barucio’s own promise of the same month."
+    },
+    "corner-simeone-1081": {
+      "title": "Corner · Ecclesiae Venetae III (1749), pp. 309–310, the Teupolo gift to San Giorgio Maggiore, January 1080 more veneto (1081)",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=331",
+      "access": "Read on the page images, 26 December 2026. Corner prints from the old register of San Giorgio Maggiore."
+    },
+    "corner-simeone-series": {
+      "title": "Corner · Ecclesiae Venetae VI (1749), p. 390, list of the parish priests of San Simeone Profeta",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004156?page=408",
+      "access": "Read on the page image, 26 December 2026."
+    },
+    "corner-silvestro-1070": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 61, promise of Madius to Patriarch Domenico Marango, February 1069 more veneto (1070)",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=81",
+      "access": "Read on the page image, 26 December 2026."
+    },
+    "corner-silvestro-1087": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 62, Stefano Candiano’s gift to Rustico de Recio, April 1087",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=82",
+      "access": "Read on the page image, 26 December 2026."
+    },
+    "corner-paternian-1097": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 64, oath of the bishop-elect of Equilo, December 1097",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=84",
+      "access": "Read on the page image, 26 December 2026."
+    },
+    "corner-daniele-1084": {
+      "title": "Corner · Ecclesiae Venetae IV (1749), pp. 184–185, Marina Bugari’s gift of two salt pans to Domenico Muisolo, November 1084",
+      "url": "https://archive.org/details/ecclesiaeveneta02unkngoog/page/n234/mode/1up",
+      "access": "Latin text read in the Internet Archive OCR, 26 December 2026; it continues on p. 185 (n235). The year and donor were checked against the OCR of the Munich copy. The page images were not checked. Corner prints the deed from the archive of San Daniele."
+    },
+    "corner-daniele-1119": {
+      "title": "Corner · Ecclesiae Venetae IV (1749), p. 163, San Daniele before 1138",
+      "url": "https://archive.org/details/ecclesiaeveneta02unkngoog/page/n209/mode/1up",
+      "access": "Read in the OCR of the Internet Archive and Munich copies, 26 December 2026. The page image was not checked. Corner cites the quittance of 1119 from the codex of the judges “super bona publica communis Venetiarum”; the quittance itself was not seen."
+    },
+    "osm-overpass": {
+      "title": "OpenStreetMap, church and street ways read through the Overpass API",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Queried 12 December 2026. Way ids are given on each locator. ODbL 1.0."
+    },
+    "gelichi-ferri-moine-2017": {
+      "title": "Sauro Gelichi, Margherita Ferri and Cecilia Moine, ‘Venezia e la laguna tra IX e X secolo’, in The Age of Affirmation (SCISAM 8, Brepols, 2017), p. 114",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "access": "The section on wells, pp. 112–115, was read for research/data/early-pre1000/houses-and-building.json. The PDF could not be reopened on 26 December 2026; a search excerpt confirms the passage but not its page. The deed of 1096 has not been identified or seen."
+    },
+    "corner-stephen-1110": {
+      "title": "Corner · Ecclesiae Venetae VIII (1749), pp. 107 and 110, account of the translation of Saint Stephen to San Giorgio Maggiore, May 1110",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004158?page=115",
+      "access": "Latin text read in the library’s OCR, pp. 104–111, 26 December 2026. The list of names is on p. 107 and the date on p. 110 (page=118). The page images were not checked."
+    },
+    "corner-agnese-1081": {
+      "title": "Corner · Ecclesiae Venetae V (1749), pp. 153 and 155, Sant’Agnese: the parchment of 1081 and the list of parish priests",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004155?page=169",
+      "access": "Read in the library’s OCR, 26 December 2026; the list of priests is on p. 155 (page=171). The page images were not checked. Corner says he read “Petrum Plebanum S. Agnetis” in a parchment of 1081. He gives no archive, shelfmark, month or indiction and does not print the deed, which was not seen. His Notizie storiche (1758), p. 423, repeats the report in Italian."
+    },
+    "corner-carita": {
+      "title": "Corner · Ecclesiae Venetae V (1749), pp. 157–159, Santa Maria della Carità: Dandolo’s notice, the letters of Calixtus II and Innocent II, and the Polani deed of 1142",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n178/mode/1up",
+      "access": "Page images of pp. 157–159 checked by the coordinator and the library’s OCR read, 26 December 2026. Corner takes both papal letters and the deed from Pennotti’s history of the regular canons. He introduces the deed with a date in July 1142, but its text reads June, so only the year is used."
+    },
+    "jaffe-carita": {
+      "title": "Jaffé · Regesta pontificum Romanorum I (1885), nos. 6924 (Calixtus II) and 7746 (Innocent II)",
+      "url": "https://archive.org/details/regestapontificu01cath",
+      "access": "Entries read in the Internet Archive OCR, 26 December 2026; the page images were not checked. The editors place no. 6924 in 1121. The letter Corner prints gives a day and place but no year."
+    },
+    "chronicon-salvatoris-parchments": {
+      "title": "Francesco de Gratia, Chronicon monasterii S. Salvatoris Venetiarum (1766), p. VIII, the editor’s report of surviving parchments of 1078, 1111, 1117 and 1127",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10006453?page=12",
+      "access": "Citation only."
+    },
+    "chronicon-salvatoris-1078": {
+      "title": "Francesco de Gratia, Chronicon monasterii S. Salvatoris Venetiarum (1766), p. XII, Felice Mauro, parish priest in 1078",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10006453?page=16",
+      "access": "Citation only."
+    },
+    "ughi-san-daniele": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729, Library of Congress 2006629148",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "access": "World Digital Library collection. No known restrictions on use or reuse."
+    },
+    "barbari-san-daniele": {
+      "title": "Jacopo de’ Barbari, View of Venice, 1500, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "access": "Cleveland digital image CC0."
+    },
+    "sayous-luprio": {
+      "title": "André-E. Sayous (1934), Venetian commercial documents, nos. XVI (pp. 694–695) and IX (p. 689)",
+      "url": "https://www.persee.fr/doc/rbph_0035-0818_1934_num_13_3_1477",
+      "access": "Receipts of March 1120 and February 1134. The district is expressly de Luprio, distinct from San Giacomo di Rialto."
+    },
+    "cecchetti-1060": {
+      "title": "B. Cecchetti · La vita dei veneziani fino al 1200 (1870), p. 39, Sant’Apollinare, May 1060",
+      "url": "https://archive.org/details/bub_gb_8T03SNpi_ggC",
+      "access": "Citation only."
+    },
+    "predelli-1060": {
+      "title": "R. Predelli · Le reliquie dell’archivio dell’Ordine teutonico in Venezia (1905), p. 6, n. 1, the burial grant of May 1060",
+      "url": "https://www.mgh-bibliothek.de/dokumente/a/a008125.pdf",
+      "access": "Citation only."
+    },
+    "berton-aponal": {
+      "title": "N. Berton · La facciata della chiesa di Sant’Aponal (2023), pp. 11–12",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2025/09/8129_ATENEORivista_2023_II.pdf",
+      "access": "Citation only."
+    },
+    "cantone-2016-porch": {
+      "title": "Valentina Cantone · On the Mosaic of the Main Porch of San Marco in Venice (2016), pp. 144–146",
+      "url": "https://publ.actual-art.org/aptha/en/article/view/10529",
+      "access": "Citation only."
+    },
+    "mazzoleni-1084": {
+      "title": "J. Mazzoleni · Esempi di scritture cancelleresche, curiali e minuscole, pl. XVIII, p. 23, August 1084",
+      "url": "https://archive.org/details/esempidiscrittur00mazzuoft",
+      "access": "Citation only."
+    },
+    "corner-1088": {
+      "title": "F. Corner · Ecclesiae Venetae III (1749), pp. 155–156, pledge of October 1088",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=175",
+      "access": "Citation only."
+    },
+    "archivio-veneto-1156": {
+      "title": "Archivio Veneto VII (1874), no. XXV, pp. 361–362, July 1156",
+      "url": "https://archive.org/details/ArchivioVeneto7",
+      "access": "Citation only."
+    },
+    "corner-angelo-1069": {
+      "title": "Corner · Ecclesiae Venetae III (1749), pp. 57–58, January 1069 or 1070",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=78",
+      "access": "Citation only."
+    },
+    "corner-angelo-vii": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 57, seventh indiction",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=77",
+      "access": "Citation only."
+    },
+    "corner-mauro-1084": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 63, deed of July 1084",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=83",
+      "access": "Citation only."
+    },
+    "corner-angelo-titles": {
+      "title": "Corner · Ecclesiae Venetae, on the two titles of Sant’Angelo",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004163?page=299",
+      "access": "Citation only."
+    },
+    "corner-1093-basso": {
+      "title": "Corner · Ecclesiae Torcellanae III, pp. 185–186. Grant to San Cipriano, January 1093",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=196",
+      "access": "Citation only."
+    },
+    "loreo-1094": {
+      "title": "Privilege for Loreo, 1094, in Muratori, col. 253",
+      "url": "https://archive.org/details/RerumItalicarumScriptores12/page/n154/mode/1up",
+      "access": "Citation only."
+    },
+    "corner-basso": {
+      "title": "Corner · Ecclesiae Venetae V, pp. 113–114. The two churches of San Basso",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004155?page=130",
+      "access": "Citation only."
+    },
+    "corner-agata": {
+      "title": "Corner · Notizie storiche (1758), p. 348. The priest of Sant’Agata and the salt pans",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n417/mode/1up",
+      "access": "Citation only."
     }
   },
   "anchors": [
@@ -494,6 +679,40 @@
       "note": "Lorenzoni’s proposal dates the surviving martyrium to the Orseolo works before the Contarini San Marco. Forlati and Brunetti date the building to the late 12th century. The donation names a church but gives no architectural date."
     },
     {
+      "id": "san-silvestro-lots-1070",
+      "label": {
+        "en": "The San Silvestro vineyard is already divided into lots",
+        "it": "La vigna di San Silvestro è già divisa in lotti"
+      },
+      "earliest": 1070,
+      "latest": 1070,
+      "primaryRecord": "Grant of Patriarch Domenico Marango to Domenico and Giovanni Barucio, February 1069 more veneto, indiction VIII, Corner, Ecclesiae Venetae III, pp. 59–60; promise of Madius, same month, p. 61.",
+      "sourceIds": [
+        "corner-cassiano-1070",
+        "corner-silvestro-1070",
+        "corner-silvestro-1087"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The Barucio lot “de infra vinea” measures 94 × 40 feet, with a calle at each end, one of them along the rio di San Silvestro, and holders named on both sides: Stefano Candiano and master Madius, whose own promise survives. Each lot owes oil every year and a quintello whenever it is sold. In April 1087 Candiano gave away his lot of 88 × 20 feet, between the Barucio lot and land of the archdeacon Domenico Campulo. The deeds mention no house on these lots and do not fix the vineyard’s outline."
+    },
+    {
+      "id": "san-silvestro-quintello-1098",
+      "label": {
+        "en": "The quintello from the San Silvestro vineyard reserved for the church and belfry",
+        "it": "Il quintello della vigna di San Silvestro destinato alla chiesa e al campanile"
+      },
+      "earliest": 1098,
+      "latest": 1098,
+      "primaryRecord": null,
+      "sourceIds": [
+        "agazzi-2023"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Agazzi, p. 6: the vineyard was fully parcelled but undeveloped by the late 11th century, and in 1098 its quintello was reserved for restoring the basilica of San Silvestro and its belfry. The parcelling had begun by February 1070. In the deeds of 1070 the quintello is due when a lot is sold, apart from the yearly rent in oil. The act of 1098 was not read."
+    },
+    {
       "id": "atrium-1102",
       "label": {
         "en": "Doge Vitale Michiel buried in the atrium of San Marco",
@@ -593,7 +812,7 @@
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "68 days after the first. The annals name 23 churches and count 24, “cum omnibus adiecenciis casis”: San Lorenzo with its convent, San Zaccaria with its convent, San Severo, San Provolo, Santa Maria Formosa, Santa Scolastica, San Marco with the doge’s palace, San Basso, San Zulian, San Geminiano, San Moisè, Santa Maria Zobenigo, Sant’Angelo, San Maurizio, San Vidal, San Samuele, San Gregorio, Sant’Agnese, San Gervasio (San Trovaso), San Barnaba, San Basilio, San Raffaele and San Nicolò de Dorsoduro. Simonsfeld (n. 7) notes that Dandolo adds San Paternian. Dandolo (p. 225) has “aliquali parte capele et palacii ducalis”, some part of the chapel and palace, and finds the extent hard to believe but credible given the combustible buildings."
+      "note": "The annals put it on the 68th day after the first, counting both days; 67 days separate them. The annals name 23 churches and count 24, “cum omnibus adiecenciis casis”: San Lorenzo with its convent, San Zaccaria with its convent, San Severo, San Provolo, Santa Maria Formosa, Santa Scolastica, San Marco with the doge’s palace, San Basso, San Zulian, San Geminiano, San Moisè, Santa Maria Zobenigo, Sant’Angelo, San Maurizio, San Vidal, San Samuele, San Gregorio, Sant’Agnese, San Gervasio (San Trovaso), San Barnaba, San Basilio, San Raffaele and San Nicolò de Dorsoduro. Simonsfeld (n. 7) notes that Dandolo adds San Paternian. Dandolo (p. 225) has “aliquali parte capele et palacii ducalis”, some part of the chapel and palace, and finds the extent hard to believe but credible given the combustible buildings."
     },
     {
       "id": "novo-metamauco-oath",
@@ -796,19 +1015,21 @@
     {
       "id": "carita-founded",
       "label": {
-        "en": "Marco Giuliani founds Santa Maria della Carità",
-        "it": "Marco Giuliani fonda Santa Maria della Carità"
+        "en": "Calixtus II sends a stone for the church Marco Giuliani plans at the Carità",
+        "it": "Callisto II manda una pietra per la chiesa che Marco Giuliani progetta alla Carità"
       },
       "earliest": 1119,
       "latest": 1124,
-      "primaryRecord": null,
+      "primaryRecord": "Letter of Calixtus II to “Marco Clerico”, Aversa, VIIII Kal. Augusti (24 July), no year, printed in Corner, Ecclesiae Venetae V, p. 158; Jaffé, no. 6924.",
       "sourceIds": [
-        "corner-1758",
-        "dandolo-pastorello"
+        "corner-carita",
+        "jaffe-carita",
+        "dandolo-pastorello",
+        "corner-1758"
       ],
       "grade": "C",
-      "secondaryOnly": true,
-      "note": "Corner, p. 445: about 1120 Marco Zuliani gave his goods to the legate Pietro of Porto for a church and monastery of canons regular, and Calixtus II (1119–1124) sent a blessed first stone. Innocent II ordered the canons of Santa Maria in Porto to take it in 1134; Alexander III consecrated it on 5 April 1177. Dandolo’s copyist adds a marginal note to the same effect under 1118–1120 (p. 232). The 1109 date in medieval-edges.json does not belong to this church (see santa-croce-luprio-1109)."
+      "secondaryOnly": false,
+      "note": "The range is the pontificate of Calixtus II (1119–1124). Jaffé places the letter in 1121. It says the recipient wishes to build a church and sends a stone to lay in its foundations, so it does not show a building. Corner takes “Clerico” as a copyist’s error for Giuliani. A marginal note in Dandolo (p. 232) has Giuliani build the church and monastery, and Corner reads it as the pope’s first year, 1119. He accepts the pontificate but not that year. Innocent II’s letter from Pisa, dated in June without a year, records Giuliani’s vow to build and presses the canons of Santa Maria in Porto to take charge. It does not describe a building. Corner infers 1134. The first clear evidence of a building is the Polani deed of 1142 (Corner, p. 159). Its month is uncertain: Corner’s introduction says July and his transcription June. Alexander III consecrated the church in 1177. The gift of 1109 concerns Santa Croce in Luprio (see santa-croce-luprio-1109)."
     },
     {
       "id": "confinio-san-giovanni-1120",
@@ -971,8 +1192,8 @@
         "it": "San Marco, nartece occidentale"
       },
       "c1100": {
-        "en": "Left out: no source read dated it by 1100.",
-        "it": "Escluso: nessuna fonte letta lo datava entro il 1100."
+        "en": "A brick west narthex, by inference. An alternative leaves it out.",
+        "it": "Un nartece occidentale in laterizio, per ipotesi. Una lettura alternativa lo omette."
       },
       "c1120": {
         "en": "Drawn as the narthex of the c. 1200 edition (ducal-basilica-west) in bare brick, without marble or bronze. Dandolo has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, the first dated mention of an atrium; Lorenzoni thinks the Contarini building probably had its atrium on the façade side; the Procuratoria keeps remains of a façade arrangement “dell’XI o del primo XII secolo”.",
@@ -994,7 +1215,8 @@
         "dandolo-pastorello",
         "lorenzoni-1992",
         "procuratoria-facade",
-        "early-ducal"
+        "early-ducal",
+        "cantone-2016-porch"
       ],
       "placeId": "basilica-di-san-marco",
       "geometryRefs": {
@@ -1005,8 +1227,8 @@
         }
       },
       "note": {
-        "en": "Stays absent at c. 1100 because the record dates from 1102. The reading without a narthex stays switchable.",
-        "it": "Resta assente nel 1100 circa perché la fonte è del 1102. La lettura senza nartece resta selezionabile."
+        "en": "Its date is disputed. The alternative without a narthex is available from c. 1100.",
+        "it": "La datazione è discussa. La lettura alternativa senza nartece è disponibile dal 1100 circa."
       }
     },
     {
@@ -1142,8 +1364,8 @@
         "it": "Nessuno; traghetti."
       },
       "c1160Note": {
-        "en": "None; the first bridge is c. 1180 or before 1264.",
-        "it": "Nessuno; il primo ponte è del 1180 circa o anteriore al 1264."
+        "en": "None. Later accounts date a bridge to 1173 or c. 1180; Agazzi dates the first documented one to the 13th century, before 1264.",
+        "it": "Nessuno. Fonti tarde datano un ponte al 1173 o al 1180 circa; Agazzi data il primo ponte documentato al XIII secolo, prima del 1264."
       },
       "grades": {
         "position": "C",
@@ -1196,8 +1418,8 @@
         "it": "La moneta (zecca)"
       },
       "c1100": {
-        "en": "Not recorded; first record before 1112.",
-        "it": "Non attestata; prima attestazione entro il 1112."
+        "en": "Not recorded; first record September 1112.",
+        "it": "Non attestata; prima attestazione nel settembre 1112."
       },
       "c1120": {
         "en": "Attested by September 1112 on the San Bartolomeo bank by the old forum. A locator, no volume: no source gives its form or size.",
@@ -1639,17 +1861,20 @@
         "it": "Assente."
       },
       "c1120": {
-        "en": "Absent: Marco Giuliani’s gift and the papal first stone date from about 1120–1124.",
-        "it": "Assente: il dono di Marco Giuliani e la prima pietra papale risalgono al 1120–1124 circa."
+        "en": "Absent. Calixtus II’s letter of 24 July, commonly assigned to 1121, sends a stone for a church still to be built.",
+        "it": "Assente. La lettera di Callisto II del 24 luglio, di solito assegnata al 1121, manda una pietra per una chiesa ancora da costruire."
       },
       "c1160Note": {
-        "en": "Church built by 1134 (Corner); consecrated 1177.",
-        "it": "Chiesa costruita entro il 1134 (Corner); consacrata nel 1177."
+        "en": "First clear evidence of a building in 1142; consecrated 1177. The date of construction is unknown.",
+        "it": "Prima attestazione certa di un edificio nel 1142; consacrata nel 1177. La data di costruzione è ignota."
       },
       "grades": {
         "date": "C"
       },
       "sourceIds": [
+        "corner-carita",
+        "jaffe-carita",
+        "dandolo-pastorello",
         "corner-1758"
       ],
       "placeId": "ponte-dell-accademia"
@@ -1895,7 +2120,7 @@
     {
       "id": "san-bartolomeo",
       "name": "San Bartolomeo (San Demetrio)",
-      "c1100": "yes",
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "Forum of 942–959; the mint beside it by 1112.",
       "sourceIds": [
@@ -1916,9 +2141,10 @@
       "name": "Santi Apostoli",
       "c1100": "yes",
       "c1120": "yes",
-      "evidence": "Burned 28 January 1106 (Annales, p. 70).",
+      "evidence": "In January 1093 the archdeacon Giovanni signs a grant at Rialto as vicar of Santi Apostoli. Identification with the Venetian church is inferred. The annals report the fire on 28 January 1106. A deed of 1112 places the earlier forum between this church and San Bartolomeo.",
       "sourceIds": [
-        "annales-venetici-breves"
+        "annales-venetici-breves",
+        "corner-1093-basso"
       ],
       "locator": {
         "coordinate": [
@@ -1971,11 +2197,12 @@
     {
       "id": "murano-santa-maria",
       "name": "Santa Maria di Murano",
-      "c1100": "yes-c",
-      "c1120": "yes-c",
-      "evidence": "February 999; the papal privilege of 1106 repeats the Murano pieve (Rando).",
+      "c1100": "yes",
+      "c1120": "yes",
+      "evidence": "February 999; the papal privilege of 1106 repeats the Murano pieve (Rando). San Cipriano’s agreement of 1120 is with Santa Maria (Corner, Ecclesiae Torcellanae III, p. 212).",
       "sourceIds": [
-        "rando-1992"
+        "rando-1992",
+        "cipriano-agreement"
       ],
       "locator": {
         "coordinate": [
@@ -2066,9 +2293,12 @@
       "name": "San Silvestro",
       "c1100": "yes",
       "c1120": "yes",
-      "evidence": "1070; 1098.",
+      "evidence": "February 1070 and April 1087: lots from the church’s vineyard (Corner III, pp. 59–62). 1098: the quintello from the vineyard is reserved for restoring the church and its belfry (Agazzi, p. 6).",
       "sourceIds": [
-        "early-1000-1100"
+        "corner-cassiano-1070",
+        "corner-silvestro-1070",
+        "corner-silvestro-1087",
+        "agazzi-2023"
       ],
       "locator": {
         "coordinate": [
@@ -2097,6 +2327,30 @@
         "method": "The parish core sant-agostin of medieval-edges.json, from the OpenStreetMap church (ODbL).",
         "sourceId": "medieval-edges",
         "parishCoreId": "sant-agostin"
+      }
+    },
+    {
+      "id": "sant-aponal",
+      "name": "Sant’Aponal",
+      "c1100": "yes",
+      "c1120": "yes",
+      "evidence": "Cecchetti and Predelli summarise the burial grant of May 1060. A pledge of October 1088 names Domenico Campulo as parish priest of Sant’Apollinare. The parish is named in August 1084 and July 1156. The foundation in 1034 is traditional.",
+      "sourceIds": [
+        "cecchetti-1060",
+        "predelli-1060",
+        "mazzoleni-1084",
+        "corner-1088",
+        "archivio-veneto-1156",
+        "berton-aponal",
+        "epfl-1808"
+      ],
+      "locator": {
+        "coordinate": [
+          12.3325969,
+          45.4379776
+        ],
+        "method": "Centre of the parish church on parcel RM (way/15555, register 6bis, p. 178) in the 1808 land register. Continuity of the site since the eleventh century is inferred (C).",
+        "sourceId": "epfl-1808"
       }
     },
     {
@@ -2140,10 +2394,11 @@
     {
       "id": "san-cassiano",
       "name": "San Cassiano",
-      "c1100": "probable",
+      "c1100": "yes",
       "c1120": "yes",
-      "evidence": "Burned 28 January 1106.",
+      "evidence": "February 1070: the patriarch’s grant to Domenico Barucio names its scribe, Domenico Saturnino, as “Ecclesie S. Cassiani Plebanum” (Corner III, pp. 59–60). Burned 28 January 1106 (Annales Venetici breves, p. 70).",
       "sourceIds": [
+        "corner-cassiano-1070",
         "annales-venetici-breves"
       ],
       "locator": {
@@ -2178,11 +2433,12 @@
     {
       "id": "sant-agata-san-boldo",
       "name": "Sant’Agata (San Boldo)",
-      "c1100": "probable",
+      "c1100": "yes-c",
       "c1120": "yes",
-      "evidence": "Burned 28 January 1106.",
+      "evidence": "Corner reports a deed of 1088 concerning salt pans bequeathed by Marcello Ziani, parish priest of Sant’Agata. He identifies it with San Boldo. Burned 28 January 1106.",
       "sourceIds": [
-        "annales-venetici-breves"
+        "annales-venetici-breves",
+        "corner-agata"
       ],
       "locator": {
         "coordinate": [
@@ -2199,7 +2455,7 @@
     {
       "id": "san-nicolo-dei-mendicoli",
       "name": "San Nicolò dei Mendicoli",
-      "c1100": "unknown",
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "“Sancti Nicolay de Dorsoduro”, burned 5 April 1106 (Annales, p. 70). The identification is C: no other San Nicolò stood in Dorsoduro.",
       "sourceIds": [
@@ -2238,10 +2494,13 @@
     {
       "id": "san-salvador",
       "name": "San Salvador",
-      "c1100": "unknown",
+      "c1100": "yes-c",
       "c1120": "yes-c",
-      "evidence": "The 1109 deed locates the land on Murano and names the donor as a judge from San Salvatore. His father’s parish and the Rialto context suggest San Salvador at Rialto (identification C).",
+      "evidence": "The chronicle of San Salvador names Felice Mauro as parish priest in 1078. Its editor reports that the parchment survived in the canons’ archive (1766, pp. VIII, XII). The parchment is not transcribed and Murano had a namesake, so the identification is C. April 1087: Rustico de Recio lives “in confinio S. Salvatoris” (Corner III, p. 62). The 1109 deed locates the land on Murano and names the donor as a judge from San Salvatore. His father’s parish and the Rialto context suggest San Salvador at Rialto (identification C for both records).",
       "sourceIds": [
+        "chronicon-salvatoris-parchments",
+        "chronicon-salvatoris-1078",
+        "corner-silvestro-1087",
         "cipriano-land"
       ],
       "locator": {
@@ -2328,10 +2587,12 @@
     {
       "id": "san-marcuola",
       "name": "San Marcuola (Santi Ermagora e Fortunato)",
-      "c1100": "unknown",
+      "c1100": "yes",
       "c1120": "yes",
-      "evidence": "Sant’Ermagora burned 3 January 1117 with many houses (Annales, p. 71; Dandolo, p. 231). Dandolo calls it newly built under Bishop Vitale Michiel.",
+      "evidence": "A gift of marsh and water names the church “S. Hermacore, & S. Johannis Baptiste de Luprio” (Corner XIV, p. 42). Its printed date, January 1070, indiction III, is inconsistent; the possible years 1065, 1070, 1071 and 1080 all precede 1100. A deed of October 1090 names the “rivo sancti Hermacore” (Besta, p. 184). Dandolo calls the church newly built under Bishop Vitale Michiel. It burned 3 January 1117 with many houses (Annales, p. 71; Dandolo, p. 231).",
       "sourceIds": [
+        "corner-marcuola-1070",
+        "besta-1899",
         "annales-p71",
         "dandolo-pastorello"
       ],
@@ -2358,10 +2619,12 @@
     {
       "id": "san-toma",
       "name": "San Tomà",
-      "c1100": "unknown",
-      "c1120": "probable",
-      "evidence": "Division of March 1121 (CDV 591, Dorigo n. 83).",
+      "c1100": "probable",
+      "c1120": "yes",
+      "evidence": "In 1096 a private house with land, an oven and a well with its well-head stood by San Tommaso (Gelichi, Ferri and Moine, p. 114). The original deed has not been identified, so that date is C. The account of the translation of Saint Stephen, dated 25 May 1110, lists “Phaletrus de confinio S. Thome” among those on the ship (Corner VIII, pp. 107, 110). Land and a house here were divided in March 1121 (CDV 591, Dorigo n. 83).",
       "sourceIds": [
+        "gelichi-ferri-moine-2017",
+        "corner-stephen-1110",
         "dorigo-1995"
       ],
       "locator": {
@@ -2389,28 +2652,49 @@
       "id": "san-giacomo-dall-orio",
       "name": "San Giacomo dall’Orio",
       "c1100": "unknown",
-      "c1120": "unknown",
-      "evidence": "First record 1225.",
+      "c1120": "yes",
+      "evidence": "A receipt drawn up in Constantinople in March 1120, indiction XIII, names Domenico Bilongo of the confinium of San Giacomo de Luprio. A second deed of February 1133 more veneto (1134), indiction XII, confirms the district name. The parish is documented, the form of its church is unknown. The 1110 narrative names its rio. The date 1225 refers to rebuilding.",
       "sourceIds": [
-        "medieval-edges"
-      ]
+        "sayous-luprio",
+        "corner-stephen-1110",
+        "epfl-1808"
+      ],
+      "locator": {
+        "coordinate": [
+          12.3274235,
+          45.4401253
+        ],
+        "method": "On the nave axis of the later church, parcel way/17044 in the 1808 land register. Carrying the site and axis back is an inference (C).",
+        "sourceId": "epfl-1808"
+      }
     },
     {
       "id": "san-simeone-profeta",
       "name": "San Simeone Profeta",
-      "c1100": "unknown",
-      "c1120": "unknown",
-      "evidence": "1222–1230.",
+      "c1100": "probable",
+      "c1120": "yes-c",
+      "evidence": "January 1081: Tribuno Calvo is “Ecclesiæ Sancti Simeonis Plebanum” (Corner III, pp. 309–310). The deed does not say which San Simeone. Corner’s list of priests places him at San Simeone Profeta, with Pietro Regino in 1090 (VI, p. 390); identification C. Not named in the fire notices of 1106 or 1117.",
       "sourceIds": [
+        "corner-simeone-1081",
+        "corner-simeone-series",
         "medieval-edges"
-      ]
+      ],
+      "locator": {
+        "coordinate": [
+          12.32451,
+          45.4407
+        ],
+        "method": "The parish core san-simeone-profeta of medieval-edges.json, from the OpenStreetMap church (ODbL).",
+        "sourceId": "medieval-edges",
+        "parishCoreId": "san-simeone-profeta"
+      }
     },
     {
       "id": "santi-simone-e-giuda",
       "name": "Santi Simone e Giuda",
       "c1100": "unknown",
       "c1120": "unknown",
-      "evidence": "1222–1230.",
+      "evidence": "1222–1230. The “Sancti Simeonis” of January 1081 is read as San Simeone Profeta (C).",
       "sourceIds": [
         "medieval-edges"
       ]
@@ -2418,7 +2702,7 @@
     {
       "id": "angelo-raffaele",
       "name": "Angelo Raffaele",
-      "c1100": "unknown",
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "“Sancti Raphaelis”, Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
@@ -2447,10 +2731,11 @@
     {
       "id": "san-trovaso",
       "name": "San Trovaso (Santi Gervasio e Protasio)",
-      "c1100": "unknown",
+      "c1100": "yes",
       "c1120": "yes",
-      "evidence": "“Sancti Iervasii”, Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "evidence": "June 1041: agreement over the church of Santi Gervasio e Protasio “de rivo mennolario” (Corner V, pp. 240–242). That canal is not located, so the link with the later site is an inference. “Sancti Iervasii”, burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
+        "corner-trovaso-1041",
         "annales-venetici-breves"
       ],
       "locator": {
@@ -2468,7 +2753,7 @@
       "name": "Sant’Eufemia",
       "c1100": "unknown",
       "c1120": "unknown",
-      "evidence": "First record 1236.",
+      "evidence": "Corner (1758, p. 437) reports conflicting traditions for the foundation. None establishes a church by this date.",
       "sourceIds": [
         "medieval-edges"
       ]
@@ -2478,18 +2763,20 @@
       "name": "Santa Maria della Carità",
       "c1100": "no",
       "c1120": "no",
-      "evidence": "Founded c. 1120–1124 by Marco Giuliani (Corner, p. 445). The 1109 of medieval-edges.json is the Cluniac gift of Santa Croce di Luprio.",
+      "evidence": "Planned by Marco Giuliani under Calixtus II, whose letter of 24 July (no year, commonly 1121) sends a stone for a church still to be built. Dandolo’s margin implies 1119. The first clear evidence of a building is a deed of 1142. The 1109 of medieval-edges.json is the Cluniac gift of Santa Croce in Luprio.",
       "sourceIds": [
-        "corner-1758",
-        "dandolo-pastorello"
+        "corner-carita",
+        "jaffe-carita",
+        "dandolo-pastorello",
+        "corner-1758"
       ]
     },
     {
       "id": "santi-biagio-e-cataldo",
       "name": "Santi Biagio e Cataldo",
-      "c1100": "no",
-      "c1120": "no",
-      "evidence": "Consecrated 1188.",
+      "c1100": "unknown",
+      "c1120": "unknown",
+      "evidence": "Corner (1758, pp. 526–527) reports a late tenth-century church of San Biagio and hospice by tradition. The first dated evidence is the consecration in 1188. The nunnery came later.",
       "sourceIds": [
         "medieval-edges"
       ]
@@ -2517,7 +2804,7 @@
     {
       "id": "san-provolo",
       "name": "San Provolo",
-      "c1100": null,
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "“Sancti Proculi”, Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
@@ -2539,7 +2826,7 @@
     {
       "id": "santa-scolastica",
       "name": "Santa Scolastica",
-      "c1100": null,
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Rebuilt, later the sacristy of Santi Filippo e Giacomo (Corner, p. 174).",
       "sourceIds": [
@@ -2552,12 +2839,15 @@
     {
       "id": "san-basso",
       "name": "San Basso",
-      "c1100": null,
+      "c1100": "yes-c",
       "c1120": "yes",
-      "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "evidence": "Giovanni, parish priest of San Basso, signs in January 1093 (1092 Venetian style, indiction I). A vicar of that name serves the palace in 1094. Corner identifies this church by San Marco, though Malamocco had a namesake. Burned 5 April 1106.",
       "sourceIds": [
         "annales-venetici-breves",
-        "epfl-1808"
+        "epfl-1808",
+        "corner-1093-basso",
+        "loreo-1094",
+        "corner-basso"
       ],
       "locator": {
         "coordinate": [
@@ -2574,9 +2864,9 @@
     {
       "id": "san-geminiano",
       "name": "San Geminiano",
-      "c1100": null,
+      "c1100": "probable",
       "c1120": "yes",
-      "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). The church east of the rio Batario, before Ziani’s move of 1172.",
+      "evidence": "The old church beside the rio Batario, before the enlargement of the Piazza. The annals name it among the churches burned with their houses on 5 April 1106. The side of the channel and the exact site are uncertain.",
       "sourceIds": [
         "annales-venetici-breves",
         "early-settlement"
@@ -2593,10 +2883,14 @@
     {
       "id": "sant-angelo",
       "name": "Sant’Angelo",
-      "c1100": null,
+      "c1100": "probable",
       "c1120": "yes",
-      "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "evidence": "Tino, parish priest of San Michele Arcangelo in January 1069 or 1070 (indictions VII and VIII in the same deed). It gives no site. The deed of July 1084 says San Mauro. Corner infers that the names refer to the same church. Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
+        "corner-angelo-1069",
+        "corner-angelo-vii",
+        "corner-mauro-1084",
+        "corner-angelo-titles",
         "annales-venetici-breves",
         "epfl-1808"
       ],
@@ -2615,7 +2909,7 @@
     {
       "id": "san-maurizio",
       "name": "San Maurizio",
-      "c1100": null,
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
@@ -2637,7 +2931,7 @@
     {
       "id": "san-vidal",
       "name": "San Vidal",
-      "c1100": null,
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "“Sancti Vitalis”, Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
@@ -2659,12 +2953,12 @@
     {
       "id": "sant-agnese",
       "name": "Sant’Agnese",
-      "c1100": null,
+      "c1100": "yes-c",
       "c1120": "yes",
-      "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Corner cites a document of 1081 naming its pievano.",
+      "evidence": "In 1081 a parchment named “Petrum Plebanum S. Agnetis”, the parish priest Pietro, as Corner reports it (V, pp. 153, 155). He does not print the deed or say where it was kept, so the status is yes-c. The church burned on 5 April 1106 (Annales Venetici breves, p. 70). The annals add “cum omnibus adiecenciis casis” for all the churches in that fire; the report of 1081 mentions no houses. The site is the church’s 1808 parcel (position C). No foundation date or plan is given.",
       "sourceIds": [
+        "corner-agnese-1081",
         "annales-venetici-breves",
-        "corner-1758",
         "epfl-1808"
       ],
       "locator": {
@@ -2682,7 +2976,7 @@
     {
       "id": "san-barnaba",
       "name": "San Barnaba",
-      "c1100": null,
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
@@ -2704,7 +2998,7 @@
     {
       "id": "san-basilio",
       "name": "San Basilio (San Basegio)",
-      "c1100": null,
+      "c1100": "probable",
       "c1120": "yes",
       "evidence": "Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
       "sourceIds": [
@@ -2726,10 +3020,11 @@
     {
       "id": "san-paternian",
       "name": "San Paternian",
-      "c1100": null,
-      "c1120": "yes-c",
-      "evidence": "Dandolo (p. 225) names it in the April 1106 fire; the annals list 23 names against a count of 24 (Simonsfeld, n. 7).",
+      "c1100": "yes",
+      "c1120": "yes",
+      "evidence": "December 1097: Giovanni Causatorta, notary of the palace, is “plebanum S. Paterniani” (Corner III, p. 64). Dandolo (p. 225) names the church in the April 1106 fire; the annals list 23 names against a count of 24 (Simonsfeld, n. 7).",
       "sourceIds": [
+        "corner-paternian-1097",
         "dandolo-pastorello",
         "annales-venetici-breves",
         "events"
@@ -2932,6 +3227,29 @@
       ],
       "drawn": false,
       "drawnNote": "As San Secondo."
+    },
+    {
+      "id": "san-daniele",
+      "name": "San Daniele",
+      "c1100": "probable",
+      "c1120": "probable",
+      "evidence": "In November 1084, indiction VIII, Marina Bugari gave two salt pans on the “canale de Palestina” (Pellestrina) and reserved a yearly payment of salt from each to the church of San Daniele (Corner IV, pp. 184–185). The deed does not say where the church stood. A quittance of 1119 names “Benedictus Presbyter Plebanus S. Danielis”, as Corner reports it (p. 163); whether he served this church is uncertain. In June 1138 San Daniele is placed “in castello” (CDV nr. 881). Reading the church of 1084 as this one is an inference (C), so the status is probable. No foundation date or plan is given. The grant to the abbot of Fruttuaria is later, in 1138.",
+      "sourceIds": [
+        "corner-daniele-1084",
+        "corner-daniele-1119",
+        "dorigo-1995",
+        "epfl-1808",
+        "ughi-san-daniele",
+        "barbari-san-daniele"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35677,
+          45.43509
+        ],
+        "method": "North-east range of the suppressed monastery, 1808 parcel 8894, relation/59 (reg. 5, p. 37). The register has no separate church outline. Its position west of the Rielo de San Daniel is inferred from Ughi’s plan of c. 1729 and the 1500 view. Continuity with the early site is uncertain (C).",
+        "sourceId": "epfl-1808"
+      }
     }
   ],
   "builtGround": {
@@ -2986,6 +3304,7 @@
             "san-benetto",
             "san-silvestro",
             "sant-agostin",
+            "sant-aponal",
             "santa-maria-formosa",
             "san-giacomo-di-rialto",
             "san-cassiano",
@@ -2995,6 +3314,7 @@
             "san-salvador",
             "san-samuele",
             "san-marcuola",
+            "san-simeone-profeta",
             "san-toma",
             "angelo-raffaele",
             "san-trovaso",
@@ -3012,7 +3332,9 @@
             "santa-croce-di-luprio",
             "san-cipriano-di-murano",
             "san-servolo",
-            "murano-san-salvatore"
+            "murano-san-salvatore",
+            "san-daniele",
+            "san-giacomo-dall-orio"
           ],
           "notSelected": [
             "santa-scolastica",
@@ -3022,8 +3344,8 @@
             "murano-san-martino"
           ],
           "selectNote": {
-            "en": "Of 53 eligible churches, 48 have discs. Santo Stefano and San Martino on Murano have markers only. Three other churches remain unplaced.",
-            "it": "Delle 53 chiese ammissibili, 48 hanno un disco. Santo Stefano e San Martino di Murano hanno solo un indicatore. Altre tre chiese restano senza ubicazione."
+            "en": "Of 57 eligible churches, 52 have discs. Santo Stefano and San Martino on Murano have markers only. Three other churches are not drawn.",
+            "it": "Delle 57 chiese ammissibili, 52 hanno un disco. Santo Stefano e San Martino di Murano hanno solo un indicatore. Altre tre chiese non sono disegnate."
           },
           "radiusM": 80,
           "grades": {
@@ -3031,34 +3353,37 @@
             "footprint": "D"
           },
           "newAtC1120": [
+            "san-lio",
+            "santa-croce-di-luprio",
+            "san-cipriano-di-murano",
+            "san-servolo",
+            "san-giacomo-dall-orio"
+          ],
+          "carriedToC1100": [
+            "murano-san-salvatore",
+            "san-samuele",
+            "san-trovaso",
+            "san-marcuola",
+            "san-simeone-profeta",
+            "san-daniele",
+            "san-toma",
+            "sant-agnese",
+            "san-salvador",
             "san-provolo",
             "san-basso",
             "san-geminiano",
             "sant-angelo",
             "san-maurizio",
             "san-vidal",
-            "sant-agnese",
-            "san-trovaso",
             "san-barnaba",
             "san-basilio",
             "angelo-raffaele",
             "san-nicolo-dei-mendicoli",
-            "san-paternian",
-            "san-marcuola",
-            "san-lio",
-            "san-salvador",
-            "santa-croce-di-luprio",
-            "san-toma",
-            "san-cipriano-di-murano",
-            "san-servolo"
-          ],
-          "carriedToC1100": [
-            "murano-san-salvatore",
-            "san-samuele"
+            "san-paternian"
           ],
           "note": {
-            "en": "20 discs join the 28 of c. 1100, bringing the total to 48. The earlier set includes San Salvatore di Murano and San Samuele at Rialto. San Geminiano and San Servolo were already drawn as churches from c. 1000. The Murano discs of San Cipriano and San Salvatore fill no open water. The Mendicoli, Raffaele and San Basilio discs lie outside the west-Dorsoduro zone without houses (centre 386 m or more from its centre, radius 300 m), and San Tomà’s overlaps only the Frari–San Tomà ponds zone, which holds for c. 1000 only.",
-            "it": "Ai 28 dischi del 1100 circa se ne aggiungono 20, per un totale di 48. Fra i precedenti figurano San Salvatore di Murano e San Samuele a Rialto. San Geminiano e San Servolo erano già disegnate come chiese dal 1000 circa. I dischi di Murano, San Cipriano e San Salvatore, non colmano acque aperte. I dischi dei Mendicoli, del Raffaele e di San Basilio restano fuori dalla zona senza case di Dorsoduro occidentale (centro a 386 m o più dal suo centro, raggio 300 m), e quello di San Tomà tocca solo la zona degli stagni dei Frari e di San Tomà, valida solo per il 1000 circa."
+            "en": "Five discs join the 47 of c. 1100. They mark San Lio, Santa Croce di Luprio, San Cipriano di Murano, San Servolo and San Giacomo dall’Orio. San Servolo already had a church. The discs describe the surrounding ground, not the dates of foundation. On Murano no disc fills open water.",
+            "it": "Ai 47 dischi del 1100 circa se ne aggiungono cinque, a San Lio, Santa Croce di Luprio, San Cipriano di Murano, San Servolo e San Giacomo dall’Orio. San Servolo aveva già una chiesa. I dischi descrivono il terreno circostante e non datano le fondazioni. A Murano nessun disco colma acque aperte."
           }
         },
         {
@@ -3102,8 +3427,8 @@
         {
           "id": "castello-salt-pans-1106",
           "text": {
-            "en": "One salt-pan complex between the rio dell’Arsenal and the rio di Castello, built 1106 (Hocquet). Closed water, outside the San Pietro di Castello disc; size as the atlas’s other complexes (10–15 ha).",
-            "it": "Un complesso di saline tra il rio dell’Arsenal e il rio di Castello, costruito nel 1106 (Hocquet). Acqua chiusa, fuori dal disco di San Pietro di Castello; dimensioni come gli altri complessi dell’atlante (10–15 ha)."
+            "en": "One salt-pan complex between the rio dell’Arsenal and the rio di Castello, built 1106 (Hocquet). Closed water, outside the San Pietro di Castello and San Daniele discs; size as the atlas’s other complexes (10–15 ha).",
+            "it": "Un complesso di saline tra il rio dell’Arsenal e il rio di Castello, costruito nel 1106 (Hocquet). Acqua chiusa, fuori dai dischi di San Pietro di Castello e di San Daniele; dimensioni come gli altri complessi dell’atlante (10–15 ha)."
           },
           "grades": {
             "position": "C",
@@ -3113,8 +3438,8 @@
         }
       ],
       "rest": {
-        "en": "The San Silvestro vineyard stays open. No continuous strip from Rialto to San Marco. The Carità site stays open.",
-        "it": "La vigna di San Silvestro resta aperta. Nessuna fascia continua da Rialto a San Marco. Il sito della Carità resta aperto."
+        "en": "The San Silvestro vineyard, divided into lots by February 1070, stays open: Agazzi reads it as undeveloped in the late 11th century, and no record read shows building there by 1120 (C). No continuous strip from Rialto to San Marco. The Carità site stays open.",
+        "it": "La vigna di San Silvestro, divisa in lotti già nel febbraio 1070, resta aperta: Agazzi la considera non edificata alla fine dell’XI secolo e nessuna fonte letta vi attesta costruzioni entro il 1120 (C). Nessuna fascia continua da Rialto a San Marco. Il sito della Carità resta aperto."
       }
     },
     "absent": {
@@ -3413,8 +3738,8 @@
       {
         "id": "new-discs",
         "text": {
-          "en": "The 20 new discs fill the archipelago’s marsh with made ground at +0.45 m, as at c. 1100, and fill no open water.",
-          "it": "I 20 nuovi dischi colmano le barene dell’arcipelago con terreno di riporto a +0,45 m, come nel 1100, e non colmano acque aperte."
+          "en": "The five new discs fill the archipelago’s marsh and, inside the later town, its tidal flats with made ground at +0.45 m. The same rule fills the flats left at c. 1100 in the twenty discs carried forward. They fill no open water.",
+          "it": "I cinque nuovi dischi colmano le barene dell’arcipelago e, entro la città successiva, le sue velme con terreno di riporto a +0,45 m. La stessa regola colma le velme rimaste nel 1100 circa nei venti dischi già presenti. Non colmano acque aperte."
         },
         "grades": {
           "position": "C",
@@ -3437,8 +3762,8 @@
       "it": "Ogni chiesa nominata nelle notizie del 1106 e del 1117 è una chiesa generica con la data dell’incendio nella sua scheda; il volume indica la presenza della chiesa parrocchiale, non un edificio intatto. Gli incendi compaiono nella nota dell’edizione."
     },
     "doNotShow": {
-      "en": "No burned-area outline, ruin, scorch or rebuilt form: the notices name churches and their neighbourhoods but give no boundary, and no rebuilding date was found except the palace’s use in 1116.",
-      "it": "Nessun perimetro dell’area bruciata, rovina, bruciatura o forma ricostruita: le notizie nominano chiese e vicinati ma non danno confini, e non si è trovata alcuna data di ricostruzione tranne l’uso del palazzo nel 1116."
+      "en": "No burned-area outline, ruin, scorch or rebuilt form: the notices name churches and their neighbourhoods but give no boundary, and no record read dates a rebuilding. The palace was in use in 1116, and Trevisan places completion of San Zaccaria probably in 1116–1124.",
+      "it": "Nessun perimetro dell’area bruciata, rovina, bruciatura o forma ricostruita: le notizie nominano chiese e vicinati ma non danno confini, e nessuna fonte letta data una ricostruzione. Il palazzo era in uso nel 1116 e Trevisan colloca il probabile compimento di San Zaccaria fra il 1116 e il 1124."
     },
     "lists": {
       "1106-01-28": [
@@ -3565,15 +3890,15 @@
     {
       "id": "carita-date",
       "text": {
-        "en": "Santa Maria della Carità: 1109 (Dorigo’s text; medieval-edges.json) against about 1120–1124 (Corner). Dorigo’s n. 4 cites Dandolo IX, XI, 8, whose 1109 entry is the gift of Santa Croce in Luprio to the Cluniac abbot of Santa Maria de Caritate. Default: absent at c. 1120.",
-        "it": "Santa Maria della Carità: 1109 (testo di Dorigo; medieval-edges.json) contro 1120–1124 circa (Corner). La n. 4 di Dorigo cita Dandolo IX, XI, 8, la cui notizia del 1109 è la donazione di Santa Croce in Luprio all’abate cluniacense di Santa Maria de Caritate. Predefinito: assente nel 1120 circa."
+        "en": "Santa Maria della Carità: 1109 (Dorigo’s text; medieval-edges.json), 1119 (Dandolo’s margin, as Corner reads it) or about 1121 (Calixtus II’s letter). The 1109 entry in Dandolo is the gift of Santa Croce in Luprio to the Cluniac abbot of Santa Maria de Caritate. The letter, dated 24 July without a year, sends a stone for a church still to be built. Innocent II later records only the vow. The first clear evidence of a building is a deed of 1142. Default: absent at c. 1120.",
+        "it": "Santa Maria della Carità: 1109 (testo di Dorigo; medieval-edges.json), 1119 (nota a margine di Dandolo, nella lettura di Corner) o 1121 circa (lettera di Callisto II). La notizia del 1109 in Dandolo è la donazione di Santa Croce in Luprio all’abate cluniacense di Santa Maria de Caritate. La lettera, datata 24 luglio senza anno, manda una pietra per una chiesa ancora da costruire. Innocenzo II ricorda poi soltanto il voto. La prima attestazione certa di un edificio è un atto del 1142. Predefinito: assente nel 1120 circa."
       }
     },
     {
       "id": "san-marco-narthex",
       "text": {
-        "en": "Dandolo buries Vitale Michiel “in atrio ducalis capele” in 1102; Lorenzoni thinks the Contarini building probably had its atrium; the Procuratoria keeps façade remains of the 11th or early 12th century. Default: the west narthex of the c. 1200 edition in brick, date C. Alternative, switchable: no narthex, as at c. 1100.",
-        "it": "Dandolo seppellisce Vitale Michiel “in atrio ducalis capele” nel 1102; Lorenzoni ritiene che l’edificio contariniano avesse probabilmente l’atrio; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Predefinito: il nartece occidentale dell’edizione del 1200 in laterizio, data C. Alternativa selezionabile: nessun nartece, come nel 1100."
+        "en": "Dandolo buries Vitale Michiel “in atrio ducalis capele” in 1102; Lorenzoni thinks the Contarini building probably had its atrium; the Procuratoria keeps façade remains of the 11th or early 12th century. Default: the west narthex of the c. 1200 edition in brick, date C. Alternative, switchable: no narthex.",
+        "it": "Dandolo seppellisce Vitale Michiel “in atrio ducalis capele” nel 1102; Lorenzoni ritiene che l’edificio contariniano avesse probabilmente l’atrio; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Predefinito: il nartece occidentale dell’edizione del 1200 in laterizio, data C. Alternativa selezionabile: nessun nartece."
       }
     },
     {
@@ -3609,6 +3934,13 @@
       "text": {
         "en": "“Ecclesie sancti Leonis” in 1109: San Lio (Corner) or Santi Basso e Leone of Metamauco.",
         "it": "“Ecclesie sancti Leonis” nel 1109: San Lio (Corner) o i Santi Basso e Leone di Metamauco."
+      }
+    },
+    {
+      "id": "san-daniele-identification",
+      "text": {
+        "en": "“Sancti Danielis” in November 1084 and 1119: the church placed in Castello in June 1138, or another San Daniele. Neither record gives a place. Default: the church in Castello (C).",
+        "it": "“Sancti Danielis” nel novembre 1084 e nel 1119: la chiesa collocata a Castello nel giugno 1138 o un altro San Daniele. Nessuna delle due fonti indica il luogo. Predefinito: la chiesa di Castello (C)."
       }
     },
     {

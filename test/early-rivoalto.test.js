@@ -71,7 +71,7 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
     assert.match(markup, /70[,.]43 km²/)
     assert.match(markup, /Sanudo.*1514.*25 (March|marzo) 421/)
-    assert.match(markup, /Veneziamuseo.*1152.*Navigaioso/)
+    assert.match(markup, /Agazzi.*1152.*Lanfranchi.*Navigaiosum/)
     for (const witness of ['arca.irht.cnrs.fr/iiif/65926/canvas/canvas-2205634/view',
       'digi.vatlib.it/view/MSS_Vat.lat.5273/0023', 'archive.org/details/idiariidimarinos17sanu/page/n242/mode/1up']) {
       assert.ok(markup.includes(witness), witness)
@@ -243,7 +243,7 @@ const insideRings = ([x, y], rings) => {
   }, false)
   return insideRing(rings[0]) && !rings.slice(1).some(insideRing)
 }
-const covers = (geometry, point) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+const covers = (geometry, point) => geometry.type !== 'Point' && (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
   .some(rings => insideRings(point, rings))
 const centroid = ([ring]) => [0, 1].map(axis =>
   ring.slice(0, -1).reduce((sum, point) => sum + point[axis], 0) / (ring.length - 1))
@@ -467,6 +467,31 @@ test('the c. 840 reader retains eighteen communities with attributed anchors and
         [...notes.matchAll(/<i lang="la">([^<]+)<\/i>/g)].map(match => match[1]),
         pact.places.map(({ latin }) => latin),
       )
+    }
+  }
+})
+
+test('San Matteo di Rialto stays in c. 1200 and c. 1346 on the gift of 1166, with a height scaled from San Nicolò', () => {
+  const id = 'san-matteo-di-rialto-church'
+  for (const era of earlyEditionIds) assert.equal(Boolean(earlySiteRecord(id, era)), ['c1200', 'c1346'].includes(era), era)
+  const { geometry, properties } = rivoalto.features.find(feature => feature.properties.id === id)
+  const [ring] = geometry.coordinates
+  const metres = ([x1, y1], [x2, y2]) =>
+    Math.hypot((x2 - x1) * 111320 * Math.cos(y1 * Math.PI / 180), (y2 - y1) * 111320)
+  const [length, width] = [metres(ring[0], ring[1]), metres(ring[1], ring[2])]
+  assert.ok(metres(centroid(geometry.coordinates), [12.3333385, 45.4387758]) < 0.05)
+  // San Nicolò al Lido: nave beam seats at about 9 m in a basilica of about 23 × 14 m.
+  assert.ok(properties.height >= 9 * length / 23 - 0.05 && properties.height <= 9 * width / 14)
+  assert.deepEqual(properties.grades, {
+    position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'B',
+  })
+  for (const era of ['c1200', 'c1346']) {
+    for (const locale of ['en', 'it']) {
+      const card = earlyFeatureCard(id, era, undefined, locale)
+      assert.match(card, locale === 'en'
+        ? /September 1166.*only promises a church.*1312.*1347.*No medieval plan or height is recorded/
+        : /settembre 1166.*promette soltanto una chiesa.*1312.*1347.*Non è documentata alcuna pianta o altezza medievale/)
+      for (const key of properties.sourceIds) assert.ok(card.includes(rivoalto.sources[key].url), key)
     }
   }
 })

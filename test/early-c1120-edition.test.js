@@ -106,6 +106,72 @@ test('the c. 1120 churches, market, mint and salt pans belong to the Rivoalto ro
   assert.deepEqual(earlyEvidence({ eraId: 'c1120', id: 'medieval-lido-san-nicolo-church' }).areaIds, ['lido-mainland-edge'])
 })
 
+// The date grade of each church that c. 1120 keeps from c. 1100 (research/data/early-c1100-sites.json).
+const recordedChurches = {
+  'san-cassiano-early-church': 'B',
+  'san-trovaso-early-church': 'B',
+  'san-marcuola-early-church': 'B',
+  'sant-agnese-early-church': 'B',
+  'san-simeone-profeta-early-church': 'C',
+  'san-daniele-early-church': 'C',
+  'san-toma-early-church': 'B',
+}
+
+for (const [id, date] of Object.entries(recordedChurches)) {
+  test(`c. 1120 keeps ${id} from c. 1100 once, with its own note and date grade ${date} in both languages`, () => {
+    const inEdition = era => earlySiteFeatures(era).features.filter(({ properties }) => properties.id === id)
+    const [before] = inEdition('c1100')
+    const found = inEdition('c1120')
+    assert.ok(before, 'drawn at c. 1100')
+    assert.equal(found.length, 1)
+    assert.deepEqual(found[0].geometry, before.geometry)
+    const { grades, note } = found[0].properties
+    assert.deepEqual(grades, { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date })
+    assert.match(note.en, new RegExp(`date ${date}\\)`))
+    assert.match(note.it, new RegExp(`data ${date}\\)`))
+    for (const locale of ['en', 'it']) assert.notEqual(note[locale], before.properties.note[locale], locale)
+    // Each church has a record before 1100 that names or implies it, so no note may say that nothing earlier was read.
+    assert.doesNotMatch(note.en, /no earlier record/i)
+    assert.doesNotMatch(note.it, /alcuna (attestazione|fonte) precedente/i)
+    assert.deepEqual(earlyEvidence({ eraId: 'c1120', id }).areaIds, ['rivoalto'])
+  })
+}
+
+test('c. 1120 keeps San Daniele tentative, with no monastery or lake', () => {
+  assert.deepEqual([...sites.keys()].filter(id => /daniele/.test(id)), ['san-daniele-early-church'])
+  assert.ok(!earlyLandscape('c1120').features.some(({ properties }) => /daniele/.test(properties.zone)))
+  const { note, sourceIds } = sites.get('san-daniele-early-church').properties
+  for (const id of ['corner-daniele-1084', 'corner-daniele-1119']) assert.ok(sourceIds.includes(id), id)
+  assert.match(note.en, /1084.*1119.*Neither record says where the church stood.*inference/)
+  assert.match(note.it, /1084.*1119.*Nessuno dei due documenti dice dove sorgesse la chiesa.*inferenza/)
+  assert.doesNotMatch(note.en, /monaster|Cistercian|\blake\b/i)
+  assert.doesNotMatch(note.it, /monaster|cistercens|\blago\b/i)
+})
+
+test('c. 1120 dates San Tomà by the confinio of 1110 (B), and says that no record describes the building', () => {
+  const { note, sourceIds } = sites.get('san-toma-early-church').properties
+  for (const id of ['gelichi-ferri-moine-2017', 'corner-toma-1110', 'corner-toma-1110-date', 'dorigo-1995-buildings']) assert.ok(sourceIds.includes(id), id)
+  assert.match(note.en, /1096.*1110.*confinio S\. Thome.*1121.*date B\).*no record describes the building/)
+  assert.match(note.it, /1096.*1110.*confinio S\. Thome.*1121.*data B\).*nessuna fonte descrive l’edificio/)
+})
+
+test('San Giacomo dall’Orio stands from c. 1120, dated by the confinium in Luprio of March 1120 (B), in unknown materials', () => {
+  const id = 'san-giacomo-dall-orio-early-church'
+  for (const era of ['c1120', 'c1160']) {
+    const found = earlySiteFeatures(era).features.filter(({ properties }) => properties.id === id)
+    assert.equal(found.length, 1, era)
+    const { kind, grades, note } = found[0].properties
+    assert.equal(kind, 'building', era)
+    assert.deepEqual(grades, { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date: 'B' }, era)
+    for (const locale of ['en', 'it']) {
+      assert.match(note[locale], /1120/, `${era} ${locale}`)
+      assert.match(note[locale], /Luprio/, `${era} ${locale}`)
+    }
+    const { wall, roof } = appearanceFor(era, id)
+    assert.deepEqual([wall.value, wall.grade, roof.value, roof.grade], ['unspecified', 'D', 'unspecified', 'D'], era)
+  }
+})
+
 test('the reader and the catalogue open every c. 1120 place, terrain cell and review without throwing', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
@@ -251,7 +317,7 @@ test('what must not appear at c. 1120', () => {
   assert.ok(!terrain.some(({ properties }) => /malamocco|metamauco/.test(properties.zone) && !/inlet/.test(properties.zone)), 'Metamauco terrain')
   assert.ok(!settlement('c1120').features.some(({ properties }) => /malamocco/.test(properties.setting ?? '')))
   // No Arsenale, Rialto bridge, Carità, or the foundations after 1120.
-  for (const pattern of [/arsenale/, /rialto-(boats|timber|bridge)/, /carita/, /donato/, /clemente/, /santo-spirito/, /san-daniele/, /broglio/, /scolastica/, /san-secondo/, /paludo/]) {
+  for (const pattern of [/arsenale/, /rialto-(boats|timber|bridge)/, /carita/, /donato/, /clemente/, /santo-spirito/, /san-daniele-(?!early-church$)/, /broglio/, /scolastica/, /san-secondo/, /paludo/]) {
     assert.ok(!ids.some(id => pattern.test(id)), String(pattern))
   }
   assert.equal(placeForEra('c1120', 'ponte-di-rialto', 'en').type, 'locator')
@@ -329,8 +395,9 @@ test('the two contested c. 1120 readings switch from the reader and restore from
       assert.ok(story(reopen).includes(`value="${value}" selected>`))
       assert.ok(!story(reopen).includes(`data-review-feature="${site}"`))
       assert.equal(alternativeReading('c1120', reopen), site)
-      // The west narthex is specific to c. 1120 and c. 1160. The church date also applies at c. 1100.
-      assert.equal(stateURL({ ...reopen, era: 'c1100' }, url).searchParams.has(key), key === 'fosca')
+      // Both readings also apply at c. 1100, and neither at c. 1050.
+      assert.equal(stateURL({ ...reopen, era: 'c1100' }, url).searchParams.get(key), value)
+      assert.equal(stateURL({ ...reopen, era: 'c1050' }, url).searchParams.has(key), false)
       assert.equal(readState(`?era=c1200&${key}=${value}`, eras, allPlaces)[key], '')
       // Comparing c. 1120 with today keeps it.
       const today = stateURL({ ...reopen, era: 'today', view: 'today', compareFrom: 'c1120', compareView: '3d' }, url)

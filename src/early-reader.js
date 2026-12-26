@@ -9,11 +9,11 @@ import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Ter
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
 import { earlyBlocksFor } from './early-block-groups.js'
 import { absorbedBlock } from './early-block-ids.js'
-import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-sites.js'
+import { earlySiteFeatures, earlySiteRecord, torcelloHouses, torcelloWarehouse } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { alternativeReading, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
+import { alternativeReading, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, churchReadings, harbourReading, harbourReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import north from '../research/data/early-north.json' with { type: 'json' }
 import pact from '../research/data/early-pact.json' with { type: 'json' }
@@ -68,7 +68,7 @@ const earlyPlaceRecords = {
   },
   'early-torcello': {
     '421': 'torcello-late-roman-occupation',
-    c540: 'torcello-port-warehouse',
+    // By default c. 540 draws no site at Torcello. Its reading controls link the records they add.
     c700: torcello.featureId,
     c840: torcello.featureId,
     c1000: torcello.featureId,
@@ -159,26 +159,75 @@ function torcelloHouseControls(state, locale) {
   const it = locale === 'it'
   const housley = north.sources['housley-2004']
   const reading = north.sources['torcello-house-reinterpretation-2014']
-  const area5000 = north.sources['torcello-scavata-area-5000']
+  const wall5119 = north.sources['torcello-warehouse-stripping']
   return `<section class="model-note" aria-labelledby="torcello-houses-heading">
     <h3 id="torcello-houses-heading">${it ? 'Lettura delle fondazioni a nord della basilica' : 'Reading of the footings north of the basilica'}</h3>
     <p>${it
-    ? 'Ammerman e McClennen interpretano i resti a nord della basilica come case lignee del VI secolo su zoccoli di pietra e laterizio. Calaon riconduce invece queste strutture più antiche in laterizi di reimpiego al magazzino portuale, in attesa di scavi più estesi. Il magazzino è attestato dal proprio scavo del 2012–2013 nell’Area 5000 e compare quindi in entrambe le letture. La sua pianta ipotetica di 25 × 11 m potrebbe sovrapporsi alle fondazioni delle case. Per impostazione la scena segue la lettura più recente di Calaon.'
-    : 'Ammerman and McClennen read the remains north of the basilica as sixth-century timber houses on stone and tile footings. Calaon identifies these earlier reused-brick structures with the port warehouse instead, pending wider excavation. The warehouse rests on its own 2012–2013 excavation in Area 5000, so it appears in both readings. Its inferred 25 × 11 m plan may overlap the house footings. By default the scene follows Calaon’s later reading.'}</p>
+    ? 'Ammerman e McClennen interpretano i resti a nord della basilica come case lignee del VI secolo su zoccoli di pietra e laterizio. Calaon riconduce invece queste strutture più antiche in laterizi di reimpiego al magazzino portuale, in attesa di scavi più estesi. Lo studio del muro 5119 colloca la costruzione del magazzino tra la fine del VI e l’inizio del VII secolo, perciò entrambe le letture del 540 circa lo omettono. Per impostazione la scena segue la lettura più recente di Calaon.'
+    : 'Ammerman and McClennen read the remains north of the basilica as sixth-century timber houses on stone and tile footings. Calaon identifies these earlier reused-brick structures with the port warehouse instead, pending wider excavation. The study of wall 5119 places the warehouse’s construction in the late sixth or early seventh century, so both readings of c. 540 leave it out. By default the scene follows Calaon’s later reading.'}</p>
     <div class="early-controls">
       <label>${it ? 'Lettura del 540 circa' : 'c. 540 reading'}
         <select id="torcello-houses" data-torcello-houses>
-          ${option('', it ? 'Magazzino (Calaon 2014)' : 'Warehouse (Calaon 2014)', state.houses)}
+          ${option('', it ? 'Nessuna casa (Calaon 2014)' : 'No houses (Calaon 2014)', state.houses)}
           ${option(torcelloHouseReading, it ? 'Aggiungi le case lignee (Ammerman e McClennen 2001)' : 'Add the timber houses (Ammerman and McClennen 2001)', state.houses)}
         </select>
       </label>
     </div>
-    ${storyCitation(housley.url, housley.title)}${storyCitation(reading.url, reading.title)}${storyCitation(area5000.url, area5000.title)}
+    ${storyCitation(housley.url, housley.title)}${storyCitation(reading.url, reading.title)}${storyCitation(wall5119.url, wall5119.title)}
     ${state.houses === torcelloHouseReading ? `<div class="model-actions"><button class="notes" data-review-feature="${torcelloHouses}">${it ? 'Case lignee' : 'Timber houses'}</button></div>` : ''}
   </section>`
 }
 
 function arcadeControls(state, locale) {
+// The disputed dates of the Area 5000 harbour remains, with the record each reading draws, if any.
+const harbourText = {
+  c540: {
+    heading: { en: 'The stone quay at Torcello', it: 'La banchina in pietra di Torcello' },
+    note: {
+      en: 'The 2014 excavation matrix places the stone quay of Area 5000 in the first half of the sixth century. Forti’s revised sequence dates it to the late sixth or early seventh century, with the warehouse. By default the scene follows the later dating and leaves the quay out. The other reading marks its approximate line.',
+      it: 'La matrice di scavo del 2014 colloca la banchina in pietra dell’Area 5000 nella prima metà del VI secolo. La sequenza riveduta riportata da Forti la data tra la fine del VI e l’inizio del VII secolo, insieme al magazzino. Per impostazione la scena segue la datazione più tarda e omette la banchina. L’altra lettura ne segna il tracciato approssimativo.',
+    },
+    shown: { en: 'No quay yet (Forti)', it: 'Ancora nessuna banchina (Forti)' },
+    other: { en: 'Early quay (2014 excavation matrix)', it: 'Banchina più antica (matrice di scavo del 2014)' },
+    records: { shown: '', other: 'torcello-port-bank' },
+    sources: ['torcello-scavata-matrix', 'torcello-forti-sequence', 'torcello-scavata-area-5000'],
+  },
+  c700: {
+    heading: { en: 'Warehouse or timber house at Torcello', it: 'Magazzino o casa lignea a Torcello' },
+    note: {
+      en: 'Pottery attests the use of the Area 5000 warehouse in the second half of the seventh century, and Forti’s revised sequence keeps the port structures in use at least to the mid-eighth. The 2014 excavation matrix dates the first timber house on the same spot to the beginning of the eighth century. By default the scene draws the warehouse. The other reading replaces it with the approximate area of the house, without walls or a roof.',
+      it: 'Le ceramiche attestano l’uso del magazzino dell’Area 5000 nella seconda metà del VII secolo, e la sequenza riveduta riportata da Forti mantiene in uso le strutture portuali almeno fino alla metà dell’VIII. La matrice di scavo del 2014 data la prima casa lignea nello stesso punto all’inizio dell’VIII secolo. Per impostazione la scena disegna il magazzino. L’altra lettura lo sostituisce con l’area approssimativa della casa, senza pareti né tetto.',
+    },
+    shown: { en: 'Port warehouse (Forti)', it: 'Magazzino portuale (Forti)' },
+    other: { en: 'Early timber house (2014 excavation matrix)', it: 'Casa lignea più antica (matrice di scavo del 2014)' },
+    records: { shown: torcelloWarehouse, other: 'torcello-canal-housing-evidence' },
+    sources: ['torcello-scavata-matrix', 'torcello-forti-sequence', 'torcello-warehouse-use-deposit'],
+  },
+}
+
+function harbourControls(era, state, locale) {
+  const text = harbourText[era.id]
+  const chosen = harbourReading(era.id, state.harbour)
+  const shown = chosen ? 'other' : 'shown'
+  const id = text.records[shown]
+  const record = id && earlySiteRecord(id, era.id, state.reading, chosen)
+  return `<section class="model-note" aria-labelledby="torcello-harbour-heading">
+    <h3 id="torcello-harbour-heading">${h(text.heading[locale])}</h3>
+    <p>${h(text.note[locale])}</p>
+    <p class="reading-shown">${locale === 'it' ? 'La scena mostra: ' : 'The scene shows: '}${h(text[shown][locale])}.</p>
+    <div class="early-controls">
+      <label>${locale === 'it' ? 'Lettura del ' + h(era.label) : h(era.label) + ' reading'}
+        <select id="torcello-harbour" data-torcello-harbour>
+          ${option('', text.shown[locale], chosen)}
+          ${option(harbourReadings[era.id], text.other[locale], chosen)}
+        </select>
+      </label>
+    </div>
+    ${text.sources.map(key => storyCitation(north.sources[key].url, localized(north.sources[key].title, locale))).join('')}
+    ${record ? `<div class="model-actions"><button class="notes" data-review-feature="${h(id)}">${h(record.properties.label[locale])}</button></div>` : ''}
+  </section>`
+}
+
   const it = locale === 'it'
   return `<section class="model-note" aria-labelledby="arcade-heading">
     <h3 id="arcade-heading">${h(arcadeView.label[locale])}</h3>
@@ -250,19 +299,22 @@ function crossingControls(state, locale) {
   </section>`
 }
 
-// Santa Fosca’s date also applies at c. 1100 and c. 1160. The west narthex has a separate reading.
+// The readings c. 1100 and c. 1120 share: the west narthex and Santa Fosca’s date. c. 1160 has its own text below.
 const c1120ReadingText = {
   narthex: {
     heading: { en: 'The west narthex of San Marco', it: 'Il nartece occidentale di San Marco' },
     note: {
-      en: 'Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading leaves it out, as at c. 1100: no record before 1102 names the atrium, and Dandolo’s chronicle is later.',
-      it: 'Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura lo omette, come nel 1100 circa: nessuna fonte anteriore al 1102 nomina l’atrio, e la cronaca di Dandolo è più tarda.',
+      en: 'Cantone reports two datings. Zuliani puts the atrium in Doge Domenico Contarini’s programme, at the end of the 11th century. Polacco favours an addition in the early 12th century, without a closer date. Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading follows Polacco and leaves it out. No record before 1102 names the atrium, and Dandolo’s chronicle is later.',
+      it: 'Cantone riporta due datazioni. Zuliani colloca l’atrio nel programma del doge Domenico Contarini, alla fine dell’XI secolo. Polacco propende per un’aggiunta all’inizio del XII secolo, senza una data più precisa. Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura segue Polacco e lo omette. Nessuna fonte anteriore al 1102 nomina l’atrio, e la cronaca di Dandolo è più tarda.',
     },
-    shown: { en: 'West narthex (Dandolo, Lorenzoni)', it: 'Nartece occidentale (Dandolo, Lorenzoni)' },
-    other: { en: 'Without the narthex, as at c. 1100', it: 'Senza nartece, come nel 1100 circa' },
+    shown: { en: 'West narthex (Zuliani, Dandolo, Lorenzoni)', it: 'Nartece occidentale (Zuliani, Dandolo, Lorenzoni)' },
+    other: { en: 'Without the narthex (Polacco)', it: 'Senza nartece (Polacco)' },
     record: { en: 'West narthex', it: 'Nartece occidentale' },
     sources: ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'],
   },
+    // Cantone’s survey, which reports Zuliani and Polacco.
+    survey: { title: { en: 'Cantone (2016), pp. 143–145, on Zuliani and Polacco', it: 'Cantone (2016), pp. 143–145, su Zuliani e Polacco' },
+      url: 'https://publ.actual-art.org/aptha/en/article/view/10529' },
   fosca: {
     heading: { en: 'The date of Santa Fosca at Torcello', it: 'La datazione di Santa Fosca a Torcello' },
     note: {
@@ -295,6 +347,7 @@ function earlyReadingControls(era, key, state, locale) {
     </div>
     ${text.sources.map(id => storyCitation(sources[id].url, localized(sources[id].title, locale))).join('')}
     ${state[key] ? '' : `<div class="model-actions"><button class="notes" data-review-feature="${site}">${h(text.record[locale])}</button></div>`}
+    ${'survey' in text ? storyCitation(text.survey.url, text.survey.title[locale]) : ''}
   </section>`
 }
 
@@ -304,11 +357,11 @@ const c1160ReadingText = {
   narthex: {
     heading: { en: 'The west narthex of San Marco', it: 'Il nartece occidentale di San Marco' },
     note: {
-      en: 'Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading leaves it out, as at c. 1100.',
-      it: 'Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura lo omette, come nel 1100 circa.',
+      en: 'Dandolo, writing in the 14th century, has Doge Vitale Michiel buried “in atrio ducalis capele” in 1102, and Lorenzoni thinks the Contarini church probably had its atrium on the façade side; the Procuratoria keeps façade remains of the 11th or early 12th century. By default the scene draws the west narthex of c. 1200 in bare brick (date C). The other reading leaves it out.',
+      it: 'Dandolo, che scrive nel XIV secolo, fa seppellire il doge Vitale Michiel “in atrio ducalis capele” nel 1102, e Lorenzoni ritiene che la chiesa contariniana avesse probabilmente l’atrio sul lato della facciata; la Procuratoria conserva resti della facciata dell’XI o del primo XII secolo. Per impostazione la scena disegna il nartece occidentale del 1200 circa in laterizio a vista (data C). L’altra lettura lo omette.',
     },
     shown: { en: 'West narthex (Dandolo, Lorenzoni)', it: 'Nartece occidentale (Dandolo, Lorenzoni)' },
-    other: { en: 'Without the narthex, as at c. 1100', it: 'Senza nartece, come nel 1100 circa' },
+    other: { en: 'Without the narthex', it: 'Senza nartece' },
     record: 'ducal-basilica-west', sources: ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'],
   },
   batario: {
@@ -580,8 +633,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${readings(earlyControls(era, state, locale), locale)}`
   const rt = reviewWords(locale)
   const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? crossingControls(state, locale) + arcadeControls(state, locale)
-    : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale)
-      : era.id === 'c1120' && place?.id === 'basilica-di-san-marco' ? earlyReadingControls(era, 'narthex', state, locale)
+    : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale) + harbourControls(era, state, locale)
+      : era.id === 'c700' && place?.id === 'early-torcello' ? harbourControls(era, state, locale)
+      : (era.id === 'c1100' || era.id === 'c1120') && place?.id === 'basilica-di-san-marco' ? earlyReadingControls(era, 'narthex', state, locale)
         : (era.id === 'c1100' || era.id === 'c1120') && place?.id === 'early-torcello' ? earlyReadingControls(era, 'fosca', state, locale)
           : era.id === 'c1160' && place?.id === 'basilica-di-san-marco' ? c1160ReadingControls('narthex', state, locale) + c1160ReadingControls('batario', state, locale)
             : era.id === 'c1160' && place?.id === 'early-torcello' ? c1160ReadingControls('torcello', state, locale)
@@ -719,8 +773,8 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '', inscr
     if (['wall', 'colour', 'foundation', 'foundationColour', 'floor', 'upperWall'].includes(field)) return true
     // Recorded roof fields also describe placeholder caps and representative samples.
     if (field === 'roof') return true
-    if (field === 'trim') return donato1200 || donatoBlocks1200 ||
-      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble' || id === palmieriHouse || id === donatoId))
+    if (field === 'trim') return (id === donatoId && donatoEras.includes(eraId)) || donatoBlocks1200 ||
+      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble' || id === palmieriHouse))
     if (field === 'facade') return donatoBlocks1200
     return false
   })

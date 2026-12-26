@@ -2,10 +2,96 @@
   "area": "burano-torcello",
   "checked": "2026-12-11",
   "note": {
-    "en": "Dated events for Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto and the small islands around them, from c. 1200 to Today. earliest and latest bound the event (ISO dates or years; null when not established). primary is the source that best supports it, and every source listed was read. grade is the grade of the event's date under the accuracy standard. placement is standing when location is a building that stands today, and label-only when it is an approximate or modern locator: place no geometry there before a historical fit. editions gives, for each edition, the sources for built extent and the best grade of each attribute. Nothing here is read from the restricted Austrian sheets. Locations of standing buildings come from OpenStreetMap: this file is under ODbL 1.0, © OpenStreetMap contributors. Register: research/notes/registers/islands-burano-torcello.md.",
-    "it": "Eventi datati per Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto e le isolette vicine, dal 1200 circa a Today. earliest e latest delimitano l'evento (date ISO o anni; null se non accertato). primary è la fonte che meglio lo sostiene, e ogni fonte elencata è stata letta. grade è il grado della data dell'evento secondo lo standard di accuratezza. placement vale standing quando location è un edificio oggi esistente, e label-only quando è un riferimento approssimato o moderno: non va posta alcuna geometria prima di un adattamento storico. editions indica, per ogni edizione, le fonti dell'estensione edificata e il grado migliore di ogni attributo. Nulla qui è letto dai fogli austriaci riservati. Le posizioni degli edifici superstiti vengono da OpenStreetMap: questo file è sotto ODbL 1.0, © OpenStreetMap contributors. Registro: research/notes/registers/islands-burano-torcello.md."
+    "en": "Dated events for Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto and the small islands around them, from c. 1200 to Today. earliest and latest bound the event (ISO dates or years; null when not established). primary is the source that best supports it, and every source listed was read. grade is the grade of the event's date under the accuracy standard. placement is standing when location is a building that stands today, and label-only when it is an approximate or modern locator: place no geometry there before a historical fit. It is unlocated, with a null location, when the record gives no position. editions gives, for each edition, the sources for built extent and the best grade of each attribute. Nothing here is read from the restricted Austrian sheets. Locations of standing buildings come from OpenStreetMap: this file is under ODbL 1.0, © OpenStreetMap contributors. Register: research/notes/registers/islands-burano-torcello.md.",
+    "it": "Eventi datati per Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto e le isolette vicine, dal 1200 circa a Today. earliest e latest delimitano l'evento (date ISO o anni; null se non accertato). primary è la fonte che meglio lo sostiene, e ogni fonte elencata è stata letta. grade è il grado della data dell'evento secondo lo standard di accuratezza. placement vale standing quando location è un edificio oggi esistente, e label-only quando è un riferimento approssimato o moderno: non va posta alcuna geometria prima di un adattamento storico. Vale unlocated, con location nulla, quando il documento non dà una posizione. editions indica, per ogni edizione, le fonti dell'estensione edificata e il grado migliore di ogni attributo. Nulla qui è letto dai fogli austriaci riservati. Le posizioni degli edifici superstiti vengono da OpenStreetMap: questo file è sotto ODbL 1.0, © OpenStreetMap contributors. Registro: research/notes/registers/islands-burano-torcello.md."
   },
   "events": [
+    {
+      "id": "bt-burano-san-mauro-grant-1214",
+      "label": {
+        "en": "San Mauro, Burano, granted for religious life",
+        "it": "San Mauro di Burano, concessione per la vita religiosa"
+      },
+      "kind": "attestation",
+      "earliest": "1214-05",
+      "latest": "1214-05",
+      "location": null,
+      "placement": "unlocated",
+      "primary": "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kRHHrQ2VF/full/1600,/0/default.jpg",
+      "sources": [
+        "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kRHHrQ2VF/full/1600,/0/default.jpg",
+        "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kRHQPvrdX/full/1600,/0/default.jpg"
+      ],
+      "grade": "A",
+      "note": {
+        "en": "In May 1214, indiction II, Bono, bishop of Torcello, granted Calandrina and Maria, of the confinio of Santa Margherita, “Ecclesiam nostram Sancti Mauri de Buriano” (Corner II, pp. 14–15, printing the charter). They were to observe “bonam religionem” there and could receive “fratres, & sorores”. The bishop kept 15 denari a year, small dues and obedience. The church already existed; the charter gives no building date, form or position, and does not call it a monastery. The papal privilege of 1064 counts two pievi at Burano without naming them: this grant does not show that San Mauro was one of them.",
+        "it": "Nel maggio 1214, indizione II, Bono, vescovo di Torcello, concesse a Calandrina e Maria, del confinio di Santa Margherita, «Ecclesiam nostram Sancti Mauri de Buriano» (Corner II, pp. 14–15, che stampa la carta). Vi dovevano osservare «bonam religionem» e potevano accogliervi «fratres, & sorores». Il vescovo si riservò 15 denari l'anno, piccoli tributi e l'obbedienza. La chiesa esisteva già; la carta non dà data di costruzione, forma o posizione, e non la chiama monastero. Il privilegio papale del 1064 conta due pievi a Burano senza nominarle: questa concessione non dimostra che San Mauro fosse una di esse."
+      }
+    },
+    {
+      "id": "bt-burano-santi-cornelio-cipriano-1235",
+      "label": {
+        "en": "Prior of Santi Cornelio e Cipriano, Burano",
+        "it": "Priore dei Santi Cornelio e Cipriano, Burano"
+      },
+      "kind": "attestation",
+      "earliest": "1235-07",
+      "latest": "1235-07",
+      "location": null,
+      "placement": "unlocated",
+      "primary": "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kQnyPygg1/full/1600,/0/default.jpg",
+      "sources": [
+        "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kQnyPygg1/full/1600,/0/default.jpg"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "The will of Pietro Albizo of Rialto, July 1235, indiction VIII, names “Joannes Prior Monasterii Sanctorum Cornelii, & Cypriani de Burano de Mare”; judges published it in 1261 (Corner II, p. 9). Corner reports the will without printing it in full. It attests the priory and its prior. The foundation date, buildings and position are not given, and nothing here links the priory to either unnamed pieve of 1064.",
+        "it": "Il testamento di Pietro Albizo di Rialto, luglio 1235, indizione VIII, nomina «Joannes Prior Monasterii Sanctorum Cornelii, & Cypriani de Burano de Mare»; i giudici lo pubblicarono nel 1261 (Corner II, p. 9). Corner ne riferisce senza stamparlo per intero. Attesta il priorato e il suo priore. Data di fondazione, edifici e posizione non sono indicati, e nulla qui collega il priorato all'una o all'altra delle pievi anonime del 1064."
+      }
+    },
+    {
+      "id": "bt-burano-san-martino-fishing-1289",
+      "label": {
+        "en": "San Martino, Burano, claims a fishing water",
+        "it": "San Martino di Burano rivendica un’acqua da pesca"
+      },
+      "kind": "attestation",
+      "earliest": "1289",
+      "latest": "1289",
+      "location": null,
+      "placement": "unlocated",
+      "primary": "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kQndmPCFB/full/1600,/0/default.jpg",
+      "sources": [
+        "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kQndmPCFB/full/1600,/0/default.jpg",
+        "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kQnkJv2PT/full/1600,/0/default.jpg"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "The chapter of Torcello and the “Plebanus Ecclesiae S. Martini de Buriano” petitioned Doge Pietro Gradenigo over a water called “scanellum”, left by Marino Aurio to Santa Maria of Torcello and San Martino (Corner II, pp. 6–7, printing the petition under the year 1289). They say they had held and leased it “per nonaginta tres annos vel circa”; the podestà of Torcello now barred their tenant from fishing. The 93 years or so are the petitioners' own claim. Counted back from 1289 they reach about 1196, which is neither a recorded date for the bequest nor a foundation date for the church. The outcome is not given. The petition attests a pievano of San Martino in 1289; it does not show that San Martino was one of the two unnamed pievi of 1064. The positions of the church and the water are not given.",
+        "it": "Il capitolo di Torcello e il «Plebanus Ecclesiae S. Martini de Buriano» supplicarono il doge Pietro Gradenigo per un'acqua detta «scanellum», lasciata da Marino Aurio a Santa Maria di Torcello e a San Martino (Corner II, pp. 6–7, che stampa la supplica sotto l'anno 1289). Dicono di averla tenuta e affittata «per nonaginta tres annos vel circa»; il podestà di Torcello impediva ora al loro affittuario di pescarvi. I 93 anni circa sono un'affermazione dei supplicanti. Contati a ritroso dal 1289 portano al 1196 circa, che non è una data documentata del lascito né la fondazione della chiesa. L'esito non è indicato. La supplica attesta un pievano di San Martino nel 1289; non dimostra che San Martino fosse una delle due pievi anonime del 1064. Le posizioni della chiesa e dell'acqua non sono indicate."
+      }
+    },
+    {
+      "id": "bt-burano-san-mauro-monastery-1317",
+      "label": {
+        "en": "Monastery of San Mauro, Burano, named by a witness",
+        "it": "Monastero di San Mauro, Burano, nominato da un testimone"
+      },
+      "kind": "attestation",
+      "earliest": "1317-08-22",
+      "latest": "1317-08-22",
+      "location": null,
+      "placement": "unlocated",
+      "primary": "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kRHWwTgmo/full/1600,/0/default.jpg",
+      "sources": [
+        "https://api.onb.ac.at/iiif/image/v3/108F0EB8/uk4nGb4kRHWwTgmo/full/1600,/0/default.jpg"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "On 22 August 1317 Andrea Mudaccio, pievano of San Nicolò dei Mendicoli, testified that Jacobina Scorpioni, founder of Santa Marta in Venice, had once been a professed conversa “Monasterii S. Mauri de Burano de Mari” (Corner II, p. 16, reporting papers of Santa Marta). The date is that of the testimony; when she lived at San Mauro is not given. It names San Mauro as a monastery by 1317, without dating the change from the church granted in 1214 or describing its buildings or position.",
+        "it": "Il 22 agosto 1317 Andrea Mudaccio, pievano di San Nicolò dei Mendicoli, testimoniò che Jacobina Scorpioni, fondatrice di Santa Marta a Venezia, era stata un tempo conversa professa «Monasterii S. Mauri de Burano de Mari» (Corner II, p. 16, che riferisce carte di Santa Marta). La data è quella della testimonianza; non è detto quando ella visse a San Mauro. Il documento nomina San Mauro come monastero entro il 1317, senza datare il passaggio dalla chiesa concessa nel 1214 né descriverne edifici o posizione."
+      }
+    },
     {
       "id": "bt-burano-campanile-1500",
       "label": {

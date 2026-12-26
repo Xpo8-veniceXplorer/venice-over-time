@@ -1,21 +1,26 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { Box3, Raycaster, Vector3 } from 'three'
 import appearance from '../research/data/period-appearance.json' with { type: 'json' }
 import { outputPath } from '../scripts/early-settlement.mjs'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { earlyEvidence } from '../scripts/early-coverage.mjs'
 import { editionIds } from '../scripts/research-directory.mjs'
 import { rows as rightsRows, rowsFor } from '../scripts/rights-check.mjs'
-import { allPlaces, editions, nearestObservation, placesForEra } from '../src/catalog.js'
+import { allPlaces, editions, nearestObservation, placeForEra, placesForEra } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
+import { earlySceneLandmarks } from '../src/early-reconstruction.js'
+import { terraces } from '../src/early-relief.js'
 import { earlyEditionNotes, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
-import { earlySiteFeatures } from '../src/early-sites.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyStyle } from '../src/early-style.js'
 import { landmarkMaterialId } from '../src/engraving.js'
 import { escape as h } from '../src/markup.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
-import { hiddenSettlement, lidoMainlandAreaEditions, readState, settlementEditions, stateURL } from '../src/state.js'
+import { alternativeReading, hiddenSettlement, lidoMainlandAreaEditions, readState, settlementEditions, stateURL } from '../src/state.js'
 import { timelinePositions } from '../src/timeline.js'
 
 const packet = JSON.parse(readFileSync(new URL('../research/data/early-1000-1100.json', import.meta.url), 'utf8'))
@@ -86,6 +91,64 @@ test('the c. 1100 made ground, market and churches belong to the Rivoalto row, M
   assert.deepEqual(earlyEvidence({ eraId: 'c1100', id: 'c1100-san-nicolo-shore-1' }).areaIds, ['lido-mainland-edge'])
 })
 
+// The date grade of each church that a record before 1100 names or implies (research/data/early-c1100-sites.json).
+const recordedChurches = {
+  'san-cassiano-early-church': 'B',
+  'san-trovaso-early-church': 'B',
+  'san-marcuola-early-church': 'B',
+  'sant-agnese-early-church': 'C',
+  'san-simeone-profeta-early-church': 'C',
+  'san-salvador-early-church': 'C',
+  'san-daniele-early-church': 'C',
+  'san-toma-early-church': 'C',
+}
+
+for (const [id, date] of Object.entries(recordedChurches)) {
+  test(`c. 1100 draws ${id} once, with its own note and date grade ${date} in both languages`, () => {
+    const found = earlySiteFeatures('c1100').features.filter(({ properties }) => properties.id === id)
+    assert.equal(found.length, 1)
+    const { grades, note, sourceIds } = found[0].properties
+    assert.deepEqual(grades, { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date })
+    assert.match(note.en, new RegExp(`date ${date}\\)`))
+    assert.match(note.it, new RegExp(`data ${date}\\)`))
+    // San Trovaso and San Marcuola are stored with c. 1120, whose notes tell of the fires and of a church not known to be rebuilt.
+    assert.doesNotMatch(note.en, /1117|not an intact building|no earlier record/i)
+    assert.doesNotMatch(note.it, /1117|non un edificio intatto|alcuna (attestazione|fonte) precedente/i)
+    // Corner prints a record of each church or its district.
+    assert.ok(sourceIds.some(source => source.startsWith('corner-')), sourceIds.join())
+    assert.deepEqual(earlyEvidence({ eraId: 'c1100', id }).areaIds, ['rivoalto'])
+  })
+  test(`the c. 1100 materials of ${id} stay unknown, as its note says`, () => {
+    const { wall, roof } = appearanceFor('c1100', id)
+    assert.deepEqual([wall.value, wall.grade, roof.value, roof.grade], ['unspecified', 'D', 'unspecified', 'D'])
+  })
+}
+
+test('c. 1100 draws no San Giacomo dall’Orio, first named in March 1120, and gives it no appearance', () => {
+  const id = 'san-giacomo-dall-orio-early-church'
+  assert.ok(!earlySiteFeatures('c1100').features.some(({ properties }) => properties.id === id))
+  assert.ok(!appearance.overrides[id].some(({ eraIds }) => eraIds.includes('c1100')))
+})
+
+test('c. 1100 infers San Daniele from the salt due of 1084, with no monastery or lake', () => {
+  const { features } = earlySiteFeatures('c1100')
+  assert.deepEqual(features.map(({ properties }) => properties.id).filter(id => /daniele/.test(id)), ['san-daniele-early-church'])
+  assert.ok(!earlyLandscape('c1100').features.some(({ properties }) => /daniele/.test(properties.zone)))
+  const { note, sourceIds } = features.find(({ properties }) => properties.id === 'san-daniele-early-church').properties
+  assert.ok(sourceIds.includes('corner-daniele-1084'))
+  assert.match(note.en, /1084.*does not say where the church stood.*inference/)
+  assert.match(note.it, /1084.*non dice dove sorgesse la chiesa.*inferenza/)
+  assert.doesNotMatch(note.en, /monaster|Cistercian|\blake\b/i)
+  assert.doesNotMatch(note.it, /monaster|cistercens|\blago\b/i)
+})
+
+test('c. 1100 infers San Tomà from the report of 1096, which names the place and not the building', () => {
+  const { note, sourceIds } = earlySiteFeatures('c1100').features.find(({ properties }) => properties.id === 'san-toma-early-church').properties
+  assert.ok(sourceIds.includes('gelichi-ferri-moine-2017'))
+  assert.match(note.en, /1096.*names the place, not the building.*inference/)
+  assert.match(note.it, /1096.*nomina il luogo, non l’edificio.*inferenza/)
+})
+
 test('the reader and the catalogue open every c. 1100 place, terrain cell and review without throwing', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
@@ -132,6 +195,77 @@ test('the c. 1100 landmarks: the campanile shaft without a bell chamber, no Rial
   assert.equal(row('ponte-di-rialto').state, 'absent')
   assert.equal(row('arsenale').state, 'absent')
   assert.match(row('arsenale').note.en, /1104/)
+})
+
+test('the 1094 dedication dates the church independently of the west porch', () => {
+  const { properties } = /** @type {any} */ (earlySiteRecord('ducal-basilica', 'c1100'))
+  assert.equal(properties.grades.date, 'B')
+  assert.ok(properties.sourceIds.includes('annales-venetici-breves'))
+  assert.match(properties.note.en, /8 October 1094/)
+  assert.match(properties.note.it, /8 ottobre 1094/)
+})
+
+const narthexId = 'ducal-basilica-west'
+
+test('the c. 1100 west narthex is a grade C hypothesis whose absence switches from the reader and restores from a link', () => {
+  const { properties, sources } = /** @type {any} */ (earlySiteRecord(narthexId, 'c1100'))
+  assert.deepEqual(properties.grades, { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' })
+  for (const [locale, path] of [['en', '/'], ['it', '/it/']]) {
+    const eras = editions(locale)
+    const era = eras.find(({ id }) => id === 'c1100')
+    const place = placeForEra(era, 'basilica-di-san-marco', locale)
+    const story = state => earlyStory(era, place, nearestObservation(place, era.year), state, locale, path)
+    const start = readState('?era=c1100&place=basilica-di-san-marco&view=3d&narthex=invalid', eras, allPlaces)
+    assert.equal(start.narthex, '')
+    assert.equal(alternativeReading('c1100', start), '')
+    const shown = story(start)
+    assert.ok(shown.includes('<select id="c1100-narthex" data-c1100-narthex>'))
+    assert.ok(shown.includes('value="" selected>'))
+    assert.ok(shown.includes(`data-review-feature="${narthexId}"`))
+    for (const id of ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade']) assert.ok(shown.includes(`href="${h(sources[id].url)}"`), id)
+
+    const url = stateURL({ ...start, narthex: 'absent' }, 'https://example.org' + path)
+    const today = stateURL({ ...start, narthex: 'absent', era: 'today', view: 'today', compareFrom: 'c1100', compareView: '3d' }, url)
+    for (const link of [url, today]) {
+      assert.equal(link.searchParams.get('narthex'), 'absent')
+      assert.equal(readState(link.search, eras, allPlaces).narthex, 'absent')
+    }
+    const reopen = readState(url.search, eras, allPlaces)
+    assert.equal(alternativeReading('c1100', reopen), narthexId)
+    assert.ok(story(reopen).includes('value="absent" selected>'))
+    assert.ok(!story(reopen).includes(`data-review-feature="${narthexId}"`))
+    // The reading is independent of Santa Fosca's date, and c. 1050 has no narthex to leave out.
+    assert.deepEqual(alternativeReading('c1100', { ...reopen, fosca: 'later' }).split(',').sort(), [narthexId, 'torcello-santa-fosca'])
+    assert.ok(!stateURL({ ...reopen, era: 'c1050' }, url).searchParams.has('narthex'))
+  }
+})
+
+test('c. 1100 shows the four-door narthex by default, and without it one nave door and no floating façade', () => {
+  const footprints = arcades => terraces('c1100', 'working', { reading: 'dorigo', arcades }).flatMap(t => t.footprints).length
+  const ink = 'landmark-ink'
+  // The five bays from the south, whose southern one stays blind. Only the nave door stands behind them.
+  for (const [alternative, bays, front] of [['', ['landmark-brick', ink, ink, ink, ink], -25.5],
+    [narthexId, [undefined, undefined, ink, undefined, undefined], -20]]) {
+    const drawn = alternative === ''
+    const { features } = earlySiteFeatures('c1100', 'dorigo', alternative)
+    for (const flat of [true, false]) {
+      const ids = earlyStyle('c1100', { flat, arcades: alternative }).sources['early-sites'].data.features.map(({ properties }) => properties.id)
+      assert.equal(ids.includes(narthexId), drawn, `flat ${flat}`)
+      assert.ok(ids.includes('ducal-basilica'))
+    }
+    const landmarks = earlySceneLandmarks('c1100', features, 'dorigo', alternative).filter(({ id }) => id.startsWith('ducal-basilica'))
+    assert.deepEqual(landmarks.map(({ id }) => id), drawn ? ['ducal-basilica', narthexId] : ['ducal-basilica'])
+    for (const overview of [false, true]) {
+      const groups = landmarks.map(({ build }) => build(overview))
+      const tones = [-11.5, -4.7, 2, 8.7, 15.5].map(y =>
+        new Raycaster(new Vector3(-30, y, 2), new Vector3(1, 0, 0)).intersectObjects(groups)[0]?.object.material.name)
+      assert.deepEqual(tones, bays, `${alternative} overview ${overview}`)
+      // Nothing stands more than the shallow brick relief in front of the wall that carries the doors.
+      const west = Math.min(...groups.map(group => new Box3().setFromObject(group).min.x))
+      assert.ok(west < front && west > front - .5, `${alternative} overview ${overview}: ${west}`)
+    }
+    assert.equal(footprints(alternative), footprints('') - Number(!drawn))
+  }
 })
 
 test('c. 1100 masonry takes the altinella brick, which starts in 1100, and no material appears before its first year', () => {

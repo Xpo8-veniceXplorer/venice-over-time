@@ -14,6 +14,9 @@ import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { appearanceFieldsFor, appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'
 import { defaultChurchReading } from '../src/state.js'
 
+// The selection that shows a record: its own alternative reading, or none for a record of the default scene.
+const selection = (id, era) => earlySiteRecord(id, era).properties.alternative ?? ''
+
 test('one representative roof per remaining ordinary group uses the eaves, dated material and water gate', () => {
   for (const era of earlyEditionIds) {
     const { features } = earlySiteFeatures(era)
@@ -56,7 +59,7 @@ test('one representative roof per remaining ordinary group uses the eaves, dated
 })
 
 test('the warehouse keeps its ground plan and top, with a rendered mixed wall and unresolved roof', () => {
-  const era = 'c540'
+  const era = 'c700'
   const id = 'torcello-port-warehouse'
   const style = earlyStyle(era)
   assert.deepEqual(validateStyleMin(style), [])
@@ -135,7 +138,8 @@ test('the c. 700 Area 5000 locator records clay make-up and leaves the finished 
   for (const locale of ['en', 'it']) {
     const italian = locale === 'it'
     const quay = earlyFeatureCard('torcello-port-bank-evidence', 'c700', undefined, locale)
-    const firstHouse = earlyFeatureCard('torcello-canal-housing-evidence', 'c700', undefined, locale)
+    const house = 'torcello-canal-housing-evidence'
+    const firstHouse = earlyFeatureCard(house, 'c700', undefined, locale, selection(house, 'c700'))
     assert.match(quay, /US 5155.*5119/)
     assert.match(quay, /Trombin/)
     assert.match(quay, /Malaguti/)
@@ -178,12 +182,13 @@ test('early surface paint and its bilingual record follow the same dated materia
     ['c700', 'torcello-canal-housing-evidence', 'yellow-clay-make-up', 'torcello-scavata-surfaces', 0.16],
   ]
   for (const [era, id, material, sourceId, alpha] of cases) {
+    const arcades = selection(id, era)
     const { surface } = appearanceFor(era, id)
     assert.equal(surface.value, material, id)
     assert.equal(surface.grade, 'C', id)
     assert.ok(surface.sourceIds.includes(sourceId), id)
     for (const water of ['low', 'working', 'high']) {
-      const style = earlyStyle(era, { water })
+      const style = earlyStyle(era, { water, arcades })
       const { properties } = style.sources['early-sites'].data.features.find(f => f.properties.id === id)
       const fill = style.layers.find(layer => layer.id === 'early-site')
       const feature = { type: 3, properties }
@@ -198,7 +203,7 @@ test('early surface paint and its bilingual record follow the same dated materia
       assert.deepEqual(actual, new Color(swatch.r * alpha, swatch.g * alpha, swatch.b * alpha, alpha), id)
     }
     for (const locale of ['en', 'it']) {
-      const card = earlyFeatureCard(id, era, undefined, locale)
+      const card = earlyFeatureCard(id, era, undefined, locale, arcades)
       assert.ok(card.includes(surface.note[locale]), id)
       assert.ok(card.includes(periodAppearanceSources[sourceId].url), id)
     }
@@ -217,7 +222,8 @@ test('at c. 1000 the first Torcello church shows the mosaic floor of 864–867, 
   assert.equal(tint('c700'), tint('c840'))
   assert.notEqual(tint('c1000'), tint('c840'))
   const { note } = earlySiteRecord(id, 'c1000').properties
-  assert.match(note.en, /mosaic floor raised under Bishop Deusdedit II \(864–867\)/)
+  assert.match(note.en, /ninth-century mosaic floor, attributed to Bishop Deusdedit II \(864–867\) largely from its style/)
+  assert.match(note.it, /pavimento a mosaico del IX secolo, attribuito al vescovo Deusdedit II \(864–867\) soprattutto in base allo stile/)
   assert.match(surface('c1000').note.en, /mosaic floor laid about 0\.30 m above the first church’s cocciopesto under Bishop Deusdedit II \(864–867\)/)
   assert.match(surface('c1000').note.it, /pavimento a mosaico posato circa 0,30 m sopra il cocciopesto/)
   assert.match(earlyFeatureCard(id, 'c1000', undefined, 'en'), /mosaic floor laid/)

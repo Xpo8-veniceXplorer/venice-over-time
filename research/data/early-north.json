@@ -156,6 +156,46 @@
       "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
       "rights": "Ca’ Foscari thesis. Archaeological phasing and qualitative plan descriptions cited."
     },
+    "torcello-gorini-phases": {
+      "title": "Gorini, Proposta di un’analisi stratigrafica della Basilica di S. Maria Assunta di Torcello e del suo battistero (2000), cc. 379–385, 395–398 and 404–409",
+      "url": "https://www.openstarts.units.it/handle/10077/16071",
+      "rights": {
+        "en": "Source link only. Reproduction rights are unconfirmed.",
+        "it": "Solo collegamento alla fonte. Diritti di riproduzione da verificare."
+      }
+    },
+    "torcello-fabric-2020": {
+      "title": "Calaon, De Rubeis, Bergamo and Paiano, La scoperta degli affreschi della Basilica di Santa Maria Assunta di Torcello (2020)",
+      "url": "https://www.classicult.it/affreschi-basilica-di-santa-maria-assunta-di-torcello/",
+      "rights": {
+        "en": "Cited for the study of the standing walls and the ninth-century phase. Radiocarbon dates were still awaited. No image reproduced.",
+        "it": "Citato per lo studio delle murature conservate e per la fase del IX secolo. Le datazioni al radiocarbonio erano ancora attese. Nessuna immagine riprodotta."
+      }
+    },
+    "torcello-gelichi-2017": {
+      "title": "Gelichi, Negrelli, Ferri, Cadamuro, Cianciosi and Grandi, Importare, produrre e consumare nella laguna di Venezia dal IV al XII secolo (2017), pp. 27–28",
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-114-0/978-88-6969-114-0-ch-02_R3x33qM.pdf",
+      "rights": {
+        "en": "Cited for the baptistery’s date, from the start to the first half of the eighth century. No figure reproduced.",
+        "it": "Citato per la datazione del battistero, tra l’inizio e la prima metà dell’VIII secolo. Nessuna figura riprodotta."
+      }
+    },
+    "torcello-andreescu-1976": {
+      "title": "Andreescu, Torcello III. La chronologie relative des mosaïques pariétales, Dumbarton Oaks Papers 30 (1976), pp. 251–275",
+      "url": "https://archive.org/details/DOP30_10_Andreescu",
+      "rights": {
+        "en": "Copyright article, cited and paraphrased only. Cited for the two medieval campaigns of wall mosaic: the second half of the eleventh century to about 1100, and the later twelfth. The dates rest on style and comparison.",
+        "it": "Articolo protetto da diritto d’autore, solo citato e parafrasato. Citato per le due campagne medievali dei mosaici parietali: dalla seconda metà dell’XI secolo al 1100 circa e nel tardo XII. Le date si fondano su stile e confronti."
+      }
+    },
+    "torcello-valenti-2026": {
+      "title": "Valenti, Gli affreschi di epoca carolingia nelle cappelle absidali laterali di Santa Maria Assunta in Torcello (2026)",
+      "url": "https://doi.org/10.30687/979-12-5742-106-9/002",
+      "rights": {
+        "en": "CC BY 4.0. Cited for the wall paintings of the side apses, probably of the third quarter of the ninth century, and p. 18 for the main-apse mosaics around the middle of the eleventh.",
+        "it": "CC BY 4.0. Citato per le pitture murali delle absidi laterali, probabilmente del terzo quarto del IX secolo, e a p. 18 per i mosaici dell’abside maggiore verso la metà dell’XI."
+      }
+    },
     "osm-torcello": {
       "title": "OpenStreetMap, cathedral and baptistery references at Torcello",
       "url": "https://www.openstreetmap.org/way/132937433",
@@ -283,8 +323,8 @@
       "title": "Catalogo generale dei beni culturali, campanile, Torcello (record CRV-A_0001706, Regione Veneto)",
       "url": "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
       "rights": {
-        "en": "Regional record of the eleventh-century tower behind the cathedral. Cited for the “cella campanaria a quadrifora su ciascun lato” and the “copertura a padiglione in coppi”. The catalogue page refuses automated reading, so the text was read from a search engine’s copy of the record. It describes the present tower, not the medieval roof.",
-        "it": "Scheda regionale del campanile dell’XI secolo dietro la cattedrale. Citata per la “cella campanaria a quadrifora su ciascun lato” e la “copertura a padiglione in coppi”. La pagina del catalogo non consente la lettura automatica, perciò il testo è stato letto dalla copia della scheda in un motore di ricerca. Descrive la torre attuale, non il tetto medievale."
+        "en": "Regional record of the tower behind the cathedral, which it dates to the eleventh century after a guide of 1939. Cited for the “cella campanaria a quadrifora su ciascun lato” and the “copertura a padiglione in coppi”. The catalogue page refuses automated reading, so the text was read from a search engine’s copy of the record. It describes the present tower, not the medieval roof.",
+        "it": "Scheda regionale del campanile dietro la cattedrale, che data all’XI secolo sulla base di una guida del 1939. Citata per la “cella campanaria a quadrifora su ciascun lato” e la “copertura a padiglione in coppi”. La pagina del catalogo non consente la lettura automatica, perciò il testo è stato letto dalla copia della scheda in un motore di ricerca. Descrive la torre attuale, non il tetto medievale."
       }
     },
     "torcello-santa-fosca-iccd": {
@@ -323,8 +363,8 @@
       "title": "Trombin, Torcello Scavata 2 (2014), § 3.1, pp. 151–152",
       "url": "https://iris.unive.it/retrieve/e4239ddb-a21f-7180-e053-3705fe0a3322/Cap%203%264%20from%20Torcello%20scavata.%20Patrimonio%20Condiviso_2_Calaon_Biscontin_Zendri_reduced%20208_393-2.pdf",
       "rights": {
-        "en": "Study of the reused inscribed brick and wall 5119. It places the wall’s stripping between the seventh and eighth centuries.",
-        "it": "Studio del laterizio iscritto di reimpiego e del muro 5119. Colloca la rasatura del muro tra il VII e l’VIII secolo."
+        "en": "Study of the reused inscribed brick and wall 5119. It places the wall’s construction in the late sixth or early seventh century, from the stratigraphy, and its stripping between the seventh and eighth centuries.",
+        "it": "Studio del laterizio iscritto di reimpiego e del muro 5119. In base alla stratigrafia colloca la costruzione del muro tra la fine del VI e l’inizio del VII secolo e la sua rasatura tra il VII e l’VIII secolo."
       }
     },
     "torcello-warehouse-use-deposit": {
@@ -339,8 +379,16 @@
       "title": "Calaon, Torcello Scavata 2 (2014), § 2.3.2.5 and Area 5000 matrix, p. 99",
       "url": "https://iris.unive.it/handle/10278/43962",
       "rights": {
-        "en": "Excavation report cited for the phase matrix, which dates the first Area 5000 timber house (Period IV phase 3) to the beginning of the eighth century.",
-        "it": "Relazione di scavo citata per la matrice delle fasi, che colloca la prima casa lignea dell’Area 5000 (periodo IV, fase 3) all’inizio dell’VIII secolo."
+        "en": "Excavation report cited for the phase matrix. It dates the stone quay to the first half of the sixth century (Period VI), the building of the warehouse between the second half of the sixth century and the seventh and its use to the second half of the seventh (Period V), and the first timber house to the beginning of the eighth (Period IV phase 3).",
+        "it": "Relazione di scavo citata per la matrice delle fasi. Data il molo in pietra alla prima metà del VI secolo (periodo VI), la costruzione del magazzino tra la seconda metà del VI e il VII secolo e il suo uso alla seconda metà del VII (periodo V), e la prima casa lignea all’inizio dell’VIII secolo (periodo IV, fase 3)."
+      }
+    },
+    "torcello-forti-sequence": {
+      "title": "Alessandra Forti, Indagini paleobotaniche su resti vegetali da contesti archeologici lagunari, § 4.11.1.2, pp. 96–97",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "rights": {
+        "en": "Ca’ Foscari doctoral thesis. Cited for the revised Area 5000 sequence, which dates the stone quay and the porticoed warehouse to the late sixth or early seventh century, keeps the port structures in use at least to the mid-eighth century and places the timber houses after them.",
+        "it": "Tesi di dottorato di Ca’ Foscari. Citata per la sequenza riveduta dell’Area 5000, che data la banchina in pietra e il magazzino porticato tra la fine del VI e l’inizio del VII secolo, mantiene in uso le strutture portuali almeno fino alla metà dell’VIII secolo e colloca dopo di esse le case lignee."
       }
     },
     "torcello-lorenzoni-2000": {
@@ -369,7 +417,7 @@
     },
     "torcello-scavata-church-sequence": {
       "title": "Calaon, Torcello Scavata 2 (2014), § 2.1.2, pp. 36–37",
-      "url": "https://iris.unive.it/handle/10278/43962",
+      "url": "https://www.unive.it/pag/fileadmin/user_upload/progetti_ricerca/voicesofvenice/documenti/Torcello_scavata_2_Cap_2_1_Calaon.pdf",
       "rights": {
         "en": "Excavation synthesis cited for the early basilica and baptistery sequence.",
         "it": "Sintesi degli scavi citata per la successione delle prime fasi della basilica e del battistero."
@@ -378,7 +426,7 @@
     "osm-torcello-baptistery": {
       "title": "OpenStreetMap, Battistero di San Giovanni (way 1563057420)",
       "url": "https://www.openstreetmap.org/way/1563057420",
-      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern location reference.",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. The way is tagged as water and outlines the pond among the remains, not a wall. Modern location reference.",
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
     "ammiana-excavations-preview": {
@@ -431,6 +479,22 @@
       },
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
+    "altinum-map-2009": {
+      "title": "Ninfo, Fontana, Mozzi and Ferrarese, The Map of Altinum, Ancestor of Venice, Science 325 (31 July 2009), p. 577",
+      "url": "https://www.science.org/doi/10.1126/science.1174206",
+      "rights": {
+        "en": "Cited for the July 2007 imagery, the reading of light and dark crop marks and the attribution of the monumental buildings to the first century BC to first century AD. No image reproduced.",
+        "it": "Citato per le immagini del luglio 2007, la lettura delle tracce chiare e scure e l’attribuzione degli edifici monumentali al periodo tra il I secolo a.C. e il I secolo d.C. Nessuna immagine riprodotta."
+      }
+    },
+    "altinum-geophysics-2016": {
+      "title": "The Roman City of Altinum, Venice Lagoon, from Remote Sensing and Geophysical Prospection, Archaeological Prospection 23 (2016), pp. 27–44",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/arp.1520",
+      "rights": {
+        "en": "Cited from the published abstract for the resistivity survey of the odeon and the canal inherited from the Iron Age settlement. No image reproduced.",
+        "it": "Citato dal riassunto pubblicato per il rilievo di resistività dell’odeon e per il canale ereditato dall’abitato dell’età del Ferro. Nessuna immagine riprodotta."
+      }
+    },
     "altinum-forum-excavation-2026": {
       "title": "L. Bison, Altino forum excavation, first campaign, VeneziaToday (4 June 2026)",
       "url": "https://www.veneziatoday.it/cultura/scavi-altino-prima-campagna-foro-scoperte.html",
@@ -443,8 +507,8 @@
       "title": "V. Rodenigo, Ad Altino riemergono il foro, le botteghe e un tratto della via Annia, Il Giornale dell’Arte (5 June 2026)",
       "url": "https://www.ilgiornaledellarte.com/Articolo/Ad-Altino-riemergono-il-foro-le-botteghe-e-un-tratto-della-via-Annia",
       "rights": {
-        "en": "Press report of the forum, basilica and larger theatre campaign, quoting the excavation director. Cited for “le progressive fasi di spoliazione, precedenti e successive al VII secolo d.C.”.",
-        "it": "Resoconto giornalistico della campagna al foro, alla basilica e al teatro maggiore, con le parole della direttrice dello scavo. Citato per “le progressive fasi di spoliazione, precedenti e successive al VII secolo d.C.”."
+        "en": "Press report of the forum, basilica and larger theatre campaign, quoting the excavation director. Cited for “le progressive fasi di spoliazione, precedenti e successive al VII secolo d.C.” and for the excavation director’s dating of the stripping to “età tardoantica e altomedievale”.",
+        "it": "Resoconto giornalistico della campagna al foro, alla basilica e al teatro maggiore, con le parole della direttrice dello scavo. Citato per “le progressive fasi di spoliazione, precedenti e successive al VII secolo d.C.” e per la datazione della spoliazione all’“età tardoantica e altomedievale” indicata dalla direttrice dello scavo."
       }
     },
     "altinum-romanus-590": {
@@ -472,11 +536,11 @@
       }
     },
     "torcello-port-2018": {
-      "title": "Ca’ Foscari, the 2018 Torcello excavation, reported by Phys.org (2 October 2018)",
-      "url": "https://phys.org/news/2018-10-eighth-century-skeleton-torcello.html",
+      "title": "Ca’ Foscari, Trovato a Torcello scheletro dell’VIII secolo (13 September 2018)",
+      "url": "https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=5677&cHash=b1f8bc6d5a08f82b7b0cfedd487d989b",
       "rights": {
-        "en": "University press release cited for warehouses active from AD 500 to 600 and built of reused Roman brick, which supports a sixth-century start rather than the late fifth century.",
-        "it": "Comunicato universitario citato per i magazzini attivi tra il 500 e il 600 d.C. e costruiti con laterizi romani di reimpiego, a sostegno di un impianto nel VI secolo e non alla fine del V."
+        "en": "University press release in Italian, cited for warehouses built of reused Roman brick and dated “tra VI e VII secolo”, the sixth and seventh centuries. The English version, reprinted by Phys.org, says “from 500-600 A.D.”. AD 500 to 600 should not be read as a closed range. The stone bank it describes, in front of a fourteenth-century building facing the old Sile, lies in a different sector and does not date the Area 5000 quay.",
+        "it": "Comunicato universitario in italiano, citato per i magazzini costruiti con laterizi romani di reimpiego e datati «tra VI e VII secolo». La versione inglese, ripresa da Phys.org, scrive «from 500-600 A.D.», che non va letto come un intervallo chiuso tra il 500 e il 600. La riva in pietra che descrive, davanti a un edificio del XIV secolo affacciato sull’antico Sile, si trova in un altro settore e non data il molo dell’Area 5000."
       }
     },
     "torcello-gift-1001": {
@@ -1119,8 +1183,8 @@
           "it": "Altino · Area del foro"
         },
         "note": {
-          "en": "The outline follows the forum drawn on the Altino archaeological map. That map is registered on modern buildings (held-out error 3.1 m RMS, 5.8 m maximum), but its controls lie east of the forum. Its amphitheatre, odeon and theatre fall 8–18 m from the same monuments on the registered aerial survey plan. The 2007 survey images the forum quarter without a single outline, so position and footprint are interpreted. The 2025–26 excavation found the forum, its shops and the basilica. The excavators place the start of the stripping in the seventh century without a secure date, so the forum’s presence in 421 is inferred. A second report on the campaign records stripping in phases before and after the seventh century, so the forum is inferred to survive around 540, perhaps already partly stripped. The neutral tint marks buried paving and footings.",
-          "it": "Il contorno segue il foro disegnato sulla carta archeologica di Altino. La carta è georeferenziata sugli edifici attuali (errore sui punti di verifica 3,1 m in media quadratica, 5,8 m al massimo), ma i punti di controllo si trovano a est del foro. Anfiteatro, odeon e teatro della carta cadono a 8–18 m dagli stessi monumenti sulla pianta del rilievo aereo georeferenziata. Il rilievo del 2007 restituisce il quartiere del foro senza un contorno unico, perciò posizione e sagoma sono interpretate. Lo scavo del 2025–26 ha rinvenuto il foro, le botteghe e la basilica. Gli archeologi fanno iniziare la spoliazione nel VII secolo, senza una datazione sicura, perciò la presenza del foro nel 421 è dedotta. Un secondo resoconto della campagna registra fasi di spoliazione precedenti e successive al VII secolo, perciò si deduce che il foro esistesse ancora intorno al 540, forse già in parte spogliato. La tinta neutra indica pavimentazioni e fondazioni sepolte."
+          "en": "The outline follows the forum drawn on the Altino archaeological map. That map is registered on modern buildings (held-out error 3.1 m RMS, 5.8 m maximum), but its controls lie east of the forum. Its amphitheatre, odeon and theatre fall 8–18 m from the same monuments on the registered aerial survey plan. The 2007 survey images the forum quarter without a single outline, so position and footprint are interpreted. The 2025–26 excavation found the forum, its shops and the basilica. The 2009 study of the survey attributes the monumental buildings to the first century BC to first century AD, which dates their construction, not their condition in 421. Reports on the excavation disagree about the stripping. One starts it in the seventh century without a secure date. The other records phases before and after that century and quotes the excavation’s director, who dates it to late antiquity and the early Middle Ages. The forum’s presence in 421 and around 540 is therefore inferred, and it may already have been partly stripped at either date. The neutral tint marks buried paving and footings.",
+          "it": "Il contorno segue il foro disegnato sulla carta archeologica di Altino. La carta è georeferenziata sugli edifici attuali (errore sui punti di verifica 3,1 m in media quadratica, 5,8 m al massimo), ma i punti di controllo si trovano a est del foro. Anfiteatro, odeon e teatro della carta cadono a 8–18 m dagli stessi monumenti sulla pianta del rilievo aereo georeferenziata. Il rilievo del 2007 restituisce il quartiere del foro senza un contorno unico, perciò posizione e sagoma sono interpretate. Lo scavo del 2025–26 ha rinvenuto il foro, le botteghe e la basilica. Lo studio del rilievo pubblicato nel 2009 attribuisce gli edifici monumentali al periodo tra il I secolo a.C. e il I secolo d.C.: è la data della costruzione, non dello stato nel 421. I resoconti dello scavo non concordano sulla spoliazione. Uno la fa iniziare nel VII secolo, senza una datazione sicura. L’altro registra fasi precedenti e successive a quel secolo e riporta le parole della direttrice dello scavo, che la data all’età tardoantica e altomedievale. La presenza del foro nel 421 e intorno al 540 è perciò dedotta, e in entrambe le date il foro poteva essere già in parte spogliato. La tinta neutra indica pavimentazioni e fondazioni sepolte."
         },
         "grades": {
           "position": "C",
@@ -1135,7 +1199,8 @@
           "altinum-aerial-plan",
           "osm-altino",
           "altinum-forum-excavation-2026",
-          "altinum-forum-phases-2026"
+          "altinum-forum-phases-2026",
+          "altinum-map-2009"
         ],
         "site": "altinum"
       }
@@ -1173,8 +1238,8 @@
           "it": "Altino · Sito del teatro"
         },
         "note": {
-          "en": "Light crop marks on the 2007 aerial survey plan show the larger theatre’s cavea. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The 2025–26 forum excavation found the theatre’s remains a little further on and places the start of the stripping in the seventh century without a secure date. The theatre’s presence in 421 is therefore inferred. A second report on the campaign records stripping in phases before and after the seventh century, so the theatre is inferred to survive around 540, perhaps already partly stripped. Its standing form is unknown. The neutral tint marks buried footings.",
-          "it": "Le tracce chiare della pianta del rilievo aereo del 2007 mostrano la cavea del teatro maggiore. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Lo scavo del foro del 2025–26 ne ha rinvenuto i resti poco più in là e fa iniziare la spoliazione nel VII secolo, senza una datazione sicura. La presenza del teatro nel 421 è perciò dedotta. Un secondo resoconto della campagna registra fasi di spoliazione precedenti e successive al VII secolo, perciò si deduce che il teatro esistesse ancora intorno al 540, forse già in parte spogliato. L’alzato resta ignoto. La tinta neutra indica fondazioni sepolte."
+          "en": "Light crop marks on the 2007 aerial survey plan show the larger theatre’s cavea. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The 2025–26 excavation uncovered stretches of the cavea walls, but no surveyed plan of them has been found, so the outline still rests on the aerial marks. The 2009 study of the survey attributes the monumental buildings to the first century BC to first century AD. Reports on the excavation date the city’s stripping differently, from the seventh century or already in late antiquity, and give no separate date for the theatre. Its presence in 421 and around 540 is therefore inferred, and it may already have been partly stripped at either date. Its standing form is unknown. The neutral tint marks buried footings.",
+          "it": "Le tracce chiare della pianta del rilievo aereo del 2007 mostrano la cavea del teatro maggiore. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Lo scavo del 2025–26 ha messo in luce tratti dei muri della cavea, ma non ne è stata trovata una pianta di rilievo, perciò il contorno si basa ancora sulle tracce aeree. Lo studio del rilievo pubblicato nel 2009 attribuisce gli edifici monumentali al periodo tra il I secolo a.C. e il I secolo d.C. I resoconti dello scavo datano in modo diverso la spoliazione della città, dal VII secolo o già dall’età tardoantica, e non danno una data propria per il teatro. La sua presenza nel 421 e intorno al 540 è perciò dedotta, e in entrambe le date il teatro poteva essere già in parte spogliato. L’alzato resta ignoto. La tinta neutra indica fondazioni sepolte."
         },
         "grades": {
           "position": "A",
@@ -1188,7 +1253,8 @@
           "altinum-aerial-plan",
           "osm-altino",
           "altinum-forum-excavation-2026",
-          "altinum-forum-phases-2026"
+          "altinum-forum-phases-2026",
+          "altinum-map-2009"
         ],
         "site": "altinum"
       }
@@ -1228,8 +1294,8 @@
           "it": "Altino · Sito del possibile odeon"
         },
         "note": {
-          "en": "Light crop marks on the 2007 aerial survey plan show a smaller performance building, tentatively identified as an odeon, facing the theatre across the Via Annia. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). No excavation dates it. The excavators place the stripping of the neighbouring forum from the seventh century, so the odeon’s presence in 421 is inferred from its quarter. Its survival to around 540 is inferred in the same way, from that quarter’s stripping in phases before and after the seventh century and from a city still active into the seventh or eighth century. Whether it was still in use is unknown. Its standing form is unknown. The neutral tint marks buried footings.",
-          "it": "Le tracce chiare della pianta del rilievo aereo del 2007 mostrano un edificio per spettacoli più piccolo, identificato in via ipotetica come odeon, di fronte al teatro oltre la via Annia. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Nessuno scavo lo data. Gli archeologi fanno iniziare nel VII secolo la spoliazione del vicino foro, perciò la presenza dell’odeon nel 421 è dedotta da quella del suo quartiere. Allo stesso modo se ne deduce la sopravvivenza intorno al 540, dalle fasi di spoliazione del quartiere precedenti e successive al VII secolo e da una città ancora vitale fino al VII-VIII secolo. Resta ignoto se fosse ancora in uso. L’alzato resta ignoto. La tinta neutra indica fondazioni sepolte."
+          "en": "Light crop marks on the 2007 aerial survey plan show a smaller performance building, tentatively identified as an odeon, facing the theatre across the Via Annia. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). A later resistivity survey recorded the buried building in detail. No excavation dates its abandonment or stripping. The 2009 study of the aerial survey attributes the monumental buildings to the first century BC to first century AD. Reports on the nearby forum excavation date the stripping differently, from the seventh century or already in late antiquity. The odeon’s presence in 421 and around 540 is inferred only from its quarter and from a city still active into the seventh or eighth century. Whether it was still in use is unknown. Its standing form is unknown. The neutral tint marks buried footings.",
+          "it": "Le tracce chiare della pianta del rilievo aereo del 2007 mostrano un edificio per spettacoli più piccolo, identificato in via ipotetica come odeon, di fronte al teatro oltre la via Annia. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Un successivo rilievo di resistività ha documentato in dettaglio l’edificio sepolto. Nessuno scavo ne data l’abbandono o la spoliazione. Lo studio del rilievo aereo pubblicato nel 2009 attribuisce gli edifici monumentali al periodo tra il I secolo a.C. e il I secolo d.C. I resoconti dello scavo del vicino foro datano in modo diverso la spoliazione, dal VII secolo o già dall’età tardoantica. La presenza dell’odeon nel 421 e intorno al 540 è dedotta soltanto dal suo quartiere e da una città ancora vitale fino al VII-VIII secolo. Resta ignoto se fosse ancora in uso. L’alzato resta ignoto. La tinta neutra indica fondazioni sepolte."
         },
         "grades": {
           "position": "A",
@@ -1245,7 +1311,9 @@
           "altinum-survey-2018",
           "altinum-forum-excavation-2026",
           "altinum-forum-phases-2026",
-          "altinum-vitality-2021"
+          "altinum-vitality-2021",
+          "altinum-map-2009",
+          "altinum-geophysics-2016"
         ],
         "site": "altinum"
       }
@@ -1291,8 +1359,8 @@
           "it": "Altino · Sito dell’anfiteatro"
         },
         "note": {
-          "en": "The 2007 aerial survey plan shows the amphitheatre’s elliptical rings north of the walls. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The same monument on the registered archaeological map lies 8.3 m away. No excavation dates its abandonment or stripping. It is a known Roman monument of a city still occupied around 421, when the episcopal church was being founded, so its presence is inferred. Calaon finds the city still active into the seventh or eighth century, and a bishop of Altino attended the synod of Marano about 590, so the amphitheatre’s survival to around 540 is inferred as well. Whether it was still in use is unknown. The neutral tint marks buried footings.",
-          "it": "La pianta del rilievo aereo del 2007 mostra gli anelli ellittici dell’anfiteatro a nord delle mura. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Lo stesso monumento sulla carta archeologica georeferenziata dista 8,3 m. Nessuno scavo ne data l’abbandono o la spoliazione. È un monumento romano noto di una città ancora abitata intorno al 421, quando si fondava la chiesa episcopale, perciò la sua presenza è dedotta. Calaon attesta la vitalità della città fino al VII-VIII secolo e un vescovo di Altino partecipò al sinodo di Marano intorno al 590, perciò anche la sopravvivenza dell’anfiteatro intorno al 540 è dedotta. Resta ignoto se fosse ancora in uso. La tinta neutra indica fondazioni sepolte."
+          "en": "The 2007 aerial survey plan shows the amphitheatre’s elliptical rings north of the walls. The outline is the hull of those marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The same monument on the registered archaeological map lies 8.3 m away. No excavation dates its abandonment or stripping. The 2009 study of the survey attributes the monumental buildings to the first century BC to first century AD. The city was still occupied around 421, about when the episcopal church was founded, so the amphitheatre’s presence then is inferred. Calaon finds the city still active into the seventh or eighth century, and a bishop of Altino attended the synod of Marano about 590, so the amphitheatre’s survival to around 540 is inferred as well. Whether it was still in use is unknown. The neutral tint marks buried footings.",
+          "it": "La pianta del rilievo aereo del 2007 mostra gli anelli ellittici dell’anfiteatro a nord delle mura. Il contorno è l’inviluppo di quelle tracce sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Lo stesso monumento sulla carta archeologica georeferenziata dista 8,3 m. Nessuno scavo ne data l’abbandono o la spoliazione. Lo studio del rilievo pubblicato nel 2009 attribuisce gli edifici monumentali al periodo tra il I secolo a.C. e il I secolo d.C. La città era ancora abitata intorno al 421, all’incirca quando fu fondata la chiesa episcopale, perciò la presenza dell’anfiteatro a quella data è dedotta. Calaon attesta la vitalità della città fino al VII-VIII secolo e un vescovo di Altino partecipò al sinodo di Marano intorno al 590, perciò anche la sopravvivenza dell’anfiteatro intorno al 540 è dedotta. Resta ignoto se fosse ancora in uso. La tinta neutra indica fondazioni sepolte."
         },
         "grades": {
           "position": "A",
@@ -1308,7 +1376,8 @@
           "altinum-archaeological-map",
           "altinum-late-church",
           "altinum-vitality-2021",
-          "altinum-marano-590"
+          "altinum-marano-590",
+          "altinum-map-2009"
         ],
         "site": "altinum"
       }
@@ -1589,8 +1658,8 @@
           "it": "Altino · Testimonianze del canale romano"
         },
         "note": {
-          "en": "The 2007 aerial survey plan draws the central canal across the walled city from west to east, with dark marks along its banks. The outline follows the canal and the dark marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The channel beside the Porta-Approdo was filled early in the second century AD. Excavations just west of the gate suggest bank works in the fifth century. The two observations concern different stretches. The neutral tint traces the buried course. It remains uncertain how much of the central canal was open in 421 or around 540.",
-          "it": "La pianta del rilievo aereo del 2007 disegna il canale centrale che attraversava da ovest a est la città murata, con tracce scure lungo le sponde. Il contorno segue il canale e le tracce scure sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Il canale presso la porta-approdo fu colmato agli inizi del II secolo d.C. Gli scavi poco a ovest della porta suggeriscono opere di sponda del V secolo. I due dati riguardano tratti distinti. La tinta neutra indica il tracciato sepolto. Resta incerto quanto del canale centrale fosse aperto nel 421 o intorno al 540."
+          "en": "The 2007 aerial survey plan draws the central canal across the walled city from west to east, with dark marks along its banks. The outline follows the canal and the dark marks on the registered plan (held-out error 10.4 m RMS, 19.2 m at the 90th percentile). The 2016 survey reads the canal as an Iron Age element kept in the Roman city plan. The channel beside the Porta-Approdo was filled early in the second century AD. Excavations just west of the gate suggest bank works in the fifth century. The two observations concern different stretches. The neutral tint traces the buried course. It remains uncertain how much of the central canal was open in 421 or around 540.",
+          "it": "La pianta del rilievo aereo del 2007 disegna il canale centrale che attraversava da ovest a est la città murata, con tracce scure lungo le sponde. Il contorno segue il canale e le tracce scure sulla pianta georeferenziata (errore sui punti di verifica 10,4 m in media quadratica, 19,2 m al 90° percentile). Lo studio geofisico del 2016 interpreta il canale come un elemento dell’età del Ferro mantenuto nell’impianto romano. Il canale presso la porta-approdo fu colmato agli inizi del II secolo d.C. Gli scavi poco a ovest della porta suggeriscono opere di sponda del V secolo. I due dati riguardano tratti distinti. La tinta neutra indica il tracciato sepolto. Resta incerto quanto del canale centrale fosse aperto nel 421 o intorno al 540."
         },
         "grades": {
           "position": "A",
@@ -1606,7 +1675,8 @@
           "calaon-2019",
           "altinum-gate",
           "altinum-waterways",
-          "altinum-vitality-2021"
+          "altinum-vitality-2021",
+          "altinum-geophysics-2016"
         ],
         "site": "altinum"
       }
@@ -1642,8 +1712,8 @@
           "it": "Altino · Sito della porta-approdo"
         },
         "note": {
-          "en": "The gate stood on the ancient canal just west of Via Sant’Eliodoro, where the AltCA3D version of the aerial survey plan marks its excavation. The atlas transfers that mark by eye to the registered plan, so the position is inferred. The footprint follows the excavated dimensions: two towers with square bases of 7.4 m on the northern front and a square inner court of 9 m. Their arrangement and the alignment with the canal are inferred. The gate dates from the late first century BC or early first century AD. The adjoining channel was filled early in the second century AD. A lime kiln replaced the warehouse in the third or fourth century. The fifth-century bank works reported just to the west give no evidence of renewed traffic at the gate. The outline marks the Roman foundations. The date of their stripping and how much still stood in 421 or around 540 remain unknown. The tint represents sandstone.",
-          "it": "La porta sorgeva sul canale antico poco a ovest di via Sant’Eliodoro, dove la versione AltCA3D della pianta del rilievo aereo ne segnala lo scavo. L’atlante riporta a vista quel segno sulla pianta georeferenziata, perciò la posizione è dedotta. La sagoma segue le misure di scavo: due torri a base quadrata di 7,4 m di lato sul fronte settentrionale e un cortile interno quadrato di 9 m. La loro disposizione e l’allineamento al canale sono dedotti. La porta risale alla fine del I secolo a.C. o all’inizio del I secolo d.C. Il canale adiacente fu colmato agli inizi del II secolo d.C. Tra il III e il IV secolo una fornace da calce sostituì il magazzino. Le opere di sponda del V secolo segnalate poco più a ovest non attestano una ripresa del traffico presso la porta. Il contorno indica le fondazioni romane. Restano ignoti la data della spoliazione e quanto fosse ancora in piedi nel 421 o intorno al 540. La tinta indica l’arenaria."
+          "en": "The gate stood on the ancient canal just west of Via Sant’Eliodoro, where the AltCA3D version of the aerial survey plan marks its excavation. The atlas transfers that mark by eye to the registered plan, so the position is inferred. The footprint follows the excavated dimensions: two towers with square bases of 7.4 m on the northern front and a square inner court of 9 m. Their arrangement and the alignment with the canal are inferred. The gate dates from the late first century BC or early first century AD. The adjoining channel was filled early in the second century AD. A lime kiln replaced the warehouse in the third or fourth century, when the city wall was also rebuilt with reused material. The fifth-century bank works reported just to the west give no evidence of renewed traffic at the gate. The outline marks the Roman foundations. The date of their stripping and how much still stood in 421 or around 540 remain unknown. The tint represents sandstone.",
+          "it": "La porta sorgeva sul canale antico poco a ovest di via Sant’Eliodoro, dove la versione AltCA3D della pianta del rilievo aereo ne segnala lo scavo. L’atlante riporta a vista quel segno sulla pianta georeferenziata, perciò la posizione è dedotta. La sagoma segue le misure di scavo: due torri a base quadrata di 7,4 m di lato sul fronte settentrionale e un cortile interno quadrato di 9 m. La loro disposizione e l’allineamento al canale sono dedotti. La porta risale alla fine del I secolo a.C. o all’inizio del I secolo d.C. Il canale adiacente fu colmato agli inizi del II secolo d.C. Tra il III e il IV secolo una fornace da calce sostituì il magazzino e anche la cinta fu ricostruita con materiali di spoglio. Le opere di sponda del V secolo segnalate poco più a ovest non attestano una ripresa del traffico presso la porta. Il contorno indica le fondazioni romane. Restano ignoti la data della spoliazione e quanto fosse ancora in piedi nel 421 o intorno al 540. La tinta indica l’arenaria."
         },
         "grades": {
           "position": "C",
@@ -1905,8 +1975,8 @@
           "it": "Torcello · Frequentazione tardoromana"
         },
         "note": {
-          "en": "Fifth-century walls and finds dating from the second half of the fourth century indicate activity near the later cathedral. The earliest remains lie beneath the church’s fourth nave and just north of the basilica, so the pad is an inferred envelope over the excavations on that side. It traces no structure and claims no extent for the activity, and the fifth-century walls below the portico lie outside it. The neutral tint claims no surface. The date of the walls within the fifth century and the layout around 421 remain uncertain.",
-          "it": "Muri del V secolo e reperti databili dalla seconda metà del IV secolo attestano una frequentazione presso la futura cattedrale. I resti più antichi si trovano sotto la quarta navata della chiesa e appena a nord della basilica, perciò il riquadro è un ingombro ipotetico sugli scavi di quel lato. Non traccia alcuna struttura né attribuisce un’estensione alla frequentazione, e i muri del V secolo sotto il portico ne restano fuori. La tinta neutra non indica alcuna superficie. Restano incerte la datazione precisa dei muri entro il V secolo e la disposizione delle strutture intorno al 421."
+          "en": "Fifth-century walls and finds dating from the second half of the fourth century indicate activity near the later cathedral. A tile walkway of the 2nd century lies beneath the church’s fourth nave and just north of the basilica, so the pad is an inferred envelope over the excavations on that side. It traces no structure and claims no extent for the activity, and the fifth-century walls below the portico lie outside it. The neutral tint claims no surface. The date of the walls within the fifth century and the layout around 421 remain uncertain.",
+          "it": "Muri del V secolo e reperti databili dalla seconda metà del IV secolo attestano una frequentazione presso la futura cattedrale. Un camminamento in laterizi del II secolo si trova sotto la quarta navata della chiesa e appena a nord della basilica, perciò il riquadro è un ingombro ipotetico sugli scavi di quel lato. Non traccia alcuna struttura né attribuisce un’estensione alla frequentazione, e i muri del V secolo sotto il portico ne restano fuori. La tinta neutra non indica alcuna superficie. Restano incerte la datazione precisa dei muri entro il V secolo e la disposizione delle strutture intorno al 421."
         },
         "grades": {
           "position": "C",
@@ -1941,7 +2011,7 @@
       "properties": {
         "id": "torcello-port-warehouse",
         "eras": [
-          "c540"
+          "c700"
         ],
         "kind": "building",
         "height": 4,
@@ -1950,8 +2020,8 @@
           "it": "Torcello · Magazzino portuale"
         },
         "note": {
-          "en": "Area 5000 exposed just over 3 m of reused Roman brick foundation and a canal-side plinth with a base about 0.8 × 0.8 m. Finds in the foundation trenches suggest a possible sixth-century start. Pottery beneath the proposed portico (US 5155) attests use in the second half of the seventh century. The 25 × 11 m plan and position are inferred. The model uses an illustrative single-storey height of 4 m. Calaon compares the warehouse with Warehouse 17 at Classe, whose published reconstruction shows a two-pitched main roof and a lower covered loading frontage. The form and dimensions of the Torcello roof remain unresolved. Calaon also identifies the earlier reused-brick structures north of the basilica with the warehouse. Their earlier reading as timber houses can be selected on the Torcello card.",
-          "it": "Nell’Area 5000 sono emersi poco più di 3 m di fondazione in laterizi romani di reimpiego e un plinto sul lato del canale con base di circa 0,8 × 0,8 m. I reperti nelle fosse di fondazione suggeriscono un possibile impianto nel VI secolo. Le ceramiche sotto il portico ipotizzato (US 5155) attestano l’uso nella seconda metà del VII secolo. La pianta di 25 × 11 m e la posizione sono ipotetiche. Il modello rappresenta un solo piano con un’altezza indicativa di 4 m. Calaon propone un confronto con il magazzino 17 di Classe, la cui ricostruzione pubblicata mostra un tetto principale a due falde e una copertura più bassa sul fronte di carico. La forma e le dimensioni della copertura a Torcello restano incerte. Calaon riconduce al magazzino anche le strutture più antiche in laterizi di reimpiego a nord della basilica. La loro precedente lettura come case lignee si può selezionare nella scheda di Torcello."
+          "en": "Area 5000 exposed just over 3 m of reused Roman brick foundation and a canal-side plinth with a base about 0.8 × 0.8 m. The study of wall 5119 places its construction in the late sixth or early seventh century, and Forti’s revised sequence gives the porticoed warehouse the same date. The warehouse is therefore absent from the c. 540 edition. Pottery beneath the proposed portico (US 5155) attests use in the second half of the seventh century. Forti keeps the port structures in use at least to the mid-eighth century. The study of wall 5119 places the stripping between the seventh and eighth centuries, and the 2014 excavation matrix places the first timber house on the spot at the beginning of the eighth. The warehouse is therefore plausible around 700, though it may already have been stripped. The scene draws it and leaves out the later house. The 25 × 11 m plan and position are inferred. The model uses an illustrative single-storey height of 4 m. Calaon compares the warehouse with Warehouse 17 at Classe, whose published reconstruction shows a two-pitched main roof and a lower covered loading frontage. The form and dimensions of the Torcello roof remain unresolved.",
+          "it": "Nell’Area 5000 sono emersi poco più di 3 m di fondazione in laterizi romani di reimpiego e un plinto sul lato del canale con base di circa 0,8 × 0,8 m. Lo studio del muro 5119 ne colloca la costruzione tra la fine del VI e l’inizio del VII secolo, e la sequenza riveduta riportata da Forti assegna la stessa data al magazzino porticato. Il magazzino è quindi assente dall’edizione del 540 circa. Le ceramiche sotto il portico ipotizzato (US 5155) attestano l’uso nella seconda metà del VII secolo. Forti mantiene in uso le strutture portuali almeno fino alla metà dell’VIII secolo. Lo studio del muro 5119 colloca la rasatura tra il VII e l’VIII secolo, e la matrice di scavo del 2014 pone la prima casa lignea nello stesso punto all’inizio dell’VIII. Il magazzino è quindi plausibile intorno al 700, ma poteva essere già spogliato. La scena lo rappresenta e omette la casa successiva. La pianta di 25 × 11 m e la posizione sono ipotetiche. Il modello rappresenta un solo piano con un’altezza indicativa di 4 m. Calaon propone un confronto con il magazzino 17 di Classe, la cui ricostruzione pubblicata mostra un tetto principale a due falde e una copertura più bassa sul fronte di carico. La forma e le dimensioni della copertura a Torcello restano incerte."
         },
         "grades": {
           "position": "C",
@@ -1968,7 +2038,11 @@
           "calaon-2021",
           "torcello-warehouse-context",
           "osm-torcello",
-          "torcello-port-2018"
+          "torcello-port-2018",
+          "torcello-warehouse-stripping",
+          "torcello-warehouse-use-deposit",
+          "torcello-scavata-matrix",
+          "torcello-forti-sequence"
         ],
         "site": "torcello"
       }
@@ -1989,6 +2063,7 @@
       },
       "properties": {
         "id": "torcello-port-bank",
+        "alternative": "early-quay",
         "eras": [
           "c540"
         ],
@@ -1999,8 +2074,8 @@
           "it": "Torcello · Riva portuale rinforzata"
         },
         "note": {
-          "en": "The schematic strip marks the approximate location of the late antique quay. In Area 5000, the Period VI quay was built of reused marly limestone on imported compact clay (caranto). The reused-brick footing belongs to the later Period V warehouse. The quay’s exact alignment, crest elevation and condition around 540 remain uncertain.",
-          "it": "La fascia schematica indica la posizione approssimativa della banchina tardoantica. Nell’Area 5000 la banchina del periodo VI era costruita in calcare marnoso di reimpiego su argilla compatta di riporto (caranto). La fondazione in laterizi di reimpiego appartiene al successivo magazzino del periodo V. Restano incerti il tracciato esatto della banchina, la quota di sommità e il suo stato intorno al 540."
+          "en": "The schematic strip marks the approximate location of a quay older than the port warehouse. In Area 5000, the Period VI quay was built of reused marly limestone on imported compact clay (caranto). Its date is disputed. The 2014 excavation matrix places its construction and use in the first half of the sixth century. Forti’s revised sequence dates the stone quay to the late sixth or early seventh century, with the warehouse. The report notes that finds from the quay’s use are very scarce and that its date was inferred from the phase that followed. The c. 540 edition follows the later dating and leaves the quay out. This record keeps the earlier dating as an alternative. The quay’s exact alignment and crest elevation remain uncertain.",
+          "it": "La fascia schematica indica la posizione approssimativa di una banchina più antica del magazzino portuale. Nell’Area 5000 la banchina del periodo VI era costruita in calcare marnoso di reimpiego su argilla compatta di riporto (caranto). La sua data è discussa. La matrice di scavo del 2014 ne colloca la costruzione e l’uso nella prima metà del VI secolo. La sequenza riveduta riportata da Forti data la banchina in pietra tra la fine del VI e l’inizio del VII secolo, insieme al magazzino. La relazione segnala che i reperti legati all’uso della banchina sono molto scarsi e che la datazione è stata ricavata dalla fase successiva. L’edizione del 540 circa segue la datazione più tarda e omette la banchina. Questa scheda conserva la datazione più antica come alternativa. Restano incerti il tracciato esatto della banchina e la quota di sommità."
         },
         "grades": {
           "position": "C",
@@ -2012,6 +2087,8 @@
         },
         "sourceIds": [
           "torcello-scavata-area-5000",
+          "torcello-scavata-matrix",
+          "torcello-forti-sequence",
           "calaon-2019",
           "calaon-2021",
           "torcello-warehouse-context",
@@ -2042,12 +2119,12 @@
         "kind": "block",
         "height": 0,
         "label": {
-          "en": "Torcello · Earlier quay evidence",
-          "it": "Torcello · Testimonianze del molo precedente"
+          "en": "Torcello · Stone quay",
+          "it": "Torcello · Molo in pietra"
         },
         "note": {
-          "en": "Area 5000 exposed part of an earlier quay in reused marly limestone over 30–40 cm of imported compact clay. The later warehouse’s use deposit US 5155 dates provisionally to the second half of the seventh century. The study of wall 5119 places its stripping between the seventh and eighth centuries. The quay predates the warehouse, and part of it was excavated in place, so its remains are inferred to exist around 700. Calaon’s seventh-century harbour works along the warehouse bank show activity on this waterfront, not the earlier quay’s use. The strip locates the earlier quay at its schematic c. 540 position rather than a traced course. The quay’s course, use and exposure around 700 remain uncertain.",
-          "it": "Nell’Area 5000 è stato rinvenuto un tratto di un molo precedente in calcare marnoso di reimpiego, posato su 30–40 cm di argilla compatta di riporto. Il deposito d’uso US 5155 del magazzino successivo è datato in via preliminare alla seconda metà del VII secolo. Lo studio del muro 5119 ne colloca la rasatura tra il VII e l’VIII secolo. Il molo è anteriore al magazzino e un suo tratto è stato rinvenuto in posto, perciò se ne deduce l’esistenza dei resti intorno al 700. Le opere portuali del VII secolo lungo la riva del magazzino, descritte da Calaon, attestano attività su questo fronte d’acqua, non l’uso del molo precedente. La fascia localizza il molo precedente nella posizione schematica del 540 circa e non ne traccia il percorso. Tracciato, uso e visibilità del molo intorno al 700 restano incerti."
+          "en": "Area 5000 exposed part of a quay in reused marly limestone over 30–40 cm of imported compact clay. The 2014 excavation matrix dates it to the first half of the sixth century, before the warehouse. Forti’s revised sequence dates it to the late sixth or early seventh century, with the porticoed warehouse. Both place it before 700. The warehouse’s use deposit US 5155 dates provisionally to the second half of the seventh century, and the study of wall 5119 places that building’s stripping between the seventh and eighth centuries. Forti keeps the port structures in use at least to the mid-eighth century, so the quay is plausible around 700. Forti aligns it with the southern edge of the present Canale Grande of Torcello, but set back from it. The strip is schematic and does not trace the quay’s course. Its course and crest elevation remain uncertain.",
+          "it": "Nell’Area 5000 è stato rinvenuto un tratto di un molo in calcare marnoso di reimpiego, posato su 30–40 cm di argilla compatta di riporto. La matrice di scavo del 2014 lo data alla prima metà del VI secolo, prima del magazzino. La sequenza riveduta riportata da Forti lo data tra la fine del VI e l’inizio del VII secolo, insieme al magazzino porticato. Entrambe lo collocano prima del 700. Il deposito d’uso US 5155 del magazzino è datato in via preliminare alla seconda metà del VII secolo, e lo studio del muro 5119 colloca la rasatura dell’edificio tra il VII e l’VIII secolo. Forti mantiene in uso le strutture portuali almeno fino alla metà dell’VIII secolo, perciò il molo è plausibile intorno al 700. Forti lo descrive allineato al margine meridionale dell’attuale Canale Grande di Torcello, ma in posizione arretrata. La fascia è schematica e non ne traccia il percorso. Restano incerti il tracciato e la quota di sommità."
         },
         "grades": {
           "position": "C",
@@ -2059,6 +2136,8 @@
         },
         "sourceIds": [
           "torcello-scavata-quay",
+          "torcello-scavata-matrix",
+          "torcello-forti-sequence",
           "torcello-warehouse-use-deposit",
           "torcello-warehouse-stripping",
           "calaon-2019",
@@ -2106,8 +2185,8 @@
           "it": "Torcello · Case lignee a nord della basilica"
         },
         "note": {
-          "en": "These illustrative volumes follow the earlier interpretation of sixth-century timber houses north of the basilica. Calaon later proposed identifying the earlier reused-brick structures with the warehouse, pending wider excavation. The number, exact plans, heights and simultaneous existence of these houses and the warehouse remain uncertain. The scene shows them only when this earlier reading is selected. The warehouse beside them rests on the separate Area 5000 excavation of 2012–2013 and stays in this reading. Its inferred plan may overlap these footings.",
-          "it": "Questi volumi illustrativi seguono la precedente interpretazione di case lignee del VI secolo a nord della basilica. Calaon ha successivamente proposto di identificare le strutture più antiche in laterizi di reimpiego con il magazzino, in attesa di scavi più estesi. Numero, piante esatte, altezze e contemporaneità delle case e del magazzino restano incerti. La scena le mostra solo se si seleziona questa lettura precedente. Il magazzino accanto si basa sullo scavo distinto dell’Area 5000 del 2012–2013 e resta anche in questa lettura. La sua pianta ipotetica potrebbe sovrapporsi a queste fondazioni."
+          "en": "These illustrative volumes follow the earlier interpretation of sixth-century timber houses north of the basilica. Calaon later proposed identifying the earlier reused-brick structures with the warehouse, pending wider excavation. The number, exact plans and heights of these houses remain uncertain. The scene shows them only when this earlier reading is selected. The Area 5000 warehouse was built in the late sixth or early seventh century, so this edition leaves it out of both readings.",
+          "it": "Questi volumi illustrativi seguono la precedente interpretazione di case lignee del VI secolo a nord della basilica. Calaon ha successivamente proposto di identificare le strutture più antiche in laterizi di reimpiego con il magazzino, in attesa di scavi più estesi. Numero, piante esatte e altezze delle case restano incerti. La scena le mostra solo se si seleziona questa lettura precedente. Il magazzino dell’Area 5000 fu costruito tra la fine del VI e l’inizio del VII secolo, perciò questa edizione lo omette in entrambe le letture."
         },
         "grades": {
           "position": "C",
@@ -2142,6 +2221,7 @@
       },
       "properties": {
         "id": "torcello-canal-housing-evidence",
+        "alternative": "early-timber-house",
         "eras": [
           "c700"
         ],
@@ -2152,8 +2232,8 @@
           "it": "Torcello · Testimonianze delle prime abitazioni lignee"
         },
         "note": {
-          "en": "Postholes cut the stripped warehouse remains, and reused bricks wedged the timber posts. Yellow clay make-up alternated with dark domestic occupation layers. The excavation matrix dates the first timber house to the beginning of the eighth century, after the warehouse’s use in the second half of the seventh, so its presence around 700 is tentative. Because the posts cut the warehouse, the envelope repeats the warehouse’s inferred c. 540 plan. The first house’s outline, finished floor, wall finish and roof remain uncertain.",
-          "it": "Le buche per i pali lignei tagliano i resti del magazzino spogliato. Laterizi di reimpiego servivano da zeppe per i pali. Riporti di argilla gialla si alternavano a strati scuri di frequentazione domestica. La matrice stratigrafica colloca la prima casa lignea all’inizio dell’VIII secolo, dopo l’uso del magazzino nella seconda metà del VII, perciò la sua presenza intorno al 700 è ipotetica. Poiché i pali tagliano il magazzino, l’ingombro ripete la pianta ipotetica del magazzino del 540 circa. Restano incerti il perimetro della prima casa, il piano di calpestio, la finitura delle pareti e la copertura."
+          "en": "Postholes cut the stripped warehouse remains, and reused bricks wedged the timber posts. Yellow clay make-up alternated with dark domestic occupation layers. The 2014 excavation matrix dates the first timber house to the beginning of the eighth century. Forti’s revised sequence keeps the port structures in use at least to the mid-eighth century and dates the timber houses from then to the end of the ninth. The house replaced the warehouse on the same spot, so the two are competing readings of c. 700. The default scene draws the warehouse, whose use in the second half of the seventh century is attested, and leaves the house out. This record keeps the earlier house date as an alternative. The envelope repeats the warehouse’s inferred plan because the posts cut the warehouse. The first house’s outline, finished floor, wall finish and roof remain uncertain.",
+          "it": "Le buche per i pali lignei tagliano i resti del magazzino spogliato. Laterizi di reimpiego servivano da zeppe per i pali. Riporti di argilla gialla si alternavano a strati scuri di frequentazione domestica. La matrice di scavo del 2014 colloca la prima casa lignea all’inizio dell’VIII secolo. La sequenza riveduta riportata da Forti mantiene in uso le strutture portuali almeno fino alla metà dell’VIII secolo e data le case lignee da allora alla fine del IX. La casa sostituì il magazzino nello stesso punto, perciò le due fasi sono letture alternative del 700 circa. La scena predefinita rappresenta il magazzino, il cui uso è attestato nella seconda metà del VII secolo, e omette la casa. Questa scheda conserva la datazione più antica della casa come alternativa. L’ingombro ripete la pianta ipotetica del magazzino perché i pali lo tagliano. Restano incerti il perimetro della prima casa, il piano di calpestio, la finitura delle pareti e la copertura."
         },
         "grades": {
           "position": "C",
@@ -2168,7 +2248,9 @@
           "calaon-2019",
           "osm-torcello",
           "torcello-scavata-matrix",
-          "torcello-warehouse-use-deposit"
+          "torcello-warehouse-use-deposit",
+          "torcello-warehouse-stripping",
+          "torcello-forti-sequence"
         ],
         "site": "torcello"
       }
@@ -2201,8 +2283,8 @@
           "it": "Torcello · Pavimento della prima chiesa episcopale"
         },
         "note": {
-          "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a 31 × 17 m envelope that follows this proposal: a rectangle inside the later cathedral, on its axis (C). The excavation plans (Leciejewicz, Tabaczyńska and Tabaczyński 1977; De Min 2000–2001) could not be consulted online, so the walls and exact extent remain unresolved. The building’s exact plan, elevation and roof are unresolved. Lazzarini and Pertusi attribute the 639 dedication to Torcello. The inscription names no place and was found in reuse in 1895. Cessi proposed reuse from Cittanova, and Gelichi questioned the stone’s origin and authenticity and proposed a later episcopal transfer. The later floor attributed to 864–867 follows both editions.",
-          "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro di 31 × 17 m che segue questa ipotesi: un rettangolo interno alla cattedrale successiva e allineato al suo asse (C). Non è stato possibile consultare online le piante di scavo (Leciejewicz, Tabaczyńska e Tabaczyński 1977; De Min 2000–2001), perciò murature ed estensione esatta restano incerte. Pianta esatta, alzati e copertura restano incerti. Lazzarini e Pertusi attribuiscono la dedicazione del 639 a Torcello. L’epigrafe non nomina il luogo e fu rinvenuta in reimpiego nel 1895. Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità della pietra e ipotizzò un trasferimento della sede vescovile più tardo. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni."
+          "en": "Excavations identified a cocciopesto floor, taken as that of the first church. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. Gorini keeps 639 for the church. The 2020 study of the walls assigns an old apse, now within the crypt walls, to the seventh century. Scholars have proposed a smaller rectangular church with either one nave or three aisles. The coloured area indicates the material within a 31 × 17 m envelope that follows the three-aisled proposal: a rectangle inside the later cathedral, on its axis (C). The excavation plans (Leciejewicz, Tabaczyńska and Tabaczyński 1977; De Min 2000–2001) could not be consulted online, so the walls and exact extent remain unresolved. The building’s exact plan, elevation and roof are unresolved. Lazzarini and Pertusi attribute the 639 dedication to Torcello. The inscription names no place and was found in reuse in 1895. Cessi proposed reuse from Cittanova, and Gelichi questioned the stone’s origin and authenticity and proposed a later episcopal transfer. The later floor attributed to 864–867 follows both editions.",
+          "it": "Gli scavi hanno individuato un pavimento in cocciopesto, ritenuto quello della prima chiesa. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Gorini mantiene il 639 per la chiesa. Lo studio delle murature del 2020 assegna al VII secolo un’antica abside, oggi inglobata nei muri della cripta. Gli studiosi hanno proposto una chiesa più piccola e rettangolare, a navata unica o a tre navate. L’area colorata indica il materiale entro un ingombro di 31 × 17 m che segue l’ipotesi a tre navate: un rettangolo interno alla cattedrale successiva e allineato al suo asse (C). Non è stato possibile consultare online le piante di scavo (Leciejewicz, Tabaczyńska e Tabaczyński 1977; De Min 2000–2001), perciò murature ed estensione esatta restano incerte. Pianta esatta, alzati e copertura restano incerti. Lazzarini e Pertusi attribuiscono la dedicazione del 639 a Torcello. L’epigrafe non nomina il luogo e fu rinvenuta in reimpiego nel 1895. Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità della pietra e ipotizzò un trasferimento della sede vescovile più tardo. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni."
         },
         "grades": {
           "position": "C",
@@ -2217,6 +2299,8 @@
           "gelichi-2010",
           "torcello-cathedral-phases",
           "torcello-scavata-church-sequence",
+          "torcello-gorini-phases",
+          "torcello-fabric-2020",
           "osm-torcello"
         ],
         "site": "torcello",
@@ -2232,6 +2316,11 @@
       "properties": {
         "id": "torcello-baptistery",
         "eras": [
+          "c1000",
+          "c1050",
+          "c1100",
+          "c1120",
+          "c1160",
           "c1200",
           "c1346"
         ],
@@ -2242,8 +2331,8 @@
           "it": "Torcello · Battistero di San Giovanni"
         },
         "note": {
-          "en": "The baptistery of the first cathedral stood in front of the church, and its few surviving remains show at least three remodellings. Lorenzoni reads a circular plan with niches rather than the more common octagon. The remodellings are undated, so its presence in c. 1200 and c. 1346 is inferred from that long use, and its state then is uncertain. No survey or view records its medieval plan, elevation or roof, so this edition marks the known site with a label and draws no building. Footprint, height, roof and appearance therefore do not apply.",
-          "it": "Il battistero della prima cattedrale sorgeva davanti alla chiesa e i suoi pochi resti mostrano tracce di almeno tre rimaneggiamenti. Lorenzoni vi riconosce una pianta circolare con nicchie, anziché quella ottagonale più diffusa. I rimaneggiamenti non sono datati, perciò la sua presenza intorno al 1200 e al 1346 è dedotta da questo lungo uso e il suo stato in quegli anni resta incerto. Nessun rilievo o veduta ne documenta pianta, alzato o copertura medievali, perciò l’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio. Pianta, altezza, copertura e aspetto non sono quindi pertinenti."
+          "en": "The baptistery stood in front of the cathedral, and its few surviving remains show at least three remodellings. Lorenzoni reads a circular plan with niches rather than the more common octagon. From the remains visible in 1996 Gorini describes a circular interior within a polygonal wall. He assigns two large niches and the east door to the eleventh century because their masonry resembles the cathedral’s, but concludes only that the baptistery was perhaps rebuilt then. The medieval remodellings are not dated individually, so its presence around 1000 and in later centuries is inferred from that long use, and its state then is uncertain. No measured medieval plan, elevation or roof was available, so this edition marks the known site with a label and draws no building. Footprint, height, roof and appearance therefore do not apply.",
+          "it": "Il battistero sorgeva davanti alla cattedrale e i suoi pochi resti mostrano tracce di almeno tre rimaneggiamenti. Lorenzoni vi riconosce una pianta circolare con nicchie, anziché quella ottagonale più diffusa. Dai resti visibili nel 1996 Gorini descrive un interno circolare entro un muro poligonale. Assegna all’XI secolo due grandi nicchie e la porta orientale, perché la muratura somiglia a quella della cattedrale, ma conclude soltanto che il battistero fu forse ricostruito allora. I rimaneggiamenti medievali non sono datati singolarmente, perciò la sua presenza intorno al Mille e nei secoli successivi è dedotta da questo lungo uso e il suo stato in quegli anni resta incerto. Non erano disponibili rilievi misurati della pianta, dell’alzato o della copertura medievali, perciò l’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio. Pianta, altezza, copertura e aspetto non sono quindi pertinenti."
         },
         "grades": {
           "position": "C",
@@ -2258,7 +2347,9 @@
           "gelichi-2010",
           "osm-torcello",
           "torcello-lorenzoni-2000",
-          "torcello-forlati-brunetti-1937"
+          "torcello-forlati-brunetti-1937",
+          "torcello-gorini-phases",
+          "osm-torcello-baptistery"
         ],
         "site": "torcello"
       }
@@ -2266,20 +2357,8 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [12.41901, 45.498471],
-            [12.418976, 45.498494],
-            [12.418929, 45.498494],
-            [12.418896, 45.498471],
-            [12.418896, 45.498438],
-            [12.418929, 45.498414],
-            [12.418976, 45.498414],
-            [12.41901, 45.498438],
-            [12.41901, 45.498471]
-          ]
-        ]
+        "type": "Point",
+        "coordinates": [12.418953, 45.498454]
       },
       "properties": {
         "id": "torcello-baptistery-first",
@@ -2287,32 +2366,35 @@
           "c700",
           "c840"
         ],
-        "kind": "block",
+        "kind": "locator",
         "height": 0,
         "label": {
           "en": "Torcello · First baptistery site",
           "it": "Torcello · Sito del primo battistero"
         },
         "note": {
-          "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The octagon is a simplified envelope centred on and sized to the mapped remains, and an octagonal exterior is one proposed form (C). The excavation plans could not be consulted online, so the exact early corners, dimensions and roof are unresolved. The pale tint marks the foundation area and claims no material.",
-          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. L’ottagono è un ingombro semplificato, centrato sui resti cartografati e commisurato a essi; un perimetro esterno ottagonale è una delle forme proposte (C). Non è stato possibile consultare online le piante di scavo, perciò vertici, dimensioni e copertura della prima fase restano incerti. La tinta chiara indica l’area delle fondazioni e non ne attribuisce il materiale."
+          "en": "Excavations date the first baptistery to the late seventh or early eighth century. Housley and colleagues date it to the end of the seventh century from coins and window glass. Gelichi and colleagues allow a date up to the middle of the eighth. Its presence around 700 is therefore tentative, but all three datings place it here by c. 840. The label marks the site in front of the cathedral. The pond visible today lies among the remains. Its edge gives no measure of the original walls. The shape, height and roof are unknown.",
+          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. Housley e colleghi lo datano alla fine del VII secolo in base a monete e vetri da finestra. Gelichi e colleghi ammettono una data fino alla metà dell’VIII. La sua presenza intorno al 700 è quindi ipotetica, ma tutte e tre le datazioni lo collocano qui entro l’840 circa. L’etichetta indica il sito davanti alla cattedrale. Fra i resti si trova oggi uno specchio d’acqua, il cui margine non permette di misurare i muri originari. Forma, altezza e copertura sono ignote."
         },
         "grades": {
           "position": "C",
-          "footprint": "C",
-          "height": "D",
-          "roof": "D",
-          "appearance": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
           "date": "C"
         },
         "sourceIds": [
           "torcello-scavata-church-sequence",
+          "housley-2004",
           "torcello-cathedral-phases",
           "gelichi-2010",
-          "osm-torcello-baptistery"
+          "osm-torcello-baptistery",
+          "torcello-gelichi-2017",
+          "torcello-gorini-phases",
+          "torcello-lorenzoni-2000"
         ],
-        "site": "torcello",
-        "surfaceColour": "#ded0ab"
+        "site": "torcello"
       }
     },
     {
@@ -2349,8 +2431,8 @@
           "it": "Torcello · Santa Maria Assunta dopo il 1008"
         },
         "note": {
-          "en": "Orso Orseolo began the rebuilding in 1008. The outline carries back the surviving church as an approximation. The heritage catalogue records a basilica with three aisles, a raised central front and a two-pitched roof of curved tiles. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge. The aisles have lean-to roofs from 10.5 m eaves, three quarters of the nave height as in the atlas church type. These pitches and heights are inferred, not measured (C). The apse stays under the nave roof.",
-          "it": "Orso Orseolo avviò la ricostruzione nel 1008. Il perimetro attuale è usato come approssimazione della chiesa medievale. La scheda del catalogo dei beni culturali descrive una basilica a tre navate con facciata centrale sopraelevata e copertura a due falde in coppi. Il modello assegna alla navata centrale la metà mediana del perimetro, con muri fino alla gronda di 14 m e un tetto a due falde di 22° con colmo a 16,8 m. Le navate laterali hanno tetti a una falda dalla gronda di 10,5 m, tre quarti dell’altezza della navata come nel tipo di chiesa dell’atlante. Pendenze e altezze sono dedotte, non misurate (C). L’abside resta sotto il tetto della navata."
+          "en": "John the Deacon records that Doge Pietro II had the decayed house and church of Santa Maria renewed when his son Orso became bishop. He does not name Torcello in this passage. Lorenzoni considers the identification very probable and 1008 the presumed start. John gives no completion date. Gorini reads the present church as built from the foundations in that campaign. The 2020 study of the walls instead dates most of its plan to the ninth century, with changes in the eleventh. Its radiocarbon dates were still awaited. The outline carries back the surviving church as an approximation. Gorini places the added north aisle after 1200, perhaps in the 1300s, so the outline may be too wide for c. 1200. The heritage catalogue records a basilica with three aisles, a raised central front and a two-pitched roof of curved tiles. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge. The aisles have lean-to roofs from 10.5 m eaves, three quarters of the nave height as in the atlas church type. These pitches and heights are inferred, not measured (C). The apse stays under the nave roof. The wall mosaics are inside and are not modelled. Andreescu dates their first campaign to the second half of the eleventh century or around 1100, and a second to the later twelfth. Valenti puts the main apse around the middle of the eleventh century. No document dates either campaign.",
+          "it": "Giovanni Diacono scrive che il doge Pietro II fece rinnovare la casa e la chiesa di Santa Maria, ormai fatiscenti, quando suo figlio Orso divenne vescovo. In questo passo non nomina Torcello. Lorenzoni ritiene l’identificazione assai probabile e il 1008 l’anno presunto di inizio. Giovanni non indica quando finirono i lavori. Per Gorini la chiesa attuale fu costruita dalle fondamenta in quella campagna. Lo studio delle murature del 2020 ne data invece gran parte della pianta al IX secolo, con modifiche nell’XI. Le datazioni al radiocarbonio erano ancora attese. Il perimetro attuale è usato come approssimazione della chiesa medievale. Gorini colloca l’aggiunta della navata nord dopo il 1200, forse nel Trecento, perciò il perimetro potrebbe essere troppo largo per il 1200 circa. La scheda del catalogo dei beni culturali descrive una basilica a tre navate con facciata centrale sopraelevata e copertura a due falde in coppi. Il modello assegna alla navata centrale la metà mediana del perimetro, con muri fino alla gronda di 14 m e un tetto a due falde di 22° con colmo a 16,8 m. Le navate laterali hanno tetti a una falda dalla gronda di 10,5 m, tre quarti dell’altezza della navata come nel tipo di chiesa dell’atlante. Pendenze e altezze sono dedotte, non misurate (C). L’abside resta sotto il tetto della navata. I mosaici parietali sono all’interno e non sono modellati. Andreescu ne data la prima campagna alla seconda metà dell’XI secolo o intorno al 1100 e una seconda al tardo XII. Valenti colloca l’abside maggiore verso la metà dell’XI secolo. Nessun documento data le due campagne."
         },
         "grades": {
           "position": "C",
@@ -2362,9 +2444,14 @@
         },
         "sourceIds": [
           "lorenzoni-1992",
+          "john-deacon-1008",
+          "torcello-gorini-phases",
+          "torcello-fabric-2020",
           "torcello-cathedral-phases",
           "osm-torcello-cathedral",
-          "torcello-cathedral-iccd"
+          "torcello-cathedral-iccd",
+          "torcello-andreescu-1976",
+          "torcello-valenti-2026"
         ],
         "site": "torcello"
       }
@@ -2397,8 +2484,8 @@
           "it": "Torcello · Campanile della cattedrale"
         },
         "note": {
-          "en": "The standing bell tower marks the medieval complex. The modern outline is carried back provisionally. The 55 m model height is approximate. The regional heritage record describes the eleventh-century tower with a pavilion roof of curved tiles, and a 2016 photograph shows the low four-sided roof of the standing tower. The model caps the shaft with a four-sided pyramid at the 22° pitch of the atlas tile roofs, rising 1.7 m. The pitch is inferred, not measured (C).",
-          "it": "Il campanile visibile oggi individua il complesso medievale. Il perimetro attuale è riportato alle due edizioni in via provvisoria. L’altezza di 55 m è indicativa. La scheda regionale descrive la torre dell’XI secolo con copertura a padiglione in coppi e una fotografia del 2016 mostra il basso tetto a quattro falde della torre attuale. Il modello chiude la canna con una piramide a quattro falde alla pendenza di 22° dei tetti in coppi dell’atlante, alta 1,7 m. La pendenza è dedotta, non misurata (C)."
+          "en": "The regional record dates the bell tower to the eleventh century, after a guide of 1939. Gorini distinguishes a stone socle built like the cathedral’s, alterations, the main brick shaft, a repair with the west windows and a modern north side. He gives no year for the shaft. The tower’s presence in this edition is inferred from the eleventh-century dating (C). The modern outline is carried back provisionally. The 55 m model height is approximate. The regional record describes a pavilion roof of curved tiles, and a 2016 photograph shows the low four-sided roof of the standing tower. The model caps the shaft with a four-sided pyramid at the 22° pitch of the atlas tile roofs, rising 1.7 m. The pitch is inferred, not measured (C).",
+          "it": "La scheda regionale data il campanile all’XI secolo, sulla base di una guida del 1939. Gorini distingue uno zoccolo in pietra costruito come quello della cattedrale, alcune modifiche, la canna principale in laterizio, un restauro con le finestre occidentali e un lato nord moderno. Non indica un anno per la canna. La presenza della torre in questa edizione è dedotta dalla datazione all’XI secolo (C). Il perimetro attuale è riportato alle due edizioni in via provvisoria. L’altezza di 55 m è indicativa. La scheda regionale descrive una copertura a padiglione in coppi e una fotografia del 2016 mostra il basso tetto a quattro falde della torre attuale. Il modello chiude la canna con una piramide a quattro falde alla pendenza di 22° dei tetti in coppi dell’atlante, alta 1,7 m. La pendenza è dedotta, non misurata (C)."
         },
         "grades": {
           "position": "C",
@@ -2412,7 +2499,8 @@
           "torcello-cathedral-phases",
           "osm-torcello-campanile",
           "torcello-campanile-iccd",
-          "torcello-campanile-photo-2016"
+          "torcello-campanile-photo-2016",
+          "torcello-gorini-phases"
         ],
         "site": "torcello"
       }
@@ -2963,18 +3051,22 @@
       "kind": "surface",
       "height": 0,
       "note": {
-        "en": "The earlier church still stood around 1000 with the mosaic floor raised under Bishop Deusdedit II (864–867). A promise in 999 and a gift in 1001 name Bishop Valerio. John the Deacon writes that in 1008 Doge Pietro II had the ageing house and church of Santa Maria renewed when his son Orso became bishop. The colour indicates the mosaic floor within a proposed 31 × 17 m rectangle, using the earlier church as a guide. The floor’s exact limits, the walls, their height and the roof remain unknown.",
-        "it": "Intorno al Mille la chiesa precedente era ancora in piedi con il pavimento a mosaico rialzato sotto il vescovo Deusdedit II (864–867). Una promessa del 999 e una donazione del 1001 nominano il vescovo Valerio. Secondo Giovanni Diacono nel 1008, quando suo figlio Orso divenne vescovo, il doge Pietro II fece rinnovare la casa e la chiesa di Santa Maria, ormai fatiscenti. Il colore indica il pavimento a mosaico entro un rettangolo ipotetico di 31 × 17 m ricavato dalla chiesa più antica. Restano incerti i limiti esatti del pavimento, i muri, la loro altezza e il tetto."
+        "en": "The earlier church still stood around 1000 with a ninth-century mosaic floor, attributed to Bishop Deusdedit II (864–867) largely from its style. Valenti assigns the wall paintings found in 2020 probably to the same rebuilding. No source read attests wall mosaics or a bell tower at this date. A promise in 999 and a gift in 1001 name Bishop Valerio. John the Deacon writes that Doge Pietro II had the ageing house and church of Santa Maria renewed when his son Orso became bishop, an event placed in 1008. He does not name Torcello there. Lorenzoni considers the identification very probable, so the earlier church’s survival to c. 1000 is inferred (C). The colour indicates the mosaic floor within a proposed 31 × 17 m rectangle, using the first church as a guide. The 2020 study of the walls suggests that the ninth-century church was almost twice the size of the first, so the rectangle may be too small. The floor’s exact limits, the walls, their height and the roof remain unknown.",
+        "it": "Intorno al Mille la chiesa precedente era ancora in piedi con un pavimento a mosaico del IX secolo, attribuito al vescovo Deusdedit II (864–867) soprattutto in base allo stile. Valenti assegna probabilmente alla stessa ricostruzione le pitture murali scoperte nel 2020. Nessuna fonte letta attesta mosaici parietali o un campanile in questa data. Una promessa del 999 e una donazione del 1001 nominano il vescovo Valerio. Secondo Giovanni Diacono nel 1008, quando suo figlio Orso divenne vescovo, il doge Pietro II fece rinnovare la casa e la chiesa di Santa Maria, ormai fatiscenti. Giovanni non nomina Torcello in quel passo. Lorenzoni ritiene l’identificazione assai probabile, perciò la sopravvivenza della chiesa precedente fino al 1000 circa è dedotta (C). Il colore indica il pavimento a mosaico entro un rettangolo ipotetico di 31 × 17 m ricavato dalla prima chiesa. Lo studio delle murature del 2020 suggerisce che la chiesa del IX secolo fosse grande quasi il doppio della prima, perciò il rettangolo potrebbe essere troppo piccolo. Restano incerti i limiti esatti del pavimento, i muri, la loro altezza e il tetto."
       },
       "grades": {
         "height": "N",
         "roof": "N",
-        "date": "B"
+        "date": "C"
       },
       "sourceIds": [
         "saame-murano-999",
         "torcello-gift-1001",
         "john-deacon-1008",
+        "lorenzoni-1992",
+        "torcello-valenti-2026",
+        "torcello-gorini-phases",
+        "torcello-fabric-2020",
         "torcello-cathedral-phases",
         "torcello-scavata-church-sequence",
         "osm-torcello"
