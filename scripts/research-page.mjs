@@ -1,5 +1,6 @@
 // Builds the data behind the public research page (/research/ and /it/research/) from the hand-written
-// directory: one JSON index, a CSV of the sources and an HTML fragment for each public research note.
+// directory: one JSON index, whole and in parts, a CSV of the sources and the HTML of each public research note.
+import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { Marked } from 'marked'
@@ -17,6 +18,10 @@ import { sitemap, sitemapFile } from './sitemap.mjs'
 
 export const githubBase = 'https://github.com/Xpo8-veniceXplorer/venice-over-time/blob/main/'
 export const indexFile = 'research/directory.json'
+// Googlebot reads only the first 2 MB of each file, so the page loads the index in parts below that size. The whole
+// index stays at directory.json for readers to download.
+export const partFile = n => `research/directory/${n}.json`
+export const partLimit = 1_500_000
 export const sourcesFile = 'research/sources.csv'
 // The map's place panel reads this small file rather than the whole index or the evidence code behind it.
 export const placeFormsFile = 'research/place-forms.json'
@@ -24,7 +29,8 @@ export const placeFormsFile = 'research/place-forms.json'
 // place, when that place first opens. It stays out of the map's startup script and out of the detailed sites' evidence records.
 export const placeHistoryFile = id => `research/place-histories/${id}.json`
 const historiesData = 'research/data/place-histories.json'
-export const noteFile = path => 'research/note/' + path.replace(/^research\/notes\//, '').replace(/\.md$/, '').replace(/\//g, '--') + '.html'
+// A note's HTML is a string inside JSON, so that search engines never list the bare fragment as a page.
+export const noteFile = path => 'research/note/' + path.replace(/^research\/notes\//, '').replace(/\.md$/, '').replace(/\//g, '--') + '.json'
 
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
 
@@ -181,6 +187,22 @@ export function buildIndex(root = repoRoot) {
   }
 }
 
+/** The index as parts of at most `limit` bytes. src/research/app.js joins their lists again in order. */
+export function indexParts(index, limit = partLimit) {
+  const parts = [{}]
+  let size = 0
+  const room = bytes => {
+    if (size && size + bytes > limit) { parts.push({}); size = 0 }
+    size += bytes
+    return parts.at(-1)
+  }
+  for (const [key, value] of Object.entries(index)) {
+    if (!Array.isArray(value)) { room(Buffer.byteLength(JSON.stringify(value)) + key.length + 4)[key] = value; continue }
+    for (const item of value) (room(Buffer.byteLength(JSON.stringify(item)) + key.length + 6)[key] ??= []).push(item)
+  }
+  return parts
+}
+
 const csvCell = value => /[",\n]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value
 
 /** Every catalogued source as CSV, for spreadsheets. */
@@ -199,9 +221,10 @@ export function researchAssets(root = repoRoot) {
     if (!note.rendered) continue
     const { html, headings } = renderNote(note.path, readFileSync(join(root, note.path), 'utf8'))
     note.headings = headings
-    assets.set(noteFile(note.path), html)
+    assets.set(noteFile(note.path), JSON.stringify(html))
   }
   assets.set(indexFile, JSON.stringify(index))
+  indexParts(index).forEach((part, n) => assets.set(partFile(n), JSON.stringify(part)))
   for (const [id, history] of Object.entries(JSON.parse(readFileSync(join(root, historiesData), 'utf8'))))
     assets.set(placeHistoryFile(id), JSON.stringify(history))
   assets.set(placeFormsFile, JSON.stringify(Object.fromEntries(index.places.filter(place => place.forms.length).map(place => [place.id, place.forms]))))
@@ -214,8 +237,13 @@ export function researchPagePlugin() {
   let assets
   return {
     name: 'research-directory-page',
+    transformIndexHtml(html) {
+      if (!html.includes('data-parts=""')) return
+      assets ??= researchAssets()
+      return html.replace('data-parts=""', `data-parts="${[...assets.keys()].filter(path => path.startsWith('research/directory/')).length}"`)
+    },
     generateBundle() {
-      for (const [fileName, source] of researchAssets()) this.emitFile({ type: 'asset', fileName, source })
+      for (const [fileName, source] of assets ?? researchAssets()) this.emitFile({ type: 'asset', fileName, source })
     },
     configureServer(server) {
       const research = join(repoRoot, 'research')
@@ -225,10 +253,10 @@ export function researchPagePlugin() {
       })
       server.middlewares.use((req, res, next) => {
         const path = decodeURIComponent(req.url?.slice(1).split('?')[0] ?? '')
-        if (path !== indexFile && path !== sourcesFile && path !== placeFormsFile && !path.startsWith('research/place-histories/') && !path.startsWith('research/note/')) return next()
+        if (path !== indexFile && path !== sourcesFile && path !== placeFormsFile && !path.startsWith('research/directory/') && !path.startsWith('research/place-histories/') && !path.startsWith('research/note/')) return next()
         assets ??= researchAssets()
         if (!assets.has(path)) return next()
-        res.setHeader('Content-Type', path.endsWith('.json') ? 'application/json' : path.endsWith('.csv') ? 'text/csv; charset=utf-8' : 'text/html; charset=utf-8')
+        res.setHeader('Content-Type', path.endsWith('.json') ? 'application/json' : 'text/csv; charset=utf-8')
         res.end(assets.get(path))
       })
     },

@@ -96,27 +96,16 @@ Resources:
         import cf from 'cloudfront'
 
         const store = cf.kvs()
-        const documents = {
-          '/': '/',
-          '/index.html': '/',
-          '/it': '/it/',
-          '/it/': '/it/',
-          '/it/index.html': '/it/',
-          '/research': '/research/',
-          '/research/': '/research/',
-          '/research/index.html': '/research/',
-          '/it/research': '/it/research/',
-          '/it/research/': '/it/research/',
-          '/it/research/index.html': '/it/research/',
-          '/about': '/about/',
-          '/about/': '/about/',
-          '/about/index.html': '/about/',
-          '/it/about': '/it/about/',
-          '/it/about/': '/it/about/',
-          '/it/about/index.html': '/it/about/',
+        const page = /^\/(?:it\/)?(?:(?:research|about|places|dates)\/)?$|^\/(?:it\/)?(?:places|dates)\/[a-z0-9-]+\/$/
+
+        // As documentPage in scripts/release/pages.mjs.
+        function documentPage(path) {
+          const named = path.replace(/\/(?:index\.html)?$/, '') + '/'
+          return page.test(named) ? named : ''
         }
+
         const manifest = '/collection-manifest.json'
-        const lasting = ['/robots.txt', '/sitemap.xml', '/social-card.jpg']
+        const lasting = ['/robots.txt', '/sitemap.xml', '/social-card.jpg', '/favicon.png']
         const immutable = 'public, max-age=31536000, immutable'
 
         function reply(statusCode, headers) {
@@ -148,7 +137,7 @@ Resources:
           // Only pages leave the former address. A tab still open there keeps loading its
           // release's files, which a redirect to another origin would block. The first
           // publish after the stack's update sets "pages", once the new name resolves.
-          const visited = documents[release ? release[2] || '/' : path]
+          const visited = documentPage(release ? release[2] || '/' : path)
           if (visited && request.headers.host.value === '${FormerDomainName}' && await read('pages'))
             return reply(301, {
               location: 'https://${DomainName}' + (release ? '/releases/' + release[1] : '') + visited +
@@ -163,7 +152,7 @@ Resources:
               return reply(401, { 'www-authenticate': 'Basic realm="Venice over time preview", charset="UTF-8"' })
           }
 
-          const current = documents[path] || (path === manifest ? manifest : '')
+          const current = documentPage(path) || (path === manifest ? manifest : '')
           if (current || lasting.includes(path)) {
             const version = await read('current')
             if (!/^[a-f0-9]{64}$/.test(version)) return reply(503, {})
@@ -183,7 +172,7 @@ Resources:
           if (!release) return reply(404, {})
           const version = release[1]
           const asset = release[2] || ''
-          const document = documents[asset || '/']
+          const document = documentPage(asset || '/')
           if (document && asset !== document)
             return reply(308, {
               location: '/releases/' + version + document + search(request.querystring),
@@ -191,6 +180,27 @@ Resources:
             })
           if (document) request.uri = '/releases/' + version + document + 'index.html'
           return request
+        }
+
+  # Each release keeps its own copy of every page. A release from before the pages named their
+  # address in the HTML gets it in a header, so that search engines list the plain address.
+  PinnedPageResponse:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub '${AWS::StackName}-pinned-page'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Names the plain address of a release's own copy of a page
+        Runtime: cloudfront-js-2.0
+      FunctionCode: !Sub |
+        function handler(event) {
+          const response = event.response
+          const release = event.request.uri.match(/^\/releases\/[a-f0-9]{64}(\/.*)$/)
+          // One research document serves every entry, and its script names the address of the one it shows.
+          const entry = release && release[1].includes('/research/') && Object.keys(event.request.querystring).length
+          if (release && !entry && response.statusCode === 200)
+            response.headers.link = { value: '<https://${DomainName}' + release[1].replace(/index\.html$/, '') + '>; rel="canonical"' }
+          return response
         }
 
   Certificate:
@@ -228,6 +238,20 @@ Resources:
             OriginAccessControlId: !GetAtt OriginAccessControl.Id
             S3OriginConfig:
               OriginAccessIdentity: ''
+        CacheBehaviors:
+          # The pages of a release, which end in a slash, as opposed to its files.
+          - PathPattern: /releases/*/
+            TargetOriginId: releases
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            FunctionAssociations:
+              - EventType: viewer-request
+                FunctionARN: !GetAtt ViewerRequest.FunctionMetadata.FunctionARN
+              - EventType: viewer-response
+                FunctionARN: !GetAtt PinnedPageResponse.FunctionMetadata.FunctionARN
         DefaultCacheBehavior:
           TargetOriginId: releases
           ViewerProtocolPolicy: redirect-to-https

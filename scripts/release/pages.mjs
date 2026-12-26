@@ -5,9 +5,16 @@
 // as it answers, and publish-aws.mjs stores them under pages/<version>/.
 import { URL } from 'node:url'
 
-export const documents = new Map(['/', '/it/', '/research/', '/it/research/', '/about/', '/it/about/'].flatMap(page =>
-  [...new Set([page, page.slice(0, -1) || '/', page + 'index.html'])].map(path => [path, page])))
-export const pages = [...new Set(documents.values())]
+const page = /^\/(?:it\/)?(?:(?:research|about|places|dates)\/)?$|^\/(?:it\/)?(?:places|dates)\/[a-z0-9-]+\/$/
+
+/** The page a path names, with its slash, or undefined for a path that names none. @param {string} path */
+export function documentPage(path) {
+  const named = path.replace(/\/(?:index\.html)?$/, '') + '/'
+  return page.test(named) ? named : undefined
+}
+// Files that search engines and link previews fetch at one lasting address. They answer there without a redirect, and
+// expire within the hour because the next release can change them.
+export const lasting = ['/robots.txt', '/sitemap.xml', '/social-card.jpg', '/favicon.png']
 // Browsers and shared caches check for a new release on every visit.
 export const pageCache = 'public, max-age=0, must-revalidate'
 const placeholder = 'data-release=""'
@@ -26,6 +33,6 @@ export function publicPage(html, version, page) {
     .replace(/(\s(?:href|src|srcset)=")([^"?#]+)([^"]*")/g, (match, attribute, path, rest) => {
       if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(path)) return match
       const { pathname } = new URL(path, 'http://atlas' + page)
-      return attribute + (documents.get(pathname) ?? release + pathname) + rest
+      return attribute + (documentPage(pathname) ?? (lasting.includes(pathname) ? pathname : release + pathname)) + rest
     })
 }

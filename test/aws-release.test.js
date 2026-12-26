@@ -4,8 +4,8 @@ import { once } from 'node:events'
 import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { objectHeaders, writePages } from '../scripts/release/publish-aws.mjs'
-import { pageCache, pages as entryPages, publicPage } from '../scripts/release/pages.mjs'
+import { objectHeaders, pagePaths, writePages } from '../scripts/release/publish-aws.mjs'
+import { pageCache, publicPage } from '../scripts/release/pages.mjs'
 import { createStageServer, immutable, types } from '../scripts/release/serve.mjs'
 
 const version = 'a'.repeat(64)
@@ -13,11 +13,10 @@ const site = 'atlas.example'
 const formerSite = 'former.example'
 const template = await readFile(new URL('../infra/aws/atlas.yml', import.meta.url), 'utf8')
 
-// The CloudFront function is inline in the template. Run it with a stand-in
-// for the key value store that CloudFront provides.
-function viewerRequest(values) {
+// The CloudFront functions are inline in the template, under their resources' names.
+function functionCode(resource) {
   const lines = template.split('\n')
-  const start = lines.findIndex(line => line.trim() === 'FunctionCode: !Sub |')
+  const start = lines.findIndex((line, i) => i > lines.indexOf(`  ${resource}:`) && line.trim() === 'FunctionCode: !Sub |')
   const indent = lines[start].search(/\S/) + 2
   const body = []
   for (const line of lines.slice(start + 1)) {
@@ -27,6 +26,13 @@ function viewerRequest(values) {
   // CloudFormation fills in the template's own names.
   const code = body.join('\n').replaceAll('${DomainName}', site).replaceAll('${FormerDomainName}', formerSite)
   assert.doesNotMatch(code, /\$\{/)
+  assert.ok(Buffer.byteLength(code) < 10_240, 'CloudFront takes functions up to 10 KB')
+  return code
+}
+
+// Run the request function with a stand-in for the key value store that CloudFront provides.
+function viewerRequest(values) {
+  const code = functionCode('ViewerRequest')
   assert.match(code, /^import cf from 'cloudfront'$/m)
   const cf = {
     kvs: () => ({
@@ -76,7 +82,7 @@ async function withStage(files, run) {
 test('the CloudFront function redirects and serves each path as the staging server does', async () => {
   const handler = viewerRequest({ access: 'public', current: version })
   const pages = ['index.html', 'it/index.html', 'research/index.html', 'it/research/index.html', 'about/index.html', 'it/about/index.html']
-  const files = Object.fromEntries([...pages, 'collection-manifest.json', 'assets/app.js', 'robots.txt', 'sitemap.xml', 'social-card.jpg'].map(path => [path, path]))
+  const files = Object.fromEntries([...pages, 'collection-manifest.json', 'assets/app.js', 'robots.txt', 'sitemap.xml', 'social-card.jpg', 'favicon.png', 'places/index.html', 'places/arsenale/index.html'].map(path => [path, path]))
   const release = '/releases/' + version
   const urls = [
     '/', '/index.html', '/it', '/it/', '/it/index.html', '/research', '/research/', '/research/index.html',
@@ -84,7 +90,7 @@ test('the CloudFront function redirects and serves each path as the staging serv
     '/?era=c1729&view=3d&cam=12.32712%2C45.43494%2C18.00%2C60.0%2C349.0', '/it/?place=san-marco&a=1&a=2',
     release, release + '/', release + '/index.html', release + '/it', release + '/it/', release + '/research',
     release + '/it/research/index.html', release + '/about', release + '/it/about/', release + '/?era=1500', release + '/assets/app.js',
-    '/robots.txt', '/sitemap.xml', '/social-card.jpg', release + '/robots.txt',
+    '/robots.txt', '/sitemap.xml', '/social-card.jpg', '/favicon.png', '/places', '/places/arsenale', '/places/arsenale/', release + '/places/arsenale', release + '/places/arsenale/', release + '/robots.txt',
     '/assets/app.js', '/releases/abc/app.js', '/current/index.html',
   ]
   await withStage(files, async (stage, origin) => {
@@ -110,18 +116,19 @@ const documentHTML = page => `<html lang="en" data-release=""><link rel="alterna
 
 test('a plain address serves its release pages without a redirect, as the staging server does', async () => {
   const handler = viewerRequest({ access: 'public', current: version, pages: version })
+  const entryPages = ['/', '/it/', '/research/', '/it/research/', '/about/', '/it/about/', '/places/', '/it/dates/', '/places/ponte-di-rialto/', '/it/dates/c1200/']
   const files = Object.fromEntries(entryPages.map(page => [page.slice(1) + 'index.html', documentHTML(page)]))
   await withStage({ ...files, 'collection-manifest.json': '{}' }, async (stage, origin) => {
     const stored = join(stage, 'pages', version)
-    assert.deepEqual(await writePages(join(stage, 'releases', version), stored, version), Object.keys(files))
+    assert.deepEqual(await writePages(join(stage, 'releases', version), stored, version, [...Object.keys(files), 'assets/app.js']), Object.keys(files))
     // The pages' own relative links need the slash, as from /it to /it/research/.
-    for (const [url, target] of [['/index.html', '/'], ['/it?era=1500', '/it/?era=1500'], ['/research', '/research/'], ['/it/research/index.html', '/it/research/'], ['/it/about', '/it/about/']]) {
+    for (const [url, target] of [['/index.html', '/'], ['/it?era=1500', '/it/?era=1500'], ['/research', '/research/'], ['/it/research/index.html', '/it/research/'], ['/it/about', '/it/about/'], ['/places/ponte-di-rialto', '/places/ponte-di-rialto/'], ['/it/dates/c1200/index.html', '/it/dates/c1200/']]) {
       const expected = await fetch(origin + url, { redirect: 'manual' })
       const result = await handler(viewerEvent(url))
       assert.deepEqual([expected.status, result.statusCode], [307, 307], url)
       assert.deepEqual([expected.headers.get('location'), result.headers.location.value], [target, target], url)
     }
-    for (const url of ['/', '/?era=1500&place=x', '/it/', '/research/', '/it/research/', '/about/', '/it/about/']) {
+    for (const url of ['/', '/?era=1500&place=x', '/it/', '/research/', '/it/research/', '/about/', '/it/about/', '/places/', '/it/dates/', '/places/ponte-di-rialto/', '/it/dates/c1200/']) {
       const expected = await fetch(origin + url, { redirect: 'manual' })
       assert.equal(expected.status, 200, url)
       assert.equal(expected.headers.get('cache-control'), pageCache, url)
@@ -190,7 +197,7 @@ test('S3 objects carry the headers the staging server sends', async () => {
   const paths = [
     ...Object.keys(types).map(extension => 'sample' + extension),
     'roofscape/0_0.json.gz', 'assets/blocks-c1200.geojson-x.gz', 'sample.bin',
-    'modern/lagoon-context.geojson', 'modern/lagoon-context.geojson.gz', 'robots.txt', 'sitemap.xml', 'social-card.jpg',
+    'modern/lagoon-context.geojson', 'modern/lagoon-context.geojson.gz', 'robots.txt', 'sitemap.xml', 'social-card.jpg', 'favicon.png',
   ]
   await withStage(Object.fromEntries(paths.map(path => [path, path])), async (stage, origin) => {
     for (const path of paths) {
@@ -218,4 +225,23 @@ test('only the publishing workflow’s runs on main can use the deploy role, and
   assert.match(publish, /id-token: write/)
   assert.doesNotMatch(publish, /npm (ci|install)/)
   assert.match(workflow, new RegExp('SITE: https://' + template.match(/DomainName:\n\s+Type: String\n\s+Default: (\S+)/)[1] + '\n'))
+})
+
+test('a release’s own copy of a page names its plain address, and its files and single research entries do not', () => {
+  const handler = new Function(functionCode('PinnedPageResponse') + '\nreturn handler')()
+  const release = '/releases/' + version
+  const link = (url, statusCode = 200) => handler({ ...viewerEvent(url), response: { statusCode, headers: {} } }).headers.link?.value
+  const canonical = path => `<https://${site}${path}>; rel="canonical"`
+  // The function may see the address as the visitor asked for it or as the request function rewrote it.
+  for (const [url, path] of [
+    ['/', '/'], ['/index.html', '/'], ['/?era=1500&place=x', '/'], ['/it/about/', '/it/about/'], ['/research/', '/research/'], ['/places/arsenale/', '/places/arsenale/'],
+  ]) assert.equal(link(release + url), canonical(path), url)
+  assert.equal(link(release + '/research/?place=arsenale'), undefined)
+  assert.equal(link(release + '/absent/', 404), undefined)
+  assert.equal(link('/pages/' + version + '/index.html'), undefined)
+})
+
+test('the pages of a release are its entry pages and its place and date pages', () => {
+  const paths = ['index.html', 'it/index.html', 'places/index.html', 'it/places/arsenale/index.html', 'dates/c1200/index.html']
+  assert.deepEqual(pagePaths([...paths, 'assets/app.js', 'reviews/index.html', 'places/arsenale/more/index.html', 'research/note/a.json']), paths)
 })

@@ -6,12 +6,9 @@ import { extname, join, resolve } from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pipeline } from 'node:stream/promises'
 import { pathToFileURL, URL } from 'node:url'
-import { documents, pageCache, publicPage } from './pages.mjs'
+import { documentPage, lasting, pageCache, publicPage } from './pages.mjs'
 
 const manifest = '/collection-manifest.json'
-// Files that search engines and link previews fetch at one lasting address. They answer there without a redirect, and
-// expire within the hour because the next release can change them.
-const lasting = ['/robots.txt', '/sitemap.xml', '/social-card.jpg']
 export const lagoon = '/modern/lagoon-context.geojson'
 export const types = {
   '.css': 'text/css; charset=utf-8',
@@ -67,7 +64,7 @@ export function createStageServer(directory) {
     }
 
     try {
-      const current = documents.get(path) || (path === manifest && manifest)
+      const current = documentPage(path) || (path === manifest && manifest)
       if (current || lasting.includes(path)) {
         const target = await readlink(join(stage, 'current')).catch(error => {
           if (error.code !== 'ENOENT') throw error
@@ -75,7 +72,7 @@ export function createStageServer(directory) {
         })
         if (!/^releases\/[a-f0-9]{64}$/.test(target)) return reply(response, 503)
         if (current) {
-          const page = documents.has(path) &&
+          const page = current !== manifest &&
             publicPage(await readFile(join(stage, target, current, 'index.html'), 'utf8'), target.slice('releases/'.length), current)
           if (!page) return reply(response, 307, { Location: '/' + target + current + search })
           // The pages build some links from their own address, so it needs its slash.
@@ -93,7 +90,7 @@ export function createStageServer(directory) {
       const release = path.match(/^\/releases\/([a-f0-9]{64})(\/.*)?$/)
       if (!release) return reply(response, 404)
       const [, version, asset = ''] = release
-      const document = documents.get(asset || '/')
+      const document = documentPage(asset || '/')
       if (document && asset !== document)
         return reply(response, 308, { Location: '/releases/' + version + document + search, 'Cache-Control': immutable })
       const file = join(stage, 'releases', version, document ? document + 'index.html' : asset)

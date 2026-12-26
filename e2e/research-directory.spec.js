@@ -132,11 +132,29 @@ test('each entry names its own address for search engines, and a missing entry s
   await page.goto('/research/')
   await expect(canonical).toHaveAttribute('href', origin + '/research/')
   await page.locator('a[href="?place=ponte-di-rialto"]').first().click()
-  await expect(canonical).toHaveAttribute('href', origin + '/research/?place=ponte-di-rialto')
+  await expect(canonical).toHaveAttribute('href', origin + '/places/ponte-di-rialto/')
   await expect(page).toHaveTitle(/^Ponte di Rialto \(Rialto Bridge\)/)
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Ponte di Rialto, .+ dated events/)
-  await expect(page.locator('link[hreflang="it"]')).toHaveAttribute('href', origin + '/it/research/?place=ponte-di-rialto')
+  await expect(page.locator('link[hreflang="it"]')).toHaveAttribute('href', origin + '/it/places/ponte-di-rialto/')
   await page.goto('/research/?place=nowhere')
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
   await expect(canonical).toHaveCount(0)
+})
+
+test('a place reads without JavaScript at its own address and leads to its dates and the map', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    await page.goto('/#reader')
+    await page.locator('#read-ponte-di-rialto h2 a').click()
+    await expect(page).toHaveURL(/\/places\/ponte-di-rialto\/$/)
+    await expect(page.locator('.event', { hasText: 'Broken in the Tiepolo conspiracy' })).toBeVisible()
+    await page.getByRole('link', { name: 'c. 1729', exact: true }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Venice c. 1729')
+    await page.locator('#lang').click()
+    await expect(page).toHaveURL(/\/it\/dates\/c1729\/$/)
+    await expect(page.getByRole('link', { name: 'Apri sulla mappa' })).toHaveJSProperty('href', new URL('/it/?era=c1729', baseURL).href)
+  } finally {
+    await context.close()
+  }
 })

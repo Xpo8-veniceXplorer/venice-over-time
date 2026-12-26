@@ -20,7 +20,7 @@
   --parch-2: #e7dabf;
   --parch-ink: #7a5a2e;
 
-  --cleared: #2e7a4c;      --cleared-soft: #e3f1e8;
+  --cleared: #2c7649;      --cleared-soft: #e3f1e8;
   --holder: #245f96;       --holder-soft: #e3edf7;
   --own: #5f55a8;          --own-soft: #ebe9f7;
   --unverified: #94600e;   --unverified-soft: #f7eedb;
@@ -54,6 +54,8 @@ body {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
+/* Beside text of a similar tone, colour alone does not mark a link. */
+.site-footer a, .ab-hero__help a { text-decoration: underline; text-underline-offset: 2px; }
 
 h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
 h2 { font-size: 1.15rem; font-weight: 650; }

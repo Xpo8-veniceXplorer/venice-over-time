@@ -56,8 +56,11 @@ const sprite = `<svg class="ab-sprite" width="0" height="0" aria-hidden="true"><
   <symbol id="ab-i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </defs></svg>`
 
-// The map's header (the mast in src/template.js), as the research page draws it, with the About tab current.
-function header(locale, root) {
+/**
+ * The map's header (the mast in src/template.js), as the research page draws it, for the pages rendered at build time.
+ * `page` is this page's address below its language's root. The About tab is current on the About page alone.
+ */
+export function header(locale, root, page = 'about/') {
   const r = researchCopy[locale]
   const t = copy[locale]
   const other = locale === 'en' ? 'it' : 'en'
@@ -66,8 +69,8 @@ function header(locale, root) {
   return `<header class="site-header"><div class="site-header__inner">
     <div class="brand"><a class="brand__mark" href="https://venicexplorer.com/"><picture><source media="(max-width: 1040px)" srcset="${root}/vx-pin.svg"><img class="brand__logo" src="${root}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"></picture></a>
       <span class="brand__divider" aria-hidden="true"></span><span class="brand__text"><b>${h(r.brand)}</b><small>${h(r.releaseStatus)} · ${h(editions(locale)[0].year)}–${h(r.today)}</small></span></div>
-    <nav class="sections" aria-label="${h(r.mainNav)}"><a class="section-tab" href="${mapPath}">${icon('map', root)}${h(r.mapTab)}</a><a class="section-tab" href="${root}${locale === 'it' ? '/it' : ''}/research/">${icon('book', root)}${h(r.research)}</a><a class="section-tab" href="./" aria-current="page">${icon('info', root)}${h(t.about)}</a></nav>
-    <div class="site-actions"><a id="lang" class="mast-btn" href="${root}${other === 'it' ? '/it' : ''}/about/" lang="${other}" aria-label="${other === 'it' ? 'Italiano' : 'English'}">${icon('globe', root)}${other.toUpperCase()}</a>
+    <nav class="sections" aria-label="${h(r.mainNav)}"><a class="section-tab" href="${mapPath}">${icon('map', root)}${h(r.mapTab)}</a><a class="section-tab" href="${root}${locale === 'it' ? '/it' : ''}/research/">${icon('book', root)}${h(r.research)}</a><a class="section-tab" href="${root}${locale === 'it' ? '/it' : ''}/about/"${page === 'about/' ? ' aria-current="page"' : ''}>${icon('info', root)}${h(t.about)}</a></nav>
+    <div class="site-actions"><a id="lang" class="mast-btn" href="${root}${other === 'it' ? '/it' : ''}/${page}" lang="${other}" aria-label="${other === 'it' ? 'Italiano' : 'English'}">${icon('globe', root)}${other.toUpperCase()}</a>
       <a class="mast-btn mast-btn--contribute" href="${h(contributingGuides[locale])}"${out} aria-label="${h(r.contribute)}">${icon('github', root)}<span>${h(r.contribute)}</span></a>
       <a class="mast-btn mast-btn--github" href="${h(repository)}"${out} aria-label="GitHub" title="GitHub">${icon('github', root)}</a>
       <details class="more-menu"><summary class="mast-btn"><span>${h(r.more)}</span>${icon('cd', root)}</summary><nav aria-label="${h(r.more)}">

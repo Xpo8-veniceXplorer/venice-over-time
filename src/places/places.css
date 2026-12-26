@@ -1,0 +1,15 @@
+/* The place and date pages (src/places/page.js), on the research page's styles. */
+.places-lede { max-width: 72ch; }
+.places-lede p { margin-top: 12px; color: var(--ink-2); }
+.places-thumb { display: block; width: min(100%, 384px); height: auto; margin-top: 20px; border-radius: var(--radius); }
+.place-doc .section { margin-top: 44px; }
+.place-doc .section > h2 { margin-bottom: 14px; }
+.place-doc .events { margin-top: 0; }
+.place-doc .event h3 a, .places-list a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.event__sources a { text-decoration: underline; text-underline-offset: 2px; }
+.places-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 28px; }
+.places-list li { padding: 9px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.places-list small { display: block; color: var(--ink-3); }
+.places-list--dated li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; }
+.places-list--dated { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.places-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 48px; }
