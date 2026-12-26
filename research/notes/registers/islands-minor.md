@@ -35,11 +35,11 @@ The original register also linked ten pages of Corner’s *Notizie storiche* (17
 | --- | --- | --- | --- |
 | San Servolo | way 172262441 | 819 (monks) | Venice International University and other bodies |
 | San Lazzaro degli Armeni | way 23074594 | 1182 (hospital) | Mekhitarist monastery |
-| San Clemente | way 23074603 | 1141 (hospice) | Hotel |
+| San Clemente | way 23074603 | About 1141–1143 (church and hospital, after Dandolo) | Hotel |
 | La Grazia | way 47207246 | 1264 (grant) | Former hospital, privately owned |
 | Santo Spirito | way 23074615 | Before 1409 (canons) | Ruins, State property |
 | Sant'Angelo della Polvere | way 23124038 | Before 1474 (nuns) | Ruins |
-| San Secondo | way 23074644 | 1034 (nuns) | Ruin |
+| San Secondo | way 23074644 | September 1089 (church); 1034 is tradition | Ruin |
 | San Giorgio in Alga | way 23074658 | 1228 (consecration) | Ruins |
 | Lazzaretto Vecchio | way 8418972 | 1249 (church, after the 1847 text); 1423 (lazaret) | Future lagoon museum |
 | Poveglia | relation 3375307 | 9th century (settlement) | Abandoned |
@@ -53,7 +53,7 @@ The original register also linked ten pages of Corner’s *Notizie storiche* (17
 | San Marco in Boccalama | Under water | 1328 (priory defended) | Lost |
 | Buel del Lovo | way 57688940 | Undated (fish-canning works) | Abandoned industrial buildings |
 | San Giuliano | way 40917075 | An old toll tower, gone by 1847; later buildings undated | Within the Parco San Giuliano |
-| San Giacomo in Paludo, Santa Cristina | ways 23077378, 23077749 | 1046; before 1325 (burano-torcello register) | Ruins; private |
+| San Giacomo in Paludo, Santa Cristina | ways 23077378, 23077749 | About 1146 (marsh granted for a hospice, after Dandolo); before 1325 (burano-torcello register) | Ruins; private |
 
 **Two Tresse.** The Trezze battery, between Tronchetto and Marghera on the Vittorio Emanuele canal, is the 19th-century fortified islet that OpenStreetMap names "Isola delle Tresse" (way 157271376). Isola Nuova delle Tresse (way 107637330), opposite Porto Marghera's second industrial zone, is a 20th-century fill of rubble and refuse, later a basin for dredged sediment; the Artificial Islands entry also calls it "Isola delle Tresse". The event list keeps them apart, and excludes the Nuova's fill from every edition before 1900, holding it in 1913.
 
@@ -85,9 +85,10 @@ The proposals and pending exceptions are recorded as an open question for the co
 
 **Flaminio Corner, *Notizie storiche delle chiese e monasteri di Venezia, e di Torcello* (1758).** Already in the directory. The island chapters give dated foundations. They summarise documents, so each date is C.
 
-- [San Secondo, p. 274](https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up): a small church and nunnery built by the Baffo family in 1034. Doge Vitale Falier granted revenues on 7 September 1089.
+- [San Secondo, p. 274](https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up): a small church and nunnery built by the Baffo family in 1034, which Corner gives as old tradition. The first record is Doge Vitale Falier's grant of September 1089, indiction 13, to the church of Santi Secondo ed Erasmo and those who live there. It survives in a copy of 1276 quoted in a judgment of 1284 ([Corner, *Ecclesiae Venetae* VI, p. 31](https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n47/mode/1up), [p. 32](https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n48/mode/1up)). The date is A. The grant names no nuns, island or day; 7 September is Corner's summary. The position on this island is C. An abbess is first named in July 1138 ([p. 5](https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n19/mode/1up)).
 - [Sant'Angelo di Contorta, p. 466](https://archive.org/details/notiziestoriched00corn/page/n539/mode/1up): an old Benedictine nunnery, suppressed in 1474. Carmelites from 1518 until about 1555, when the public authority took the island. This establishes the nunnery only before 1474.
-- [San Clemente, p. 485](https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up): Pietro Gattilesso's hospice for pilgrims "in una elevata Palude contigua al Canal Orfano", which Dandolo dates to 1141. Given to the canons of the Carità in 1432.
+- [San Clemente, p. 485](https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up): Pietro Gattilesso's hospice for pilgrims "in una elevata Palude contigua al Canal Orfano", which Corner dates to 1141 on Dandolo's authority. Dandolo states no year: a marginal addition puts the church and hospital between Doge Polani's eleventh and thirteenth years, about 1141–1143 ([p. 239](https://archive.org/details/rerumitalicarums121card/page/239/mode/1up)). The bishop of Castello gave up his claim to the place in October 1156 ([Corner's index, p. 50](https://archive.org/details/adecclesiasvene00corngoog/page/n62/mode/1up); [*Notizie storiche*, p. 486](https://archive.org/details/notiziestoriched00corn/page/n559/mode/1up)); the act itself was not read. Given to the canons of the Carità in 1432.
+- San Giacomo in Paludo: Dandolo dates Orso Badoer's grant of marsh between Murano and Mazzorbo, for a pilgrims' hospice, to Polani's sixteenth year, about 1146 ([p. 241](https://archive.org/details/rerumitalicarums121card/page/241/mode/1up)). Corner's 1046 is a century out, as [Cicogna V, p. 493](https://archive.org/details/delleinscrizioni05cico/page/n502/mode/1up), shows. The entry dates a grant of land, not a finished building. The "hospitale S. Jacobi" of 1186 is probably this one (C; [evidence](../early/gaps-lagoon-medieval-sites.md#early-hospital-islands)).
 - [San Servolo, p. 488](https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up): The [819 charter](https://saame.it/fonte/documenti-veneziani-venezia-2/) requires monks or clerics to maintain services on San Servolo. The page begins with the end of the San Clemente chapter. [Page 489](https://archive.org/details/notiziestoriched00corn/page/n562/mode/1up) gives 1109 for the nuns. The printed charter and commentary disagree on the year.
 
   [John the Deacon, p. 162](https://archive.org/details/cronachevenezian00mont/page/n205/mode/1up) names the church at Otto III’s night landing in 1001. The [grant printed by Corner, *Ecclesiae Venetae* V, pp. 107–108](https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up) conveys the church near the *canalem orphani* and its land, stone and timber buildings, vineyard, waters and service books to Abbess Vita and the nuns of Santi Basso e Leone of Metamauco. It requires the community to move. The charter prints February 1109, indiction II. [Corner’s commentary, p. 96](https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up) reads III and converts the Venetian year to February 1110. Use either February until an independent edition or the exemplar resolves the indiction. The date of the grant within that range is A. The church’s exact position, plan and continued use at the intervening dates remain inferences.
@@ -106,6 +107,8 @@ The proposals and pending exceptions are recorded as an open question for the co
 **Poveglia before the War of Chioggia.** [Daniele di Chinazzo, *Cronaca della guerra di Chioggia*, Daelli edition (1864), p. 74](https://archive.org/details/cronacadellaguer00chin/page/n83/mode/1up), read on the page image, says that when the Genoese withdrew in October 1379 they destroyed houses at Malamocco and Poveglia, leaving churches standing. The passage dates the destruction. It supplies neither the date of the inhabitants’ removal nor a plan of either village. [Angelo Antonio Frari (1837), p. 41](https://archive.org/details/cennistoricisull00frar/page/41/mode/1up), also checked on the page image, gives 1379 or 1380 for the transfer to Venice. The 1847 text on p. 487 below cites Frari. These two later accounts cannot be counted as independent witnesses. The c. 1346 settlement is an inference from the earlier [local records](lido-mainland-edge.md) and the later report of houses. No castle, octagonal fort or count of dwellings follows from this evidence.
 
 **Paolino's map (c. 1346).** Already registered. The atlas's [control points](../../data/early-work/paolino-controls.json) place "s. laz." at San Lazzaro and Santa Maria di Nazareth at the Lazzaretto Vecchio: both islands are shown in c. 1346, B for presence.
+
+**First markers.** San Secondo has a marker from c. 1100, San Clemente and San Giacomo in Paludo from c. 1160. Each is a locator on today's island (position C). No ground, shoreline or building is drawn for them in the early editions, because no source gives one ([evidence](../early/gaps-lagoon-medieval-sites.md#early-hospital-islands)).
 
 **What the evidence supports.** In c. 1200: churches with small communities on San Servolo, San Clemente, San Lazzaro, San Secondo and Santo Spirito, and Poveglia's settlement, as labels. In c. 1346, add San Giorgio in Alga and Santa Maria di Nazareth as labels, and La Grazia as marsh or one house. San Marco in Boccalama is present in c. 1346, the priory defended after 1328 with priors to 1383: a label at an approximate position, with no geometry until the excavation survey or a dated map is fitted. Sant'Angelo's nunnery is held until a dated record places it before 1346. San Lazzaro, a proposed detailed site, carries C massing from the type of a small hospital church, with that reason recorded.
 
@@ -232,13 +235,14 @@ Building footprints come from the [CTRN building layer](https://gaia.arpa.veneto
 
 ## Dated events
 
-The full list is in [minor-islands-events.json](../../data/islands/minor-islands-events.json). Every date is C.
+The full list is in [minor-islands-events.json](../../data/islands/minor-islands-events.json). Every date there is C. The register identifies 1034 for San Secondo as tradition. It gives an interval for San Clemente and distinguishes the grant for a hospice on San Giacomo in Paludo from the construction of the building.
 
 | Date | Island | Event |
 | --- | --- | --- |
-| 1034 | San Secondo | Church and nunnery |
+| September 1089 | San Secondo | First record of the church (date A). The foundation in 1034 is tradition; an abbess is named in July 1138 |
 | February 1109 or 1110 | San Servolo | Grant to the nuns of Santi Basso e Leone. Their arrival is undated |
-| 1141 | San Clemente | Pilgrims' hospice (the 1847 text layer reads 1151) |
+| About 1141–1143 | San Clemente | Church and pilgrims' hospital, after Dandolo (Corner gives 1141; the 1847 text layer reads 1151) |
+| About 1146 | San Giacomo in Paludo | Marsh granted for a pilgrims' hospice, after Dandolo; Corner's 1046 is an error |
 | 1182 | San Lazzaro | Hospital and church of San Leone |
 | 1228 | San Giorgio in Alga | Church consecrated |
 | 1264–1327 | La Grazia | Marsh granted for a hospice; no building recorded |
