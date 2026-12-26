@@ -521,6 +521,11 @@
       "title": "Corner · Ecclesiae Torcellanae I, p. 94",
       "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnJLKbj7/full/1600,/0/default.jpg",
       "access": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
+    "trevisan-2016": {
+      "title": "Gianpaolo Trevisan, ‘Le fasi antiche della chiesa di San Zaccaria’, in «In centro et oculis urbis nostre» (2016), pp. 53–74",
+      "url": "https://air.uniud.it/handle/11390/1088669",
+      "access": "The research log of 14 December 2026 records the reading of pp. 54–66. Direct access to the Udine copy was unavailable on recheck."
     }
   },
   "anchors": [
@@ -1756,12 +1761,12 @@
         "it": "San Zaccaria e San Lorenzo"
       },
       "c1120": {
-        "en": "Burned in 1106 and in use again; drawn as at c. 1100.",
-        "it": "Bruciati nel 1106 e di nuovo in uso; disegnati come nel 1100 circa."
+        "en": "Both churches burned in 1106. The community at San Zaccaria is documented in 1107. Neither church is known to have been complete by c. 1120.",
+        "it": "Entrambe le chiese bruciarono nel 1106. La comunità di San Zaccaria è documentata nel 1107. Per nessuna delle due chiese è certa la fine dei lavori entro il 1120 circa."
       },
       "c1160": {
-        "en": "Burned on 5 April 1106 and rebuilt towards the middle of the century (Dorigo). Form unknown; generic church volumes as at c. 1100.",
-        "it": "Bruciati il 5 aprile 1106 e ricostruiti verso la metà del secolo (Dorigo). Forma ignota; volumi generici di chiesa come intorno al 1100."
+        "en": "Trevisan places the rebuilding of San Zaccaria soon after the fire of 5 April 1106, with completion probably under Abbess Vita Michiel (1116–1124). Dorigo puts both churches nearer mid-century. The map uses schematic volumes for both.",
+        "it": "Trevisan colloca l’inizio della ricostruzione di San Zaccaria poco dopo l’incendio del 5 aprile 1106 e il probabile compimento sotto la badessa Vita Michiel (1116–1124). Dorigo colloca entrambe le ricostruzioni verso la metà del secolo. La carta usa per entrambe volumi schematici."
       },
       "c1200": {
         "en": "Churches; San Zaccaria’s campanile not drawn.",
@@ -1773,7 +1778,9 @@
       },
       "sourceIds": [
         "annales-venetici-breves-70",
-        "dorigo-1995"
+        "dorigo-1995",
+        "trevisan-2016",
+        "early-1120"
       ]
     },
     {
@@ -2244,9 +2251,11 @@
       "name": "San Zaccaria",
       "c1120": "yes",
       "c1160": "yes",
-      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Pievano named 1107 (Corner). Rebuilt towards the middle of the century (Dorigo).",
+      "evidence": "The Annales Venetici breves (p. 70) record the fire of 5 April 1106. A priest and gifts in 1107 show an active community (Corner). Trevisan dates completion probably to 1116–1124 (2016, pp. 54–66, C). Dorigo prefers nearer mid-century.",
       "sourceIds": [
-        "early-1120"
+        "early-1120",
+        "dorigo-1995",
+        "trevisan-2016"
       ],
       "locator": {
         "coordinate": [
@@ -2263,9 +2272,11 @@
       "name": "San Lorenzo",
       "c1120": "yes",
       "c1160": "yes",
-      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70). Rebuilt towards the middle of the century (Dorigo).",
+      "evidence": "The Annales Venetici breves (p. 70) record the fire of 5 April 1106. Trevisan (2016, note 27) reports excavated traces of the fire. Dorigo dates the rebuilding towards mid-century (C).",
       "sourceIds": [
-        "early-1120"
+        "early-1120",
+        "dorigo-1995",
+        "trevisan-2016"
       ],
       "locator": {
         "coordinate": [

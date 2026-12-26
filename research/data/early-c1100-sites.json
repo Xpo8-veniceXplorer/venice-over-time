@@ -104,6 +104,11 @@
       "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
       "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
       "rights": "Citation only."
+    },
+    "annales-venetici-breves": {
+      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70: the fires of 28 January and 5 April 1106",
+      "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+      "rights": "Internet Archive scan of the 1883 edition. Dates and names cited."
     }
   },
   "features": [
@@ -694,27 +699,29 @@
   "c1100SiteEvidence": {
     "san-zaccaria-early-church": {
       "note": {
-        "en": "The monastery of the will of [829] still stands at c. 1100, before the fire of 1105 or 1106 (date B from the will). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "Il monastero del testamento del [829] esiste ancora intorno al 1100, prima dell’incendio del 1105 o 1106 (data B dal testamento). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "The will of [829] names the monastery of San Zaccaria. The annals record the church and convent burning on 5 April 1106 (B). The map shows their site shortly before the fire. The building’s form is uncertain.",
+        "it": "Il testamento del [829] menziona il monastero di San Zaccaria. Gli annali registrano l’incendio della chiesa e del monastero il 5 aprile 1106 (B). La carta ne indica il sito poco prima dell’incendio. La forma dell’edificio è incerta."
       },
       "grades": {
         "date": "B"
       },
       "sourceIds": [
         "dorigo-1995-buildings",
-        "lorenzoni-1992"
+        "lorenzoni-1992",
+        "annales-venetici-breves"
       ]
     },
     "san-lorenzo-early-church": {
       "note": {
-        "en": "Bishop Orso’s will of 853 names San Lorenzo, and the church and its nuns still stand at c. 1100 (date B from the will). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "Il testamento del vescovo Orso dell’853 nomina San Lorenzo, e la chiesa con le sue monache esiste ancora intorno al 1100 (data B dal testamento). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "Bishop Orso’s will of 853 names San Lorenzo. The annals record the church and convent burning on 5 April 1106 (B). The map shows their site shortly before the fire. The building’s form is uncertain.",
+        "it": "Il testamento del vescovo Orso dell’853 menziona San Lorenzo. Gli annali registrano l’incendio della chiesa e del monastero il 5 aprile 1106 (B). La carta ne indica il sito poco prima dell’incendio. La forma dell’edificio è incerta."
       },
       "grades": {
         "date": "B"
       },
       "sourceIds": [
-        "dorigo-1995-buildings"
+        "dorigo-1995-buildings",
+        "annales-venetici-breves"
       ]
     },
     "olivolo-early-cathedral": {

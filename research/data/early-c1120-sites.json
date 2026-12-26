@@ -109,6 +109,11 @@
       "title": "Corner · Ecclesiae Torcellanae III, p. 213",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=223",
       "rights": "Citation only."
+    },
+    "trevisan-2016": {
+      "title": "Gianpaolo Trevisan, ‘Le fasi antiche della chiesa di San Zaccaria’, in «In centro et oculis urbis nostre» (2016), pp. 53–74",
+      "url": "https://air.uniud.it/handle/11390/1088669",
+      "rights": "Università di Udine (AIR). Citation only."
     }
   },
   "features": [
@@ -1281,29 +1286,31 @@
   "c1120SiteEvidence": {
     "san-zaccaria-early-church": {
       "note": {
-        "en": "The monastery of the will of [829], whose church and convent were in use again by 1107, when a pievano of San Zaccaria and gifts to it are recorded, and Henry V granted it a privilege in 1116 (Corner). It burned with the houses beside it in the fire of 5 April 1106 that began in the house of Caucanino de Gemino (Annales Venetici breves; date B). The volume marks the church’s presence, not an intact building: no record dates its rebuilding, and no ruin or burned ground is drawn. The volume is drawn as at c. 1100 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "Il monastero del testamento del [829], la cui chiesa e il cui convento erano di nuovo in uso nel 1107, quando sono attestati un pievano di San Zaccaria e donazioni, ed Enrico V gli concesse un privilegio nel 1116 (Corner). Bruciò con le case vicine nell’incendio del 5 aprile 1106, partito dalla casa di Caucanino de Gemino (Annales Venetici breves; data B). Il volume indica la presenza della chiesa, non un edificio intatto: nessuna fonte ne data la ricostruzione, e non sono disegnate rovine né aree bruciate. Il volume è disegnato come intorno al 1100 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "The monastery named in the will of [829] burned with its church on 5 April 1106 (Annales Venetici breves, B). A parish priest and gifts in 1107 and Henry V’s privilege in 1116 attest the community. From the masonry and mosaic floor, Trevisan dates the new church to the decades after the fire, probably completed under Abbess Vita Michiel (1116–1124, C). Dorigo favours a date closer to mid-century. Work may still be under way. The outline marks the site.",
+        "it": "Il monastero citato nel testamento del [829] bruciò con la chiesa il 5 aprile 1106 (Annales Venetici breves, B). Un pievano e le donazioni del 1107 e il privilegio di Enrico V del 1116 attestano la comunità. Dalle murature e dal pavimento musivo Trevisan data la nuova chiesa ai decenni dopo l’incendio, con il probabile compimento sotto la badessa Vita Michiel (1116–1124, C). Dorigo propende per una data più vicina alla metà del secolo. I lavori potevano essere ancora in corso. La sagoma indica il sito."
       },
       "grades": {
         "date": "B"
       },
       "sourceIds": [
-        "dorigo-1995-buildings",
+        "annales-venetici-breves",
         "corner-1758",
-        "annales-venetici-breves"
+        "trevisan-2016",
+        "dorigo-1995-buildings"
       ]
     },
     "san-lorenzo-early-church": {
       "note": {
-        "en": "Bishop Orso’s will of 853 names San Lorenzo, whose church and convent burned in 1106. It burned with the houses beside it in the fire of 5 April 1106 that began in the house of Caucanino de Gemino (Annales Venetici breves; date B). The volume marks the church’s presence, not an intact building: no record dates its rebuilding, and no ruin or burned ground is drawn. The volume is drawn as at c. 1100 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "Il testamento del vescovo Orso dell’853 nomina San Lorenzo, la cui chiesa e il cui convento bruciarono nel 1106. Bruciò con le case vicine nell’incendio del 5 aprile 1106, partito dalla casa di Caucanino de Gemino (Annales Venetici breves; data B). Il volume indica la presenza della chiesa, non un edificio intatto: nessuna fonte ne data la ricostruzione, e non sono disegnate rovine né aree bruciate. Il volume è disegnato come intorno al 1100 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "Bishop Orso’s will of 853 names San Lorenzo. The church and convent burned on 5 April 1106 (Annales Venetici breves, B). Trevisan reports fire traces in the excavation and a later cross-in-square church. Dorigo dates the rebuilding towards mid-century (C). The state of the works around 1120 is unknown.",
+        "it": "Il testamento del vescovo Orso dell’853 menziona San Lorenzo. La chiesa e il monastero bruciarono il 5 aprile 1106 (Annales Venetici breves, B). Trevisan riferisce delle tracce di incendio nello scavo e della successiva chiesa a croce inscritta. Dorigo data la ricostruzione verso la metà del secolo (C). Non si conosce lo stato dei lavori intorno al 1120."
       },
       "grades": {
         "date": "B"
       },
       "sourceIds": [
-        "dorigo-1995-buildings",
-        "annales-venetici-breves"
+        "annales-venetici-breves",
+        "trevisan-2016",
+        "dorigo-1995-buildings"
       ]
     },
     "olivolo-early-cathedral": {
