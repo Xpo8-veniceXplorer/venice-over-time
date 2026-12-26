@@ -147,8 +147,35 @@ test('island churches and pievi are locators in their own editions only', () => 
   }
 })
 
+test('the 1064 list supports island locators from c. 1100 without locating buildings or backdating signatures', () => {
+  for (const id of ['medieval-burano-pievi', 'medieval-mazzorbo-pieve']) {
+    const burano = id === 'medieval-burano-pievi'
+    for (const era of ['c840', 'c1000', 'c1050']) assert.equal(earlySiteRecord(id, era), undefined)
+    for (const era of ['c1100', 'c1120', 'c1160']) {
+      const { properties, sources } = earlySiteRecord(id, era)
+      assert.equal(properties.kind, 'locator')
+      assert.deepEqual(attributes.map(key => properties.grades[key]), ['C', 'N', 'N', 'N', 'N', 'A'])
+      for (const source of ['besta-torcello', 'kehr-torcello']) {
+        assert.ok(properties.sourceIds.includes(source) && sources[source].url, source)
+      }
+      for (const locale of ['en', 'it']) {
+        const note = properties.note[locale]
+        assert.match(note, /1064/)
+        if (era === 'c1100') {
+          assert.match(note, burano ? /ambas burianas/ : /maiorbiensem/)
+          assert.doesNotMatch(note, /1106|1111/)
+        }
+        if (era === 'c1120') assert.match(note, /1106/)
+        if (era !== 'c1100' && !burano) assert.match(note, /1111/)
+        assert.equal(note.includes('1151'), burano && era === 'c1160')
+        assert.doesNotMatch(note, /1187/)
+      }
+    }
+  }
+})
+
 test('Burano and Mazzorbo take locators only while their terrain draws no ground', () => {
-  for (const era of ['c1200', 'c1346']) {
+  for (const era of ['c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
     const features = earlySiteFeatures(era).features.filter(({ properties }) => properties.site === 'medieval-burano-mazzorbo')
     assert.ok(features.length >= 2, era)
     for (const { geometry, properties } of features) {

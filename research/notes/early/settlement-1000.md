@@ -132,7 +132,7 @@ It writes [early-settlement-c1000.geojson](../../data/early-settlement-c1000.geo
 
 - **San Paternian’s ground.** The c. 1000 terrain draws marsh at the 1808 church; church ground there would let it be drawn.
 - **The square in front of San Marco** has no surveyed extent for c. 1000. A dated paving or fill level could constrain the model’s western bank.
-- **Mazzorbo and Burano** have no firm ground in the terrain; Calaon’s 200–450 for the three islands cannot be drawn.
+- **Mazzorbo and Burano** have no firm ground in the terrain. [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) finds Burano in the lists of 840, 967 and 983 and among the tithe payers under Pietro II Orseolo (n. 166). His concluding discussion dates the Capello family’s public acts from 960 and links them to Mazzorbo. His n. 210 alone cites an act of 1160. The signatures do not locate a house or establish residence on the island in 960. A community here around 1000 is an inference (C). Both points label islands. Calaon’s estimate for Torcello, Mazzorbo and Burano together cannot be distributed among them.
 - **Murano** has no bank near its church, so its houses stand inland without landings or boats, as at c. 840.
 - **Ammiana** holds 12 of its 25 households, and Ca’ Foscari’s ground is narrower than 2 ha.
 - **Appearance.** The c. 1000 church records need entries in `research/data/period-appearance.json` like those of the c. 840 churches (wall and roof unspecified, D), and the c. 1000 ducal footprints their own, before the edition is shown.

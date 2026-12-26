@@ -255,6 +255,16 @@
       "url": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
       "rights": "Public-domain printed study. Citation only."
     },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "rights": "Citation only."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "rights": "Citation only."
+    },
     "med-rando-pievi": {
       "title": "Daniela Rando, Le strutture della Chiesa locale, Storia di Venezia (1992), the pievi of the Torcello diocese, notes 86–89",
       "url": "https://www.treccani.it/enciclopedia/le-strutture-della-chiesa-locale_(Storia-di-Venezia)/",
@@ -528,10 +538,10 @@
     },
     "medieval-mazzorbo-pieve": {
       "note": {
-        "en": "Rando reports that the papal privilege of 1064 lists a pieve at Mazzorbo under the bishop of Torcello, a list repeated in 1106 and 1187. Italian Wikipedia records that the nuns of San Matteo moved from Costanziaco to Mazzorbo, a move sanctioned in 1298, and their archive survives at the Archivio di Stato. This supports a parish community and a nunnery on the island around 1346 (C). Where the houses and the nunnery stood is not documented. The model of this edition draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.",
-        "it": "Rando riferisce che il privilegio papale del 1064 elenca una pieve a Mazzorbo soggetta al vescovo di Torcello, elenco ripetuto nel 1106 e nel 1187. Wikipedia in italiano riferisce che le monache di San Matteo si trasferirono da Costanziaco a Mazzorbo, trasferimento sancito nel 1298, e il loro archivio è conservato all’Archivio di Stato. Ciò sostiene la presenza di una comunità parrocchiale e di un monastero femminile sull’isola intorno al 1346 (C). Non è documentata la posizione delle case e del monastero. Il modello di questa edizione rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."
+        "en": "The privilege of 1064 lists one pieve of Mazzorbo under the bishop of Torcello. The text attributed to Paschal II and the privilege of 1187 repeat the list. Italian Wikipedia records that the nuns of San Matteo moved from Costanziaco to Mazzorbo, a move sanctioned in 1298, and their archive survives at the Archivio di Stato. This supports a parish community and a nunnery on the island around 1346 (C). Where the houses and the nunnery stood is not documented. The model of this edition draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.",
+        "it": "Il privilegio del 1064 elenca una pieve di Mazzorbo soggetta al vescovo di Torcello. Il testo attribuito a Pasquale II e il privilegio del 1187 riprendono l’elenco. Wikipedia in italiano riferisce che le monache di San Matteo si trasferirono da Costanziaco a Mazzorbo, trasferimento sancito nel 1298, e il loro archivio è conservato all’Archivio di Stato. Ciò sostiene la presenza di una comunità parrocchiale e di un monastero femminile sull’isola intorno al 1346 (C). Non è documentata la posizione delle case e del monastero. Il modello di questa edizione rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."
       },
-      "sourceIds": ["med-rando-pievi", "med-mazzorbo", "med-costanziaco", "med-san-matteo-mazzorbo", "med-modern-map"]
+      "sourceIds": ["besta-torcello", "kehr-torcello", "med-rando-pievi", "med-mazzorbo", "med-costanziaco", "med-san-matteo-mazzorbo", "med-modern-map"]
     }
   },
   "features": [
@@ -2874,9 +2884,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "Burano · two pievi", "it": "Burano · due pievi"},
-        "note": {"en": "Rando reports that the papal privilege of 1064 counts two pievi at Burano among the seven of the Torcello diocese, a list repeated in 1106 and 1187, and that one pievano of Burano signed the settlement of 1151. This supports a parish community on the island in both editions (C). Which churches they were and where the houses stood is not documented. The model of these editions draws Burano as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Rando riferisce che il privilegio papale del 1064 conta a Burano due delle sette pievi della diocesi di Torcello, elenco ripetuto nel 1106 e nel 1187, e che un pievano di Burano sottoscrisse l’accordo del 1151. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non sono documentate né le chiese né la posizione delle case. Il modello di queste edizioni rappresenta Burano come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "note": {"en": "The list of 1064 gives Burano two of the seven pievi under the bishop of Torcello. The text attributed to Paschal II and the privilege of 1187 repeat that list. Rando notes that only one priest from Burano signed the agreement of 1151. The repeated list cannot tell us how many churches were still in use. This supports a parish community on the island in both editions (C). Which churches they were and where the houses stood is not documented. The model of these editions draws Burano as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "L’elenco del 1064 attribuisce a Burano due delle sette pievi soggette al vescovo di Torcello. Lo ripetono il testo attribuito a Pasquale II e il privilegio del 1187. Rando segnala che un solo pievano di Burano sottoscrisse l’accordo del 1151. La ripetizione dell’elenco non permette di stabilire quante chiese fossero ancora in uso. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non sono documentate né le chiese né la posizione delle case. Il modello di queste edizioni rappresenta Burano come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-rando-pievi", "med-modern-map"],
+        "sourceIds": ["besta-torcello", "kehr-torcello", "med-rando-pievi", "med-modern-map"],
         "site": "medieval-burano-mazzorbo"
       }
     },
@@ -2889,9 +2899,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "Mazzorbo · pieve", "it": "Mazzorbo · pieve"},
-        "note": {"en": "Rando reports that the papal privilege of 1064 lists a pieve at Mazzorbo under the bishop of Torcello, a list repeated in 1106 and 1187. This supports a parish community on the island in both editions (C). Where its houses stood is not documented. The model of these editions draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Rando riferisce che il privilegio papale del 1064 elenca una pieve a Mazzorbo soggetta al vescovo di Torcello, elenco ripetuto nel 1106 e nel 1187. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non è documentata la posizione delle case. Il modello di queste edizioni rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "note": {"en": "The privilege of 1064 lists one pieve of Mazzorbo under the bishop of Torcello. The text attributed to Paschal II and the privilege of 1187 repeat the list. This supports a parish community on the island in both editions (C). Where its houses stood is not documented. The model of these editions draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Il privilegio del 1064 elenca una pieve di Mazzorbo soggetta al vescovo di Torcello. Il testo attribuito a Pasquale II e il privilegio del 1187 riprendono l’elenco. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non è documentata la posizione delle case. Il modello di queste edizioni rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-rando-pievi", "med-mazzorbo", "med-modern-map"],
+        "sourceIds": ["besta-torcello", "kehr-torcello", "med-rando-pievi", "med-mazzorbo", "med-modern-map"],
         "site": "medieval-burano-mazzorbo"
       }
     },
