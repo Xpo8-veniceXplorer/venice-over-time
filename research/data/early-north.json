@@ -34,6 +34,14 @@
         "it": "Risultati del gruppo di scavo citati in un resoconto pubblicato. Fonte per la descrizione del luogo, le dimensioni e la cronologia."
       }
     },
+    "altinum-hall-interview": {
+      "title": "V. Rodenigo, Diego Calaon on the episcopal church at Altino, Il Giornale dell’Arte (October 2026)",
+      "url": "https://www.ilgiornaledellarte.com/Articolo/Altino-riaffiora-la-citta-sepolta-scoperta-la-prima-basilica-episcopale-della-citta",
+      "rights": {
+        "en": "Cited for the alternative measurement and the date of foundation stripping.",
+        "it": "Citato per la diversa misura dell’aula e la data di spoliazione delle fondazioni."
+      }
+    },
     "altinum-jerome-letter-60": {
       "title": "Jerome, Letter 60 to Heliodorus (396), §12",
       "url": "https://www.newadvent.org/fathers/3001060.htm",
@@ -1730,8 +1738,8 @@
           "it": "Altino · Possibile sito della chiesa episcopale nel 421"
         },
         "note": {
-          "en": "The 2025–26 excavations near Via Sant’Eliodoro identified a 30 × 20 m east-facing hall. Its foundation interval spans 421, when the church may still have been under construction. The footprint uses the reported dimensions on an east–west axis, centred approximately where the road crosses the site. The tint marks the foundations, which reuse Roman trachyte paving laid upside down. The state of the walls in 421 is unknown.",
-          "it": "Gli scavi del 2025–26 presso via Sant’Eliodoro hanno individuato un’aula di 30 × 20 m orientata a est. L’intervallo proposto per la sua fondazione comprende il 421, quando la chiesa poteva essere ancora in costruzione. La sagoma riprende le dimensioni di scavo su un asse est-ovest, centrato in modo approssimativo dove la strada attraversa il sito. La tinta indica le fondazioni, che reimpiegano basoli romani in trachite posati capovolti. Lo stato delle murature nel 421 è ignoto."
+          "en": "The excavators date the east-facing hall to the late fourth or first half of the fifth century. In 421 construction may still have been under way. The outline follows their approximate 30 × 20 m on an assumed east–west axis where Via Sant’Eliodoro crosses the site. Calaon also gives 32 × 20 m. The tint marks foundations of reused Roman trachyte paving laid upside down. How high the walls stood in 421 is unknown.",
+          "it": "Gli scavatori datano l’aula orientata a est tra la fine del IV e la prima metà del V secolo. Nel 421 la costruzione poteva essere ancora in corso. Il contorno riprende la misura indicativa di 30 × 20 m su un asse est-ovest ipotetico, dove via Sant’Eliodoro attraversa il sito. Calaon riporta anche 32 × 20 m. La tinta indica fondazioni in basoli romani di trachite reimpiegati capovolti. Si ignora a quale altezza arrivassero i muri nel 421."
         },
         "grades": {
           "position": "C",
@@ -1743,6 +1751,7 @@
         },
         "sourceIds": [
           "altinum-late-church",
+          "altinum-hall-interview",
           "osm-altino"
         ],
         "site": "altinum"
@@ -1775,8 +1784,8 @@
           "it": "Altino · Chiesa episcopale"
         },
         "note": {
-          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall, approximately centred here at Via Sant’Eliodoro. The 2025 trench exposed reused Roman paving blocks at the southwest foundation. The model marks that corner with a schematic band. The walls are drawn as masonry, and the floor material is inferred to be mosaic, after the Aquileia halls that the excavators compare. Their fabric and pattern remain unknown. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves and 3 m rise are illustrative. The exterior covering remains unresolved. The illustrative terracotta finish draws on reused tile fragments from the wider Altino survey, without a demonstrated association with this hall. The excavators propose dismantling in the first half of the seventh century.",
-          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est, qui centrata in modo approssimativo su via Sant’Eliodoro. Il saggio del 2025 ha messo in luce basoli romani di reimpiego nella fondazione sud-occidentale. Una fascia schematica evidenzia quell’angolo nel modello. I muri sono resi in muratura e per il pavimento si ipotizza un mosaico, sul modello delle aule di Aquileia richiamate dagli scavatori. Tessitura e disegno restano ignoti. Il tetto a due falde si ispira alle aule di Aquileia e Parenzo. I 7 m alla gronda e i 3 m di rialzo sono indicativi. Il manto di copertura esterno resta incerto. La finitura illustrativa in terracotta si basa su frammenti di tegole reimpiegate dalla ricognizione più ampia di Altino, senza un’associazione dimostrata con questa aula. Gli scavatori propongono uno smantellamento nella prima metà del VII secolo."
+          "en": "The east-facing hall near Via Sant’Eliodoro is shown at about 30 × 20 m. Calaon gives 32 × 20 m. Its centre is approximate. A band marks the upside-down Roman trachyte paving blocks found in 2025 in the southwest foundation. The masonry walls are inferred from the trenches left by stone removal. A mosaic floor is conjectural, by comparison with Aquileia. The surviving mosaics belong to a nearby building, possibly the bishop’s residence. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves and 3 m rise are illustrative. The exterior covering remains unresolved. The illustrative terracotta finish draws on reused tile fragments from the wider Altino survey, without a demonstrated association with this hall.",
+          "it": "L’aula orientata a est presso via Sant’Eliodoro è rappresentata con misure di circa 30 × 20 m. Calaon indica 32 × 20 m. La posizione del centro è approssimativa. Una fascia segnala i basoli romani di trachite capovolti rinvenuti nel 2025 nella fondazione sud-occidentale. Le fosse di spoliazione fanno supporre pareti in muratura. Per confronto con Aquileia si ipotizza un pavimento a mosaico. I mosaici superstiti appartengono a un edificio vicino, forse la residenza del vescovo. Il tetto a due falde si ispira alle aule di Aquileia e Parenzo. I 7 m alla gronda e i 3 m di rialzo sono indicativi. Il manto di copertura esterno resta incerto. La finitura illustrativa in terracotta si basa su frammenti di tegole reimpiegate dalla ricognizione più ampia di Altino, senza un’associazione dimostrata con questa aula."
         },
         "grades": {
           "position": "C",
@@ -1788,6 +1797,7 @@
         },
         "sourceIds": [
           "altinum-late-church",
+          "altinum-hall-interview",
           "altinum-jerome-letter-60",
           "aquileia-early-halls",
           "aquileia-timber-roof",
@@ -1824,19 +1834,20 @@
           "it": "Altino · Sito dell’antica chiesa episcopale"
         },
         "note": {
-          "en": "Excavators report stripping trenches for the walls near Via Sant’Eliodoro and propose dismantling in the first half of the seventh century. The proposal partly relies on the disputed link with the 639 inscription. Dating work on the associated burials continues. The ground outline uses the hall’s reported 30 × 20 m at its approximate position. The date refers to this building.",
-          "it": "Gli scavatori segnalano fosse di spoliazione delle murature presso via Sant’Eliodoro e propongono uno smantellamento nella prima metà del VII secolo. La proposta si basa in parte sul collegamento discusso con l’epigrafe del 639. La datazione delle sepolture associate è ancora in corso. Il contorno a terra riprende le misure riportate di 30 × 20 m dell’antica aula, in posizione approssimativa. La datazione riguarda questo edificio."
+          "en": "The field report proposes dismantling by the first half of the seventh century, partly on the disputed link to the inscription of 639. Calaon places the stripping of the foundations at the end of that century. These may be separate events. A portico and brick-lined graves by the façade date broadly to the sixth or seventh century. The tint follows the inferred course of the robbed walls, using the approximate 30 × 20 m plan near Via Sant’Eliodoro. The surface in 700 is unknown.",
+          "it": "La relazione di scavo propone lo smantellamento entro la prima metà del VII secolo, anche in base al discusso legame con l’epigrafe del 639. Calaon colloca la spoliazione delle fondazioni alla fine del secolo. Potrebbero essere due interventi distinti. Un portico e tombe a cassetta in laterizi davanti alla facciata risalgono al VI o VII secolo. La tinta segue l’andamento ipotetico dei muri asportati, sulla pianta di circa 30 × 20 m presso via Sant’Eliodoro. L’aspetto del suolo nel 700 è ignoto."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "D",
           "roof": "N",
-          "appearance": "D",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
           "altinum-late-church",
+          "altinum-hall-interview",
           "osm-altino"
         ],
         "site": "altinum"
