@@ -102,16 +102,20 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 self.assertEqual("brenta-southern" in zones, era == "c1346")
 
     def test_sant_erasmo_opens_by_the_southwest_tip_towards_san_nicolo(self):
-        tip = project(Point(12.395, 45.448))
+        # The corrected sand ridge (Veneto littoral sand, feature 4241) extends
+        # over the old test point. The Vignole approach shares its western bank.
+        bank = project(Point(12.3900, 45.4495))
         for era, approach in (("c1346", "san-nicolo-inlet"), ("1500", "san-nicolo-southern-bend")):
             terrain = self.terrain[era]
             with self.subTest(era=era):
                 port = next(g for f, g in terrain if f["zone"] == "sant-erasmo-port")
                 nicolo = next(g for f, g in terrain if f["zone"] == approach)
                 barrier = next(g for f, g in terrain if f["zone"] == "sant-erasmo")
-                self.assertTrue(port.disjoint(barrier))
-                self.assertLess(port.distance(tip), 150)
-                self.assertTrue(port.contains(project(Point(12.393, 45.451))))
+                self.assertTrue(port.touches(barrier))
+                self.assertGreater(port.boundary.intersection(barrier.boundary).length, 1000)
+                self.assertLess(port.boundary.distance(bank), 1)
+                self.assertTrue(barrier.contains(project(Point(12.393, 45.451))))
+                self.assertTrue(port.contains(project(Point(12.388, 45.451))))
                 for f, g in terrain:
                     if f["zone"] == "sant-erasmo-inlet":
                         self.assertGreater(port.distance(g), 2000)
@@ -120,8 +124,14 @@ class MedievalWaterfrontTest(unittest.TestCase):
                     self.assertGreater(port.boundary.intersection(nicolo.boundary).length, 0)
                 else:
                     self.assertTrue(port.disjoint(nicolo))
+                for f, _ in terrain:
+                    if f["zone"] in ("sant-erasmo-port", approach):
+                        self.assertEqual(f["classes"], ["channel"] * 3)
+                # Projecting and unioning shared banks can leave sub-micrometre
+                # slivers at a seam. Test the missing area in square metres.
                 for scenario in range(3):
-                    self.assertTrue(surfaces(terrain, scenario, "channel").covers(port.union(nicolo)))
+                    channels = surfaces(terrain, scenario, "channel")
+                    self.assertLess(port.union(nicolo).difference(channels).area, 1e-6)
 
     def test_brenta_runs_west_of_the_bank_and_reaches_volpego(self):
         terrain = self.terrain["c1346"]

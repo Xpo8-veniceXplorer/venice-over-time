@@ -1,22 +1,49 @@
 # Lagoon water levels and vertical references
 
-Source check of 11 December 2026, against [the lagoon synthesis](early-lagoon.md#sea-level-by-date), its [index-point ledger](../../data/early-lagoon/sea-level-index-points.json) and the [northern field evidence](north.md). ZMPS is the Venice reference plane centred on 1897. A sea-level index point needs a surveyed altitude, an age and a defensible former position within the tidal frame. The named gap IDs carry the proposed bilingual wording and the remaining evidence requirements.
+Source check of 11 December 2026, brought into line with the current water levels and inlet drawings on 26 December 2026, against [the lagoon synthesis](early-lagoon.md#sea-level-by-date), its [index-point ledger](../../data/early-lagoon/sea-level-index-points.json) and the [northern field evidence](north.md). ZMPS is the Venice reference plane centred on 1897. A sea-level index point needs a surveyed altitude, an age and a defensible former position within the tidal frame. The named gap IDs carry the proposed bilingual wording and the remaining evidence requirements.
 
 ## early-lagoon-benchmark-ties
 
-**Open.** I inspected the Vacchi workbook, sheet *Feuil1*, columns N (sample altitude), O (overburden), P (tidal station) and T (levelling). For each of rows 595–600, N + O is exactly +0.23 m to the displayed precision. A fixed value across rows points to an elevation assigned to the core top in the compilation. It does not reproduce sample-specific tide corrections. Row 597 reports −1.74 m and labels the 1570 ± 40 BP date OxA-10722. The earlier direct check of McClennen and Housley table 2 in the ledger gives OxA-10721, E32-1, −1.995 to −1.970 m ZMPS. The discrepancy is +0.230 to +0.255 m for that row. The original journal endpoint returned its access page on this pass. [Vacchi workbook, rows 595–600](https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx) · [McClennen and Housley, table 2](https://doi.org/10.2112/03-0113.1)
+**Sample datum settled for rows 595–606 on 26 December 2026. The reason for the compilation’s +0.23 m is still open. / Riferimento dei campioni risolto per le righe 595–606 il 26 dicembre 2026. Resta aperto il motivo dei +0,23 m della compilazione.**
 
-**Finding (EN).** Nine compiled points need survey ties. The six San Francesco rows checked (595–600) imply a common +0.23 m core top. Row 597 gives OxA-10722 at −1.74 m on unspecified MSL. The ledger records E32-1/OxA-10721 at −1.995 to −1.970 m ZMPS. The comparison is provisional pending the original survey and conversion.
+**Survey datum.** McClennen and Housley, p. 934, measured core penetration from the lagoon water level at the time of coring. They corrected it, “at the centimeter level”, to the “standard reference mean sea level datum of 1897”, using the permanent tide gauges. Table 2, p. 938, heads its depths “Depth to 1897 Mean Sea Level (m)”, and table 1, p. 936, repeats them. They are depths below that datum, not sediment thicknesses. The paper does not use the name ZMPS. The same authors’ 2004 paper, p. 144, refers all their elevations to the 1897 reference point of the Punta della Salute gauge, which is ZMPS. [McClennen and Housley 2006, repository copy](https://repository.royalholloway.ac.uk/file/4e284bf9-b52b-588e-eae1-4ee87bc4435e/6/ChannelMeander_JCR.pdf) · [Housley et al. 2004, p. 144](https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf)
 
-**Esito (IT).** Nove punti della compilazione richiedono il collegamento ai capisaldi. Le sei righe controllate a San Francesco (595–600) implicano una quota comune di +0,23 m alla testa della carota. La riga 597 dà OxA-10722 a −1,74 m su un livello medio marino non specificato. Il registro riporta E32-1/OxA-10721 fra −1,995 e −1,970 m ZMPS. Il confronto resta provvisorio in attesa del rilievo e della conversione originali.
+**Workbook.** In *Feuil1*, every row from 595 to 606 gives N = 0.23 − O, where N is the sample altitude and O the column headed “Overburden (m)”. O carries the table 2 depth, rounded or nearly so. The altitude on the 1897 datum is therefore −O = N − 0.23 m. The rows pair with table 2 by radiocarbon age, error and δ13C. [Vacchi workbook, rows 595–606](https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx)
 
-**Next (EN).** Obtain the survey field sheets keyed to core, profile and laboratory number and the compilation’s altitude conversion sheet. Recompute the three water levels and compare areas by class if the recovered ties change the fit.
+| Row | Workbook lab code | Table 2 sample | N (m) | O (m) | Table 2 depth (m) | O against table 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 595 | OxA-10716 | E29-1, OxA-10716 | −2.26 | 2.49 | 2.47–2.49 | within |
+| 596 | OxA-10717 | E29-2, OxA-10717 | −2.59 | 2.82 | 2.815–2.82 | within |
+| 597 | OxA-10722 | E32-1, OxA-10721 | −1.74 | 1.97 | 1.97–1.995 | within |
+| 598 | OxA-1076 | E32-4, OxA-10722 | −1.97 | 2.20 | 2.175–2.185 | 0.015 m deeper |
+| 599 | OxA-10767 | E25-5, OxA-10767 | −2.17 | 2.40 | 2.39–2.41 | within |
+| 600 | OxA-10881 | E25-4, OxA-10881 | −2.97 | 3.20 | 3.265 | 0.065 m shallower |
+| 601 | OxA-10748 | E33-1, OxA-10748 | −3.07 | 3.30 | 3.31 | 0.01 m shallower |
+| 602 | OZF-486 | E31-2, OZF-486 | −3.37 | 3.60 | 3.66–3.67 | 0.06 m shallower |
+| 603 | OZF-484 | E24-3, OZF-484 | −2.95 | 3.18 | 3.18 | within |
+| 604 | OxA-10765 | E22-1, OxA-10765 | −2.66 | 2.89 | 2.89–2.95 | within |
+| 605 | OxA-10766 | E22-2, OxA-10766 | −3.11 | 3.34 | 3.34–3.36 | within |
+| 606 | OZF-487 | E35-1, OZF-487 | −2.39 | 2.62 | 2.65 | 0.03 m shallower |
 
-**Seguito (IT).** Reperire le schede di campagna con carota, profilo e sigla di laboratorio e il prospetto di conversione delle quote della compilazione. Ricalcolare i tre livelli e confrontare le superfici per classe se i riferimenti recuperati cambiano l’adattamento.
+**Conversion.** Apply −0.23 m to N in these twelve rows only. The current fit does so for the nine that fall in its 3,000-year window. Rows 598, 602 and 603 are older and stay outside it. Seven values of O fall within the table 2 interval. The other five miss it by 0.01 to 0.065 m. Rows 600 and 602 miss by 0.065 and 0.06 m, and row 606 by 0.03 m, more than rounding to the centimetre explains. Keep these differences as added uncertainty of up to 0.07 m, or use the table 2 depth directly. They are small beside the ±1.2 m in column W. The conversion changes the datum only. The former water depth over each channel-bank sample is still unknown.
+
+**Lab codes.** Row 597 is OxA-10721, not OxA-10722. Row 598, printed “OxA-1076”, is OxA-10722. The paper, p. 937, leaves five samples with δ13C of about −11 to −16‰ out of its discussion because their ages may be unreliable. Row 601 (OxA-10748, −15.3‰) falls in that range.
+
+**Origin of +0.23 m.** Neither the workbook nor the paper explains it. It is close to the 0.2356 m between the 1897 and IGM 1942 zeros. The IGM zero is the higher of the two, so converting to it would lower the altitudes, not raise them.
+
+**The 1.2 m of trench S10 is a separate matter, and no shift is taken.** Rows 589–594 give N = 1.2 − O. They come from trench S10 at San Francesco del Deserto, whose depths Zoppi et al. list in table 1. Their p. 490 puts the ground around the trenches at 1.2 m above mean sea level, so the compilation evidently read the depths as measured from the ground. Zoppi et al. do not state that starting point, or which mean sea level they mean. Lowering these rows by 1.2 m would require depths already referred to sea level, which nothing read here shows. The compiled altitudes of rows 589–594 stay unchanged, and the −0.23 m does not apply to them. The fit uses rows 589–591 and gives them the +0.165 m it assumes for every point without a named benchmark, the middle of a 0 to 0.33 m range. [Zoppi et al. 2001, pp. 490–491 and table 1](https://doi.org/10.1017/S0033822200038388)
+
+**Finding (EN).** The twelve McClennen and Housley rows (595–606) are tied to the 1897 datum by subtracting 0.23 m from the compiled altitude, with up to 0.07 m of copying or rounding difference. The reason for the +0.23 m is not stated. The 1.2 m in the S10 rows gives no ground for a further shift.
+
+**Esito (IT).** Le dodici righe di McClennen e Housley (595–606) si riportano al riferimento del 1897 sottraendo 0,23 m alla quota della compilazione, con uno scarto di trascrizione o arrotondamento fino a 0,07 m. Il motivo dei +0,23 m non è dichiarato. Il valore di 1,2 m nelle righe della trincea S10 non giustifica un ulteriore spostamento.
+
+**Next (EN).** Ask the compilers why 0.23 m was added and how the O values of rows 600, 602 and 606 were obtained. For trench S10, obtain the excavation levelling with the zero of its depths and the benchmark behind the 1.2 m ground height. The [water levels](../../data/early-lagoon/sea-levels.json) already use the converted rows.
+
+**Seguito (IT).** Chiedere agli autori della compilazione perché siano stati aggiunti 0,23 m e come siano stati ricavati i valori O delle righe 600, 602 e 606. Per la trincea S10, reperire la livellazione di scavo con lo zero delle profondità e il caposaldo della quota di 1,2 m del terreno. I [livelli dell’acqua](../../data/early-lagoon/sea-levels.json) usano già le righe convertite.
 
 ## early-lagoon-spatial-difference
 
-**Open.** Workbook rows 585 (45.49° N, OZ-G317) and 617 (45.35° N, OZG-333) have a common calibrated interval of 208–361 CE, using the workbook's 1950 BP origin. They are from one study and share the “open lagoon” indicative range, MSL to −2 m. North minus south is +0.43 m, with a nominal quadrature error of 1.49 m if total errors are treated as independent and comparable. Their shared source and method make that calculation illustrative. Contrasting this pair with the earlier north-versus-rest fit (−0.25 ± 0.35 m) demonstrates how the choice of pairs and periods changes even the sign of the nominal estimate. Ammerman et al. (2017), pp. 1623–1626 and fig. 4, describe peach stones in fill of a central-city channel, whose depth below water is uncalibrated. [Vacchi workbook, rows 585 and 617](https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx) · [Ammerman et al. 2017](https://doi.org/10.15184/aqy.2017.164)
+**Open.** Workbook rows 585 (45.49° N, OZ-G317) and 617 (45.35° N, OZG-333) have a common calibrated interval of 208–361 CE, using the workbook's 1950 BP origin. They are from one study and share the “open lagoon” indicative range, MSL to −2 m. North minus south is +0.43 m, with a nominal quadrature error of 1.49 m if total errors are treated as independent and comparable. Their shared source and method make that calculation illustrative. Contrasting this pair with the current fit, which puts the 17 northern points 0.32 ± 0.35 m below the other seven, demonstrates how the choice of pairs and periods changes even the sign of the nominal estimate. Ammerman et al. (2017), pp. 1623–1626 and fig. 4, describe peach stones in fill of a central-city channel, whose depth below water is uncalibrated. [Vacchi workbook, rows 585 and 617](https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx) · [Ammerman et al. 2017](https://doi.org/10.15184/aqy.2017.164)
 
 **Finding (EN).** The Roman northern and southern comparison gives a nominal +0.43 m difference within metre-scale errors. The central basilica material is dated canal fill with unknown indicative depth.
 
@@ -90,15 +117,19 @@ Source check of 11 December 2026, against [the lagoon synthesis](early-lagoon.md
 
 ## early-lagoon-camuffo-surges
 
-**Open, with the gauge conversion recovered.** PSMSL station 168's annual series prints the year 2000 as **7148 mm RLR**, annual flag 000. Its datum page says RLR is 6893 mm below the 1897 local datum and gives this offset for 1940 onwards. The annual mean is consequently **+0.255 m ZMPS**, consistent with the ISPRA indicator's use of the 1897 datum. Adding it to Camuffo’s eqs. 7a and 7b for 1350 converts the two values to approximately **−0.932 and −0.976 m ZMPS**, respectively. These are fitted proxy comparisons at 1350, subject to uncertainties in the proxy and fit. They fall below the c. 1346 terrain’s low level of −0.85 m by about 0.08 and 0.13 m. The Springer pages supplied abstracts for the 2017 stair study and 1995 surge series, without the full inventories. The Norwegian repository redirect did not expose its manuscript file in the retrieved landing page. [PSMSL station 168](https://psmsl.org/data/obtaining/stations/168.php) · [Annual series, 2000 row](https://psmsl.org/data/obtaining/rlr.annual.data/168.rlrdata) · [PSMSL datum information](https://psmsl.org/data/obtaining/rlr.diagrams/168.php) · [Camuffo, eqs. 7a–b](https://doi.org/10.21203/rs.3.rs-1073418/v1) · [Stair study](https://doi.org/10.1007/s10584-017-1991-3) · [Surge study](https://doi.org/10.1007/BF00596222)
+**Open, with the gauge conversion recovered.** PSMSL station 168's annual series prints the year 2000 as **7148 mm RLR**, annual flag 000. Its datum page says RLR is 6893 mm below the 1897 local datum and gives this offset for 1940 onwards. The annual mean is consequently **+0.255 m ZMPS**, consistent with the ISPRA indicator's use of the 1897 datum. Adding it to Camuffo’s eqs. 7a and 7b for 1350 converts the two values to approximately **−0.932 and −0.976 m ZMPS**, respectively. They fall about five and ten centimetres below the c. 1346 low level of −0.88 m, and 0.34 and 0.39 m below its working level of −0.59 m. Both lie inside the ±2σ band of the fit, −1.17 to −0.01 m.
 
-**Finding (EN).** Station 168 gives +0.255 m ZMPS for 2000. This puts the two fitted 1350 levels at about −0.932 and −0.976 m ZMPS. The original stair and surge lists remain open.
+**How far to trust the comparison.** The third decimal is arithmetic, not precision. The preprint fits two curves to the same series with the same R² of 0.96 and treats the gap between them as the uncertainty of the choice of curve. That gap is 0.045 m at 1350, the early end of the series, and leaves out the errors of the stairs themselves. Both curves are set to zero at 2000, so the conversion also assumes that the annual mean of that year matches their zero. The four years between 1346 and 1350 change either curve by less than 0.005 m. The atlas level has its own 1σ of 0.29 m, and its low value is a scenario limit, not a measured minimum. Falling five or ten centimetres outside it is therefore no conflict and no reason to lower the c. 1346 band. The stairs do favour the lower half of it.
 
-**Esito (IT).** La stazione 168 dà +0,255 m ZMPS per il 2000. I due livelli interpolati del 1350 risultano circa −0,932 e −0,976 m ZMPS. Restano da consultare gli elenchi originali delle scale d’acqua e delle acque alte.
+The [open supplement](https://static-content.springer.com/esm/art%3A10.1007%2Fs10584-017-1991-3/MediaObjects/10584_2017_1991_MOESM1_ESM.pdf) of the 2017 study names two 14th-century stairs, Ca’ Businello and the San Gregorio abbey, and plots their depths without tabulating them. The 1995 surge table is still closed. The Norwegian repository redirect did not expose its manuscript file in the retrieved landing page. [PSMSL station 168](https://psmsl.org/data/obtaining/stations/168.php) · [Annual series, 2000 row](https://psmsl.org/data/obtaining/rlr.annual.data/168.rlrdata) · [PSMSL datum information](https://psmsl.org/data/obtaining/rlr.diagrams/168.php) · [Camuffo, eqs. 7a–b](https://doi.org/10.21203/rs.3.rs-1073418/v1) · [Stair study](https://doi.org/10.1007/s10584-017-1991-3) · [Surge study](https://doi.org/10.1007/BF00596222)
 
-**Next (EN).** Obtain the 2017 inventory and the 1995 event table. Identify which dated stairs constrain 1350 and distinguish each medieval documentary surge from the mean-level proxies.
+**Finding (EN).** Station 168 gives +0.255 m ZMPS for 2000. This puts the two fitted 1350 levels at about −0.932 and −0.976 m ZMPS, about five and ten centimetres below the c. 1346 low level of −0.88 m. Both lie inside the fit’s ±2σ band. The stair depths and the surge list remain to be read.
 
-**Seguito (IT).** Reperire l’inventario del 2017 e la tabella degli eventi del 1995. Individuare quali scale datate vincolano il 1350 e distinguere gli eventi medievali documentati dagli indicatori del livello medio.
+**Esito (IT).** La stazione 168 dà +0,255 m ZMPS per il 2000. I due livelli interpolati del 1350 risultano circa −0,932 e −0,976 m ZMPS, circa cinque e dieci centimetri sotto il livello basso del 1346 circa, −0,88 m. Entrambi rientrano nella fascia di ±2σ della stima dell’atlante. Restano da consultare le profondità delle scale d’acqua e l’elenco delle acque alte.
+
+**Next (EN).** Obtain the step depths of the two 14th-century stairs and the 1995 event table. Distinguish each medieval documentary surge from the mean-level proxies.
+
+**Seguito (IT).** Reperire le profondità dei gradini delle due rive del XIV secolo e la tabella degli eventi del 1995. Distinguere gli eventi medievali documentati dagli indicatori del livello medio.
 
 ## early-lagoon-sea-level-path
 
@@ -123,3 +154,67 @@ Source check of 11 December 2026, against [the lagoon synthesis](early-lagoon.md
 **Next (EN).** Compare independent high- and low-tide indicators of the same date and locality, or test a dated inlet and friction reconstruction with their elevation intervals.
 
 **Seguito (IT).** Confrontare indicatori indipendenti di alta e bassa marea della stessa data e località, oppure verificare con i loro intervalli di quota una ricostruzione datata delle bocche e dell’attrito.
+
+## early-lagoon-inlets: the port of Malamocco
+
+**Move before 20 March 1284 confirmed; its date, distance and line are open. / Spostamento anteriore al 20 marzo 1284 confermato; restano aperti data, distanza e tracciato.** Checked 26 December 2026. This section covers only the Malamocco part of the gap. Sant’Erasmo is treated with the [landforms](gaps-lagoon-medieval-landforms.md#early-lagoon-inlets).
+
+**The record.** Sentence 4 of the Piovego judges was given at Rialto on 20 March 1284, indiction XII (“die lune, duodecimo exeunte marcio”). The archpriest of Santa Maria of Malamocco claimed all the water from the port of Malamocco to the water of San Nicolò. The judges found the port “non in uno et eodem statu permanere, quia dicitur et est verum, quod alias sive alio tempore transacto ipse portus fuit magis prope Metamaucum quam modo sit”. They add that a *cona*, an indentation of the shore, now lay by the port, “a parvo tempore facta que non consueverat esse”, and kept it public. [Lanfranchi Strina 1985, sentence 4, pp. 39–42](https://books.google.com/books?id=5nJoAAAAMAAJ) · [Spada 1954, pp. 17–22](https://books.google.com/books?id=1HgSAAAAIAAJ) · [Gradenigo 1808, p. XLIV](https://archive.org/details/bub_gb_RVUSw7HcUzIC/page/n47/mode/1up)
+
+**How it was read.** Gradenigo’s page was read in the scan’s text. The two modern editions and Temanza were read only as overlapping search extracts, which agree on the wording quoted here. The whole sentence, Spada’s maps and the manuscript were not seen.
+
+**Which way it moved.** The boundary marks run in two series from the stone quay of Malamocco, one towards San Nicolò and one “versus portum”. The second has eight marks. The seventh is at the monastery of San Leonardo and the eighth just short of the new *cona*, beyond which lay the port. The port was therefore at the far end of the Lido from San Nicolò, beyond San Leonardo, and had moved away from the village. The southward direction is an inference from this order. The distances given, 33 to 65 paces, run from the land out to the marks. None gives the distance from the village to the port.
+
+| Date | What the evidence supports | What it does not |
+| --- | --- | --- |
+| December 1159 | A port of Malamocco exists ([testimony](https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n77/mode/1up)) | Its position, or whether it had already moved |
+| Before 20 March 1284 | The same port was once nearer Malamocco. “Alio tempore” gives no earliest date | A year, a storm, a distance, or a move after 1159 |
+| Shortly before 20 March 1284 | A new *cona* beside the port | Its age in years. It is an indentation, not a second inlet |
+| About 1395 to 18 December 1410 | The Senate says that some 15 years earlier the Fusina mouths were closed and Volpadego left open, to deepen San Nicolò and reduce Malamocco. The opposite followed: Malamocco became “profundior et latior” | A move of the mouth, or dredging there |
+| 31 March 1411 | Palisades ordered to narrow the port of Malamocco | That they were built, or their line |
+| By March 1493 | In use by large ships. Its admiral reports the *fusa*, the approach channel, reduced from 15 to 13 feet in five months | The depth across the mouth, or the tide level behind the figures |
+| 1530 | On Nicolò dal Cortivo’s map, as Spada describes it, the Lido had grown quickly towards the port and left two recent *cone* | The bank in 1500. The map was not seen |
+| 1535 to 10 March 1536 | The port is sounded from the Malamocco side “andando verso S. Piero della Volta”. The decree of 1536 orders works on both sides, the one towards Malamocco and the one towards San Pietro in Volta | A surveyed bank, or the position in 1346 |
+
+The rows for 1395–1493 and 1535–1536 come from [Zendrini, I, pp. 76, 79–80, 131–134 and 193–195](https://www.digitale-sammlungen.de/en/view/bsb10052634), read in the library’s machine transcription. He prints the decree of 1410, the admiral’s deposition and the soundings of 1535, and summarises the decree of 1536.
+
+**Natural change and works.** The sentence gives no cause for the move. Spada attributes it to the lengthening of the Lido, which fits the new *cona* and the growth he describes in 1530. Filiasi’s storm is offered with “forse”. No source read records a cut, a dredged channel or a replacement inlet at Malamocco before 1500. The deepening reported in 1410 followed a diversion of fresh water: an unintended effect of works elsewhere. Zendrini credits the added river water. Sabbadino, whom he quotes, credits the closing of Portosecco, and Zendrini doubts that order of events.
+
+**Older and newer openings.** The text says “ipse portus”: one port that shifted, not an old and a new inlet open together. Pastene, at Portosecco, is a separate opening.
+
+**“Portus de Albaronibus”.** Not found. The form is absent from the extracts of the sentence, from Temanza, Gradenigo and Filiasi as searched, and from the indexed text of Zendrini I. Searches for Albaronibus, Alberonibus, Albaronum and Albaroni gave no Venetian record. These searches cover scans with uneven text and the modern editions only in extracts, so they do not prove that the name was never used. Do not cite it, or a port at the Alberoni by that name, for 1284 without a folio or page.
+
+**Corrections to the literature.**
+
+- [Filiasi, VII, p. 290](https://archive.org/details/bub_gb_MrxqMUd_VY0C/page/n292/mode/1up), reports the move under 1284 and cites Temanza’s work on the old plan of Venice. The passage is in [Temanza’s dissertation on Sant’Ilario](https://books.google.com/books?id=_xc-gH5Eis4C), 1761, around p. XVII. Temanza’s “ed anche più verso Venezia” is his own gloss inside the quotation.
+- [Gradenigo, p. XXXII](https://archive.org/details/bub_gb_RVUSw7HcUzIC/page/n35/mode/1up), ties the move to the loss of old Malamocco around 1106. The sentence does not. His note on p. XLIV prints 1184, against 1284 in his own text and in the modern editions.
+- [Piovanelli 2020, p. 31](https://unitesi.unive.it/retrieve/e0487421-7a68-47bf-ae44-0e9b592d1aaa/866183-1224118.pdf), says the sentence cites the Geriola opening. The extracts name Ponta Blancha as the San Nicolò end of the church’s shore, at the *cona* of San Leone, and do not name Geriola. The full text must decide.
+
+**Geometry by date.** The `malamocco-inlet` zone is drawn in two stages. Up to c. 1200 the opening lies south of the [best candidate for San Leonardo](../registers/lido-mainland-edge.md#santerasmo-later-san-leonardo-by-malamocco), at about 45.345–45.349° N. From c. 1346 it lies south of Alberoni, between about 45.3385° N and the edge of the map at 45.33° N. Its northern bank moves a little over 1 km.
+
+| Editions | What is drawn | Basis | Position | Extent |
+| --- | --- | --- | --- | --- |
+| 421 to c. 1100 | The northern opening | Conjecture. The memory recorded in 1284 has no earliest date, so it cannot be tied to any of these editions | D | D |
+| c. 1120 to c. 1200 | The same opening | A port is attested in 1159. A place nearer the village agrees with the sentence of 1284, but the move may already have happened | D | D |
+| c. 1346 | The southern opening | The sentence of 1284 puts the port beyond San Leonardo and the new *cona*. The place south of Alberoni is borrowed from the records of 1535–1536, some 190 years later | D | D |
+| 1500 | The same opening | A working port in 1493, and a mouth between Malamocco and San Pietro in Volta in 1535–1536, 35 years after the map | C | D |
+
+- **The step is not an event.** It falls between c. 1200 and c. 1346 because the 1284 record does. It gives neither the year of the move nor its distance, and the port may have shifted gradually or more than once.
+- **What C covers in 1500.** Only the broad place, on the shore between the two villages. The banks, width and line stay D. The map ends before San Pietro in Volta, so the southern bank is outside it.
+- **Depth.** The bed is drawn 1.25 m below working water, at −1.84 m ZMPS in c. 1346 and −1.90 m in 1500. This is a class marker, not a sounding. At about 0.348 m to the Venetian foot, the 13–15 feet of the approach channel in 1493 are 4.5–5.2 m, at an unstated water level. The soundings of 1535 across the port run from 9 to 19 feet, about 3.1–6.6 m, the first of them taken at low water. Neither set should be applied to the whole mouth in 1500.
+
+In no edition should the opening be copied from the present jettied inlet, drawn as two inlets at Malamocco, or shown as a dredged cut.
+
+**Possible objections.**
+
+- “Metamaucum” might mean the lost town. The marks start from the quay of the living village and the claimant is its church, so the village is the better reading. Temanza took it as the old city.
+- “Dicitur” is hearsay. The judges add “et est verum”, and rest the finding on their inspection and witnesses. It remains a memory of undated change, given in a dispute over water rights.
+- The move might be small. Nothing read excludes a few hundred metres.
+
+**Finding (EN).** The sentence of 20 March 1284 proves that the port of Malamocco had once been nearer the village, and that a new indentation had recently formed beside it. It gives no year, distance or cause. The name “portus de Albaronibus” was not found. The model draws the opening farther south from c. 1346. Its position is D in c. 1346, and C in 1500 on the records of 1535–1536. Its extent is D throughout.
+
+**Esito (IT).** La sentenza del 20 marzo 1284 prova che il porto di Malamocco era stato un tempo più vicino all’abitato e che accanto si era formata da poco una nuova insenatura. Non indica anno, distanza né causa. Il nome «portus de Albaronibus» non è stato trovato. Dal 1346 circa il modello disegna la bocca più a sud. La posizione è di grado D nel 1346 circa e C nel 1500, in base ai documenti del 1535–1536. L’estensione resta D in tutte le edizioni.
+
+**Next (EN).** Read sentence 4 in full (Lanfranchi Strina, pp. 34–42) and Spada’s article with its reproduction of the 1530 map. Confirm the site of San Leonardo on a dated map and measure from the village quay. Check Lanfranchi and Zille 1958 and Zabeo 2007, which Piovanelli cites for the position of the inlet. Ask whoever supplied “portus de Albaronibus” for its source.
+
+**Seguito (IT).** Leggere per intero la sentenza 4 (Lanfranchi Strina, pp. 34–42) e l’articolo di Spada con la riproduzione della mappa del 1530. Confermare il sito di San Leonardo su una carta datata e misurare dalla riva dell’abitato. Verificare Lanfranchi e Zille 1958 e Zabeo 2007, citati da Piovanelli per la posizione della bocca. Chiedere a chi ha fornito «portus de Albaronibus» la fonte.

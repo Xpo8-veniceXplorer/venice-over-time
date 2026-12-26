@@ -39,16 +39,11 @@ test('Lido terrain has no roof grade and the San Nicolò opening is labelled sch
   }
 })
 
-test('each Lido row states the number and area of its water-sensitive cells', () => {
-  const count = { en: { 2: 'Two', 3: 'Three' }, it: { 2: 'Due', 3: 'Tre' } }
+// test/early-water-sensitivity.test.js checks the count and area of the water-sensitive cells in these rows.
+test('each Lido row repeats the accuracy statement of its edition', () => {
   for (const eraId of eras) {
-    const sensitive = edgeTerrain(eraId).filter(record => record.sensitive)
-    const km2 = sensitive.reduce((sum, record) => sum + record.polygons.reduce((m2, part) => m2 + part.areaM2, 0), 0) / 1e6
-    const [limit, accuracy] = earlyCoverageRows.find(row => row.eraId === eraId && row.areaId === edge).gaps
-    assert.ok(limit.en.startsWith(count.en[sensitive.length]) || limit.en.includes(` ${count.en[sensitive.length]} `), eraId)
-    assert.ok(limit.en.includes(`about ${km2.toFixed(1)} km²`), eraId)
-    assert.ok(limit.it.includes(count.it[sensitive.length]) && limit.it.includes(`circa ${km2.toFixed(1).replace('.', ',')} km²`), eraId)
-    assert.equal(accuracy.en, editions('en').find(era => era.id === eraId).accuracy)
+    const [, accuracy] = earlyCoverageRows.find(row => row.eraId === eraId && row.areaId === edge).gaps
+    assert.equal(accuracy.en, editions('en').find(era => era.id === eraId).accuracy, eraId)
   }
 })
 
@@ -151,7 +146,8 @@ test('the embankment uses Rialto’s proxy above the working level, independent 
   const cells = earlyLandscape('c1346').features
   const height = zone => cells.find(f => f.properties.zone === zone).properties.surfaceM
   assert.equal(height('fusina-embankment'), height('rialto-east-bank'))
-  assert.equal(height('fusina-embankment') - earlySeaLevels.c1346.working, 0.8)
+  const aboveWorking = height('fusina-embankment') - earlySeaLevels.c1346.working
+  assert.ok(Math.abs(aboveWorking - 0.8) < 1e-9, `${aboveWorking} m`)
 })
 
 test('the c. 700 Lido note publishes the seventh-century emergence as an attributed alternative', () => {
@@ -160,12 +156,19 @@ test('the c. 700 Lido note publishes the seventh-century emergence as an attribu
   assert.ok(citations.some(({ url, title }) => url === 'https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf' && title.en.includes('p. 100')))
 })
 
-function includesPoint({ coordinates }, [x, y]) {
+const polygonsOf = ({ type, coordinates }) => type === 'MultiPolygon' ? coordinates : [coordinates]
+
+function includesPoint(geometry, [x, y]) {
   const inside = ring => ring.slice(1).reduce((crosses, [x2, y2], index) => {
     const [x1, y1] = ring[index]
     return (y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1 ? !crosses : crosses
   }, false)
-  return inside(coordinates[0]) && !coordinates.slice(1).some(inside)
+  return polygonsOf(geometry).some(([outer, ...holes]) => inside(outer) && !holes.some(inside))
+}
+
+// The boundary segments of a geometry, each written the same way in either direction.
+function edges(geometry) {
+  return polygonsOf(geometry).flat().flatMap(ring => ring.slice(1).map((point, index) => [ring[index].join(), point.join()].sort().join(' ')))
 }
 
 // Area-weighted centroid of a closed ring.
@@ -199,10 +202,11 @@ test('the San Nicolò precinct and basilica stand on the Lido at every water lev
     assert.deepEqual(shore.properties.grades,
       { position: 'C', footprint: 'D', height: 'D', roof: 'N', appearance: 'D', date: 'C' })
     assert.ok(shore.properties.note.en.includes('1202') && shore.properties.note.it.includes('1202'))
-    // The shore joins the barrier: the noded cells share boundary vertices, so it is no islet.
-    const barrier = earlyLandscape(eraId).features.find(({ properties }) => properties.id === `${eraId}-lido-barrier-2`)
-    const barrierPoints = new Set(barrier.geometry.coordinates[0].map(point => point.join()))
-    assert.ok(new Set(shore.geometry.coordinates[0].map(point => point.join()).filter(point => barrierPoints.has(point))).size >= 2)
+    // The shore joins the barrier along noded edges, so it is no islet. An opening can cut the barrier
+    // into several parts, so look for the shared edge in all of them.
+    const shoreEdges = new Set(edges(shore.geometry))
+    const barrier = earlyLandscape(eraId).features.filter(({ properties }) => properties.zone === 'lido-barrier')
+    assert.ok(barrier.some(({ geometry }) => edges(geometry).some(segment => shoreEdges.has(segment))), eraId)
   }
   for (const eraId of [...eras, '1500']) {
     assert.ok(!earlyLandscape(eraId).features.some(({ properties }) => properties.zone === 'san-nicolo-shore'), eraId)
