@@ -13,12 +13,14 @@ import {
   areaMapQuery, byHolder, catalogue, coveringFiles, fileCovers, filterSources, httpUrl, isLanding, parseRoute, placeSources, routeHref,
   placeTrail, readQuery, searchRoute, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
+import { pageRoot } from '../release-path.js'
 
 const mount = /** @type {HTMLElement} */ (document.getElementById('research'))
 const locale = mount.dataset.locale === 'it' ? 'it' : 'en'
 const root = mount.dataset.root ?? '..'
 const t = copy[locale]
-const mapPath = root + (locale === 'it' ? '/it/' : '/')
+const pages = pageRoot(root)
+const mapPath = pages + (locale === 'it' ? '/it/' : '/')
 const pageSize = 50
 const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']
 const featuredSource = 'https://www.clevelandart.org/art/1949.565'
@@ -61,10 +63,10 @@ function header(route) {
   return `<header class="site-header"><div class="site-header__inner">
     <div class="brand"><a class="brand__mark" href="https://venicexplorer.com/"><picture><source media="(max-width: 1040px)" srcset="${h(root)}/vx-pin.svg"><img class="brand__logo" src="${h(root)}/vx-logo.png" alt="VeniceXplorer" width="94" height="40"></picture></a>
       <span class="brand__divider" aria-hidden="true"></span><span class="brand__text"><b>${h(t.brand)}</b><small>${h(t.releaseStatus)} · ${h(index.editions[0].year)}–${h(t.today)}</small></span></div>
-    <nav class="sections" aria-label="${h(t.mainNav)}"><a class="section-tab" href="${h(mapPath)}">${icon('map', root)}${h(t.mapTab)}</a><a class="section-tab" href="?" aria-current="page">${icon('book', root)}${h(t.research)}</a><a class="section-tab" href="${h(root + (locale === 'it' ? '/it' : '') + '/about/')}">${icon('info', root)}${h(t.about)}</a></nav>
+    <nav class="sections" aria-label="${h(t.mainNav)}"><a class="section-tab" href="${h(mapPath)}">${icon('map', root)}${h(t.mapTab)}</a><a class="section-tab" href="?" aria-current="page">${icon('book', root)}${h(t.research)}</a><a class="section-tab" href="${h(pages + (locale === 'it' ? '/it' : '') + '/about/')}">${icon('info', root)}${h(t.about)}</a></nav>
     ${route.page === 'browse' && route.tab !== 'areas' ? `<form class="search" role="search">${searchIcon}
       <input class="search__input" type="search" name="q" value="${h(route.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>` : ''}
-    <div class="site-actions"><a id="lang" class="mast-btn" href="${h(root + (other === 'it' ? '/it' : '') + '/research/' + query)}" lang="${other}" aria-label="${other === 'it' ? 'Italiano' : 'English'}">${icon('globe', root)}${other.toUpperCase()}</a>
+    <div class="site-actions"><a id="lang" class="mast-btn" href="${h(pages + (other === 'it' ? '/it' : '') + '/research/' + query)}" lang="${other}" aria-label="${other === 'it' ? 'Italiano' : 'English'}">${icon('globe', root)}${other.toUpperCase()}</a>
       <a class="mast-btn mast-btn--contribute" href="${h(contributingGuides[locale])}"${out} aria-label="${h(t.contribute)}">${icon('github', root)}<span>${h(t.contribute)}</span></a>
       <a class="mast-btn mast-btn--github" href="${h(repository)}"${out} aria-label="GitHub" title="GitHub">${icon('github', root)}</a>
       <details class="more-menu"><summary class="mast-btn"><span>${h(t.more)}</span>${icon('cd', root)}</summary><nav aria-label="${h(t.more)}">

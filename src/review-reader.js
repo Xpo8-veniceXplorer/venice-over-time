@@ -29,7 +29,7 @@ import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthVie
 import { giudeccaEarlyFrontage } from './giudecca-early-frontage-evidence.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { reviewRoute } from './review-cameras.js'
-import { releasePath } from './release-path.js'
+import { pagePath, releasePath } from './release-path.js'
 import { giudecca1913Audit, giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Source, giudecca1913Target } from './giudecca-1913-audit.js'
 import { condulmer1997, dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { earlyDomesticFacade } from './early-domestic-facades.js'
@@ -159,7 +159,7 @@ function cardBlock(block, locale) {
       : `<strong>${summary}</strong> · ${h(note[locale])}`}</dd></div>`
   }).join('')}</dl>`
   if ('view' in block) {
-    const href = releasePath(locale === 'it' ? '/it/' : '/') + '?' + new URLSearchParams(block.view.params)
+    const href = pagePath(locale === 'it' ? '/it/' : '/') + '?' + new URLSearchParams(block.view.params)
     return `<p><a href="${h(href)}">${h(block.view.label[locale])}</a></p>`
   }
   if ('link' in block) return `<p><a href="${h(releasePath(block.link.path))}">${h(block.link.label[locale])}</a></p>`
@@ -636,7 +636,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
 
 
 function balbiCoverageLinks(locale) {
-  const path = releasePath(locale === 'it' ? '/it/' : '/')
+  const path = pagePath(locale === 'it' ? '/it/' : '/')
   const params = new URLSearchParams({ era: 'c1729', view: '3d', cam: '12.32712,45.43494,18.00,60.0,349.0' })
   const view = path + '?' + params
   params.set('inspect', 'appearance')
