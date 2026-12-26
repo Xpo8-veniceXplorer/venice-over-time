@@ -132,7 +132,7 @@ test('the reader and the catalogue open every c. 1120 place, terrain cell and re
     const malamocco = placeForEra(era, 'early-malamocco', locale)
     assert.equal(malamocco.name, locale === 'en' ? 'Present-day Malamocco' : 'Malamocco attuale')
     const story = earlyStory(era, malamocco, malamocco.observations[0], readState('?era=c1120&place=early-malamocco', eras, allPlaces), locale, '/')
-    assert.ok(story.includes(h(locale === 'en' ? 'Old Metamauco lost to the sea' : 'L’antica Metamauco perduta in mare')))
+    assert.ok(story.includes(h(locale === 'en' ? 'Metamauco’s cathedral under water' : 'La cattedrale sommersa di Metamauco')))
     assert.ok(story.includes(h(locale === 'en' ? 'Vianelli · The decree of 1110' : 'Vianelli · Il decreto del 1110')))
     // The Fusina card cites Dandolo for the battle of 1110 and Bondesan and Furlanetto for the Brenta's cut of 1143, and
     // the Sant’Ilario card keeps Lorenzoni beside Corner.
@@ -144,6 +144,8 @@ test('the reader and the catalogue open every c. 1120 place, terrain cell and re
     assert.deepEqual(cited('early-sant-ilario'), [
       'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
       'https://archive.org/details/notiziestoriched00corn',
+      'https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up',
+      'https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up',
     ])
   }
 })

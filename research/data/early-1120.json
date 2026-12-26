@@ -74,7 +74,7 @@
     "corner-1758": {
       "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758)",
       "url": "https://archive.org/details/notiziestoriched00corn",
-      "access": "Chapters on San Zaccaria (pp. 125, 130), Santa Croce di Luprio (pp. 47–48, 380–381), Santa Scolastica (p. 174), San Basso (p. 237), Santa Maria della Carità (p. 445), San Servolo (p. 485), San Cipriano di Murano (pp. 640–642), Santo Stefano di Murano and Sant’Agnese read in the Internet Archive OCR, 12 December 2026. An 18th-century summary of documents, some printed in his Ecclesiae; the documents themselves were not read."
+      "access": "Chapters on San Zaccaria (pp. 125, 130), Santa Croce di Luprio (pp. 47–48, 380–381), Santa Scolastica (p. 174), San Basso (p. 237), Santa Maria della Carità (p. 445), San Servolo (pp. 488–489), San Cipriano di Murano (pp. 640–642), Santo Stefano di Murano and Sant’Agnese read in the Internet Archive OCR, 12 December 2026. An 18th-century summary of documents, some printed in his Ecclesiae; the San Servolo grant has since been checked in the printed edition."
     },
     "dorigo-1995": {
       "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II (Treccani, 1995)",
@@ -164,7 +164,7 @@
     "islands-minor-register": {
       "title": "Minor islands register",
       "url": "research/notes/registers/islands-minor.md",
-      "access": "Repository note. San Secondo (1034), San Giacomo in Paludo (1046), San Servolo (1109), San Clemente (1141)."
+      "access": "Repository note. San Secondo (1034), San Giacomo in Paludo (1046), San Servolo (1109 or 1110), San Clemente (1141)."
     },
     "lorenzoni-1992": {
       "title": "Giovanni Lorenzoni, ‘Espressioni d’arte: i principali monumenti architettonici’, in Storia di Venezia I (Treccani, 1992)",
@@ -230,6 +230,16 @@
       "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
       "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
       "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
+    },
+    "corner-servolo-grant": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 107–108, grant of San Servolo to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+      "access": "Read in the page image of the 1749 edition."
+    },
+    "corner-servolo-date": {
+      "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+      "access": "Read in the page image of the 1749 edition."
     }
   },
   "anchors": [
@@ -432,16 +442,18 @@
         "it": "Le monache dei Santi Basso e Leone di Metamauco ricevono San Servolo"
       },
       "earliest": 1109,
-      "latest": 1109,
-      "primaryRecord": "Grant of Abbot Pietro of Sant’Ilario to Abbess Vita, February 1109 (printed by Corner, Ecclesiae Venetae V, p. 107, not read)",
+      "latest": 1110,
+      "primaryRecord": "Grant of Abbot Pietro of Sant’Ilario to Abbess Vita, Rialto, February 1109 or 1110, printed in Corner, Ecclesiae Venetae V, pp. 107–108.",
       "sourceIds": [
+        "corner-servolo-grant",
+        "corner-servolo-date",
         "corner-1758",
         "dandolo-pastorello",
         "fees-falier"
       ],
-      "grade": "C",
+      "grade": "A",
       "secondaryOnly": false,
-      "note": "Corner, p. 485; Dandolo, p. 226. Fees gives 1110."
+      "note": "The text on p. 107 gives 1109, indiction II. Corner’s commentary on p. 96 gives indiction III and converts the Venetian year to 1110, the date also given by Fees. Grade A for the grant within this range. The date the nuns moved is unknown."
     },
     {
       "id": "santa-croce-luprio-1109",
@@ -1358,8 +1370,8 @@
         "it": "Chiesa del monastero benedettino."
       },
       "c1120": {
-        "en": "The same church; from February 1109 the nuns of Santi Basso e Leone from Metamauco. No houses.",
-        "it": "La stessa chiesa; dal febbraio 1109 le monache dei Santi Basso e Leone venute da Metamauco. Nessuna casa."
+        "en": "The church granted to the nuns from Metamauco in February 1109 or 1110. No houses drawn.",
+        "it": "Chiesa concessa alle monache di Metamauco nel febbraio 1109 o 1110. Nessuna casa disegnata."
       },
       "c1160Note": {
         "en": "Same.",
@@ -1370,7 +1382,8 @@
         "date": "C"
       },
       "sourceIds": [
-        "corner-1758",
+        "corner-servolo-grant",
+        "corner-servolo-date",
         "early-settlement"
       ]
     },
@@ -2577,9 +2590,10 @@
       "name": "San Servolo",
       "c1100": null,
       "c1120": "yes",
-      "evidence": "Monks from 819; nuns of Santi Basso e Leone from February 1109.",
+      "evidence": "Monks attested in 819. Abbot Pietro granted the church to the nuns of Santi Basso e Leone in February 1109 or 1110.",
       "sourceIds": [
-        "corner-1758",
+        "corner-servolo-grant",
+        "corner-servolo-date",
         "early-settlement"
       ],
       "locator": {

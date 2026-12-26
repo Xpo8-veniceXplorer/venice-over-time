@@ -94,6 +94,16 @@
       "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
       "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
       "rights": "Citation only."
+    },
+    "corner-servolo-grant": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 107–108, grant of San Servolo to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-servolo-date": {
+      "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -758,14 +768,16 @@
     },
     "san-servolo-early-church": {
       "note": {
-        "en": "The monastery church on San Servolo, named in 819, where Otto III landed in 1001, still stands at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "La chiesa del monastero di San Servolo, nominata nell’819, dove Ottone III sbarcò nel 1001, esiste ancora intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "The charter of 819 required services at San Servolo. John the Deacon names its church in 1001. The grant of 1109 or 1110 suggests it still belonged to Sant’Ilario around 1100 (date C). The island centre and the generic plan of an early lagoon church are approximate (position C, footprint C). Its actual height, roof and wall materials remain unknown (D).",
+        "it": "Il privilegio dell’819 prescriveva il servizio religioso a San Servolo. Giovanni Diacono ne nomina la chiesa nel 1001. La concessione del 1109 o 1110 suggerisce che intorno al 1100 dipendesse ancora da Sant’Ilario (data C). Il centro dell’isola e la pianta di una chiesa lagunare altomedievale tipo sono indicativi (posizione C, impronta C). L’altezza effettiva, la copertura e i materiali delle pareti restano ignoti (D)."
       },
       "grades": {
         "date": "C"
       },
       "sourceIds": [
-        "john-the-deacon-c1000"
+        "john-san-servolo-1001",
+        "corner-servolo-grant",
+        "corner-servolo-date"
       ]
     },
     "san-teodoro-early-church": {
