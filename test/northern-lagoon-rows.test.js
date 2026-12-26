@@ -97,14 +97,14 @@ test('the Equilo label cites the pages that describe the fifth-century structure
   assert.match(JSON.stringify(place), /pp\. 160 and 181/)
 })
 
-test('the northeastern edge labels follow dated finds and keep the 840 pact separate from the will', () => {
+test('northeastern cards separate the 840 pact, the will and the later land records', () => {
   for (const locale of ['en', 'it']) {
     const it = locale === 'it'
     const eras = editions(locale)
-    const story = (id, name) => {
+    const story = (id, name, type = 'edge') => {
       const era = eras.find(e => e.id === id)
       const place = placeForEra(era, 'early-' + name, locale)
-      assert.equal(place.type, 'edge')
+      assert.equal(place.type, type)
       const obs = nearestObservation(place, era.year)
       assert.equal(obs.year, era.year)
       const state = readState(`?era=${id}&place=${place.id}`, eras, allPlaces)
@@ -126,7 +126,17 @@ test('the northeastern edge labels follow dated finds and keep the 840 pact sepa
       assert.match(note, name === 'equilo' ? /25.*Sant’Ilario.*San Marco/s : /26.*829/s)
     }
     assert.match(story('c1000', 'equilo'), /979–991.*Stavilo.*Acquilo/)
-    assert.match(story('c1000', 'cittanova'), it ? /pesca e la caccia/ : /fishing and hunting/)
+    const boundary = story('c1000', 'cittanova')
+    assert.match(boundary, it ? /pesca e la caccia/ : /fishing and hunting/)
+    assert.match(boundary, /995.*Civitas Nova.*Heracliana.*Formiclinus.*998/)
+    for (const n of [13, 15]) assert.ok(boundary.includes(`placiti-veneti-veneto-${n}/`))
+    const vineyard = story('c1000', 'altinum', 'locator')
+    assert.match(vineyard, /Truno Pitulo.*994.*1024.*999/)
+    assert.ok(vineyard.includes('3adc65a8-7556-4e50-9bb5-051c87bba9e3'))
+    assert.ok(vineyard.includes('documenti-veneziani-venezia-34/'))
+    const cemetery = story('c1000', 'ammiana', 'site')
+    assert.match(cemetery, it ? /900.*Santo Stefano.*San Felice.*altra isola.*falso/ : /900.*Santo Stefano.*San Felice.*different island.*forgery/)
+    for (const n of [7, 12]) assert.ok(cemetery.includes(`documenti-veneziani-venezia-${n}/`))
     assert.match(story('c1050', 'cittanova'), it ? /1024.*data è discussa/ : /1024.*date is disputed/)
     for (const era of ['c1120', 'c1160', 'c1200', 'c1346']) {
       const office = placeForEra(era, 'early-cittanova', locale).observations[0]
