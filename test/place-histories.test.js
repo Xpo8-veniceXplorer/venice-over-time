@@ -98,6 +98,24 @@ test('a card entry’s long account takes its place in the list, under its title
   assert.deepEqual(withHistory(card), card)
 })
 
+test('Sant’Ilario distinguishes the mandate, rebuilding bequest and documented move to San Gregorio', () => {
+  const items = histories['early-sant-ilario'].filter(item => item.year >= 1177 && item.year <= 1346)
+  assert.deepEqual(items.map(item => item.year), [1177, 1191, 1205, 1216, 1247, 1249, 1305, 1313])
+  const [privilege, cloister, village, order, bequest, letter, chapter, visit] = items
+  assert.deepEqual(items.map(item => item.grade), ['A', 'A', 'A', 'A', 'C', 'A', 'A', 'A'])
+  assert.ok(order.citations.some(citation => citation.url.includes('RegestaPontificumRomanorumVol.1/page/n433/')))
+  for (const locale of ['en', 'it']) {
+    assert.match(privilege.text[locale], /Uberto.*Una.*San Gregorio.*San Leonardo/s)
+    assert.match(cloister.text[locale], /Ugolino.*Guglielmo.*San Gregorio/s)
+    assert.match(village.text[locale], /San Gervasio.*Vitale.*Viviano/s)
+    assert.match(order.text[locale], /Castello.*1216.*Potthast.*1215/s)
+    assert.match(bequest.text[locale], /Lorenzoni.*1247/)
+    assert.match(letter.text[locale], /Ezzelino.*San Gregorio.*Pastorello.*1249/s)
+    assert.match(chapter.text[locale], /San Gregorio.*Fridiano/s)
+    assert.match(visit.text[locale], /Sant’Ilario.*San Giovanni di Balledello.*Giovanni Zane.*San Giovanni di Balledello/s)
+  }
+})
+
 test('the 840 pact supplies one dated Murano account with both names and the archaeological reading', () => {
   const murano = allPlaces.find(place => place.id === 'early-murano')
   const timeline = withHistory(murano.observations, histories[murano.id])

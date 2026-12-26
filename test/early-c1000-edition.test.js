@@ -101,6 +101,12 @@ test('southern lagoon locators separate the people of 996 and the tithe lists fr
     const fishery = card('c1100', 'early-sant-ilario', 'edge')
     assert.match(fishery, /1098.*Sant’Ilario.*Cornium.*San Cipriano.*883/s)
     assert.ok(fishery.includes('codicediplomati00glorgoog/page/n496'))
+    const cloister = card('c1200', 'early-sant-ilario', 'edge')
+    assert.match(cloister, /1191.*1205.*Vitale.*Dogaletto/s)
+    assert.ok(cloister.includes('bsb10004159?page=394') && cloister.includes('bsb10004165?page=290'))
+    const chapter = card('c1346', 'early-sant-ilario', 'edge')
+    assert.match(chapter, /1249.*San Gregorio.*1305.*1313.*San Giovanni di Balledello.*1346.*Volpego/s)
+    for (const n of [403, 410, 411]) assert.ok(chapter.includes('bsb10004159?page=' + n))
     const island = card('c1000', 'early-poveglia')
     assert.match(island, /996.*Orso.*Giovanni.*Martino.*29.*San Zaccaria.*de Pupilia/s)
     assert.ok(island.includes('documenti-veneziani-venezia-30/'))
@@ -314,7 +320,7 @@ test('the medieval dates use the appropriate sources for each place without carr
   }
   for (const [era, year] of [['c1200', 1200], ['c1346', 1346]]) {
     assert.equal(placeForEra(era, 'early-fusina').observations[0].year, year)
-    assert.equal(placeForEra(era, 'early-sant-ilario').observations[0].year, 819)
+    assert.equal(placeForEra(era, 'early-sant-ilario').observations[0].year, year)
   }
 })
 
