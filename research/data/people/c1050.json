@@ -1,13 +1,6 @@
 {
   "edition": "c1050",
   "sources": {
-    "agazzi-2023": {
-      "title": {
-        "en": "Agazzi, The Medieval Rialto, 2023",
-        "it": "Agazzi, Il Rialto medievale, 2023"
-      },
-      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf"
-    },
     "bortolami-agriculture": {
       "title": {
         "en": "Bortolami, L’agricoltura, Storia di Venezia, Treccani",
@@ -36,12 +29,33 @@
       },
       "url": "https://elifesciences.org/articles/13410"
     },
+    "buringh-medieval-cities": {
+      "title": {
+        "en": "Eltjo Buringh, The population of European cities, 700–1500, 2021",
+        "it": "Eltjo Buringh, La popolazione delle città europee, 700–1500, 2021"
+      },
+      "url": "https://doi.org/10.1163/24523666-06010003"
+    },
     "enciclopedia-italiana": {
       "title": {
         "en": "Venezia, Enciclopedia Italiana, 1937",
         "it": "Venezia, Enciclopedia Italiana, 1937"
       },
       "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-Italiana)/"
+    },
+    "manfrin-2023": {
+      "title": {
+        "en": "Rossi and others, Palazzo Priuli Manfrin, 2023",
+        "it": "Rossi e altri, Palazzo Priuli Manfrin, 2023"
+      },
+      "url": "https://doi.org/10.5281/zenodo.10643179"
+    },
+    "gradenigo-1051": {
+      "title": {
+        "en": "The Gradenigo division, July 1051, in Archivio Veneto VI, 1873, pp. 317–319",
+        "it": "La divisione Gradenigo, luglio 1051, in Archivio Veneto VI, 1873, pp. 317–319"
+      },
+      "url": "https://archive.org/details/ArchivioVeneto6"
     }
   },
   "activities": {
@@ -55,8 +69,8 @@
         "it": "Un ortolano che zappa un orto accanto a una casa dell’insediamento congetturale."
       },
       "years": [
-        700,
-        1500
+        1050,
+        1050
       ],
       "form": {
         "pose": "hoe",
@@ -75,13 +89,11 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Bent over a long-handled tool reaching about 1.2 m ahead. The tool is not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
-            "it": "Chino su un attrezzo dal manico lungo che arriva circa 1,2 m davanti. L’attrezzo non è misurato. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+            "en": "Bent over a long-handled hoe reaching about 1.2 m ahead. Bortolami describes the small plots of the eleventh and twelfth centuries as worked with spade and hoe. The tool’s size and the pose are illustrative. C.",
+            "it": "Chino su una zappa dal manico lungo che arriva circa 1,2 m davanti. Bortolami descrive i piccoli appezzamenti dell’XI e XII secolo come lavorati a vanga e zappa. La misura dell’attrezzo e la posa sono indicative. C."
           },
           "sourceIds": [
-            "bortolami-agriculture",
-            "agazzi-2023",
-            "fecchio-2023"
+            "bortolami-agriculture"
           ]
         },
         "height": {
@@ -95,10 +107,10 @@
           ]
         },
         "appearance": {
-          "grade": "C",
+          "grade": "D",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+            "en": "The dress is a placeholder. The ages of the sheep and goats eaten at Ca’ Vendramin suggest that wool was used (Fecchio 2023), but no source read shows the cut, cloth or colour of working clothes in the lagoon at this date. D.",
+            "it": "L’abito è un segnaposto. L’età delle pecore e delle capre consumate a Ca’ Vendramin suggerisce l’uso della lana (Fecchio 2023), ma nessuna fonte letta mostra taglio, tessuto o colore degli abiti da lavoro in laguna a questa data. D."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -107,12 +119,12 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "Gardens and vineyards of a few tens of feet a side lay next to the houses of the lagoon’s parishes (Bortolami), and gardens appear among the plots of the Rialto bank in 1051. Who worked them is not recorded. C.",
-            "it": "Orti e vigne di qualche decina di piedi di lato stavano accanto alle case delle parrocchie della laguna (Bortolami), e un orto compare tra i lotti della riva di Rialto nel 1051. Chi li lavorasse non è registrato. C."
+            "en": "The Gradenigo division of July 1051 names Pietro’s garden (“tuo urto”) beside a shared lane at Rialto. The vineyard in the same deed was on Murano. Bortolami finds many gardens and vineyards beside houses in records of the eleventh and twelfth centuries. Who worked them is not recorded. C.",
+            "it": "La divisione Gradenigo del luglio 1051 nomina l’orto di Pietro («tuo urto») accanto a una calle comune a Rialto. La vigna dello stesso atto era a Murano. Bortolami trova molti orti e vigne accanto alle case nei documenti dell’XI e XII secolo. Chi li lavorasse non è registrato. C."
           },
           "sourceIds": [
-            "bortolami-agriculture",
-            "agazzi-2023"
+            "gradenigo-1051",
+            "bortolami-agriculture"
           ]
         }
       }
@@ -123,12 +135,12 @@
         "it": "pastore"
       },
       "description": {
-        "en": "A herder with a staff at a stock pen of the conjectural settlement, where sheep and goats were kept by the house.",
-        "it": "Un pastore con il bastone presso un recinto dell’insediamento congetturale, dove pecore e capre si tenevano accanto alla casa."
+        "en": "A herder with a staff at a stock pen of the conjectural settlement. Bones from one site on the Grand Canal suggest that sheep and goats were raised near the houses.",
+        "it": "Un pastore con il bastone presso un recinto dell’insediamento congetturale. Le ossa di un sito sul Canal Grande suggeriscono che pecore e capre si allevassero vicino alle case."
       },
       "years": [
-        700,
-        1500
+        1050,
+        1050
       ],
       "form": {
         "pose": "staff",
@@ -146,8 +158,8 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Standing with a staff. The staff is not measured. The sources show the work, not its loads and tools or how they were carried, so the load, the pose and their size are illustrative choices. C.",
-            "it": "In piedi con un bastone. Il bastone non è misurato. Le fonti mostrano il lavoro, non i carichi e gli attrezzi né come si portavano, perciò il carico, la posa e la loro misura sono scelte indicative. C."
+            "en": "Standing with a staff. No source read shows a herder or a staff in the lagoon at this date, so the staff, the pose and their size are illustrative. C.",
+            "it": "In piedi con un bastone. Nessuna fonte letta mostra un pastore o un bastone in laguna a questa data, perciò il bastone, la posa e la loro misura sono indicativi. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -156,8 +168,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "About 1.55 m for a woman. Medieval men of central Italy measure 166.9 cm on average (Giannecchini and Moggi-Cecchi 2008). No skeletons from the lagoon of this date have been measured for stature here. Women are drawn 12 cm shorter than men, as in the measured series of NCD-RisC. C.",
-            "it": "Circa 1,55 m per una donna. Gli uomini medievali dell’Italia centrale misurano in media 166,9 cm (Giannecchini e Moggi-Cecchi 2008). Nessuno scheletro della laguna di questa data è stato misurato qui per la statura. Le donne sono disegnate 12 cm più basse degli uomini, come nelle serie misurate da NCD-RisC. C."
+            "en": "About 1.55 m for a woman. Medieval men of central Italy measure 166.9 cm on average (Giannecchini and Moggi-Cecchi 2008). No skeletons from the lagoon of this date have been measured for stature here. Women are drawn 12 cm shorter than men, as in the measured series of NCD-RisC. No source says whether men or women tended the animals. C.",
+            "it": "Circa 1,55 m per una donna. Gli uomini medievali dell’Italia centrale misurano in media 166,9 cm (Giannecchini e Moggi-Cecchi 2008). Nessuno scheletro della laguna di questa data è stato misurato qui per la statura. Le donne sono disegnate 12 cm più basse degli uomini, come nelle serie misurate da NCD-RisC. Nessuna fonte dice se gli animali fossero accuditi da uomini o da donne. C."
           },
           "sourceIds": [
             "stature-medieval",
@@ -165,10 +177,10 @@
           ]
         },
         "appearance": {
-          "grade": "C",
+          "grade": "D",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+            "en": "The dress is a placeholder. The ages of the sheep and goats eaten at Ca’ Vendramin suggest that wool was used (Fecchio 2023), but no source read shows the cut, cloth or colour of working clothes in the lagoon at this date. D.",
+            "it": "L’abito è un segnaposto. L’età delle pecore e delle capre consumate a Ca’ Vendramin suggerisce l’uso della lana (Fecchio 2023), ma nessuna fonte letta mostra taglio, tessuto o colore degli abiti da lavoro in laguna a questa data. D."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -177,8 +189,8 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "Animal bones from early Venice show sheep and goats kept near the houses, mostly to adulthood for milk and wool (Fecchio 2023). Who tended them is not recorded. C.",
-            "it": "Le ossa animali della prima Venezia mostrano pecore e capre tenute accanto alle case, per lo più fino all’età adulta per latte e lana (Fecchio 2023). Chi le accudisse non è registrato. C."
+            "en": "At Ca’ Vendramin on the Grand Canal over 60% of the sheep and goats were killed as full adults, which Fecchio links to milk and wool. He thinks stock was probably raised close by. The bones come from layers of the seventh to eighth and the tenth to eleventh centuries, studied together, so they do not show how much stock was kept at this date. Pigs and cattle were raised too. A separate herder is an inference: members of the household may have tended the animals. C.",
+            "it": "A Ca’ Vendramin, sul Canal Grande, oltre il 60% di pecore e capre fu macellato in età pienamente adulta, dato che Fecchio collega a latte e lana. Ritiene probabile che il bestiame si allevasse nelle vicinanze. Le ossa provengono da strati di VII–VIII e di X–XI secolo, studiate insieme, perciò non mostrano quanto bestiame si tenesse a questa data. Si allevavano anche maiali e bovini. Un pastore distinto è un’ipotesi: gli animali potevano essere accuditi da chi abitava la casa. C."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -238,10 +250,10 @@
           ]
         },
         "appearance": {
-          "grade": "C",
+          "grade": "D",
           "reason": {
-            "en": "Plain undyed and earth-dyed wool and linen: early Venice kept sheep by its houses for milk and wool (Fecchio 2023). No picture of the lagoon’s people survives from before 900 and none of working dress from these dates has been read, so the colours are illustrative. C.",
-            "it": "Lana e lino semplici, grezzi o tinti con terre: la prima Venezia teneva pecore accanto alle case per latte e lana (Fecchio 2023). Nessuna immagine degli abitanti della laguna sopravvive da prima del 900 e nessuna di abiti da lavoro di queste date è stata letta, perciò i colori sono indicativi. C."
+            "en": "The dress is a placeholder. The ages of the sheep and goats eaten at Ca’ Vendramin suggest that wool was used (Fecchio 2023), but no source read shows the cut, cloth or colour of working clothes in the lagoon at this date. D.",
+            "it": "L’abito è un segnaposto. L’età delle pecore e delle capre consumate a Ca’ Vendramin suggerisce l’uso della lana (Fecchio 2023), ma nessuna fonte letta mostra taglio, tessuto o colore degli abiti da lavoro in laguna a questa data. D."
           },
           "sourceIds": [
             "fecchio-2023"
@@ -250,10 +262,11 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "People lived in the Rialto archipelago at this date; research/data/city-population.json estimates them at about 17,100. The model infers their presence outdoors and makes no claim about any individual.",
-            "it": "A questa data l’arcipelago realtino era abitato; research/data/city-population.json stima i suoi abitanti in circa 17.100. Il modello ne deduce la presenza all’aperto senza identificare singole persone."
+            "en": "The Gradenigo division of July 1051 keeps a shared lane at Rialto open day and night for the brothers’ households, kin, friends and tenants. The city had no count at this date. research/data/city-population.json works with about 17,100 people, a figure read off a growth curve between 1000 and 1338. People outside the houses are inferred, and no individual is identified. C.",
+            "it": "La divisione Gradenigo del luglio 1051 mantiene aperta giorno e notte una calle comune a Rialto per le famiglie dei fratelli, i parenti, gli amici e gli affittuari. Della città non esiste un conteggio a questa data. research/data/city-population.json adotta circa 17.100 persone, cifra ricavata da una curva di crescita tra il 1000 e il 1338. La presenza fuori dalle case è dedotta e non identifica singole persone. C."
           },
           "sourceIds": [
+            "gradenigo-1051",
             "enciclopedia-italiana"
           ]
         }
@@ -283,8 +296,8 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Inside a garden the conjectural settlement draws beside a house, with a worker in roughly seven gardens out of ten. The plot is itself part of the conjectural settlement, so the person goes with it when the settlement is switched off. C.",
-          "it": "Dentro un orto che l’insediamento congetturale disegna accanto a una casa, con una persona in circa sette orti su dieci. L’appezzamento fa parte dell’insediamento congetturale, perciò la persona scompare con esso quando l’insediamento è spento. C."
+          "en": "Inside a garden the conjectural settlement draws beside a house. No excavated garden bed of this date fixes the spot. A worker in roughly seven gardens out of ten is an illustrative choice. The person goes with the settlement when it is switched off. C.",
+          "it": "Dentro un orto che l’insediamento congetturale disegna accanto a una casa. Nessuna aiuola scavata di questa data fissa il punto. Una persona in circa sette orti su dieci è una scelta indicativa. La persona scompare con l’insediamento quando è spento. C."
         },
         "sourceIds": [
           "bortolami-agriculture"
@@ -313,10 +326,11 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Inside a stock pen the conjectural settlement draws, with a herder in roughly four pens out of five. The plot is itself part of the conjectural settlement, so the person goes with it when the settlement is switched off. C.",
-          "it": "Dentro un recinto che l’insediamento congetturale disegna, con un pastore in circa quattro recinti su cinque. L’appezzamento fa parte dell’insediamento congetturale, perciò la persona scompare con esso quando l’insediamento è spento. C."
+          "en": "Inside a stock pen the conjectural settlement draws. One stake fence of 892–1152 by radiocarbon was excavated at Palazzo Priuli Manfrin in Cannaregio. The excavators suggest it was a stock pen, from the fence and the dung-rich layers beside it. The other pens are conjectural. A herder in roughly four pens out of five is an illustrative choice. The person goes with the settlement when it is switched off. C.",
+          "it": "Dentro un recinto che l’insediamento congetturale disegna. Una palizzata datata 892–1152 al radiocarbonio è stata scavata a Palazzo Priuli Manfrin, a Cannaregio. Gli scavatori la interpretano come possibile recinto per il bestiame, per la palizzata e gli strati ricchi di letame accanto. Gli altri recinti sono congetturali. Un pastore in circa quattro recinti su cinque è una scelta indicativa. La persona scompare con l’insediamento quando è spento. C."
         },
         "sourceIds": [
+          "manfrin-2023",
           "fecchio-2023"
         ]
       }
@@ -342,12 +356,12 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Within 8 m of a house the conjectural settlement draws. The houses are conjectural, so their people go with the settlement when it is switched off. How many stand outside follows the city’s estimated residents at this date, as in every edition; that estimate is itself D. C.",
-          "it": "Entro 8 m da una casa che l’insediamento congetturale disegna. Le case sono congetturali, perciò le loro persone scompaiono con l’insediamento quando è spento. Quante persone stanno fuori segue la stima degli abitanti della città a questa data, come in ogni edizione; la stima stessa è D. C."
+          "en": "Within 8 m of a house the conjectural settlement draws. The houses are conjectural, so their people go with the settlement when it is switched off. The number at Rialto is a visual assumption (D), not an estimate of the city’s population: the settlement’s working number of Rialto households, at 5 people each, sampled at the same rate as the other editions. Buringh gives 4 to 5.5 people a household. Houses elsewhere in the lagoon, as at Torcello and Murano, have their own sample. The position is C.",
+          "it": "Entro 8 m da una casa che l’insediamento congetturale disegna. Le case sono congetturali, perciò le loro persone scompaiono con l’insediamento quando è spento. Il numero a Rialto è un’ipotesi visiva (D), non una stima della popolazione della città: il numero di lavoro delle famiglie di Rialto nell’insediamento, a 5 persone ciascuna, campionato nella stessa proporzione delle altre edizioni. Buringh indica da 4 a 5,5 persone per famiglia. Le case altrove in laguna, come a Torcello e a Murano, hanno un campione proprio. La posizione è C."
         },
         "sourceIds": [
-          "enciclopedia-italiana"
-        ]
+            "buringh-medieval-cities"
+          ]
       }
     }
   },
@@ -355,14 +369,38 @@
   "exclusions": [
     {
       "reason": {
-        "en": "The layer draws a sample of the people at work in the open, where a source places the work. It is not a count of the crowd or of the population, and it leaves out work done indoors and the people simply passing by.",
-        "it": "Lo strato disegna un campione delle persone al lavoro all’aperto, dove una fonte colloca il lavoro. Non è un conteggio della folla né della popolazione, e lascia fuori il lavoro al chiuso e chi semplicemente passa."
+        "en": "This sample includes outdoor work and residents near their houses. The size of the crowd is illustrative. Indoor activities are omitted.",
+        "it": "Il campione comprende il lavoro all’aperto e gli abitanti presso le case. Le dimensioni della folla sono indicative. Le attività al chiuso sono escluse."
       }
     },
     {
       "reason": {
         "en": "The people aboard boats, rowing or poling, belong to the boats of the edition and are not drawn here.",
         "it": "Le persone a bordo delle barche, ai remi o alla pertica, appartengono alle barche dell’edizione e non sono disegnate qui."
+      }
+    },
+    {
+      "reason": {
+        "en": "No market worker is placed at Rialto. The Gradenigo division of July 1051 records shops, butchers’ stalls and landings on the canal, so selling, butchery and carrying are likely here. It names nobody at work. The row given to the doge in 1097 is later than this scene.",
+        "it": "Nessuna persona è collocata al lavoro nel mercato di Rialto. La divisione Gradenigo del luglio 1051 registra botteghe, banchi di beccai e approdi sul canale, perciò vendita, macellazione e trasporto sono probabili. Non nomina nessuno al lavoro. La fila donata al doge nel 1097 è posteriore a questa scena."
+      }
+    },
+    {
+      "reason": {
+        "en": "No salt worker is placed. Hocquet records salt pans at Castello before August 1046, and others at Murano, Lido Maggiore, Equilo and Pellestrina in the first half of the century. No plan read fixes where anyone worked in them.",
+        "it": "Nessun salinaro è collocato. Hocquet documenta saline a Castello prima dell’agosto 1046 e altre a Murano, Lido Maggiore, Equilo e Pellestrina nella prima metà del secolo. Nessuna pianta letta fissa dove vi si lavorasse."
+      }
+    },
+    {
+      "reason": {
+        "en": "No craft worker or builder is placed. The shops of 1051 are recorded without their trades, apart from the butchers’, and no source read fixes an open building site around 1050.",
+        "it": "Nessun artigiano o muratore è collocato. Le botteghe del 1051 sono registrate senza indicarne il mestiere, tranne quelle dei beccai, e nessuna fonte letta fissa un cantiere aperto intorno al 1050."
+      }
+    },
+    {
+      "reason": {
+        "en": "The scene has no season. The sources read do not say in which months the gardens were hoed.",
+        "it": "La scena non ha una stagione. Le fonti lette non dicono in quali mesi si zappavano gli orti."
       }
     }
   ]

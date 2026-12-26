@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { clearanceM, groundContext, inCity, peopleEditions, peopleOutputPath, readPeopleRecord as record } from '../scripts/people.mjs'
+import { clearanceM, groundContext, inEditionCity, peopleEditions, peopleOutputPath, readPeopleRecord as record } from '../scripts/people.mjs'
 import { toLocal } from '../scripts/boats.mjs'
 import { figureReach, walkingPoseTypes } from '../src/figure-forms.js'
 import { personPlacement } from '../src/people-evidence.js'
@@ -70,7 +70,8 @@ for (const id of editions) {
     for (const figure of data.figures) assert.ok(ids.has(figure.id), figure.id + ' is not shipped')
     for (const [key, rule] of Object.entries(data.rules)) {
       const counts = new Map()
-      // A house is in or out of the city by its centre, as the bake reads it; a site, street or plot by its people.
+      // A house is in or out of the city by its nucleus or its centre, as the bake reads it; a site, street or plot by its
+      // people.
       const houses = new Map(context.houses.map(({ id: house, x, y }) => [house, [x, y]]))
       for (const person of placed.filter(({ rule: name }) => name === key)) {
         const [count, at] = counts.get(person.anchor) ?? [0, houses.get(person.anchor) ?? toLocal(person.coordinate)]
@@ -79,7 +80,7 @@ for (const id of editions) {
       for (const [anchor, [count, at]] of counts) {
         const site = rule.sites?.find(({ id: siteId }) => siteId === anchor)
         // A crowd rule's limit grows with the edition's crowd scale inside the city, in whole people.
-        const high = Math.floor((site?.count ?? rule.count)[2] * (rule.crowd && inCity(...at) ? city.scale : 1))
+        const high = Math.floor((site?.count ?? rule.count)[2] * (rule.crowd && inEditionCity(id, anchor, ...at) ? city.scale : 1))
         assert.ok(count <= high, `${id} ${key} ${anchor}: ${count} people, above ${high}`)
       }
       // Passers-by fill the open ground of the streets, and the city's surplus is left out after; work groups fill exactly.
