@@ -16,8 +16,11 @@ function anchor(en, it, type, observation = undefined) {
   return { name: { en, it }, type, observation }
 }
 
-const tidalRialto = anchor('Rialto tidal flats', 'Piane di marea di Rialto', 'locator')
-const rivoalto = anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator')
+const malibranSource = {
+  source: 'Pignatelli · Tree rings in Venice (2014), p. 103',
+  sourceIt: 'Pignatelli · Dendrocronologia a Venezia (2014), p. 103',
+  url: 'https://hal.science/hal-02143854',
+}
 const futurePiazza = anchor('Future site of Piazza San Marco', 'Sito della futura Piazza San Marco', 'future-site', {
   text: {
     en: 'The marker locates the future square as an orientation point. The shoreline here around 540 is unknown.',
@@ -39,22 +42,68 @@ const earlyCityAnchors = {
       } },
     },
   },
-  c540: { 'ponte-di-rialto': tidalRialto, 'piazza-san-marco': futurePiazza },
-  c700: {
-    'ponte-di-rialto': rivoalto,
-    'teatro-malibran': anchor('Timber remains at Rialto', 'Resti lignei a Rialto', 'site', {
+  c540: {
+    'ponte-di-rialto': anchor('Rialto tidal flats', 'Piane di marea di Rialto', 'locator', {
       text: {
-        en: 'Excavation beneath the present theatre identified a timber structure associated with reclamation. Its date comes from comparison with a floating regional oak chronology.',
-        it: 'Lo scavo sotto il teatro attuale ha individuato una struttura lignea legata alle colmate. La datazione deriva dal confronto con una cronologia regionale fluttuante delle querce.',
+        en: 'In 537–538 Cassiodorus describes people living among the tides and holding back the water with woven branches. His letter does not locate their homes at Rivoalto. The channels and mudflats shown here are estimates.',
+        it: 'Nel 537–538 Cassiodoro descrive comunità che vivono fra le maree e trattengono le acque con rami intrecciati. La lettera non localizza le loro abitazioni a Rivoalto. Il tracciato dei canali e i contorni delle velme sono ipotetici.',
       },
-      source: 'Meadows, Martinelli and Fozzati · Supplement',
-      url: 'https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf',
+      sourceIt: 'Cassiodoro · Variae XII.24',
     }),
+    'piazza-san-marco': futurePiazza,
+  },
+  c700: {
+    'ponte-di-rialto': anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator', {
+      ...malibranSource,
+      text: {
+        en: 'The trees used to shore up the bank beneath today’s Teatro Malibran were cut in the mid to late seventh century. The shoreline at the future Rialto market remains uncertain. Any houses shown here are conjectural.',
+        it: 'Gli alberi usati per consolidare la riva sotto l’attuale Teatro Malibran furono abbattuti fra la metà e la fine del VII secolo. Il tracciato della riva presso il futuro mercato di Rialto resta incerto. Le case rappresentate qui sono ipotetiche.',
+      },
+    }),
+    'teatro-malibran': {
+      ...anchor('Timber remains at Rialto', 'Resti lignei a Rialto', 'site', {
+        ...malibranSource,
+        text: {
+          en: 'The last growth rings on timbers beneath the theatre show that the trees were felled in autumn or winter. Pignatelli places that season in 661/662, with a dating uncertainty of ± 21 years for the regional tree-ring sequence. How much of the bank survived around 700 is unknown.',
+          it: 'Gli ultimi anelli di accrescimento sui legni scavati sotto il teatro indicano che gli alberi furono abbattuti in autunno o in inverno. Pignatelli colloca il taglio nel 661/662, con un’incertezza di ± 21 anni nella datazione della sequenza dendrocronologica regionale. Non sappiamo quanta parte della riva si conservasse intorno al 700.',
+        },
+      }),
+      recordId: 'malibran-reclamation',
+    },
   },
   c840: {
-    'ponte-di-rialto': rivoalto,
-    'palazzo-ducale': anchor('Ducal enclosure', 'Recinto ducale', 'structure'),
-    'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure'),
+    'ponte-di-rialto': anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator', {
+      text: {
+        en: 'The pact of 840 names the inhabitants of Rivoalto, “habitatoribus Rivoalti”. The name covers a group of inhabited islands. The pin at the modern Rialto bridge is a point of reference. The pact gives no bank line or crossing here.',
+        it: 'Il patto dell’840 nomina gli abitanti di Rivoalto, «habitatoribus Rivoalti». Il nome indica un gruppo di isole abitate. Il punto presso l’attuale ponte di Rialto serve da riferimento. Il patto non indica qui né il tracciato delle rive né un attraversamento.',
+      },
+      sourceIt: 'Patto di Lotario · 840',
+    }),
+    'palazzo-ducale': {
+      ...anchor('Ducal enclosure', 'Recinto ducale', 'structure', {
+        text: {
+          en: 'The doges had their seat at Rivoalto by 840. Lorenzoni suggests that Agnello adapted an earlier fort, while MUVE dates the Old Castle to the 10th–11th centuries and considers the ninth-century palace lost. The walls and three towers show one possible layout.',
+          it: 'Nell’840 la sede dei dogi era già a Rivoalto. Lorenzoni ipotizza che Agnello abbia adattato una fortificazione precedente, mentre il MUVE data il Castello Vecchio ai secoli X e XI e considera perduto il palazzo del IX secolo. Le mura e le tre torri illustrano una delle possibili ricostruzioni.',
+        },
+        source: 'Lorenzoni · The ducal palace',
+        sourceIt: 'Lorenzoni · Il palatium',
+        url: 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/',
+        citations: [{
+          title: { en: 'MUVE · Doge’s Palace guide', it: 'MUVE · Guida al Palazzo Ducale' },
+          url: 'https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf',
+        }],
+      }),
+      recordId: 'ducal-castrum',
+    },
+    'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure', {
+      text: {
+        en: 'Giustiniano Particiaco’s will, tentatively dated to 829, orders a basilica for Saint Mark in the territory of San Zaccaria. Its exact site and plan remain uncertain. Compare the four proposed plans under Evidence and readings.',
+        it: 'Il testamento di Giustiniano Particiaco, datato con riserva all’829, dispone la costruzione di una basilica per san Marco nel territorio di San Zaccaria. Il sito preciso e la pianta restano incerti. In «Fonti e letture» puoi confrontare le quattro piante proposte.',
+      },
+      source: 'SAAME · Will of Giustiniano Particiaco',
+      sourceIt: 'SAAME · Testamento di Giustiniano Particiaco',
+      url: 'https://saame.it/fonte/documenti-veneziani-venezia-4/',
+    }),
   },
   c1000: {
     'ponte-di-rialto': {

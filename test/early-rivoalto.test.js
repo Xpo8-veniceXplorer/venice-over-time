@@ -70,7 +70,13 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     const markup = earlyEditionNotes(era, locale)
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
     assert.match(markup, /70[,.]43 km²/)
-    assert.match(markup, /Sanudo.*1514.*1152/)
+    assert.match(markup, /Sanudo.*1514.*25 (March|marzo) 421/)
+    assert.match(markup, /Veneziamuseo.*1152.*Navigaioso/)
+    for (const witness of ['arca.irht.cnrs.fr/iiif/65926/canvas/canvas-2205634/view',
+      'digi.vatlib.it/view/MSS_Vat.lat.5273/0023', 'archive.org/details/idiariidimarinos17sanu/page/n242/mode/1up']) {
+      assert.ok(markup.includes(witness), witness)
+    }
+    assert.match(markup, locale === 'en' ? /year alone.*25 March/ : /solo anno.*25 marzo/)
     assert.doesNotMatch(markup, /wikipedia\.org\/wiki\/Chiesa_di_San_Giacomo_di_Rialto/)
     for (const id of ['ponte-di-rialto', 'piazza-san-marco']) {
       const place = placeForEra(era, id, locale)
@@ -110,6 +116,58 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     assert.doesNotMatch(earlyEditionNotes(later, locale), localArea)
     const gaps = earlyCoverageRows.find(({ areaId, eraId }) => areaId === 'rivoalto' && eraId === '421').gaps
     assert.match(gaps.map(gap => gap[locale]).join(' '), localArea)
+  }
+})
+
+test('Rivoalto pins distinguish a regional description, dated timber and the inhabitants named in 840', () => {
+  for (const locale of ['en', 'it']) {
+    const [, coast, reclamation, ducal] = earlyEditions(locale)
+    const card = (era, id, reading = 'dorigo') => {
+      const place = placeForEra(era, id, locale)
+      const observation = nearestObservation(place, era.year)
+      assert.notEqual(observation.text[locale], era.depiction, id)
+      return earlyStory(era, place, observation, { water: 'working', reading }, locale, '/').split('<div class="model-actions story-actions">')[0]
+    }
+    const tidal = card(coast, 'ponte-di-rialto')
+    assert.match(tidal, locale === 'en' ? /537–538.*does not locate.*Rivoalto/ : /537–538.*non localizza.*Rivoalto/)
+    assert.match(tidal, /fontesistrie.eu\/537_CV3/)
+    const bank = card(reclamation, 'ponte-di-rialto')
+    assert.match(bank, locale === 'en' ? /Malibran.*seventh century.*market/ : /Malibran.*VII secolo.*mercato/)
+    assert.match(bank, /hal.science\/hal-02143854/)
+    const timbers = card(reclamation, 'teatro-malibran')
+    assert.match(timbers, /661\/662.*± 21/)
+    assert.match(timbers, /data-review-feature="malibran-reclamation"/)
+    const islands = card(ducal, 'ponte-di-rialto')
+    assert.match(islands, /Rivoalti/)
+    assert.match(islands, /fontesistrie.eu\/840_PL/)
+    const palace = card(ducal, 'palazzo-ducale')
+    assert.match(palace, /MUVE.*(10th–11th|X e XI)/)
+    assert.match(palace, /data-review-feature="ducal-castrum"/)
+    for (const reading of churchReadings) {
+      const church = card(ducal, 'basilica-di-san-marco', reading)
+      assert.match(church, /829.*San Zaccaria/)
+      assert.match(church, /documenti-veneziani-venezia-4/)
+      assert.ok(church.includes(`data-review-feature="ducal-first-${reading}"`))
+    }
+  }
+})
+
+test('the 2002 calibration applies to bark-edge piles, separately from the estimated rings of US1282', () => {
+  for (const locale of ['en', 'it']) {
+    const malibran = earlyFeatureCard('malibran-reclamation', 'c700', undefined, locale)
+    const cinema = earlyFeatureCard('ex-cinema-reclamation', 'c700', undefined, locale)
+    for (const card of [malibran, cinema]) {
+      assert.match(card, /699 ± 21/)
+      assert.match(card, /hal.science\/hal-02143854/)
+    }
+    assert.match(malibran, /212.*661\/662/)
+    assert.match(cinema, /691\/692.*US1282.*202–231/)
+    for (const id of ['san-moise-early-church', 'san-gregorio-early-church']) {
+      const card = earlyFeatureCard(id, 'c840', undefined, locale)
+      assert.match(card, /36.*SAAME/)
+      assert.match(card, /saame.it\/fonte\/documenti-veneziani\//)
+      assert.equal(earlySiteRecord(id, 'c840').properties.grades.date, 'C')
+    }
   }
 })
 

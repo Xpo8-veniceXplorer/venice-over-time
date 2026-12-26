@@ -509,7 +509,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   // Under c. 1050's other reading the raised cathedral is hidden, so the evidence button opens the plan's record.
   const c1050Works = era.id === 'c1050' && place.id === 'early-torcello' && state.cathedral === c1050Readings.cathedral.value
-  const id = c1050Works ? c1050ReadingText.cathedral.record : place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
+  const firstChurch = era.id === 'c840' && place.id === 'basilica-di-san-marco'
+  const id = c1050Works ? c1050ReadingText.cathedral.record
+    : firstChurch ? `ducal-first-${state.reading}` : place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
   // The inscription readings date the first church, so they apply only to the editions they cover.
   const inscription = id === torcello.featureId && record && torcello.eras.includes(era.id) ? inscriptionControls(state, locale, record.sources) : ''
