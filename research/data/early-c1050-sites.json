@@ -53,11 +53,6 @@
         "it": "Scheda regionale del campanile dell’XI secolo dietro la cattedrale. Citata per la “cella campanaria a quadrifora su ciascun lato” e la “copertura a padiglione in coppi”. La pagina del catalogo non consente la lettura automatica, perciò il testo è stato letto dalla copia della scheda in un motore di ricerca. Descrive la torre attuale, non il tetto medievale."
       }
     },
-    "corner-1758-santa-fosca": {
-      "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572: Santa Fosca and the deed of 1011",
-      "url": "https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up",
-      "rights": "Internet Archive scan of the 1758 edition. Historical facts cited."
-    },
     "besta-torcello": {
       "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
       "url": "https://archive.org/details/nuovoarchiviovenetons27",
@@ -77,6 +72,11 @@
       "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
       "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
       "rights": "Citation only."
+    },
+    "santa-fosca-gift": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 93",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
+      "rights": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
     }
   },
   "features": [
@@ -569,8 +569,8 @@
     },
     "torcello-cathedral-orseolo": {
       "note": {
-        "en": "Bishop Orso Orseolo began rebuilding the decayed church of Santa Maria in 1008 (John the Deacon). Lorenzoni reads the surviving church as that work, carried on above all by Bishop Vitale, who held the see until about the middle of the 11th century: the two side apses, the crypt finished with its small dome and the whole church raised, a change of plan he dates to Poppo’s patriarchate at Aquileia in the 1020s and 1030s; Dorigo dates the three-apsed church to the beginning of the century. So by c. 1050 the raised church stands, in the form drawn for c. 1100 and c. 1200 (date C). No source dates the end of the works: in the alternative reading they run past 1050, and the scene draws only the church’s plan. The outline carries back the surviving church as an approximation. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge; the aisles have lean-to roofs from 10.5 m eaves, in reused Roman flanged tiles. These pitches and heights are inferred, not measured (C). The first church floor of c. 1000 is no longer drawn. The campanile and Santa Fosca are not drawn, as the c. 1050 packet requires. The heritage record dates the standing campanile only to the 11th century, and no source read dates its stages, so it may postdate 1050. Corner’s deed of 1011 finds a church of Santa Fosca already built, but it may be an earlier church of unknown form on the site, not the standing Greek-cross church, so it cannot be drawn.",
-        "it": "Il vescovo Orso Orseolo iniziò nel 1008 a ricostruire la chiesa di Santa Maria, ormai fatiscente (Giovanni Diacono). Lorenzoni legge la chiesa conservata come quell’opera, portata avanti soprattutto dal vescovo Vitale, che resse la sede fino a circa la metà dell’XI secolo: le due absidi laterali, la cripta compiuta con la sua piccola cupola e tutta la chiesa sopraelevata, un cambiamento di progetto che data al patriarcato di Poppone ad Aquileia, negli anni ’20 e ’30; Dorigo data la chiesa a tre absidi all’inizio del secolo. Perciò intorno al 1050 la chiesa sopraelevata esiste, nella forma disegnata per il 1100 e il 1200 circa (data C). Nessuna fonte data la fine dei lavori: nella lettura alternativa proseguono oltre il 1050, e la scena disegna solo la pianta della chiesa. Il perimetro riporta indietro la chiesa conservata come approssimazione. Il modello prende la metà centrale del perimetro come navata, con muri fino a una gronda di 14 m e un tetto a due falde di 22° fino a un colmo di 16,8 m; le navatelle hanno tetti a uno spiovente da una gronda di 10,5 m, in tegole romane ad alette di reimpiego. Queste pendenze e altezze sono dedotte, non misurate (C). Il pavimento della prima chiesa del 1000 circa non è più disegnato. Il campanile e Santa Fosca non sono disegnati, come richiede il pacchetto del 1050 circa. La scheda del patrimonio data il campanile conservato soltanto all’XI secolo, e nessuna fonte letta ne data le fasi, perciò può essere posteriore al 1050. L’atto del 1011 citato da Corner trova una chiesa di Santa Fosca già costruita, ma può essere una chiesa più antica di forma ignota sullo stesso luogo, non la chiesa a croce greca conservata, perciò non si può disegnare."
+        "en": "Bishop Orso Orseolo began rebuilding the decayed church of Santa Maria in 1008 (John the Deacon). Lorenzoni reads the surviving church as that work, carried on above all by Bishop Vitale, who held the see until about the middle of the 11th century: the two side apses, the crypt finished with its small dome and the whole church raised, a change of plan he dates to Poppo’s patriarchate at Aquileia in the 1020s and 1030s; Dorigo dates the three-apsed church to the beginning of the century. So by c. 1050 the raised church stands, in the form drawn for c. 1100 and c. 1200 (date C). No source dates the end of the works: in the alternative reading they run past 1050, and the scene draws only the church’s plan. The outline carries back the surviving church as an approximation. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge; the aisles have lean-to roofs from 10.5 m eaves, in reused Roman flanged tiles. These pitches and heights are inferred, not measured (C). The first church floor of c. 1000 is no longer drawn. The campanile and Santa Fosca are not drawn, as the c. 1050 packet requires. The heritage record dates the standing campanile only to the 11th century, and no source read dates its stages, so it may postdate 1050. The gift of land and marshes at Rugia, dated January 1011/12, names Santa Fosca. The deed gives no outline for that church. Its relationship to the surviving Greek-cross building is uncertain.",
+        "it": "Il vescovo Orso Orseolo iniziò nel 1008 a ricostruire la chiesa di Santa Maria, ormai fatiscente (Giovanni Diacono). Lorenzoni legge la chiesa conservata come quell’opera, portata avanti soprattutto dal vescovo Vitale, che resse la sede fino a circa la metà dell’XI secolo: le due absidi laterali, la cripta compiuta con la sua piccola cupola e tutta la chiesa sopraelevata, un cambiamento di progetto che data al patriarcato di Poppone ad Aquileia, negli anni ’20 e ’30; Dorigo data la chiesa a tre absidi all’inizio del secolo. Perciò intorno al 1050 la chiesa sopraelevata esiste, nella forma disegnata per il 1100 e il 1200 circa (data C). Nessuna fonte data la fine dei lavori: nella lettura alternativa proseguono oltre il 1050, e la scena disegna solo la pianta della chiesa. Il perimetro riporta indietro la chiesa conservata come approssimazione. Il modello prende la metà centrale del perimetro come navata, con muri fino a una gronda di 14 m e un tetto a due falde di 22° fino a un colmo di 16,8 m; le navatelle hanno tetti a uno spiovente da una gronda di 10,5 m, in tegole romane ad alette di reimpiego. Queste pendenze e altezze sono dedotte, non misurate (C). Il pavimento della prima chiesa del 1000 circa non è più disegnato. Il campanile e Santa Fosca non sono disegnati, come richiede il pacchetto del 1050 circa. La scheda del patrimonio data il campanile conservato soltanto all’XI secolo, e nessuna fonte letta ne data le fasi, perciò può essere posteriore al 1050. La donazione di terre e paludi a Rugia, datata gennaio 1011/12, nomina Santa Fosca. L’atto non descrive la pianta della chiesa. Il rapporto con l’edificio a croce greca conservato è incerto."
       },
       "grades": {
         "position": "C",
@@ -585,7 +585,7 @@
         "john-deacon-1008",
         "dorigo-1995-buildings",
         "torcello-campanile-iccd",
-        "corner-1758-santa-fosca"
+        "santa-fosca-gift"
       ]
     }
   }

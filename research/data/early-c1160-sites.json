@@ -154,6 +154,11 @@
       "title": "Corner · Ecclesiae Venetae IX, p. 377",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=389",
       "rights": "Citation only."
+    },
+    "santa-fosca-fishers": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 94",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnJLKbj7/full/1600,/0/default.jpg",
+      "rights": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
     }
   },
   "features": [
@@ -1458,11 +1463,13 @@
     },
     "medieval-burano-pievi": {
       "note": {
-        "en": "The two pievi of Burano appear in the list of 1064 (date A for the list). Rando identifies one priest from Burano among the eight who signed the agreement of 1151. One signature does not establish how many churches were then in use. The point locates the island group (C).",
-        "it": "Le due pievi di Burano compaiono nell’elenco del 1064 (data A per l’elenco). Rando riconosce un pievano di Burano fra gli otto firmatari dell’accordo del 1151. Una sola firma non stabilisce quante chiese fossero allora in uso. Il punto indica il gruppo di isole (C)."
+        "en": "The two pievi of Burano appear in the list of 1064 (date A for the list). In December 1137 two men of Burano testified at Torcello about fishing and catching birds in waters leased from the canons of Santa Fosca between Torcello and Costanziaco. Rando identifies one priest from Burano among the eight who signed the agreement of 1151. One signature does not establish how many churches were then in use. The point locates the island group (C).",
+        "it": "Le due pievi di Burano compaiono nell’elenco del 1064 (data A per l’elenco). Nel dicembre 1137 due uomini di Burano testimoniarono a Torcello di aver pescato e catturato uccelli in acque prese in affitto dai canonici di Santa Fosca fra Torcello e Costanziaco. Rando riconosce un pievano di Burano fra gli otto firmatari dell’accordo del 1151. Una sola firma non stabilisce quante chiese fossero allora in uso. Il punto indica il gruppo di isole (C)."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "santa-fosca-fishers"
+      ]
     },
     "medieval-mazzorbo-pieve": {
       "note": {

@@ -125,6 +125,26 @@ test('the Torcello grant distinguishes the executor, the testator and the place 
   }
 })
 
+test('Santa Fosca’s deed, fishers and altar date different events', () => {
+  const [gift, first, second, form, altar] = [1011, 1128, 1137, 1190, 1247]
+    .map(year => histories['early-torcello'].find(item => item.year === year))
+  assert.deepEqual([gift, first, second, form, altar].map(item => item.grade), ['C', 'A', 'A', 'C', 'A'])
+  assert.match(gift.source, /p\. 93$/)
+  assert.equal(form.citations[1].url, gift.url)
+  assert.match(first.source, /p\. 94$/)
+  assert.equal(second.url, first.url)
+  assert.equal(histories['early-burano'].find(item => item.year === 1137).url, second.url)
+  for (const locale of ['en', 'it']) {
+    assert.match(gift.dateLabel[locale], /1011\/12/)
+    assert.match(gift.text[locale], /Maria.*Bona.*Santa Fosca.*Rugia.*1011.*1012/)
+    assert.match(first.text[locale], /Torcello.*Costanziaco.*Dondulo.*1127.*1128.*Rando/)
+    assert.match(second.text[locale], /Burano.*Torcello.*Costanziaco/)
+    assert.match(second.text[locale], /Santa Fosca/)
+    assert.match(altar.dateLabel[locale], /^(April|aprile) 1247$/)
+    assert.match(altar.text[locale], /1749.*9 (April|aprile).*1758.*12 (April|aprile)/)
+  }
+})
+
 test('Ammiana separates the three communities and dates the records of occupation', () => {
   const entries = histories['early-ammiana']
   assert.ok(!entries.some(item => item.year === 1230))
