@@ -115,6 +115,16 @@ test('Sant’Ilario separates the disputed double dedication from dated sales an
   }
 })
 
+test('the Torcello grant distinguishes the executor, the testator and the place of the act', () => {
+  const gift = histories['early-torcello'].find(item => item.year === 1001)
+  assert.equal(gift.grade, 'A')
+  assert.match(gift.source, /Ecclesiae Torcellanae I, p. 67/)
+  for (const locale of ['en', 'it']) {
+    assert.match(gift.dateLabel[locale], /^(March|marzo) 1001$/)
+    assert.match(gift.text[locale], /Giovanni Stornado.*Pietro Faletro.*Valerio.*Solenicus.*Lido Bovense.*Septesalaria.*Altino/)
+  }
+})
+
 test('Ammiana separates the three communities and dates the records of occupation', () => {
   const entries = histories['early-ammiana']
   assert.ok(!entries.some(item => item.year === 1230))
