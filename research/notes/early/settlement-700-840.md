@@ -49,8 +49,10 @@ Coordinates are WGS84 `[lng, lat]`. The radius is the uncertainty of the nucleus
 | Mazzorbo | Unknown | Unknown | 12.40889, 45.48694: island ([it.wikipedia](https://it.wikipedia.org/wiki/Mazzorbo)) | 300 m | Not in the 840 pact. Castagnetti lists it among the main Torcello islands without a date | Not shown in either edition |
 | San Lorenzo di Ammiana | Present, optional cluster not drawn | Present, 17 houses | 12.46167, 45.50336: `early-ammiana` | 100 m | Burials after late antique occupation. [840 pact](https://fontesistrie.eu/840_PL) | Position C, date C (c. 700), A (c. 840) |
 | Malamocco (Metamauco) | Label | Label | Not located | — | Seat 742–811 by tradition | Label only |
-| Poveglia | Absent | Label | 12.33167, 45.38167: island ([it.wikipedia](https://it.wikipedia.org/wiki/Poveglia)) | 200 m | Named by John the Deacon c. 1000. Dorigo cites 9th-century land grants there | Label in c. 840 |
+| Poveglia | Absent | Absent | 12.33167, 45.38167: island ([it.wikipedia](https://it.wikipedia.org/wiki/Poveglia)) | 200 m | The [lease of 996](https://saame.it/fonte/documenti-veneziani-venezia-30/) names three brothers *de Pupilia*. No grant checked places inhabitants here by 840 | Label from c. 1000 |
 | Equilo, Cittanova (reference only) | Present | Present | The places `early-equilo` and `early-cittanova` in `src/early-editions.js` | 500 m | Excavated (Cadamuro et al. 2015) | Not settlement records. As in early-700-840.md |
+
+[Dorigo](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/) mentions ninth-century grants at Poveglia. His n. 7 accompanies the permission to build in Rivoalto. [John the Deacon, ed. Monticolo, p. 126](https://archive.org/details/cronachevenezian00mont/page/n169/mode/1up), lines 19–22, names Cittanova, Rivoalto and Dorsoduro. It gives no grant at Poveglia or evidence of settlement there by 840.
 
 The packet holds 31 records for the rows above. The two reference rows (three sites) are listed under `references` and carry no record or massing here.
 
