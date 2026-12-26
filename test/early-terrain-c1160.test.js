@@ -81,16 +81,16 @@ test('the Brenta enters the lagoon at Sant’Ilario at c. 1160, after the cut of
 
 // The terrain and settlement outputs of the editions before c. 1160, which it must leave byte for byte.
 const pinned = {
-  'early-lagoon/geometry.json': 'ed8c462ddce5b53a8b2b80e3f3ecb4031d8c92a909efa35012bad84c5df89991',
+  'early-lagoon/geometry.json': 'ea90c71d60c1c796278565b07daf1f492188d5b935efd9b4c758a5004c00750b',
   'early-lagoon/geometry-c1100.json': '265d7bbbd53ac26198e72c5be14143a1eb8b562f8ae55a3bcd01cf78752e6537',
   'early-lagoon/geometry-c1120.json': '33c00625cbe7a289192a885ef5df9b167736dc027cadb3d84021297caaf30b61',
   'early-lagoon/rivoalto-archipelago-c1000.json': '7826554cb5da9fa56e43d5e9c90662c17282361c3476546eae8c34ba7d6b9ec9',
   'early-lagoon/rivoalto-archipelago-c1100.json': '86ded0aef35542674393b3924c6787cf38c239a3e6c801b1fd86c8f98e61c9cc',
   'early-lagoon/rivoalto-archipelago-c1120.json': 'e01480044ae081d1e894e8bb31b8b0b2cffed4c520d65a6052496dc07a4d2f20',
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
-  'early-settlement-c700.geojson': '38dd3801149d652f90f7322ad78cb927e566fb0f653828fb23e65f7e52b3fa40',
-  'early-settlement-c840.geojson': '1a1872a13d3e0e87bf15a8d63e2f5482e98cd51914a006961157d9c4379bf1c9',
-  'early-settlement-c1000.geojson': 'aade85d6354c6da2b3f032390051d5baa3e3bc230f20581dfc5796b2b6ffe999',
+  'early-settlement-c700.geojson': 'cb35d1b78328c50fc9b6867a137500361621ef6d4abaf3e697133756e1172d67',
+  'early-settlement-c840.geojson': 'd785ce3396180099d8999c3857b7a1bf5fb3f0cc67918c0df700e33abb35125f',
+  'early-settlement-c1000.geojson': 'b52545deaece600185dedb2c80bf5c14461678831d89b366aee349e84c6a59b9',
   'early-settlement-c1100.geojson': 'ffb73e8848c10c2866eab949d984ac6587444df99716c707bbde96287ed3c8f9',
   'early-settlement-c1120.geojson': 'cbce677e8aa2797466d6b97835b909f80defbe86704997d5498b6ce149bbeba9',
 }

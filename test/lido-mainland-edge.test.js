@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { earlyCoverageRows, earlyPlaces } from '../src/early-editions.js'
-import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyLandscape, earlySeaLevels } from '../src/early-landscape.js'
 import { reader } from '../src/template.js'
 import { editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { sanNicoloId } from '../src/early-san-nicolo.js'
+import histories from '../research/data/place-histories.json' with { type: 'json' }
 import { earlySiteFeatures } from '../src/early-sites.js'
 
 const edge = 'lido-mainland-edge'
@@ -70,6 +71,63 @@ test('the c. 840 Fusina card keeps the radiocarbon date and links each published
       assert.ok(row.includes(url), url)
     }
   }
+})
+
+test('Fusina links to the dated Brenta reaches and only shows the embankment after the inspection', () => {
+  const events = histories['early-fusina']
+  const inspection = events.find(event => event.year === 1339)
+  assert.equal(inspection.grade, 'A')
+  assert.equal(inspection.basis, 'primary-record')
+  assert.ok(events.some(event => event.year === 1324))
+  assert.ok(!events.some(event => event.year === 1350))
+  for (const locale of ['en', 'it']) {
+    assert.match(inspection.text[locale], /Volpatico/)
+    assert.match(inspection.text[locale], locale === 'en' ? /12 September/ : /12 settembre/)
+    for (const id of ['c1120', 'c1160', 'c1200', 'c1346']) {
+      const era = editions(locale).find(entry => entry.id === id)
+      const place = placeForEra(era, 'early-fusina', locale)
+      const observation = nearestObservation(place, era.year)
+      assert.equal(observation.year, era.year)
+      const card = earlyStory(era, place, observation, { reading: 'forlati', water: 'working' }, locale, '/')
+      for (const [feature, expected] of [
+        ['brenta-north-course', id === 'c1160' || id === 'c1200'],
+        ['brenta-south-course', id === 'c1346'],
+        ['fusina-embankment', id === 'c1346'],
+      ]) assert.equal(card.includes('data-review-feature="medieval-' + feature + '"'), expected, id + ' ' + feature)
+      if (id === 'c1200' || id === 'c1346') {
+        const row = earlyCoverageRows.find(entry => entry.eraId === id && entry.areaId === edge)
+        for (const { url } of [observation, ...observation.citations]) {
+          assert.ok(card.includes(url) && row.citations.some(source => source.url === url), url)
+        }
+        for (const year of id === 'c1200' ? ['1143', '1191'] : ['1324', '1327', '1339']) assert.ok(card.includes(year))
+        if (id === 'c1200') assert.doesNotMatch(observation.text[locale], /Volpego|1339/)
+        else assert.equal(observation.url, inspection.url)
+      }
+    }
+  }
+})
+
+test('the Brenta terrain explains the water assumptions without dating an absolute bank height', () => {
+  for (const [eraId, zone, years] of [
+    ['c1200', 'brenta-sant-ilario', ['1143', '1191']],
+    ['c1346', 'brenta-southern', ['1324', '1327']],
+    ['c1346', 'fusina-embankment', ['1324', '1339']],
+  ]) {
+    const cell = edgeTerrain(eraId).find(row => row.zone === zone)
+    assert.equal(cell.sensitive, false)
+    for (const locale of ['en', 'it']) {
+      const card = earlyLandscapeCard(cell.id, { id: eraId, label: eraId }, { water: 'working' }, locale)
+      for (const year of years) assert.ok(card.includes(year), cell.id + ' ' + locale)
+      if (zone === 'fusina-embankment') assert.match(card, /Rialto/)
+    }
+  }
+})
+
+test('the embankment uses Rialto’s proxy above the working level, independent of the proposed raise', () => {
+  const cells = earlyLandscape('c1346').features
+  const height = zone => cells.find(f => f.properties.zone === zone).properties.surfaceM
+  assert.equal(height('fusina-embankment'), height('rialto-east-bank'))
+  assert.equal(height('fusina-embankment') - earlySeaLevels.c1346.working, 0.8)
 })
 
 test('the c. 700 Lido note publishes the seventh-century emergence as an attributed alternative', () => {

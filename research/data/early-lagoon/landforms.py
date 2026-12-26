@@ -362,6 +362,10 @@ LAND_FORMS = [
      "saame-venezia-25", {"c1000": .6}, ARCHIPELAGO_C1000["sanGiorgioGround"]),
     ("san-giorgio-mill-lake", "Mill lake of San Giorgio", "Lago del mulino di San Giorgio",
      "saame-venezia-25 bazzani", {"c1000": -.8}, ARCHIPELAGO_C1000["millLakes"]),
+    # The bank inspected in 1339. Use the same dry-ground proxy as the Rialto banks. The order to
+    # raise it by two and a half feet gives an increment, with no absolute level for the crest.
+    ("fusina-embankment", "Mainland embankment at Fusina", "Argine di gronda a Fusina",
+     "zendrini-works brenta-atlas works", {"c1346": .8}, MEDIEVAL_SURFACES["medieval-fusina-embankment"][0]),
     # Reuse the principal banks and canal in the dated Rialto packet.
     ("rialto-west-bank", "Rialto market bank", "Riva del mercato di Rialto", "med-dorigo med-paolino",
      (None,None,None,None,.8,.8,None), MEDIEVAL_SURFACES["medieval-rialto-west-bank"][0]),
@@ -509,8 +513,9 @@ CHANNELS = [
      290, [(12.424,45.545),(12.418,45.531),(12.417,45.520),(12.423,45.512),(12.429,45.503),(12.436,45.491)]),
     ("brenta-sant-ilario", "Brenta at Sant’Ilario and Fusina", "Brenta presso Sant’Ilario e Fusina", "works rivers", "c1160 c1200",
      420, [(12.24,45.435),(12.248,45.426),(12.254,45.417),(12.266,45.413),(12.28,45.418),(12.297,45.419)]),
-    ("brenta-southern", "Redirected Brenta inflow", "Immissione del Brenta deviato", "works rivers", "c1346",
-     400, [(12.24,45.434),(12.249,45.422),(12.25,45.409),(12.247,45.394),(12.253,45.38),(12.265,45.37)]),
+    # The cut follows the west side of the bank to Volpego, opposite San Marco in Boccalama.
+    ("brenta-southern", "Brenta outlet at Volpego", "Foce del Brenta a Volpego", "rivers brenta-atlas zendrini-works works", "c1346",
+     400, [(12.24,45.434),(12.249,45.422),(12.25,45.409),(12.247,45.399),(12.249,45.395),(12.254,45.391),(12.2633,45.3892)]),
     ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1000 c1050 c1100 c1120 c1160 c1200 c1346 1500",
      190, [(12.445,45.492),(12.44,45.487),(12.435,45.484),(12.424,45.482),(12.414,45.474)]),
 ]
