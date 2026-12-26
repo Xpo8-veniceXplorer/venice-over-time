@@ -6,7 +6,8 @@ import { editionIds } from '../scripts/research-directory.mjs'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { earlyEvidence, earlyInventory } from '../scripts/early-coverage.mjs'
 import { allPlaces, editions, nearestObservation, placeForEra, places as cityPlaces, placesForEra } from '../src/catalog.js'
-import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyEditionNotes, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
@@ -34,7 +35,7 @@ test('c. 1000 sits between c. 840 and c. 1200 wherever the editions are listed',
   between(settlementEditions, 'conjectural houses')
   between(lidoMainlandAreaEditions, 'Lido area')
   between(Object.keys(appearance.editions), 'appearance')
-  between([...new Set(earlyCoverageRows.map(row => row.eraId))], 'coverage rows')
+  between([...new Set(earlyReviewRows.map(row => row.eraId))], 'coverage rows')
   const timeline = editions('en')
   const positions = timelinePositions(timeline.map(({ year }) => year))
   const at = timeline.findIndex(({ id }) => id === 'c1000')
@@ -43,7 +44,7 @@ test('c. 1000 sits between c. 840 and c. 1200 wherever the editions are listed',
 })
 
 test('c. 1000 has the three lagoon rows, each open until its independent review passes', () => {
-  const rows = earlyCoverageRows.filter(row => row.eraId === 'c1000')
+  const rows = earlyReviewRows.filter(row => row.eraId === 'c1000')
   assert.deepEqual(rows.map(row => row.areaId), ['rivoalto', 'northern-lagoon', 'lido-mainland-edge'])
   for (const row of rows) {
     assert.equal(row.status, row.review.independent.status === 'passed' ? 'reviewed' : 'open', row.areaId)
@@ -60,7 +61,7 @@ test('the c. 1000 Rivoalto row states its water-sensitive cells and area from th
     .filter(record => record.areaIds.includes('rivoalto'))
   const sensitive = terrain.filter(record => record.sensitive)
   const km2 = (sensitive.flatMap(record => record.polygons).reduce((sum, part) => sum + part.areaM2, 0) / 1e6).toFixed(1)
-  const [limit] = earlyCoverageRows.find(row => row.eraId === 'c1000' && row.areaId === 'rivoalto').gaps
+  const [limit] = earlyReviewRows.find(row => row.eraId === 'c1000' && row.areaId === 'rivoalto').gaps
   const count = { en: ['Four', 'Five', 'Six'], it: ['Quattro', 'Cinque', 'Sei'] }
   assert.ok(limit.en.includes(`${count.en[sensitive.length - 4]} of the ${terrain.length} terrain cells, covering about ${km2} km²`))
   assert.ok(limit.it.includes(`${count.it[sensitive.length - 4]} delle ${terrain.length} unità di terreno, per circa ${km2.replace('.', ',')} km²`))
@@ -164,7 +165,7 @@ test('Poveglia has an island marker from c. 1000 through c. 1346 with a dated ac
     assert.match(texts.c1346, locale === 'en' ? /October 1379.*1379 or 1380/s : /ottobre 1379.*1379 o al 1380/s)
     for (const source of ['cronacadellaguer00chin', 'cennistoricisull00frar']) assert.ok(texts.c1346.includes(source))
     for (const era of ['c1100', 'c1120', 'c1160']) {
-      const row = earlyCoverageRows.find(row => row.areaId === 'lido-mainland-edge' && row.eraId === era)
+      const row = earlyReviewRows.find(row => row.areaId === 'lido-mainland-edge' && row.eraId === era)
       assert.match(row.gaps[0][locale], /Poveglia/)
       assert.doesNotMatch(row.gaps[0][locale], /1107–1116/)
     }

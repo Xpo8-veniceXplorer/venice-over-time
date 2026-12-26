@@ -9,7 +9,8 @@ import { earlyEvidence } from '../scripts/early-coverage.mjs'
 import { editionIds } from '../scripts/research-directory.mjs'
 import { rows as rightsRows, rowsFor } from '../scripts/rights-check.mjs'
 import { allPlaces, editions, nearestObservation, placeForEra, placesForEra } from '../src/catalog.js'
-import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
@@ -40,7 +41,7 @@ test('c. 1100 sits between c. 1000 and c. 1200 wherever the editions are listed'
   between(settlementEditions, 'conjectural houses')
   between(lidoMainlandAreaEditions, 'Lido area')
   between(Object.keys(appearance.editions), 'appearance')
-  between([...new Set(earlyCoverageRows.map(row => row.eraId))], 'coverage rows')
+  between([...new Set(earlyReviewRows.map(row => row.eraId))], 'coverage rows')
   const timeline = editions('en')
   const positions = timelinePositions(timeline.map(({ year }) => year))
   const at = timeline.findIndex(({ id }) => id === 'c1100')
@@ -61,9 +62,9 @@ test('c. 1100 takes the packet’s title and note in both languages, and says no
 })
 
 test('c. 1100 has the three lagoon rows of c. 1000, each open until its independent review passes', () => {
-  const rows = earlyCoverageRows.filter(row => row.eraId === 'c1100')
+  const rows = earlyReviewRows.filter(row => row.eraId === 'c1100')
   assert.deepEqual(rows.map(row => row.areaId), ['rivoalto', 'northern-lagoon', 'lido-mainland-edge'])
-  assert.deepEqual(rows.map(row => row.areaId), earlyCoverageRows.filter(row => row.eraId === 'c1000').map(row => row.areaId))
+  assert.deepEqual(rows.map(row => row.areaId), earlyReviewRows.filter(row => row.eraId === 'c1000').map(row => row.areaId))
   for (const row of rows) {
     assert.equal(row.status, row.review.independent.status === 'passed' ? 'reviewed' : 'open', row.areaId)
     for (const locale of ['en', 'it']) assert.ok(row.geometry[locale] && row.gaps.every(gap => gap[locale]), row.areaId)
@@ -75,7 +76,7 @@ test('the c. 1100 Rivoalto row states its water-sensitive cells and area from th
     .filter(record => record.areaIds.includes('rivoalto'))
   const sensitive = terrain.filter(record => record.sensitive)
   const km2 = (sensitive.flatMap(record => record.polygons).reduce((sum, part) => sum + part.areaM2, 0) / 1e6).toFixed(1)
-  const [limit] = earlyCoverageRows.find(row => row.eraId === 'c1100' && row.areaId === 'rivoalto').gaps
+  const [limit] = earlyReviewRows.find(row => row.eraId === 'c1100' && row.areaId === 'rivoalto').gaps
   const count = { en: ['Four', 'Five', 'Six', 'Seven', 'Eight'], it: ['Quattro', 'Cinque', 'Sei', 'Sette', 'Otto'] }
   assert.ok(limit.en.includes(`${count.en[sensitive.length - 4]} of the ${terrain.length} terrain cells, covering about ${km2} km²`), limit.en)
   assert.ok(limit.it.includes(`${count.it[sensitive.length - 4]} delle ${terrain.length} unità di terreno, per circa ${km2.replace('.', ',')} km²`), limit.it)

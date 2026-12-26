@@ -1,4 +1,3 @@
-import { areaReview } from './area-review.js'
 import { copy } from './copy.js'
 import { earlyLandscapeSources, rivoalto540Limit } from './early-landscape-sources.js'
 
@@ -1128,5 +1127,4 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
     ...(eraId === 'c840' && areaId === north ? { releaseNotes: [north840ReleaseNote] } : {}),
     ...(eraId === 'c1200' && areaId === 'cannaregio' ? { releaseNotes: cannaregio1200Notes } : {}),
     ...(areaId === 'giudecca' ? { releaseNotes: [giudeccaNotes[eraId]] } : {}),
-    ...areaReview(areaId, eraId, undefined, true),
   })))
