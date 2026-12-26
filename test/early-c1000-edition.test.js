@@ -73,6 +73,42 @@ test('the c. 1000 made ground and San Giorgio belong to the Rivoalto row', () =>
   assert.deepEqual(earlyEvidence({ eraId: 'c1000', id: 'c1000-murano-salt-pans-1' }).areaIds, ['northern-lagoon'])
 })
 
+test('southern lagoon locators separate the people of 996 and the tithe lists from mapped settlement', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const card = (eraId, id) => {
+      const era = eras.find(item => item.id === eraId)
+      const place = placeForEra(era, id, locale)
+      assert.equal(place.type, 'locator')
+      const entry = nearestObservation(place, era.year)
+      assert.equal(entry.year, era.year)
+      return earlyStory(era, place, entry, readState(`?era=${eraId}&place=${id}`, eras, allPlaces), locale, '/')
+    }
+    const people = card('c1000', 'early-malamocco')
+    assert.match(people, locale === 'en'
+      ? /seventeen entries.*six in 978–979 and eleven in 979–991.*present-day Malamocco/s
+      : /diciassette voci.*sei nel 978–979 e undici nel 979–991.*borgo odierno di Malamocco/s)
+    for (const id of [23, 24]) assert.ok(people.includes(`documenti-veneziani-venezia-${id}/`))
+    const see = card('c1100', 'early-malamocco')
+    assert.match(see, locale === 'en'
+      ? /April 1110.*cathedral as already submerged.*Chioggia.*rest of the town undated/s
+      : /aprile 1110.*cattedrale già sommersa.*Chioggia.*resto dell’abitato/s)
+    assert.ok(see.includes('bub_gb_jVY1AK4B_sgC'))
+    const island = card('c1000', 'early-poveglia')
+    assert.match(island, /996.*Orso.*Giovanni.*Martino.*29.*San Zaccaria.*de Pupilia/s)
+    assert.ok(island.includes('documenti-veneziani-venezia-30/'))
+    assert.ok(!placesForEra('c840', locale).some(place => place.id === 'early-poveglia'))
+    const { coordinate } = placeForEra('c1000', 'early-poveglia', locale)
+    for (const water of ['low', 'working', 'high']) {
+      const cell = earlyLandscape('c1000', water).features.find(({ geometry }) => {
+        const parts = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+        return parts.some(([outer, ...holes]) => insideFootprint(coordinate, outer) && !holes.some(ring => insideFootprint(coordinate, ring)))
+      })
+      assert.equal(cell.properties.classification, 'mudflat')
+    }
+  }
+})
+
 test('the reader and the catalogue open every c. 1000 place, terrain cell and review without throwing', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
