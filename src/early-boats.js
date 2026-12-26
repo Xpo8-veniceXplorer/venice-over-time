@@ -1,7 +1,7 @@
-// Low meshes for the conjectural boats, ships and fences of c. 700 and c. 840: an open hull on the water, a mast
-// with its yard across for a ship, and thin upright strips for reed fish fences and the fences round gardens and pens.
-// early-block-roofs.js merges them with the roofs, so each triangle still names its record. All sizes are in local
-// east/north metres, heights in metres above the water or the ground.
+// Low meshes for the conjectural boats, ships and fences of c. 700 to c. 1160: an open hull on the water, a mast
+// with its yard raked fore and aft for a ship, and thin upright strips for reed fish fences and the fences
+// round gardens and pens. early-block-roofs.js merges them with the roofs, so each triangle still names its record. All
+// sizes are in local east/north metres, heights in metres above the water or the ground.
 
 /** The mean of some points. */
 export const centroid = (/** @type {number[][]} */ points) => [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length)
@@ -52,8 +52,12 @@ export function spar(from, to, size) {
 }
 
 /**
- * A ship's mast amidships, from its floor to `mast` above the water, and a yard across the hull at 85% of that height,
- * 0.6 of the hull's length: the square-sailed ship of the Classe mosaic drawn schematically, with no sail set.
+ * A ship's mast near amidships, on the mean of the outline's corners and so a little forward of the middle in a hull with a
+ * fuller bow (hullOutline in early-settlement-water.js), from its floor to `mast` above the water, and a yard slung by its middle at 85% of that
+ * height, with no sail set. A lateen's yard is as long as the hull and lies fore and aft against the mast's starboard
+ * side, its fore end low and its peak high aft (research/notes/early/gaps-lagoon-medieval-sites.md). Its type and length
+ * are grade C by comparison: late-antique pictures show a yard roughly as long as the vessel or slightly longer
+ * (Whitewright 2009, https://doi.org/10.1111/j.1095-9270.2008.00213.x). Its height and 45° rake are drawing values (D).
  * @param {number[][]} outline The hull outline as for hullTriangles. @param {number} freeboard @param {number} mast
  * @param {number} [base]
  */
@@ -62,12 +66,43 @@ export function rigTriangles(outline, freeboard, mast, base = 0) {
   const [cx, cy] = centroid(outline)
   const length = Math.hypot(bow[0] - stern[0], bow[1] - stern[1])
   const across = [-(bow[1] - stern[1]) / length, (bow[0] - stern[0]) / length]
-  const yard = length * 0.3
+  const half = length / 2
   const z = base + mast * 0.85
-  return [
-    ...spar([cx, cy, base + freeboard * 0.35], [cx, cy, base + mast], 0.25),
-    ...spar([cx - across[0] * yard, cy - across[1] * yard, z], [cx + across[0] * yard, cy + across[1] * yard, z], 0.15),
-  ]
+  const [mastSize, yardSize] = [0.25, 0.15]
+  const pole = spar([cx, cy, base + freeboard * 0.35], [cx, cy, base + mast], mastSize)
+  // Half the two thicknesses to starboard, so the yard touches the mast at every heading without running through its middle.
+  const aside = (mastSize + yardSize) / 2
+  const [x, y] = [cx - across[0] * aside, cy - across[1] * aside]
+  const reach = half * Math.SQRT1_2
+  const [dx, dy] = [across[1] * reach, -across[0] * reach]
+  return [...pole, ...spar([x + dx, y + dy, z - reach], [x - dx, y - dy, z + reach], yardSize)]
+}
+
+/**
+ * A ship's two side rudders, one on each quarter: a shaft just outside the gunwale, raked aft, and its blade down to the
+ * water. The pair is grade C by comparison: Pulak and others, p. 45 (https://doi.org/10.1111/1095-9270.12083), Pryor and
+ * Jeffreys, p. 275, and the replica of Yenikapı 12 (https://doi.org/10.4000/archaeonautica.2469). Those of
+ * Yenikapı 12 are inferred, not found. The place, size and rake are drawing values (D). The mounting, the tillers and the blade under water are
+ * not drawn. Both rudders stay within the hull's length and beam, so the berths are unchanged.
+ * @param {number[][]} outline The hull outline as for hullTriangles. @param {number} freeboard @param {number} [base]
+ */
+export function steeringTriangles(outline, freeboard, base = 0) {
+  const middle = Math.floor(outline.length / 2)
+  const [bow, stern] = [outline[0], outline[middle]]
+  const length = Math.hypot(bow[0] - stern[0], bow[1] - stern[1])
+  const [ux, uy] = [(bow[0] - stern[0]) / length, (bow[1] - stern[1]) / length]
+  const [shaft, blade, rake] = [0.15, 0.45, 0.6]
+  return [[outline[middle - 1], 1], [outline[middle + 1], -1]].flatMap(([quarter, side]) => {
+    // Where the shaft crosses the gunwale, two fifths of the way from the full beam to the stern, clear of the planks.
+    const [x, y] = [0, 1].map(axis => quarter[axis] + (stern[axis] - quarter[axis]) * 0.4 + [-uy, ux][axis] * side * shaft)
+    const at = (/** @type {number} */ z, along = 0) => {
+      const s = (z - freeboard) * rake + along
+      return [x + ux * s, y + uy * s, base + z]
+    }
+    const top = freeboard * 0.5
+    const [a, b, c, d] = [at(top, -blade / 2), at(top, blade / 2), at(0, blade / 2), at(0, -blade / 2)]
+    return [...spar(at(top), at(freeboard + 0.9), shaft), ...a, ...b, ...c, ...a, ...c, ...d]
+  })
 }
 
 /**
