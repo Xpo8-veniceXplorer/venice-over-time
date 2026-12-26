@@ -15,8 +15,8 @@
     "earliest": 1156,
     "latest": 1164,
     "text": {
-      "en": "The scene shows the state of about 1160. It follows the raising of the campanile (finished to its capella by January 1151; Procuratoria 1148–1156) and the founding of San Matteo di Rialto (February 1156), and precedes the first record of the patriarch’s palatium (15 July 1164), the fire of December 1167, Ziani’s works of 1172–1178 and the first Rialto crossing (1173 or c. 1180). Features whose dates straddle 1160 (the belfry of 1156–1172, the patriarch’s palace of 1156–1164, Magno’s marble of 1159) are not drawn by default.",
-      "it": "La scena mostra lo stato intorno al 1160. Segue la sopraelevazione del campanile (compiuto fino alla capella entro il gennaio 1151; Procuratoria 1148–1156) e la fondazione di San Matteo di Rialto (febbraio 1156), e precede la prima attestazione del palatium del patriarca (15 luglio 1164), l’incendio del dicembre 1167, i lavori di Ziani del 1172–1178 e il primo passaggio di Rialto (1173 o 1180 circa). Gli elementi la cui data scavalca il 1160 (la cella campanaria del 1156–1172, il palazzo del patriarca del 1156–1164, i marmi del 1159 secondo Magno) non sono disegnati in via predefinita."
+      "en": "The scene shows the state of about 1160. It follows the raising of the campanile (finished to its capella by January 1152; Procuratoria 1148–1156) and the founding of San Matteo di Rialto (February 1156), and precedes the first record of the patriarch’s palatium (15 July 1164), the fire of December 1167, Ziani’s works of 1172–1178 and the first Rialto crossing (1173 or c. 1180). Features whose dates straddle 1160 (the belfry of 1156–1172, the patriarch’s palace of 1156–1164, Magno’s marble of 1159) are not drawn by default.",
+      "it": "La scena mostra lo stato intorno al 1160. Segue la sopraelevazione del campanile (compiuto fino alla capella entro il gennaio 1152; Procuratoria 1148–1156) e la fondazione di San Matteo di Rialto (febbraio 1156), e precede la prima attestazione del palatium del patriarca (15 luglio 1164), l’incendio del dicembre 1167, i lavori di Ziani del 1172–1178 e il primo passaggio di Rialto (1173 o 1180 circa). Gli elementi la cui data scavalca il 1160 (la cella campanaria del 1156–1172, il palazzo del patriarca del 1156–1164, i marmi del 1159 secondo Magno) non sono disegnati in via predefinita."
     }
   },
   "statusLegend": {
@@ -50,7 +50,7 @@
     "ongania-p9": {
       "title": "Documenti per la storia dell’augusta ducale basilica di San Marco (Ongania, 1886), p. 9, docs 75–80",
       "url": "https://archive.org/details/gri_33125014620641/page/n48/mode/1up",
-      "access": "OCR read 12 December 2026. Doc. 79 prints the charter of January 1151 (ASVe, Compilazione delle leggi, b. 277); doc. 80 the deed of September 1161."
+      "access": "Doc. 79 abbreviates the charter and gives indiction XIV. Monticolo’s edition gives XV and dates it to January 1152. Doc. 80 is a deed of September 1161."
     },
     "ongania-p210": {
       "title": "Documenti per la storia dell’augusta ducale basilica di San Marco (Ongania, 1886), p. 210, docs 812–821",
@@ -526,6 +526,11 @@
       "title": "Gianpaolo Trevisan, ‘Le fasi antiche della chiesa di San Zaccaria’, in «In centro et oculis urbis nostre» (2016), pp. 53–74",
       "url": "https://air.uniud.it/handle/11390/1088669",
       "access": "The research log of 14 December 2026 records the reading of pp. 54–66. Direct access to the Udine copy was unavailable on recheck."
+    },
+    "monticolo-basilio": {
+      "title": "Marin Sanudo, Le vite dei dogi, ed. Giovanni Monticolo, pp. 238–242",
+      "url": "https://archive.org/details/p4arerumitalicarums22card/page/n251/mode/1up",
+      "access": "Page images of pp. 238 and 241 checked against the later copies collated by Monticolo. Indiction XV, January 1151 more veneto, hence January 1152."
     }
   },
   "anchors": [
@@ -1031,22 +1036,6 @@
       "note": "The other twelve churches are not named."
     },
     {
-      "id": "campanile-charter-1151",
-      "label": {
-        "en": "Charter of quittance: Pietro and Giovanni Basilio finished the campanile from the 22nd ponte up to the capella",
-        "it": "Carta di securitas: Pietro e Giovanni Basilio hanno compiuto il campanile dal ventiduesimo ponte fino alla capella"
-      },
-      "earliest": 1151,
-      "latest": 1152,
-      "primaryRecord": "ASVe, Compilazione delle leggi, b. 277, printed by Ongania, doc. 79: “a vigintiduobus pontibus in alto de omni suo opere usque ad capellam perfecistis”, January 1151, indiction XIV",
-      "sourceIds": [
-        "ongania-p9"
-      ],
-      "grade": "B",
-      "secondaryOnly": false,
-      "note": "Indiction XIV fits January 1151; were the year in Venetian style, the date would be January 1152. The brothers are of the confinio of San Giovanni Grisostomo, the first record of that parish read here."
-    },
-    {
       "id": "pievani-1151",
       "label": {
         "en": "Settlement signed by pievani of Burano, Murano and Costanziaco",
@@ -1061,6 +1050,23 @@
       ],
       "grade": "C",
       "secondaryOnly": true
+    },
+    {
+      "id": "campanile-charter-1152",
+      "label": {
+        "en": "Charter of quittance: Pietro and Giovanni Basilio finished the campanile from the 22nd ponte up to the capella",
+        "it": "Carta di securitas: Pietro e Giovanni Basilio hanno compiuto il campanile dal ventiduesimo ponte fino alla capella"
+      },
+      "earliest": 1152,
+      "latest": 1152,
+      "primaryRecord": "Charter of quittance, Rialto, January 1151 more veneto, indiction XV (January 1152). Monticolo, pp. 238, 241, “a viginti duobus pontibus in altum de omni suo opere usque ad capellam perfecistis”.",
+      "sourceIds": [
+        "monticolo-basilio",
+        "ongania-p9"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Monticolo collates three later copies. His reading supersedes indiction XIV in Ongania’s abridgement. The act records completed work without dating its completion or the contribution of 2,000 lire from the church works. It names the Basilio brothers’ confinio of San Giovanni Grisostomo."
     },
     {
       "id": "san-giacomo-1152",
@@ -1401,8 +1407,8 @@
         "it": "Solo il basamento; altezza non determinata, sotto i 60 m."
       },
       "c1160": {
-        "en": "The finished shaft, 12 m square and 60 m high, with a flat top and no belfry or spire. Finished up to the capella by January 1151 (charter); the belfry was built in 1156–1172 and its state in 1160 is unknown.",
-        "it": "La canna compiuta, di 12 m di lato e 60 m di altezza, con sommità piana e senza cella campanaria né cuspide. Compiuta fino alla capella entro il gennaio 1151 (carta); la cella fu costruita nel 1156–1172 e il suo stato nel 1160 è ignoto."
+        "en": "A charter of January 1152 records completion up to the capella. The shaft is drawn 12 m square and 60 m high. The bell chamber and spire are omitted because their state in 1160 is unknown.",
+        "it": "Una carta del gennaio 1152 attesta il compimento fino alla capella. La canna è disegnata con 12 m di lato e 60 m di altezza. La cella e la cuspide sono omesse perché non se ne conosce lo stato nel 1160."
       },
       "c1200": {
         "en": "Shaft to 60 m with the belfry and gilded spire.",
@@ -1419,10 +1425,11 @@
       "gradeNotes": {
         "height": "C: the Procuratoria’s 60 m for 1148–1156, the shaft height the c. 1200 model already uses (ducal-campanile, height 60, without its belfry head).",
         "roof": "N: no covering is asserted. The top is drawn flat, the state at which the belfry works of 1156–1172 began; no source gives a temporary roof.",
-        "date": "B: the charter of January 1151 (Ongania doc. 79)."
+        "date": "B: work reported complete by the charter of January 1152, in later copies collated by Monticolo."
       },
       "heightM": 60,
       "sourceIds": [
+        "monticolo-basilio",
         "ongania-p9",
         "ongania-p210",
         "procuratoria-campanile",
@@ -3375,8 +3382,9 @@
       "name": "San Giovanni Grisostomo",
       "c1120": null,
       "c1160": "yes",
-      "evidence": "Confinio of the Basilio brothers, January 1151 (Ongania, doc. 79).",
+      "evidence": "Confinio of the Basilio brothers, January 1152 (1151 more veneto, indiction XV, Monticolo, p. 238).",
       "sourceIds": [
+        "monticolo-basilio",
         "ongania-p9"
       ],
       "locator": {
@@ -4190,7 +4198,7 @@
     "c1200DatedBefore1160": [
       "ducal-basilica (1094)",
       "ducal-basilica-west (atrium recorded 1102, Dandolo; Lorenzoni; Procuratoria façade remains; C)",
-      "ducal-campanile shaft (1148–1156; charter 1151), without its head",
+      "ducal-campanile shaft (1148–1156; charter 1152), without its head",
       "torcello-cathedral-orseolo (1008), torcello-campanile and torcello-santa-fosca (11th century, C), torcello-baptistery label",
       "medieval-lido-san-nicolo-precinct and church (1053–1063)",
       "medieval-san-giorgio-monastic-ground (982)",
@@ -4289,8 +4297,8 @@
         }
       ],
       "note": {
-        "en": "Around 1160 the campanile of San Marco stands at its full height, finished under Doge Domenico Morosini but still without its bell chamber. The low brick basilica and the old ducal castle face a small square crossed by the Rio Batario. After the fires of 1106–1149 about fifty churches rise among timber houses, gardens and marsh, from Castello to the Mendicoli. No bridge crosses at Rialto; no picture or survey survives.",
-        "it": "Intorno al 1160 il campanile di San Marco ha raggiunto la sua piena altezza, compiuto sotto il doge Domenico Morosini ma ancora privo della cella campanaria. La bassa basilica in laterizio e il vecchio castello ducale si affacciano su una piccola piazza attraversata dal rio Batario. Dopo gli incendi del 1106–1149 una cinquantina di chiese sorge tra case di legno, orti e paludi, da Castello ai Mendicoli. Nessun ponte attraversa a Rialto; non sopravvive alcuna immagine né rilievo."
+        "en": "Around 1160 the brick shaft of San Marco’s campanile stands at its full height. The Procuratoria dates its raising to 1148–1156, under Doge Domenico Morosini. A charter of January 1152 records the work as finished without saying when it ended. Whether the bell chamber stood by 1160 is unknown, so none is drawn. The low brick basilica and the old ducal castle face a small square crossed by the Rio Batario. After the fires of 1106–1149 about fifty churches rise among timber houses, gardens and marsh, from Castello to the Mendicoli. No bridge crosses at Rialto; no picture or survey survives.",
+        "it": "Intorno al 1160 la canna in laterizio del campanile di San Marco ha raggiunto la sua piena altezza. La Procuratoria ne data il rialzo al 1148–1156, sotto il doge Domenico Morosini. Una quietanza del gennaio 1152 dice compiuta l’opera senza indicare quando terminò. Non si sa se nel 1160 la cella campanaria esistesse, perciò non è disegnata. La bassa basilica in laterizio e il vecchio castello ducale si affacciano su una piccola piazza attraversata dal rio Batario. Dopo gli incendi del 1106–1149 una cinquantina di chiese sorge tra case di legno, orti e paludi, da Castello ai Mendicoli. Nessun ponte attraversa a Rialto; non sopravvive alcuna immagine né rilievo."
       }
     }
   },
@@ -4308,8 +4316,8 @@
     {
       "id": "campanile-capella",
       "text": {
-        "en": "What the capella of the 1151 charter is, and whether any of the belfry stood by 1160.",
-        "it": "Che cosa sia la capella della carta del 1151 e se una parte della cella campanaria esistesse entro il 1160."
+        "en": "What the capella of the 1152 charter is, and whether any of the belfry stood by 1160.",
+        "it": "Che cosa sia la capella della carta del 1152 e se una parte della cella campanaria esistesse entro il 1160."
       }
     },
     {

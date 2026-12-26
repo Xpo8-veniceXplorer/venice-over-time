@@ -263,12 +263,12 @@ const earlyCityAnchors = {
     'campanile-di-san-marco': {
       ...anchor('Campanile of San Marco', 'Campanile di San Marco', 'structure', {
         text: {
-          en: 'The campanile stands at its full height, a bare brick shaft about 60 m high with a flat top: the Procuratoria dates its raising to 1148–1156 under Doge Domenico Morosini, and a charter of January 1151 quits the brothers Pietro and Giovanni Basilio of San Giovanni Grisostomo for finishing it “a vigintiduobus pontibus in alto … usque ad capellam”. The bell chamber and the gilded spire followed in 1156–1172, so neither is drawn.',
-          it: 'Il campanile ha raggiunto la sua piena altezza, una canna in laterizio a vista di circa 60 m con la sommità piana: la Procuratoria ne data il rialzo al 1148–1156 sotto il doge Domenico Morosini, e una quietanza del gennaio 1151 libera i fratelli Pietro e Giovanni Basilio di San Giovanni Grisostomo per averlo compiuto “a vigintiduobus pontibus in alto … usque ad capellam”. La cella campanaria e la cuspide dorata seguirono nel 1156–1172, perciò nessuna delle due è disegnata.',
+          en: 'The campanile’s shaft stands at its full height, about 60 m of bare brick with a flat top. The Procuratoria dates its raising to 1148–1156, under Doge Domenico Morosini. A charter of January 1152 (1151 in the Venetian calendar) acquits the brothers Pietro and Giovanni Basilio of a debt and says they finished the tower “a viginti duobus pontibus in altum … usque ad capellam”, from the 22nd ramp up to its top. It does not say when the work ended. The Procuratoria dates the bell chamber and gilded spire to 1156–1172, while Levi puts the bell chamber around 1178. Its state in 1160 is unknown, so neither is drawn.',
+          it: 'La canna del campanile ha raggiunto la sua piena altezza, circa 60 m di laterizio a vista con la sommità piana. La Procuratoria ne data il rialzo al 1148–1156, sotto il doge Domenico Morosini. Una quietanza del gennaio 1152 (1151 secondo il calendario veneziano) libera i fratelli Pietro e Giovanni Basilio da un debito e dice che compirono la torre “a viginti duobus pontibus in altum … usque ad capellam”, dalla ventiduesima rampa fino alla sommità. Non indica quando i lavori terminarono. La Procuratoria data la cella campanaria e la cuspide dorata al 1156–1172, mentre Levi pone la cella intorno al 1178. Il suo stato nel 1160 è ignoto, perciò nessuna delle due è disegnata.',
         },
-        source: 'Ongania · The charter of January 1151, doc. 79, p. 9',
-        sourceIt: 'Ongania · La quietanza del gennaio 1151, doc. 79, p. 9',
-        url: 'https://archive.org/details/gri_33125014620641/page/n48/mode/1up',
+        source: 'Monticolo · The Basilio charter of January 1152, in Sanudo’s Lives of the Doges, pp. 238–242',
+        sourceIt: 'Monticolo · La carta Basilio del gennaio 1152, nelle Vite dei dogi di Sanudo, pp. 238–242',
+        url: 'https://archive.org/details/p4arerumitalicarums22card/page/n251/mode/1up',
       }),
       recordId: 'ducal-campanile',
     },

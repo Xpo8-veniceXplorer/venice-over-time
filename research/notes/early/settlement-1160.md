@@ -31,7 +31,7 @@ No population is known for c. 1160. The densities stay those of c. 1100 and c. 1
 | San Daniele | 10 | 0.69 ha | Given to the Cistercians, June 1138 |
 | Santa Maria della Carità | 16 | 1.17 ha | Founded about 1120–1124; church by 1134 |
 | San Stae, extending Santa Maria Mater Domini | 12 | 0.83 ha | 1127 |
-| San Giovanni Grisostomo, extending Santi Apostoli | 17 | 1.21 ha | Confinio, January 1151 |
+| San Giovanni Grisostomo, extending Santi Apostoli | 17 | 1.21 ha | Confinio, January 1152 |
 | San Matteo, extending San Giovanni Elemosinario | 15 | 1.06 ha | Founded February 1156 |
 | San Luca, extending San Paternian | 6 | 0.41 ha | Dandolo houses, 1147 |
 | Santa Maria in Broglio, extending San Moisè | 3 of 4 | 0.28 ha | Before June 1144 |
@@ -61,7 +61,7 @@ The scene draws the 58 churches the packet selects: the 48 of c. 1120, each with
 - **The Contarini church** as at c. 1120, low brick domes and bare walls. Magno’s 16th-century annal has it “ornar de tavole de marmo” in 1159; the Procuratoria and Dorigo date the marble skin after 1204, so it stays bare brick.
 - **The west narthex** as at c. 1120, on the record of 1102 (date C), with the reading without it switchable.
 - **The old castle**, its towers and hall as at c. 1120, plans on the ground (height and roof N).
-- **The campanile** at its full height: the c. 1200 record’s 12 m square shaft, 60 m high, flat-topped, without belfry or spire (position A, footprint C, height C, roof N, appearance C, date B from the charter of January 1151). It is one extrusion on one ground at every zoom. Its bare brick is a grade C inference, not an observation: the Procuratoria dates the raising to 1148–1156 and describes the present brick shaft, rebuilt as it was after its fall in 1902, and Dorigo has the century’s masonry in altinella brick; no record describes the surface in 1160 (`campanile-shaft-1160` in period-appearance.json).
+- **The campanile** at its full height: the c. 1200 record’s 12 m square shaft, 60 m high, flat-topped, without belfry or spire (position A, footprint C, height C, roof N, appearance C, date B from the charter of January 1152). It is one extrusion on one ground at every zoom. Its bare brick is a grade C inference, not an observation: the Procuratoria dates the raising to 1148–1156 and describes the present brick shaft, rebuilt as it was after its fall in 1902, and Dorigo has the century’s masonry in altinella brick; no record describes the surface in 1160 (`campanile-shaft-1160` in period-appearance.json).
 - **The small square** with the Rio Batario open, its 1156 filling switchable, and its own C grades (see Terrain).
 - **The palace dock** is a locator in the water before the palace.
 
@@ -130,6 +130,6 @@ node scripts/people.mjs c1160
 
 - **Santa Ternita’s ground**: where the parish’s stone house, vineyard and fishpond of 1130 stood against the model’s Olivolo channel.
 - **The market’s spread by 1156** towards the rivus Magadessus, its stalls and San Matteo’s plot.
-- **The capella of 1151**: whether it was the bell chamber.
+- **The capella of 1152**: whether it was the bell chamber.
 - **Population.** None is known for c. 1160.
 - **The palace dock’s outline** and depth before Ziani filled it.
