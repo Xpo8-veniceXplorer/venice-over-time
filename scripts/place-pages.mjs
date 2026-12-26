@@ -48,13 +48,13 @@ export function placePagesPlugin() {
     } },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        const [path, query] = (req.url ?? '').split(/(?=\?)/)
+        const url = req.url ?? '', path = url.split('?')[0]
         const page = documentPage(path)
         if (!page || !/\/(places|dates)\//.test(page)) return next()
         const html = placeDocuments().get(page.slice(1) + 'index.html')
         if (!html) return next()
         // The page's links start from its own address, so it needs its slash.
-        if (page !== path) return res.writeHead(307, { Location: page + (query ?? '') }).end()
+        if (page !== path) return res.writeHead(307, { Location: page + url.slice(path.length) }).end()
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         res.end(await server.transformIndexHtml(path, html))
       })
