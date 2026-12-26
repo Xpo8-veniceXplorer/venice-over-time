@@ -307,7 +307,7 @@ test('the two contested c. 1120 readings switch from the reader and restore from
     const eras = editions(locale)
     const era = eras.find(({ id }) => id === 'c1120')
     for (const [key, placeId, other] of [['narthex', 'basilica-di-san-marco', /Without the narthex|Senza nartece/],
-      ['fosca', 'early-torcello', /Traditional 12th-century date|Datazione tradizionale al XII secolo/]]) {
+      ['fosca', 'early-torcello', /Late 12th century .*Forlati and Brunetti|Fine del XII secolo .*Forlati e Brunetti/]]) {
       const { value, site } = c1120Readings[key]
       const start = readState(`?era=c1120&place=${placeId}&view=3d&${key}=invalid`, eras, allPlaces)
       assert.equal(start[key], '', `${key} invalid`)
@@ -319,7 +319,7 @@ test('the two contested c. 1120 readings switch from the reader and restore from
       assert.match(story(start), other)
       assert.ok(story(start).includes(`data-review-feature="${site}"`))
       const { sources } = earlySiteRecord(site, 'c1120')
-      const cited = key === 'narthex' ? ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'] : ['lorenzoni-1992', 'lorenzoni-2000-venezia']
+      const cited = key === 'narthex' ? ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'] : ['lorenzoni-1992', 'torcello-forlati-brunetti-1937', 'santa-fosca-gift']
       for (const id of cited) assert.ok(story(start).includes(`href="${h(sources[id].url)}"`), `${key} cites ${id}`)
       // The link carries the other reading, and opening it restores it.
       const url = stateURL({ ...start, [key]: value }, 'https://example.org' + path)
@@ -329,8 +329,8 @@ test('the two contested c. 1120 readings switch from the reader and restore from
       assert.ok(story(reopen).includes(`value="${value}" selected>`))
       assert.ok(!story(reopen).includes(`data-review-feature="${site}"`))
       assert.equal(alternativeReading('c1120', reopen), site)
-      // Another edition drops the parameter, and so does an edition opened with it.
-      assert.equal(stateURL({ ...reopen, era: 'c1100' }, url).searchParams.has(key), false)
+      // The west narthex is specific to c. 1120 and c. 1160. The church date also applies at c. 1100.
+      assert.equal(stateURL({ ...reopen, era: 'c1100' }, url).searchParams.has(key), key === 'fosca')
       assert.equal(readState(`?era=c1200&${key}=${value}`, eras, allPlaces)[key], '')
       // Comparing c. 1120 with today keeps it.
       const today = stateURL({ ...reopen, era: 'today', view: 'today', compareFrom: 'c1120', compareView: '3d' }, url)
@@ -341,6 +341,55 @@ test('the two contested c. 1120 readings switch from the reader and restore from
     assert.equal(alternativeReading('c1120', both), 'ducal-basilica-west,torcello-santa-fosca')
     assert.equal(alternativeReading('c1120', readState('?era=c1120&view=3d', eras, allPlaces)), '')
   }
+})
+
+test('the later dating of Santa Fosca keeps the tower in every affected edition and in shared comparisons', () => {
+  const site = 'torcello-santa-fosca'
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const href = 'https://example.org' + (locale === 'it' ? '/it/' : '/')
+    for (const id of ['c1100', 'c1120', 'c1160']) {
+      const era = eras.find(e => e.id === id)
+      const place = placeForEra(era, 'early-torcello', locale)
+      const state = readState('?era=' + id + '&view=3d&place=early-torcello&fosca=later', eras, allPlaces)
+      assert.equal(alternativeReading(id, state), site)
+      assert.equal(earlySiteRecord(site, id, 'dorigo', site), undefined)
+      assert.ok(earlySiteRecord('torcello-campanile', id, 'dorigo', site))
+      const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, href)
+      assert.ok(story.includes('value="later" selected>'))
+      assert.match(story, /Forlati.*Brunetti/s)
+      assert.match(story, /1011\/12/)
+      assert.ok(!story.includes('data-review-feature="' + site + '"'))
+      assert.ok(story.includes('torcello_(Enciclopedia-Italiana)'))
+      assert.ok(!story.includes('no source read') && !story.includes('nessuna fonte letta'))
+      const normal = stateURL(state, href)
+      const today = stateURL({ ...state, era: 'today', view: 'today', compareFrom: id, compareView: 'flat' }, normal)
+      for (const url of [normal, today]) assert.equal(readState(url.search, eras, allPlaces).fosca, 'later')
+      for (const era of ['c1050', 'c1200', 'c1346']) {
+        assert.ok(!stateURL({ ...state, era }, normal).searchParams.has('fosca'))
+        assert.equal(readState('?era=' + era + '&fosca=later', eras, allPlaces).fosca, '')
+      }
+    }
+    const full = readState('?era=c1160&view=3d&torcello=cathedral-only&fosca=later&batario=filled', eras, allPlaces)
+    assert.equal(full.fosca, '')
+    assert.equal(alternativeReading('c1160', full), 'torcello-campanile,torcello-santa-fosca,batario-filled-1156')
+    assert.ok(!stateURL(full, href).searchParams.has('fosca'))
+  }
+})
+
+test('the c. 1100 Santa Fosca choice changes only that building in plan, 3D and relief', () => {
+  const id = 'torcello-santa-fosca'
+  const era = 'c1100'
+  for (const flat of [true, false]) {
+    const sites = arcades => earlyStyle(era, { flat, arcades }).sources['early-sites'].data.features.map(f => f.properties.id)
+    assert.ok(sites('').includes(id))
+    assert.deepEqual(sites(id), sites('').filter(site => site !== id))
+  }
+  const features = earlySiteFeatures(era, 'dorigo', id).features
+  const meshes = earlySceneLandmarks(era, features, 'dorigo', id).map(m => m.id)
+  assert.ok(meshes.includes('torcello-campanile') && !meshes.includes(id))
+  const count = arcades => terraces(era, 'working', { reading: 'dorigo', arcades }).flatMap(t => t.footprints).length
+  assert.equal(count(id), count('') - 1)
 })
 
 test('each c. 1120 reading leaves its site out of the flat view, the 3D meshes and the relief', () => {

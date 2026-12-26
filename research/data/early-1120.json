@@ -355,6 +355,16 @@
       "title": "Ughelli · Italia sacra V, col. 1344",
       "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n772/mode/1up",
       "access": "Read on the page image of the printed edition."
+    },
+    "torcello-forlati-brunetti-1937": {
+      "title": "Ferdinando Forlati, Mario Brunetti · Torcello, Enciclopedia Italiana (1937)",
+      "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/",
+      "access": "Monumenti, on the Greek-cross plan and its late 12th-century date."
+    },
+    "santa-fosca-gift": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 93",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
+      "access": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
     }
   },
   "anchors": [
@@ -462,8 +472,8 @@
     {
       "id": "santa-fosca-11th",
       "label": {
-        "en": "Santa Fosca built in the Orseolo works at Torcello",
-        "it": "Santa Fosca costruita nel cantiere orseoliano di Torcello"
+        "en": "Lorenzoni’s proposed date for Santa Fosca",
+        "it": "La data di Santa Fosca proposta da Lorenzoni"
       },
       "earliest": 1008,
       "latest": 1050,
@@ -471,11 +481,12 @@
       "sourceIds": [
         "lorenzoni-1992",
         "early-north",
-        "visual-references-note"
+        "visual-references-note",
+        "torcello-forlati-brunetti-1937"
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "Lorenzoni’s proposal: the martyrium belongs to the Orseolo works of the first half of the 11th century and precedes the Contarini San Marco. The atlas’s notes record a traditional 12th-century date without a source read; it stays the switchable alternative."
+      "note": "Lorenzoni’s proposal dates the surviving martyrium to the Orseolo works before the Contarini San Marco. Forlati and Brunetti date the building to the late 12th century. The donation names a church but gives no architectural date."
     },
     {
       "id": "atrium-1102",
@@ -1395,8 +1406,8 @@
         "it": "Santa Fosca, Torcello"
       },
       "c1100": {
-        "en": "Drawn since corrections B in its c. 1120 form and grades (all C): Lorenzoni puts the martyrium in the Orseolo works of the first half of the 11th century. c. 1100 has no switch for the traditional 12th-century date.",
-        "it": "Disegnata dalle correzioni B nella forma e con i gradi del 1120 circa (tutti C): Lorenzoni colloca il martyrium nel cantiere orseoliano della prima metà dell’XI secolo. Il 1100 circa non ha un selettore per la tradizionale datazione al XII secolo."
+        "en": "Drawn by default on Lorenzoni’s reading, in the same form as at c. 1120 (all C). The later reading omits the building.",
+        "it": "Disegnata nella lettura predefinita secondo Lorenzoni, come intorno al 1120 (tutti C). La lettura più tarda omette l’edificio."
       },
       "c1120": {
         "en": "Drawn in the form and grades of the c. 1200 record torcello-santa-fosca (all C, no D), its roofs in reused Roman flanged tiles. Lorenzoni puts the martyrium in the Orseolo works of the first half of the 11th century.",
@@ -1417,7 +1428,9 @@
       "sourceIds": [
         "lorenzoni-1992",
         "early-north",
-        "visual-references-note"
+        "visual-references-note",
+        "torcello-forlati-brunetti-1937",
+        "santa-fosca-gift"
       ],
       "placeId": "early-torcello",
       "geometryRefs": {
@@ -1428,8 +1441,8 @@
         }
       },
       "note": {
-        "en": "The traditional 12th-century date, unsourced in the atlas, stays the switchable alternative at c. 1120. As for the campanile, corrections B adds it to c. 1100.",
-        "it": "La datazione tradizionale al XII secolo, senza fonte nell’atlante, resta l’alternativa selezionabile al 1120 circa. Come per il campanile, le correzioni B la aggiungono al 1100 circa."
+        "en": "The default follows Lorenzoni’s proposed first half of the 11th century (C). Forlati and Brunetti date the Greek-cross church to the late 12th century. Their reading omits that form while keeping the campanile. The deed of January 1011/12 names Santa Fosca without describing it.",
+        "it": "La lettura predefinita segue la proposta di Lorenzoni per la prima metà dell’XI secolo (C). Forlati e Brunetti datano la chiesa a croce greca alla fine del XII secolo. La loro lettura omette questa forma e mantiene il campanile. L’atto del gennaio 1011/12 nomina Santa Fosca senza descriverla."
       }
     },
     {
@@ -3556,8 +3569,8 @@
     {
       "id": "torcello-campanile-santa-fosca",
       "text": {
-        "en": "The campanile’s 11th-century date rests on the regional record after Lorenzetti (1939); Santa Fosca’s on Lorenzoni’s proposal, against a traditional 12th-century date. Default: both drawn at c. 1120, date C; corrections B adds both to c. 1100, so the default is the same from c. 1100 on. Alternative, switchable: the later date, with Santa Fosca absent until a 12th-century date is fixed.",
-        "it": "La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti (1939); quella di Santa Fosca sulla proposta di Lorenzoni, contro una datazione tradizionale al XII secolo. Predefinito: entrambi disegnati nel 1120 circa, data C; le correzioni B li aggiungono al 1100 circa, perciò il predefinito è lo stesso dal 1100 in poi. Alternativa selezionabile: la datazione più tarda, con Santa Fosca assente finché non si fissa una data nel XII secolo."
+        "en": "The campanile is dated to the 11th century as a whole. The deed of January 1011/12 names Santa Fosca without describing it. Lorenzoni’s early date for the Greek-cross church is the default. A later reading follows Forlati and Brunetti (1937) and omits this form in c. 1100, c. 1120 and c. 1160. Both readings show it by c. 1200 (C).",
+        "it": "Il campanile nel suo insieme è datato all’XI secolo. L’atto del gennaio 1011/12 nomina Santa Fosca senza descriverla. La datazione alta di Lorenzoni per la chiesa a croce greca è la lettura predefinita. Quella più tarda di Forlati e Brunetti (1937) omette questa forma nel 1100, 1120 e 1160 circa. Entrambe la mostrano intorno al 1200 (C)."
       }
     },
     {

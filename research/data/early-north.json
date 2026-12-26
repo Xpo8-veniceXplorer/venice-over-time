@@ -355,8 +355,8 @@
       "title": "F. Forlati and M. Brunetti, Torcello, Enciclopedia Italiana (1937)",
       "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/",
       "rights": {
-        "en": "Istituto della Enciclopedia Italiana. Cited for the baptistery’s remains in front of the church, which show “chiare tracce di almeno tre rimaneggiamenti”.",
-        "it": "Istituto della Enciclopedia Italiana. Citata per i resti del battistero davanti alla chiesa, che mostrano “chiare tracce di almeno tre rimaneggiamenti”."
+        "en": "Istituto della Enciclopedia Italiana. Cited for the baptistery’s remains in front of the church, which show “chiare tracce di almeno tre rimaneggiamenti”. The authors also date the Greek-cross church of Santa Fosca to the late 12th century.",
+        "it": "Istituto della Enciclopedia Italiana. Citata per i resti del battistero davanti alla chiesa, che mostrano “chiare tracce di almeno tre rimaneggiamenti”. Gli autori datano inoltre la chiesa di Santa Fosca a croce greca alla fine del XII secolo."
       }
     },
     "torcello-scavata-church-sequence": {
@@ -474,6 +474,11 @@
     "torcello-gift-1001": {
       "title": "Corner · Ecclesiae Torcellanae I, p. 67",
       "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4kUGhSPooF/full/1600,/0/default.jpg",
+      "rights": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
+    "santa-fosca-gift": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 93",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
       "rights": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
     },
     "john-deacon-1008": {
@@ -2441,8 +2446,8 @@
           "it": "Torcello · Santa Fosca"
         },
         "note": {
-          "en": "The church beside the cathedral was rebuilt in the medieval period. The standing outline is carried back at schematic height. The heritage catalogue records a Greek-cross plan with a pentagonal apse, a portico on five sides and a covering of curved tiles. Paolo Monti’s 1977 photograph shows a round drum with a low conical tiled roof above the gabled arms and the portico roof. The model covers the plan with one 22° tile gable from the 9 m eaves to a 14.1 m ridge. A drum about 10 m across rises through it to 16.1 m under a cone at the same pitch, which reaches 18.1 m. These proportions are schematic, and the separate roofs of the arms and the portico are not modelled. Carrying the drum back to the medieval church is an inference (C).",
-          "it": "La chiesa accanto alla cattedrale fu ricostruita in età medievale. Il perimetro attuale è riportato alle due edizioni con un’altezza schematica. La scheda del catalogo descrive una pianta a croce greca con abside pentagonale, un portico su cinque lati e una copertura in coppi. La fotografia di Paolo Monti del 1977 mostra un tamburo circolare con un basso tetto conico in coppi sopra i bracci a due falde e il tetto del portico. Il modello copre la pianta con un unico tetto a due falde in coppi di 22°, dalla gronda di 9 m al colmo di 14,1 m. Un tamburo di circa 10 m di diametro lo attraversa fino a 16,1 m sotto un cono con la stessa pendenza, alto fino a 18,1 m. Queste proporzioni sono schematiche e non sono modellati i tetti distinti dei bracci e del portico. Riportare il tamburo alla chiesa medievale è un’inferenza (C)."
+          "en": "The gift of January 1011/12 names Santa Fosca without describing the building. Lorenzoni places the standing church in the first half of the 11th century, Forlati and Brunetti in the late 12th. Both readings show it by c. 1200 (date C). The standing outline is carried back at schematic height. The heritage catalogue records a Greek-cross plan with a pentagonal apse, a portico on five sides and a covering of curved tiles. Paolo Monti’s 1977 photograph shows a round drum with a low conical tiled roof above the gabled arms and the portico roof. The model covers the plan with one 22° tile gable from the 9 m eaves to a 14.1 m ridge. A drum about 10 m across rises through it to 16.1 m under a cone at the same pitch, which reaches 18.1 m. These proportions are schematic, and the separate roofs of the arms and the portico are not modelled. Carrying the drum back to the medieval church is an inference (C).",
+          "it": "La donazione del gennaio 1011/12 nomina Santa Fosca senza descrivere l’edificio. Lorenzoni colloca la chiesa conservata nella prima metà dell’XI secolo, Forlati e Brunetti alla fine del XII. Entrambe le letture la mostrano intorno al 1200 (data C). Il perimetro attuale è riportato alle due edizioni con un’altezza schematica. La scheda del catalogo descrive una pianta a croce greca con abside pentagonale, un portico su cinque lati e una copertura in coppi. La fotografia di Paolo Monti del 1977 mostra un tamburo circolare con un basso tetto conico in coppi sopra i bracci a due falde e il tetto del portico. Il modello copre la pianta con un unico tetto a due falde in coppi di 22°, dalla gronda di 9 m al colmo di 14,1 m. Un tamburo di circa 10 m di diametro lo attraversa fino a 16,1 m sotto un cono con la stessa pendenza, alto fino a 18,1 m. Queste proporzioni sono schematiche e non sono modellati i tetti distinti dei bracci e del portico. Riportare il tamburo alla chiesa medievale è un’inferenza (C)."
         },
         "grades": {
           "position": "C",
@@ -2457,7 +2462,9 @@
           "torcello-cathedral-phases",
           "osm-torcello-santa-fosca",
           "torcello-santa-fosca-iccd",
-          "santa-fosca-monti-1977"
+          "santa-fosca-monti-1977",
+          "torcello-forlati-brunetti-1937",
+          "santa-fosca-gift"
         ],
         "site": "torcello"
       }

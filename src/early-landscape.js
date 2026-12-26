@@ -333,24 +333,24 @@ const torcelloGround = {
   c1000: { year: 1000, surface: 0.19, sourceIds: ['torcello-occupation', 'housleyFloors', 'venturiTorcelloPhases', 'torcelloRenewal1008', 'torcelloBaptistery',
     'cornerSantaFosca1011'] },
   c1100: { year: 1100, surface: 0.23 },
-  c1120: { year: 1120, surface: 0.24, reading: true },
-  c1160: { year: 1160, surface: 0.25, reading: true },
+  c1120: { year: 1120, surface: 0.24 },
+  c1160: { year: 1160, surface: 0.25 },
 }
 const torcelloGroundLater = ['torcello-occupation', 'housleyFloors', 'torcelloRenewal1008', 'lorenzoniTorcello', 'torcelloBaptistery',
   'cornerSantaFosca1011', 'torcelloCampanileRecord']
 /** @param {keyof typeof torcelloGround} eraId */
 function torcelloGroundNote(eraId) {
-  const { year, surface, reading } = /** @type {{year: number, surface: number, reading?: boolean}} */ (torcelloGround[eraId])
+  const { year, surface } = torcelloGround[eraId]
   const level = { en: surface.toFixed(2), it: surface.toFixed(2).replace('.', ',') }
   const phase = year === 840 ? {
     en: 'The episcopal church stands there: excavations found the cocciopesto floor of the first church and date it and the first baptistery to the late seventh or early eighth century (Calaon), and the mosaic floor raised over it under Bishop Deusdedit II belongs to 864–867, after this edition (Venturi), so the church and its ground were in use around 840 (date C).',
     it: 'Vi sorge la chiesa episcopale: gli scavi hanno trovato il pavimento in cocciopesto della prima chiesa e la datano, con il primo battistero, alla fine del VII o all’inizio dell’VIII secolo (Calaon), e il pavimento a mosaico rialzato sopra di esso sotto il vescovo Deusdedit II appartiene all’864–867, dopo questa edizione (Venturi), perciò la chiesa e il suo suolo erano in uso intorno all’840 (data C).',
   } : year === 1000 ? {
-    en: 'The church is still that of the ninth century, its mosaic floor raised over the first church’s cocciopesto under Bishop Deusdedit II in 864–867 (Venturi): John the Deacon records that Bishop Orso Orseolo began renewing it in 1008, when it was almost worn out with age, so the church and its ground were in use around 1000 (date C).',
-    it: 'La chiesa è ancora quella del IX secolo, con il pavimento a mosaico rialzato sul cocciopesto della prima chiesa sotto il vescovo Deusdedit II nell’864–867 (Venturi): Giovanni Diacono ricorda che il vescovo Orso Orseolo iniziò a rinnovarla nel 1008, quando era ormai quasi consunta dalla vecchiaia, perciò la chiesa e il suo suolo erano in uso intorno al 1000 (data C).',
+    en: 'The church is still that of the ninth century, its mosaic floor raised over the first church’s cocciopesto under Bishop Deusdedit II in 864–867 (Venturi): John the Deacon says that in 1008, when Orso Orseolo became bishop, his father the doge had the ageing church renewed, so the church and its ground were in use around 1000 (date C).',
+    it: 'La chiesa è ancora quella del IX secolo, con il pavimento a mosaico rialzato sul cocciopesto della prima chiesa sotto il vescovo Deusdedit II nell’864–867 (Venturi): Giovanni Diacono ricorda che nel 1008, quando Orso Orseolo divenne vescovo, suo padre il doge fece rinnovare la chiesa ormai fatiscente, perciò la chiesa e il suo suolo erano in uso intorno al 1000 (data C).',
   } : {
-    en: `The Orseolo cathedral that Bishop Orso Orseolo began in 1008 (John the Deacon) stands raised, as Lorenzoni reads it, and${reading ? ' in the default reading' : ''} the campanile and Santa Fosca stand beside it, so the ground under them was in use then (date C).`,
-    it: `La cattedrale orseoliana che il vescovo Orso Orseolo iniziò nel 1008 (Giovanni Diacono) sorge sopraelevata, come la legge Lorenzoni, e${reading ? ' nella lettura predefinita' : ''} accanto sorgono il campanile e Santa Fosca, perciò il suolo sotto di essi era allora in uso (data C).`,
+    en: 'John the Deacon says that in 1008 Doge Pietro II had Santa Maria renewed when his son Orso became bishop. The map follows Lorenzoni in showing the raised cathedral. In the default reading the campanile and Santa Fosca stand beside it (date C).',
+    it: 'Secondo Giovanni Diacono, nel 1008 il doge Pietro II fece rinnovare Santa Maria quando suo figlio Orso divenne vescovo. La carta segue Lorenzoni e mostra la cattedrale sopraelevata. Nella lettura predefinita le sorgono accanto il campanile e Santa Fosca (data C).',
   }
   const outline = year === 840 ? {
     en: 'The outline takes in the ground of the later complex: the cathedral, the excavated remains of the first baptistery in front of its façade (Calaon), and the sites of the later Santa Fosca and campanile, within about 15 m of a line drawn round them. The first church and its baptistery put church ground there by the early eighth century; the limits of the precinct around 840 are unrecorded (footprint C).',

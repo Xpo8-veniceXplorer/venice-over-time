@@ -71,8 +71,8 @@ export const earlyLandscapeSources = {
     title: 'John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171',
     url: 'https://archive.org/details/cronachevenezian00mont/page/171/mode/1up',
     note: {
-      en: 'Bishop Orso Orseolo began renewing the decayed church of Santa Maria at Torcello in 1008.',
-      it: 'Il vescovo Orso Orseolo iniziò nel 1008 a rinnovare la chiesa fatiscente di Santa Maria a Torcello.',
+      en: 'John writes that in 1008 Doge Pietro II had the house and church of Santa Maria renewed when his son Orso became bishop. Lorenzoni identifies the church as the cathedral of Torcello.',
+      it: 'Giovanni scrive che nel 1008 il doge Pietro II fece rinnovare la casa e la chiesa di Santa Maria quando suo figlio Orso divenne vescovo. Lorenzoni identifica la chiesa con la cattedrale di Torcello.',
     },
   },
   lorenzoniTorcello: {

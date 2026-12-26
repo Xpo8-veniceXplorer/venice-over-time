@@ -201,8 +201,7 @@ function arcadeControls(state, locale) {
   </section>`
 }
 
-// c. 1120's two contested readings, each switched where its site stands (state.js, c1120Readings), with the sources
-// of each reading from the site's record.
+// Santa Fosca’s date also applies at c. 1100 and c. 1160. The west narthex has a separate reading.
 const c1120ReadingText = {
   narthex: {
     heading: { en: 'The west narthex of San Marco', it: 'Il nartece occidentale di San Marco' },
@@ -218,34 +217,34 @@ const c1120ReadingText = {
   fosca: {
     heading: { en: 'The date of Santa Fosca at Torcello', it: 'La datazione di Santa Fosca a Torcello' },
     note: {
-      en: 'Lorenzoni places the martyrium of Santa Fosca in the Orseolo works of the first half of the 11th century, before the Contarini San Marco, against its traditional 12th-century date, which no source read in the atlas supports. By default the scene follows Lorenzoni and draws it at c. 1120 (date C). The other reading follows the traditional date and leaves it out.',
-      it: 'Lorenzoni colloca il martyrium di Santa Fosca nei lavori orseoliani della prima metà dell’XI secolo, prima del San Marco contariniano, contro la tradizionale datazione al XII secolo, che nessuna fonte letta nell’atlante sostiene. Per impostazione la scena segue Lorenzoni e la disegna intorno al 1120 (data C). L’altra lettura segue la datazione tradizionale e la omette.',
+      en: 'The deed of January 1011/12 names Santa Fosca but gives no plan. Lorenzoni places the Greek-cross church in the Orseolo works of the first half of the 11th century (C). Forlati and Brunetti date it to the late 12th century. In that reading the map omits the surviving form. We do not know what preceded it.',
+      it: 'L’atto del gennaio 1011/12 nomina Santa Fosca ma non ne dà la pianta. Lorenzoni colloca la chiesa a croce greca nel cantiere orseoliano della prima metà dell’XI secolo (C). Forlati e Brunetti la datano alla fine del XII secolo. In questa lettura la carta omette la forma conservata. Non sappiamo che aspetto avesse la chiesa precedente.',
     },
-    shown: { en: 'In the Orseolo works (Lorenzoni)', it: 'Nei lavori orseoliani (Lorenzoni)' },
-    other: { en: 'Traditional 12th-century date: left out', it: 'Datazione tradizionale al XII secolo: omessa' },
+    shown: { en: 'First half of the 11th century (Lorenzoni)', it: 'Prima metà dell’XI secolo (Lorenzoni)' },
+    other: { en: 'Late 12th century (Forlati and Brunetti)', it: 'Fine del XII secolo (Forlati e Brunetti)' },
     record: { en: 'Santa Fosca', it: 'Santa Fosca' },
-    sources: ['lorenzoni-1992', 'lorenzoni-2000-venezia'],
+    sources: ['lorenzoni-1992', 'torcello-forlati-brunetti-1937', 'santa-fosca-gift'],
   },
 }
 
-/** The switch for one of c. 1120's readings. @param {'narthex' | 'fosca'} key */
-function c1120ReadingControls(key, state, locale) {
+/** The c. 1100 and c. 1120 switches. @param {'narthex' | 'fosca'} key */
+function earlyReadingControls(era, key, state, locale) {
   const text = c1120ReadingText[key]
   const { value, site } = c1120Readings[key]
   const it = locale === 'it'
-  const { sources } = earlySiteRecord(site, 'c1120')
-  return `<section class="model-note" aria-labelledby="c1120-${key}-heading">
-    <h3 id="c1120-${key}-heading">${h(text.heading[locale])}</h3>
+  const { sources } = earlySiteRecord(site, era.id)
+  return `<section class="model-note" aria-labelledby="${era.id}-${key}-heading">
+    <h3 id="${era.id}-${key}-heading">${h(text.heading[locale])}</h3>
     <p>${h(text.note[locale])}</p>
     <div class="early-controls">
-      <label>${it ? 'Lettura del 1120 circa' : 'c. 1120 reading'}
-        <select id="c1120-${key}" data-c1120-${key}>
+      <label>${it ? 'Lettura del ' + h(era.label) : h(era.label) + ' reading'}
+        <select id="${era.id}-${key}" data-${era.id}-${key}>
           ${option('', text.shown[locale], state[key])}
           ${option(value, text.other[locale], state[key])}
         </select>
       </label>
     </div>
-    ${text.sources.map(id => storyCitation(sources[id].url, sources[id].title)).join('')}
+    ${text.sources.map(id => storyCitation(sources[id].url, localized(sources[id].title, locale))).join('')}
     ${state[key] ? '' : `<div class="model-actions"><button class="notes" data-review-feature="${site}">${h(text.record[locale])}</button></div>`}
   </section>`
 }
@@ -276,12 +275,12 @@ const c1160ReadingText = {
   torcello: {
     heading: { en: 'Torcello’s campanile and Santa Fosca', it: 'Il campanile di Torcello e Santa Fosca' },
     note: {
-      en: 'The campanile’s 11th-century date rests on the regional record after Lorenzetti, and Santa Fosca’s on Lorenzoni’s proposal that it belongs to the Orseolo works, so by default both stand at c. 1160 (date C). The other reading keeps the cathedral alone, as c. 1050 draws it.',
-      it: 'La datazione all’XI secolo del campanile si fonda sulla scheda regionale dopo Lorenzetti, e quella di Santa Fosca sulla proposta di Lorenzoni che la pone nei lavori orseoliani, perciò per impostazione entrambi sorgono intorno al 1160 (data C). L’altra lettura tiene la sola cattedrale, come la disegna il 1050 circa.',
+      en: 'The regional record dates the tower to the 11th century. Lorenzoni places the Greek-cross church in the first half of that century (C). Forlati and Brunetti date it to the late 12th century. That reading keeps the campanile. The church named in January 1011/12 may have looked different. A third option shows only the cathedral.',
+      it: 'La scheda regionale data il campanile all’XI secolo. Lorenzoni colloca la chiesa a croce greca nella prima metà dello stesso secolo (C). Forlati e Brunetti la datano alla fine del XII secolo. Questa lettura mantiene il campanile. La chiesa citata nel gennaio 1011/12 poteva avere un aspetto diverso. Una terza opzione mostra la sola cattedrale.',
     },
     shown: { en: 'Cathedral, campanile and Santa Fosca (Lorenzoni)', it: 'Cattedrale, campanile e Santa Fosca (Lorenzoni)' },
     other: { en: 'The cathedral alone, as at c. 1050', it: 'La sola cattedrale, come nel 1050 circa' },
-    record: 'torcello-santa-fosca', sources: ['lorenzoni-1992', 'lorenzoni-2000-venezia'],
+    record: 'torcello-santa-fosca', sources: [...c1120ReadingText.fosca.sources, 'torcello-campanile-iccd'],
   },
 }
 
@@ -291,17 +290,21 @@ function c1160ReadingControls(key, state, locale) {
   const { value } = c1160Readings[key]
   const it = locale === 'it'
   const { sources } = earlySiteRecord(text.record, 'c1160')
-  const chosen = state[key] === value
+  const later = key === 'torcello' && !state.torcello && state.fosca === c1160Readings.fosca.value
+  const selection = later ? c1160Readings.fosca.value : state[key]
+  const tower = it ? 'Cattedrale e campanile (Forlati e Brunetti)' : 'Cathedral and campanile (Forlati and Brunetti)'
+  const shown = later ? tower : (selection === value ? text.other : text.shown)[locale]
   return `<section class="model-note" aria-labelledby="c1160-${key}-heading">
     <h3 id="c1160-${key}-heading">${h(text.heading[locale])}</h3>
     <p>${h(text.note[locale])}</p>
-    <p class="reading-shown">${h(it ? 'La scena mostra: ' : 'The scene shows: ')}${h((chosen ? text.other : text.shown)[locale])}${h(chosen
+    <p class="reading-shown">${h(it ? 'La scena mostra: ' : 'The scene shows: ')}${h(shown)}${h(selection
       ? (it ? '. Il testo della scheda qui sopra descrive la lettura predefinita.' : '. The card text above describes the default reading.') : '.')}</p>
     <div class="early-controls">
       <label>${it ? 'Lettura del 1160 circa' : 'c. 1160 reading'}
         <select id="c1160-${key}" data-c1160-${key}>
-          ${option('', text.shown[locale], chosen ? value : '')}
-          ${option(value, text.other[locale], chosen ? value : '')}
+          ${option('', text.shown[locale], selection)}
+          ${key === 'torcello' ? option(c1160Readings.fosca.value, tower, selection) : ''}
+          ${option(value, text.other[locale], selection)}
         </select>
       </label>
     </div>
@@ -529,8 +532,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const rt = reviewWords(locale)
   const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale)
     : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale)
-      : era.id === 'c1120' && place?.id === 'basilica-di-san-marco' ? c1120ReadingControls('narthex', state, locale)
-        : era.id === 'c1120' && place?.id === 'early-torcello' ? c1120ReadingControls('fosca', state, locale)
+      : era.id === 'c1120' && place?.id === 'basilica-di-san-marco' ? earlyReadingControls(era, 'narthex', state, locale)
+        : (era.id === 'c1100' || era.id === 'c1120') && place?.id === 'early-torcello' ? earlyReadingControls(era, 'fosca', state, locale)
           : era.id === 'c1160' && place?.id === 'basilica-di-san-marco' ? c1160ReadingControls('narthex', state, locale) + c1160ReadingControls('batario', state, locale)
             : era.id === 'c1160' && place?.id === 'early-torcello' ? c1160ReadingControls('torcello', state, locale)
               : era.id === 'c1050' && place?.id === 'early-torcello' ? c1050ReadingControls('cathedral', state, locale) : ''

@@ -506,6 +506,21 @@
       "title": "Corner · Ecclesiae Venetae IX, p. 377",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=389",
       "access": "Read on the page image of Corner’s edition."
+    },
+    "torcello-forlati-brunetti-1937": {
+      "title": "Ferdinando Forlati, Mario Brunetti · Torcello, Enciclopedia Italiana (1937)",
+      "url": "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/",
+      "access": "Monumenti, on the Greek-cross plan and its late 12th-century date."
+    },
+    "santa-fosca-gift": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 93",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
+      "access": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
+    "santa-fosca-fishers": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 94",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnJLKbj7/full/1600,/0/default.jpg",
+      "access": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
     }
   },
   "anchors": [
@@ -1880,6 +1895,14 @@
           }
         },
         {
+          "id": "later-fosca",
+          "selected": false,
+          "text": {
+            "en": "The cathedral and tower. The Greek-cross church follows the late 12th-century date.",
+            "it": "La cattedrale e il campanile. Per la chiesa a croce greca si segue la datazione alla fine del XII secolo."
+          }
+        },
+        {
           "id": "cathedral-only",
           "selected": false,
           "text": {
@@ -1890,7 +1913,10 @@
       ],
       "sourceIds": [
         "lorenzoni-1992",
-        "early-north"
+        "early-north",
+        "torcello-forlati-brunetti-1937",
+        "santa-fosca-gift",
+        "santa-fosca-fishers"
       ],
       "placeId": "early-torcello"
     },

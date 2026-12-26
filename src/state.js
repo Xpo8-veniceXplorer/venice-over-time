@@ -15,20 +15,19 @@ export const inscriptionReading = (value) => Object.hasOwn(torcelloInscription.r
 // The earlier reading of timber houses north of the Torcello basilica in c. 540. By default the scene follows
 // Calaon's reading of the same reused-brick remains as the warehouse.
 export const torcelloHouseReading = 'timber-houses'
-// c. 1120 has two contested readings, each with a parameter of its own: San Marco without its west narthex
-// (narthex=absent) and Santa Fosca at its traditional later date, which leaves it out (fosca=later). Each leaves out
-// one site. By default the scene draws both sites.
+// The later dating of the standing Santa Fosca omits it in all three editions. The west narthex
+// of San Marco is a separate choice from c. 1120.
+export const foscaEditions = ['c1100', 'c1120', 'c1160']
 export const c1120Readings = /** @type {const} */ ({
   narthex: { value: 'absent', site: 'ducal-basilica-west' },
   fosca: { value: 'later', site: 'torcello-santa-fosca' },
 })
-// c. 1160 has three switchable readings: San Marco without its west narthex (narthex=absent), Torcello with the cathedral
-// alone, as at c. 1050 (torcello=cathedral-only), which leaves out the campanile and Santa Fosca, and the Rio Batario
-// filled in 1156 (batario=filled), which draws the filled ground. Each lists the sites it leaves out or the alternative
-// it draws.
+// At c. 1160 leave out Santa Fosca alone or show only the cathedral. San Marco’s narthex
+// and the filling of the Rio Batario each have an independent reading.
 export const c1160Readings = /** @type {const} */ ({
   narthex: { value: 'absent', sites: ['ducal-basilica-west'] },
-  torcello: { value: 'cathedral-only', sites: ['torcello-campanile', 'torcello-santa-fosca'] },
+  fosca: { value: c1120Readings.fosca.value, sites: [c1120Readings.fosca.site] },
+  torcello: { value: 'cathedral-only', sites: ['torcello-campanile', c1120Readings.fosca.site] },
   batario: { value: 'filled', sites: ['batario-filled-1156'] },
 })
 // c. 1050 has one switchable reading: the raising of the Torcello cathedral begun in 1008 runs past 1050 (cathedral=works),
@@ -37,8 +36,9 @@ export const c1050Readings = /** @type {const} */ ({
   cathedral: { value: 'works', sites: ['torcello-cathedral-orseolo', 'torcello-works-1050'] },
 })
 // The site packets take one alternative reading per edition: the Ca' Loredan arcades in c. 1200 or these houses in c. 540.
-// For c. 1120 it lists the sites its chosen readings leave out, joined by commas.
+// From c. 1050 to c. 1160 it lists the affected sites, joined by commas.
 export const alternativeReading = (eraId, state) => eraId === 'c540' ? state.houses ?? ''
+  : eraId === 'c1100' ? (state.fosca === c1120Readings.fosca.value ? c1120Readings.fosca.site : '')
   : eraId === 'c1120' ? Object.entries(c1120Readings).filter(([key]) => state[key]).map(([, { site }]) => site).join(',')
   : eraId === 'c1160' ? Object.entries(c1160Readings).filter(([key]) => state[key]).flatMap(([, { sites }]) => sites).join(',')
   : eraId === 'c1050' ? Object.entries(c1050Readings).filter(([key]) => state[key]).flatMap(([, { sites }]) => sites).join(',')
@@ -114,6 +114,8 @@ export function readState(search, eras, places) {
   const view = editionView(era, city ? '3d' : requested)
   const comparing = era.id === 'today' && view === 'today' && earlyEditionIds.includes(compareFrom)
   const earlyOptions = early || comparing
+  const readingEra = comparing ? compareFrom : era.id
+  const laterReadings = c1160Reading(params, readingEra === 'c1160')
   const requestedPlace = params.get('place')
   const area = lidoMainlandAreaEditions.includes(era.id) && !requestedPlace && params.get('area') === lidoMainlandArea ? lidoMainlandArea : ''
   const place = earlyOptions
@@ -188,9 +190,9 @@ export function readState(search, eras, places) {
       ? torcelloHouseReading : '',
     narthex: (era.id === 'c1120' || (comparing && compareFrom === 'c1120')) && params.get('narthex') === c1120Readings.narthex.value
       ? c1120Readings.narthex.value : '',
-    fosca: (era.id === 'c1120' || (comparing && compareFrom === 'c1120')) && params.get('fosca') === c1120Readings.fosca.value
+    fosca: foscaEditions.includes(readingEra) && !laterReadings.torcello && params.get('fosca') === c1120Readings.fosca.value
       ? c1120Readings.fosca.value : '',
-    ...c1160Reading(params, era.id === 'c1160' || (comparing && compareFrom === 'c1160')),
+    ...laterReadings,
     cathedral: (era.id === 'c1050' || (comparing && compareFrom === 'c1050')) && params.get('cathedral') === c1050Readings.cathedral.value
       ? c1050Readings.cathedral.value : '',
     settlement: settlementEditions.includes(comparing ? compareFrom : era.id) && params.get('settlement') === hiddenSettlement
@@ -244,12 +246,14 @@ export function stateURL(state, href) {
   if ((state.era === 'c540' || (comparing && state.compareFrom === 'c540')) && state.houses === torcelloHouseReading)
     url.searchParams.set('houses', torcelloHouseReading)
   else url.searchParams.delete('houses')
-  for (const [key, { value }] of Object.entries(c1120Readings)) {
-    if ((state.era === 'c1120' || (comparing && state.compareFrom === 'c1120')) && state[key] === value) url.searchParams.set(key, value)
-    else url.searchParams.delete(key)
-  }
-  const shows1160 = state.era === 'c1160' || (comparing && state.compareFrom === 'c1160')
-  if (shows1160 && state.narthex === c1160Readings.narthex.value) url.searchParams.set('narthex', c1160Readings.narthex.value)
+  const readingEra = comparing ? state.compareFrom : state.era
+  const shows1160 = readingEra === 'c1160'
+  if ((readingEra === 'c1120' || shows1160) && state.narthex === c1120Readings.narthex.value)
+    url.searchParams.set('narthex', state.narthex)
+  else url.searchParams.delete('narthex')
+  if (foscaEditions.includes(readingEra) && !(shows1160 && state.torcello) && state.fosca === c1120Readings.fosca.value)
+    url.searchParams.set('fosca', state.fosca)
+  else url.searchParams.delete('fosca')
   for (const key of /** @type {const} */ (['torcello', 'batario'])) {
     if (shows1160 && state[key] === c1160Readings[key].value) url.searchParams.set(key, c1160Readings[key].value)
     else url.searchParams.delete(key)
