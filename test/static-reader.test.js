@@ -10,6 +10,15 @@ const editions = [
   'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
 ]
 
+test('Sant’Ilario keeps its 819 grant before the first map edition at c. 840', () => {
+  for (const locale of ['en', 'it']) {
+    const article = reader(locale).match(/<article id="read-early-sant-ilario">.*?<\/article>/s)[0]
+    assert.match(article, /era=c840&amp;place=early-sant-ilario/)
+    const dates = [...article.matchAll(/<h3>(.*?) · /g)].map(([, date]) => date)
+    assert.deepEqual(dates.slice(0, 2), ['819', locale === 'it' ? '840 circa' : 'c. 840'])
+  }
+})
+
 for (const [locale, prePort, port, transition, episcopal, valerio, raised, neighbours, dates, fishing, cathedral, altar] of [
   ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'Bishop Valerio’s cathedral', 'The Orseolo cathedral raised', 'The cathedral and its neighbours', 'Dating Santa Fosca', 'Santa Fosca and its fishing grounds', 'The cathedral complex after 1008', 'The cathedral and the altar at Santa Fosca'],
   ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del vescovo Valerio', 'La cattedrale orseoliana sopraelevata', 'La cattedrale e gli edifici vicini', 'La datazione di Santa Fosca', 'Santa Fosca e le acque di pesca', 'Il complesso della cattedrale dopo il 1008', 'La cattedrale e l’altare di Santa Fosca'],

@@ -33,13 +33,9 @@ export function reader(locale, prefix = '') {
   const atlasPath = prefix + (locale === 'it' ? '/it/' : '/')
   const earlyEras = eras.filter(era => era.mode === 'early')
   const firstEra = new Map()
-  const earlyObservations = new Map()
   for (const era of earlyEras) {
     for (const place of placesForEra(era, locale)) {
       if (!firstEra.has(place.id)) firstEra.set(place.id, { era, place })
-      if (!place.id.startsWith('early-')) continue
-      if (!earlyObservations.has(place.id)) earlyObservations.set(place.id, new Set())
-      for (const observation of place.observations) earlyObservations.get(place.id).add(observation)
     }
   }
   return `<section id="reader" tabindex="-1"><header><div><h2>${t.all}</h2><p>${t.indexNote}</p></div><a href="#app">${t.return}</a></header>
@@ -52,9 +48,9 @@ export function reader(locale, prefix = '') {
       const first = firstEra.get(record.id)
       const era = first?.era
       const place = record.id.startsWith('early-') && first ? first.place : record
-      const observations = earlyObservations.has(place.id)
-        ? [...earlyObservations.get(place.id)].sort((a, b) => a.year - b.year)
-        : place.observations
+      const observations = record.id.startsWith('early-')
+        ? record.observations.toSorted((a, b) => a.year - b.year)
+        : record.observations
       const link = era ? atlasPath + '?view=flat&amp;era=' + era.id + '&amp;place=' + place.id : ''
       return `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2><a href="${escape(atlasPath)}places/${escape(place.id)}/">${escape(place.name)}</a></h2>
     <p>${link ? `<a href="${link}">${escape(t.map)} · ${escape(era.label)}</a> · ` : ''}${researchLink('place', { place: place.id }, locale)}</p>

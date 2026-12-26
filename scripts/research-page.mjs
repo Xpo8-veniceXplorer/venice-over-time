@@ -85,19 +85,14 @@ export function renderNote(path, text) {
 }
 
 const placeRecord = (place, history = []) => {
-  const observations = new Map()
-  let era
-  if (place.id.startsWith('early-')) {
-    for (const edition of editions('en').filter(item => item.mode === 'early'))
-      for (const early of placesForEra(edition, 'en')) if (early.id === place.id) {
-        era ??= edition.id
-        for (const item of early.observations) observations.set(item.year + item.title.en, item)
-      }
-  } else for (const item of place.observations) observations.set(item.year + item.title.en, item)
+  // The first map date sets the link. The timeline includes events between map dates.
+  const era = place.id.startsWith('early-')
+    ? editions('en').find(edition => edition.mode === 'early' && placesForEra(edition).some(item => item.id === place.id))?.id
+    : undefined
   return {
     id: place.id, name: place.name, aliases: place.aliases ?? [], district: place.district, era,
     coordinate: place.coordinate, coordinateSource: place.coordinateSource,
-    observations: withHistory([...observations.values()], history).map(item => ({
+    observations: withHistory(place.observations, history).map(item => ({
       year: item.year, dateLabel: item.dateLabel, title: item.title, text: item.text,
       source: item.sourceIt ? { en: item.source, it: item.sourceIt } : item.source, url: item.url,
       citations: (item.citations ?? []).map(({ title, url }) => ({ title, url })),
