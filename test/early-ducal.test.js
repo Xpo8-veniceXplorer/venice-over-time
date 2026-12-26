@@ -205,14 +205,19 @@ test('the main portal has three visible marble setbacks in c. 1346', () => {
   for (const overview of [false, true]) {
     const late = west('c1346', overview)
     const early = west('c1200', overview)
-    for (const [y, z] of [[2, 9], [2, 4]]) {
-      for (const meshes of [early, late]) {
-        assert.equal(firstHit(meshes, y, z).object.material.name, 'landmark-ink')
-      }
+    // The marble portal is open to its arch. The brick one closes its arch above a lower door.
+    for (const [z, earlyTone] of [[9, 'landmark-brick'], [4, 'landmark-ink']]) {
+      assert.equal(firstHit(early, 2, z)?.object.material.name, earlyTone)
+      assert.equal(firstHit(late, 2, z)?.object.material.name, 'landmark-ink')
     }
+    assert.ok(!early.some(mesh => mesh.material.name === 'landmark-trim'))
     for (const locations of [[[2, 9.3], [2, 9.5], [2, 9.75]], [[5.1, 4], [5.3, 4], [5.56, 4]]]) {
+      // One flat brick moulding frames the early arch, and nothing stands where the outermost marble band does.
+      const [inner, outer, beyond] = locations.map(([y, z]) => firstHit(early, y, z))
+      for (const hit of [inner, outer]) assert.equal(hit?.object.material.name, 'landmark-brick')
+      assert.ok(Math.abs(inner.point.x - outer.point.x) < .001)
+      assert.equal(beyond, undefined)
       const fronts = locations.map(([y, z]) => {
-        assert.equal(firstHit(early, y, z), undefined)
         const hit = firstHit(late, y, z)
         assert.ok(hit, `Missing marble face at ${y}, ${z}`)
         const { material } = hit.object
@@ -258,7 +263,7 @@ test('the Contarini roofs rise and the horses and Gothic basin works appear only
   assert.equal(front.grades.roof, 'C')
   assert.equal(front.grades.appearance, 'B')
   assert.ok(front.sourceIds.includes('sant-alipio') && front.sourceIds.includes('procuratoria-facade'))
-  const lowDomes = low.get('ducal-basilica').children[0].geometry.attributes.position
+  const lowDomes = low.get('ducal-basilica').children.find(mesh => mesh.material.name === 'landmark-brick').geometry.attributes.position
   const raisedDomes = high.get('ducal-basilica').children.find(mesh => mesh.material.name === 'landmark-lead')
   for (const [x, y] of [[12, 2], [-8.5, 2], [34, 1], [12, 22], [12, -20.5]]) {
     const peak = (points) => {
