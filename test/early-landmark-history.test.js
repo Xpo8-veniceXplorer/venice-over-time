@@ -132,7 +132,7 @@ test('the San Stae notes before 1127 match the terrain at the place pin and the 
     c1000: [['mudflat', 'mudflat', 'mudflat'], ...everyLevel],
     c1050: [['mudflat', 'mudflat', 'mudflat'], ...everyLevel],
     c1100: [['mudflat', 'mudflat', 'channel'], /as mudflat at low and working water and open water at high water/, /come velma con acqua bassa e di riferimento e acqua aperta con acqua alta/],
-    c1120: [['marsh', 'mudflat', 'channel'], /as marsh at low water, mudflat at working water and open water at high water/, /come barena con acqua bassa, velma con acqua di riferimento e acqua aperta con acqua alta/],
+    c1120: [['mudflat', 'mudflat', 'channel'], /as mudflat at low and working water and open water at high water/, /come velma con acqua bassa e di riferimento e acqua aperta con acqua alta/],
   }
   for (const [era, [classes, en, it]] of Object.entries(expected)) {
     for (const [i, water] of ['low', 'working', 'high'].entries()) {
