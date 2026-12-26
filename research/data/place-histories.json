@@ -2653,13 +2653,17 @@
   "palazzo-ducale": [
     {
       "year": 810,
+      "dateLabel": {
+        "en": "810 or c. 811",
+        "it": "810 o 811 circa"
+      },
       "title": {
         "en": "The seat of government moves to Rivoalto",
         "it": "La sede del governo passa a Rivoalto"
       },
       "text": {
-        "en": "At the beginning of the ninth century Venice enjoyed a reasonable degree of independence from Byzantium. In 810 Doge Angelo Partecipazio moved the seat of government from the island of Malamocco to the area of Rivoalto, and it was decided to build the ducal palace there, the Fondazione Musei Civici records; no trace of that ninth-century building remains. Stefano Magno’s sixteenth-century annals, printed in the Documenti per la storia della Basilica under the editors’ heading 809, say without a year that on taking office Angelo Partecipazio built the ducal palace on the Grand Canal next to the church then dedicated to Saint Theodore, which was later given the name of Saint Mark, and that Theodore was held to be the city’s first patron because his church served as the ducal chapel.",
-        "it": "All’inizio del IX secolo Venezia godeva di una discreta autonomia da Bisanzio. Nell’810 il doge Angelo Partecipazio trasferì la sede del governo dall’isola di Malamocco all’area di Rivoalto, e si decise di costruirvi il palazzo ducale, ricorda la Fondazione Musei Civici; di quell’edificio del IX secolo non resta traccia. Gli annali cinquecenteschi di Stefano Magno, pubblicati nei Documenti per la storia della Basilica sotto l’intestazione 809 degli editori, dicono senza indicare l’anno che entrato in carica Angelo Partecipazio fabbricò il palazzo ducale sul Canal Grande accanto alla chiesa allora dedicata a san Teodoro, poi intitolata a san Marco, e che Teodoro fu tenuto primo patrono della città perché la sua chiesa serviva da cappella ducale."
+        "en": "At the beginning of the ninth century Venice enjoyed a reasonable degree of independence from Byzantium. In 810 Doge Angelo Partecipazio moved the seat of government from the island of Malamocco to the area of Rivoalto, and it was decided to build the ducal palace there, the Fondazione Musei Civici records; no trace of that ninth-century building remains. John the Deacon, writing around 1000, gives no year. He says the Venetians chose Rialto for the ducal seat after a Byzantine envoy had removed the dukes Obelerius and Beatus, and raised to the office Agnellus, builder of the palace still standing in his day. Giovanni Monticolo’s edition dates the envoy’s arrival to 811. Stefano Magno’s sixteenth-century annals, printed in the Documenti per la storia della Basilica under the editors’ heading 809, say without a year that on taking office Angelo Partecipazio built the ducal palace on the Grand Canal next to the church then dedicated to Saint Theodore, which was later given the name of Saint Mark, and that Theodore was held to be the city’s first patron because his church served as the ducal chapel.",
+        "it": "All’inizio del IX secolo Venezia godeva di una discreta autonomia da Bisanzio. Nell’810 il doge Angelo Partecipazio trasferì la sede del governo dall’isola di Malamocco all’area di Rivoalto, e si decise di costruirvi il palazzo ducale, ricorda la Fondazione Musei Civici; di quell’edificio del IX secolo non resta traccia. Giovanni Diacono, che scriveva intorno al Mille, non indica l’anno. Dice che i Veneziani scelsero Rialto come sede ducale dopo che un inviato bizantino ebbe deposto i duchi Obelerio e Beato, ed elevarono alla carica Agnello, costruttore del palazzo ancora esistente ai suoi tempi. L’edizione di Giovanni Monticolo data all’811 l’arrivo dell’inviato. Gli annali cinquecenteschi di Stefano Magno, pubblicati nei Documenti per la storia della Basilica sotto l’intestazione 809 degli editori, dicono senza indicare l’anno che entrato in carica Angelo Partecipazio fabbricò il palazzo ducale sul Canal Grande accanto alla chiesa allora dedicata a san Teodoro, poi intitolata a san Marco, e che Teodoro fu tenuto primo patrono della città perché la sua chiesa serviva da cappella ducale."
       },
       "source": "Fondazione Musei Civici di Venezia",
       "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
@@ -2670,13 +2674,20 @@
             "it": "Documenti per la storia della Basilica di San Marco, 1886, p. 209, doc. 804"
           },
           "url": "https://archive.org/details/gri_33125014620641/page/n248/mode/1up"
+        },
+        {
+          "title": {
+            "en": "John the Deacon · Cronache veneziane antichissime, p. 106",
+            "it": "Giovanni Diacono · Cronache veneziane antichissime, p. 106"
+          },
+          "url": "https://archive.org/details/cronachevenezian00mont/page/106/mode/1up"
         }
       ],
       "grade": "C",
       "basis": "single-source",
       "pending": {
-        "en": "A second source independent of the museum stating 810; the Documenti editors file Magno’s account under 809.",
-        "it": "Una seconda fonte indipendente dal museo che indichi l’810; gli editori dei Documenti collocano il racconto del Magno sotto l’809."
+        "en": "A dated record of the transfer: the museum gives 810, John the Deacon’s order of events points to about 811, and the Documenti editors file Magno’s account under 809.",
+        "it": "Una fonte datata del trasferimento: il museo indica l’810, l’ordine dei fatti in Giovanni Diacono porta all’811 circa e gli editori dei Documenti collocano il racconto del Magno sotto l’809."
       }
     },
     {
@@ -2686,8 +2697,8 @@
         "it": "Il palazzo brucia in una rivolta"
       },
       "text": {
-        "en": "In the tenth century, the Fondazione Musei Civici writes, the palace was partly destroyed by fire. The fire was that of 976, when the Venetians rose against Doge Pietro IV Candiano: the Procuratoria di San Marco records that he died in the revolt and that the church of San Marco was destroyed by the fire set to the palace. The editors of the Documenti also date to 976 the burning of the palace, in which the first church burned too. A chronicle of Pietro Dolfin printed there says the fire was lit in the house of Pietro Orseolo next to the palace, to burn the doge and his family, and that Orseolo, elected in his place, rebuilt the palace in the forum of San Marco. The palace of these centuries is described by the museum as a group of buildings protected by a canal, stout walls and massive corner towers, entered through a fortified gateway where the Porta della Carta now stands, and housing public offices, courts, prisons, the doge’s apartments, stables and armouries.",
-        "it": "Nel X secolo, scrive la Fondazione Musei Civici, il palazzo fu in parte distrutto da un incendio. Fu quello del 976, quando i veneziani insorsero contro il doge Pietro IV Candiano: la Procuratoria di San Marco ricorda che il doge morì nella rivolta e che la chiesa di San Marco fu distrutta dal fuoco appiccato al palazzo. Anche gli editori dei Documenti datano al 976 l’incendio del palazzo, nel quale arse pure la prima chiesa. Una cronaca di Pietro Dolfin lì pubblicata dice che il fuoco fu acceso nella casa di Pietro Orseolo, vicina al palazzo, per bruciare il doge con la famiglia, e che l’Orseolo, eletto al suo posto, riedificò il palazzo nel foro di San Marco. Il museo descrive il palazzo di quei secoli come un insieme di edifici protetto da un canale, da mura robuste e da massicce torri angolari, cui si accedeva da una porta fortificata dove oggi sorge la Porta della Carta, e che ospitava uffici pubblici, tribunali, prigioni, l’appartamento del doge, scuderie e armerie."
+        "en": "In the tenth century, the Fondazione Musei Civici writes, the palace was partly destroyed by fire. The fire was that of 976, when the Venetians rose against Doge Pietro IV Candiano: the Procuratoria di San Marco records that he died in the revolt and that the church of San Marco was destroyed by the fire set to the palace. The editors of the Documenti also date to 976 the burning of the palace, in which the first church burned too. John the Deacon, writing around 1000, says the rebels dared not storm the guarded palace and fired the houses facing it across a small canal. After killing the doge they met in the church of San Pietro and chose Pietro Orseolo by common vote. A later chronicle of Pietro Dolfin, printed in the Documenti, says the fire was lit in the house of Pietro Orseolo next to the palace, to burn the doge and his family, and that Orseolo, elected in his place, rebuilt the palace in the forum of San Marco. The palace of these centuries is described by the museum as a group of buildings protected by a canal, stout walls and massive corner towers, entered through a fortified gateway where the Porta della Carta now stands, and housing public offices, courts, prisons, the doge’s apartments, stables and armouries.",
+        "it": "Nel X secolo, scrive la Fondazione Musei Civici, il palazzo fu in parte distrutto da un incendio. Fu quello del 976, quando i veneziani insorsero contro il doge Pietro IV Candiano: la Procuratoria di San Marco ricorda che il doge morì nella rivolta e che la chiesa di San Marco fu distrutta dal fuoco appiccato al palazzo. Anche gli editori dei Documenti datano al 976 l’incendio del palazzo, nel quale arse pure la prima chiesa. Giovanni Diacono, che scriveva intorno al Mille, racconta che i ribelli non osarono assalire il palazzo difeso e incendiarono le case di fronte, oltre un piccolo canale. Ucciso il doge, si riunirono nella chiesa di San Pietro e scelsero di comune accordo Pietro Orseolo. Una cronaca più tarda di Pietro Dolfin, pubblicata nei Documenti, dice che il fuoco fu acceso nella casa di Pietro Orseolo, vicina al palazzo, per bruciare il doge con la famiglia, e che l’Orseolo, eletto al suo posto, riedificò il palazzo nel foro di San Marco. Il museo descrive il palazzo di quei secoli come un insieme di edifici protetto da un canale, da mura robuste e da massicce torri angolari, cui si accedeva da una porta fortificata dove oggi sorge la Porta della Carta, e che ospitava uffici pubblici, tribunali, prigioni, l’appartamento del doge, scuderie e armerie."
       },
       "source": "Fondazione Musei Civici di Venezia",
       "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
@@ -2712,6 +2723,20 @@
             "it": "Procuratoria di San Marco · I dogi e la basilica"
           },
           "url": "https://www.basilicasanmarco.it/storia/i-dogi-e-la-basilica/"
+        },
+        {
+          "title": {
+            "en": "John the Deacon · Cronache veneziane antichissime, p. 139",
+            "it": "Giovanni Diacono · Cronache veneziane antichissime, p. 139"
+          },
+          "url": "https://archive.org/details/cronachevenezian00mont/page/139/mode/1up"
+        },
+        {
+          "title": {
+            "en": "John the Deacon · Cronache veneziane antichissime, p. 140",
+            "it": "Giovanni Diacono · Cronache veneziane antichissime, p. 140"
+          },
+          "url": "https://archive.org/details/cronachevenezian00mont/page/140/mode/1up"
         }
       ],
       "grade": "B",
@@ -3401,8 +3426,8 @@
         "it": "Il corpo di san Marco e il testamento del doge"
       },
       "text": {
-        "en": "The body of Saint Mark was brought from Alexandria in Egypt to Venice under Doge Giustiniano Partecipazio. The Procuratoria records the translation under 829; Andrea Dandolo’s fourteenth-century chronicle places it in 828, the doge’s second year. The chronicles disagree on the merchants: an anonymous fourteenth-century chronicle names Rustico of Torcello and Buono Tribuno of Malamocco, others Tribuno of Torcello and Rustico Trondonico of Malamocco, or Buono Tribuno, called Memmo, alone, as the editors of the Documenti note. The early chronicle printed under the name of Sagornino says the doge first had a chapel made in a corner of his palace to keep the relic while a church was built. Giustiniano’s testament of 829, written in the seventh indiction while he was ill and printed in the Documenti from a fourteenth-century copy, provided for a basilica in the saint’s honour within the territory of San Zaccaria, to be built with the stone left over once the monastery of Sant’Ilario had been completed with the doge’s stone at Equilo, and with stone from the house of Teofilatto of Torcello. A later chronicle adds that the doge obtained the site from the nuns of San Zaccaria by a public deed of 829. He died before the church was finished.",
-        "it": "Il corpo di san Marco fu portato da Alessandria d’Egitto a Venezia sotto il doge Giustiniano Partecipazio. La Procuratoria registra la traslazione sotto l’829; la cronaca trecentesca di Andrea Dandolo la colloca nell’828, secondo anno del doge. Le cronache non concordano sui mercanti: una cronaca anonima del Trecento nomina Rustico da Torcello e Buono Tribuno da Malamocco, altre Tribuno da Torcello e Rustico Trondonico da Malamocco, o il solo Buono Tribuno detto Memmo, come osservano gli editori dei Documenti. La cronaca antica pubblicata sotto il nome di Sagornino racconta che il doge fece dapprima allestire una cappella in un angolo del suo palazzo per custodire la reliquia mentre si costruiva una chiesa. Il testamento di Giustiniano dell’829, dettato nell’indizione settima mentre era malato e pubblicato nei Documenti da una copia trecentesca, disponeva una basilica in onore del santo nel territorio di San Zaccaria, da costruire con la pietra che sarebbe avanzata una volta compiuto il monastero di Sant’Ilario con la pietra del doge a Equilo, e con quella della casa di Teofilatto da Torcello. Una cronaca più tarda aggiunge che il doge ottenne il terreno dalle monache di San Zaccaria con un pubblico istrumento dell’829. Morì prima che la chiesa fosse compiuta."
+        "en": "The body of Saint Mark was brought from Alexandria in Egypt to Venice under Doge Giustiniano Partecipazio. The Procuratoria records the translation under 829; Andrea Dandolo’s fourteenth-century chronicle places it in 828, the doge’s second year. The chronicles disagree on the merchants: an anonymous fourteenth-century chronicle names Rustico of Torcello and Buono Tribuno of Malamocco, others Tribuno of Torcello and Rustico Trondonico of Malamocco, or Buono Tribuno, called Memmo, alone, as the editors of the Documenti note. John the Deacon’s chronicle of around 1000, which the Documenti call the ‘Sagornina’, says the doge first had a chapel made in a corner of his palace to keep the relic while a church was built. Giustiniano’s testament is tentatively dated 829. The SAAME edition calls the date very uncertain. Written in the seventh indiction while he was ill, and printed in the Documenti from a fourteenth-century copy, it provided for a basilica in the saint’s honour within the territory of San Zaccaria, to be built with the stone left over once the monastery of Sant’Ilario had been completed with the doge’s stone at Equilo, and with stone from the house of Teofilatto of Torcello. A later chronicle adds that the doge obtained the site from the nuns of San Zaccaria by a public deed of 829. He died before the church was finished.",
+        "it": "Il corpo di san Marco fu portato da Alessandria d’Egitto a Venezia sotto il doge Giustiniano Partecipazio. La Procuratoria registra la traslazione sotto l’829; la cronaca trecentesca di Andrea Dandolo la colloca nell’828, secondo anno del doge. Le cronache non concordano sui mercanti: una cronaca anonima del Trecento nomina Rustico da Torcello e Buono Tribuno da Malamocco, altre Tribuno da Torcello e Rustico Trondonico da Malamocco, o il solo Buono Tribuno detto Memmo, come osservano gli editori dei Documenti. La cronaca di Giovanni Diacono, scritta intorno al Mille e detta «Sagornina» nei Documenti, racconta che il doge fece dapprima allestire una cappella in un angolo del suo palazzo per custodire la reliquia mentre si costruiva una chiesa. Il testamento di Giustiniano è datato in via ipotetica all’829. L’edizione SAAME ne giudica la data assai incerta. Dettato nell’indizione settima mentre era malato e pubblicato nei Documenti da una copia trecentesca, disponeva una basilica in onore del santo nel territorio di San Zaccaria, da costruire con la pietra che sarebbe avanzata una volta compiuto il monastero di Sant’Ilario con la pietra del doge a Equilo, e con quella della casa di Teofilatto da Torcello. Una cronaca più tarda aggiunge che il doge ottenne il terreno dalle monache di San Zaccaria con un pubblico istrumento dell’829. Morì prima che la chiesa fosse compiuta."
       },
       "source": "Documenti per la storia della Basilica di San Marco · 1886, p. 3",
       "url": "https://archive.org/details/gri_33125014620641/page/n42/mode/1up",
@@ -3434,6 +3459,13 @@
             "it": "Documenti per la storia della Basilica di San Marco, 1886, p. XI"
           },
           "url": "https://archive.org/details/gri_33125014620641/page/n18/mode/1up"
+        },
+        {
+          "title": {
+            "en": "SAAME · Documenti veneziani 4",
+            "it": "SAAME · Documenti veneziani 4"
+          },
+          "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/"
         }
       ],
       "grade": "A",
@@ -3446,8 +3478,8 @@
         "it": "Si consacra la prima chiesa"
       },
       "text": {
-        "en": "Giustiniano’s brother and successor, Doge Giovanni Partecipazio, completed the church begun beside the palace, had it consecrated and placed the saint’s body in it, according to the chronicle printed under the name of Sagornino. The Procuratoria dates the consecration of the first church of San Marco to 832. An anonymous chronicle in the Documenti also records that the church was completed in 832 and that the doge set a chaplain named Ricco at the head of its clergy, the office later called primicerio; two chronicles give 8 October as the day, one following Stefano Magno’s chronicle in the year 803 and Zorzi Dolfin’s in 828. A chronicle that runs to 1410 says Giustiniano had ordered that the church be called for ever the ‘Chapella delli doxi’, the chapel of the doges. Zorzi Dolfin adds that it was neither as large nor as richly adorned as the church of his own day.",
-        "it": "Il fratello e successore di Giustiniano, il doge Giovanni Partecipazio, compì la chiesa avviata accanto al palazzo, la fece consacrare e vi collocò il corpo del santo, secondo la cronaca pubblicata sotto il nome di Sagornino. La Procuratoria data all’832 la consacrazione della prima chiesa di San Marco. Una cronaca anonima nei Documenti ricorda anch’essa che la chiesa fu compiuta nell’832 e che il doge pose a capo del suo clero un cappellano di nome Ricco, ufficio che poi si chiamò primicerio; due cronache indicano come giorno l’8 ottobre, una che segue la cronaca di Stefano Magno nell’anno 803 e quella di Zorzi Dolfin nell’828. Una cronaca che arriva al 1410 racconta che Giustiniano aveva ordinato che la chiesa fosse chiamata per sempre «Chapella delli doxi». Zorzi Dolfin aggiunge che non era né così grande né così adorna come la chiesa del suo tempo."
+        "en": "Giustiniano’s brother and successor, Doge Giovanni Partecipazio, completed the church begun beside the palace, had it consecrated and placed the saint’s body in it, according to John the Deacon’s chronicle, also known as the ‘Sagornina’. The Procuratoria dates the consecration of the first church of San Marco to 832. An anonymous chronicle in the Documenti also records that the church was completed in 832 and that the doge set a chaplain named Ricco at the head of its clergy, the office later called primicerio; two chronicles give 8 October as the day, one following Stefano Magno’s chronicle in the year 803 and Zorzi Dolfin’s in 828. A chronicle that runs to 1410 says Giustiniano had ordered that the church be called for ever the ‘Chapella delli doxi’, the chapel of the doges. Zorzi Dolfin adds that it was neither as large nor as richly adorned as the church of his own day.",
+        "it": "Il fratello e successore di Giustiniano, il doge Giovanni Partecipazio, compì la chiesa avviata accanto al palazzo, la fece consacrare e vi collocò il corpo del santo, secondo la cronaca di Giovanni Diacono, detta anche «Sagornina». La Procuratoria data all’832 la consacrazione della prima chiesa di San Marco. Una cronaca anonima nei Documenti ricorda anch’essa che la chiesa fu compiuta nell’832 e che il doge pose a capo del suo clero un cappellano di nome Ricco, ufficio che poi si chiamò primicerio; due cronache indicano come giorno l’8 ottobre, una che segue la cronaca di Stefano Magno nell’anno 803 e quella di Zorzi Dolfin nell’828. Una cronaca che arriva al 1410 racconta che Giustiniano aveva ordinato che la chiesa fosse chiamata per sempre «Chapella delli doxi». Zorzi Dolfin aggiunge che non era né così grande né così adorna come la chiesa del suo tempo."
       },
       "source": "Procuratoria di San Marco",
       "url": "https://www.basilicasanmarco.it/storia/cronologia-essenziale/",
@@ -3484,12 +3516,12 @@
         "it": "976–78"
       },
       "title": {
-        "en": "Burnt in a revolt and rebuilt",
-        "it": "Bruciata in una rivolta e ricostruita"
+        "en": "Burnt in a revolt and restored",
+        "it": "Bruciata in una rivolta e restaurata"
       },
       "text": {
-        "en": "In 976 the Venetians rose against Doge Pietro IV Candiano, who died in the revolt. The Procuratoria records that the church of San Marco was destroyed by the fire set to the Doge’s Palace. A chronicle of Pietro Dolfin printed in the Documenti says the fire was lit in the house of Pietro Orseolo next to the palace, to burn the doge and his family, and that a great part of the church burned with it. Doge Andrea Dandolo recorded in the fourteenth century that Pietro Orseolo, Candiano’s successor, renewed the burnt church, and the Procuratoria dates the rebuilding under Orseolo I, later venerated as a saint, to 976–78. Dolfin’s chronicle adds that Orseolo rebuilt the palace and had the church not only restored but decorated with mosaic at his own expense. This second church stood until Domenico Contarini began the present building in 1063.",
-        "it": "Nel 976 i veneziani insorsero contro il doge Pietro IV Candiano, che morì nella rivolta. La Procuratoria ricorda che la chiesa di San Marco fu distrutta dall’incendio appiccato a Palazzo Ducale. Una cronaca di Pietro Dolfin pubblicata nei Documenti dice che il fuoco fu acceso nella casa di Pietro Orseolo, vicina al palazzo, per bruciare il doge con la famiglia, e che con essa arse gran parte della chiesa. Il doge Andrea Dandolo scrisse nel Trecento che Pietro Orseolo, successore del Candiano, rinnovò la chiesa bruciata, e la Procuratoria data al 976–78 la ricostruzione sotto Orseolo I, poi venerato come santo. La cronaca del Dolfin aggiunge che Orseolo rifece il palazzo e fece la chiesa non solo restaurare ma anche ornare di mosaico a proprie spese. Questa seconda chiesa rimase in piedi finché Domenico Contarini non avviò l’edificio attuale nel 1063."
+        "en": "In 976 the Venetians rose against Doge Pietro IV Candiano, who died in the revolt. John the Deacon, writing around 1000, says the rebels fired the houses facing the palace across a small canal, and that the palace, San Marco and other churches burned. The Procuratoria calls the church destroyed. A later chronicle of Pietro Dolfin printed in the Documenti says the fire was lit in the house of Pietro Orseolo next to the palace, to burn the doge and his family, and that a great part of the church burned with it. John says that Pietro Orseolo, the new doge, stayed in his own house until he could restore the church and the palace. Doge Andrea Dandolo recorded in the fourteenth century that Pietro Orseolo, Candiano’s successor, renewed the burnt church, and the Procuratoria dates the rebuilding under Orseolo I, later venerated as a saint, to 976–78. Dolfin’s chronicle adds that Orseolo rebuilt the palace and had the church not only restored but decorated with mosaic at his own expense. How much of the first church survived the fire is unknown. The restored church stood until Domenico Contarini began the present building in 1063.",
+        "it": "Nel 976 i veneziani insorsero contro il doge Pietro IV Candiano, che morì nella rivolta. Giovanni Diacono, che scriveva intorno al Mille, racconta che i ribelli incendiarono le case di fronte al palazzo, oltre un piccolo canale, e che bruciarono il palazzo, San Marco e altre chiese. La Procuratoria dice la chiesa distrutta. Una cronaca più tarda di Pietro Dolfin pubblicata nei Documenti dice che il fuoco fu acceso nella casa di Pietro Orseolo, vicina al palazzo, per bruciare il doge con la famiglia, e che con essa arse gran parte della chiesa. Giovanni dice che il nuovo doge, Pietro Orseolo, volle restare nella propria casa finché non avesse potuto restaurare la chiesa e il palazzo. Il doge Andrea Dandolo scrisse nel Trecento che Pietro Orseolo, successore del Candiano, rinnovò la chiesa bruciata, e la Procuratoria data al 976–78 la ricostruzione sotto Orseolo I, poi venerato come santo. La cronaca del Dolfin aggiunge che Orseolo rifece il palazzo e fece la chiesa non solo restaurare ma anche ornare di mosaico a proprie spese. Non si sa quanto della prima chiesa sia sopravvissuto all’incendio. La chiesa restaurata rimase in piedi finché Domenico Contarini non avviò l’edificio attuale nel 1063."
       },
       "source": "Procuratoria di San Marco",
       "url": "https://www.basilicasanmarco.it/storia/cronologia-essenziale/",
@@ -3514,6 +3546,20 @@
             "it": "Procuratoria di San Marco · I dogi e la basilica"
           },
           "url": "https://www.basilicasanmarco.it/storia/i-dogi-e-la-basilica/"
+        },
+        {
+          "title": {
+            "en": "John the Deacon · Cronache veneziane antichissime, p. 139",
+            "it": "Giovanni Diacono · Cronache veneziane antichissime, p. 139"
+          },
+          "url": "https://archive.org/details/cronachevenezian00mont/page/139/mode/1up"
+        },
+        {
+          "title": {
+            "en": "John the Deacon · Cronache veneziane antichissime, p. 140",
+            "it": "Giovanni Diacono · Cronache veneziane antichissime, p. 140"
+          },
+          "url": "https://archive.org/details/cronachevenezian00mont/page/140/mode/1up"
         }
       ],
       "grade": "B",
@@ -3570,8 +3616,8 @@
         "it": "I primi mosaici sotto il doge Selvo"
       },
       "text": {
-        "en": "Domenico Selvo, elected doge in 1071, was crowned in San Marco while the new church was still ‘nondum perfecta’, not yet finished, the Procuratoria records, and the first mosaics were made under his dogeship. The Procuratoria’s chronology dates the beginning of the mosaic decoration to 1071–84. A chronicle printed in the Documenti adds that Selvo left his fortune to complete the mosaics of San Marco and wished to be buried in the church, as he was. A fifteenth-century chronicle, under the year 1070, says the new church ‘fo lavorada tuta de musaiche’ and adorned with figures of the saints and prophecies. The domes and vaults of Contarini’s church were thus being covered in mosaic while the building itself was still going up.",
-        "it": "Domenico Selvo, eletto doge nel 1071, fu incoronato in San Marco quando la nuova chiesa era ancora «nondum perfecta», non finita, ricorda la Procuratoria, e sotto il suo dogado furono eseguiti i primi mosaici. La cronologia della Procuratoria colloca nel 1071–84 l’inizio della decorazione a mosaico. Una cronaca pubblicata nei Documenti aggiunge che Selvo lasciò le sue sostanze per compiere i mosaici di San Marco e volle essere sepolto nella chiesa, come avvenne. Una cronaca quattrocentesca, sotto l’anno 1070, dice che la nuova chiesa «fo lavorada tuta de musaiche» e ornata di figure di santi e di profezie. Cupole e volte della chiesa del Contarini si coprivano dunque di mosaico mentre l’edificio era ancora in costruzione."
+        "en": "Domenico Selvo, elected doge in 1071, was crowned in San Marco while the new church was still ‘nondum perfecta’, not yet finished, the Procuratoria records, and the first mosaics were made under his dogeship. The Procuratoria’s chronology dates the beginning of the mosaic decoration to 1071–84. A chronicle printed in the Documenti adds that Selvo left his fortune to complete the mosaics of San Marco and wished to be buried in the church, as he was. A fifteenth-century chronicle, under the year 1070, says the new church ‘fo lavorada tuta de musaiche’ and adorned with figures of the saints and prophecies. None of these accounts says which parts of the church had mosaics by 1084.",
+        "it": "Domenico Selvo, eletto doge nel 1071, fu incoronato in San Marco quando la nuova chiesa era ancora «nondum perfecta», non finita, ricorda la Procuratoria, e sotto il suo dogado furono eseguiti i primi mosaici. La cronologia della Procuratoria colloca nel 1071–84 l’inizio della decorazione a mosaico. Una cronaca pubblicata nei Documenti aggiunge che Selvo lasciò le sue sostanze per compiere i mosaici di San Marco e volle essere sepolto nella chiesa, come avvenne. Una cronaca quattrocentesca, sotto l’anno 1070, dice che la nuova chiesa «fo lavorada tuta de musaiche» e ornata di figure di santi e di profezie. Nessuna di queste fonti dice quali parti della chiesa avessero mosaici entro il 1084."
       },
       "source": "Procuratoria di San Marco",
       "url": "https://www.basilicasanmarco.it/storia/cronologia-essenziale/",
@@ -3642,21 +3688,37 @@
     {
       "year": 1159,
       "title": {
-        "en": "The marble facing is completed",
-        "it": "Si compie il rivestimento di marmo"
+        "en": "A late chronicle records marble slabs",
+        "it": "Una cronaca tarda ricorda lastre di marmo"
       },
       "text": {
-        "en": "Stefano Magno’s sixteenth-century annals, printed in the Documenti, record under 1159 that the ducal chapel of San Marco was finished being adorned with marble slabs, ‘as noble as it is to this day’, and that the date was noted on a frieze in the church beside the window of the Doge’s Palace. The church consecrated in 1094 was thus finished with its marble facing. No other source cited here dates this work, and the frieze Magno saw has not been identified.",
-        "it": "Gli annali cinquecenteschi di Stefano Magno, pubblicati nei Documenti, registrano sotto il 1159 che la cappella ducale di San Marco fu compiuta di ornare di tavole di marmo, «cusì nobele come è fin al presente», e che la data era annotata in un fregio nella chiesa accanto al balcone del palazzo ducale. La chiesa consacrata nel 1094 ricevette così il suo rivestimento di marmo. Nessun’altra fonte citata data questo lavoro, e il fregio visto dal Magno non è stato identificato."
+        "en": "Stefano Magno’s sixteenth-century annals, printed in the Documenti, record under 1159 that the ducal chapel of San Marco was finished being adorned with marble slabs, ‘as noble as it is to this day’, and that the date was noted on a frieze in the church beside the window of the Doge’s Palace. That frieze has not been identified. The Procuratoria says the lower walls were first left in bare brick and dates the marble facing of the façades after the conquest of Constantinople in 1204. Dorigo also places the facing in the thirteenth century. A fifteenth-century chronicle on the same page of the Documenti says that marble and porphyry slabs brought from Constantinople in 1204 adorned the church. Magno does not say where the slabs of 1159 were set. They may have been inside.",
+        "it": "Gli annali cinquecenteschi di Stefano Magno, pubblicati nei Documenti, registrano sotto il 1159 che la cappella ducale di San Marco fu compiuta di ornare di tavole di marmo, «cusì nobele come è fin al presente», e che la data era annotata in un fregio nella chiesa accanto al balcone del palazzo ducale. Quel fregio non è stato identificato. Secondo la Procuratoria il corpo inferiore era in origine a mattoni a vista e le facciate furono rivestite di marmo dopo la conquista di Costantinopoli del 1204. Anche Dorigo colloca il rivestimento nel XIII secolo. Una cronaca quattrocentesca, nella stessa pagina dei Documenti, dice che tavole di marmo e di porfido portate da Costantinopoli nel 1204 ornarono la chiesa. Magno non precisa dove fossero le lastre del 1159. Potevano trovarsi all’interno."
       },
       "source": "Documenti per la storia della Basilica di San Marco · 1886, p. 210",
       "url": "https://archive.org/details/gri_33125014620641/page/n249/mode/1up",
       "grade": "C",
       "basis": "single-source",
       "pending": {
-        "en": "The frieze Magno cites, or a dated record of the marble facing independent of his annals.",
-        "it": "Il fregio citato dal Magno, o un documento datato del rivestimento marmoreo indipendente dai suoi annali."
-      }
+        "en": "The frieze Magno cites, or a dated record independent of his annals that says which marble was in place by 1159.",
+        "it": "Il fregio citato dal Magno, o un documento datato indipendente dai suoi annali che indichi quali marmi fossero in opera nel 1159."
+      },
+      "citations": [
+        {
+          "title": {
+            "en": "Procuratoria di San Marco · The decoration of the façades",
+            "it": "Procuratoria di San Marco · La decorazione delle facciate"
+          },
+          "url": "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/"
+        },
+        {
+          "title": {
+            "en": "Wladimiro Dorigo, Le espressioni d’arte: gli edifici, Storia di Venezia",
+            "it": "Wladimiro Dorigo, Le espressioni d’arte: gli edifici, Storia di Venezia"
+          },
+          "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+        }
+      ]
     },
     {
       "year": 1177,
@@ -19932,8 +19994,8 @@
         "it": "Il vescovo Orso fa di San Pietro la cattedrale"
       },
       "text": {
-        "en": "Flaminio Corner’s history of the Venetian churches (1758) tells how San Pietro became the cathedral of the bishops of Olivolo. Tradition held that Saint Magnus had founded a church of Saint Peter on the island; the bishops at first sat in the older church of Santi Sergio e Bacco. Orso Participazio, son of Doge Giovanni and nephew of Doge Angelo, became bishop after the expulsion of his predecessor Cristoforo. Early in his rule he had San Pietro rebuilt with a better and larger structure, made it the cathedral and moved into it the relics of the martyrs Sergius and Bacchus, placed on an altar consecrated in their name. Orso left rich bequests to his cathedral; his will was drawn up in 853, and he died soon afterwards, in the 26th year of his office. Moschini’s guide of 1815 repeats the account, following Corner.",
-        "it": "La storia delle chiese veneziane di Flaminio Corner (1758) racconta come San Pietro divenne la cattedrale dei vescovi di Olivolo. Secondo la tradizione San Magno vi aveva fondato una chiesa dedicata a San Pietro; i vescovi sedettero dapprima nella più antica chiesa dei Santi Sergio e Bacco. Orso Participazio, figlio del doge Giovanni e nipote del doge Angelo, divenne vescovo dopo la cacciata del predecessore Cristoforo. Nei primi tempi del suo governo fece riedificare San Pietro con struttura migliore e più ampia, la istituì cattedrale e vi trasferì le reliquie dei martiri Sergio e Bacco, riposte in un altare consacrato al loro nome. Orso lasciò ricchi legati alla sua cattedrale; il testamento fu rogato nell’853 e poco dopo morì, nel ventiseiesimo anno di episcopato. La guida di Moschini del 1815 riprende il racconto da Corner."
+        "en": "Flaminio Corner’s history of the Venetian churches (1758) tells how San Pietro became the cathedral of the bishops of Olivolo. Tradition held that Saint Magnus had founded a church of Saint Peter on the island; the bishops at first sat in the older church of Santi Sergio e Bacco. Corner makes Orso Participazio the son of Doge Giovanni and nephew of Doge Angelo. Andrea Dandolo’s chronicle names his father as Giovanni Particiaco without calling him a doge. Orso became bishop after the expulsion of his predecessor Cristoforo. According to Corner, early in his rule he had San Pietro rebuilt with a better and larger structure, made it the cathedral and moved into it the relics of the martyrs Sergius and Bacchus, placed on an altar consecrated in their name. Orso’s own will of February 853, preserved in an eleventh-century copy, says instead that he built his church from the foundations. It leaves 300 pounds of silver for the restoration of San Pietro. Corner says he died soon afterwards, in the 26th year of his office. Moschini’s guide of 1815 repeats the account, following Corner.",
+        "it": "La storia delle chiese veneziane di Flaminio Corner (1758) racconta come San Pietro divenne la cattedrale dei vescovi di Olivolo. Secondo la tradizione San Magno vi aveva fondato una chiesa dedicata a San Pietro; i vescovi sedettero dapprima nella più antica chiesa dei Santi Sergio e Bacco. Corner dice Orso Participazio figlio del doge Giovanni e nipote del doge Angelo. La cronaca di Andrea Dandolo indica come padre Giovanni Particiaco, senza chiamarlo doge. Orso divenne vescovo dopo la cacciata del predecessore Cristoforo. Secondo Corner, nei primi tempi del suo governo fece riedificare San Pietro con struttura migliore e più ampia, la istituì cattedrale e vi trasferì le reliquie dei martiri Sergio e Bacco, riposte in un altare consacrato al loro nome. Il testamento di Orso, del febbraio 853 e conservato in una copia dell’XI secolo, dice invece che egli edificò la sua chiesa dalle fondamenta. Lascia 300 libbre d’argento per il restauro di San Pietro. Secondo Corner morì poco dopo, nel ventiseiesimo anno di episcopato. La guida di Moschini del 1815 riprende il racconto da Corner."
       },
       "source": "Flaminio Corner · Notizie storiche, 1758, p. 4",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n45/mode/1up",
@@ -19944,14 +20006,24 @@
             "it": "Giannantonio Moschini, Guida per la città di Venezia, 1815 (Conoscere Venezia)"
           },
           "url": "https://www.conoscerevenezia.it/?p=24688"
+        },
+        {
+          "title": {
+            "en": "SAAME · Documenti veneziani 5",
+            "it": "SAAME · Documenti veneziani 5"
+          },
+          "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/"
+        },
+        {
+          "title": {
+            "en": "Andrea Dandolo · Chronica, ed. Pastorello, p. 144",
+            "it": "Andrea Dandolo · Chronica, a cura di Pastorello, p. 144"
+          },
+          "url": "https://archive.org/details/rerumitalicarums121card/page/144/mode/1up"
         }
       ],
-      "grade": "C",
-      "basis": "single-source",
-      "pending": {
-        "en": "A source independent of Corner, such as Andrea Dandolo’s chronicle in a printed edition, for Orso’s rebuilding.",
-        "it": "Una fonte indipendente da Corner, come la cronaca di Andrea Dandolo in edizione a stampa, per la ricostruzione di Orso."
-      }
+      "grade": "B",
+      "basis": "independent-sources"
     },
     {
       "year": 1091,
@@ -19979,11 +20051,11 @@
         "it": "Un incendio distrugge la cattedrale"
       },
       "text": {
-        "en": "Bishop Vitale Michiel, who had governed the see of Castello for twelve years from 1108, died in December 1120. Corner records that on Friday 15 December, while his solemn funeral was being celebrated, a fire suddenly broke out that could not be put out, and within a few hours it consumed the cathedral and the houses around it. On the following day, a Saturday, Bonifacio Falier was ordained priest, and on the Sunday he was consecrated bishop of Castello. Corner gives no date for the rebuilding that followed. It was one of several fires that struck Venice in the early 12th century; Dorigo, in the Storia di Venezia, recalls the two of January and April 1106.",
-        "it": "Il vescovo Vitale Michiel, che aveva governato la diocesi di Castello per dodici anni dal 1108, morì nel dicembre 1120. Corner riferisce che venerdì 15 dicembre, mentre se ne celebravano le esequie solenni, scoppiò d’improvviso un incendio inestinguibile che in poche ore consumò la cattedrale e le case circostanti. Il giorno seguente, un sabato, Bonifacio Falier fu ordinato prete e la domenica fu consacrato vescovo di Castello. Corner non dà la data della ricostruzione che seguì. Fu uno dei vari incendi che colpirono Venezia all’inizio del XII secolo; Dorigo, nella Storia di Venezia, ricorda i due del gennaio e dell’aprile 1106."
+        "en": "The Annales Venetici breves record that in mid-December 1120, on a Friday towards nightfall, the church of San Pietro burned with the whole bishop’s house and many neighbouring houses. The edition dates the fire to 17 December, which was a Friday. Flaminio Corner, in 1758, gives Friday 15 December, but the 15th was a Wednesday. He says the fire broke out during the solemn funeral of Bishop Vitale Michiel, who had governed the see for twelve years from 1108. On the Saturday Bonifacio Falier was ordained priest, and on the Sunday he became bishop. Dorigo, in the Storia di Venezia, says the bishop’s palace was rebuilt after the fire. No date was found for the rebuilding of the church. Dorigo also recalls the two fires that struck Venice in January and April 1106.",
+        "it": "Gli Annales Venetici breves registrano che a metà dicembre 1120, un venerdì verso sera, la chiesa di San Pietro bruciò con tutta la casa del vescovo e molte case vicine. L’edizione data l’incendio al 17 dicembre, che era un venerdì. Flaminio Corner, nel 1758, indica venerdì 15 dicembre, ma il 15 era un mercoledì. Racconta che il fuoco scoppiò durante le esequie solenni del vescovo Vitale Michiel, che aveva governato la diocesi per dodici anni dal 1108. Il sabato Bonifacio Falier fu ordinato prete e la domenica divenne vescovo. Dorigo, nella Storia di Venezia, dice che il palazzo vescovile fu ricostruito dopo l’incendio. Non si è trovata una data per la ricostruzione della chiesa. Dorigo ricorda anche i due incendi che colpirono Venezia nel gennaio e nell’aprile 1106."
       },
-      "source": "Flaminio Corner · Notizie storiche, 1758, p. 7",
-      "url": "https://archive.org/details/notiziestoriched00corn/page/n48/mode/1up",
+      "source": "Annales Venetici breves · MGH SS 14, p. 71",
+      "url": "https://archive.org/details/gri_33125006186684/page/71/mode/1up",
       "citations": [
         {
           "title": {
@@ -19991,14 +20063,17 @@
             "it": "Wladimiro Dorigo, Le espressioni d’arte: gli edifici, Storia di Venezia"
           },
           "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+        },
+        {
+          "title": {
+            "en": "Flaminio Corner · Notizie storiche, 1758, p. 7",
+            "it": "Flaminio Corner · Notizie storiche, 1758, p. 7"
+          },
+          "url": "https://archive.org/details/notiziestoriched00corn/page/n48/mode/1up"
         }
       ],
-      "grade": "C",
-      "basis": "single-source",
-      "pending": {
-        "en": "A chronicle account of the 1120 fire independent of Corner, for example Andrea Dandolo’s.",
-        "it": "Un racconto cronachistico dell’incendio del 1120 indipendente da Corner, per esempio quello di Andrea Dandolo."
-      }
+      "grade": "A",
+      "basis": "primary-record"
     },
     {
       "year": 1451,
@@ -27658,12 +27733,19 @@
         "it": "Le cronache successive pongono Attila ad Altino"
       },
       "text": {
-        "en": "Prosper of Aquitaine, writing in the fifth century, records under 452 that Attila invaded Italy, but his chronicle does not name Altinum. The destruction of the city enters the record only later. The Origo civitatum Italie seu Venetiarum, a Venetian compilation of the eleventh to thirteenth centuries, has Altinum burned to its foundations by the pagans who had destroyed Aquileia, and the doge-historian Andrea Dandolo, writing in 1343–52, names Attila. Flaminio Corner repeated the story in 1758, saying the leading citizens fled in 452 to the nearby islands, which they named after the gates of their city – Torcello, Mazzorbo, Burano, Murano, Ammiana and Costanziaco – and that most returned once Attila had died. Juergen Schulz, writing in 2010, called this flight a tradition: he judged that the townspeople more probably left because rising water and an insecure frontier had ruined the farming on which Altinum lived, and that the abandoned site then became a quarry.",
-        "it": "Prospero d’Aquitania, che scrive nel V secolo, registra sotto il 452 l’invasione dell’Italia da parte di Attila, ma la sua cronaca non nomina Altino. La distruzione della città entra nelle fonti solo più tardi. L’Origo civitatum Italie seu Venetiarum, compilazione veneziana dei secoli XI–XIII, fa bruciare Altino fino alle fondamenta dai pagani che avevano distrutto Aquileia, e il doge storico Andrea Dandolo, che scrive nel 1343–52, nomina Attila. Flaminio Corner riprese il racconto nel 1758: nel 452 i principali cittadini sarebbero fuggiti nelle isole vicine, chiamate con i nomi delle porte della loro città – Torcello, Mazzorbo, Burano, Murano, Ammiana e Costanziaco – e la maggior parte sarebbe tornata dopo la morte di Attila. Juergen Schulz nel 2010 ha definito questa fuga una tradizione: a suo giudizio gli abitanti lasciarono più probabilmente la città perché l’innalzamento delle acque e l’insicurezza dei confini avevano rovinato l’agricoltura di cui Altino viveva, e il sito abbandonato divenne poi una cava."
+        "en": "Prosper of Aquitaine, writing in the fifth century, records under 452 that Attila invaded Italy, but his chronicle does not name Altinum. The destruction of the city enters the record only later. The earliest account cited here is Paul the Deacon’s Historia Romana, book XIV, written in the eighth century. It says Attila levelled Concordia, Altinum and Patavium (Padua), as he had Aquileia. Paul wrote some three centuries after the invasion. The Origo civitatum Italie seu Venetiarum, a Venetian compilation of the eleventh to thirteenth centuries, has Altinum burned to its foundations by the pagans who had destroyed Aquileia, and the doge-historian Andrea Dandolo, writing in 1343–52, names Attila. Flaminio Corner repeated the story in 1758, saying the leading citizens fled in 452 to the nearby islands, which they named after the gates of their city – Torcello, Mazzorbo, Burano, Murano, Ammiana and Costanziaco – and that most returned once Attila had died. Juergen Schulz, writing in 2010, called this flight a tradition: he judged that the townspeople more probably left because rising water and an insecure frontier had ruined the farming on which Altinum lived, and that the abandoned site then became a quarry.",
+        "it": "Prospero d’Aquitania, che scrive nel V secolo, registra sotto il 452 l’invasione dell’Italia da parte di Attila, ma la sua cronaca non nomina Altino. La distruzione della città entra nelle fonti solo più tardi. Il racconto più antico fra quelli qui citati è nel libro XIV della Historia Romana di Paolo Diacono, scritta nell’VIII secolo. Dice che Attila rase al suolo Concordia, Altino e Patavium (Padova), come aveva fatto con Aquileia. Paolo scriveva circa tre secoli dopo l’invasione. L’Origo civitatum Italie seu Venetiarum, compilazione veneziana dei secoli XI–XIII, fa bruciare Altino fino alle fondamenta dai pagani che avevano distrutto Aquileia, e il doge storico Andrea Dandolo, che scrive nel 1343–52, nomina Attila. Flaminio Corner riprese il racconto nel 1758: nel 452 i principali cittadini sarebbero fuggiti nelle isole vicine, chiamate con i nomi delle porte della loro città – Torcello, Mazzorbo, Burano, Murano, Ammiana e Costanziaco – e la maggior parte sarebbe tornata dopo la morte di Attila. Juergen Schulz nel 2010 ha definito questa fuga una tradizione: a suo giudizio gli abitanti lasciarono più probabilmente la città perché l’innalzamento delle acque e l’insicurezza dei confini avevano rovinato l’agricoltura di cui Altino viveva, e il sito abbandonato divenne poi una cava."
       },
       "source": "Prosper · Epitoma chronicon, MGH AA 9, p. 482",
       "url": "https://archive.org/details/chronicaminorasa09momm/page/482/mode/1up",
       "citations": [
+        {
+          "title": {
+            "en": "Paul the Deacon · Historia Romana XIV.11",
+            "it": "Paolo Diacono · Historia Romana XIV.11"
+          },
+          "url": "https://www.thelatinlibrary.com/pauldeacon/histrom14.shtml"
+        },
         {
           "title": {
             "en": "Origo civitatum Italie seu Venetiarum · MGH SS 14, p. 6",
@@ -27696,8 +27778,8 @@
       "grade": "C",
       "basis": "single-source",
       "pending": {
-        "en": "A fifth- or sixth-century record that names Altinum among the cities Attila took; the chronicles that do so are Venetian and centuries later.",
-        "it": "Una fonte del V o VI secolo che nomini Altino tra le città prese da Attila; le cronache che lo fanno sono veneziane e di secoli posteriori."
+        "en": "A fifth- or sixth-century record that names Altinum among the cities Attila took; Paul the Deacon, the earliest cited here to do so, wrote in the eighth century, and the Venetian chronicles are later still.",
+        "it": "Una fonte del V o VI secolo che nomini Altino tra le città prese da Attila; Paolo Diacono, il più antico fra quelli qui citati a farlo, scrisse nell’VIII secolo e le cronache veneziane sono ancora più tarde."
       }
     },
     {
@@ -27753,8 +27835,8 @@
         "it": "La sede vescovile passa a Torcello"
       },
       "text": {
-        "en": "In the Storia di Venezia Daniela Rando places the move of Altinum’s bishops to the lagoon around 639. Rando reports Roberto Cessi’s view, still the most widely followed, that only the sees of Cittanova and Torcello grew out of old mainland titles, those of Oderzo and Altinum; Rando counts the bishops of Oderzo, of Altinum and perhaps of Concordia among those who took refuge in the lagoon, and notes that the Altinate diocese kept outposts in Lombard territory and that its bishops still styled themselves after Altinum at the start of the eleventh century. The Enciclopedia Italiana (1937) credits Bishop Paul, unwilling to share the city with an Arian bishop, with the final transfer of the see to Torcello, perhaps around 638, followed by many of the faithful. Flaminio Corner (1758) tells the same story and adds that Paul brought the relics of Altinum’s churches – the bodies of Heliodorus, Theonistus, Tabra and Tabrata and Liberalis, and an arm of Saint James – and that his successor Maurus fixed the see at Torcello with the assent of Pope Severinus. The inscription of 639 at Torcello, whose original setting is disputed, gives the same decade.",
-        "it": "Nella Storia di Venezia Daniela Rando colloca intorno al 639 il trasferimento in laguna dei vescovi di Altino. Rando riferisce l’opinione di Roberto Cessi, ancora la più seguita, secondo cui solo le sedi di Cittanova e Torcello nacquero dai vecchi titoli di terraferma, quelli di Oderzo e di Altino; conta poi tra i vescovi rifugiatisi in laguna quelli di Oderzo, di Altino e forse di Concordia, e osserva che la diocesi altinate mantenne propaggini in territorio longobardo e che i suoi vescovi all’inizio dell’XI secolo si intitolavano ancora da Altino. L’Enciclopedia Italiana (1937) attribuisce al vescovo Paolo, insofferente della convivenza con un vescovo ariano, il trasporto definitivo della sede a Torcello, forse intorno al 638, seguito da molti fedeli. Flaminio Corner (1758) riferisce lo stesso racconto e aggiunge che Paolo portò con sé le reliquie delle chiese altinati – i corpi di Eliodoro, Teonisto, Tabra e Tabrata e di Liberale, e un braccio di san Giacomo – e che il successore Mauro fissò la sede a Torcello con l’assenso di papa Severino. L’iscrizione torcellana del 639, di cui è discussa la collocazione originaria, indica lo stesso decennio."
+        "en": "In the Storia di Venezia Daniela Rando places the move of Altinum’s bishops to the lagoon around 639. Rando reports Roberto Cessi’s view, still the most widely followed, that only the sees of Cittanova and Torcello grew out of old mainland titles, those of Oderzo and Altinum; Rando counts the bishops of Oderzo, of Altinum and perhaps of Concordia among those who took refuge in the lagoon, and notes that the Altinate diocese kept outposts in Lombard territory and that its bishops still styled themselves after Altinum at the start of the eleventh century. The Enciclopedia Italiana (1937) credits Bishop Paul, unwilling to share the city with an Arian bishop, with the final transfer of the see to Torcello, perhaps around 638, followed by many of the faithful. Flaminio Corner (1758) has Paul flee the raids of the Lombard king Rothari instead, bringing the relics of Altinum’s churches – the bodies of Heliodorus, Theonistus, Tabra and Tabrata and Liberalis, and an arm of Saint James – and says that his successor Maurus fixed the see at Torcello by authority of Pope Severinus and with the assent of the patriarch of Grado. The inscription of 639 found at Torcello, whose original setting is disputed, records the dedication of a church to Saint Mary. It names a bishop Maurus, but neither Torcello nor Altinum, and says nothing of a see being moved.",
+        "it": "Nella Storia di Venezia Daniela Rando colloca intorno al 639 il trasferimento in laguna dei vescovi di Altino. Rando riferisce l’opinione di Roberto Cessi, ancora la più seguita, secondo cui solo le sedi di Cittanova e Torcello nacquero dai vecchi titoli di terraferma, quelli di Oderzo e di Altino; conta poi tra i vescovi rifugiatisi in laguna quelli di Oderzo, di Altino e forse di Concordia, e osserva che la diocesi altinate mantenne propaggini in territorio longobardo e che i suoi vescovi all’inizio dell’XI secolo si intitolavano ancora da Altino. L’Enciclopedia Italiana (1937) attribuisce al vescovo Paolo, insofferente della convivenza con un vescovo ariano, il trasporto definitivo della sede a Torcello, forse intorno al 638, seguito da molti fedeli. Flaminio Corner (1758) fa invece fuggire Paolo davanti alle incursioni del re longobardo Rotari, con le reliquie delle chiese altinati – i corpi di Eliodoro, Teonisto, Tabra e Tabrata e di Liberale, e un braccio di san Giacomo – e scrive che il successore Mauro fissò la sede a Torcello per autorità di papa Severino e con l’assenso del patriarca di Grado. L’iscrizione torcellana del 639, di cui è discussa la collocazione originaria, ricorda la dedicazione di una chiesa a Santa Maria. Nomina un vescovo Mauro, ma non Torcello né Altino, e non parla del trasferimento di una sede."
       },
       "source": "Treccani · Storia di Venezia (Rando)",
       "url": "https://www.treccani.it/enciclopedia/le-strutture-della-chiesa-locale_(Storia-di-Venezia)/",
@@ -27781,8 +27863,12 @@
           "url": "https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello"
         }
       ],
-      "grade": "B",
-      "basis": "independent-sources"
+      "grade": "C",
+      "basis": "single-source",
+      "pending": {
+        "en": "A record of the move made at the time. The date comes from later accounts, and the inscription of 639 does not mention a move.",
+        "it": "Una fonte coeva sul trasferimento. La data viene da racconti posteriori e l’iscrizione del 639 non parla di un trasferimento."
+      }
     },
     {
       "year": 650,
@@ -30652,8 +30738,8 @@
       "year": 840,
       "card": true,
       "text": {
-        "en": "The pact of 840 names the people of Murano in the preamble as Amorianis, after the inhabitants of Rivoalto and the castle of Olivolo. Chapter 24 calls them Amorianenses and allows them, with several other communities, to keep cutting wood for thirty years where they had done so before. Castagnetti reads the order of the names as a sign of Murano’s close ties to the two centres. The excavated banks at the former Conterie predate the pact. Ninth-century reclamation began to join small islands there. Neither the text nor the excavation identifies where the people named in the pact lived.",
-        "it": "Il patto dell’840 nomina nel preambolo gli abitanti di Murano come Amorianis, dopo quelli di Rivoalto e del castello di Olivolo. Il capitolo 24 li chiama Amorianenses e permette loro, insieme ad altre comunità, di continuare per trent’anni a tagliare legna dove già la tagliavano. Castagnetti legge nell’ordine dei nomi un indizio dello stretto legame di Murano con i due centri. Le sponde scavate alle ex Conterie precedono il patto. Qui nel IX secolo le bonifiche iniziarono a unire piccoli isolotti. Né il testo né lo scavo individuano le abitazioni delle persone citate nel patto."
+        "en": "The pact of 840 names the people of Murano in the preamble as Amorianis, after the inhabitants of Rivoalto and the castle of Olivolo. Chapter 24 calls them Amorianenses and confirms that they and several other communities may cut wood where they had cut it over the previous thirty years. Castagnetti reads the order of the names as a sign of Murano’s close ties to the two centres. The excavated banks at the former Conterie predate the pact. Ninth-century reclamation began to join small islands there. Neither the text nor the excavation identifies where the people named in the pact lived.",
+        "it": "Il patto dell’840 nomina nel preambolo gli abitanti di Murano come Amorianis, dopo quelli di Rivoalto e del castello di Olivolo. Il capitolo 24 li chiama Amorianenses e conferma a loro e ad altre comunità la facoltà di tagliare legna dove l’avevano tagliata nei trent’anni precedenti. Castagnetti legge nell’ordine dei nomi un indizio dello stretto legame di Murano con i due centri. Le sponde scavate alle ex Conterie precedono il patto. Qui nel IX secolo le bonifiche iniziarono a unire piccoli isolotti. Né il testo né lo scavo individuano le abitazioni delle persone citate nel patto."
       },
       "citations": [
         {
@@ -31495,8 +31581,8 @@
         "it": "La sede ducale passa a Metamauco"
       },
       "text": {
-        "en": "Teodato, son of Doge Orso, was the third of the magistri militum who governed the lagoon communities from 737 to 742, the year he was designated doge. The Enciclopedia Treccani records that, hostile to the Byzantines, he moved the seat of government from Eracliana (Cittanova) to Malamocco, which he fortified with the castle of Brondolo, and that he left power in 755 under the attack of Giovanni Galla. Andrea Castagnetti, in the Storia di Venezia, puts the move a century after Oderzo’s final destruction in 667, and Diego Calaon’s doctoral thesis dates Teodato’s election, on the island of Metamauco, to 742–743. Juergen Schulz instead dates the move to 747. The old Metamauco, on the Lido shore near the port that still bears its name, remained the duchy’s capital for about seventy years. Its site has never been found.",
-        "it": "Teodato, figlio del doge Orso, fu il terzo dei magistri militum che ressero le comunità lagunari dal 737 al 742, anno in cui fu designato doge. L’enciclopedia Treccani ricorda che, ostile ai Bizantini, trasferì la sede del governo da Eracliana (Cittanova) a Malamocco, che fortificò con il castello di Brondolo, e che lasciò il potere nel 755 sotto l’assalto di Giovanni Galla. Andrea Castagnetti, nella Storia di Venezia, colloca il trasferimento un secolo dopo la distruzione definitiva di Oderzo nel 667, e la tesi di dottorato di Diego Calaon data al 742–743 l’elezione di Teodato nell’isola di Metamauco. Juergen Schulz data invece il trasferimento al 747. L’antica Metamauco, sul litorale del Lido presso il porto che ne porta ancora il nome, restò la capitale del ducato per circa settant’anni. Il suo sito non è mai stato trovato."
+        "en": "Teodato, son of Doge Orso, was the third of the magistri militum who governed the lagoon communities from 737 to 742, the year he was designated doge. The Enciclopedia Treccani records that, hostile to the Byzantines, he moved the seat of government from Eracliana (Cittanova) to Malamocco, which he fortified with the castle of Brondolo, and that he left power in 755 under the attack of Giovanni Galla. Andrea Castagnetti, in the Storia di Venezia, puts the move a century after Oderzo’s final destruction in 667, and Diego Calaon’s doctoral thesis dates Teodato’s election, on the island of Metamauco, to 742–743. Juergen Schulz instead dates the move to 747. Metamauco remained the duchy’s capital for about seventy years. Its site has not been found, and the present village of Malamocco does not show where it stood.",
+        "it": "Teodato, figlio del doge Orso, fu il terzo dei magistri militum che ressero le comunità lagunari dal 737 al 742, anno in cui fu designato doge. L’enciclopedia Treccani ricorda che, ostile ai Bizantini, trasferì la sede del governo da Eracliana (Cittanova) a Malamocco, che fortificò con il castello di Brondolo, e che lasciò il potere nel 755 sotto l’assalto di Giovanni Galla. Andrea Castagnetti, nella Storia di Venezia, colloca il trasferimento un secolo dopo la distruzione definitiva di Oderzo nel 667, e la tesi di dottorato di Diego Calaon data al 742–743 l’elezione di Teodato nell’isola di Metamauco. Juergen Schulz data invece il trasferimento al 747. Metamauco restò la capitale del ducato per circa settant’anni. Il suo sito non è stato trovato e il borgo odierno di Malamocco non ne indica la posizione."
       },
       "source": "Treccani · Teodato, doge di Venezia",
       "url": "https://www.treccani.it/enciclopedia/teodato-doge-di-venezia/",
@@ -31628,18 +31714,18 @@
       "basis": "independent-sources"
     },
     {
-      "year": 829,
+      "year": 831,
       "dateLabel": {
-        "en": "c. 829",
-        "it": "829 circa"
+        "en": "c. 831",
+        "it": "831 circa"
       },
       "title": {
         "en": "Metamauco is stormed and burned",
         "it": "Metamauco è presa e incendiata"
       },
       "text": {
-        "en": "Almost two decades after his exile, Obelerius returned to Venetia and took refuge in the town of Vigilia near Curiclum. John the Deacon records that Duke Giovanni advanced with the army to capture him, but after a long siege the army split and the people of Metamauco went over to Obelerius. The troops who stayed loyal to their commander stormed the island of Metamauco and burned it completely. Giovanni then raised another army, took Vigilia, captured Obelerius and had him beheaded, and his head was carried to the island of Metamauco. Giovanni Particiaco ruled from 829 to 836, so the event is dated about 829. The burning of the former capital by a ducal army is the last time John the Deacon shows Metamauco acting as a political force of its own.",
-        "it": "Quasi vent’anni dopo l’esilio, Obelerio tornò nella Venezia e si rifugiò nella città di Vigilia presso Curiclum. Giovanni Diacono racconta che il duca Giovanni avanzò con l’esercito per catturarlo, ma dopo un lungo assedio l’esercito si divise e gli abitanti di Metamauco passarono dalla parte di Obelerio. Le truppe rimaste fedeli al loro comandante presero l’isola di Metamauco e la incendiarono completamente. Giovanni preparò poi un altro esercito, espugnò Vigilia, catturò Obelerio e lo fece decapitare, e la sua testa fu portata all’isola di Metamauco. Giovanni Particiaco governò dall’829 all’836, sicché l’episodio si data intorno all’829. L’incendio dell’antica capitale da parte di un esercito ducale è l’ultima volta in cui Giovanni Diacono mostra Metamauco come forza politica autonoma."
+        "en": "Almost two decades after his exile, Obelerius returned to Venetia and took refuge in the town of Vigilia near Curiclum. John the Deacon records that Duke Giovanni advanced with the army to capture him, but after a long siege the army split and the people of Metamauco went over to Obelerius. The troops who stayed loyal to their commander stormed the island of Metamauco and burned it completely. Giovanni then raised another army, took Vigilia, captured Obelerius and had him beheaded, and his head was carried to the island of Metamauco. John gives no year. Giovanni Particiaco ruled from 829 to 836, and Giovanni Monticolo’s edition dates Obelerius’s return to about 831. John adds that the church of San Pietro at Olivolo was consecrated at that time, after nine years of building. Giovanni Lorenzoni puts that consecration in the early 830s. The burning of the former capital by a ducal army is the last time John the Deacon shows Metamauco acting as a political force of its own.",
+        "it": "Quasi vent’anni dopo l’esilio, Obelerio tornò nella Venezia e si rifugiò nella città di Vigilia presso Curiclum. Giovanni Diacono racconta che il duca Giovanni avanzò con l’esercito per catturarlo, ma dopo un lungo assedio l’esercito si divise e gli abitanti di Metamauco passarono dalla parte di Obelerio. Le truppe rimaste fedeli al loro comandante presero l’isola di Metamauco e la incendiarono completamente. Giovanni preparò poi un altro esercito, espugnò Vigilia, catturò Obelerio e lo fece decapitare, e la sua testa fu portata all’isola di Metamauco. Il cronista non indica l’anno. Giovanni Particiaco governò dall’829 all’836 e l’edizione di Giovanni Monticolo data il ritorno di Obelerio all’831 circa. Il cronista aggiunge che in quel tempo fu consacrata la chiesa di San Pietro di Olivolo, dopo nove anni di lavori. Giovanni Lorenzoni colloca quella consacrazione nei primi anni Trenta del IX secolo. L’incendio dell’antica capitale da parte di un esercito ducale è l’ultima volta in cui Giovanni Diacono mostra Metamauco come forza politica autonoma."
       },
       "source": "John the Deacon · Istoria Veneticorum II.41, trans. History Walks Venice",
       "url": "https://historywalksvenice.com/translation/obelerius-and-beatus-john-the-deacon/",
@@ -31648,7 +31734,23 @@
       "pending": {
         "en": "John the Deacon gives no year; a dated record of Obelerius’s return and death.",
         "it": "Giovanni Diacono non dà l’anno; servirebbe una fonte datata sul ritorno e la morte di Obelerio."
-      }
+      },
+      "citations": [
+        {
+          "title": {
+            "en": "John the Deacon · Cronache veneziane antichissime, p. 110",
+            "it": "Giovanni Diacono · Cronache veneziane antichissime, p. 110"
+          },
+          "url": "https://archive.org/details/cronachevenezian00mont/page/110/mode/1up"
+        },
+        {
+          "title": {
+            "en": "Treccani · Storia di Venezia (Lorenzoni)",
+            "it": "Treccani · Storia di Venezia (Lorenzoni)"
+          },
+          "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/"
+        }
+      ]
     },
     {
       "year": 883,
@@ -31661,8 +31763,8 @@
         "it": "Una tradizione sulle origini di San Cipriano"
       },
       "text": {
-        "en": "Writing in 1758, Flaminio Corner attributes a church of Saints Cornelius and Cyprian at La Vigna near Malamocco to Doge Giovanni II Particiaco around 883. He gives no ninth-century charter for this date. The will of Giustiniano Particiaco in 829 mentions property at Vinea Contra. That passage names no church there.",
-        "it": "Nel 1758 Flaminio Corner attribuisce al doge Giovanni II Partecipazio, intorno all’883, una chiesa dei Santi Cornelio e Cipriano alla Vigna presso Malamocco. Non cita un atto del IX secolo per questa data. Il testamento di Giustiniano Partecipazio dell’829 menziona beni a Vinea Contra. Quel passo non nomina alcuna chiesa in quel luogo."
+        "en": "Writing in 1758, Flaminio Corner attributes a church of Saints Cornelius and Cyprian at La Vigna near Malamocco to Doge Giovanni II Particiaco around 883. He gives no ninth-century charter for this date. The will of Giustiniano Particiaco, tentatively dated 829, mentions property at Vinea Contra. That passage names no church there.",
+        "it": "Nel 1758 Flaminio Corner attribuisce al doge Giovanni II Partecipazio, intorno all’883, una chiesa dei Santi Cornelio e Cipriano alla Vigna presso Malamocco. Non cita un atto del IX secolo per questa data. Il testamento di Giustiniano Partecipazio, datato in via ipotetica all’829, menziona beni a Vinea Contra. Quel passo non nomina alcuna chiesa in quel luogo."
       },
       "source": "Flaminio Corner · Notizie storiche, 1758, p. 630",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n713/mode/1up",
@@ -32302,41 +32404,70 @@
   "early-cittanova": [
     {
       "year": 599,
+      "dateLabel": {
+        "en": "May 599",
+        "it": "maggio 599"
+      },
       "title": {
-        "en": "“The castle called Civitas Nova”",
-        "it": "«Il castello detto Civitas Nova»"
+        "en": "The castle called “Novas”",
+        "it": "Il castello detto «Novas»"
       },
       "text": {
-        "en": "The place first appears in a letter of Pope Gregory the Great of 599, concerning an appointment made in the Veneto “at the castle called Civitas Nova” (castello quod Civitas Nova dicitur). Juergen Schulz, who cites the letter from the MGH edition of Gregory’s register, judges that the settlement probably began in the sixth century as a strong point, on a lagoon of its own midway between those of Venice and Caorle. Its name, the New City, sets it against older places of the mainland; Andrea Castagnetti records the tradition that people from Oderzo reached the lagoon islands through Cittanova and Equilo. Nothing of the sixth-century castrum has been found.",
-        "it": "La località compare per la prima volta in una lettera di papa Gregorio Magno del 599, relativa a una nomina fatta nel Veneto «presso il castello detto Civitas Nova» (castello quod Civitas Nova dicitur). Juergen Schulz, che cita la lettera dall’edizione MGH del registro di Gregorio, ritiene che l’insediamento sia nato probabilmente nel VI secolo come caposaldo, su una laguna propria a metà strada tra quelle di Venezia e di Caorle. Il nome, Città Nuova, la contrappone a centri più antichi della terraferma; Andrea Castagnetti riporta la tradizione secondo cui gli abitanti di Oderzo raggiunsero le isole lagunari attraverso Cittanova ed Equilo. Nulla del castrum del VI secolo è stato trovato."
+        "en": "In May 599 Pope Gregory the Great wrote to Marinianus of Ravenna about a bishop John, from Pannonia, installed “in castello quod Novas dicitur”, at the castle called Novas. The nearby island “quae Capritana dicitur” was joined to it almost as part of its diocese. The letter does not say where the castle stood. A companion letter addresses the island as Caprea in the province of Istria. Rajko Bratož identifies the island as Koper and Novas as Novigrad, both in Istria. Giorgio Fedalto prefers Caorle and the Cittanova of the Venetian lagoon. Juergen Schulz gives the name as Civitas Nova and takes the letter as the first mention of this place, but the edition he cites prints Novas. The Istrian reading is the stronger, so the letter cannot safely date Cittanova. Excavations show that people already lived here. Sandro Salvatori reports settlement on the river levee from at least the first century BC to the early Middle Ages, with a bone comb from around 600. None of these finds identifies a castle.",
+        "it": "Nel maggio 599 papa Gregorio Magno scrisse a Mariniano di Ravenna di un vescovo Giovanni, venuto dalla Pannonia, insediato «in castello quod Novas dicitur», nel castello detto Novas. La vicina isola «quae Capritana dicitur» vi era unita quasi come parte della diocesi. La lettera non dice dove sorgesse il castello. Una lettera compagna indica l’isola come Caprea, nella provincia d’Istria. Rajko Bratož identifica l’isola con Capodistria e Novas con Cittanova d’Istria. Giorgio Fedalto preferisce Caorle e la Cittanova della laguna veneta. Juergen Schulz riporta il nome come Civitas Nova e considera la lettera la prima menzione di questo luogo, ma l’edizione che cita stampa Novas. La lettura istriana è la più solida, perciò la lettera non basta a datare Cittanova. Gli scavi mostrano che qui si abitava già. Sandro Salvatori documenta un insediamento sul dosso fluviale almeno dal I secolo a.C. all’alto Medioevo, con un pettine d’osso databile intorno al 600. Nessuno di questi reperti identifica un castello."
       },
-      "source": "Juergen Schulz · The origins of Venice: urbanism on the upper Adriatic coast, Studi Veneziani LXI, 2010, p. 43",
-      "url": "https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf#page=37",
+      "source": "Gregory I · Registrum epistolarum IX.155, MGH Epistolae II, pp. 155–156",
+      "url": "https://archive.org/details/gregoriiipapaer00churgoog",
       "citations": [
         {
           "title": {
-            "en": "Treccani · Storia di Venezia (Castagnetti)",
-            "it": "Treccani · Storia di Venezia (Castagnetti)"
+            "en": "Bratož · The bishopric of Koper (2001), pp. 38 and 58",
+            "it": "Bratož · La diocesi di Capodistria (2001), pp. 38 e 58"
           },
-          "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
+          "url": "https://zdjp.si/wp-content/uploads/2015/09/bratoz.pdf"
+        },
+        {
+          "title": {
+            "en": "Fedalto · The bishopric of Caorle, pp. 36–38",
+            "it": "Fedalto · Il vescovado di Caorle, pp. 36–38"
+          },
+          "url": "https://www.openstarts.units.it/server/api/core/bitstreams/cf4b7ac3-c08c-4f82-b078-216078f3f6a1/content"
+        },
+        {
+          "title": {
+            "en": "Juergen Schulz · The origins of Venice: urbanism on the upper Adriatic coast, Studi Veneziani LXI, 2010, p. 43",
+            "it": "Juergen Schulz · The origins of Venice: urbanism on the upper Adriatic coast, Studi Veneziani LXI, 2010, p. 43"
+          },
+          "url": "https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf#page=37"
+        },
+        {
+          "title": {
+            "en": "Salvatori · Excavations at Civitas Nova (1990), pp. 303–306",
+            "it": "Salvatori · Scavi a Civitas Nova (1990), pp. 303–306"
+          },
+          "url": "https://locusglobus.it/documenti/venezia-origini/Sandro-Salvadori-Civitas-Nova-Eracliana-campagne-1987-1988.pdf"
         }
       ],
       "grade": "C",
       "basis": "single-source",
       "pending": {
-        "en": "Gregory I’s letter in the MGH edition (Registrum, ed. Ewald and Hartmann, II, pp. 155–156), read directly.",
-        "it": "La lettera di Gregorio I nell’edizione MGH (Registrum, a cura di Ewald e Hartmann, II, pp. 155–156), letta direttamente."
+        "en": "A source independent of Gregory’s letters that locates the castle of Novas.",
+        "it": "Una fonte indipendente dalle lettere di Gregorio che localizzi il castello di Novas."
       }
     },
     {
       "year": 667,
+      "dateLabel": {
+        "en": "640s or 667, disputed",
+        "it": "anni 640 o 667, data discussa"
+      },
       "title": {
         "en": "The provincial seat moves to Cittanova",
         "it": "La sede della provincia passa a Cittanova"
       },
       "text": {
-        "en": "When Oderzo, the last Byzantine stronghold on the mainland, was finally destroyed by the Lombards, the seat of the administration of the Byzantine province was moved to Eraclea, or Cittanova. Andrea Castagnetti, in the Storia di Venezia, dates Oderzo’s final destruction to 667 and calls Cittanova the seat of the government of the province in the seventh and eighth centuries; he also notes that it was, with Torcello, one of the two sees that inherited old mainland titles, that of Oderzo. Juergen Schulz instead reports that, according to medieval chroniclers, the Byzantine administrators moved to Civitas Nova in the 640s, after Oderzo’s destruction. Daniela Rando writes that the bishops of Oderzo came to the lagoon after 640. For about seventy years Cittanova was thus the political centre of the lagoon communities, until the ducal seat moved to Malamocco.",
-        "it": "Quando Oderzo, ultima roccaforte bizantina in terraferma, fu definitivamente distrutta dai Longobardi, la sede dell’amministrazione della provincia bizantina fu portata a Eraclea, o Cittanova. Andrea Castagnetti, nella Storia di Venezia, data al 667 la distruzione definitiva di Oderzo e definisce Cittanova sede del governo della provincia nei secoli VII e VIII; osserva anche che fu, con Torcello, una delle due sedi vescovili eredi di antichi titoli di terraferma, quello di Oderzo. Juergen Schulz riferisce invece che, secondo i cronisti medievali, gli amministratori bizantini si trasferirono a Civitas Nova negli anni Quaranta del VII secolo, dopo la distruzione di Oderzo. Daniela Rando scrive che i vescovi di Oderzo giunsero in laguna dopo il 640. Per circa settant’anni Cittanova fu dunque il centro politico delle comunità lagunari, fino al trasferimento della sede ducale a Malamocco."
+        "en": "After the Lombards destroyed Oderzo, the last Byzantine stronghold on the mainland, the seat of the Byzantine province moved to Eraclea, or Cittanova. The sources disagree on when. Juergen Schulz reports that medieval chroniclers put the move in the 640s. Andrea Castagnetti, in the Storia di Venezia, dates Oderzo’s final destruction to 667 and places the move after it. Castagnetti also mentions an earlier Lombard conquest of Oderzo in the first half of the century. Daniela Rando writes that the bishops of Oderzo came to the lagoon after 640. Castagnetti notes that Cittanova and Torcello inherited the titles of two mainland sees, those of Oderzo and Altinum. The same study reports the view that refugees from Oderzo settled at Cittanova and Equilo. The seat of government stayed at Cittanova until it moved to Malamocco in the eighth century.",
+        "it": "Dopo che i Longobardi ebbero distrutto Oderzo, ultima roccaforte bizantina in terraferma, la sede della provincia bizantina passò a Eraclea, o Cittanova. Le fonti non concordano sulla data. Juergen Schulz riferisce che i cronisti medievali collocano il trasferimento negli anni Quaranta del VII secolo. Andrea Castagnetti, nella Storia di Venezia, data al 667 la distruzione definitiva di Oderzo e pone il trasferimento dopo di essa. Ricorda anche una precedente conquista longobarda di Oderzo nella prima metà del secolo. Daniela Rando scrive che i vescovi di Oderzo giunsero in laguna dopo il 640. Castagnetti osserva che Cittanova e Torcello ereditarono i titoli di due sedi di terraferma, quelle di Oderzo e di Altino. Riporta inoltre l’opinione secondo cui i profughi di Oderzo si stabilirono a Cittanova e a Equilo. La sede del governo rimase a Cittanova fino al trasferimento a Malamocco nell’VIII secolo."
       },
       "source": "Treccani · Storia di Venezia (Castagnetti)",
       "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
@@ -32406,28 +32537,28 @@
       "basis": "independent-sources"
     },
     {
-      "year": 806,
+      "year": 807,
       "dateLabel": {
-        "en": "804–810",
-        "it": "804–810"
+        "en": "c. 807–810, year unknown",
+        "it": "807–810 circa, anno ignoto"
       },
       "title": {
         "en": "Heraclia is burned again",
         "it": "Eraclea è di nuovo incendiata"
       },
       "text": {
-        "en": "In the years of the dukes Obelerius and Beatus, when the duchy was divided between pro-Frankish and pro-Byzantine parties, John the Deacon records that “the city of Heraclia was again devastated by the Venetians and burned with fire”. He sets the event after the return of the Byzantine patrician Nicetas to Constantinople with Venetian hostages, Bishop Christopher of Olivolo among them. The History Walks Venice commentary on the passage reads it as the destruction of Heraclia in an internal conflict, after which most of its leading families moved to Rivoalto. The word “again” recalls the eighth-century fighting between Cittanova and its neighbours that Schulz describes. The chronicle gives no year; the reign of Obelerius and Beatus ran from 804 to 811.",
-        "it": "Negli anni dei duchi Obelerio e Beato, quando il ducato era diviso tra un partito filofranco e uno filobizantino, Giovanni Diacono ricorda che «la città di Eraclea fu di nuovo devastata dai Veneziani e data alle fiamme». Colloca l’episodio dopo il ritorno a Costantinopoli del patrizio bizantino Niceta con ostaggi veneziani, tra cui il vescovo di Olivolo Cristoforo. Il commento di History Walks Venice al passo lo legge come la distruzione di Eraclea in un conflitto interno, dopo la quale la maggior parte delle sue famiglie principali si trasferì a Rivoalto. La parola «di nuovo» richiama le lotte dell’VIII secolo tra Cittanova e i centri vicini descritte da Schulz. La cronaca non dà l’anno; il governo di Obelerio e Beato durò dall’804 all’811."
+        "en": "John the Deacon records two attacks on Heraclia by the Venetians under the dukes Obelerius and Beatus. The first came when Obelerius, duke from 804, made his brother Beatus co-ruler: at that time, John says, the New City, called Heraclia, was destroyed. He tells this before the Byzantine patrician Nicetas arrives with a fleet, which the Frankish annals enter under 806. The second is the burning dated here: “the city of Heraclia was again devastated by the Venetians and burned with fire”. John places it at the time when Nicetas went back to Constantinople, taking Beatus, Venetian hostages, Bishop Christopher of Olivolo and the tribune Felix. The annals enter that return under 807. John then turns to the attack of King Pippin of Italy, which they enter under 810. He gives no year for either attack on Heraclia, so the dates 807–810 rest on the order of his account. The History Walks Venice commentary speaks of one destruction in an internal conflict, after which most of the leading families moved to Rivoalto, and does not say which of the two it means.",
+        "it": "Giovanni Diacono ricorda due attacchi dei Veneziani a Eraclea sotto i duchi Obelerio e Beato. Il primo avvenne quando Obelerio, duca dall’804, associò al potere il fratello Beato: in quel tempo, dice Giovanni, la Città Nuova, detta Eraclea, fu distrutta. Lo racconta prima dell’arrivo con una flotta del patrizio bizantino Niceta, che gli annali franchi registrano sotto l’806. Il secondo è l’incendio datato qui: «la città di Eraclea fu di nuovo devastata dai Veneziani e data alle fiamme». Giovanni lo colloca al tempo in cui Niceta tornò a Costantinopoli, portando con sé Beato, ostaggi veneziani, il vescovo di Olivolo Cristoforo e il tribuno Felice. Gli annali registrano quel ritorno sotto l’807. Giovanni passa poi all’attacco di Pipino, re d’Italia, che essi registrano sotto l’810. Non dà l’anno di nessuno dei due attacchi a Eraclea, perciò le date 807–810 si fondano sull’ordine del suo racconto. Il commento di History Walks Venice parla di una sola distruzione in un conflitto interno, dopo la quale la maggior parte delle famiglie principali si trasferì a Rivoalto, e non precisa a quale delle due si riferisca."
       },
       "source": "John the Deacon · Istoria Veneticorum II.26, trans. History Walks Venice",
       "url": "https://historywalksvenice.com/translation/obelerius-and-beatus-john-the-deacon/",
       "citations": [
         {
           "title": {
-            "en": "Juergen Schulz · The origins of Venice: urbanism on the upper Adriatic coast, Studi Veneziani LXI, 2010, p. 43",
-            "it": "Juergen Schulz · The origins of Venice: urbanism on the upper Adriatic coast, Studi Veneziani LXI, 2010, p. 43"
+            "en": "John the Deacon · ed. Monticolo, 1890, pp. 102–104, with the Frankish annals in the notes",
+            "it": "Giovanni Diacono · ed. Monticolo, 1890, pp. 102–104, con gli annali franchi in nota"
           },
-          "url": "https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf#page=37"
+          "url": "https://archive.org/details/cronachevenezian00mont/page/n147/mode/1up"
         }
       ],
       "grade": "C",
@@ -32558,8 +32689,8 @@
         "it": "Neokastron nell’elenco imperiale"
       },
       "text": {
-        "en": "Constantine VII Porphyrogenitus, in the De administrando imperio, lists among the cities of the Venetians “the city of Neokastron”, the New Castle, a Greek rendering of Civitas Nova, between Capre (Caorle) and Phines (Fine). Andrea Castagnetti, in the Storia di Venezia, counts Neokastron among the eight castra towards the mainland in Constantine’s second list – Caorle, Cittanova, Fine, Equilo, Ammiana, Torcello, Murano and Rialto, with Cavarzere – and dates the work to the first half of the tenth century, noting that it rests on earlier material. Cittanova also appears in the privileges of 840, and John the Deacon, around 1000, still lists Eraclea or Cittanova among the settlements of the duchy, half of which, he says, became bishops’ seats.",
-        "it": "Costantino VII Porfirogenito, nel De administrando imperio, elenca tra le città dei Veneziani «la città di Neokastron», il Castello Nuovo, resa greca di Civitas Nova, tra Capre (Caorle) e Phines (Fine). Andrea Castagnetti, nella Storia di Venezia, conta Neokastron tra gli otto castra verso la terraferma del secondo elenco di Costantino – Caorle, Cittanova, Fine, Equilo, Ammiana, Torcello, Murano e Rialto, con Cavarzere – e data l’opera alla prima metà del X secolo, osservando che si basa su materiale precedente. Cittanova compare anche nei privilegi dell’840, e Giovanni Diacono, intorno al Mille, elenca ancora Eraclea ovvero Cittanova tra gli insediamenti del ducato, metà dei quali, dice, divennero sedi vescovili."
+        "en": "Constantine VII Porphyrogenitus, in the De administrando imperio, lists among the cities of the Venetians “the city of Neokastron”, the New Castle, a Greek rendering of Civitas Nova, between Capre (Caorle) and Phines (Fine). Andrea Castagnetti, in the Storia di Venezia, counts Neokastron among the eight castra towards the mainland in Constantine’s second list – Caorle, Cittanova, Fine, Equilo, Ammiana, Torcello, Murano and Rialto, with Cavarzere – and dates the work to the first half of the tenth century, noting that it rests on earlier material. Cittanova also appears in the pact of 840, and John the Deacon, around 1000, still lists Eraclea or Cittanova among the settlements of the duchy, half of which, he says, became bishops’ seats.",
+        "it": "Costantino VII Porfirogenito, nel De administrando imperio, elenca tra le città dei Veneziani «la città di Neokastron», il Castello Nuovo, resa greca di Civitas Nova, tra Capre (Caorle) e Phines (Fine). Andrea Castagnetti, nella Storia di Venezia, conta Neokastron tra gli otto castra verso la terraferma del secondo elenco di Costantino – Caorle, Cittanova, Fine, Equilo, Ammiana, Torcello, Murano e Rialto, con Cavarzere – e data l’opera alla prima metà del X secolo, osservando che si basa su materiale precedente. Cittanova compare anche nel patto dell’840, e Giovanni Diacono, intorno al Mille, elenca ancora Eraclea ovvero Cittanova tra gli insediamenti del ducato, metà dei quali, dice, divennero sedi vescovili."
       },
       "source": "Constantine VII · De administrando imperio, ch. 27",
       "url": "https://historywalksvenice.com/translation/de-administrando-imperio/",
@@ -32640,21 +32771,25 @@
     },
     {
       "year": 1024,
+      "dateLabel": {
+        "en": "1024, date disputed",
+        "it": "1024, data discussa"
+      },
       "title": {
         "en": "A privilege for Cittanova",
         "it": "Un privilegio per Cittanova"
       },
       "text": {
-        "en": "In 1024 the doge granted a privilege to the community of Cittanova. Andrea Castagnetti, in the Storia di Venezia, uses it to trace how the gastaldo changed from a ducal officer with fiscal duties into the head of a local community and its link with the central power: the privilege for Cittanova already foresees that the gastaldo may be a native of the place, and puts the possibility that he come from elsewhere second. Seventy years later a similar privilege was granted to another community. Among the signatories of the 1024 privilege Castagnetti finds a Giovanni Becegani, of an old family of Equilo first named in Doge Giustiniano’s will of 829 and not seen again in public acts until the later twelfth century. The privilege shows Cittanova, though in decline, still a community with its own officer and rights.",
-        "it": "Nel 1024 il doge concesse un privilegio alla comunità di Cittanova. Andrea Castagnetti, nella Storia di Venezia, lo usa per seguire la trasformazione del gastaldo da ufficiale ducale con compiti fiscali in rettore di una comunità e tramite di essa con il potere centrale: il privilegio per Cittanova prevede già che il gastaldo possa essere originario del luogo, e pone in secondo piano la possibilità che venga da fuori. Settant’anni dopo un privilegio simile fu concesso a un’altra comunità. Tra i sottoscrittori del privilegio del 1024 Castagnetti trova un Giovanni Becegani, di un’antica famiglia di Equilo nominata per la prima volta nel testamento del doge Giustiniano dell’829 e poi assente dagli atti pubblici fino alla fine del XII secolo. Il privilegio mostra Cittanova, benché in declino, ancora comunità con un proprio ufficiale e propri diritti."
+        "en": "The doge granted a privilege to the community of Cittanova. Andrea Castagnetti, in the Storia di Venezia, gives the year as 1024 and refers to Marco Pozza’s discussion of the date. Castagnetti uses the privilege to trace how the gastaldo changed from a ducal officer with fiscal duties into the head of a local community and its link with the central power: the privilege for Cittanova already foresees that the gastaldo may be a native of the place, and puts the possibility that he come from elsewhere second. Seventy years later a similar privilege was granted to another community. Among the signatories of the 1024 privilege Castagnetti finds one of the Becegani, or Betegani, an old family of Equilo, but he gives the man’s first name differently in two passages. The family is first named in Doge Giustiniano’s will, tentatively dated 829. Apart from this signature, Castagnetti finds no further mention of it until a family transaction of 1165. The privilege shows Cittanova, though in decline, still a community with its own officer and rights.",
+        "it": "Il doge concesse un privilegio alla comunità di Cittanova. Andrea Castagnetti, nella Storia di Venezia, indica l’anno 1024 e rinvia alla discussione di Marco Pozza sulla data. Usa il privilegio per seguire la trasformazione del gastaldo da ufficiale ducale con compiti fiscali in rettore di una comunità e tramite di essa con il potere centrale: il privilegio per Cittanova prevede già che il gastaldo possa essere originario del luogo, e pone in secondo piano la possibilità che venga da fuori. Settant’anni dopo un privilegio simile fu concesso a un’altra comunità. Tra i sottoscrittori del privilegio del 1024 Castagnetti trova un membro dei Becegani, o Betegani, antica famiglia di Equilo, ma ne dà il nome di battesimo in modo diverso in due passi. La famiglia è nominata per la prima volta nel testamento del doge Giustiniano, datato in via ipotetica all’829. A parte questa sottoscrizione, Castagnetti non ne trova altra menzione fino a una transazione familiare del 1165, nella seconda metà del XII secolo. Il privilegio mostra Cittanova, benché in declino, ancora comunità con un proprio ufficiale e propri diritti."
       },
       "source": "Treccani · Storia di Venezia (Castagnetti)",
       "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
       "grade": "C",
       "basis": "single-source",
       "pending": {
-        "en": "An edition of the privilege of 1024.",
-        "it": "Un’edizione del privilegio del 1024."
+        "en": "Romanin’s edition of the privilege (Storia documentata di Venezia, I, no. 17, pp. 388–390) and Pozza’s discussion of its date (I Badoer, 1982, p. 32, n. 27), read directly.",
+        "it": "L’edizione del privilegio di Romanin (Storia documentata di Venezia, I, n. 17, pp. 388–390) e la discussione della data di Pozza (I Badoer, 1982, p. 32, n. 27), lette direttamente."
       }
     },
     {
@@ -32726,12 +32861,19 @@
         "it": "Saggi di scavo sui «canali» aerei"
       },
       "text": {
-        "en": "Aerial photographs of the Cittanova area, published by P. Tozzi and M. Harari in 1984, showed traces of a fossil river bed and many small waterways and briefly became famous as a picture of the Grand Canal and lesser canals of the lost Civitas Nova Heracliana. Surface archaeology and a few trenches cut in 1987–1988, published by H. Blake, A. Bondesan and others and by S. Salvatori, dated the complex to between the first century BC and the sixth century AD and showed the “islands” to be fields, the canals drainage ditches and the Grand Canal an ancient river bed. Juergen Schulz concludes that the town still remains to be found. Fontana and colleagues, in 2017, used the site’s early medieval salt-marsh layers to reconstruct local sea level from the fourth to the tenth century.",
-        "it": "Le fotografie aeree della zona di Cittanova, pubblicate da P. Tozzi e M. Harari nel 1984, mostravano tracce di un paleoalveo e di molti piccoli corsi d’acqua ed ebbero breve notorietà come immagine del Canal Grande e dei canali minori della perduta Civitas Nova Heracliana. La ricognizione di superficie e alcuni saggi di scavo del 1987–1988, pubblicati da H. Blake, A. Bondesan e altri e da S. Salvatori, datarono il complesso tra il I secolo a.C. e il VI d.C. e mostrarono che le «isole» erano campi, i canali fossi di drenaggio e il Canal Grande un antico alveo fluviale. Juergen Schulz conclude che la città resta ancora da trovare. Fontana e colleghi, nel 2017, hanno usato gli strati di barena altomedievali del sito per ricostruire il livello del mare locale dal IV al X secolo."
+        "en": "Aerial photographs of the Cittanova area, published by P. Tozzi and M. Harari in 1984, showed traces of a fossil river bed and many small waterways and briefly became famous as a picture of the Grand Canal and lesser canals of the lost Civitas Nova Heracliana. Surface surveys in 1987–1988 and four trenches cut in autumn 1988, published by H. Blake, A. Bondesan and others and by S. Salvatori, dated the complex to between the first century BC and the sixth century AD and showed the “islands” to be fields, the canals drainage ditches and the Grand Canal an ancient river bed. Farther north, near the Moizzi farm and its excavated baptistery, Salvatori found settlement continuing on the levee from at least the first century BC to the early Middle Ages. The report describes a small early medieval village, mostly of timber houses. Juergen Schulz concludes that the town still remains to be found. Fontana and colleagues, in 2017, used the site’s early medieval salt-marsh layers to reconstruct local sea level from the fourth to the tenth century.",
+        "it": "Le fotografie aeree della zona di Cittanova, pubblicate da P. Tozzi e M. Harari nel 1984, mostravano tracce di un paleoalveo e di molti piccoli corsi d’acqua ed ebbero breve notorietà come immagine del Canal Grande e dei canali minori della perduta Civitas Nova Heracliana. Le ricognizioni di superficie del 1987–1988 e quattro trincee aperte nell’autunno 1988, pubblicate da H. Blake, A. Bondesan e altri e da S. Salvatori, datarono il complesso tra il I secolo a.C. e il VI d.C. e mostrarono che le «isole» erano campi, i canali fossi di drenaggio e il Canal Grande un antico alveo fluviale. Più a nord, presso l’azienda Moizzi e il battistero scavato, Salvatori trovò sul dosso un insediamento continuo almeno dal I secolo a.C. all’alto Medioevo. La relazione descrive un piccolo borgo altomedievale, con case in prevalenza di legno. Juergen Schulz conclude che la città resta ancora da trovare. Fontana e colleghi, nel 2017, hanno usato gli strati di barena altomedievali del sito per ricostruire il livello del mare locale dal IV al X secolo."
       },
       "source": "Juergen Schulz · The origins of Venice: urbanism on the upper Adriatic coast, Studi Veneziani LXI, 2010, p. 44",
       "url": "https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf#page=37",
       "citations": [
+        {
+          "title": {
+            "en": "Salvatori · Excavations at Civitas Nova (1990), pp. 303–306",
+            "it": "Salvatori · Scavi a Civitas Nova (1990), pp. 303–306"
+          },
+          "url": "https://locusglobus.it/documenti/venezia-origini/Sandro-Salvadori-Civitas-Nova-Eracliana-campagne-1987-1988.pdf"
+        },
         {
           "title": {
             "en": "Fontana et al. · Quaternary International, 2017",
@@ -32743,8 +32885,8 @@
       "grade": "C",
       "basis": "single-source",
       "pending": {
-        "en": "Salvatori’s excavation reports of 1989–90, read directly.",
-        "it": "Le relazioni di scavo di Salvatori del 1989–90, lette direttamente."
+        "en": "Salvatori’s full excavation report of 1989, read directly.",
+        "it": "La relazione di scavo completa di Salvatori del 1989, letta direttamente."
       }
     }
   ],
@@ -32784,16 +32926,16 @@
     {
       "year": 600,
       "dateLabel": {
-        "en": "6th–7th century",
-        "it": "VI–VII secolo"
+        "en": "6th–7th century, possibly after 670",
+        "it": "VI–VII secolo, forse dopo il 670"
       },
       "title": {
         "en": "A basilica with mosaic floors",
         "it": "Una basilica con pavimenti a mosaico"
       },
       "text": {
-        "en": "A second, larger church replaced the first: a basilica with three aisles and a floor entirely covered in mosaic, valuable not least because its inscriptions record the names of those who paid for it. The fragments recovered in twentieth-century excavations are shown in an exhibition room at Jesolo, and G. Cuscito studied the mosaics in 1983. Jesolo History dates the basilica to the sixth–seventh century. Wladimiro Dorigo, who surveyed the site with the Comune in 1988, finds reasons, valid for both the churches of Santa Maria and the nearby San Mauro, to date them at least to the second or third decade of the seventh century; of San Mauro, a three-aisled church with inscribed apses excavated in 1954, he notes walls of Roman bricks bound with good mortar and suggests a date between the sixth and seventh centuries. A portico was added with the second church of Santa Maria.",
-        "it": "Una seconda chiesa, più grande, sostituì la prima: una basilica a tre navate con il pavimento interamente rivestito di mosaici, preziosa anche perché le sue iscrizioni ricordano i nomi di chi ne finanziò l’opera. I frammenti recuperati negli scavi del Novecento sono esposti in una sala a Jesolo, e G. Cuscito studiò i mosaici nel 1983. Jesolo History data la basilica al VI–VII secolo. Wladimiro Dorigo, che rilevò il sito per il Comune nel 1988, trova motivi, validi per le chiese di Santa Maria come per il vicino San Mauro, per datarle almeno al secondo o terzo decennio del VII secolo; di San Mauro, chiesa a tre navate con absidi inscritte scavata nel 1954, ricorda muri di mattoni romani legati da buona malta e propone una datazione tra VI e VII secolo. Con la seconda chiesa di Santa Maria fu aggiunto un portico."
+        "en": "A second, larger church replaced the first: a basilica with three aisles and a floor entirely covered in mosaic, valuable not least because its inscriptions record the names of those who paid for it. The fragments recovered in twentieth-century excavations are shown in an exhibition room at Jesolo, and G. Cuscito studied the mosaics in 1983. Jesolo History dates the basilica to the sixth–seventh century. Wladimiro Dorigo, who surveyed the site with the Comune in 1988, finds reasons, valid for both the churches of Santa Maria and the nearby San Mauro, to date them at least to the second or third decade of the seventh century; of San Mauro, a three-aisled church with inscribed apses excavated in 1954, he notes walls of Roman bricks bound with good mortar and suggests a date between the sixth and seventh centuries. Alessandra Cianciosi reports a lime kiln at the site, radiocarbon-dated to 670–710, and links it in all probability to the building of the mosaic basilica. If that link holds, the church is later than the other dates suggest. A portico was added with the second church of Santa Maria.",
+        "it": "Una seconda chiesa, più grande, sostituì la prima: una basilica a tre navate con il pavimento interamente rivestito di mosaici, preziosa anche perché le sue iscrizioni ricordano i nomi di chi ne finanziò l’opera. I frammenti recuperati negli scavi del Novecento sono esposti in una sala a Jesolo, e G. Cuscito studiò i mosaici nel 1983. Jesolo History data la basilica al VI–VII secolo. Wladimiro Dorigo, che rilevò il sito per il Comune nel 1988, trova motivi, validi per le chiese di Santa Maria come per il vicino San Mauro, per datarle almeno al secondo o terzo decennio del VII secolo; di San Mauro, chiesa a tre navate con absidi inscritte scavata nel 1954, ricorda muri di mattoni romani legati da buona malta e propone una datazione tra VI e VII secolo. Alessandra Cianciosi segnala nel sito una fornace da calce, datata al radiocarbonio al 670–710, e la collega con ogni probabilità alla costruzione della basilica con mosaici. Se il legame regge, la chiesa è più tarda di quanto indichino le altre date. Con la seconda chiesa di Santa Maria fu aggiunto un portico."
       },
       "source": "Jesolo History · Le tre chiese e la necropoli",
       "url": "https://www.jesolohistory.it/le-tre-chiese-e-la-necropoli/",
@@ -32804,6 +32946,13 @@
             "it": "Dorigo · L’arredo plastico altomedievale delle chiese di Equilo"
           },
           "url": "https://hrcak.srce.hr/file/164313"
+        },
+        {
+          "title": {
+            "en": "Cianciosi · The marbles of Equilo (2021), p. 53",
+            "it": "Cianciosi · I marmi di Equilo (2021), p. 53"
+          },
+          "url": "https://www.hippocampus.si/ISSN/2350-5443/1-2021/2350-5443.9(1)45-65.pdf"
         }
       ],
       "grade": "B",
@@ -32816,12 +32965,12 @@
         "it": "fine VII–inizio VIII secolo"
       },
       "title": {
-        "en": "A cemetery beside the basilica",
-        "it": "Un cimitero accanto alla basilica"
+        "en": "A cemetery near the basilica",
+        "it": "Un cimitero presso la basilica"
       },
       "text": {
-        "en": "Beside the basilica of the sixth and seventh centuries a large cemetery grew up, where the people who used the church were buried a short distance from it. Jesolo History reports that the excavations of 2013–2016 explored part of it and found 63 burials, well spaced, without overlaps or cuts, which suggests a large burial ground with recognisable graves. The tombs were almost all simple pits in bare earth, oriented west–east like the church; the dead were of both sexes and nearly all ages, with many children and newborns, the latter often buried in large transport amphorae. No coffins or dress fittings were found, but double-sided bone combs recur as grave goods. The Ca’ Foscari team’s report in Reti Medievali (2015) found that the dense sequence of buildings in the excavated quarter ended when the area was taken over by burials, a clear break from at least the seventh–eighth century, perhaps from the end of the seventh or the start of the eighth.",
-        "it": "Accanto alla basilica del VI–VII secolo si sviluppò un vasto cimitero, dove gli abitanti che frequentavano la chiesa trovavano sepoltura a poca distanza da essa. Jesolo History riferisce che gli scavi del 2013–2016 ne esplorarono una parte e trovarono 63 sepolture, ben distanziate, senza sovrapposizioni né tagli, il che fa pensare a un ampio spazio cimiteriale con tombe riconoscibili. Le tombe erano quasi tutte semplici fosse in nuda terra, orientate ovest–est come la chiesa; i defunti erano di entrambi i sessi e di quasi tutte le età, con molti bambini e neonati, questi ultimi spesso deposti in grandi anfore da trasporto. Non si trovarono casse lignee né elementi di abbigliamento, ma ricorrono come corredo pettini in osso a doppia fila di denti. La relazione della squadra di Ca’ Foscari in Reti Medievali (2015) ha constatato che la fitta sequenza edilizia del quartiere scavato si interruppe quando l’area fu occupata da sepolture, una netta discontinuità almeno dal VII–VIII secolo, forse già dalla fine del VII o dall’inizio dell’VIII."
+        "en": "A large cemetery grew up near the site of the mosaic basilica. Jesolo History dates that church to the sixth–seventh century and says that the people who used it were buried here, but a lime kiln probably linked to its construction may put it after 670. Jesolo History reports that the excavations of 2013–2016 explored part of the cemetery and found 63 burials, well spaced, without overlaps or cuts, which suggests a large burial ground with recognisable graves. The tombs were almost all simple pits in bare earth, oriented west–east like the church; the dead were of both sexes and nearly all ages, with many children and newborns, the latter often buried in large transport amphorae. No coffins or dress fittings were found, but double-sided bone combs recur as grave goods. The Ca’ Foscari team’s report in Reti Medievali (2015) found that the dense sequence of buildings in the excavated quarter ended when the area was taken over by burials, a clear break from at least the seventh–eighth century, perhaps from the end of the seventh or the start of the eighth. It places the excavated area a few hundred metres from the cathedral and treats the cemetery’s link with the earlier church as a hypothesis.",
+        "it": "Presso il sito della basilica con mosaici si sviluppò un vasto cimitero. Jesolo History data la chiesa al VI–VII secolo e scrive che vi erano sepolti gli abitanti che la frequentavano, ma una fornace da calce legata probabilmente alla sua costruzione potrebbe collocarla dopo il 670. Jesolo History riferisce che gli scavi del 2013–2016 esplorarono una parte del cimitero e trovarono 63 sepolture, ben distanziate, senza sovrapposizioni né tagli, il che fa pensare a un ampio spazio cimiteriale con tombe riconoscibili. Le tombe erano quasi tutte semplici fosse in nuda terra, orientate ovest–est come la chiesa; i defunti erano di entrambi i sessi e di quasi tutte le età, con molti bambini e neonati, questi ultimi spesso deposti in grandi anfore da trasporto. Non si trovarono casse lignee né elementi di abbigliamento, ma ricorrono come corredo pettini in osso a doppia fila di denti. La relazione della squadra di Ca’ Foscari in Reti Medievali (2015) ha constatato che la fitta sequenza edilizia del quartiere scavato si interruppe quando l’area fu occupata da sepolture, una netta discontinuità almeno dal VII–VIII secolo, forse già dalla fine del VII o dall’inizio dell’VIII. Colloca l’area scavata a poche centinaia di metri dalla cattedrale e considera un’ipotesi il legame del cimitero con la chiesa precedente."
       },
       "source": "Cadamuro, Cianciosi and Negrelli · Reti Medievali Rivista 16, 2015",
       "url": "https://www.rmoa.unina.it/3167/1/472-1645-2-PB.pdf",
@@ -32832,6 +32981,13 @@
             "it": "Jesolo History · Le tre chiese e la necropoli"
           },
           "url": "https://www.jesolohistory.it/le-tre-chiese-e-la-necropoli/"
+        },
+        {
+          "title": {
+            "en": "Cianciosi · The marbles of Equilo (2021), p. 53",
+            "it": "Cianciosi · I marmi di Equilo (2021), p. 53"
+          },
+          "url": "https://www.hippocampus.si/ISSN/2350-5443/1-2021/2350-5443.9(1)45-65.pdf"
         }
       ],
       "grade": "C",
@@ -32951,8 +33107,8 @@
         "it": "Aikylon tra i castra"
       },
       "text": {
-        "en": "In the De administrando imperio, Constantine VII Porphyrogenitus lists “the city of Aikylon”, Equilo, among the cities of the Venetians, between Phines (Fine) and Aeimanas (Ammiana). Andrea Castagnetti, in the Storia di Venezia, reads this list as eight castra towards the mainland – Caorle, Cittanova, Fine, Equilo, Ammiana, Torcello, Murano and Rialto, with Cavarzere – and dates the work to the first half of the tenth century, from earlier material. Equilo also appears among the peoples of the duchy in the pact of 840 and, around 1000, in John the Deacon’s list of settlements. The tithe lists of the same decades show how few of its people paid the ducal tithe: only four contributors in all came from Equilo and Grado together.",
-        "it": "Nel De administrando imperio, Costantino VII Porfirogenito elenca «la città di Aikylon», Equilo, tra le città dei Veneziani, tra Phines (Fine) e Aeimanas (Ammiana). Andrea Castagnetti, nella Storia di Venezia, legge questo elenco come otto castra verso la terraferma – Caorle, Cittanova, Fine, Equilo, Ammiana, Torcello, Murano e Rialto, con Cavarzere – e data l’opera alla prima metà del X secolo, su materiale precedente. Equilo compare anche tra i popoli del ducato nel patto dell’840 e, intorno al Mille, nell’elenco degli insediamenti di Giovanni Diacono. Le liste delle decime degli stessi decenni mostrano quanto pochi dei suoi abitanti pagassero la decima ducale: solo quattro contribuenti in tutto venivano da Equilo e Grado insieme."
+        "en": "In the De administrando imperio, Constantine VII Porphyrogenitus lists “the city of Aikylon”, Equilo, among the cities of the Venetians, between Phines (Fine) and Aeimanas (Ammiana). Andrea Castagnetti, in the Storia di Venezia, reads this list as eight castra towards the mainland – Caorle, Cittanova, Fine, Equilo, Ammiana, Torcello, Murano and Rialto, with Cavarzere – and dates the work to the first half of the tenth century, from earlier material. Equilo also appears among the peoples of the duchy in the pact of 840 and, around 1000, in John the Deacon’s list of settlements. The surviving ducal tithe lists of the late tenth and early eleventh centuries name people who had not yet paid a levy due once in a lifetime. Castagnetti counts only four from Equilo and Grado together. The figure does not measure the population.",
+        "it": "Nel De administrando imperio, Costantino VII Porfirogenito elenca «la città di Aikylon», Equilo, tra le città dei Veneziani, tra Phines (Fine) e Aeimanas (Ammiana). Andrea Castagnetti, nella Storia di Venezia, legge questo elenco come otto castra verso la terraferma – Caorle, Cittanova, Fine, Equilo, Ammiana, Torcello, Murano e Rialto, con Cavarzere – e data l’opera alla prima metà del X secolo, su materiale precedente. Equilo compare anche tra i popoli del ducato nel patto dell’840 e, intorno al Mille, nell’elenco degli insediamenti di Giovanni Diacono. Gli elenchi superstiti della decima ducale, tra la fine del X e l’inizio dell’XI secolo, nominano chi non aveva ancora pagato un tributo dovuto una sola volta nella vita. Castagnetti ne conta solo quattro da Equilo e Grado insieme. Il numero non misura la popolazione."
       },
       "source": "Constantine VII · De administrando imperio, ch. 27",
       "url": "https://historywalksvenice.com/translation/de-administrando-imperio/",
@@ -32963,6 +33119,13 @@
             "it": "Treccani · Storia di Venezia (Castagnetti)"
           },
           "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
+        },
+        {
+          "title": {
+            "en": "SAAME · Documenti veneziani 22, the tithe and note 3",
+            "it": "SAAME · Documenti veneziani 22, la decima e nota 3"
+          },
+          "url": "https://saame.it/fonte/documenti-veneziani-venezia-22/"
         }
       ],
       "grade": "B",
@@ -33181,8 +33344,8 @@
         "it": "Una prima fondazione discussa"
       },
       "text": {
-        "en": "On the mainland near the lagoon, around present-day Fusina, the Particiaco family held extensive estates. Giovanni Lorenzoni, in the Storia di Venezia, notes that some sources say Agnello Particiaco founded a ducal chapel there in 784, a report he calls certainly wrong at least in the word “ducal”, since Agnello became duke only at the start of the 810s. He proposes instead that Agnello built the chapel early in that decade on his family’s lands. What is documented is that the chapel existed in 819, when Agnello and his son Giustiniano gave it, with substantial estates, to the Benedictine monks of San Servolo. Flaminio Corner, following Dandolo, describes the gift as the island of Sant’Ilario, a place at the far edge of the lagoon, given so that the crowded monks of San Servolo could serve God more quietly.",
-        "it": "Sulla terraferma vicino alla laguna, nella zona dell’odierna Fusina, la famiglia Particiaco possedeva vaste proprietà terriere. Giovanni Lorenzoni, nella Storia di Venezia, osserva che secondo alcune fonti Agnello Particiaco vi avrebbe fondato nel 784 una cappella ducale, notizia che giudica certamente errata almeno per l’aggettivo «ducale», poiché Agnello divenne duca solo all’inizio del secondo decennio del IX secolo. Propone invece che Agnello costruisse la cappella all’inizio di quel decennio sulle terre di famiglia. Documentato è che la cappella esisteva nell’819, quando Agnello e il figlio Giustiniano la donarono, con notevoli proprietà, ai monaci benedettini di San Servolo. Flaminio Corner, seguendo Dandolo, descrive il dono come l’isola di Sant’Ilario, luogo posto agli estremi confini della laguna, concessa perché i monaci di San Servolo, ristretti nei loro edifici, potessero servire Dio più quietamente."
+        "en": "On the mainland near the lagoon, around present-day Fusina, the Particiaco family held extensive estates. Giovanni Lorenzoni, in the Storia di Venezia, notes that some sources say Agnello Particiaco founded a ducal chapel there in 784, a report he calls certainly wrong at least in the word “ducal”, since Agnello became duke only at the start of the 810s. If it began as a ducal chapel, he reasons, it was built after Agnello took office. What is documented is that the chapel existed in May 819. Abbot Giovanni of San Servolo had asked for help, and Agnello and his son Giustiniano gave his Benedictine monks the chapel with substantial estates. San Servolo stayed under the abbot’s authority, with monks or clerics to keep its services. Flaminio Corner, following Dandolo, describes the gift as the island of Sant’Ilario, a place at the far edge of the lagoon, given so that the crowded monks of San Servolo could serve God more quietly.",
+        "it": "Sulla terraferma vicino alla laguna, nella zona dell’odierna Fusina, la famiglia Particiaco possedeva vaste proprietà terriere. Giovanni Lorenzoni, nella Storia di Venezia, osserva che secondo alcune fonti Agnello Particiaco vi avrebbe fondato nel 784 una cappella ducale, notizia che giudica certamente errata almeno per l’aggettivo «ducale», poiché Agnello divenne duca solo all’inizio del secondo decennio del IX secolo. Se nacque come cappella ducale, ragiona, fu costruita dopo l’elezione di Agnello. Documentato è che la cappella esisteva nel maggio 819. Giovanni, abate di San Servolo, aveva chiesto aiuto, e Agnello e il figlio Giustiniano donarono ai suoi monaci benedettini la cappella con notevoli proprietà. San Servolo rimase sotto l’autorità dell’abate, con monaci o chierici per l’ufficiatura. Flaminio Corner, seguendo Dandolo, descrive il dono come l’isola di Sant’Ilario, luogo posto agli estremi confini della laguna, concessa perché i monaci di San Servolo, ristretti nei loro edifici, potessero servire Dio più quietamente."
       },
       "source": "Treccani · Storia di Venezia (Lorenzoni)",
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
@@ -33193,6 +33356,13 @@
             "it": "Flaminio Corner · Notizie storiche, 1758, p. 432"
           },
           "url": "https://archive.org/details/notiziestoriched00corn/page/n505/mode/1up"
+        },
+        {
+          "title": {
+            "en": "SAAME · The donation of 819",
+            "it": "SAAME · La donazione dell’819"
+          },
+          "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/"
         }
       ],
       "grade": "C",
@@ -33336,8 +33506,8 @@
         "it": "Una torre possente, forse contro gli Ungari"
       },
       "text": {
-        "en": "The excavations of the late nineteenth century found, beside the left aisle of the later basilica, the base of a tower measuring 10.30 by 8.40 m. Marzemin held that it could not be later than the ducal chapel, because the chapel’s mosaic floor ended against its foundations so that the tower wall served for a stretch as an inner wall of the chapel. Giovanni Lorenzoni finds it hard to assign so massive a structure to the phase of a small chapel, and notes that the evidence is too scanty for firm conclusions; on historical grounds he suggests a defensive tower built at the time of the Hungarian attacks at the end of the ninth century. In 899–900 the Hungarians burned Cittanova and Equilo and tried to enter the lagoon at Albiola, and the abbot of San Servolo is said to have left the mainland edge for Ammiana in the same period.",
-        "it": "Gli scavi della fine dell’Ottocento trovarono, accanto alla navata sinistra della basilica successiva, la base di una torre di 10,30 per 8,40 m. Marzemin riteneva che non potesse essere posteriore alla cappella ducale, perché il pavimento a mosaico della cappella terminava contro le sue fondazioni, sicché il muro della torre faceva per un tratto da parete interna della cappella. Giovanni Lorenzoni trova difficile attribuire una struttura così possente alla fase di una piccola cappella, e osserva che gli elementi sono troppo scarsi per conclusioni sicure; su base storica propone una torre difensiva costruita al tempo degli attacchi ungari della fine del IX secolo. Nell’899–900 gli Ungari incendiarono Cittanova ed Equilo e tentarono di entrare in laguna ad Albiola, e nello stesso periodo l’abate di San Servolo avrebbe lasciato il margine di terraferma per Ammiana."
+        "en": "The excavations of the late nineteenth century found, beside the left aisle of the later basilica, the base of a tower measuring 10.30 by 8.40 m. Marzemin held that it could not be later than the ducal chapel, because the chapel’s mosaic floor ended against its foundations so that the tower wall served for a stretch as an inner wall of the chapel. Giovanni Lorenzoni finds it hard to assign so massive a structure to the phase of a small chapel, and notes that the evidence is too scanty for firm conclusions; on historical grounds he suggests a defensive tower built at the time of the Hungarian attacks at the end of the ninth century. In 899–900 the Hungarians burned Cittanova and Equilo and tried to reach Rialto and Malamocco by way of Albiola. No source read here records an attack on Sant’Ilario. Castagnetti writes that the abbot of San Servolo left for Ammiana after the raids, but the ruling of February 900 that he cites names Ioanici, abbot of Santo Stefano at Altino. It records the damage to that monastery and no departure.",
+        "it": "Gli scavi della fine dell’Ottocento trovarono, accanto alla navata sinistra della basilica successiva, la base di una torre di 10,30 per 8,40 m. Marzemin riteneva che non potesse essere posteriore alla cappella ducale, perché il pavimento a mosaico della cappella terminava contro le sue fondazioni, sicché il muro della torre faceva per un tratto da parete interna della cappella. Giovanni Lorenzoni trova difficile attribuire una struttura così possente alla fase di una piccola cappella, e osserva che gli elementi sono troppo scarsi per conclusioni sicure; su base storica propone una torre difensiva costruita al tempo degli attacchi ungari della fine del IX secolo. Nell’899–900 gli Ungari incendiarono Cittanova ed Equilo e tentarono di raggiungere Rialto e Malamocco passando per Albiola. Nessuna fonte qui consultata registra un attacco a Sant’Ilario. Castagnetti scrive che l’abate di San Servolo partì per Ammiana dopo le incursioni, ma il placito del febbraio 900 che cita nomina Ioanici, abate di Santo Stefano di Altino. Registra i danni subiti da quel monastero e nessuna partenza."
       },
       "source": "Treccani · Storia di Venezia (Lorenzoni)",
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
@@ -33355,6 +33525,13 @@
             "it": "Treccani · Storia di Venezia (Castagnetti)"
           },
           "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/"
+        },
+        {
+          "title": {
+            "en": "SAAME · Ioanici of Santo Stefano at Altino, February 900",
+            "it": "SAAME · Ioanici di Santo Stefano di Altino, febbraio 900"
+          },
+          "url": "https://saame.it/fonte/documenti-veneziani-venezia-7/"
         }
       ],
       "grade": "C",
@@ -33375,8 +33552,8 @@
         "it": "Dogi sepolti nell’abbazia"
       },
       "text": {
-        "en": "Flaminio Corner records that four doges of Venice were buried at Sant’Ilario: Angelo Particiaco, the donor and founder of the place; his son Giustiniano; Pietro IV Candiano; and Vitale Candiano, who after a reign of a year and two months took the Benedictine habit, and, feeling himself gravely ill, went to Sant’Ilario, where he died four days later and was buried. Vitale Candiano was doge in 978–979. Giovanni Lorenzoni uses the burial there of three tenth-century doges as proof that the old ducal chapel was still recognised as such at least until the end of the tenth century. The abbey on the river Una, at the mainland edge of the duchy, was thus for two centuries a burial place of the ruling families, and the Particiaco connection outlasted their dynasty.",
-        "it": "Flaminio Corner ricorda che a Sant’Ilario furono sepolti quattro dogi di Venezia: Angelo Particiaco, donatore e fondatore del luogo; il figlio Giustiniano; Pietro IV Candiano; e Vitale Candiano, che dopo un principato di un anno e due mesi vestì l’abito benedettino e, sentendosi gravemente malato, passò a Sant’Ilario, dove morì quattro giorni dopo e fu sepolto. Vitale Candiano fu doge nel 978–979. Giovanni Lorenzoni usa la sepoltura di tre dogi del X secolo come prova che la vecchia cappella ducale era ancora riconosciuta come tale almeno fino alla fine del X secolo. L’abbazia sul fiume Una, al margine di terraferma del ducato, fu così per due secoli luogo di sepoltura delle famiglie al potere, e il legame con i Particiaci sopravvisse alla loro dinastia."
+        "en": "Flaminio Corner records that four doges of Venice were buried at Sant’Ilario: Angelo Particiaco, the donor and founder of the place; his son Giustiniano; Pietro IV Candiano; and Vitale Candiano, who after a reign of a year and two months took the Benedictine habit, and, feeling himself gravely ill, went to Sant’Ilario, where he died four days later and was buried. Vitale Candiano was doge in 978–979. Giovanni Lorenzoni counts three tenth-century doges and takes their burial as proof that the old ducal chapel was still recognised as such at least until the end of the century. His note, which rests on old chronicles, gives the third, Pietro III Candiano, only as a possibility. The burials reported at the abbey on the river Una fall in the ninth and tenth centuries. They do not show an unbroken series.",
+        "it": "Flaminio Corner ricorda che a Sant’Ilario furono sepolti quattro dogi di Venezia: Angelo Particiaco, donatore e fondatore del luogo; il figlio Giustiniano; Pietro IV Candiano; e Vitale Candiano, che dopo un principato di un anno e due mesi vestì l’abito benedettino e, sentendosi gravemente malato, passò a Sant’Ilario, dove morì quattro giorni dopo e fu sepolto. Vitale Candiano fu doge nel 978–979. Giovanni Lorenzoni conta tre dogi del X secolo e considera la loro sepoltura una prova che la vecchia cappella ducale era ancora riconosciuta come tale almeno fino alla fine del secolo. La sua nota, basata su antiche cronache, dà il terzo, Pietro III Candiano, solo come possibile. Le sepolture riferite all’abbazia sul fiume Una cadono nel IX e nel X secolo. Non dimostrano una serie ininterrotta."
       },
       "source": "Flaminio Corner · Notizie storiche, 1758, p. 433",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n506/mode/1up",
