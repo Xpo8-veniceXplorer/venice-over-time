@@ -193,6 +193,20 @@ test('Sparesera distinguishes the possible warehouse, later court and schematic 
     assert.match(courtCard, italian ? /vani e pavimenti.*fuori uso/ : /rooms and floors.*went out of use/)
     assert.match(courtCard, italian ? /Resta incerto.*uso di servizio.*540/ : /service use.*540 remains uncertain/)
     assert.match(courtCard, italian ? /<dt>Tetto<\/dt><dd>Non applicabile/ : /<dt>Roof<\/dt><dd>Not applicable/)
+    const salt = earlyFeatureCard('lio-piccolo-salt-works', 'c540', undefined, locale)
+    assert.match(salt, italian ? /2026.*pesca.*allevamento ittico.*958/ : /2026.*fishing.*fish farming.*958/)
+    for (const id of ['421', 'c540', 'c700']) {
+      const era = eras.find(e => e.id === id)
+      const state = readState(`?era=${id}&place=early-lio-piccolo`, eras, allPlaces)
+      const place = placeForEra(era, state.place, locale)
+      const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/')
+      if (id === '421') assert.match(story, italian ? /sale resta da dimostrare/ : /held salt is unproven/)
+      if (id === 'c540') assert.match(story, italian ? /illustrano due ipotesi/ : /illustrate two hypotheses/)
+      if (id === 'c700') assert.match(story, italian ? /abbandono.*VI secolo o nel VII/ : /abandonment.*sixth century or in the seventh/)
+      for (const work of ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond']) {
+        assert.equal(story.includes(`data-review-feature="${work}"`), id === 'c540')
+      }
+    }
     for (const water of waterLevels) {
       const card = earlyLandscapeCard(bank, era540, { water }, locale)
       assert.match(card, italian ? /Dintorni del sito di Lio Piccolo/ : /Lio Piccolo site vicinity/)
