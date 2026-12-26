@@ -124,11 +124,11 @@ export const earlyLandscapeSources = {
     },
   },
   cornerSantaFosca1011: {
-    title: 'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572',
-    url: 'https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up',
+    title: 'Corner · Ecclesiae Torcellanae I, p. 93',
+    url: 'https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg',
     note: {
-      en: 'A deed of 1011 records two sisters of Torcello giving rents to the church of Santa Fosca, already built.',
-      it: 'Un atto del 1011 registra due sorelle di Torcello che assegnano rendite alla chiesa di Santa Fosca, già costruita.',
+      en: 'Maria and Bona gave their share of land and marshes at Rugia to Santa Fosca. The deed of January 1011/12 gives no site or plan for the church.',
+      it: 'Maria e Bona donarono la loro parte di terre e paludi a Rugia a Santa Fosca. L’atto del gennaio 1011/12 non indica né il sito né la pianta della chiesa.',
     },
   },
 }

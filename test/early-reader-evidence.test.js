@@ -117,6 +117,26 @@ test('Valerio’s see at Torcello and the mill gift do not change the earlier ch
   }
 })
 
+test('the Rugia donation, Burano fishers and Santa Fosca altar appear only after their dates', () => {
+  const gift = earlyLandscapeSources.cornerSantaFosca1011.url
+  const fishers = earlySiteRecord('medieval-burano-pievi', 'c1160').sources['santa-fosca-fishers'].url
+  for (const locale of ['en', 'it']) {
+    const card = (era, id) => placeForEra(era, 'early-' + id, locale).observations[0]
+    assert.doesNotMatch(card('c1000', 'torcello').text[locale], /Rugia/)
+    const church = card('c1050', 'torcello')
+    assert.match(church.text[locale], /Rugia.*1011\/12.*Santa Fosca/)
+    assert.ok(church.citations.some(c => c.url === gift))
+    assert.ok(earlyFeatureCard('torcello-cathedral-orseolo', 'c1050', undefined, locale).includes(gift))
+    assert.doesNotMatch(card('c1120', 'burano').text[locale], /1137/)
+    const island = card('c1160', 'burano')
+    assert.match(island.text[locale], /1137.*Torcello.*Costanziaco.*Santa Fosca.*1151/)
+    assert.ok(island.citations.some(c => c.url === fishers))
+    assert.ok(earlyFeatureCard('medieval-burano-pievi', 'c1160', undefined, locale).includes(fishers))
+    assert.doesNotMatch(card('c1200', 'torcello').text[locale], /1247/)
+    assert.match(card('c1346', 'torcello').text[locale], /9 (April|aprile) 1247.*Stefano Natali/)
+  }
+})
+
 test('Torcello readings change only the first church note, date, date grade and citations', () => {
   const id = 'torcello-cathedral-first'
   const withoutReading = ({ properties, sources }) => ({

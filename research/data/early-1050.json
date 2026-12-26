@@ -278,6 +278,11 @@
       "title": "Corner · Ecclesiae Venetae XIV, p. 396",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=402",
       "access": "Read on the page image of the printed edition."
+    },
+    "santa-fosca-gift": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 93",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
+      "access": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
     }
   },
   "anchors": [
@@ -1318,8 +1323,8 @@
         "it": "Assenti."
       },
       "c1100": {
-        "en": "Drawn since corrections B, in their c. 1120 forms (C).",
-        "it": "Disegnati dalle correzioni B, nelle forme del 1120 circa (C)."
+        "en": "Both drawn by default (C).",
+        "it": "Entrambi disegnati nella lettura predefinita (C)."
       },
       "grades": {
         "date": "C"
@@ -1327,11 +1332,12 @@
       "sourceIds": [
         "lorenzoni-1992",
         "dorigo-1995",
-        "settlement-1100"
+        "settlement-1100",
+        "santa-fosca-gift"
       ],
       "note": {
-        "en": "The regional record dates the standing campanile only to the 11th century, so it may stand before or after 1050, and Lorenzoni's proposal puts Santa Fosca in the Orseolo works, though the Santa Fosca of 1011 may be an earlier church; Dorigo puts its apses after the import of the Contarini design. Both stay absent at c. 1050 and stand by c. 1100, when the 11th century has ended (corrections B).",
-        "it": "La scheda regionale data il campanile conservato soltanto all’XI secolo, perciò può essere anteriore o posteriore al 1050, e la proposta di Lorenzoni pone Santa Fosca nel cantiere orseoliano, benché la Santa Fosca del 1011 possa essere una chiesa precedente; Dorigo ne colloca le absidi dopo l’importazione del progetto contariniano. Entrambi restano assenti intorno al 1050 ed esistono intorno al 1100, finito l’XI secolo (correzioni B)."
+        "en": "The regional record dates the campanile to the 11th century without specifying a phase. The deed of January 1011/12 names Santa Fosca without describing it. Lorenzoni assigns the church to the Orseolo works. Dorigo puts its apses after the arrival of the Contarini design. Around 1050 the map leaves both buildings out. Their presence around 1100 is inferred.",
+        "it": "La scheda regionale data il campanile all’XI secolo senza distinguere le fasi. L’atto del gennaio 1011/12 nomina Santa Fosca senza descriverla. Lorenzoni assegna la chiesa al cantiere orseoliano. Dorigo colloca le absidi dopo l’arrivo del progetto contariniano. La carta omette entrambi gli edifici intorno al 1050. La loro presenza intorno al 1100 è dedotta."
       }
     },
     {
