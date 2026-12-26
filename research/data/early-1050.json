@@ -22,8 +22,8 @@
     "latest": 1051,
     "grade": "C",
     "text": {
-      "en": "c. 1050 shows the state the records document by July 1051. c. 1000 already shows the records to 1008. The Gradenigo division of July 1051 is admitted because a division shares out property that already stands: the deed says the solarii and stalls came from the brothers' father and uncle, and Dorigo reads the holding as old. The foundation of San Nicolò al Lido in 1053 is the first record excluded.",
-      "it": "Il 1050 circa mostra lo stato documentato entro il luglio 1051. Il 1000 circa mostra già le fonti fino al 1008. La divisione Gradenigo del luglio 1051 è ammessa perché una divisione ripartisce beni già esistenti: l’atto dice che solari e botteghe venivano dal padre e dallo zio dei fratelli, e Dorigo legge il possesso come antico. La fondazione di San Nicolò al Lido nel 1053 è la prima fonte esclusa."
+      "en": "c. 1050 shows the state the records document by July 1051. c. 1000 already shows the records to 1008. The Gradenigo division of July 1051 is admitted because a division shares out property that already stands: the deed says the solarii and stalls came from the brothers' father and uncle, and Dorigo reads the holding as old. The decree of 1052 recalling a meeting at Altino falls outside this window. The first excluded building project is San Nicolò al Lido in 1053.",
+      "it": "Il 1050 circa mostra lo stato documentato entro il luglio 1051. Il 1000 circa mostra già le fonti fino al 1008. La divisione Gradenigo del luglio 1051 è ammessa perché una divisione ripartisce beni già esistenti: l’atto dice che solari e botteghe venivano dal padre e dallo zio dei fratelli, e Dorigo legge il possesso come antico. Il decreto del 1052 che ricorda un incontro ad Altino è fuori da questo intervallo. Il primo cantiere escluso è San Nicolò al Lido nel 1053."
     }
   },
   "statusLegend": {
@@ -268,6 +268,16 @@
       "title": "Corner · Notizie storiche (1758), p. 620",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n703/mode/1up",
       "access": "Read on the page image of the printed text."
+    },
+    "altino-oath": {
+      "title": "Corner · Ecclesiae Venetae XIV, p. 395",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=401",
+      "access": "Read on the page image of the printed edition."
+    },
+    "altino-decree": {
+      "title": "Corner · Ecclesiae Venetae XIV, p. 396",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=402",
+      "access": "Read on the page image of the printed edition."
     }
   },
   "anchors": [
@@ -522,6 +532,24 @@
       "grade": "B",
       "secondaryOnly": false,
       "note": "Solarii with stalls on the Rialto canal, 78 feet of frontage in two shares (58½ and 19½), against the rio of San Giovanni Confessore and the stalls of the heirs of Stefano Aurio; a common calle 3½ feet wide and a main common calle beside Pietro's garden; butchers' stalls with empty ground to the canal kept undivided; a vineyard on Murano; a place in the church of San Giovanni, in the scuola of Santa Maria. Earliest record of San Giovanni Elemosinario."
+    },
+    {
+      "id": "altino-oath-1052",
+      "label": {
+        "en": "Treviso decree recalling the oath at Altino",
+        "it": "Decreto di Treviso che ricorda il giuramento ad Altino"
+      },
+      "earliest": 1052,
+      "latest": 1052,
+      "primaryRecord": "Bishop Rotero of Treviso’s decree for Abbot Martino of Sant’Ilario, printed by Corner XIV, pp. 394–396.",
+      "sourceIds": [
+        "altino-oath",
+        "altino-decree"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The date is that of the decree issued at Treviso. The meeting at Altino took place on 14 January, with no separate year. Neither a building nor the exact site is specified.",
+      "afterWindow": true
     },
     {
       "id": "castello-salt-pans-1106",
