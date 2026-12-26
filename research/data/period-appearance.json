@@ -549,6 +549,18 @@
         "it": "Lorenzoni attribuisce in via ipotetica al IX secolo un mosaico sotto il pavimento della cappella di San Tarasio e menziona un possibile breve tratto di muro."
       }
     },
+    "trevisan-san-zaccaria": {
+      "kind": "study",
+      "title": {
+        "en": "Trevisan (2016), the early phases of San Zaccaria, pp. 53–74",
+        "it": "Trevisan (2016), Le fasi antiche della chiesa di San Zaccaria, pp. 53–74"
+      },
+      "url": "https://air.uniud.it/handle/11390/1088669",
+      "note": {
+        "en": "Trevisan reads the remains of the old nuns’ church as one building begun after the fire of April 1106 and probably completed under Abbess Vita Michiel (1116–1124). The dating is a building study, so the masonry is inferred for the whole church.",
+        "it": "Trevisan legge i resti della chiesa vecchia delle monache come un unico edificio iniziato dopo l’incendio dell’aprile 1106 e probabilmente compiuto sotto la badessa Vita Michiel (1116–1124). La datazione deriva da uno studio dell’edificio, perciò la muratura è dedotta per l’intera chiesa."
+      }
+    },
     "altinum-late-church": {
       "kind": "excavation",
       "title": { "en": "Calaon and Ferraris, report on the Altinum episcopal excavations (16 October 2026)", "it": "Calaon e Ferraris, resoconto degli scavi episcopali di Altino (16 ottobre 2026)" },
@@ -2173,7 +2185,7 @@
     ],
     "san-teodoro-early-church": [
       {
-        "eraIds": ["c1000", "c1050", "c1100", "c1120", "c1160"],
+        "eraIds": ["c1000", "c1050"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
@@ -2290,11 +2302,18 @@
     ],
     "san-zaccaria-early-church": [
       {
-        "eraIds": ["c840", "c1000", "c1050", "c1100", "c1120", "c1160"],
+        "eraIds": ["c840", "c1000", "c1050", "c1100"],
         "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The will allocates Equilo stone first to Sant’Ilario and the surplus, together with other stone including material from Teofilato’s house at Torcello, to San Marco. The possible wall reported by Lorenzoni has uncertain attribution. San Zaccaria’s exterior wall materials and finish are unknown.", "it": "Il testamento destina la pietra di Equilo prima a Sant’Ilario e poi assegna a San Marco quella avanzata e altre pietre, tra cui quelle della casa di Teofilato a Torcello. Il possibile tratto di muro segnalato da Lorenzoni resta di attribuzione incerta. I materiali e le finiture dei muri esterni di San Zaccaria sono ignoti." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
         "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"] }
+      },
+      {
+        "eraIds": ["c1120", "c1160"],
+        "wall": { "value": "masonry", "grade": "C", "sourceIds": ["trevisan-san-zaccaria", "dorigo-buildings"], "note": { "en": "Trevisan dates the surviving masonry of the old nuns’ church to the rebuilding after the fire of April 1106, probably completed in 1116–1124. Dorigo places the rebuilding towards mid-century, so work may still have been under way around 1120. Masonry is inferred for the whole church from the parts that survive. The type of brick or stone is not specified here.", "it": "Trevisan data le murature superstiti della chiesa vecchia delle monache alla ricostruzione dopo l’incendio dell’aprile 1106, probabilmente compiuta nel 1116–1124. Dorigo colloca la ricostruzione verso la metà del secolo, perciò intorno al 1120 i lavori potevano essere ancora in corso. La muratura è dedotta per l’intera chiesa dalle parti superstiti. Il tipo di mattone o pietra non è qui specificato." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["trevisan-san-zaccaria"], "note": { "en": "The swatch is an illustrative render colour. Whether the exterior masonry was plastered or left bare, and its colour, are unknown.", "it": "Il campione indica una tinta di resa schematica. Non si sa se la muratura esterna fosse intonacata o a vista, né di che colore fosse." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["trevisan-san-zaccaria"], "note": { "en": "The flat top closes the schematic volume. The roof and covering of the church built after the fire are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto e la copertura della chiesa costruita dopo l’incendio sono ignoti." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["trevisan-san-zaccaria"] }
       }
     ],
     "san-stin-early-church": [
@@ -2381,9 +2400,9 @@
     "santa-ternita-early-church": [
       {
         "eraIds": ["c1160"],
-        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The written record names the church but not its fabric. Whether its walls were timber or masonry is unknown.", "it": "Le fonti scritte nominano la chiesa ma non i materiali. Non si sa se i muri fossero di legno o in muratura." } },
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-buildings"], "note": { "en": "The sale of February 1130 names the place Santa Ternita and a stone house there. It does not describe the church. Whether the church’s walls were timber or masonry is unknown.", "it": "La vendita del febbraio 1130 nomina il luogo di Santa Ternita e una casa di pietra. Non descrive la chiesa. Non si sa se i muri della chiesa fossero di legno o in muratura." } },
         "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
-        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-equilo-churches"], "note": { "en": "The flat top closes the schematic volume. The timber roof and its covering are unknown.", "it": "La sommità piana chiude il volume schematico. Il tetto di legno e la sua copertura sono ignoti." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-buildings"], "note": { "en": "The flat top closes the schematic volume. The sale of 1130 says nothing of the church’s roof. Its form, structure and covering are unknown.", "it": "La sommità piana chiude il volume schematico. La vendita del 1130 non dice nulla del tetto della chiesa. Forma, struttura e copertura sono ignote." } },
         "facade": { "value": "none", "grade": "D", "sourceIds": ["dorigo-equilo-churches"] }
       }
     ],

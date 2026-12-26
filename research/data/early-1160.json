@@ -636,6 +636,66 @@
       "title": "Archivio Veneto VII (1874), no. XXV, pp. 361–362, July 1156",
       "url": "https://archive.org/details/ArchivioVeneto7",
       "access": "Citation only."
+    },
+    "corner-secondo-1089": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 31, grant to Santi Secondo ed Erasmo, September 1089",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n47/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Vitale Falier’s grant, indiction 13, from a copy of 1276 quoted in a judgment of 1284. It names the church and those who live there, not nuns or the island."
+    },
+    "corner-secondo-1089-end": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 32, end of the grant of 1089 and judgment of 1284",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n48/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. The judgment traces the convent’s claimed water in a way that fits the present island."
+    },
+    "corner-secondo-1138": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 5, the abbess Aycha, July 1138",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n19/mode/1up",
+      "access": "Corner’s extract, read in the Internet Archive OCR, 26 December 2026."
+    },
+    "dandolo-clemente": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, p. 239, San Clemente",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/239/mode/1up",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. A 14th-century chronicle; the entry is a marginal addition without its own date."
+    },
+    "dandolo-paludo": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, p. 241, San Giacomo in Paludo",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/241/mode/1up",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. A 14th-century chronicle."
+    },
+    "cicogna-paludo": {
+      "title": "Emmanuele Antonio Cicogna, Delle inscrizioni veneziane V (1842), p. 493, San Jacopo di Paludo",
+      "url": "https://archive.org/details/delleinscrizioni05cico/page/n502/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Corrects Corner’s 1046 to 1146 from the chronicles. Cites no charter."
+    },
+    "corner-paludo": {
+      "title": "Flaminio Corner, Notizie storiche (1758), p. 664, San Giacomo di Paludo",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n749/mode/1up",
+      "access": "Read through research/notes/registers/answers-2026-12-14-c1000-c1100.md. Prints 1046 beside Polani’s sixteenth year, a century too early."
+    },
+    "corner-clemente-1156": {
+      "title": "Flaminio Corner, Ad Ecclesias Venetas et Torcellanas indices duo, p. 50, the cession of San Clemente, October 1156",
+      "url": "https://archive.org/details/adecclesiasvene00corngoog/page/n62/mode/1up",
+      "access": "Index entry only. The act in Ecclesiae Venetae IX, p. 233, was not read."
+    },
+    "corner-clemente-486": {
+      "title": "Flaminio Corner, Notizie storiche (1758), p. 486, San Clemente and the patriarch of Grado",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n559/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Corner summarises the act of 1156."
+    },
+    "corner-clemente-1267": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VIII, p. 207, lease naming San Clemente’s channel, June 1267",
+      "url": "https://archive.org/details/ecclesiaeveneta00unkngoog/page/n215/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Later evidence for the position."
+    },
+    "ughelli-paludo-1186": {
+      "title": "Ughelli, Italia sacra V (1720), cols. 1377–1378, Urban III’s privilege for Torcello, 1186",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n789/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Names a “hospitale S. Jacobi” without placing it."
+    },
+    "corner-ternita": {
+      "title": "Flaminio Corner, Ecclesiae Venetae V, from p. 159, gift by Helica Ziani",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n179/mode/1up",
+      "access": "Printed text. The year is disputed."
     }
   },
   "anchors": [
@@ -712,8 +772,8 @@
     {
       "id": "fire-1106-april",
       "label": {
-        "en": "Fire of 5 April 1106 burns 23 churches, San Marco and the ducal palace",
-        "it": "L’incendio del 5 aprile 1106 brucia 23 chiese, San Marco e il palazzo ducale"
+        "en": "Fire of 5 April 1106 burns 23 named churches including San Marco, as well as the ducal palace",
+        "it": "L’incendio del 5 aprile 1106 brucia 23 chiese nominate, fra cui San Marco, e il palazzo ducale"
       },
       "earliest": 1106,
       "latest": 1106,
@@ -992,6 +1052,22 @@
       "secondaryOnly": false
     },
     {
+      "id": "san-secondo-1138",
+      "label": {
+        "en": "Aycha, abbess of Santi Secondo ed Erasmo",
+        "it": "Aycha, badessa dei Santi Secondo ed Erasmo"
+      },
+      "earliest": 1138,
+      "latest": 1138,
+      "primaryRecord": "Charter of July 1138 about the monastery’s water (“lacu”), extracted by Corner",
+      "sourceIds": [
+        "corner-secondo-1138"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "The first record of nuns. The church is named in September 1089. The extract does not name the island."
+    },
+    {
       "id": "san-gregorio-marsh-1140",
       "label": {
         "en": "A way to San Gregorio through the marsh",
@@ -1028,19 +1104,20 @@
     {
       "id": "san-clemente-1141",
       "label": {
-        "en": "Pietro Gattilesso’s pilgrims’ hospice on San Clemente",
-        "it": "L’ospizio per pellegrini di Pietro Gattilesso a San Clemente"
+        "en": "Pietro Gatileso’s church and pilgrims’ hospice of San Clemente, on the Canal Orfano",
+        "it": "La chiesa e l’ospizio per pellegrini di San Clemente, fondati da Pietro Gatileso sul Canal Orfano"
       },
       "earliest": 1141,
-      "latest": 1141,
+      "latest": 1143,
       "primaryRecord": null,
       "sourceIds": [
+        "dandolo-clemente",
         "corner-san-clemente",
         "islands-minor-register"
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "Corner, citing Andrea Dandolo."
+      "note": "Dandolo’s marginal addition has no date of its own. It stands between Doge Polani’s eleventh and thirteenth years, about 1141–1143. Corner gives 1141 on Dandolo’s authority."
     },
     {
       "id": "brenta-1143",
@@ -1091,6 +1168,24 @@
       ],
       "grade": "B",
       "secondaryOnly": false
+    },
+    {
+      "id": "san-giacomo-in-paludo-1146",
+      "label": {
+        "en": "Marsh granted to Giovanni Trono of Mazzorbo for a pilgrims’ hospice, later San Giacomo in Paludo",
+        "it": "Palude concessa a Giovanni Trono di Mazzorbo per un ospizio di pellegrini, poi San Giacomo in Paludo"
+      },
+      "earliest": 1146,
+      "latest": 1146,
+      "primaryRecord": null,
+      "sourceIds": [
+        "dandolo-paludo",
+        "cicogna-paludo",
+        "corner-paludo"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "About 1146: Dandolo dates Orso Badoer’s grant to the sixteenth year of Doge Pietro Polani, who took office in 1130. No charter read confirms the year. Corner’s 1046 is a century too early. A grant of marsh, not a dated building."
     },
     {
       "id": "dandolo-houses-1147",
@@ -1239,6 +1334,23 @@
       "grade": "B",
       "secondaryOnly": false,
       "note": "The grant measures the plot in feet and describes a church yet to be founded. A gift of September 1166 names San Matteo, its parish and its priests. Completion around 1160 is inferred."
+    },
+    {
+      "id": "san-clemente-1156",
+      "label": {
+        "en": "The bishop of Castello cedes San Clemente, on the Canal Orfano, to the patriarch of Grado",
+        "it": "Il vescovo di Castello cede San Clemente, sul Canal Orfano, al patriarca di Grado"
+      },
+      "earliest": 1156,
+      "latest": 1156,
+      "primaryRecord": "Act of October 1156, Corner IX, p. 233, not read",
+      "sourceIds": [
+        "corner-clemente-1156",
+        "corner-clemente-486"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Read in Corner’s index and summary. It attests the place and describes no building."
     },
     {
       "id": "campanile-belfry",
@@ -2224,12 +2336,12 @@
         "it": "Monasteri delle isole minori"
       },
       "c1120": {
-        "en": "San Servolo drawn (church granted to the nuns in 1109 or 1110); San Secondo and San Giacomo in Paludo yes-c but held.",
-        "it": "San Servolo disegnato (chiesa concessa alle monache nel 1109 o 1110); San Secondo e San Giacomo in Paludo yes-c ma sospesi."
+        "en": "San Servolo drawn (church granted to the nuns in 1109 or 1110). San Secondo is a point (church recorded in 1089). San Clemente and San Giacomo in Paludo are absent.",
+        "it": "San Servolo disegnato (chiesa concessa alle monache nel 1109 o 1110). San Secondo è un punto (chiesa attestata nel 1089). San Clemente e San Giacomo in Paludo sono assenti."
       },
       "c1160": {
-        "en": "As at c. 1120: San Servolo drawn; San Secondo and San Giacomo in Paludo held. San Clemente (hospice, 1141) is yes-c and held on the same rule. Not before 1160: San Lazzaro (1182), San Giorgio in Alga (consecrated 1228); Santo Spirito and Sant’Elena unresolved.",
-        "it": "Come nel 1120 circa: San Servolo disegnato; San Secondo e San Giacomo in Paludo sospesi. San Clemente (ospizio, 1141) è yes-c e sospeso per la stessa regola. Non prima del 1160: San Lazzaro (1182), San Giorgio in Alga (consacrato nel 1228); Santo Spirito e Sant’Elena irrisolti."
+        "en": "San Servolo drawn as at c. 1120. San Secondo, San Clemente (about 1141–1143) and San Giacomo in Paludo (marsh granted about 1146) are points only, without a disc, volume, houses or shoreline. Not before 1160: San Lazzaro (1182), San Giorgio in Alga (consecrated 1228); Santo Spirito and Sant’Elena unresolved.",
+        "it": "San Servolo disegnato come nel 1120 circa. San Secondo, San Clemente (1141–1143 circa) e San Giacomo in Paludo (palude concessa intorno al 1146) sono solo punti, senza disco, volume, case o riva. Non prima del 1160: San Lazzaro (1182), San Giorgio in Alga (consacrato nel 1228); Santo Spirito e Sant’Elena irrisolti."
       },
       "c1200": {
         "en": "Labels, with San Lazzaro and Santo Spirito.",
@@ -2248,7 +2360,13 @@
         "islands-minor-register",
         "early-1120",
         "corner-servolo-grant",
-        "corner-servolo-date"
+        "corner-servolo-date",
+        "corner-secondo-1089",
+        "corner-secondo-1138",
+        "dandolo-clemente",
+        "corner-clemente-1156",
+        "dandolo-paludo",
+        "cicogna-paludo"
       ]
     }
   ],
@@ -2275,9 +2393,9 @@
     {
       "id": "san-teodoro",
       "name": "San Teodoro",
-      "c1120": "yes",
-      "c1160": "yes",
-      "evidence": "As at c. 1120: Burned 976; not in the 1106 lists.",
+      "c1120": "yes-c",
+      "c1160": "yes-c",
+      "evidence": "Fire in 976 (B). Repaired according to a late chronicle (C). Probably pulled down or incorporated in San Marco during the rebuilding begun in 1063 (C).",
       "sourceIds": [
         "early-1120"
       ],
@@ -2866,19 +2984,20 @@
       "id": "santa-ternita",
       "name": "Santa Ternita",
       "c1120": "unknown",
-      "c1160": "yes",
-      "evidence": "Sale of half a stone house, February 1130 (CDV nr. 708).",
+      "c1160": "yes-c",
+      "evidence": "The sale of February 1130 (CDV 708, in Dorigo) names the place. The gift of 1140 or 1148 names the confinio. The church by c. 1160 is inferred (C).",
       "sourceIds": [
         "dorigo-1995",
-        "medieval-edges"
+        "epfl-1808",
+        "corner-ternita"
       ],
       "locator": {
         "coordinate": [
-          12.34872,
-          45.43728
+          12.348995,
+          45.437191
         ],
-        "method": "Parish core in medieval-edges.json, as c. 1100 and c. 1120 centre the disc.",
-        "sourceId": "medieval-edges"
+        "method": "Centre of the larger outline of church parcel BV in the 1808 cadastre (EPFL way/11206, reg. 6bis, p. 210). The medieval plan is unknown.",
+        "sourceId": "epfl-1808"
       }
     },
     {
@@ -3446,8 +3565,8 @@
       ],
       "locator": {
         "coordinate": [
-          12.357473,
-          45.418516
+          12.3563,
+          45.4199
         ],
         "method": "As in early-1120.json: The san-servolo nucleus of early-settlement.json.",
         "sourceId": "early-1120"
@@ -3481,26 +3600,48 @@
     {
       "id": "san-secondo",
       "name": "San Secondo",
-      "c1120": "yes-c",
-      "c1160": "yes-c",
-      "evidence": "As at c. 1120: Nunnery of 1034; revenues granted 1089 (Corner, via the minor-islands register).",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "As at c. 1120: Doge Vitale Falier’s grant of September 1089 names the church of Santi Secondo ed Erasmo. The foundation in 1034 is tradition. A charter of July 1138 names the abbess Aycha. Neither names the island. A judgment of 1284 describes the convent’s water in a way that fits the present one.",
       "sourceIds": [
-        "early-1120"
+        "early-1120",
+        "corner-secondo-1089",
+        "corner-secondo-1089-end",
+        "corner-secondo-1138"
       ],
-      "drawn": false,
-      "drawnNote": "Held as at c. 1120. Neither c. 1000 nor c. 1100 draws it though it stood at both dates. Draw it at c. 1120 only if c. 1100 gains it too."
+      "locator": {
+        "coordinate": [
+          12.30764,
+          45.4512
+        ],
+        "method": "Centre of today’s island of San Secondo, OpenStreetMap way 23074644, as in research/data/islands/minor-islands-events.json. It locates the island, not the church or a medieval shore; position C.",
+        "sourceId": "osm-overpass"
+      },
+      "drawn": true,
+      "drawnNote": "Island locator only. No disc, volume, houses or shoreline."
     },
     {
       "id": "san-giacomo-in-paludo",
       "name": "San Giacomo in Paludo",
-      "c1120": "yes-c",
-      "c1160": "yes-c",
-      "evidence": "As at c. 1120: 1046 (minor-islands register).",
+      "c1120": "no",
+      "c1160": "probable",
+      "evidence": "Dandolo dates Orso Badoer’s grant of marsh for a pilgrims’ hospice to Doge Polani’s sixteenth year, about 1146. No charter read confirms the year, and Corner’s 1046 is a century too early. That the hospice stood by c. 1160 is inferred (C). The “hospitale S. Jacobi” in Urban III’s privilege of 1186 is probably this one; the text does not place it.",
       "sourceIds": [
-        "early-1120"
+        "dandolo-paludo",
+        "cicogna-paludo",
+        "corner-paludo",
+        "ughelli-paludo-1186"
       ],
-      "drawn": false,
-      "drawnNote": "Held as at c. 1120. As San Secondo."
+      "locator": {
+        "coordinate": [
+          12.37938,
+          45.4695
+        ],
+        "method": "Centre of today’s island of San Giacomo in Paludo, OpenStreetMap way 23077378, as in research/data/islands/minor-islands-events.json. It locates the island, not the church or a medieval shore; position C.",
+        "sourceId": "osm-overpass"
+      },
+      "drawn": true,
+      "drawnNote": "Island locator only. No disc, volume, houses or shoreline."
     },
     {
       "id": "san-daniele",
@@ -3684,12 +3825,24 @@
       "name": "San Clemente",
       "c1120": null,
       "c1160": "yes-c",
-      "evidence": "Pilgrims’ hospice, 1141 (Corner citing Dandolo).",
+      "evidence": "Dandolo’s chronicle puts Pietro Gatileso’s church and hospice on the Canal Orfano about 1141–1143, in a marginal addition without its own date. Corner’s index and Notizie storiche report that the bishop of Castello ceded the place to the patriarch of Grado in 1156; the index gives October. The act itself was not read. A lease of 1267 places San Clemente’s channel south of San Giorgio Maggiore.",
       "sourceIds": [
-        "corner-san-clemente"
+        "dandolo-clemente",
+        "corner-san-clemente",
+        "corner-clemente-1156",
+        "corner-clemente-486",
+        "corner-clemente-1267"
       ],
-      "drawn": false,
-      "drawnNote": "Held as c. 1120 holds San Secondo and San Giacomo in Paludo: neither c. 1000 nor c. 1100 draws the minor islands’ houses. No disc, no volume; label at most."
+      "locator": {
+        "coordinate": [
+          12.33551,
+          45.41077
+        ],
+        "method": "Centre of today’s island of San Clemente, OpenStreetMap way 23074603, as in research/data/islands/minor-islands-events.json. It locates the island, not the church or a medieval shore; position C.",
+        "sourceId": "osm-overpass"
+      },
+      "drawn": true,
+      "drawnNote": "Island locator only. No disc, volume, houses or shoreline."
     },
     {
       "id": "san-giovanni-del-tempio",
@@ -3789,8 +3942,8 @@
         {
           "id": "c1120-ground",
           "text": {
-            "en": "All c. 1120 ground: the c. 1100 ground less the Luprio salt pans, the 48 discs of c. 1120, the market block with its stall rows and the Gradenigo canal front, the San Silvestro vineyard, the forum and mint locators, and the Castello salt pans.",
-            "it": "Tutto il terreno del 1120 circa: il terreno del 1100 circa meno le saline di Luprio, i 48 dischi del 1120 circa, l’isolato del mercato con le sue file di bancarelle e il fronte sul canale dei Gradenigo, la vigna di San Silvestro, i localizzatori del foro e della zecca e le saline di Castello."
+            "en": "All c. 1120 ground: the c. 1100 ground less the Luprio salt pans, the 52 discs of c. 1120, the market block with its stall rows and the Gradenigo canal front, the San Silvestro vineyard, the forum and mint locators, and the Castello salt pans.",
+            "it": "Tutto il terreno del 1120 circa: il terreno del 1100 circa meno le saline di Luprio, i 52 dischi del 1120 circa, l’isolato del mercato con le sue file di bancarelle e il fronte sul canale dei Gradenigo, la vigna di San Silvestro, i localizzatori del foro e della zecca e le saline di Castello."
           }
         },
         {
@@ -3876,8 +4029,8 @@
             "santo-stefano-di-murano"
           ],
           "selectNote": {
-            "en": "Of 66 eligible churches, 61 have discs. Santo Stefano on Murano has a marker only. Santa Scolastica, San Secondo, San Giacomo in Paludo and San Clemente are held.",
-            "it": "Delle 66 chiese ammissibili, 61 hanno un disco. Santo Stefano di Murano ha solo un punto. Restano in sospeso Santa Scolastica, San Secondo, San Giacomo in Paludo e San Clemente."
+            "en": "Of 66 eligible churches, 61 have discs. Santo Stefano on Murano, San Secondo, San Giacomo in Paludo and San Clemente have markers only. Santa Scolastica is held.",
+            "it": "Delle 66 chiese ammissibili, 61 hanno un disco. Santo Stefano di Murano, San Secondo, San Giacomo in Paludo e San Clemente hanno solo un punto. Santa Scolastica resta in sospeso."
           },
           "newAtC1160": [
             "santa-ternita",
@@ -3899,8 +4052,8 @@
         {
           "id": "new-hamlets",
           "text": {
-            "en": "The model adds hamlets at 14 households per hectare around three churches at least 160 m from any other c. 1120 church on their bank. San Daniele is already shown as a possibility before the grant of 1138. The three are Santa Ternita (254 m from San Lorenzo), San Daniele (246 m from San Pietro di Castello) and Santa Maria della Carità (171 m from Sant’Agnese; San Vidal’s disc, 159 m away, is across the Grand Canal). The other seven extend the hamlet of the nearest c. 1120 church: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) and San Martino of Murano (88 m, Santa Maria). Distances between the locators of this packet.",
-            "it": "Il modello aggiunge abitati con 14 nuclei familiari per ettaro attorno a tre chiese distanti almeno 160 m da ogni altra chiesa della stessa riva nel 1120 circa. San Daniele è già indicata come ipotesi prima della donazione del 1138. Le tre chiese sono Santa Ternita (254 m da San Lorenzo), San Daniele (246 m da San Pietro di Castello) e Santa Maria della Carità (171 m da Sant’Agnese; il disco di San Vidal, a 159 m, è oltre il Canal Grande). Le altre sette estendono l’abitato della chiesa del 1120 circa più vicina: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) e San Martino di Murano (88 m, Santa Maria). Distanze fra i localizzatori di questo pacchetto."
+            "en": "The model adds hamlets at 14 households per hectare around three churches at least 160 m from any other c. 1120 church on their bank. San Daniele is already shown as a possibility before the grant of 1138. The three are Santa Ternita (275 m from San Lorenzo), San Daniele (246 m from San Pietro di Castello) and Santa Maria della Carità (171 m from Sant’Agnese; San Vidal’s disc, 159 m away, is across the Grand Canal). The other seven extend the hamlet of the nearest c. 1120 church: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) and San Martino of Murano (88 m, Santa Maria). Distances between the locators of this packet.",
+            "it": "Il modello aggiunge abitati con 14 nuclei familiari per ettaro attorno a tre chiese distanti almeno 160 m da ogni altra chiesa della stessa riva nel 1120 circa. San Daniele è già indicata come ipotesi prima della donazione del 1138. Le tre chiese sono Santa Ternita (275 m da San Lorenzo), San Daniele (246 m da San Pietro di Castello) e Santa Maria della Carità (171 m da Sant’Agnese; il disco di San Vidal, a 159 m, è oltre il Canal Grande). Le altre sette estendono l’abitato della chiesa del 1120 circa più vicina: San Stae (145 m, Mater Domini), San Giovanni Grisostomo (153 m, Santi Apostoli), San Matteo (102 m, San Giovanni Elemosinario), San Luca (61 m, San Paternian), Santa Maria in Broglio (69 m, San Moisè), Santi Filippo e Giacomo (41 m, San Teodoro) e San Martino di Murano (88 m, Santa Maria). Distanze fra i localizzatori di questo pacchetto."
           },
           "ids": [
             "santa-ternita",
@@ -4368,8 +4521,8 @@
       "it": "San Lazzaro, San Giorgio in Alga, Santa Maria degli Angeli, il monastero femminile di San Lorenzo di Ammiana, Sant’Adriano, Santi Biagio e Cataldo; qualsiasi edificio dell’antica Metamauco; terreno di villaggio o gruppi di case a Malamocco nuova."
     },
     {
-      "en": "A disc or volume for Santa Scolastica, San Secondo, San Giacomo in Paludo or San Clemente (held); a moved market block or a prescribed number of new stall rows.",
-      "it": "Un disco o un volume per Santa Scolastica, San Secondo, San Giacomo in Paludo o San Clemente (sospesi); un isolato del mercato spostato o un numero prescritto di nuove file di bancarelle."
+      "en": "A disc or volume for Santa Scolastica (held); a disc, volume, houses or shoreline at San Secondo, San Giacomo in Paludo or San Clemente (points only); a moved market block or a prescribed number of new stall rows.",
+      "it": "Un disco o un volume per Santa Scolastica (in sospeso); un disco, un volume, case o una riva a San Secondo, San Giacomo in Paludo o San Clemente (solo punti); un isolato del mercato spostato o un numero prescritto di nuove file di bancarelle."
     }
   ],
   "continuity": {
@@ -4415,7 +4568,7 @@
     },
     "heldAtC1160": [
       "medieval-murano-parish-groups remain confined to c. 1200 and c. 1346. The presence of churches alone does not locate houses.",
-      "Santa Scolastica, San Secondo, San Giacomo in Paludo and San Clemente: yes or yes-c, held as at c. 1120"
+      "Santa Scolastica: yes, held as at c. 1120"
     ]
   },
   "c1200Endpoint": {
@@ -4431,19 +4584,19 @@
       "blockGroupHa": 207.0,
       "coreHa": 68.7,
       "outskirtsHa": 138.4,
-      "roofUnits": 8778,
+      "roofUnits": 8777,
       "openPlots": 2335,
       "masonryShareCore": 0.309,
       "masonryShareOutskirts": 0.052,
       "tileShareCore": 0.456,
       "tileShareOutskirts": 0.126,
       "twoStoreyCore": 1209,
-      "note": "blocks-c1200.geojson.gz and medieval-blocks-summary.json. Roof units are buildings, not households; the two editions use different pipelines, so the figures bound c. 1160 without being interpolated."
+      "note": "The 960 ordinary groups cover the core and outskirts. The eight piazza groups bring the full totals to 968 groups, 8,822 roof units and 2,336 open plots in medieval-blocks-summary.json. Roof units count buildings. They cannot supply a household count for c. 1160."
     },
     "c1160Indicative": {
       "text": {
-        "en": "Indicative only (D), for the builder to replace with the computed counts: c. 1160 adds to the c. 1120 total three new hamlets of 1–2 ha each at 14 per ha (about 40–85 households), and less than that again on the seven extension discs. On the c. 1100 base of 1,837 households used when this estimate was made (the c. 1100 build now draws 1,921, including the inferred hamlet of San Samuele) and c. 1120’s 20 new discs, the archipelago would draw roughly 2,000–2,500 households, between c. 1100 and the c. 1200 block groups. San Salvatore di Murano’s disc, carried to c. 1100 by corrections B, lies on Murano, outside the archipelago, so the range does not change.",
-        "it": "Solo indicativo (D), da sostituire con i conteggi calcolati: il 1160 circa aggiunge al totale del 1120 circa tre nuovi abitati di 1–2 ha ciascuno a 14 per ha (circa 40–85 nuclei familiari), e meno di altrettanto sui sette dischi di estensione. Sulla base dei 1.837 nuclei del 1100 circa usati quando fu fatta la stima (il modello del 1100 circa ne conta ora 1.921, compreso l’abitato ipotizzato a San Samuele) e dei 20 nuovi dischi del 1120 circa, l’arcipelago conterebbe circa 2.000–2.500 nuclei familiari, fra il 1100 circa e i gruppi di isolati del 1200 circa. Il disco di San Salvatore di Murano, riportato al 1100 circa dalle correzioni B, sta a Murano, fuori dall’arcipelago, perciò l’intervallo non cambia."
+        "en": "The original estimate for c. 1160 was roughly 2,000–2,500 households in the Rialto archipelago (D). The model now places 1,877 around 1100, 1,964 around 1120 and 2,054 of 2,058 proposed around 1160. The c. 1160 calculation covers three new hamlets and seven extensions. Four households lack room at San Daniele. San Salvatore di Murano lies outside this total.",
+        "it": "La stima originaria per il 1160 circa era di 2.000–2.500 nuclei familiari nell’arcipelago di Rialto (D). Il modello colloca 1.877 nuclei intorno al 1100, 1.964 intorno al 1120 e 2.054 dei 2.058 ipotizzati intorno al 1160. Il calcolo per il 1160 comprende tre nuovi abitati e sette ampliamenti. A San Daniele manca lo spazio per quattro nuclei. San Salvatore di Murano resta fuori da questo conteggio."
       },
       "grade": "D"
     },

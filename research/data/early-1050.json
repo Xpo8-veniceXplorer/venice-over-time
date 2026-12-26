@@ -99,11 +99,6 @@
       "url": "https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up",
       "access": "Read for the Burano–Torcello register. Secondary."
     },
-    "itwiki-san-giacomo-in-paludo": {
-      "title": "Italian Wikipedia, ‘San Giacomo in Paludo’",
-      "url": "https://it.wikipedia.org/wiki/San_Giacomo_in_Paludo",
-      "access": "Read through the Wikipedia API, 12 December 2026. Secondary."
-    },
     "itwiki-san-nicolo-lido": {
       "title": "Italian Wikipedia, ‘Chiesa di San Nicolò (Venezia, Lido)’",
       "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_al_Lido",
@@ -308,6 +303,36 @@
       "title": "Archivio di Stato di Venezia, institution record, Santi Biagio e Cataldo della Giudecca",
       "url": "https://web.archive.org/web/20150518085402/http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Chiave=710&Tipo=ente",
       "access": "Archived record read, 26 December 2026. It quotes Da Mosto, L’Archivio di Stato di Venezia, II, p. 125; the printed page was not read. Secondary."
+    },
+    "corner-secondo-1089": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 31, grant to Santi Secondo ed Erasmo, September 1089",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n47/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Vitale Falier’s grant, indiction 13, from a copy of 1276 quoted in a judgment of 1284. It names the church and those who live there, not nuns or the island."
+    },
+    "corner-secondo-1089-end": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 32, end of the grant of 1089 and judgment of 1284",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n48/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. The judgment traces the convent’s claimed water in a way that fits the present island."
+    },
+    "dandolo-clemente": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, p. 239, San Clemente",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/239/mode/1up",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. A 14th-century chronicle; the entry is a marginal addition without its own date."
+    },
+    "dandolo-paludo": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, p. 241, San Giacomo in Paludo",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/241/mode/1up",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. A 14th-century chronicle."
+    },
+    "cicogna-paludo": {
+      "title": "Emmanuele Antonio Cicogna, Delle inscrizioni veneziane V (1842), p. 493, San Jacopo di Paludo",
+      "url": "https://archive.org/details/delleinscrizioni05cico/page/n502/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Corrects Corner’s 1046 to 1146 from the chronicles. Cites no charter."
+    },
+    "corner-paludo": {
+      "title": "Flaminio Corner, Notizie storiche (1758), p. 664, San Giacomo di Paludo",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n749/mode/1up",
+      "access": "Read through research/notes/registers/answers-2026-12-14-c1000-c1100.md. Prints 1046 beside Polani’s sixteenth year, a century too early."
     }
   },
   "anchors": [
@@ -466,8 +491,8 @@
     {
       "id": "san-secondo-1034",
       "label": {
-        "en": "Nunnery on San Secondo built by the Baffo",
-        "it": "Monastero femminile di San Secondo costruito dai Baffo"
+        "en": "Nunnery on San Secondo built by the Baffo, by tradition",
+        "it": "Monastero femminile di San Secondo costruito dai Baffo, secondo la tradizione"
       },
       "earliest": 1034,
       "latest": 1034,
@@ -477,7 +502,7 @@
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "Revenues granted by Vitale Falier on 7 September 1089."
+      "note": "Corner reports the date from old traditions. The first record of the church is the grant of September 1089."
     },
     {
       "id": "badoer-1038",
@@ -511,23 +536,6 @@
       "grade": "B",
       "secondaryOnly": false,
       "note": "‘Anno … millesimo quadragesimo primo mensis Junii Indictione nona Rivoalto’. The indiction agrees with June 1041. The text places the start of the dispute in the time of Doge Domenico Flabianico; it does not say that he was still doge in June. The parties met at the church of San Silvestro and agreed to hold the church jointly and to choose and invest its vicar together. Rivoalto is where the act is dated, not the site of the church, which the text puts ‘de rivo mennolario’, a rio not located here."
-    },
-    {
-      "id": "san-giacomo-in-paludo-1046",
-      "label": {
-        "en": "Marsh granted to Giovanni Trono of Mazzorbo for a pilgrims' hospice, later San Giacomo in Paludo",
-        "it": "Palude concessa a Giovanni Trono di Mazzorbo per un ospizio di pellegrini, poi San Giacomo in Paludo"
-      },
-      "earliest": 1046,
-      "latest": 1046,
-      "primaryRecord": null,
-      "sourceIds": [
-        "paoletti-1837",
-        "itwiki-san-giacomo-in-paludo"
-      ],
-      "grade": "C",
-      "secondaryOnly": true,
-      "note": "A grant of marsh, not a dated building."
     },
     {
       "id": "castello-salt-pans-1046",
@@ -809,6 +817,58 @@
       "secondaryOnly": true,
       "afterWindow": true,
       "note": "Unsourced. If true, a tower stood before 1071; no date or form is known, so none is drawn."
+    },
+    {
+      "id": "san-secondo-1089",
+      "label": {
+        "en": "San Secondo first recorded: Vitale Falier’s grant to the church of Santi Secondo ed Erasmo",
+        "it": "Prima attestazione di San Secondo: la concessione di Vitale Falier alla chiesa dei Santi Secondo ed Erasmo"
+      },
+      "earliest": 1089,
+      "latest": 1089,
+      "primaryRecord": "Grant of September 1089, indiction 13, in a copy of 1276 quoted in a judgment of 1284",
+      "sourceIds": [
+        "corner-secondo-1089",
+        "corner-secondo-1089-end"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Grade A is for the date. The grant names the church and those who live there, but no nuns or island; the position is C. After the window."
+    },
+    {
+      "id": "san-clemente-1141",
+      "label": {
+        "en": "Pietro Gatileso’s church and pilgrims’ hospice of San Clemente, on the Canal Orfano",
+        "it": "La chiesa e l’ospizio per pellegrini di San Clemente, fondati da Pietro Gatileso sul Canal Orfano"
+      },
+      "earliest": 1141,
+      "latest": 1143,
+      "primaryRecord": null,
+      "sourceIds": [
+        "dandolo-clemente"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Dandolo’s marginal addition has no date of its own. It stands between Doge Polani’s eleventh and thirteenth years, about 1141–1143. Corner gives 1141 on Dandolo’s authority."
+    },
+    {
+      "id": "san-giacomo-in-paludo-1146",
+      "label": {
+        "en": "Marsh granted to Giovanni Trono of Mazzorbo for a pilgrims’ hospice, later San Giacomo in Paludo",
+        "it": "Palude concessa a Giovanni Trono di Mazzorbo per un ospizio di pellegrini, poi San Giacomo in Paludo"
+      },
+      "earliest": 1146,
+      "latest": 1146,
+      "primaryRecord": null,
+      "sourceIds": [
+        "dandolo-paludo",
+        "cicogna-paludo",
+        "corner-paludo",
+        "paoletti-1837"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "About 1146: Dandolo dates Orso Badoer’s grant to the sixteenth year of Doge Pietro Polani, who took office in 1130. No charter read confirms the year. Corner’s 1046 is a century too early. A grant of marsh, not a dated building. Paoletti repeats Corner’s year."
     }
   ],
   "landmarks": [
@@ -893,20 +953,20 @@
         "it": "San Teodoro"
       },
       "c1000": {
-        "en": "Repaired after 976.",
-        "it": "Restaurato dopo il 976."
+        "en": "A late chronicle reports repairs after the fire of 976. The model assumes the church returned to use (C).",
+        "it": "Una cronaca tarda riferisce di restauri dopo l’incendio del 976. Il modello ipotizza la ripresa del culto (C)."
       },
       "c1050": {
-        "en": "Standing; generic church as at c. 1000.",
-        "it": "Esistente; chiesa generica come intorno al 1000."
+        "en": "Shown as a generic church, its survival inferred (C).",
+        "it": "Chiesa di tipo generico, la cui sopravvivenza è ipotetica (C)."
       },
       "c1100": {
-        "en": "Standing.",
-        "it": "Esistente."
+        "en": "Probably pulled down or absorbed into San Marco (C). Only its approximate site is marked.",
+        "it": "Probabilmente demolita o incorporata in San Marco (C). Si indica solo il sito approssimativo."
       },
       "grades": {
         "position": "C",
-        "date": "B"
+        "date": "C"
       },
       "sourceIds": [
         "lorenzoni-1992"
@@ -1562,28 +1622,33 @@
     {
       "id": "minor-islands",
       "name": {
-        "en": "San Secondo and San Giacomo in Paludo",
-        "it": "San Secondo e San Giacomo in Paludo"
+        "en": "San Secondo, San Clemente and San Giacomo in Paludo",
+        "it": "San Secondo, San Clemente e San Giacomo in Paludo"
       },
       "c1000": {
         "en": "Absent.",
         "it": "Assenti."
       },
       "c1050": {
-        "en": "Not drawn: 1034 and 1046 rest on later accounts, and c. 1100 does not draw them.",
-        "it": "Non disegnati: il 1034 e il 1046 si basano su resoconti tardi, e il 1100 circa non li disegna."
+        "en": "Not shown. San Secondo’s foundation in 1034 is tradition. San Clemente (about 1141–1143) and San Giacomo in Paludo (marsh granted about 1146) are later.",
+        "it": "Non mostrati. La fondazione di San Secondo nel 1034 è tradizione. San Clemente (1141–1143 circa) e San Giacomo in Paludo (palude concessa intorno al 1146) sono successivi."
       },
       "c1100": {
-        "en": "Not drawn.",
-        "it": "Non disegnati."
+        "en": "San Secondo is a point without a volume: its church is recorded in September 1089. San Clemente and San Giacomo in Paludo are absent.",
+        "it": "San Secondo è un punto senza volume: la chiesa è attestata nel settembre 1089. San Clemente e San Giacomo in Paludo sono assenti."
       },
       "grades": {
         "date": "C"
       },
       "sourceIds": [
         "corner-san-secondo",
-        "paoletti-1837",
-        "itwiki-san-giacomo-in-paludo"
+        "corner-secondo-1089",
+        "corner-secondo-1089-end",
+        "dandolo-clemente",
+        "dandolo-paludo",
+        "cicogna-paludo",
+        "corner-paludo",
+        "paoletti-1837"
       ]
     }
   ],
@@ -1602,7 +1667,7 @@
       "id": "san-teodoro",
       "name": "San Teodoro",
       "c1050": "yes",
-      "evidence": "Burned 976.",
+      "evidence": "Fire in 976 (B). Repaired according to a late chronicle (C). Probably pulled down or incorporated in San Marco during the rebuilding begun in 1063 (C).",
       "sourceIds": [
         "lorenzoni-1992"
       ],
@@ -2167,9 +2232,7 @@
       "sourceIds": [
         "churches-and-elite"
       ],
-      "siteRecord": "san-paternian-early-church",
-      "disc": false,
-      "discReason": "Not in early-1000-1100.json, so no c. 1100 disc. It stays a locator: the terrain draws marsh at its 1808 parcel 1264."
+      "siteRecord": "san-paternian-early-church"
     },
     {
       "id": "murano-santo-stefano",
@@ -2233,8 +2296,8 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 60 m round each church whose c. 1050 status is yes, yes-c or probable and that also has a c. 1100 disc in early-1000-1100.json: 21 churches. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it. As at c. 1100, a disc fills only the archipelago's marsh, so the discs at San Giorgio, Murano and San Trovaso add nothing. The San Trovaso disc follows the selection rule and is no evidence of a precinct.",
-            "it": "Disco di 60 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1050 circa che abbia anche un disco del 1100 circa in early-1000-1100.json: 21 chiese. Sessanta metri è il raggio fissato dal pacchetto del 1000 circa; il disco di 80 m del 1100 circa, con lo stesso centro, lo contiene. Come al 1100 circa, un disco colma solo le barene dell’arcipelago, perciò i dischi di San Giorgio, di Murano e di San Trovaso non aggiungono nulla. Il disco di San Trovaso segue la regola di selezione e non prova l’esistenza di un recinto."
+            "en": "Disc of 60 m round each church whose c. 1050 status is yes, yes-c or probable and that also has a c. 1100 disc in early-1000-1100.json: 22 churches. Sixty metres is the radius the c. 1000 packet set; the c. 1100 disc of 80 m on the same centre contains it. As at c. 1100, a disc fills only the archipelago's marsh, so the discs at San Giorgio, Murano and San Trovaso add nothing. The San Trovaso disc follows the selection rule and is no evidence of a precinct. The fill at San Paternian follows the same rule (D). It does not date a reclamation or establish the plan of the church.",
+            "it": "Disco di 60 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1050 circa che abbia anche un disco del 1100 circa in early-1000-1100.json: 22 chiese. Sessanta metri è il raggio fissato dal pacchetto del 1000 circa; il disco di 80 m del 1100 circa, con lo stesso centro, lo contiene. Come al 1100 circa, un disco colma solo le barene dell’arcipelago, perciò i dischi di San Giorgio, di Murano e di San Trovaso non aggiungono nulla. Il disco di San Trovaso segue la regola di selezione e non prova l’esistenza di un recinto. Il riporto a San Paternian segue lo stesso criterio (D). Non permette di datare una bonifica né di ricostruire la pianta della chiesa."
           },
           "eligibleStatuses": [
             "yes",
@@ -2264,11 +2327,11 @@
             "san-silvestro",
             "santa-maria-formosa",
             "san-samuele",
-            "san-trovaso"
+            "san-trovaso",
+            "san-paternian"
           ],
           "noDisc": {
             "san-servolo": "No c. 1100 disc; an island church.",
-            "san-paternian": "No c. 1100 disc; stays a locator on marsh.",
             "murano-santo-stefano": "First dated mention in January 1054. An inferred marker adds no ground.",
             "murano-san-martino": "First dated mention in January 1054. An inferred marker adds no ground."
           },
@@ -2792,8 +2855,8 @@
         },
         "nuclei": {
           "rule": {
-            "en": "Each of these 21 nuclei, whose editions.c1000.massing is default-on, takes editions.c1050 equal to its editions.c1000 entry, every field unchanged (state, text, massing, households, extentHa, densityMaxPerHa, rows, anchors where given), except the entries under nuclei below, which replace it whole.",
-            "it": "Ciascuno di questi 21 nuclei, con editions.c1000.massing default-on, prende editions.c1050 uguale alla sua voce editions.c1000, ogni campo invariato (state, text, massing, households, extentHa, densityMaxPerHa, rows, anchors dove indicati), tranne le voci sotto nuclei, che la sostituiscono per intero."
+            "en": "Each of these 20 nuclei, whose editions.c1000.massing is default-on, takes editions.c1050 equal to its editions.c1000 entry, every field unchanged (state, text, massing, households, extentHa, densityMaxPerHa, rows, anchors where given), except the entries under nuclei below, which replace it whole.",
+            "it": "Ciascuno di questi 20 nuclei, con editions.c1000.massing default-on, prende editions.c1050 uguale alla sua voce editions.c1000, ogni campo invariato (state, text, massing, households, extentHa, densityMaxPerHa, rows, anchors dove indicati), tranne le voci sotto nuclei, che la sostituiscono per intero."
           },
           "ids": [
             "civitas-strip",
@@ -2815,8 +2878,7 @@
             "san-giacomo-dall-orio",
             "san-zan-degola",
             "torcello",
-            "murano",
-            "ammiana"
+            "murano"
           ]
         },
         "waterAndYards": {
@@ -2920,200 +2982,200 @@
               },
               "polygon": [
                 [
-                  12.325469,
-                  45.4439
+                  12.325809,
+                  45.44368
                 ],
                 [
-                  12.3254624,
-                  45.4439704
+                  12.3258024,
+                  45.4437504
                 ],
                 [
-                  12.3254428,
-                  45.4440397
+                  12.3257828,
+                  45.4438197
                 ],
                 [
-                  12.3254105,
-                  45.4441065
+                  12.3257505,
+                  45.4438865
                 ],
                 [
-                  12.325366,
-                  45.4441698
+                  12.325706,
+                  45.4439498
                 ],
                 [
-                  12.3253101,
-                  45.4442285
+                  12.3256501,
+                  45.4440085
                 ],
                 [
-                  12.3252438,
-                  45.4442815
+                  12.3255838,
+                  45.4440615
                 ],
                 [
-                  12.3251681,
-                  45.4443281
+                  12.3255081,
+                  45.4441081
                 ],
                 [
-                  12.3250845,
-                  45.4443673
+                  12.3254245,
+                  45.4441473
                 ],
                 [
-                  12.3249943,
-                  45.4443985
+                  12.3253343,
+                  45.4441785
                 ],
                 [
-                  12.324899,
-                  45.4444212
+                  12.325239,
+                  45.4442012
                 ],
                 [
-                  12.3248004,
-                  45.444435
+                  12.3251404,
+                  45.444215
                 ],
                 [
-                  12.3247,
-                  45.4444396
+                  12.32504,
+                  45.4442196
                 ],
                 [
-                  12.3245996,
-                  45.444435
+                  12.3249396,
+                  45.444215
                 ],
                 [
-                  12.324501,
-                  45.4444212
+                  12.324841,
+                  45.4442012
                 ],
                 [
-                  12.3244057,
-                  45.4443985
+                  12.3247457,
+                  45.4441785
                 ],
                 [
-                  12.3243155,
-                  45.4443673
+                  12.3246555,
+                  45.4441473
                 ],
                 [
-                  12.3242319,
-                  45.4443281
+                  12.3245719,
+                  45.4441081
                 ],
                 [
-                  12.3241562,
-                  45.4442815
+                  12.3244962,
+                  45.4440615
                 ],
                 [
-                  12.3240899,
-                  45.4442285
+                  12.3244299,
+                  45.4440085
                 ],
                 [
-                  12.324034,
-                  45.4441698
+                  12.324374,
+                  45.4439498
                 ],
                 [
-                  12.3239895,
-                  45.4441065
+                  12.3243295,
+                  45.4438865
                 ],
                 [
-                  12.3239572,
-                  45.4440397
+                  12.3242972,
+                  45.4438197
                 ],
                 [
-                  12.3239376,
-                  45.4439704
+                  12.3242776,
+                  45.4437504
                 ],
                 [
-                  12.323931,
-                  45.4439
+                  12.324271,
+                  45.44368
                 ],
                 [
-                  12.3239376,
-                  45.4438296
+                  12.3242776,
+                  45.4436096
                 ],
                 [
-                  12.3239572,
-                  45.4437603
+                  12.3242972,
+                  45.4435403
                 ],
                 [
-                  12.3239895,
-                  45.4436935
+                  12.3243295,
+                  45.4434735
                 ],
                 [
-                  12.324034,
-                  45.4436302
+                  12.324374,
+                  45.4434102
                 ],
                 [
-                  12.3240899,
-                  45.4435715
+                  12.3244299,
+                  45.4433515
                 ],
                 [
-                  12.3241562,
-                  45.4435185
+                  12.3244962,
+                  45.4432985
                 ],
                 [
-                  12.3242319,
-                  45.4434719
+                  12.3245719,
+                  45.4432519
                 ],
                 [
-                  12.3243155,
-                  45.4434327
+                  12.3246555,
+                  45.4432127
                 ],
                 [
-                  12.3244057,
-                  45.4434015
+                  12.3247457,
+                  45.4431815
                 ],
                 [
-                  12.324501,
-                  45.4433788
+                  12.324841,
+                  45.4431588
                 ],
                 [
-                  12.3245996,
-                  45.443365
+                  12.3249396,
+                  45.443145
                 ],
                 [
-                  12.3247,
-                  45.4433604
+                  12.32504,
+                  45.4431404
                 ],
                 [
-                  12.3248004,
-                  45.443365
+                  12.3251404,
+                  45.443145
                 ],
                 [
-                  12.324899,
-                  45.4433788
+                  12.325239,
+                  45.4431588
                 ],
                 [
-                  12.3249943,
-                  45.4434015
+                  12.3253343,
+                  45.4431815
                 ],
                 [
-                  12.3250845,
-                  45.4434327
+                  12.3254245,
+                  45.4432127
                 ],
                 [
-                  12.3251681,
-                  45.4434719
+                  12.3255081,
+                  45.4432519
                 ],
                 [
-                  12.3252438,
-                  45.4435185
+                  12.3255838,
+                  45.4432985
                 ],
                 [
-                  12.3253101,
-                  45.4435715
+                  12.3256501,
+                  45.4433515
                 ],
                 [
-                  12.325366,
-                  45.4436302
+                  12.325706,
+                  45.4434102
                 ],
                 [
-                  12.3254105,
-                  45.4436935
+                  12.3257505,
+                  45.4434735
                 ],
                 [
-                  12.3254428,
-                  45.4437603
+                  12.3257828,
+                  45.4435403
                 ],
                 [
-                  12.3254624,
-                  45.4438296
+                  12.3258024,
+                  45.4436096
                 ],
                 [
-                  12.325469,
-                  45.4439
+                  12.325809,
+                  45.44368
                 ]
               ],
               "grade": {
@@ -3511,8 +3573,8 @@
                 {
                   "use": "pen",
                   "centre": [
-                    12.32445,
-                    45.4439
+                    12.32479,
+                    45.44368
                   ],
                   "bearingDeg": 90,
                   "sizeM": [
@@ -3523,8 +3585,8 @@
                 {
                   "use": "garden",
                   "centre": [
-                    12.324305,
-                    45.444002
+                    12.324645,
+                    45.443782
                   ],
                   "bearingDeg": 135,
                   "sizeM": [
@@ -3535,8 +3597,8 @@
                 {
                   "use": "garden",
                   "centre": [
-                    12.324595,
-                    45.443798
+                    12.324935,
+                    45.443578
                   ],
                   "bearingDeg": 135,
                   "sizeM": [
@@ -3558,9 +3620,9 @@
   "terrain": {
     "water": {
       "year": 1050,
-      "workingM": -0.68,
-      "lowM": -0.93,
-      "highM": -0.44,
+      "workingM": -0.72,
+      "lowM": -0.97,
+      "highM": -0.48,
       "grade": "D",
       "note": {
         "en": "The linear fit of sea-levels.json at 1050, about 2 cm above c. 1000; the builder's run of scripts/early-sea-levels.mjs governs the values.",
@@ -3672,10 +3734,10 @@
       }
     },
     {
-      "id": "minor-island-labels",
+      "id": "san-secondo-before-1089",
       "text": {
-        "en": "San Secondo (1034) and San Giacomo in Paludo (1046) rest on later accounts and are drawn at neither c. 1050 nor c. 1100; add them as labels to both together or to neither.",
-        "it": "San Secondo (1034) e San Giacomo in Paludo (1046) si basano su resoconti tardi e non sono disegnati né al 1050 né al 1100 circa; vanno aggiunti come etichette a entrambe le edizioni o a nessuna."
+        "en": "Whether San Secondo’s nunnery stood by July 1051. The foundation in 1034 is tradition, and no record earlier than September 1089 was found. Default: not shown at c. 1050.",
+        "it": "Se il monastero di San Secondo esistesse entro il luglio 1051. La fondazione nel 1034 è tradizione e non è stata trovata alcuna attestazione anteriore al settembre 1089. Predefinito: non mostrato intorno al 1050."
       }
     },
     {

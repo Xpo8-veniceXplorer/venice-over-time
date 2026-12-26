@@ -274,6 +274,11 @@
       "title": "Corner · Ecclesiae Venetae III (1749), p. 64, oath of the bishop-elect of Equilo, December 1097",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=84",
       "rights": "Read on the page image, 26 December 2026."
+    },
+    "romanin-aurio-1097": {
+      "title": "Gift of Tiso and Pietro Aurio, May 1097, printed in Samuele Romanin, Storia documentata di Venezia I (1853), pp. 396–397",
+      "url": "https://archive.org/details/storiadocumentat01roma/page/396/mode/1up",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -951,7 +956,8 @@
           "dorigo-1995-buildings",
           "agazzi-2023",
           "baracchi-1873",
-          "cadastre-1808-c1100"
+          "cadastre-1808-c1100",
+          "romanin-aurio-1097"
         ],
         "site": "rialto-market"
       }
@@ -1075,11 +1081,11 @@
     },
     "san-servolo-early-church": {
       "note": {
-        "en": "The charter of 819 required services at San Servolo. John the Deacon names its church in 1001. The grant of 1109 or 1110 suggests it still belonged to Sant’Ilario around 1100 (date C). The island centre and the generic plan of an early lagoon church are approximate (position C, footprint C). Its actual height, roof and wall materials remain unknown (D).",
-        "it": "Il privilegio dell’819 prescriveva il servizio religioso a San Servolo. Giovanni Diacono ne nomina la chiesa nel 1001. La concessione del 1109 o 1110 suggerisce che intorno al 1100 dipendesse ancora da Sant’Ilario (data C). Il centro dell’isola e la pianta di una chiesa lagunare altomedievale tipo sono indicativi (posizione C, impronta C). L’altezza effettiva, la copertura e i materiali delle pareti restano ignoti (D)."
+        "en": "John the Deacon names the church in 1001 and a grant of 1109 or 1110 names it again. It probably stood here around 1100 (date B). Its continued dependence on Sant’Ilario is less certain. The model places a generic early lagoon church on the old convent ground, north of the later fills (position C, footprint C). Its actual height, roof and wall materials remain unknown (D).",
+        "it": "Giovanni Diacono cita la chiesa nel 1001 e una concessione del 1109 o 1110 la nomina di nuovo. È probabile che esistesse intorno al 1100 (data B). Meno certa è la continuità della dipendenza da Sant’Ilario. Il modello colloca una chiesa lagunare altomedievale tipo sul terreno dell’antico convento, a nord delle colmate successive (posizione C, impronta C). L’altezza effettiva, la copertura e i materiali delle pareti restano ignoti (D)."
       },
       "grades": {
-        "date": "C"
+        "date": "B"
       },
       "sourceIds": [
         "john-san-servolo-1001",
@@ -1089,16 +1095,34 @@
     },
     "san-teodoro-early-church": {
       "note": {
-        "en": "San Teodoro, burned in 976 and repaired, still stands beside the new San Marco at c. 1100; Dorigo sees one of its wings in the arch beside the Manin monument (date B). Its early site is disputed, and the volume keeps the place it has at c. 1000, clear of the Contarini church. The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "San Teodoro, bruciata nel 976 e restaurata, esiste ancora accanto al nuovo San Marco intorno al 1100; Dorigo ne vede un’ala nell’arco accanto al monumento a Manin (data B). Il sito originario è discusso, e il volume mantiene la posizione del 1000 circa, discosto dalla chiesa contariniana. Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "A fifteenth-century chronicle reports the demolition of San Teodoro during the rebuilding of San Marco begun in 1063. Dorigo identifies a possible surviving wing beside the chapel of San Isidoro. The marker gives an approximate location on the north side of the basilica (position C). A separate church probably no longer stood here (date C).",
+        "it": "Una cronaca del Quattrocento riferisce che San Teodoro fu demolita durante la ricostruzione di San Marco iniziata nel 1063. Dorigo riconosce una possibile ala superstite presso la cappella di Sant’Isidoro. Il punto indica un sito approssimativo sul lato nord della basilica (posizione C). Probabilmente non sorgeva più qui una chiesa autonoma (data C)."
       },
       "grades": {
-        "date": "B"
+        "position": "C",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "C"
       },
       "sourceIds": [
         "john-the-deacon-c1000",
         "dorigo-1995-buildings"
-      ]
+      ],
+      "label": {
+        "en": "San Teodoro · probable site",
+        "it": "San Teodoro · sito probabile"
+      },
+      "kind": "locator",
+      "height": 0,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.339546,
+          45.434716
+        ]
+      }
     },
     "san-zulian-early-church": {
       "note": {
@@ -1319,8 +1343,8 @@
       "height": 0,
       "surfaceColour": "rgba(129, 122, 108, 0.55)",
       "note": {
-        "en": "The old castle of the doges still stands at c. 1100 beside the new San Marco. John the Deacon records it repaired after 976 and Otto III lodging in it in 1001 (date B); MUVE calls it the 10th-century Old Castle, and Dorigo reads the inner wall of the Piazzetta portico as its west wall, 2.7 m below ground and without a foundation. The footprint is the enclosure of c. 840 (C), less the strip of about 50 m² under the south flank of the Contarini church, where the two could not both stand. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
-        "it": "Il vecchio castello dei dogi esiste ancora intorno al 1100 accanto al nuovo San Marco. Giovanni Diacono ne ricorda il restauro dopo il 976 e il soggiorno di Ottone III nel 1001 (data B); il MUVE lo chiama Castello Vecchio del X secolo, e Dorigo legge il muro interno del portico della Piazzetta come il suo muro occidentale, 2,7 m sotto il suolo e senza fondazione. L’impronta è la cinta dell’840 circa (C), meno la striscia di circa 50 m² sotto il fianco meridionale della chiesa contariniana, dove i due non potevano coesistere. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+        "en": "The old castle of the doges still stands at c. 1100 beside the new San Marco. John the Deacon records it repaired after 976 and Otto III lodging in it in 1001 (date B); MUVE calls it the 10th-century Old Castle, and Dorigo reads the inner wall of the Piazzetta portico as its west wall, 2.7 m below ground and without a foundation. The footprint is the enclosure of c. 840 (C), less the strip of about 50 m² under the south flank of the Contarini church, where the two could not both stand. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof. Galli’s seventh column on the Piazzetta front places the south wall 25.70 m from the corner of the Piazzetta and the Molo. He measured 1.5 m of wall thickness. The model extends this thickness to the west side and keeps a schematic 4 m on the other two sides. Galli also deduced a canal 7 m wide outside the west wall. It is not drawn, because no surveyed course is known to us.",
+        "it": "Il vecchio castello dei dogi esiste ancora intorno al 1100 accanto al nuovo San Marco. Giovanni Diacono ne ricorda il restauro dopo il 976 e il soggiorno di Ottone III nel 1001 (data B); il MUVE lo chiama Castello Vecchio del X secolo, e Dorigo legge il muro interno del portico della Piazzetta come il suo muro occidentale, 2,7 m sotto il suolo e senza fondazione. L’impronta è la cinta dell’840 circa (C), meno la striscia di circa 50 m² sotto il fianco meridionale della chiesa contariniana, dove i due non potevano coesistere. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura. La settima colonna del prospetto sulla Piazzetta indicata da Galli colloca il muro sud a 25,70 m dall’angolo tra la Piazzetta e il Molo. Galli misurò uno spessore di 1,5 m. Il modello lo estende al lato ovest e mantiene uno spessore schematico di 4 m sugli altri due lati. Galli dedusse anche un canale largo 7 m all’esterno del muro ovest. Non è disegnato, perché non ne conosciamo un tracciato rilevato."
       },
       "grades": {
         "height": "N",
@@ -1330,69 +1354,70 @@
       "sourceIds": [
         "lorenzoni",
         "palazzo-muve",
-        "dorigo-1995-buildings"
+        "dorigo-1995-buildings",
+        "galli-1889-plan"
       ],
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
+              12.339992,
+              45.4337353
+            ],
+            [
+              12.3407501,
+              45.4338878
+            ],
+            [
               12.3405345,
               45.4344153
             ],
             [
-              12.3408101,
-              45.433741
-            ],
-            [
-              12.3400093,
-              45.4335799
-            ],
-            [
-              12.3397338,
-              45.4342542
-            ],
-            [
-              12.33979534254976,
-              45.434266582296445
-            ],
-            [
-              12.3398024,
-              45.4342493
+              12.3401157,
+              45.434331
             ],
             [
               12.3401227,
               45.4343138
             ],
             [
-              12.340115666602228,
-              45.43433103115976
+              12.3398024,
+              45.4342493
             ],
             [
-              12.3405345,
-              45.4344153
+              12.3397954,
+              45.4342666
+            ],
+            [
+              12.3397765,
+              45.4342628
+            ],
+            [
+              12.339992,
+              45.4337353
             ]
           ],
           [
             [
-              12.3400445,
-              45.4336244
+              12.3400052,
+              45.433752
             ],
             [
-              12.3407467,
-              45.4337657
+              12.3398091,
+              45.4342319
             ],
             [
               12.3404994,
               45.4343708
             ],
             [
-              12.3397972,
-              45.4342295
+              12.3406955,
+              45.4338909
             ],
             [
-              12.3400445,
-              45.4336244
+              12.3400052,
+              45.433752
             ]
           ]
         ]
@@ -1403,8 +1428,8 @@
       "height": 0,
       "surfaceColour": "rgba(129, 122, 108, 0.55)",
       "note": {
-        "en": "The towers of the castle at c. 1100. John the Deacon names only the eastern tower, where Otto III lodged in 1001, and Dorigo reads the west side towards the brolo as a blind wall with towers, so the record, which draws three, is dated C. The footprints are the towers of c. 840 (C), less a corner of about 6 m² under the Contarini church. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
-        "it": "Le torri del castello intorno al 1100. Giovanni Diacono nomina solo la torre orientale, dove Ottone III alloggiò nel 1001, e Dorigo legge il lato occidentale verso il brolo come un muro cieco con torri; perciò la scheda, che ne disegna tre, ha data C. Le impronte sono le torri dell’840 circa (C), meno un angolo di circa 6 m² sotto la chiesa contariniana. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+        "en": "The towers of the castle at c. 1100. John the Deacon names only the eastern tower, where Otto III lodged in 1001, and Dorigo reads the west side towards the brolo as a blind wall with towers, so the record, which draws three, is dated C. The footprints are the towers of c. 840 (C), less about 108 m² of the north-west tower under the Contarini church. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof. The south-west tower is drawn just inside the corner, about 6.5 × 4.5 m, following Galli’s interpretation of two walls. The fourth side and the attribution to the early palace remain uncertain. The north-west tower follows Galli’s rectangle of about 14 × 14 m, which projects from the north wall beside the later Porta della Carta. Its east–west position is inferred. MUVE places a corner tower of the old castle where the waterfront meets the rio, at the south-east. Galli has no palace between the seventh column and the Molo before 1173, so that tower is not drawn. He reports a second tower of the same size at the eastern corner. The eastern tower drawn here keeps its schematic place.",
+        "it": "Le torri del castello intorno al 1100. Giovanni Diacono nomina solo la torre orientale, dove Ottone III alloggiò nel 1001, e Dorigo legge il lato occidentale verso il brolo come un muro cieco con torri; perciò la scheda, che ne disegna tre, ha data C. Le impronte sono le torri dell’840 circa (C), meno circa 108 m² della torre nord-occidentale sotto la chiesa contariniana. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura. La torre sud-occidentale è disegnata all’interno dell’angolo, circa 6,5 × 4,5 m, secondo la lettura di due muri proposta da Galli. Il quarto lato e l’attribuzione al primo palazzo restano incerti. La torre nord-occidentale segue il rettangolo di circa 14 × 14 m ricostruito da Galli, che sporge dal muro nord accanto alla futura Porta della Carta. La sua posizione in senso est-ovest è dedotta. Il MUVE colloca una torre angolare dell’antico castello dove il fronte sul bacino incontra il rio, a sud-est. Per Galli prima del 1173 non esisteva palazzo tra la settima colonna e il Molo, perciò quella torre non è disegnata. Galli segnala una seconda torre delle stesse dimensioni all’angolo orientale. La torre orientale qui disegnata mantiene la sua posizione schematica."
       },
       "grades": {
         "height": "N",
@@ -1414,7 +1439,8 @@
       "sourceIds": [
         "lorenzoni",
         "palazzo-muve",
-        "dorigo-1995-buildings"
+        "dorigo-1995-buildings",
+        "galli-1889-plan"
       ],
       "geometry": {
         "type": "MultiPolygon",
@@ -1422,56 +1448,48 @@
           [
             [
               [
-                12.3399388,
-                45.4336219
+                12.339992,
+                45.4337353
               ],
               [
-                12.340062,
-                45.4336466
+                12.3400721,
+                45.4337514
               ],
               [
-                12.3400974,
-                45.4335602
+                12.3400562,
+                45.4337903
               ],
               [
-                12.3399742,
-                45.4335354
+                12.3399761,
+                45.4337742
               ],
               [
-                12.3399388,
-                45.4336219
+                12.339992,
+                45.4337353
               ]
             ]
           ],
           [
             [
               [
-                12.3398289,
-                45.4342172
+                12.3396961,
+                45.4342467
               ],
               [
-                12.3397057,
-                45.4341924
+                12.3397953,
+                45.4342666
               ],
               [
-                12.3396704,
-                45.4342789
+                12.3397566,
+                45.4343617
               ],
               [
-                12.33978123798601,
-                45.43430112157674
+                12.3396574,
+                45.4343418
               ],
               [
-                12.3398024,
-                45.4342493
-              ],
-              [
-                12.339814767539833,
-                45.434251790497406
-              ],
-              [
-                12.3398289,
-                45.4342172
+                12.3396961,
+                45.4342467
               ]
             ]
           ],
@@ -1507,8 +1525,8 @@
       "height": 0,
       "surfaceColour": "rgba(129, 122, 108, 0.55)",
       "note": {
-        "en": "The palace hall at c. 1100: the palace that Pietro II Orseolo finished, with a chapel inside it, still stands within the old castle (John the Deacon). The footprint is the hall of c. 840 (C). John the Deacon dates the repairs after the fire of 976 and the works on the palace, not this hall: that it survived the fire, or was rebuilt on its old plan, is inferred, so its date at c. 1100 is C, as c. 1000, c. 1050 and c. 1120 grade it. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
-        "it": "La sala del palazzo intorno al 1100: il palazzo completato da Pietro II Orseolo, con una cappella al suo interno, esiste ancora entro il vecchio castello (Giovanni Diacono). L’impronta è la sala dell’840 circa (C). Giovanni Diacono data i restauri dopo l’incendio del 976 e i lavori del palazzo, non questa sala: che sia sopravvissuta all’incendio, o sia stata ricostruita sulla pianta precedente, è dedotto, perciò la sua data intorno al 1100 è C, come la valutano il 1000, il 1050 e il 1120 circa. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+        "en": "The palace hall at c. 1100: the palace that Pietro II Orseolo finished, with a chapel inside it, still stands within the old castle (John the Deacon). The footprint is the hall of c. 840 (C). John the Deacon dates the repairs after the fire of 976 and the works on the palace, not this hall: that it survived the fire, or was rebuilt on its old plan, is inferred, so its date at c. 1100 is C, as c. 1000, c. 1050 and c. 1120 grade it. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof. It stands in the north of the enclosure to leave the south-west court open, as Galli reads the finished wall faces there. Galli himself puts the palace on the east side.",
+        "it": "La sala del palazzo intorno al 1100: il palazzo completato da Pietro II Orseolo, con una cappella al suo interno, esiste ancora entro il vecchio castello (Giovanni Diacono). L’impronta è la sala dell’840 circa (C). Giovanni Diacono data i restauri dopo l’incendio del 976 e i lavori del palazzo, non questa sala: che sia sopravvissuta all’incendio, o sia stata ricostruita sulla pianta precedente, è dedotto, perciò la sua data intorno al 1100 è C, come la valutano il 1000, il 1050 e il 1120 circa. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura. È collocata nella parte nord della cinta per lasciare libero il cortile a sud-ovest, come Galli deduce dalle facce a vista dei muri. Galli colloca però il palazzo sul lato orientale."
       },
       "grades": {
         "height": "N",
@@ -1519,7 +1537,8 @@
         "lorenzoni",
         "palazzo-muve",
         "john-deacon-976",
-        "john-deacon-1001"
+        "john-deacon-1001",
+        "galli-1889-plan"
       ]
     },
     "ducal-basilica": {

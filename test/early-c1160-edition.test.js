@@ -226,8 +226,7 @@ test('what must not appear at c. 1160', () => {
     const { roof } = appearanceFor('c1160', id)
     assert.notEqual(roof.value, 'clay-roof-tile', id)
   }
-  assert.equal(sites.get('santa-ternita-early-church').properties.kind, 'locator')
-  assert.equal(sites.get('san-matteo-di-rialto-early-church').properties.kind, 'building')
+  for (const id of ['santa-ternita-early-church', 'san-matteo-di-rialto-early-church']) assert.equal(sites.get(id).properties.kind, 'building', id)
 })
 
 test('c. 1160 dates San Daniele by the gift to Fruttuaria of 1138 (B), with its place on the western bank still inferred', () => {

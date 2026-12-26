@@ -109,6 +109,16 @@
       "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Elemosinario",
       "access": "Coordinates read through the Wikipedia API, 9 December 2026."
     },
+    "romanin-aurio-1097": {
+      "title": "Gift of Tiso and Pietro Aurio, May 1097, printed in Samuele Romanin, Storia documentata di Venezia I (1853), pp. 396–397",
+      "url": "https://archive.org/details/storiadocumentat01roma/page/396/mode/1up",
+      "access": "Printed text read in the Internet Archive’s OCR, 26 December 2026."
+    },
+    "predelli-1220": {
+      "title": "Riccardo Predelli, I libri Commemoriali della Republica di Venezia. Regesti, I (1876), book II, no. 1, act of 11 April 1220",
+      "url": "https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i/page/n199/mode/1up",
+      "access": "Read by earlier research (research/notes/early/gaps-lagoon-medieval-sites.md); not reopened here. Dorigo, n. 75, cites the same act."
+    },
     "arsenale-note": {
       "title": "Arsenale · c. 1200 and c. 1346",
       "url": "research/notes/early/arsenale.md",
@@ -373,6 +383,16 @@
       "title": "Corner · Notizie storiche (1758), p. 348. The priest of Sant’Agata and the salt pans",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n417/mode/1up",
       "access": "Citation only."
+    },
+    "corner-secondo-1089": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 31, grant to Santi Secondo ed Erasmo, September 1089",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n47/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Vitale Falier’s grant, indiction 13, from a copy of 1276 quoted in a judgment of 1284. It names the church and those who live there, not nuns or the island."
+    },
+    "corner-secondo-1089-end": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 32, end of the grant of 1089 and judgment of 1284",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n48/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. The judgment traces the convent’s claimed water in a way that fits the present island."
     }
   },
   "anchors": [
@@ -428,18 +448,19 @@
     {
       "id": "rivoaltum-forum",
       "label": {
-        "en": "Rivoaltum forum between San Demetrio and Santi Apostoli",
-        "it": "Foro di Rivoalto tra San Demetrio e i Santi Apostoli"
+        "en": "Forum at Rialto, on an unnamed bank",
+        "it": "Foro a Rialto, su una riva non precisata"
       },
       "earliest": 942,
       "latest": 959,
       "primaryRecord": "John the Deacon, p. 137",
       "sourceIds": [
-        "dorigo-1995"
+        "dorigo-1995",
+        "agazzi-2023"
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "John the Deacon, p. 137, names only “Rivoalto foro”, no church. Dorigo takes the location between the two churches from a deed of September 1112 (ASVe, Codice diplomatico veneziano 480), so the date is B and the location C."
+      "note": "John the Deacon, p. 137, names only “Rivoalto foro”, with no bank and no church. The grade B covers the date. Dorigo infers a site on the San Bartolomeo bank, between San Demetrio and Santi Apostoli, near the later mint (C). His n. 52 for the forum cites only John; his n. 53, the deed of September 1112, is for the mint. Agazzi identifies the forum with present-day Rialto."
     },
     {
       "id": "otto-i-967",
@@ -865,21 +886,39 @@
       "note": "The day was read for the c. 1120 packet (early-1120.json, consecration-day-1094)."
     },
     {
+      "id": "san-secondo-1089",
+      "label": {
+        "en": "San Secondo first recorded: Vitale Falier’s grant to the church of Santi Secondo ed Erasmo",
+        "it": "Prima attestazione di San Secondo: la concessione di Vitale Falier alla chiesa dei Santi Secondo ed Erasmo"
+      },
+      "earliest": 1089,
+      "latest": 1089,
+      "primaryRecord": "Grant of September 1089, indiction 13, in a copy of 1276 quoted in a judgment of 1284",
+      "sourceIds": [
+        "corner-secondo-1089",
+        "corner-secondo-1089-end"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Grade A is for the date. The grant names the church and those who live there, but no nuns or island; the position is C."
+    },
+    {
       "id": "aurio-1097",
       "label": {
-        "en": "Aurio brothers give a row of shops in the Rialto market to the doge and people",
-        "it": "I fratelli Aurio donano una fila di botteghe del mercato di Rialto al doge e al popolo"
+        "en": "Aurio brothers give their existing row of shops in the Rialto market to the doge and people",
+        "it": "I fratelli Aurio donano al doge e al popolo la loro fila di botteghe già esistente nel mercato di Rialto"
       },
       "earliest": 1097,
       "latest": 1097,
       "primaryRecord": "CDV nr. 354, May 1097",
       "sourceIds": [
+        "romanin-aurio-1097",
         "dorigo-1995",
         "agazzi-2023"
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "A gift to an existing market, not its foundation."
+      "note": "The deed gives “unum ordinem nostrum de stationibus … positum in mercato de Rivoalto”, one end on the canal and one side against the Gradenigo shops. The row and the market already existed. The gift changed who owned one row; it did not found the market or transfer all of it."
     },
     {
       "id": "san-silvestro-1098",
@@ -900,18 +939,20 @@
     {
       "id": "arsenale-1104",
       "label": {
-        "en": "Arsenale founded (tradition)",
-        "it": "Fondazione dell’Arsenale (tradizione)"
+        "en": "Traditional founding date of the Arsenale",
+        "it": "Data tradizionale di fondazione dell’Arsenale"
       },
       "earliest": 1104,
       "latest": 1104,
       "primaryRecord": null,
       "sourceIds": [
-        "arsenale-note"
+        "arsenale-note",
+        "dorigo-1995",
+        "predelli-1220"
       ],
       "grade": "D",
       "secondaryOnly": true,
-      "note": "Rests on an 1825 plaque. Dorigo argues for a 12th-century yard."
+      "note": "Tradition only; no document read supports it. The link to a plaque of 1825 comes from the search text of a Ca’ Foscari thesis: neither the thesis nor the plaque’s wording was read, and a plaque of 1825 would not be evidence for 1104. Dorigo treats the state yard together with the market’s growth in the last decades of the 12th century. The first specific record read is the act of 11 April 1220, which names the arsena as a boundary."
     },
     {
       "id": "fires-1106",
@@ -1053,12 +1094,12 @@
         "it": "Mercato di Rialto"
       },
       "c1000": {
-        "en": "Forum on the San Bartolomeo side; slaughter market across the canal.",
-        "it": "Foro sul lato di San Bartolomeo; macello oltre il canale."
+        "en": "John the Deacon names a forum at Rialto in 942–959 and a slaughter market in 976, but no bank for either. The scene follows Dorigo: the forum on the San Bartolomeo side, the slaughter market across the canal (C).",
+        "it": "Giovanni Diacono nomina un foro a Rialto nel 942–959 e un mercato del macello nel 976, senza precisare la riva di nessuno dei due. La scena segue Dorigo: il foro dalla parte di San Bartolomeo, il macello oltre il canale (C)."
       },
       "c1100": {
-        "en": "Rows of timber shops on Gradenigo and Aurio land; San Giovanni Elemosinario.",
-        "it": "File di botteghe lignee su terre Gradenigo e Aurio; San Giovanni Elemosinario."
+        "en": "Rows of timber shops at San Giovanni Elemosinario. The Gradenigo and Aurio families held shops here; in May 1097 the Aurio brothers gave one existing row to the doge and people.",
+        "it": "File di botteghe lignee a San Giovanni Elemosinario. I Gradenigo e gli Aurio vi possedevano botteghe; nel maggio 1097 i fratelli Aurio ne donarono una fila già esistente al doge e al popolo."
       },
       "grades": {
         "position": "C",
@@ -1068,6 +1109,7 @@
         "date": "B"
       },
       "sourceIds": [
+        "romanin-aurio-1097",
         "dorigo-1995",
         "agazzi-2023"
       ]
@@ -1083,15 +1125,16 @@
         "it": "Assente."
       },
       "c1100": {
-        "en": "Absent; the 1104 date is tradition.",
-        "it": "Assente; la data del 1104 è tradizione."
+        "en": "Not drawn: no state yard is recorded by 1100. The founding date of 1104 is later tradition, and the first specific record read is of 11 April 1220.",
+        "it": "Non disegnato: nessun cantiere di Stato è attestato entro il 1100. La fondazione nel 1104 è una tradizione posteriore e la prima attestazione specifica letta è dell’11 aprile 1220."
       },
       "grades": {
         "date": "C"
       },
       "sourceIds": [
         "arsenale-note",
-        "dorigo-1995"
+        "dorigo-1995",
+        "predelli-1220"
       ],
       "placeId": "arsenale"
     },
@@ -1349,8 +1392,8 @@
       "id": "san-teodoro",
       "name": "San Teodoro",
       "c1000": "yes",
-      "c1100": "yes",
-      "evidence": "Burned 976.",
+      "c1100": "yes-c",
+      "evidence": "Fire in 976 (B). Repaired according to a late chronicle (C). Probably pulled down or incorporated in San Marco during the rebuilding begun in 1063 (C).",
       "locator": {
         "coordinate": [
           12.340367,
@@ -2224,9 +2267,9 @@
     {
       "id": "san-paternian",
       "name": "San Paternian",
-      "c1000": "unknown",
+      "c1000": "yes-c",
       "c1100": "yes",
-      "evidence": "December 1097: Giovanni Causatorta, notary of the palace, is “plebanum S. Paterniani” (Corner III, p. 64). Dandolo (p. 225) names the church in the April 1106 fire; the annals list 23 names against a count of 24 (Simonsfeld, n. 7).",
+      "evidence": "Gelichi, Ferri and Moine cite a 10th-century record, not read here (C). Only a point on the later parcel is shown at c. 1000. December 1097: Giovanni Causatorta, notary of the palace, is “plebanum S. Paterniani” (Corner III, p. 64). Dandolo (p. 225) names the church in the April 1106 fire; the annals list 23 names against a count of 24 (Simonsfeld, n. 7).",
       "locator": {
         "coordinate": [
           12.334286,
@@ -2242,7 +2285,8 @@
         "corner-paternian-1097",
         "dandolo-pastorello",
         "annales-venetici-breves",
-        "events"
+        "events",
+        "gelichi-ferri-moine-2017"
       ]
     },
     {
@@ -2324,8 +2368,8 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 60 m around each church whose c. 1000 status is yes or yes-c.",
-            "it": "Disco di 60 m attorno a ogni chiesa con stato yes o yes-c per il 1000 circa."
+            "en": "Discs of 60 m around the selected churches. San Paternian is a locator only on the marsh, without made ground at c. 1000.",
+            "it": "Dischi di 60 m attorno alle chiese selezionate. San Paternian è un punto sulla palude, senza riporto intorno al 1000."
           },
           "eligibleStatuses": [
             "yes",
@@ -2340,8 +2384,8 @@
         {
           "id": "rialto-forum",
           "text": {
-            "en": "Forum between San Bartolomeo and Santi Apostoli; unbuilt slaughter ground across the canal.",
-            "it": "Foro tra San Bartolomeo e i Santi Apostoli; area del macello non edificata oltre il canale."
+            "en": "Forum placed between San Bartolomeo and Santi Apostoli, after Dorigo (C), since John the Deacon names no bank; unbuilt slaughter ground across the canal.",
+            "it": "Foro collocato tra San Bartolomeo e i Santi Apostoli, secondo Dorigo (C), poiché Giovanni Diacono non precisa la riva; area del macello non edificata oltre il canale."
           },
           "grades": {
             "position": "C",
@@ -2697,8 +2741,8 @@
         "it": "1100 circa · La basilica dei Contarini"
       },
       "note": {
-        "en": "The new San Marco, consecrated in 1094, rises with low brick domes beside the old ducal castle. Parishes now divide the city into confinia, and since 1097 a row of public shops has stood in the Rialto market. Most houses are still timber, a few years before the fires of 1106; no picture or survey survives.",
-        "it": "Il nuovo San Marco, consacrato nel 1094, si innalza con basse cupole in laterizio accanto al vecchio castello ducale. Le parrocchie dividono ormai la città in confinia, e dal 1097 una fila di botteghe pubbliche sorge nel mercato di Rialto. Quasi tutte le case sono ancora di legno, pochi anni prima degli incendi del 1106; non sopravvive alcuna immagine né rilievo."
+        "en": "The new San Marco, consecrated in 1094, rises with low brick domes beside the old ducal castle. Parishes now divide the city into confinia, and in May 1097 the Aurio brothers gave an existing row of shops in the Rialto market to the doge and people. Most houses are still timber, a few years before the fires of 1106; no picture or survey survives.",
+        "it": "Il nuovo San Marco, consacrato nel 1094, si innalza con basse cupole in laterizio accanto al vecchio castello ducale. Le parrocchie dividono ormai la città in confinia, e nel maggio 1097 i fratelli Aurio donarono al doge e al popolo una fila di botteghe già esistente nel mercato di Rialto. Quasi tutte le case sono ancora di legno, pochi anni prima degli incendi del 1106; non sopravvive alcuna immagine né rilievo."
       }
     }
   },
