@@ -39,12 +39,17 @@
     "id": "pre1000-land-and-water-use-canal-widths",
     "areaEditions": [
       "rivoalto/c700",
-      "rivoalto/c840"
+      "rivoalto/c840",
+      "rivoalto/c1000",
+      "rivoalto/c1050",
+      "rivoalto/c1100",
+      "rivoalto/c1120",
+      "rivoalto/c1160"
     ],
     "status": "source",
     "text": {
-      "en": "No canal or rio width before 1100 has been measured inside Venice; the model's widths for c. 840 and c. 1000 rest on comparisons with Costanziaco and Comacchio.",
-      "it": "Nessuna larghezza di canale o di rio anteriore al 1100 è stata misurata a Venezia; le larghezze del modello per l'840 e il Mille circa si basano sul confronto con Costanziaco e Comacchio."
+      "en": "No canal or rio width before 1100 has been measured inside Venice; the model's widths for c. 840 and c. 1000 rest on comparisons with Costanziaco and Comacchio. The 16 m width of the rio Batario, drawn from c. 1000 to c. 1160, is also inferred.",
+      "it": "Nessuna larghezza di canale o di rio anteriore al 1100 è stata misurata a Venezia; le larghezze del modello per l'840 e il Mille circa si basano sul confronto con Costanziaco e Comacchio. Anche la larghezza di 16 m del rio Batario, disegnato dal 1000 al 1160 circa, è dedotta."
     },
     "settle": {
       "en": "Cores or trench sections across a filled early rio, such as the rio Batario under Piazza San Marco or the rio di San Giovanni at Rialto, giving both banks and the bed with dates.",

@@ -1212,14 +1212,35 @@
       "relevance": "low",
       "findings": [
         {
-          "claim": "In the Ghiacciaia/Campo Rialto quarter of Altino an apsed building of 20 × 14.5 m replaced earlier houses from the 4th–5th century; the road was kept up to at least the 6th century; the last phase (second half of the 5th–6th century) is the stripping of the building and the road and the final abandonment of the area.",
-          "locator": "periods 2–1",
+          "claim": "The excavated quarter, called Ghiacciaia/Campo Rialto by the excavators, lies east of the monumental area identified from aerial photographs. It is the area surveyed in 2012–2014. Tirelli uses the name Campo Rialto for the forum quarter west of Ghiacciaia.",
+          "locator": "pp. 2–4, figs 1 and 3; Tirelli 2018, p. 9",
           "evidence": "excavation",
           "grade": "C",
-          "modelUse": "Altino 421: this quarter still built up; c. 540: being stripped; c. 700: no standing buildings here."
+          "modelUse": "Altino: place the quarter in the Ghiacciaia locality, not in the forum quarter. The trench itself stays unlocated."
+        },
+        {
+          "claim": "From the 2nd or 3rd century a house (Structure 2) was dismantled and an apsed building of 20 × 14.5 m (Structure 1) was put up in its place. The conclusions leave open whether it belongs to the 2nd century or later.",
+          "locator": "p. 1; period 1, phase 2, pp. 13–14; p. 18",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Altino 421: the apsed building was probably still standing."
+        },
+        {
+          "claim": "A second house (Structure 3) was demolished during the life of the apsed building; its robber trenches held material from the 4th–5th century onward. The road held until at least the 6th century.",
+          "locator": "p. 16",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Altino 421: this house may already have been taken down while the apsed building still stood. This does not date the apsed building's construction."
+        },
+        {
+          "claim": "The last phase (second half of the 5th–6th century) is the stripping of the apsed building and the road and the final abandonment of the area.",
+          "locator": "period 1, phase 1, p. 16; p. 19",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 540: being stripped or already stripped; c. 700: no standing buildings here."
         }
       ],
-      "limits": "Preliminary report. Read through a full-text crawl of the repository record."
+      "limits": "Preliminary report: the excavators call the dates indicative and open to revision (p. 5). Re-read from the published PDF on 26 December 2026, pp. 1–5 and 12–19."
     },
     {
       "id": "gaddi-et-al-2025-grado-palisades",
