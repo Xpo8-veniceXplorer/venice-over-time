@@ -98,7 +98,8 @@ const placeRecord = (place, history = []) => {
     id: place.id, name: place.name, aliases: place.aliases ?? [], district: place.district, era,
     coordinate: place.coordinate, coordinateSource: place.coordinateSource,
     observations: withHistory([...observations.values()], history).map(item => ({
-      year: item.year, dateLabel: item.dateLabel, title: item.title, text: item.text, source: item.source, url: item.url,
+      year: item.year, dateLabel: item.dateLabel, title: item.title, text: item.text,
+      source: item.sourceIt ? { en: item.source, it: item.sourceIt } : item.source, url: item.url,
       citations: (item.citations ?? []).map(({ title, url }) => ({ title, url })),
     })),
     forms: detailedSiteIds.includes(place.id) ? evidenceEditionIds.map(edition => {

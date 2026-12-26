@@ -209,7 +209,12 @@ const areas = {
 const north = 'northern-lagoon'
 const edge = 'lido-mainland-edge'
 
-const observation = (year, title, text, source) => ({ year, title, text, source: source.title.en, sourceIt: source.title.it, url: source.url })
+// A reconstruction year orders the observations. Keep its approximate label on the map and in the static timelines.
+// Independently dated records such as the donation of 819 retain their own dates.
+const observation = (year, title, text, source) => ({
+  year, dateLabel: editionData.find(era => era.year === year && era.id.startsWith('c'))?.label,
+  title, text, source: source.title.en, sourceIt: source.title.it, url: source.url,
+})
 // An observation of c. 1000 describes that edition only; c. 1200 and later keep the observation they had before it.
 const atYear1000 = (/** @type {ReturnType<typeof observation>} */ entry) => ({ ...entry, until: 1000 })
 // The same for c. 1050: an observation of c. 1050 describes that edition only.

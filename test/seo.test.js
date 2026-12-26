@@ -113,6 +113,11 @@ test('each place and date has its own page in both languages, with its history, 
       assert.ok(documents.has(target) || pages.some(entry => entry[3] === pathname) || pathname === '/third-party-notices.txt', `${file}: ${href}`)
     }
   }
+  const murano = documents.get('it/places/early-murano/index.html')
+  assert.match(murano, /540 circa.*La prima sponda alle ex Conterie.*Lo scavo delle Conterie/s)
+  assert.match(murano, /1000 circa.*La promessa di Michele al vescovo Valerio/s)
+  assert.doesNotMatch(murano, /The Conterie excavation|Michael’s promise to Bishop Valerius/)
+  assert.match(documents.get('places/early-murano/index.html'), /c\. 540.*The Conterie excavation/s)
   for (const place of index.places) for (const event of place.observations) for (const [locale, prefix] of [['en', ''], ['it', 'it/']])
     assert.ok(documents.get(`${prefix}places/${place.id}/index.html`).includes(escape(event.text[locale] ?? event.text)), place.id)
 })

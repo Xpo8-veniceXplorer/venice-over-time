@@ -20,17 +20,18 @@ for (const [locale, prePort, port, transition, episcopal, before1008, raised, or
     assert.deepEqual([...timeline.matchAll(/\?era=([^"]+)"/g)].map(([, id]) => id), editions)
     const article = html.match(/<article id="read-early-torcello">.*?<\/article>/s)[0]
     const observations = [...article.matchAll(/<section><h3>(.*?)<\/h3>.*?<a href="([^"]+)"/gs)]
+    const around = year => locale === 'it' ? `${year} circa` : `c. ${year}`
     assert.deepEqual(observations.map(([, heading, source]) => [heading, source]), [
       [`421 · ${prePort}`, prePortSource],
-      [`540 · ${port}`, excavationSource],
-      [`700 · ${transition}`, excavationSource],
-      [`840 · ${episcopal}`, excavationSource],
-      [`1000 · ${before1008}`, cathedralSource],
-      [`1050 · ${raised}`, cathedralSource],
-      [`1100 · ${orseolo}`, cathedralSource],
-      [`1120 · ${campanile}`, cathedralSource],
-      [`1160 · ${campanile}`, cathedralSource],
-      [`1200 · ${cathedral}`, cathedralSource],
+      [`${around(540)} · ${port}`, excavationSource],
+      [`${around(700)} · ${transition}`, excavationSource],
+      [`${around(840)} · ${episcopal}`, excavationSource],
+      [`${around(1000)} · ${before1008}`, cathedralSource],
+      [`${around(1050)} · ${raised}`, cathedralSource],
+      [`${around(1100)} · ${orseolo}`, cathedralSource],
+      [`${around(1120)} · ${campanile}`, cathedralSource],
+      [`${around(1160)} · ${campanile}`, cathedralSource],
+      [`${around(1200)} · ${cathedral}`, cathedralSource],
     ])
     assert.match(article, locale === 'it'
       ? /all’inizio dell’VIII secolo.*Area 6000.*argilla compatta.*possibile presenza di un assito.*soglie in pietra.*XIII–XV secolo.*incerti.*posizione dell’ingresso/

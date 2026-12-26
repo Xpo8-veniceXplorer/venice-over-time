@@ -56,7 +56,7 @@ ${main.replaceAll('href="~/', `href="${root}/${home}`).replaceAll('src="~/', `sr
   const placePage = place => {
     const district = districts.get(place.id)
     const events = place.observations.map(item => `<li class="event"><span class="event__date">${h(when(item))}</span><h3>${h(local(item.title))}</h3><p>${h(local(item.text))}</p>
-      <p class="event__sources">${[link(item.url, item.source), ...item.citations.map(cite => link(cite.url, local(cite.title)))].join(' ')}</p></li>`).join('')
+      <p class="event__sources">${[link(item.url, local(item.source)), ...item.citations.map(cite => link(cite.url, local(cite.title)))].join(' ')}</p></li>`).join('')
     const forms = place.forms.filter(form => form.state !== 'absent').map(form =>
       `${link('~/' + datePath(form.edition), shortLabel(eras.find(era => era.id === form.edition)))}<span>${h(local(form.form))}</span>`)
     const near = index.places.filter(other => other !== place && districts.get(other.id) === district)
