@@ -130,7 +130,7 @@ test('southern lagoon locators separate the people of 996 and the tithe lists fr
         const parts = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
         return parts.some(([outer, ...holes]) => insideFootprint(coordinate, outer) && !holes.some(ring => insideFootprint(coordinate, ring)))
       })
-      assert.equal(cell.properties.classification, 'mudflat')
+      assert.equal(cell.properties.classification, water === 'low' ? 'marsh' : 'mudflat')
     }
   }
 })

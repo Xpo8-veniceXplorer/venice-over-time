@@ -274,16 +274,46 @@
       "title": "F. Corner · Notizie storiche (1758), p. 273, San Giovanni Grisostomo",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n340/mode/1up",
       "rights": "Citation only."
+    },
+    "cadastre-1808-ternita": {
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register, parcel BV (way/11206 and way/11205), Santa Ternita with adjoining rooms, reg. 6bis, p. 210",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. The larger outline gives a site and approximate axis, not a medieval plan."
+    },
+    "corner-ternita": {
+      "title": "Flaminio Corner, Ecclesiae Venetae V, from p. 159, gift by Helica Ziani",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n179/mode/1up",
+      "rights": "Citation only."
     }
   },
   "features": [
     {
       "type": "Feature",
       "geometry": {
-        "type": "Point",
+        "type": "Polygon",
         "coordinates": [
-          12.34872,
-          45.43728
+          [
+            [
+              12.3489471,
+              45.437285
+            ],
+            [
+              12.3491372,
+              45.4371933
+            ],
+            [
+              12.3490429,
+              45.437097
+            ],
+            [
+              12.3488528,
+              45.4371887
+            ],
+            [
+              12.3489471,
+              45.437285
+            ]
+          ]
         ]
       },
       "properties": {
@@ -291,26 +321,28 @@
         "eras": [
           "c1160"
         ],
-        "kind": "locator",
-        "height": 0,
+        "kind": "building",
+        "height": 7,
         "label": {
           "en": "Santa Ternita · early church",
           "it": "Santa Ternita · prima chiesa"
         },
         "note": {
-          "en": "A sale of February 1130 at Santa Ternita conveys half a stone house with a vineyard, a garden, a fishpond, a well and an oven (CDV nr. 708, read through Dorigo, n. 81; date B). The model’s Olivolo tidal channel covers the parish core and the whole of the church’s disc, so no volume can stand there and the church is a locator at its parish core (position C), without a hamlet; see the departures in the settlement note.",
-          "it": "Una vendita del febbraio 1130 a Santa Ternita trasferisce metà di una casa di pietra con vigna, orto, peschiera, pozzo e forno (CDV nr. 708, letto tramite Dorigo, n. 81; data B). Il canale di marea di Olivolo del modello copre il nucleo parrocchiale e tutto il disco della chiesa, perciò non vi può sorgere un volume e la chiesa è un indicatore sul suo nucleo parrocchiale (posizione C), senza abitato; si vedano gli scostamenti nella nota sugli insediamenti."
+          "en": "In February 1130 Domenico Justo sold half a stone house at Santa Ternita with a vineyard, garden, fishpond, well and oven (CDV 708, in Dorigo, n. 81). The sale names the place (B). A gift of 1140 or 1148 names the district. The church’s presence by 1160 is inferred (C). Its position follows parcel BV in the 1808 register. The model sets a typical 13 × 18 m church along the larger outline (C). Its actual plan, wall height, materials and roof are unknown. The sale does not locate the house.",
+          "it": "Nel febbraio 1130 Domenico Justo vendette metà di una casa di pietra a Santa Ternita con vigna, orto, peschiera, pozzo e forno (CDV 708, in Dorigo, nota 81). La vendita attesta il toponimo (B). Una donazione del 1140 o 1148 nomina il confinio. Si presume che la chiesa esistesse nel 1160 (C). La posizione segue la particella BV del catasto del 1808. Il modello dispone un edificio tipo di 13 × 18 m lungo la sagoma maggiore (C). Pianta effettiva, altezza dei muri, materiali e tetto sono ignoti. L’atto non localizza la casa."
         },
         "grades": {
           "position": "C",
-          "footprint": "N",
-          "height": "N",
-          "roof": "N",
-          "appearance": "N",
-          "date": "B"
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
         },
         "sourceIds": [
-          "dorigo-1995-buildings"
+          "dorigo-1995-buildings",
+          "cadastre-1808-ternita",
+          "corner-ternita"
         ],
         "site": "santa-ternita"
       }
@@ -1082,10 +1114,12 @@
     },
     "san-teodoro-early-church": {
       "note": {
-        "en": "San Teodoro, burned in 976 and repaired, still stands beside San Marco at c. 1120; the fire notices of 1106 do not name it (date B). The volume is drawn as at c. 1100 (position C, footprint C); its real height, roof and fabric remain unknown (D). At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
-        "it": "San Teodoro, bruciata nel 976 e riparata, sorge ancora accanto a San Marco intorno al 1120; le notizie degli incendi del 1106 non la nominano (data B). Il volume è disegnato come intorno al 1100 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D). Intorno al 1160 è disegnata come intorno al 1120: nessuna fonte del 1121–1160 letta la modifica."
+        "en": "A fifteenth-century chronicle reports the demolition of San Teodoro during the rebuilding of San Marco begun in 1063. Dorigo identifies a possible surviving wing beside the chapel of San Isidoro. The marker gives an approximate location on the north side of the basilica (position C). A separate church probably no longer stood here (date C). Its absence from accounts of the fires of 1106 tells us little about its fate.",
+        "it": "Una cronaca del Quattrocento riferisce che San Teodoro fu demolita durante la ricostruzione di San Marco iniziata nel 1063. Dorigo riconosce una possibile ala superstite presso la cappella di Sant’Isidoro. Il punto indica un sito approssimativo sul lato nord della basilica (posizione C). Probabilmente non sorgeva più qui una chiesa autonoma (data C). Il silenzio delle fonti sugli incendi del 1106 dice poco sulla sua sorte."
       },
-      "grades": {},
+      "grades": {
+        "date": "C"
+      },
       "sourceIds": []
     },
     "san-zulian-early-church": {
@@ -1184,27 +1218,33 @@
     },
     "ducal-castrum": {
       "note": {
-        "en": "The old castle of the doges at c. 1120, as at c. 1100. Dandolo has some part of the palace burn on 5 April 1106, and the Emperor Henry V lodged in the palace in March 1116, so it stood in use (date B for the castle; the stay is known only through Dandolo). No record dates a change of form. The footprint is the enclosure of c. 840 (C), less the strip under the Contarini church. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
-        "it": "Il vecchio castello dei dogi intorno al 1120, come intorno al 1100. Dandolo fa bruciare una parte del palazzo il 5 aprile 1106, e l’imperatore Enrico V alloggiò nel palazzo nel marzo 1116, perciò era in uso (data B per il castello; il soggiorno è noto solo tramite Dandolo). Nessuna fonte data un cambiamento di forma. L’impronta è la cinta dell’840 circa (C), meno la striscia sotto la chiesa contariniana. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come una pianta a terra senza altezza né copertura. Intorno al 1160 è disegnato come intorno al 1120: nessuna fonte del 1121–1160 letta lo modifica."
+        "en": "The old castle of the doges at c. 1120, as at c. 1100. Dandolo has some part of the palace burn on 5 April 1106, and the Emperor Henry V lodged in the palace in March 1116, so it stood in use (date B for the castle; the stay is known only through Dandolo). No record dates a change of form. The footprint is the enclosure of c. 840 (C), less the strip under the Contarini church. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it. Galli’s seventh column on the Piazzetta front places the south wall 25.70 m from the corner of the Piazzetta and the Molo. He measured 1.5 m of wall thickness. The model extends this thickness to the west side and keeps a schematic 4 m on the other two sides. Galli also deduced a canal 7 m wide outside the west wall. It is not drawn, because no surveyed course is known to us.",
+        "it": "Il vecchio castello dei dogi intorno al 1120, come intorno al 1100. Dandolo fa bruciare una parte del palazzo il 5 aprile 1106, e l’imperatore Enrico V alloggiò nel palazzo nel marzo 1116, perciò era in uso (data B per il castello; il soggiorno è noto solo tramite Dandolo). Nessuna fonte data un cambiamento di forma. L’impronta è la cinta dell’840 circa (C), meno la striscia sotto la chiesa contariniana. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come una pianta a terra senza altezza né copertura. Intorno al 1160 è disegnato come intorno al 1120: nessuna fonte del 1121–1160 letta lo modifica. La settima colonna del prospetto sulla Piazzetta indicata da Galli colloca il muro sud a 25,70 m dall’angolo tra la Piazzetta e il Molo. Galli misurò uno spessore di 1,5 m. Il modello lo estende al lato ovest e mantiene uno spessore schematico di 4 m sugli altri due lati. Galli dedusse anche un canale largo 7 m all’esterno del muro ovest. Non è disegnato, perché non ne conosciamo un tracciato rilevato."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "galli-1889-plan"
+      ]
     },
     "ducal-castrum-towers": {
       "note": {
-        "en": "The towers of the castle at c. 1120, as at c. 1100: John the Deacon names only the eastern tower, so the record, which draws three, is dated C. No source gives their height, and after 900 the detailed site takes no grade D, so they are drawn as plans on the ground without height or roof. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
-        "it": "Le torri del castello intorno al 1120, come intorno al 1100: Giovanni Diacono nomina solo la torre orientale, perciò la scheda, che ne disegna tre, ha data C. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò sono disegnate come piante a terra senza altezza né copertura. Intorno al 1160 è disegnato come intorno al 1120: nessuna fonte del 1121–1160 letta lo modifica."
+        "en": "The towers of the castle at c. 1120, as at c. 1100: John the Deacon names only the eastern tower, so the record, which draws three, is dated C. No source gives their height, and after 900 the detailed site takes no grade D, so they are drawn as plans on the ground without height or roof. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it. The south-west tower is drawn just inside the corner, about 6.5 × 4.5 m, following Galli’s interpretation of two walls. The fourth side and the attribution to the early palace remain uncertain. The north-west tower follows Galli’s rectangle of about 14 × 14 m, which projects from the north wall beside the later Porta della Carta. Its east–west position is inferred. MUVE places a corner tower of the old castle where the waterfront meets the rio, at the south-east. Galli has no palace between the seventh column and the Molo before 1173, so that tower is not drawn. He reports a second tower of the same size at the eastern corner. The eastern tower drawn here keeps its schematic place.",
+        "it": "Le torri del castello intorno al 1120, come intorno al 1100: Giovanni Diacono nomina solo la torre orientale, perciò la scheda, che ne disegna tre, ha data C. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò sono disegnate come piante a terra senza altezza né copertura. Intorno al 1160 è disegnato come intorno al 1120: nessuna fonte del 1121–1160 letta lo modifica. La torre sud-occidentale è disegnata all’interno dell’angolo, circa 6,5 × 4,5 m, secondo la lettura di due muri proposta da Galli. Il quarto lato e l’attribuzione al primo palazzo restano incerti. La torre nord-occidentale segue il rettangolo di circa 14 × 14 m ricostruito da Galli, che sporge dal muro nord accanto alla futura Porta della Carta. La sua posizione in senso est-ovest è dedotta. Il MUVE colloca una torre angolare dell’antico castello dove il fronte sul bacino incontra il rio, a sud-est. Per Galli prima del 1173 non esisteva palazzo tra la settima colonna e il Molo, perciò quella torre non è disegnata. Galli segnala una seconda torre delle stesse dimensioni all’angolo orientale. La torre orientale qui disegnata mantiene la sua posizione schematica."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "galli-1889-plan"
+      ]
     },
     "ducal-castrum-hall": {
       "note": {
-        "en": "The palace hall at c. 1120 is the hall of c. 1100, the palace Pietro II Orseolo finished within the old castle (John the Deacon), on the footprint of the hall of c. 840 (C). The annals record that the fire of 5 April 1106 burned San Marco with the doge’s palace, and Dandolo has it burn some part of the chapel and palace; Dandolo also has Henry V lodge in the palace in March 1116, so the palace was in use again. That this hall survived the fire is inferred (date C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
-        "it": "La sala del palazzo intorno al 1120 è quella del 1100 circa, il palazzo completato da Pietro II Orseolo entro il vecchio castello (Giovanni Diacono), sull’impronta della sala dell’840 circa (C). Gli annali registrano che l’incendio del 5 aprile 1106 bruciò San Marco con il palazzo del doge, e Dandolo ne fa bruciare una parte della cappella e del palazzo; Dandolo fa anche alloggiare Enrico V nel palazzo nel marzo 1116, perciò il palazzo era di nuovo in uso. Che questa sala sia sopravvissuta all’incendio è dedotto (data C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnata come una pianta a terra senza altezza né copertura. Intorno al 1160 è disegnato come intorno al 1120: nessuna fonte del 1121–1160 letta lo modifica."
+        "en": "The palace hall at c. 1120 is the hall of c. 1100, the palace Pietro II Orseolo finished within the old castle (John the Deacon), on the footprint of the hall of c. 840 (C). The annals record that the fire of 5 April 1106 burned San Marco with the doge’s palace, and Dandolo has it burn some part of the chapel and palace; Dandolo also has Henry V lodge in the palace in March 1116, so the palace was in use again. That this hall survived the fire is inferred (date C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof. At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it. It stands in the north of the enclosure to leave the south-west court open, as Galli reads the finished wall faces there. Galli himself puts the palace on the east side.",
+        "it": "La sala del palazzo intorno al 1120 è quella del 1100 circa, il palazzo completato da Pietro II Orseolo entro il vecchio castello (Giovanni Diacono), sull’impronta della sala dell’840 circa (C). Gli annali registrano che l’incendio del 5 aprile 1106 bruciò San Marco con il palazzo del doge, e Dandolo ne fa bruciare una parte della cappella e del palazzo; Dandolo fa anche alloggiare Enrico V nel palazzo nel marzo 1116, perciò il palazzo era di nuovo in uso. Che questa sala sia sopravvissuta all’incendio è dedotto (data C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnata come una pianta a terra senza altezza né copertura. Intorno al 1160 è disegnato come intorno al 1120: nessuna fonte del 1121–1160 letta lo modifica. È collocata nella parte nord della cinta per lasciare libero il cortile a sud-ovest, come Galli deduce dalle facce a vista dei muri. Galli colloca però il palazzo sul lato orientale."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "galli-1889-plan"
+      ]
     },
     "ducal-basilica": {
       "note": {

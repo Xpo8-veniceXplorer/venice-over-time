@@ -43,6 +43,16 @@
       "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
       "rights": "Citation only. The publisher restricts redistribution of the PDF."
     },
+    "di-lenardo-teodoro": {
+      "title": "di Lenardo et al. · Reconstructing Saint Mark’s Square in Venice (2025), §3.2.1, figs. 1–2",
+      "url": "https://doi.org/10.3390/heritage8020075",
+      "rights": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Modelled position from two alternative reconstructions."
+    },
+    "saccardo-1887-teodoro": {
+      "title": "Giovanni Saccardo · L’antica chiesa di S. Teodoro in Venezia (1887), p. 107",
+      "url": "https://archive.org/details/ArchivioVeneto34/page/n114/mode/1up",
+      "rights": "Citation only."
+    },
     "lorenzoni-1992": {
       "title": "Giovanni Lorenzoni · Espressioni d’arte. I principali monumenti architettonici (1992)",
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
@@ -154,10 +164,10 @@
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
       "rights": "Citation only."
     },
-    "itwiki-san-servolo": {
-      "title": "Italian Wikipedia · San Servolo, island coordinates",
-      "url": "https://it.wikipedia.org/wiki/San_Servolo",
-      "rights": "Coordinates read through the Wikipedia API. No text is reused."
+    "servolo-fills": {
+      "title": "Città metropolitana di Venezia · Isola di San Servolo",
+      "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo",
+      "rights": "Citation only. Later landfill lies south of the original island."
     },
     "john-san-servolo-1001": {
       "title": "Giovanni Diacono, Cronaca veneziana, ed. Monticolo, p. 162, lines 5–19",
@@ -729,7 +739,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "D",
           "date": "A"
@@ -828,7 +838,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "D",
           "date": "C"
@@ -929,7 +939,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "D",
           "date": "C"
@@ -1086,11 +1096,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.3573576, 45.4184575],
-            [12.3575884, 45.4184575],
-            [12.3575884, 45.4185745],
-            [12.3573576, 45.4185745],
-            [12.3573576, 45.4184575]
+            [12.3561846, 45.4198415],
+            [12.3564154, 45.4198415],
+            [12.3564154, 45.4199585],
+            [12.3561846, 45.4199585],
+            [12.3561846, 45.4198415]
           ]
         ]
       },
@@ -1104,8 +1114,8 @@
           "it": "San Servolo · chiesa del monastero"
         },
         "note": {
-          "en": "In 819 the dukes gave the chapel of Sant’Ilario to the abbot of San Servolo, whose monks lived “in loco angusto … infra paludes”, in a narrow place among the marshes, and required the church of San Servolo to stay staffed. The church therefore stood by c. 840 (date C); the privilege survives in a fourteenth-century copy made through copies of 1254 and 908. The island keeps the name, but the place of the church on it is unknown: the volume stands at the island’s centre, within about 150 m (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The original height and roof form are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). The sources do not establish a bell tower. The monastery buildings are not drawn. The small patch of ground under the church is schematic.",
-          "it": "Nell’819 i duchi donarono la cappella di Sant’Ilario all’abate di San Servolo, i cui monaci vivevano “in loco angusto … infra paludes”, in un luogo stretto tra le barene, e vollero che la chiesa di San Servolo restasse officiata. La chiesa esisteva dunque intorno all’840 (data C); il privilegio è conservato in una copia del XIV secolo che risale, attraverso le copie del 1254 e del 908, al documento originario. L’isola conserva il nome, ma il punto in cui sorgeva la chiesa è ignoto: il volume sta al centro dell’isola, entro circa 150 m (posizione C), orientato da est a ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza effettiva e la forma della copertura sono ignote (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Le fonti non attestano un campanile. Gli edifici del monastero non sono disegnati. La piccola area emersa sotto la chiesa è schematica."
+          "en": "In 819 the dukes gave the chapel of Sant’Ilario to the abbot of San Servolo, whose monks lived “in loco angusto … infra paludes”, in a narrow place among the marshes, and required the church of San Servolo to stay staffed. The church therefore stood by c. 840 (date C); the privilege survives in a fourteenth-century copy made through copies of 1254 and 908. The island keeps the name, but the place of the church on it is unknown: the model places it on the older convent ground, north of the nineteenth-century fills (position C). Its east–west alignment is conjectural. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The original height and roof form are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). The sources do not establish a bell tower. The monastery buildings are not drawn. The small patch of ground under the church is schematic.",
+          "it": "Nell’819 i duchi donarono la cappella di Sant’Ilario all’abate di San Servolo, i cui monaci vivevano “in loco angusto … infra paludes”, in un luogo stretto tra le barene, e vollero che la chiesa di San Servolo restasse officiata. La chiesa esisteva dunque intorno all’840 (data C); il privilegio è conservato in una copia del XIV secolo che risale, attraverso le copie del 1254 e del 908, al documento originario. L’isola conserva il nome, ma il punto in cui sorgeva la chiesa è ignoto: il modello la colloca sul terreno del convento più antico, a nord delle colmate ottocentesche (posizione C). L’orientamento da est a ovest è ipotetico. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza effettiva e la forma della copertura sono ignote (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Le fonti non attestano un campanile. Gli edifici del monastero non sono disegnati. La piccola area emersa sotto la chiesa è schematica."
         },
         "grades": {
           "position": "C",
@@ -1119,7 +1129,7 @@
           "saame-venezia-2",
           "gelichi-ferri-moine-2017-churches",
           "dorigo-1995-equilo",
-          "itwiki-san-servolo"
+          "servolo-fills"
         ],
         "site": "san-servolo"
       }
@@ -1130,11 +1140,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.3401253, 45.4347996],
-            [12.340347, 45.4348442],
-            [12.3403011, 45.4349566],
-            [12.3400794, 45.434912],
-            [12.3401253, 45.4347996]
+            [12.339688, 45.434809],
+            [12.33991, 45.434853],
+            [12.339864, 45.434966],
+            [12.339642, 45.434921],
+            [12.339688, 45.434809]
           ]
         ]
       },
@@ -1148,8 +1158,8 @@
           "it": "San Teodoro · prima chiesa"
         },
         "note": {
-          "en": "John the Deacon names San Teodoro among the churches burned with the palace in 976, and it was repaired (date B). The chapel of 819 is not named, and the early site is disputed. The volume stands beside the basilica, about 14 m south-west of the present church, where the c. 1000 ground holds it, on the axis of the first San Marco (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
-          "it": "Giovanni Diacono nomina San Teodoro tra le chiese bruciate con il palazzo nel 976, poi restaurata (data B). La cappella dell’819 non è nominata e il sito originario è discusso. Il volume sorge accanto alla basilica, circa 14 m a sud-ovest della chiesa attuale, dove il terreno del 1000 circa lo accoglie, sull’asse del primo San Marco (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+          "en": "John the Deacon records the burning of San Teodoro with the palace in 976 (B). He names only the palace and San Marco among the repairs. A fifteenth-century chronicle adds San Teodoro. Its return to use here is an inference (date C). The chapel of 819 is not named, and the early site is disputed. Both reconstructions shown by di Lenardo and colleagues place it north of San Marco, in today’s Piazzetta dei Leoncini. The model puts it between the two proposed centres, parallel to the basilica (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). There is no evidence here for a bell tower.",
+          "it": "Giovanni Diacono attesta che San Teodoro bruciò con il palazzo nel 976 (B). Per i restauri cita solo il palazzo e San Marco. Una cronaca del Quattrocento aggiunge San Teodoro. La ripresa del culto qui è ipotetica (data C). La cappella dell’819 non è nominata e il sito originario è discusso. Entrambe le ricostruzioni riportate da di Lenardo e colleghi la collocano a nord di San Marco, nell’attuale piazzetta dei Leoncini. Il modello la pone fra i due centri proposti, parallela alla basilica (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Non è documentato un campanile."
         },
         "grades": {
           "position": "C",
@@ -1157,11 +1167,13 @@
           "height": "D",
           "roof": "D",
           "appearance": "D",
-          "date": "B"
+          "date": "C"
         },
         "sourceIds": [
           "john-the-deacon-976",
           "lorenzoni-1992",
+          "saccardo-1887-teodoro",
+          "di-lenardo-teodoro",
           "dorigo-1995-equilo"
         ],
         "site": "san-teodoro"
@@ -1823,8 +1835,8 @@
     },
     "san-servolo-early-church": {
       "note": {
-        "en": "The privilege of 819 names the church of San Servolo, and Otto III landed there in 1001 (John the Deacon), so it stands at c. 1000 (date B). The place of the church on the island is unknown: the volume stands at the island’s centre, within about 150 m (position C), laid east–west by conjecture. The monastery buildings are not drawn. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The original height and roof form are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). The sources do not establish a bell tower.",
-        "it": "Il privilegio dell’819 nomina la chiesa di San Servolo, e Ottone III vi sbarcò nel 1001 (Giovanni Diacono): esiste dunque intorno al 1000 (data B). Il punto in cui sorgeva la chiesa sull’isola è ignoto: il volume sta al centro dell’isola, entro circa 150 m (posizione C), orientato da est a ovest per congettura. Gli edifici del monastero non sono disegnati. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza effettiva e la forma della copertura sono ignote (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Le fonti non attestano un campanile."
+        "en": "The privilege of 819 names the church of San Servolo, and Otto III landed there in 1001 (John the Deacon), so it stands at c. 1000 (date B). The place of the church on the island is unknown: the model places it on the older convent ground, north of the nineteenth-century fills (position C). Its east–west alignment is conjectural. The monastery buildings are not drawn. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The original height and roof form are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). The sources do not establish a bell tower.",
+        "it": "Il privilegio dell’819 nomina la chiesa di San Servolo, e Ottone III vi sbarcò nel 1001 (Giovanni Diacono): esiste dunque intorno al 1000 (data B). Il punto in cui sorgeva la chiesa sull’isola è ignoto: il modello la colloca sul terreno del convento più antico, a nord delle colmate ottocentesche (posizione C). L’orientamento da est a ovest è ipotetico. Gli edifici del monastero non sono disegnati. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza effettiva e la forma della copertura sono ignote (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Le fonti non attestano un campanile."
       },
       "grades": {
         "date": "B"
@@ -1833,7 +1845,7 @@
         "saame-venezia-2",
         "john-san-servolo-1001",
         "dorigo-1995-equilo",
-        "itwiki-san-servolo"
+        "servolo-fills"
       ]
     }
   }

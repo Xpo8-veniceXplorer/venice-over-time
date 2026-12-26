@@ -294,8 +294,9 @@ test('Ammiana separates San Lorenzo from San Felice and dates the two fishing he
     assert.doesNotMatch(notes('c1050'), /Cenegia|1096/)
     assert.match(notes('c1100'), /1064.*1096.*Cenegia/)
     assert.doesNotMatch(notes('c1100'), /1105|1131/)
-    assert.match(notes('c1120'), /1096.*Cenegia.*1105.*Bono Aurio.*Lido Albo/)
-    assert.doesNotMatch(notes('c1120'), /1131/)
+    assert.match(notes('c1120'), /1096.*Cenegia/)
+    assert.doesNotMatch(notes('c1120'), /1105|Bono Aurio|1131/)
+    assert.match(placeForEra('c1120', 'early-torcello', locale).observations[0].text[locale], /1105.*Bono Aurio.*Lido Albo/)
     assert.match(notes('c1160'), /1131.*Cenegia.*1153.*Filippo e Giacomo/)
   }
 })
@@ -314,7 +315,10 @@ test('the island locators follow communities before the papal list and distingui
     assert.ok(pact.citations.some(({ url }) => url.includes('insediamenti-e-populi')))
     assert.match(card('c1000', 'burano').text[locale], /967.*983.*Orseolo/)
     assert.match(card('c1000', 'mazzorbo').text[locale], /Capello.*960/)
-    assert.match(card('c1050', 'mazzorbo').text[locale], /1046.*Giovanni Trono.*San Giacomo in Paludo/)
+    const mazzorbo = card('c1050', 'mazzorbo').text[locale]
+    assert.match(mazzorbo, /Capello.*960.*Dandolo.*1146/)
+    assert.match(mazzorbo, /Giovanni Trono/)
+    assert.doesNotMatch(mazzorbo, /1046/)
     for (const id of ['burano', 'mazzorbo']) {
       for (const era of ['c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
         assert.equal(placeForEra(era, 'early-' + id, locale).type, 'locator', era + id)

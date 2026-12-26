@@ -25,10 +25,10 @@
   },
   "statusCounts": {
     "yes": 48,
-    "yes-c": 7,
+    "yes-c": 6,
     "probable": 2,
     "unknown": 13,
-    "no": 3
+    "no": 4
   },
   "sources": {
     "annales-venetici-breves": {
@@ -164,7 +164,7 @@
     "islands-minor-register": {
       "title": "Minor islands register",
       "url": "research/notes/registers/islands-minor.md",
-      "access": "Repository note. San Secondo (1034), San Giacomo in Paludo (1046), San Servolo (1109 or 1110), San Clemente (1141)."
+      "access": "Repository note. San Secondo (September 1089; 1034 is tradition), San Servolo (1109 or 1110), San Clemente (about 1141–1143), San Giacomo in Paludo (about 1146)."
     },
     "lorenzoni-1992": {
       "title": "Giovanni Lorenzoni, ‘Espressioni d’arte: i principali monumenti architettonici’, in Storia di Venezia I (Treccani, 1992)",
@@ -411,6 +411,21 @@
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=82",
       "access": "Read on the page image, 26 December 2026."
     },
+    "romanin-aurio-1097": {
+      "title": "Gift of Tiso and Pietro Aurio, May 1097, printed in Samuele Romanin, Storia documentata di Venezia I (1853), pp. 396–397",
+      "url": "https://archive.org/details/storiadocumentat01roma/page/396/mode/1up",
+      "access": "Printed text read in the Internet Archive’s OCR, 26 December 2026."
+    },
+    "cecchetti-1112": {
+      "title": "Deed of September 1112, extract by Bartolomeo Cecchetti, quoted by Vincenzo Padovan, Archivio Veneto XII (1876), p. 83",
+      "url": "https://archive.org/details/ArchivioVeneto12/page/83/mode/1up",
+      "access": "Extract read in the Internet Archive’s OCR, 26 December 2026. The full deed (ASVe, Codice diplomatico veneziano 480) was not read."
+    },
+    "predelli-1220": {
+      "title": "Riccardo Predelli, I libri Commemoriali della Republica di Venezia. Regesti, I (1876), book II, no. 1, act of 11 April 1220",
+      "url": "https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i/page/n199/mode/1up",
+      "access": "Read by earlier research (research/notes/early/gaps-lagoon-medieval-sites.md); not reopened here. Dorigo, n. 75, cites the same act."
+    },
     "corner-paternian-1097": {
       "title": "Corner · Ecclesiae Venetae III (1749), p. 64, oath of the bishop-elect of Equilo, December 1097",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=84",
@@ -555,6 +570,36 @@
       "title": "Corner · Notizie storiche (1758), p. 348. The priest of Sant’Agata and the salt pans",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n417/mode/1up",
       "access": "Citation only."
+    },
+    "corner-secondo-1089": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 31, grant to Santi Secondo ed Erasmo, September 1089",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n47/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Vitale Falier’s grant, indiction 13, from a copy of 1276 quoted in a judgment of 1284. It names the church and those who live there, not nuns or the island."
+    },
+    "corner-secondo-1089-end": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 32, end of the grant of 1089 and judgment of 1284",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n48/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. The judgment traces the convent’s claimed water in a way that fits the present island."
+    },
+    "corner-secondo-1138": {
+      "title": "Flaminio Corner, Ecclesiae Venetae VI, p. 5, the abbess Aycha, July 1138",
+      "url": "https://archive.org/details/ecclesiaeveneta02pasqgoog/page/n19/mode/1up",
+      "access": "Corner’s extract, read in the Internet Archive OCR, 26 December 2026."
+    },
+    "dandolo-paludo": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, p. 241, San Giacomo in Paludo",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/241/mode/1up",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. A 14th-century chronicle."
+    },
+    "cicogna-paludo": {
+      "title": "Emmanuele Antonio Cicogna, Delle inscrizioni veneziane V (1842), p. 493, San Jacopo di Paludo",
+      "url": "https://archive.org/details/delleinscrizioni05cico/page/n502/mode/1up",
+      "access": "Read through research/notes/early/gaps-lagoon-medieval-sites.md. Corrects Corner’s 1046 to 1146 from the chronicles. Cites no charter."
+    },
+    "corner-paludo": {
+      "title": "Flaminio Corner, Notizie storiche (1758), p. 664, San Giacomo di Paludo",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n749/mode/1up",
+      "access": "Read through research/notes/registers/answers-2026-12-14-c1000-c1100.md. Prints 1046 beside Polani’s sixteenth year, a century too early."
     }
   },
   "anchors": [
@@ -603,11 +648,12 @@
         "baracchi-1873",
         "dorigo-1995",
         "agazzi-2023",
-        "early-1050"
+        "early-1050",
+        "romanin-aurio-1097"
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "78 feet of solarii with stalls on the canal. No record dates their removal; Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls. Carried to c. 1120 as the c. 1050 packet draws it."
+      "note": "78 feet of solarii with stalls on the canal. No record dates their removal; the Aurio gift of 1097 has the Gradenigo stalls along one side of the Aurio row (Romanin I, p. 396). Carried to c. 1120 as the c. 1050 packet draws it."
     },
     {
       "id": "murano-chapels-1054",
@@ -747,10 +793,10 @@
       "note": "Interior; not drawn. It shows the church in use the year before the fires."
     },
     {
-      "id": "ammiana-1105",
+      "id": "torcello-salt-1105",
       "label": {
-        "en": "Salt pans leased to partners from Lido Albo",
-        "it": "Saline concesse in locazione ai consorti di Lido Albo"
+        "en": "The see of Torcello leases derelict salt works to partners from Lido Albo",
+        "it": "La sede di Torcello concede in affitto saline abbandonate ai consorti di Lido Albo"
       },
       "earliest": 1105,
       "latest": 1105,
@@ -760,7 +806,7 @@
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "Castagnetti, note 160, gives the parties. No precise position is inferred for the works."
+      "note": "The derelict salt works belonged to the see of Torcello. In July 1105 Bono Aurio of Costanziaco, gastald of Torcello, let them to partners from Lido Albo (Castagnetti, n. 160). The exact site is unknown."
     },
     {
       "id": "altino-estates",
@@ -929,18 +975,19 @@
     {
       "id": "mint-1112",
       "label": {
-        "en": "The mint (moneta) attested on the San Bartolomeo bank",
-        "it": "La moneta, la più antica zecca, attestata sulla riva di San Bartolomeo"
+        "en": "Doge Ordelafo Falier sells public land in the parish of San Bartolomeo where coin had been struck",
+        "it": "Il doge Ordelafo Falier vende un terreno pubblico nella parrocchia di San Bartolomeo dove si batteva moneta"
       },
       "earliest": 1112,
       "latest": 1112,
       "primaryRecord": "ASVe, Codice diplomatico veneziano, nr. 480, September 1112",
       "sourceIds": [
+        "cecchetti-1112",
         "dorigo-1995"
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "Dorigo, text and n. 53: the moneta is attested by 1112 near the place between San Demetrio (San Bartolomeo) and Santi Apostoli where he puts the forum of 942–959. Date B, position C. The later bridge was thrown from the riva della moneta (Dorigo)."
+      "note": "The extract reads “ubi antiquitus usque modo nuper nostra fuit et laborabatur moneta”: coin was struck there from of old until just before the sale, to Vitale Baseggio and others of his family for 2,000 lire. It records a mint, not a market, and names no forum. Whether minting went on elsewhere is unknown. Dorigo (text and n. 53) puts the mint near his site for the forum of 942–959. Date B, position C. The later bridge was thrown from the riva della moneta (Dorigo)."
     },
     {
       "id": "san-zulian-deed-1115",
@@ -1133,18 +1180,19 @@
     {
       "id": "arsenale-1104",
       "label": {
-        "en": "Arsenale founded (tradition)",
-        "it": "Fondazione dell’Arsenale (tradizione)"
+        "en": "Traditional founding date of the Arsenale",
+        "it": "Data tradizionale di fondazione dell’Arsenale"
       },
       "earliest": 1104,
       "latest": 1104,
       "primaryRecord": null,
       "sourceIds": [
-        "dorigo-1995"
+        "dorigo-1995",
+        "predelli-1220"
       ],
       "grade": "D",
       "secondaryOnly": true,
-      "note": "Nothing read supports a yard by 1120. Dorigo ties the site to the 12th-century fires and a 12th-century yard; Concina’s early sources are chronicles (Dorigo, n. 78)."
+      "note": "Tradition only: nothing read supports a state yard by 1120. Dorigo treats it together with the market’s growth in the last decades of the 12th century. The first specific record read is the act of 11 April 1220, which names the arsena as a boundary (Predelli II, no. 1; Dorigo, n. 75)."
     }
   ],
   "landmarks": [
@@ -1270,21 +1318,21 @@
         "it": "San Teodoro"
       },
       "c1100": {
-        "en": "Standing.",
-        "it": "In piedi."
+        "en": "Probably pulled down or absorbed into San Marco (C). Only its approximate site is marked.",
+        "it": "Probabilmente demolita o incorporata in San Marco (C). Si indica solo il sito approssimativo."
       },
       "c1120": {
-        "en": "Standing; not named in the fire lists.",
-        "it": "In piedi; non nominata negli elenchi degli incendi."
+        "en": "No separate church is shown. The fire lists of 1106 cannot establish its survival.",
+        "it": "Non si disegna una chiesa autonoma. Gli elenchi degli incendi del 1106 non ne provano la sopravvivenza."
       },
       "c1160Note": {
-        "en": "Same.",
-        "it": "Uguale."
+        "en": "Probably pulled down or absorbed into San Marco (C). Only its approximate site is marked.",
+        "it": "Probabilmente demolita o incorporata in San Marco (C). Si indica solo il sito approssimativo."
       },
       "grades": {
         "position": "C",
-        "footprint": "C",
-        "date": "B"
+        "footprint": "N",
+        "date": "C"
       },
       "sourceIds": [
         "dorigo-1995"
@@ -1418,16 +1466,16 @@
         "it": "La moneta (zecca)"
       },
       "c1100": {
-        "en": "Not recorded; first record September 1112.",
-        "it": "Non attestata; prima attestazione nel settembre 1112."
+        "en": "No record of this date was read. The deed of September 1112 says coin had been struck “antiquitus”, from of old, so a mint by c. 1100 is likely (C).",
+        "it": "Non è stata letta alcuna attestazione di questa data. L’atto del settembre 1112 dice che vi si batteva moneta «antiquitus», da tempo antico, perciò una zecca intorno al 1100 è probabile (C)."
       },
       "c1120": {
-        "en": "Attested by September 1112 on the San Bartolomeo bank by the old forum. A locator, no volume: no source gives its form or size.",
-        "it": "Attestata entro il settembre 1112 sulla riva di San Bartolomeo presso l’antico foro. Un localizzatore, senza volume: nessuna fonte ne dà forma o dimensioni."
+        "en": "A former mint. In September 1112 the doge sold public land in the parish of San Bartolomeo where coin had been struck until shortly before. The locator marks that land, not a working mint or a market; its exact position is inferred (C), and no source read gives a form or size.",
+        "it": "Una zecca dismessa. Nel settembre 1112 il doge vendette un terreno pubblico nella parrocchia di San Bartolomeo dove fino a poco prima si batteva moneta. Il localizzatore indica quel terreno, non una zecca in attività né un mercato; la posizione esatta è dedotta (C) e nessuna fonte letta ne dà forma o dimensioni."
       },
       "c1160Note": {
-        "en": "Same locator.",
-        "it": "Stesso localizzatore."
+        "en": "Same locator; no record read shows a mint working here in 1160.",
+        "it": "Stesso localizzatore; nessuna fonte letta attesta una zecca in attività qui nel 1160."
       },
       "grades": {
         "position": "C",
@@ -1435,6 +1483,7 @@
         "date": "B"
       },
       "sourceIds": [
+        "cecchetti-1112",
         "dorigo-1995"
       ],
       "placeId": "ponte-di-rialto"
@@ -1450,18 +1499,19 @@
         "it": "Assente."
       },
       "c1120": {
-        "en": "Absent; 1104 is tradition and nothing read supports a yard by 1120.",
-        "it": "Assente; il 1104 è tradizione e nulla di quanto letto sostiene un cantiere entro il 1120."
+        "en": "Not drawn: no state yard is recorded by 1120. The founding date of 1104 is later tradition, and the first specific record read is of 11 April 1220.",
+        "it": "Non disegnato: nessun cantiere di Stato è attestato entro il 1120. La fondazione nel 1104 è una tradizione posteriore e la prima attestazione specifica letta è dell’11 aprile 1220."
       },
       "c1160Note": {
-        "en": "For the c. 1160 research: Dorigo’s yard is 12th-century, undated within it.",
-        "it": "Per la ricerca sul 1160 circa: il cantiere di Dorigo è del XII secolo, senza data precisa."
+        "en": "Still no recorded state yard. Dorigo treats it together with the market’s growth in the last decades of the 12th century.",
+        "it": "Ancora nessun cantiere di Stato attestato. Dorigo lo tratta insieme alla crescita del mercato negli ultimi decenni del XII secolo."
       },
       "grades": {
         "date": "C"
       },
       "sourceIds": [
-        "dorigo-1995"
+        "dorigo-1995",
+        "predelli-1220"
       ],
       "placeId": "arsenale"
     },
@@ -1941,9 +1991,9 @@
     {
       "id": "san-teodoro",
       "name": "San Teodoro",
-      "c1100": "yes",
-      "c1120": "yes",
-      "evidence": "Burned 976; not in the 1106 lists.",
+      "c1100": "yes-c",
+      "c1120": "yes-c",
+      "evidence": "Fire in 976 (B). Repaired according to a late chronicle (C). Probably pulled down or incorporated in San Marco during the rebuilding begun in 1063 (C).",
       "sourceIds": [
         "early-1000-1100"
       ],
@@ -3122,8 +3172,8 @@
       ],
       "locator": {
         "coordinate": [
-          12.357473,
-          45.418516
+          12.3563,
+          45.4199
         ],
         "method": "The san-servolo nucleus of early-settlement.json.",
         "sourceId": "early-settlement"
@@ -3207,26 +3257,38 @@
     {
       "id": "san-secondo",
       "name": "San Secondo",
-      "c1100": null,
-      "c1120": "yes-c",
-      "evidence": "Nunnery of 1034; revenues granted 1089 (Corner, via the minor-islands register).",
+      "c1100": "yes",
+      "c1120": "yes",
+      "evidence": "Doge Vitale Falier’s grant of September 1089 names the church of Santi Secondo ed Erasmo and those who live there. The foundation in 1034 is tradition. A charter of July 1138 first names an abbess. The grant does not name the island. A judgment of 1284 describes the convent’s water in a way that fits the present one.",
       "sourceIds": [
+        "corner-secondo-1089",
+        "corner-secondo-1089-end",
+        "corner-secondo-1138",
         "islands-minor-register"
       ],
-      "drawn": false,
-      "drawnNote": "Neither c. 1000 nor c. 1100 draws it though it stood at both dates. Draw it at c. 1120 only if c. 1100 gains it too."
+      "locator": {
+        "coordinate": [
+          12.30764,
+          45.4512
+        ],
+        "method": "Centre of today’s island of San Secondo, OpenStreetMap way 23074644, as in research/data/islands/minor-islands-events.json. It locates the island, not the church or a medieval shore; position C.",
+        "sourceId": "osm-overpass"
+      },
+      "drawn": true,
+      "drawnNote": "Island locator only. No disc, volume, houses or shoreline."
     },
     {
       "id": "san-giacomo-in-paludo",
       "name": "San Giacomo in Paludo",
-      "c1100": null,
-      "c1120": "yes-c",
-      "evidence": "1046 (minor-islands register).",
+      "c1100": "no",
+      "c1120": "no",
+      "evidence": "Dandolo dates the grant of marsh for the hospice to Doge Polani’s sixteenth year, about 1146. No charter read confirms the year. Corner’s 1046 is a century too early.",
       "sourceIds": [
+        "dandolo-paludo",
+        "cicogna-paludo",
+        "corner-paludo",
         "islands-minor-register"
-      ],
-      "drawn": false,
-      "drawnNote": "As San Secondo."
+      ]
     },
     {
       "id": "san-daniele",
@@ -3273,8 +3335,8 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Each selected church has an 80 m disc. The fire notice of April 1106 describes houses beside the churches it names. The two Murano markers add no ground.",
-            "it": "Ogni chiesa selezionata ha un disco di 80 m. La notizia dell’incendio dell’aprile 1106 descrive case accanto alle chiese che nomina. I due punti di Murano non aggiungono terreno."
+            "en": "Each selected church has an 80 m disc. The fire notice of April 1106 describes houses beside the churches it names. The two Murano markers and the San Secondo marker add no ground.",
+            "it": "Ogni chiesa selezionata ha un disco di 80 m. La notizia dell’incendio dell’aprile 1106 descrive case accanto alle chiese che nomina. I due punti di Murano e quello di San Secondo non aggiungono terreno."
           },
           "eligibleStatuses": [
             "yes",
@@ -3339,13 +3401,12 @@
           "notSelected": [
             "santa-scolastica",
             "san-secondo",
-            "san-giacomo-in-paludo",
             "santo-stefano-di-murano",
             "murano-san-martino"
           ],
           "selectNote": {
-            "en": "Of 57 eligible churches, 52 have discs. Santo Stefano and San Martino on Murano have markers only. Three other churches are not drawn.",
-            "it": "Delle 57 chiese ammissibili, 52 hanno un disco. Santo Stefano e San Martino di Murano hanno solo un indicatore. Altre tre chiese non sono disegnate."
+            "en": "Of 56 eligible churches, 52 have discs. Santo Stefano and San Martino on Murano and San Secondo have markers only. Santa Scolastica is held.",
+            "it": "Delle 56 chiese ammissibili, 52 hanno un disco. Santo Stefano e San Martino di Murano e San Secondo hanno solo un indicatore. Santa Scolastica resta in sospeso."
           },
           "radiusM": 80,
           "grades": {
@@ -3415,8 +3476,8 @@
         {
           "id": "mint-locator",
           "text": {
-            "en": "A locator for the moneta on the San Bartolomeo bank beside the forum locator; no ground change, no volume.",
-            "it": "Un localizzatore per la moneta sulla riva di San Bartolomeo accanto al localizzatore del foro; nessun cambiamento del terreno, nessun volume."
+            "en": "A locator for the former mint, on the land sold in 1112 in the parish of San Bartolomeo. It stands beside the forum locator after Dorigo (C); no ground change, no volume.",
+            "it": "Un localizzatore per la zecca dismessa, sul terreno venduto nel 1112 nella parrocchia di San Bartolomeo. Sta accanto al localizzatore del foro secondo Dorigo (C); nessun cambiamento del terreno, nessun volume."
           },
           "grades": {
             "position": "C",
@@ -3427,8 +3488,8 @@
         {
           "id": "castello-salt-pans-1106",
           "text": {
-            "en": "One salt-pan complex between the rio dell’Arsenal and the rio di Castello, built 1106 (Hocquet). Closed water, outside the San Pietro di Castello and San Daniele discs; size as the atlas’s other complexes (10–15 ha).",
-            "it": "Un complesso di saline tra il rio dell’Arsenal e il rio di Castello, costruito nel 1106 (Hocquet). Acqua chiusa, fuori dai dischi di San Pietro di Castello e di San Daniele; dimensioni come gli altri complessi dell’atlante (10–15 ha)."
+            "en": "The salt pans built in 1106 lay between the rio dell’Arsenal and the rio di Castello (Hocquet). The schematic 280 × 260 m enclosure covers about 7.3 ha clear of the channels and the two church discs.",
+            "it": "Le saline costruite nel 1106 si trovavano tra il rio dell’Arsenal e il rio di Castello (Hocquet). Il recinto schematico di 280 × 260 m occupa circa 7,3 ha, fuori dai canali e dai due dischi delle chiese."
           },
           "grades": {
             "position": "C",
@@ -3675,8 +3736,8 @@
           "record": "gradenigo-canal-front",
           "definedIn": "research/data/early-1050.json, houses.parameters.c1050.marketCanalFront",
           "atC1120": {
-            "en": "Carried unchanged from c. 1050: no record dates its removal, and Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls. It stands with the c. 1100 block and stall rows. c. 1100 draws it too, since commit 2c4035a21.",
-            "it": "Riportato invariato dal 1050 circa: nessuna fonte ne data la scomparsa, e Dorigo legge la donazione Aurio del 1097 come se ponesse la fila degli Aurio tra le botteghe dei Gradenigo. Sta con l’isolato e le file di bancarelle del 1100. Anche il 1100 circa lo disegna, dal commit 2c4035a21."
+            "en": "Carried unchanged from c. 1050: no record dates its removal, and the Aurio gift of 1097 has the Gradenigo stalls along one side of the Aurio row. It stands with the c. 1100 block and stall rows. c. 1100 draws it too, since commit 2c4035a21.",
+            "it": "Riportato invariato dal 1050 circa: nessuna fonte ne data la scomparsa, e la donazione Aurio del 1097 pone le botteghe dei Gradenigo lungo un lato della fila degli Aurio. Sta con l’isolato e le file di bancarelle del 1100. Anche il 1100 circa lo disegna, dal commit 2c4035a21."
           }
         },
         "boatSheds": {
@@ -3857,8 +3918,12 @@
       "it": "Un San Pietro di Castello bruciato: l’incendio è del 17 dicembre 1120."
     },
     {
-      "en": "San Donato’s relics, the rebuilt Murano church (1125, 1141), San Clemente (1141), Santo Spirito (1140), the Cistercians of San Daniele (1138) and the Templars of Santa Maria in Broglio (before 1144).",
-      "it": "Le reliquie di san Donato, la chiesa ricostruita di Murano (1125, 1141), San Clemente (1141), Santo Spirito (1140), i cistercensi di San Daniele (1138) e i templari di Santa Maria in Broglio (ante 1144)."
+      "en": "San Donato’s relics, the rebuilt Murano church (1125, 1141), San Clemente (about 1141–1143), San Giacomo in Paludo (about 1146), Santo Spirito (1140), the Cistercians of San Daniele (1138) and the Templars of Santa Maria in Broglio (before 1144).",
+      "it": "Le reliquie di san Donato, la chiesa ricostruita di Murano (1125, 1141), San Clemente (1141–1143 circa), San Giacomo in Paludo (1146 circa), Santo Spirito (1140), i cistercensi di San Daniele (1138) e i templari di Santa Maria in Broglio (ante 1144)."
+    },
+    {
+      "en": "A disc, volume, houses or shoreline at San Secondo, which is a point only.",
+      "it": "Un disco, un volume, case o una riva a San Secondo, che è solo un punto."
     },
     {
       "en": "A Brenta mouth at Fusina.",
@@ -3997,8 +4062,8 @@
     {
       "id": "c1120-mint-deed",
       "text": {
-        "en": "CDV 480 (September 1112), which places the moneta, was read only through Dorigo.",
-        "it": "Il CDV 480 (settembre 1112), che colloca la moneta, è stato letto solo tramite Dorigo."
+        "en": "CDV 480 (September 1112), on the mint, was read only in Cecchetti’s extract and through Dorigo. The full deed may give the plot’s bounds.",
+        "it": "Il CDV 480 (settembre 1112), sulla zecca, è stato letto solo nell’estratto di Cecchetti e tramite Dorigo. L’atto completo può indicare i confini del terreno."
       }
     }
   ]
