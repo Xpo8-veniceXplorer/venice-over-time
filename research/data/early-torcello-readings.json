@@ -1,12 +1,20 @@
 {
   "featureId": "torcello-cathedral-first",
   "eras": ["c700", "c840"],
-  "defaultReading": "gelichi",
+  "defaultReading": "lazzarini-pertusi",
   "churchNote": {
-    "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a 31 × 17 m envelope that follows this proposal: a rectangle inside the later cathedral, on its axis (C). The excavation plans (Leciejewicz, Tabaczyńska and Tabaczyński 1977; De Min 2000–2001) could not be consulted online, so the walls and exact extent remain unresolved. The exact plan, elevation and roof remain unresolved. The later floor attributed to 864–867 follows both editions. The cited Calaon chapter and Venturi thesis could not be checked directly online.",
-    "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro di 31 × 17 m che segue questa ipotesi: un rettangolo interno alla cattedrale successiva e allineato al suo asse (C). Non è stato possibile consultare online le piante di scavo (Leciejewicz, Tabaczyńska e Tabaczyński 1977; De Min 2000–2001), perciò murature ed estensione esatta restano incerte. Pianta esatta, alzati e copertura restano incerti. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni. Non è stato possibile consultare direttamente online il capitolo di Calaon e la tesi di Venturi citati."
+    "en": "Excavators found a cocciopesto floor. Calaon dates the early church phase and the first baptistery to the late seventh or early eighth century, so the floor and baptistery may still have been absent around 700. The coloured area follows the proposed plan of a smaller three-aisled basilica on the axis of the later cathedral. Its 31 × 17 m rectangle is an estimate (C). The walls, exact extent, elevation and roof remain uncertain. The mosaic floor attributed to 864–867 came later. The excavation plans, Calaon’s chapter and Venturi’s thesis could not be checked directly online.",
+    "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon data la prima fase della chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. Intorno al 700 il pavimento e il battistero potevano quindi ancora mancare. L’area colorata segue l’ipotesi di una basilica più piccola a tre navate, in asse con la cattedrale successiva. Il rettangolo di 31 × 17 m è una stima (C). Restano incerti i muri, l’estensione esatta, gli alzati e la copertura. Il pavimento a mosaico attribuito all’864–867 è successivo. Non è stato possibile verificare direttamente in rete le piante di scavo, il capitolo di Calaon e la tesi di Venturi."
   },
   "sources": {
+    "torcello-de-rubeis": {
+      "title": "De Rubeis, L’iscrizione del 639 di Santa Maria Assunta di Torcello tra miti e realtà (2020), pp. 101–108",
+      "url": "https://iris.unive.it/bitstream/10278/3734543/1/VENEZIA%208%20DE%20RUBEIS.pdf",
+      "rights": {
+        "en": "Source link only. Reproduction rights are unconfirmed.",
+        "it": "Solo collegamento alla fonte. Diritti di riproduzione da verificare."
+      }
+    },
     "torcello-gelichi-inscription": {
       "title": "Gelichi, L’archeologia nella laguna veneziana (2010), p. 13, nn. 54–55",
       "url": "https://serena.sharepress.it/rm/article/download/urn%3Anbn%3Ait%3Aunina-3084/5311#page=13",
@@ -20,17 +28,17 @@
   },
   "readings": {
     "lazzarini-pertusi": {
-      "label": "Lazzarini / Pertusi",
+      "label": "Lazzarini / Pertusi / De Rubeis",
       "date": {
         "en": "639 (dedication under this reading)",
         "it": "639 (dedicazione secondo questa lettura)"
       },
       "dateGrade": "A",
       "note": {
-        "en": "Lazzarini and Pertusi attribute the stone to the first church at Torcello. Grade A refers to the dedication date recorded on the stone from the regnal year of Heraclius and the indiction. The stone names no place, so the link to Torcello remains inferred (C). The floor’s date is inferred from the excavated phase (C). The original studies by Lazzarini and Pertusi could not be checked directly online.",
-        "it": "Lazzarini e Pertusi attribuiscono la pietra alla prima chiesa di Torcello. Il grado A riguarda la data di dedicazione attestata dall’anno di regno di Eraclio e dall’indizione incisi sulla pietra. L’epigrafe non nomina il luogo, quindi il legame con Torcello resta inferito (C). Il pavimento si data separatamente in base alla fase individuata dagli scavi (C). Non è stato possibile consultare direttamente online gli studi originali di Lazzarini e Pertusi."
+        "en": "De Rubeis follows Lazzarini and Pertusi in placing the dedication at Torcello. Heraclius’s 29th regnal year and the 13th indiction overlap from 1 September to 5 October 639. Grade A applies only to the dedication date. The stone names no place. In 1895 it was found reused at the foot of the curved presbytery wall, below the ambulatory floor. De Rubeis proposes that it first stood on the church façade. The link to Torcello remains inferred (C), as does the date of the excavated floor (C).",
+        "it": "De Rubeis segue Lazzarini e Pertusi nell’attribuire la dedicazione a Torcello. Il 29° anno di regno di Eraclio e la XIII indizione coincidono dal 1° settembre al 5 ottobre 639. Il grado A riguarda solo la data della dedicazione. L’epigrafe non nomina il luogo. Nel 1895 la lastra fu rinvenuta in reimpiego alla base del muro semicircolare del presbiterio, sotto il pavimento dell’ambulacro. De Rubeis propone che in origine si trovasse sulla facciata della chiesa. Restano ipotetiche sia l’attribuzione a Torcello (C) sia la datazione del pavimento rinvenuto negli scavi (C)."
       },
-      "sourceIds": ["torcello-inscription-readings", "torcello-gelichi-inscription", "torcello-lorenzoni-dedication"]
+      "sourceIds": ["torcello-de-rubeis", "torcello-inscription-readings", "torcello-gelichi-inscription", "torcello-lorenzoni-dedication"]
     },
     "cessi": {
       "label": "Cessi",
