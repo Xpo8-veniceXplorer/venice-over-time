@@ -47,10 +47,11 @@ Each row gives the earliest and latest supported dates. “Primary” means a da
 | *After:* San Nicolò al Lido founded by Domenico Contarini | 1053 | 1063 | Not read | Dorigo (“S. Nicolò di Lido, 1053”; n. 50, Fabbiani, *La fondazione monastica di S. Nicolò di Lido (1053–1628)*); Lorenzoni (“forse un decennio prima” of 1063) | C | Absent at c. 1050 |
 | *After:* Murano’s pieve made a see by Alexander II, then revoked | 1061 | 1065 | Kehr, *Italia pontificia* VII/2, p. 104 nr. 2; p. 57 nr. 96 | [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/), nn. 212–213; Dorigo (1061–1064) | B | Nothing visible |
 | *After:* Contarini basilica begun | 1063 | 1063 | Tradition | Procuratoria chronology; Lorenzoni | C | |
-| *After:* promise of the vicars of Santo Stefano di Murano to the pieve | 1063 | 1063 | *Cartula promissionis* produced in a trial of the mid-12th century (Ughelli, *Italia sacra* V, col. 1374) | Castagnetti, n. 215 | C | First record of the church. Corner dates the church to about the beginning of the 11th century, without a source |
+| *After:* duties of the four churches subject to Santa Maria of Murano | Jan 1054 | 1054 | Record quoted in the judgment of January 1153 | [Ughelli V, cols. 1371–1373](../registers/islands-murano.md) | A | Names Santo Stefano, San Martino, Sant’Erasmo on the shore and a San Cipriano whose relationship to the later priory is unknown |
+| *After:* promise of the vicars of Santo Stefano di Murano to the pieve | Oct 1063 | 1063 | Promise quoted in the judgment of January 1153 | [Ughelli V, col. 1374](../registers/islands-murano.md) | A | Renewed in June 1109 |
 | *After:* the seven pievi of Torcello (Lido Bovense, Ammiana, Costanziaco, two at Burano, Mazzorbo and Murano) | 30 Jun 1064 | 1064 | Alexander II to Urso, bishop of Torcello | [Besta, pp. 443–444 and Kehr VII/2, p. 90 no. 9](../registers/answers-2026-12-14-early-lagoon.md#northern-lagoon-reg-1064-privilege) | A | Date of the list. The phrase *constructas et construendas* covers churches built and to be built. It gives no construction dates or building sites. |
 | *After:* first *confinium* | 2 Apr 1067 | 1067 | Gloria, *Codice diplomatico padovano* I, nr. 197 | Castagnetti, n. 50 | B | Dorigo’s first is 8 June 1077 (CDV nr. 204) |
-| *After:* San Salvatore di Murano, built by the judge Domenico Mauro | before 1068 | 1068 | Sentence of April 1068 (Ughelli V, coll. 1374–1375) | Castagnetti, n. 216 | C | |
+| *After:* San Salvatore di Murano | Apr 1068 | 1068 | Decree quoted in the judgment of January 1153 | [Ughelli V, cols. 1374–1375](../registers/islands-murano.md) | A | The church built by Domenico Mauro was already standing |
 | *After:* Giovanni Aurio’s timber house at San Benetto, “duo solarii et una porticus” | Aug 1069 | 1069 | CDV nr. 171 | Dorigo, n. 134 | B | |
 | *After:* the patriarch’s *domus maior* at San Silvestro, with heated rooms on several floors; a nearby vineyard conceded | 1070 | 1070 | Concession of a vineyard | Agazzi, p. 6 | B | |
 | *After:* bell tower of San Giovanni Elemosinario collapsed | 1071 | 1071 | None | [Wikipedia](https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Elemosinario) | — | *Unsourced.* If true, a tower stood before 1071; no date or form is known |
@@ -79,7 +80,7 @@ Each row gives the earliest and latest supported dates. “Primary” means a da
 | Torcello campanile and Santa Fosca | Absent | Absent | Absent | The standing campanile is dated only to the 11th century, and the Santa Fosca of Corner’s deed of 1011 may be an earlier church of unknown form, so neither is drawn by July 1051. Lorenzoni’s proposal puts Santa Fosca in the Orseolo works; Dorigo puts its apses after the import of the Contarini design |
 | San Nicolò al Lido | Absent | Absent | Basilica of 1053–1063 | Founded 1053 at the earliest |
 | Murano, Santa Maria | Church of the promise of February 999 | Same | Same | Position C, date B ([SAAME, Venezia 34](https://saame.it/fonte/documenti-veneziani-venezia-34/)) |
-| Murano, Santo Stefano | Not drawn | Held: probable, not drawn | Not drawn | First record 1063; no locator read. See [Parishes](#parishes-and-churches) |
+| Murano, Santo Stefano and San Martino | Neither drawn | Both probable, held | Markers at the later campo and fondamenta | The record of January 1054 falls outside the cutoff |
 | Badoer house at San Stin | Absent: no hamlet at San Stin | One masonry *domus maior* among the conjectural houses | Same | Ordinary building: position C from the parish, form D, the deed’s features in the reader text |
 | Malamocco (Metamauco) | Label | Label | Label | Lost 1107–1116 |
 | Burano, Mazzorbo, Poveglia | Labels | Labels | Labels | No firm ground in the terrain at Burano and Mazzorbo |
@@ -145,7 +146,8 @@ The table gives a c. 1050 status for every church in [early-1000-1100.json](../.
 | Santa Maria di Murano | Yes | February 999, Cessi II, no. 87, read on SAAME |
 | Santa Maria Formosa | Probable | John the Deacon’s contested church of c. 864–867; the church’s archive edition begins in 1060 (not read); a calle given to it in 1088 |
 | San Samuele | Probable | Excavated floors and structures of the 9th–11th centuries (Fozzati, through the church note). The [privilege naming the chapel](../registers/answers-2026-12-14-early-lagoon.md#northern-lagoon-reg-1064-privilege) dates to 1064, after the July 1051 cutoff. |
-| Santo Stefano di Murano | Probable, held | Promise of 1063 (Castagnetti, n. 215); Corner’s “circa il principio del XI secolo” has no source ([Corner, Murano](https://archive.org/details/notiziestoriched00corn)). Not drawn: no locator was read, and c. 1100 does not draw it either |
+| Santo Stefano di Murano | Probable, held | The January 1054 record describes customary duties. The date suggested by Corner has no earlier documentary support |
+| San Martino di Murano | Probable, held | The same record describes its vicar’s duties at Santa Maria |
 | San Salvatore di Murano | Unknown | Built by Domenico Mauro before 1068 |
 | San Benetto | Unknown | 1069 |
 | Sant’Agostin | Unknown | 1088 |
@@ -157,7 +159,7 @@ The table gives a c. 1050 status for every church in [early-1000-1100.json](../.
 | San Nicolò al Lido | No | 1053–1063 |
 | Santa Maria della Carità, Santi Biagio e Cataldo, Santa Croce della Giudecca, Santo Stefano | No | 1109, 1188, 1254, late 13th century |
 
-**Reading the table.** Of 55 rows, 13 are yes, 4 yes (C), 6 probable, 27 unknown and 5 no. The scene draws the 22 marked yes, yes (C) or probable, without the held Santo Stefano di Murano: the 19 churches c. 1000 draws, Santa Maria di Murano, San Stin and San Giovanni Elemosinario. San Paternian stays a locator, as at both neighbouring dates: the terrain draws marsh at its 1808 parcel, and no disc reaches it. Every one of them is also drawn at c. 1100, so no church appears at c. 1050 and vanishes at c. 1100. The two new churches are generic churches of 13 × 18 m and 7 m, as at c. 1100: position and footprint C, height, roof and appearance D, date B. Each stands at its parish core on the axis of its 1808 church parcel, as in [early-c1100-sites.json](../../data/early-c1100-sites.json).
+**Reading the table.** Of 56 rows, 13 are yes, 4 yes (C), 7 probable, 27 unknown and 5 no. Santo Stefano and San Martino di Murano remain on hold. The scene draws 22 churches, including the 19 churches c. 1000 draws, Santa Maria di Murano, San Stin and San Giovanni Elemosinario. San Paternian stays a locator, as at both neighbouring dates: the terrain draws marsh at its 1808 parcel, and no disc reaches it. Every one of them is also drawn at c. 1100, so no church appears at c. 1050 and vanishes at c. 1100. The two new churches are generic churches of 13 × 18 m and 7 m, as at c. 1100: position and footprint C, height, roof and appearance D, date B. Each stands at its parish core on the axis of its 1808 church parcel, as in [early-c1100-sites.json](../../data/early-c1100-sites.json).
 
 ## The edge of built ground
 
@@ -240,7 +242,7 @@ The working title “The emerging merchant city” is supported: both deeds read
 - **The course of the rio of San Giovanni.** Agazzi and Dorigo describe it differently; both put the Gradenigo front at the north end of the market ground.
 - **Torcello.** Lorenzoni infers the raising from paintings and mosaics dated on style; no record dates its end. Santa Fosca belongs to the Orseolo works in his proposal and comes after the Contarini church for Dorigo.
 - **San Nicolò al Lido.** 1053 (Dorigo, Fabbiani, Lorenzoni). A popular account makes the convent older than Venice itself, without a source ([Wikipedia](https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_al_Lido)).
-- **Santo Stefano di Murano.** About 1000 (Corner, without a source) or first recorded in 1063.
+- **Santo Stefano and San Martino di Murano.** The January 1054 record describes an earlier custom but gives no start date.
 - **The first *confinium*.** 2 April 1067 (Castagnetti) or 8 June 1077 (Dorigo). Both fall after the window.
 
 ## Gaps
@@ -250,7 +252,7 @@ The working title “The emerging merchant city” is supported: both deeds read
 - **The deeds of 1013 and 1048** (CDV nr. 15 and nr. 109) were read only through Dorigo’s count. Their places and buildings are unknown.
 - **The Badoer house.** Where on the San Stin ground it stood, which water the deed’s “rivo maiore publico” is, and where the mill lake lay.
 - **Torcello.** A structural or archaeological date for the end of the raising.
-- **Santo Stefano di Murano.** A locator for the demolished church and a reading of the trial record behind the promise of 1063. Drawing it at c. 1050 also needs c. 1100 to draw it.
+- **Santo Stefano and San Martino di Murano.** A record or dated phase by July 1051 would establish presence by this edition. Both have approximate markers from c. 1100.
 - **The minor islands.** San Secondo (1034) and San Giacomo in Paludo (1046) rest on later accounts. Neither is drawn at c. 1100, so c. 1050 leaves them out until both editions can take them as labels.
 - **The Gradenigo front at c. 1100.** The c. 1100 market draws only one-storey rows; the canal front with its solarii should continue there.
 - **The San Giovanni Elemosinario bell tower** said to have fallen in 1071 needs a source.

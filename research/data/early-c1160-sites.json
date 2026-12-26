@@ -65,11 +65,6 @@
       "url": "https://archive.org/details/notiziestoriched00corn",
       "rights": "Citation only."
     },
-    "corner-murano": {
-      "title": "Flaminio Corner, Notizie storiche (1758), ‘Chiese e monasteri di Murano’, pp. 612–665",
-      "url": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
-      "rights": "Citation only."
-    },
     "bondesan-furlanetto": {
       "title": "Bondesan and Furlanetto, Géomorphologie (2012)",
       "url": "https://doi.org/10.4000/geomorphologie.9815",
@@ -123,6 +118,21 @@
     "cipriano-mill": {
       "title": "Corner · Ecclesiae Torcellanae III, p. 209",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=219",
+      "rights": "Citation only."
+    },
+    "murano-1054": {
+      "title": "Ughelli · Italia sacra V, coll. 1371–1372",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+      "rights": "Citation only."
+    },
+    "murano-promises": {
+      "title": "Ughelli · Italia sacra V, coll. 1373–1374",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-martino": {
+      "title": "Corner · Notizie storiche (1758), p. 621",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n704/mode/1up",
       "rights": "Citation only."
     }
   },
@@ -686,8 +696,8 @@
           "it": "San Martino di Murano · prima chiesa"
         },
         "note": {
-          "en": "Corner prints a gift of Pietro Marcello of April 1137 that finds San Martino of Murano already standing (Corner; date C, secondary only). The volume stands at the locator of San Martino in the medieval sites packet, laid east–west by conjecture (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "Corner pubblica una donazione di Pietro Marcello dell’aprile 1137 che trova già esistente San Martino di Murano (Corner; data C, solo fonte secondaria). Il volume sorge sul localizzatore di San Martino del pacchetto dei siti medievali, orientato est–ovest per congettura (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "The vicar of San Martino appears in a record of January 1054. Corner reports that Pietro Marcello handed over the church in April 1137 with its cemetery, square, vineyard and other buildings. Its continued use around 1160 is inferred (C). The volume stands at the locator of San Martino in the medieval sites packet, laid east–west by conjecture (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "Il vicario di San Martino compare in un documento del gennaio 1054. Secondo Corner, nell’aprile 1137 Pietro Marcello cedette la chiesa con il cimitero, la piazza, la vigna e altri edifici. La continuità d’uso intorno al 1160 è ipotetica (C). Il volume sorge sul localizzatore di San Martino del pacchetto dei siti medievali, orientato est–ovest per congettura (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
         },
         "grades": {
           "position": "C",
@@ -698,7 +708,9 @@
           "date": "C"
         },
         "sourceIds": [
-          "corner-murano",
+          "murano-1054",
+          "murano-promises",
+          "corner-martino",
           "dorigo-1995-equilo"
         ],
         "site": "murano-san-martino"
@@ -1338,10 +1350,12 @@
     },
     "murano-san-salvatore-early-church": {
       "note": {
-        "en": "The judge Domenico Mauro built the church before a sentence of April 1068, known through Castagnetti’s summary (date C). The church no longer stands, but Rio Terà San Salvador keeps its name: the volume stands at the locator of the medieval packet on that street (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-        "it": "Il giudice Domenico Mauro costruì la chiesa prima di una sentenza dell’aprile 1068, nota tramite il sunto di Castagnetti (data C). La chiesa non esiste più, ma il Rio Terà San Salvador ne conserva il nome: il volume sorge sul punto del pacchetto medievale su quella strada (posizione C), orientato est–ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        "en": "An April 1068 decree says that the judge Domenico Mauro had this church built. It owed the same duties to Santa Maria as the other chapels. Corner describes a gift in October 1143 and another dated February 1170. Both come from his later account. Continued use around 1160 is inferred (C). The church no longer stands, but Rio Terà San Salvador keeps its name: the volume stands at the locator of the medieval packet on that street (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "Un decreto dell’aprile 1068 riferisce che il giudice Domenico Mauro fece costruire questa chiesa. Aveva verso Santa Maria gli stessi obblighi delle altre cappelle. Corner riferisce di una donazione dell’ottobre 1143 e di un’altra datata febbraio 1170. Per entrambe ci basiamo sul suo racconto posteriore. La continuità d’uso intorno al 1160 è ipotetica (C). La chiesa non esiste più, ma il Rio Terà San Salvador ne conserva il nome: il volume sorge sul punto del pacchetto medievale su quella strada (posizione C), orientato est–ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
       },
-      "grades": {},
+      "grades": {
+        "date": "C"
+      },
       "sourceIds": []
     },
     "rialto-mint": {
@@ -1448,6 +1462,16 @@
         "bondesan-furlanetto",
         "moine-corro-primon-2017"
       ]
+    },
+    "medieval-murano-santo-stefano": {
+      "note": {
+        "en": "In January 1153 the patriarch of Grado, Enrico Dandolo, upheld Santa Maria’s rights in a dispute with the vicar and clergy of Santo Stefano. An act of 1212 names both churches again. Continued use around 1160 is probable (B). The point near Campo Santo Stefano follows the later name and the former site described by Zanetti in 1866. Its position is approximate (C). The high-water scenario shows marsh here. The map draws no church plan or tower.",
+        "it": "Nel gennaio 1153 il patriarca di Grado Enrico Dandolo confermò i diritti di Santa Maria nella lite con il vicario e il clero di Santo Stefano. Un atto del 1212 nomina di nuovo le due chiese. La continuità d’uso intorno al 1160 è probabile (B). Il punto presso campo Santo Stefano si basa sul toponimo odierno e sul sito descritto da Zanetti nel 1866. La posizione è indicativa (C). Nello scenario di acqua alta qui figura una barena. La carta non ricostruisce la pianta della chiesa né il campanile."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": []
     }
   }
 }

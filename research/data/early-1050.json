@@ -248,6 +248,26 @@
       "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
       "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
       "access": "Read in the page image of the 1749 edition."
+    },
+    "murano-1054": {
+      "title": "Ughelli · Italia sacra V, coll. 1371–1372",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-promises": {
+      "title": "Ughelli · Italia sacra V, coll. 1373–1374",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-decree": {
+      "title": "Ughelli · Italia sacra V, coll. 1375–1376",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n788/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "corner-stefano": {
+      "title": "Corner · Notizie storiche (1758), p. 620",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n703/mode/1up",
+      "access": "Read on the page image of the printed text."
     }
   },
   "anchors": [
@@ -576,6 +596,24 @@
       "afterWindow": true
     },
     {
+      "id": "murano-chapels-1054",
+      "label": {
+        "en": "The duties of four churches towards Santa Maria of Murano",
+        "it": "Gli obblighi di quattro chiese verso Santa Maria di Murano"
+      },
+      "earliest": 1054,
+      "latest": 1054,
+      "primaryRecord": "Record of January 1053 Venetian style, indiction VII, transcribed in the January 1153 judgment at Rialto, Ughelli V, cols. 1371–1373.",
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Santo Stefano and San Martino are named alongside Sant’Erasmo on the shore and a San Cipriano. The last name cannot locate the later priory from Metamauco.",
+      "afterWindow": true
+    },
+    {
       "id": "murano-santo-stefano-1063",
       "label": {
         "en": "Promise of the vicars of Santo Stefano di Murano to the pieve",
@@ -583,15 +621,15 @@
       },
       "earliest": 1063,
       "latest": 1063,
-      "primaryRecord": "Cartula promissionis produced in a trial of the mid-12th century (Ughelli, Italia sacra V, col. 1374)",
+      "primaryRecord": "Promise of October 1063, quoted in the judgment of January 1153, Ughelli V, col. 1374.",
       "sourceIds": [
-        "castagnetti-1992",
-        "corner-1758"
+        "murano-promises",
+        "castagnetti-1992"
       ],
-      "grade": "C",
+      "grade": "A",
       "secondaryOnly": false,
       "afterWindow": true,
-      "note": "First record of the church. Corner dates the church to about the beginning of the 11th century, without a source."
+      "note": "The promise names the vicars of Santo Stefano. A record of January 1054 already names the church."
     },
     {
       "id": "torcello-pievi-1064",
@@ -633,19 +671,21 @@
     {
       "id": "murano-san-salvatore",
       "label": {
-        "en": "San Salvatore di Murano, built by the judge Domenico Mauro",
-        "it": "San Salvatore di Murano, fatto costruire dal giudice Domenico Mauro"
+        "en": "San Salvatore’s obligations to Santa Maria on Murano",
+        "it": "Gli obblighi di San Salvatore verso Santa Maria a Murano"
       },
       "earliest": 1068,
       "latest": 1068,
-      "primaryRecord": "Sentence of April 1068 (Ughelli V, coll. 1374–1375)",
+      "primaryRecord": "April 1068 decree in the judgment of January 1153, Ughelli V, cols. 1374–1375.",
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
         "castagnetti-1992"
       ],
-      "grade": "C",
+      "grade": "A",
       "secondaryOnly": false,
       "afterWindow": true,
-      "note": "Built before 1068."
+      "note": "The margin corrects 1078 to 1068, consistent with indiction VI. The church was already built by the judge Domenico Mauro. Its foundation year is unknown."
     },
     {
       "id": "san-benetto-1069",
@@ -1338,20 +1378,21 @@
         "it": "Sospesa: probabile, non disegnata."
       },
       "c1100": {
-        "en": "Not drawn.",
-        "it": "Non disegnata."
+        "en": "Marker near Campo Santo Stefano.",
+        "it": "Punto presso campo Santo Stefano."
       },
       "grades": {
         "date": "C"
       },
       "sourceIds": [
-        "castagnetti-1992",
-        "corner-1758"
+        "murano-1054",
+        "murano-promises",
+        "corner-stefano"
       ],
       "placeId": "early-murano",
       "note": {
-        "en": "First record 1063; no locator read. Drawing it needs c. 1100 to draw it too.",
-        "it": "Prima attestazione 1063; nessun localizzatore letto. Per disegnarla occorre che la disegni anche il 1100 circa."
+        "en": "The 1054 record implies earlier use, but the July 1051 cutoff precedes the first dated mention. The marker starts at c. 1100.",
+        "it": "Il documento del 1054 fa pensare a un uso anteriore, ma la prima attestazione datata è successiva al limite del luglio 1051. Il punto compare dal 1100 circa."
       }
     },
     {
@@ -2043,16 +2084,34 @@
       "id": "murano-santo-stefano",
       "name": "Santo Stefano di Murano",
       "c1050": "probable",
-      "evidence": "Promise of its vicars to the pieve in 1063, produced in a trial of the mid-12th century (Castagnetti, n. 215, from Ughelli V, col. 1374). Corner: built about the beginning of the 11th century, without a source.",
+      "evidence": "The January 1054 record describes established obligations. The promise of 1063 again names Santo Stefano. Corner’s attribution to the start of the eleventh century is undated.",
       "sourceIds": [
-        "castagnetti-1992",
-        "corner-1758"
+        "murano-1054",
+        "murano-promises",
+        "corner-stefano"
       ],
       "hold": {
         "drawn": false,
         "reason": {
-          "en": "No locator for the demolished church was read, and c. 1100 does not draw it. Draw it at c. 1050 only together with c. 1100, where its record of 1063 makes it yes (C).",
-          "it": "Non è stato letto alcun localizzatore della chiesa demolita, e il 1100 circa non la disegna. Va disegnata al 1050 circa solo insieme al 1100 circa, dove l’attestazione del 1063 la rende yes (C)."
+          "en": "The 1054 record implies earlier use, but the July 1051 cutoff precedes the first dated mention. The marker starts at c. 1100.",
+          "it": "Il documento del 1054 fa pensare a un uso anteriore, ma la prima attestazione datata è successiva al limite del luglio 1051. Il punto compare dal 1100 circa."
+        }
+      }
+    },
+    {
+      "id": "murano-san-martino",
+      "name": "San Martino di Murano",
+      "c1050": "probable",
+      "evidence": "The record of January 1054 describes customary duties of the vicar at Santa Maria.",
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises"
+      ],
+      "hold": {
+        "drawn": false,
+        "reason": {
+          "en": "The 1054 record implies earlier use, but the July 1051 cutoff precedes the first dated mention. The marker starts at c. 1100.",
+          "it": "Il documento del 1054 fa pensare a un uso anteriore, ma la prima attestazione datata è successiva al limite del luglio 1051. Il punto compare dal 1100 circa."
         }
       }
     },
@@ -2062,6 +2121,8 @@
       "c1050": "unknown",
       "evidence": "Built by the judge Domenico Mauro before the sentence of April 1068.",
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
         "castagnetti-1992"
       ]
     }
@@ -2122,7 +2183,8 @@
           "noDisc": {
             "san-servolo": "No c. 1100 disc; an island church.",
             "san-paternian": "No c. 1100 disc; stays a locator on marsh.",
-            "murano-santo-stefano": "Held; no locator."
+            "murano-santo-stefano": "First dated mention in January 1054. Locator only at c. 1100.",
+            "murano-san-martino": "First dated mention in January 1054. Locator only at c. 1100."
           },
           "fill": {
             "surfaceM": 0.45,
@@ -3505,8 +3567,8 @@
     {
       "id": "murano-santo-stefano",
       "text": {
-        "en": "Santo Stefano di Murano is probable at c. 1050 and yes (C) at c. 1100 but has no locator and is drawn at neither; draw it in both or neither.",
-        "it": "Santo Stefano di Murano è probabile al 1050 circa e yes (C) al 1100 circa ma non ha localizzatore e non è disegnata in nessuna delle due; va disegnata in entrambe o in nessuna."
+        "en": "The January 1054 record describes customary duties at Santo Stefano and San Martino. Their presence by July 1051 and their original sites remain uncertain.",
+        "it": "Il documento del gennaio 1054 descrive obblighi consueti di Santo Stefano e San Martino. Restano incerte la loro presenza entro il luglio 1051 e le ubicazioni originarie."
       }
     },
     {

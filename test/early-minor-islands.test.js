@@ -102,3 +102,66 @@ test('Murano separates the San Cipriano grant, transfer and later mill in both l
     }
   }
 })
+
+test('Murano’s two 1054 churches first appear as distinct points after the July 1051 cutoff', () => {
+  const steph = 'medieval-murano-santo-stefano'
+  const martin = 'medieval-murano-san-martino'
+  const volume = 'murano-san-martino-early-church'
+  for (const era of earlyEditionIds) {
+    const markers = new Map(earlySiteFeatures(era).features.map(f => [f.properties.id, f]))
+    const after = ['c1100', 'c1120', 'c1160', 'c1200', 'c1346'].includes(era)
+    assert.equal(markers.has(steph), after, era)
+    assert.equal(markers.has(martin), after && era !== 'c1160', era)
+    assert.equal(markers.has(volume), era === 'c1160', era)
+    if (!after) continue
+    for (const [id, at] of [[steph, [12.35315, 45.4552]], [martin, [12.35819, 45.45786]]]) {
+      if (!markers.has(id)) continue
+      const feature = markers.get(id)
+      assert.deepEqual(feature.geometry, { type: 'Point', coordinates: at })
+      const { properties: record, sources } = earlySiteRecord(id, era)
+      assert.equal(record.kind, 'locator')
+      assert.equal(record.height, 0)
+      const later = ['c1200', 'c1346'].includes(era)
+      assert.deepEqual(record.grades, { position: 'C', footprint: 'N', height: 'N', roof: 'N', appearance: 'N', date: later ? 'C' : 'B' })
+      assert.ok(record.sourceIds.includes('murano-1054'))
+      assert.ok(sources['murano-1054'].url.endsWith('/page/n786/mode/1up'))
+      if (!later) {
+        for (const level of waterLevels) {
+          const flats = earlyLandscape(era, level).features.find(f => f.properties.zone === 'murano-flats')
+          const polygons = flats.geometry.type === 'Polygon' ? [flats.geometry.coordinates] : flats.geometry.coordinates
+          assert.ok(polygons.some(([ring, ...holes]) => insideFootprint(at, ring) && !holes.some(hole => insideFootprint(at, hole))))
+          assert.equal(flats.properties.classification, level === 'high' ? 'marsh' : 'land')
+        }
+        assert.match(record.note.en, /marsh/)
+        assert.match(record.note.it, /barena/)
+      }
+    }
+  }
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const era of eras.filter(({ id }) => ['c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346'].includes(id))) {
+      const place = placesForEra(era, locale).find(place => place.id === 'early-murano')
+      const state = readState('?era=' + era.id + '&place=' + place.id, eras, allPlaces)
+      const card = earlyStory(era, place, place.observations[0], state, locale, '/')
+      if (era.id === 'c1050') assert.match(card, /1054.*Santo Stefano.*San Martino.*1100/s)
+      if (era.id === 'c1100') assert.match(card, /Santo Stefano.*San Martino.*1054.*1068.*Domenico Mauro/s)
+      if (era.id === 'c1160') assert.match(card, /1141.*1153.*Santo Stefano/s)
+      for (const id of [steph, martin, volume, 'murano-san-salvatore-early-church', 'medieval-murano-san-salvatore']) {
+        const record = earlySiteRecord(id, era.id)
+        assert.equal(card.split('data-review-feature="' + id + '"').length - 1, record ? 1 : 0, era.id + ' ' + id)
+      }
+    }
+  }
+})
+
+test('the judgment names the builder of San Salvatore but does not date a surviving building', () => {
+  for (const era of ['c1100', 'c1120', 'c1160']) {
+    const { properties, sources } = earlySiteRecord('murano-san-salvatore-early-church', era)
+    assert.equal(properties.grades.date, era === 'c1160' ? 'C' : 'B')
+    for (const key of ['murano-promises', 'murano-decree', 'corner-salvatore']) assert.ok(properties.sourceIds.includes(key) && sources[key].url)
+    for (const note of Object.values(properties.note)) {
+      assert.match(note, /1068.*Domenico Mauro.*1143/s)
+      assert.equal(note.includes('1170'), era === 'c1160')
+    }
+  }
+})

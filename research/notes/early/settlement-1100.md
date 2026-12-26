@@ -101,7 +101,8 @@ The scene draws every church the packet marks yes, yes-c or probable at c. 1100,
 | San Stin, San Giovanni Elemosinario, San Benetto, Sant’Agostin | Generic church at the parish core, on the 1808 church parcel’s axis | B (1038, 1051, 1069, 1088) |
 | San Giacomo di Rialto, San Cassiano, Santa Maria Mater Domini, Sant’Agata (San Boldo) | Generic church, as above; San Boldo on its 1808 parcel | C (probable: the Selvo tradition, the fires of 1106) |
 | Santa Maria di Murano | As at c. 1000, before its 12th-century rebuilding | B |
-| San Salvatore di Murano | Generic church at the locator `medieval-murano-san-salvatore`, as c. 1120 draws it (corrections B), status yes-c in [early-1000-1100.json](../../data/early-1000-1100.json) | C (built before April 1068, Castagnetti, n. 216) |
+| San Salvatore di Murano | Generic church by Rio Terà San Salvador. The [decree of April 1068](../registers/islands-murano.md) names the builder | B for continued use, position C |
+| Santo Stefano and San Martino di Murano | Markers by the later campo and fondamenta. Their vicars appear in January 1054. Neither marker adds ground or houses | B for continued use, position C |
 | San Nicolò al Lido | The surveyed basilica of the c. 1200 edition, on the Lido shore without the support patch of c. 1200, its roof in reused Roman flanged tiles (C) | C |
 
 The generic church is the 13 × 18 m volume of c. 1000, 7 m high: position and footprint C, height, roof and appearance D, as these churches are not detailed sites.

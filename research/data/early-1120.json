@@ -24,10 +24,10 @@
     "no": "Founded after the edition."
   },
   "statusCounts": {
-    "yes": 40,
-    "yes-c": 9,
+    "yes": 43,
+    "yes-c": 8,
     "probable": 2,
-    "unknown": 15,
+    "unknown": 14,
     "no": 4
   },
   "sources": {
@@ -285,6 +285,41 @@
       "title": "Corner · Ecclesiae Torcellanae III, p. 209",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=219",
       "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "murano-1054": {
+      "title": "Ughelli · Italia sacra V, coll. 1371–1372",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-promises": {
+      "title": "Ughelli · Italia sacra V, coll. 1373–1374",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-decree": {
+      "title": "Ughelli · Italia sacra V, coll. 1375–1376",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n788/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-1120": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 213",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=223",
+      "access": "Read on the page image of the printed text."
+    },
+    "corner-martino": {
+      "title": "Corner · Notizie storiche (1758), p. 621",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n704/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "corner-salvatore": {
+      "title": "Corner · Notizie storiche (1758), p. 623",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n706/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-1212": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 53",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=63",
+      "access": "Read on the page image of the printed text."
     }
   },
   "anchors": [
@@ -338,6 +373,23 @@
       "grade": "B",
       "secondaryOnly": false,
       "note": "78 feet of solarii with stalls on the canal. No record dates their removal; Dorigo reads the Aurio gift of 1097 as placing the Aurio row among the Gradenigo stalls. Carried to c. 1120 as the c. 1050 packet draws it."
+    },
+    {
+      "id": "murano-chapels-1054",
+      "label": {
+        "en": "The duties of four churches towards Santa Maria of Murano",
+        "it": "Gli obblighi di quattro chiese verso Santa Maria di Murano"
+      },
+      "earliest": 1054,
+      "latest": 1054,
+      "primaryRecord": "Record of January 1053 Venetian style, indiction VII, transcribed in the January 1153 judgment at Rialto, Ughelli V, cols. 1371–1373.",
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Santo Stefano and San Martino are named alongside Sant’Erasmo on the shore and a San Cipriano. The last name cannot locate the later priory from Metamauco."
     },
     {
       "id": "torcello-campanile-11th",
@@ -1396,15 +1448,18 @@
         "it": "La chiesa fatta costruire dal giudice Domenico Mauro prima dell’aprile 1068 (Castagnetti, n. 216). Chiesa generica con un disco di 80 m al localizzatore medieval-murano-san-salvatore; il disco non colma acque aperte."
       },
       "c1160Note": {
-        "en": "Same; standing by October 1143 (Corner).",
-        "it": "Uguale; in piedi entro l’ottobre 1143 (Corner)."
+        "en": "Reported in 1143 and again in a gift dated February 1170 (Corner). Its use in 1160 is inferred (C).",
+        "it": "Attestata nel 1143 e in una donazione datata febbraio 1170 (Corner). La continuità nel 1160 è ipotetica (C)."
       },
       "grades": {
         "position": "C",
-        "footprint": "D",
-        "date": "C"
+        "footprint": "C",
+        "date": "B"
       },
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
+        "corner-salvatore",
         "castagnetti-1992",
         "early-1050",
         "early-medieval"
@@ -2663,10 +2718,14 @@
     {
       "id": "murano-san-salvatore",
       "name": "San Salvatore, Murano",
-      "c1100": "yes-c",
-      "c1120": "yes-c",
-      "evidence": "Built by the judge Domenico Mauro before the sentence of April 1068 (Ughelli V, coll. 1374–1375), known through Castagnetti’s summary (n. 216). Drawn at c. 1100 too since corrections B.",
+      "c1100": "yes",
+      "c1120": "yes",
+      "evidence": "The April 1068 decree in the 1153 judgment names the church built by Domenico Mauro. The August 1120 agreement names a priest of San Salvatore. Corner reports Stefano Moro’s gift in October 1143.",
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
+        "murano-1120",
+        "corner-salvatore",
         "castagnetti-1992",
         "early-1050",
         "early-medieval"
@@ -2684,12 +2743,52 @@
     {
       "id": "santo-stefano-di-murano",
       "name": "Santo Stefano di Murano",
-      "c1100": null,
-      "c1120": "unknown",
-      "evidence": "Corner dates it to about the beginning of the 11th century without a record.",
+      "c1100": "yes",
+      "c1120": "yes",
+      "evidence": "A record dated January 1054 and the promises of October 1063 and June 1109 name Santo Stefano. The judgment of January 1153 and an act of April 1212 confirm its continued use.",
       "sourceIds": [
-        "corner-1758"
-      ]
+        "murano-1054",
+        "murano-promises",
+        "murano-1120",
+        "murano-1212",
+        "early-medieval"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35315,
+          45.4552
+        ],
+        "method": "The later campo and the former site described by Zanetti, Guida di Murano (1866), pp. 67–70.",
+        "sourceId": "early-medieval",
+        "featureId": "medieval-murano-santo-stefano"
+      },
+      "drawn": true,
+      "drawnNote": "Church locator only. No disc or hamlet."
+    },
+    {
+      "id": "murano-san-martino",
+      "name": "San Martino, Murano",
+      "c1100": "yes",
+      "c1120": "yes",
+      "evidence": "The vicar is named in a record of January 1054. The August 1120 act names Costantino of San Martino. Corner describes the church and its possessions in 1137.",
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises",
+        "murano-1120",
+        "corner-martino",
+        "early-medieval"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35819,
+          45.45786
+        ],
+        "method": "Fondamenta San Martino in the medieval packet.",
+        "sourceId": "early-medieval",
+        "featureId": "medieval-murano-san-martino"
+      },
+      "drawn": true,
+      "drawnNote": "Church locator only. No disc or hamlet."
     },
     {
       "id": "san-secondo",
@@ -2737,8 +2836,8 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 80 m around each church whose c. 1120 status is yes, yes-c or probable, as at c. 1100. The April 1106 notice burned each church “cum omnibus adiecenciis casis”, so each of these churches had houses round it by 1106.",
-            "it": "Disco di 80 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1120 circa, come per il 1100. La notizia dell’aprile 1106 brucia ogni chiesa “cum omnibus adiecenciis casis”, quindi ciascuna aveva case attorno entro il 1106."
+            "en": "Each selected church has an 80 m disc. The fire notice of April 1106 describes houses beside the churches it names. The two Murano markers add no ground.",
+            "it": "Ogni chiesa selezionata ha un disco di 80 m. La notizia dell’incendio dell’aprile 1106 descrive case accanto alle chiese che nomina. I due punti di Murano non aggiungono terreno."
           },
           "eligibleStatuses": [
             "yes",
@@ -2799,11 +2898,13 @@
           "notSelected": [
             "santa-scolastica",
             "san-secondo",
-            "san-giacomo-in-paludo"
+            "san-giacomo-in-paludo",
+            "santo-stefano-di-murano",
+            "murano-san-martino"
           ],
           "selectNote": {
-            "en": "Select the discs by selectedIds, not by status: three eligible rows are held (drawn: false), so a status selector would give 50. Every selected row carries a coordinate with its derivation.",
-            "it": "Selezionare i dischi con selectedIds, non per stato: tre righe ammissibili sono sospese (drawn: false), perciò un selettore per stato ne darebbe 50. Ogni riga selezionata ha una coordinata con la sua derivazione."
+            "en": "Of 53 eligible churches, 48 have discs. Santo Stefano and San Martino on Murano have markers only. Three other churches remain unplaced.",
+            "it": "Delle 53 chiese ammissibili, 48 hanno un disco. Santo Stefano e San Martino di Murano hanno solo un indicatore. Altre tre chiese restano senza ubicazione."
           },
           "radiusM": 80,
           "grades": {

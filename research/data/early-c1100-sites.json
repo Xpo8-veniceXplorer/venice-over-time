@@ -1250,8 +1250,8 @@
     },
     "murano-san-salvatore-early-church": {
       "note": {
-        "en": "The judge Domenico Mauro built the church before a sentence of April 1068, known through Castagnetti’s summary (n. 216), so it stands at c. 1100 (date C), as c. 1120 draws it. The church no longer stands, but Rio Terà San Salvador keeps its name: the volume stands at the locator of the medieval packet on that street (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-        "it": "Il giudice Domenico Mauro costruì la chiesa prima di una sentenza dell’aprile 1068, nota tramite il sunto di Castagnetti (n. 216), perciò esiste intorno al 1100 (data C), come la disegna il 1120 circa. La chiesa non esiste più, ma il Rio Terà San Salvador ne conserva il nome: il volume sorge sul punto del pacchetto medievale su quella strada (posizione C), orientato est–ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        "en": "An April 1068 decree says that the judge Domenico Mauro had this church built. It owed the same duties to Santa Maria as the other chapels. The decree and the later record of 1143 support its presence around 1100 (B). The church no longer stands, but Rio Terà San Salvador keeps its name: the volume stands at the locator of the medieval packet on that street (position C), laid east–west by conjecture. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "Un decreto dell’aprile 1068 riferisce che il giudice Domenico Mauro fece costruire questa chiesa. Aveva verso Santa Maria gli stessi obblighi delle altre cappelle. Il decreto e l’attestazione del 1143 ne rendono probabile la presenza intorno al 1100 (B). La chiesa non esiste più, ma il Rio Terà San Salvador ne conserva il nome: il volume sorge sul punto del pacchetto medievale su quella strada (posizione C), orientato est–ovest per congettura. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
       },
       "grades": {
         "position": "C",
@@ -1259,9 +1259,12 @@
         "height": "D",
         "roof": "D",
         "appearance": "D",
-        "date": "C"
+        "date": "B"
       },
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
+        "corner-salvatore",
         "castagnetti-1992",
         "dorigo-1995-equilo"
       ]
@@ -1291,6 +1294,26 @@
         "besta-torcello",
         "kehr-torcello"
       ]
+    },
+    "medieval-murano-san-martino": {
+      "note": {
+        "en": "A record of January 1054 describes the duties of the vicar of San Martino at Santa Maria on feast days. The evidence for the church in the next century makes its continued use around 1100 probable (B). The marker follows the later name of Fondamenta San Martino. Its position is approximate (C). The high-water scenario shows marsh here. The medieval outline is unknown.",
+        "it": "Un atto del gennaio 1054 descrive i doveri del vicario di San Martino presso Santa Maria nei giorni di festa. Le attestazioni del secolo seguente rendono probabile la continuità d’uso intorno al 1100 (B). Il punto si basa sul toponimo odierno di fondamenta San Martino. La posizione è indicativa (C). Nello scenario di acqua alta qui figura una barena. La pianta medievale è ignota."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": []
+    },
+    "medieval-murano-santo-stefano": {
+      "note": {
+        "en": "A record of January 1054 names Santo Stefano. In October 1063 its vicars and the people of Murano promised to uphold the rights of Santa Maria. They renewed the promise in June 1109. These records bracket the church’s use around 1100 (B). The point near Campo Santo Stefano follows the later name and the former site described by Zanetti in 1866. Its position is approximate (C). The high-water scenario shows marsh here. The map draws no church plan or tower.",
+        "it": "Un atto del gennaio 1054 nomina Santo Stefano. Nell’ottobre 1063 i vicari e il popolo di Murano promisero di tutelare i diritti di Santa Maria. Rinnovarono la promessa nel giugno 1109. I documenti attestano la chiesa prima e dopo il 1100 (B). Il punto presso campo Santo Stefano si basa sul toponimo odierno e sul sito descritto da Zanetti nel 1866. La posizione è indicativa (C). Nello scenario di acqua alta qui figura una barena. La carta non ricostruisce la pianta della chiesa né il campanile."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": []
     }
   }
 }
