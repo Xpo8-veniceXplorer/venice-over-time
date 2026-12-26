@@ -54,6 +54,16 @@
       "url": "https://doi.org/10.3202/caa.reviews.2006.37",
       "access": "Review only. The book was not consulted."
     },
+    "annales-venetici-breves": {
+      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70",
+      "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. The page image was checked for research/data/early-1120.json. The annals were composed soon after 1200."
+    },
+    "dandolo-pastorello": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Ester Pastorello, RIS² XII/1 (1938–1958), p. 225",
+      "url": "https://archive.org/details/rerumitalicarums121card",
+      "access": "Read in the Internet Archive OCR, 26 December 2026. A 14th-century chronicle that follows a copy of the Annales Venetici breves for these fires, so it is not an independent witness."
+    },
     "sanudo-1105-fire": {
       "title": "Marin Sanudo, Vite dei duchi di Venezia, on the fire of January 1105, quoted in Conoscere Venezia, ‘Rio Terà dei Santi Apostoli’",
       "url": "https://www.conoscerevenezia.it/?p=38281",
@@ -124,6 +134,31 @@
       "url": "https://chorusvenezia.org/visita/chiesa-di-san-giacomo-dallorio/",
       "access": "Secondary. Already used in research/data/early-santa-croce.json as med-giacomo."
     },
+    "corner-carita-1121": {
+      "title": "Corner, Ecclesiae Venetae V (1749), pp. 158–159, letters of Calixtus II (24 July, year not printed) and Innocent II on Santa Maria della Carità",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n178/mode/1up",
+      "access": "Published transcription. Already used in research/data/early-c1160-sites.json."
+    },
+    "corner-carita-1142": {
+      "title": "Corner, Ecclesiae Venetae V (1749), p. 159, Giovanni Polano’s gift of land to the church and prior of Santa Maria della Carità, 1142",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n179/mode/1up",
+      "access": "Published transcription. Already used in research/data/early-c1160-sites.json."
+    },
+    "corner-notizie-1758": {
+      "title": "Flaminio Corner, Notizie storiche (1758), pp. 437 (Sant’Eufemia) and 526–528 (Santi Biagio e Cataldo)",
+      "url": "https://archive.org/details/notiziestoriched00corn",
+      "access": "Machine-read text of the scan read online, 26 December 2026. Corner reports the 1188 instrument without transcribing it here. He cites no document for the foundation dates of either church."
+    },
+    "chorus-stae-facade": {
+      "title": "Chorus Venezia, Chiesa di San Stae, facciata",
+      "url": "https://chorusvenezia.org/visita/facciata-4/",
+      "access": "Secondary. Read online, 26 December 2026. Gives the old church’s front, apse and axis without dating them."
+    },
+    "veneziamuseo-stae": {
+      "title": "Veneziamuseo, Chiesa di San Stae",
+      "url": "https://www.veneziamuseo.it/terra/santa_croce/Stae/stae_cie_stae.htm",
+      "access": "Secondary. Read online, 26 December 2026. Reads the church’s orientation from the de’ Barbari view of 1500."
+    },
     "canalgrande-stae": {
       "title": "Canal Grande di Venezia, Chiesa di San Stae",
       "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/71-chiesa-di-san-stae",
@@ -142,12 +177,32 @@
     "asve-biagio-cataldo": {
       "title": "Archivio di Stato di Venezia, institution record, Santi Biagio e Cataldo della Giudecca",
       "url": "https://web.archive.org/web/20150518085402/http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Chiave=710&Tipo=ente",
-      "access": "Archived institution record. Already cited in research/notes/early/early-lagoon.md."
+      "access": "Archived institution record, read 26 December 2026. It quotes Da Mosto, L’Archivio di Stato di Venezia, II, p. 125; the printed page was not read. Already cited in research/notes/early/early-lagoon.md."
     },
     "abbey-san-giorgio": {
       "title": "Abbazia di San Giorgio Maggiore, Comunità benedettina: 982 grant and monastery",
       "url": "https://www.abbaziasangiorgio.it/comunita-benedettina/",
       "access": "Institution page. Already used in research/data/early-medieval.json as med-san-giorgio."
+    },
+    "cfti5-00089": {
+      "title": "INGV, CFTI5Med, event 00089, 25 December 1222",
+      "url": "https://storing.ingv.it/cfti/cfti5/quake.php?00089IT",
+      "access": "Account as recorded in research/notes/early/gaps-lagoon-medieval-sites.md, checked 26 December 2026. Its intensity points omit Venice."
+    },
+    "muratori-dandolo-note": {
+      "title": "Marginal note in an Ambrosiana manuscript of Andrea Dandolo’s chronicle, ed. Muratori, RIS XII, cols 343–344",
+      "url": "https://archive.org/details/RerumItalicarumScriptores12/page/n199/mode/1up",
+      "access": "Quoted in research/notes/early/gaps-lagoon-medieval-sites.md. An addition to the chronicle, not found in Pastorello’s critical edition."
+    },
+    "cicogna-iv": {
+      "title": "Emmanuele Antonio Cicogna, Delle inscrizioni veneziane IV, pp. 306 and 532",
+      "url": "https://archive.org/details/bub_gb_z2GK_8DveYAC/page/n313/mode/1up",
+      "access": "Secondary. Read for research/notes/early/gaps-lagoon-medieval-sites.md."
+    },
+    "niero-2008": {
+      "title": "Marina Niero, ‘L’area del monastero dei Santi Cosma e Damiano alla Giudecca’ (2008)",
+      "url": "https://iris.unive.it/handle/10278/42710",
+      "access": "Search excerpts only, 26 December 2026. The repository refused the full PDF (403), so page numbers and the wording of the deeds are unchecked."
     },
     "procuratoria-chronology": {
       "title": "Procuratoria di San Marco, essential chronology of the basilica",
@@ -1523,7 +1578,7 @@
       "dates": {
         "earliest": 1188,
         "latest": 1329,
-        "text": "Santi Biagio e Cataldo consecrated 1188, monastery 1222. By 1329 the old Giudecca was a continuous formation that the new lots of Giudecca Nuova were joined to."
+        "text": "Santi Biagio e Cataldo consecrated 1188, monastery 1222. Some of the furriers granted land toward San Biagio in August 1236 already had houses there (Niero). By 1329 the old Giudecca was a continuous formation that the new lots of Giudecca Nuova were joined to."
       },
       "uncertaintyM": 150,
       "grades": {
@@ -1531,8 +1586,8 @@
         "footprint": "D",
         "date": "C"
       },
-      "sourceIds": ["asve-biagio-cataldo", "crouzet-pavan-1997", "osm-extract"],
-      "derivation": "The 90 m canal-front strip between Santi Biagio e Cataldo and Sant’Eufemia. Settlement continuity before 1329 is not documented, so the strip is open in c. 1200.",
+      "sourceIds": ["asve-biagio-cataldo", "niero-2008", "crouzet-pavan-1997", "osm-extract"],
+      "derivation": "The 90 m canal-front strip between Santi Biagio e Cataldo and Sant’Eufemia. The houses recorded in 1236 have no start date, and continuous settlement before 1329 is not documented, so the strip is open in c. 1200.",
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -1570,7 +1625,7 @@
       "dates": {
         "earliest": 1236,
         "latest": 1254,
-        "text": "Furriers were moved across the canal Vigano to Sant’Eufemia from 1236. Santa Croce della Giudecca is named as a landmark in the reclamation plan of 1254. The island was called Zueca by the end of the thirteenth century."
+        "text": "The furriers’ grant of August 1236 records houses already on the island, but Niero places that land toward San Biagio, west of this strip. Santa Croce della Giudecca is named as a landmark in the reclamation plan of 1254. The island was called Zueca by the end of the thirteenth century."
       },
       "uncertaintyM": 150,
       "grades": {
@@ -1578,7 +1633,7 @@
         "footprint": "D",
         "date": "C"
       },
-      "sourceIds": ["dorigo-1995", "crouzet-pavan-1997", "osm-extract"],
+      "sourceIds": ["dorigo-1995", "niero-2008", "crouzet-pavan-1997", "osm-extract"],
       "derivation": "The 90 m canal-front strip from east of the Sant’Eufemia core to 60 m east of Santa Croce della Giudecca.",
       "geometry": {
         "type": "MultiPolygon",
@@ -1688,7 +1743,7 @@
         "c1346": "built"
       },
       "dates": {
-        "text": "Dorigo locates Sant’Eufemia on Spinale, the long-settled core of the island."
+        "text": "Dorigo locates Sant’Eufemia on Spinale, the long-settled core of the island. The church’s foundation dates of 865 and 952 are later tradition and do not date this ground."
       },
       "uncertaintyM": 100,
       "grades": {
@@ -1724,15 +1779,15 @@
       },
       "dates": {
         "earliest": 1222,
-        "text": "Monastery founded 1222."
+        "text": "Da Mosto dates the monastery’s foundation by Giuliana di Collalto to 1222. Corner gives 1222 for the war that preceded her move to Gemola, before she came to Venice. His 36 years of her rule before her death in 1262 point to about 1226. No founding deed has been read."
       },
       "uncertaintyM": 100,
       "grades": {
         "position": "C",
         "footprint": "D",
-        "date": "B"
+        "date": "C"
       },
-      "sourceIds": ["asve-biagio-cataldo", "early-medieval-packet"],
+      "sourceIds": ["asve-biagio-cataldo", "corner-notizie-1758", "early-medieval-packet"],
       "derivation": "Reuses the c. 1346 convent ground of the medieval packet.",
       "geometry": {
         "type": "MultiPolygon",
@@ -1760,7 +1815,7 @@
       },
       "dates": {
         "earliest": 1188,
-        "text": "Church consecrated in 1188."
+        "text": "Church consecrated in 1188, beside a hospital, in a public instrument that Corner reports. Corner and Da Mosto also give a church and pilgrims’ hospice from the end of the tenth century. That is later tradition and does not move the start date."
       },
       "uncertaintyM": 100,
       "grades": {
@@ -1768,7 +1823,7 @@
         "footprint": "D",
         "date": "B"
       },
-      "sourceIds": ["asve-biagio-cataldo", "early-lagoon-packet"],
+      "sourceIds": ["asve-biagio-cataldo", "corner-notizie-1758", "early-lagoon-packet"],
       "derivation": "Reuses the c. 1200 church cell of the lagoon packet.",
       "geometry": {
         "type": "MultiPolygon",
@@ -2341,9 +2396,9 @@
       "firstSecureDate": {
         "earliest": 942,
         "latest": 942,
-        "text": "The Rivoaltum forum of 942–959 lay between San Demetrio and Santi Apostoli. The fire of January 1105 started from a house in the parish."
+        "text": "The Rivoaltum forum of 942–959 lay between San Demetrio and Santi Apostoli. The parish burned on 28 January 1106. The annals start that fire at the house of Enrico Zeno without placing it. Only Sanudo’s later account puts the house at Santi Apostoli."
       },
-      "sourceIds": ["dorigo-1995", "sanudo-1105-fire", "osm-extract"],
+      "sourceIds": ["dorigo-1995", "annales-venetici-breves", "dandolo-pastorello", "sanudo-1105-fire", "osm-extract"],
       "grades": {
         "position": "C",
         "date": "B"
@@ -2445,7 +2500,7 @@
       "firstSecureDate": {
         "earliest": 1086,
         "latest": 1086,
-        "text": "Deed of 1086. Rebuilt after the fire of 1106."
+        "text": "Deed of 1086. Rebuilt after the fire of 5 April 1106."
       },
       "sourceIds": ["dorigo-1995", "osm-extract"],
       "grades": {
@@ -2770,14 +2825,14 @@
       "coordinate": [12.33214, 45.43971],
       "editions": ["c1200", "c1346"],
       "firstSecureDate": {
-        "earliest": 1105,
-        "latest": 1105,
-        "text": "Burned in the fire of January 1105."
+        "earliest": 1106,
+        "latest": 1106,
+        "text": "Burned in the fire of 28 January 1106 (January 1105 in the Venetian year)."
       },
-      "sourceIds": ["sanudo-1105-fire", "osm-extract"],
+      "sourceIds": ["annales-venetici-breves", "dandolo-pastorello", "sanudo-1105-fire", "osm-extract"],
       "grades": {
         "position": "C",
-        "date": "C"
+        "date": "B"
       }
     },
     {
@@ -2806,9 +2861,9 @@
       "firstSecureDate": {
         "earliest": 1038,
         "latest": 1038,
-        "text": "Division of the Badoer property at San Stin in 1038. Burned in January 1105."
+        "text": "Division of the Badoer property at San Stin in 1038. Burned on 28 January 1106."
       },
-      "sourceIds": ["dorigo-1995", "sanudo-1105-fire", "osm-extract"],
+      "sourceIds": ["dorigo-1995", "annales-venetici-breves", "dandolo-pastorello", "sanudo-1105-fire", "osm-extract"],
       "grades": {
         "position": "C",
         "date": "B"
@@ -2823,9 +2878,9 @@
       "firstSecureDate": {
         "earliest": 1088,
         "latest": 1088,
-        "text": "Tiepolo of the confinio of Sant’Agostino in 1088. Burned in January 1105."
+        "text": "Tiepolo of the confinio of Sant’Agostino in 1088. Burned on 28 January 1106."
       },
-      "sourceIds": ["castagnetti-1992", "sanudo-1105-fire", "osm-extract"],
+      "sourceIds": ["castagnetti-1992", "annales-venetici-breves", "dandolo-pastorello", "sanudo-1105-fire", "osm-extract"],
       "grades": {
         "position": "C",
         "date": "B"
@@ -2860,7 +2915,7 @@
         "latest": 1127,
         "text": "Attested in 1127."
       },
-      "sourceIds": ["canalgrande-stae", "osm-extract"],
+      "sourceIds": ["canalgrande-stae", "chorus-stae-facade", "veneziamuseo-stae", "osm-extract"],
       "grades": {
         "position": "C",
         "date": "C"
@@ -2873,14 +2928,14 @@
       "coordinate": [12.33034, 45.44005],
       "editions": ["c1200", "c1346"],
       "firstSecureDate": {
-        "earliest": 1105,
-        "latest": 1105,
-        "text": "Burned in the fire of January 1105."
+        "earliest": 1106,
+        "latest": 1106,
+        "text": "Burned in the fire of 28 January 1106 (January 1105 in the Venetian year)."
       },
-      "sourceIds": ["sanudo-1105-fire", "osm-extract"],
+      "sourceIds": ["annales-venetici-breves", "dandolo-pastorello", "sanudo-1105-fire", "osm-extract"],
       "grades": {
         "position": "C",
-        "date": "C"
+        "date": "B"
       }
     },
     {
@@ -2997,11 +3052,11 @@
       "coordinate": [12.32809, 45.43137],
       "editions": ["c1200", "c1346"],
       "firstSecureDate": {
-        "earliest": 1109,
-        "latest": 1109,
-        "text": "Monastic foundation of 1109."
+        "earliest": 1142,
+        "latest": 1142,
+        "text": "A deed of 1142 names the church and its prior. Calixtus II had sent a foundation stone for the planned church on 24 July [1121]; the letter prints no year. The gift of 1109 concerns Santa Croce in Luprio, not the Carità."
       },
-      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "sourceIds": ["corner-carita-1121", "corner-carita-1142", "osm-extract"],
       "grades": {
         "position": "C",
         "date": "B"
@@ -3049,11 +3104,11 @@
       "coordinate": [12.32366, 45.42687],
       "editions": ["c1200", "c1346"],
       "firstSecureDate": {
-        "earliest": 1236,
-        "latest": 1236,
-        "text": "Furriers moved to Sant’Eufemia from 17 August 1236. Dorigo locates the church on Spinale."
+        "earliest": 1244,
+        "latest": 1244,
+        "text": "First known confinium of Sant’Eufemia, in a document of 14 August 1244 (A.S.V., Sant’Andrea di Zirada, cited by Niero). The furriers’ grant of 17 August 1236 records houses already on the island but does not name the church. Dorigo locates the church on Spinale. Its foundation dates are later tradition: 865 in the Sivos chronicle, cited by Tassini, and 952 or the reign of Doge Orso Partecipazio in Sansovino, cited by Corner. The consecration inscription Corner reports is of 3 September 1371."
       },
-      "sourceIds": ["dorigo-1995", "osm-extract", "early-medieval-packet"],
+      "sourceIds": ["dorigo-1995", "niero-2008", "osm-extract", "early-medieval-packet"],
       "grades": {
         "position": "C",
         "date": "B"
@@ -3069,9 +3124,9 @@
       "firstSecureDate": {
         "earliest": 1188,
         "latest": 1188,
-        "text": "Consecrated in 1188. Monastery 1222."
+        "text": "Corner reports a public instrument, later cut in marble, for the consecration by Marco Nicola, bishop of Castello, in 1188. It names those serving in the hospital there. Corner credits an earlier church of San Biagio and a pilgrims’ house, from the end of the tenth century, to the Capovana, Pianiga and Agnusdei families without citing a document. Da Mosto repeats the date. The monastery’s date of 1222 is from Da Mosto, and no founding deed has been read."
       },
-      "sourceIds": ["asve-biagio-cataldo", "early-lagoon-packet"],
+      "sourceIds": ["asve-biagio-cataldo", "corner-notizie-1758", "early-lagoon-packet"],
       "grades": {
         "position": "C",
         "date": "B"
@@ -3228,12 +3283,12 @@
       "date": {
         "earliest": 1106,
         "latest": 1106,
-        "text": "28 January 1106 (Dorigo). Sanudo writes January 1105."
+        "text": "28 January 1106. The annals write January 1105, indiction XIV, in the Venetian year that began on 1 March. Sanudo also writes January 1105."
       },
       "kind": "fire",
       "areas": ["cannaregio", "san-polo", "santa-croce"],
-      "text": "A fire from the house of Arrigo Dandolo (or Zeno) at Santi Apostoli burned the parish and, driven by wind across the Grand Canal, San Cassiano, Santa Maria Mater Domini, Sant’Agata (San Boldo), Sant’Agostino and San Stefano Confessore (San Stin). The 1105 and 1106 dates are read here as the same event. Sanudo’s January 1105 would be 1106 if he counts the year from 1 March, as Venetian dating did. That reading is an inference.",
-      "sourceIds": ["dorigo-1995", "sanudo-1105-fire"],
+      "text": "A fire burned six churches with their neighbourhoods: Santi Apostoli, San Cassiano, Santa Maria Mater Domini, Sant’Agata (San Boldo), Sant’Agostino and San Stefano Confessore (San Stin). The annals and Dandolo start it at the house of Enrico Zeno (Henrici Geno) and do not say where the house stood. Sanudo’s later account names Arrigo Dandolo, or Zeno, places the house at Santi Apostoli and has the wind carry the fire across the Grand Canal. That location and path are C. The indiction and the 68 days to the fire of 5 April 1106 fix the year.",
+      "sourceIds": ["annales-venetici-breves", "dandolo-pastorello", "dorigo-1995", "sanudo-1105-fire"],
       "grade": "B"
     },
     {
@@ -3244,9 +3299,9 @@
         "text": "5 April 1106"
       },
       "kind": "fire",
-      "areas": ["castello", "san-marco"],
-      "text": "Second fire of 1106. San Zaccaria and San Lorenzo were rebuilt after it.",
-      "sourceIds": ["dorigo-1995"],
+      "areas": ["castello", "san-marco", "dorsoduro"],
+      "text": "A separate fire, 68 days after that of 28 January, from the house of Caucanino de Gemino. The annals name 23 churches but count 24; Dandolo adds San Paternian. In Dorsoduro it burned San Gregorio, Sant’Agnese, San Gervasio (San Trovaso), San Barnaba, San Basilio, San Raffaele and San Nicolò. San Zaccaria and San Lorenzo were rebuilt after it (Dorigo).",
+      "sourceIds": ["annales-venetici-breves", "dandolo-pastorello", "dorigo-1995"],
       "grade": "B"
     },
     {
@@ -3335,15 +3390,16 @@
       "grade": "B"
     },
     {
-      "id": "earthquake-1223",
+      "id": "earthquake-1222",
       "date": {
-        "earliest": 1223,
-        "latest": 1223
+        "earliest": 1222,
+        "latest": 1222,
+        "text": "25 December 1222 (CFTI5Med). The Dandolo manuscript note says Christmas Day 1223, perhaps counting the year from Christmas. The abbey says 1223 and Sansovino 1229."
       },
       "kind": "earthquake",
       "areas": ["san-marco"],
-      "text": "San Giorgio Maggiore destroyed by an earthquake and rebuilt.",
-      "sourceIds": ["abbey-san-giorgio"],
+      "text": "An earthquake brought down one side of the monastery of San Giorgio Maggiore. The abbey’s history says the whole first complex was destroyed, without naming a source. No source read says the church fell. Cicogna attributes the rebuilding to Doge Pietro Ziani and gives no completion year. Sansovino’s 1229 is his date for the earthquake, not for a completed rebuilding.",
+      "sourceIds": ["cfti5-00089", "muratori-dandolo-note", "cicogna-iv", "abbey-san-giorgio"],
       "grade": "C"
     },
     {
@@ -3376,12 +3432,13 @@
       "id": "furriers-1236",
       "date": {
         "earliest": 1236,
-        "latest": 1236
+        "latest": 1236,
+        "text": "17 August 1236"
       },
       "kind": "regulation",
       "areas": ["giudecca"],
-      "text": "Furriers moved beyond the canal Vigano to Sant’Eufemia from 17 August 1236.",
-      "sourceIds": ["dorigo-1995"],
+      "text": "Land beyond the canal Vigano granted to the furriers (pellizarii). Dorigo dates their move there from this act (A.S.V., Cancelleria inferiore, b. 30) and places it at Sant’Eufemia. Niero reports that some of the grantees already had houses and other buildings on the land, so the grant confirmed existing settlement as well as moving the trade. She places it toward San Biagio and notes that the act names neither the place nor Sant’Eufemia.",
+      "sourceIds": ["dorigo-1995", "niero-2008"],
       "grade": "B"
     },
     {
