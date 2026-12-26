@@ -159,6 +159,16 @@
       "title": "Corner · Ecclesiae Torcellanae I, p. 94",
       "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnJLKbj7/full/1600,/0/default.jpg",
       "rights": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
+    "trevisan-2016": {
+      "title": "Gianpaolo Trevisan, ‘Le fasi antiche della chiesa di San Zaccaria’, in «In centro et oculis urbis nostre» (2016), pp. 53–74",
+      "url": "https://air.uniud.it/handle/11390/1088669",
+      "rights": "Università di Udine (AIR). Citation only."
+    },
+    "annales-venetici-breves": {
+      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70: the fires of 28 January and 5 April 1106",
+      "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+      "rights": "Internet Archive scan of the 1883 edition. Dates and names cited."
     }
   },
   "features": [
@@ -922,11 +932,13 @@
     },
     "san-lorenzo-early-church": {
       "note": {
-        "en": "Bishop Orso’s will of 853 names San Lorenzo, whose church and convent burned in 1106. It burned with the houses beside it in the fire of 5 April 1106 that began in the house of Caucanino de Gemino (Annales Venetici breves; date B). The volume marks the church’s presence, not an intact building: no record dates its rebuilding, and no ruin or burned ground is drawn. The volume is drawn as at c. 1100 (position C, footprint C); its real height, roof and fabric remain unknown (D). Dorigo has the church rebuilt towards the middle of the century; no plan of that church survives, so the volume stays as at c. 1120.",
-        "it": "Il testamento del vescovo Orso dell’853 nomina San Lorenzo, la cui chiesa e il cui convento bruciarono nel 1106. Bruciò con le case vicine nell’incendio del 5 aprile 1106, partito dalla casa di Caucanino de Gemino (Annales Venetici breves; data B). Il volume indica la presenza della chiesa, non un edificio intatto: nessuna fonte ne data la ricostruzione, e non sono disegnate rovine né aree bruciate. Il volume è disegnato come intorno al 1100 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D). Dorigo fa ricostruire la chiesa verso la metà del secolo; non resta alcuna pianta di quella chiesa, perciò il volume resta come intorno al 1120."
+        "en": "Bishop Orso’s will of 853 names San Lorenzo. The church and convent burned on 5 April 1106 (Annales Venetici breves, B). Trevisan reports fire traces in the excavation and a later cross-in-square church. Dorigo dates the rebuilding towards mid-century (C). The map retains a schematic volume.",
+        "it": "Il testamento del vescovo Orso dell’853 menziona San Lorenzo. La chiesa e il monastero bruciarono il 5 aprile 1106 (Annales Venetici breves, B). Trevisan riferisce delle tracce di incendio nello scavo e della successiva chiesa a croce inscritta. Dorigo data la ricostruzione verso la metà del secolo (C). La carta conserva un volume schematico."
       },
       "grades": {},
       "sourceIds": [
+        "annales-venetici-breves",
+        "trevisan-2016",
         "dorigo-1995-buildings"
       ]
     },
@@ -943,11 +955,14 @@
     },
     "san-zaccaria-early-church": {
       "note": {
-        "en": "The monastery of the will of [829], whose church and convent were in use again by 1107, when a pievano of San Zaccaria and gifts to it are recorded, and Henry V granted it a privilege in 1116 (Corner). It burned with the houses beside it in the fire of 5 April 1106 that began in the house of Caucanino de Gemino (Annales Venetici breves; date B). The volume marks the church’s presence, not an intact building: no record dates its rebuilding, and no ruin or burned ground is drawn. The volume is drawn as at c. 1100 (position C, footprint C); its real height, roof and fabric remain unknown (D). Dorigo has the church rebuilt towards the middle of the century; no plan of that church survives, so the volume stays as at c. 1120.",
-        "it": "Il monastero del testamento del [829], la cui chiesa e il cui convento erano di nuovo in uso nel 1107, quando sono attestati un pievano di San Zaccaria e donazioni, ed Enrico V gli concesse un privilegio nel 1116 (Corner). Bruciò con le case vicine nell’incendio del 5 aprile 1106, partito dalla casa di Caucanino de Gemino (Annales Venetici breves; data B). Il volume indica la presenza della chiesa, non un edificio intatto: nessuna fonte ne data la ricostruzione, e non sono disegnate rovine né aree bruciate. Il volume è disegnato come intorno al 1100 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D). Dorigo fa ricostruire la chiesa verso la metà del secolo; non resta alcuna pianta di quella chiesa, perciò il volume resta come intorno al 1120."
+        "en": "The monastery named in the will of [829] burned with its church on 5 April 1106 (Annales Venetici breves, B). A parish priest and gifts in 1107 and Henry V’s privilege in 1116 attest the community. From the masonry and mosaic floor, Trevisan dates the new church to the decades after the fire, probably completed under Abbess Vita Michiel (1116–1124, C). Dorigo favours a date closer to mid-century. Trevisan reconstructs three aisles, three apses with only the central one projecting, and a burial portico. The map shows a schematic volume.",
+        "it": "Il monastero citato nel testamento del [829] bruciò con la chiesa il 5 aprile 1106 (Annales Venetici breves, B). Un pievano e le donazioni del 1107 e il privilegio di Enrico V del 1116 attestano la comunità. Dalle murature e dal pavimento musivo Trevisan data la nuova chiesa ai decenni dopo l’incendio, con il probabile compimento sotto la badessa Vita Michiel (1116–1124, C). Dorigo propende per una data più vicina alla metà del secolo. Trevisan ricostruisce tre navate, tre absidi di cui solo la centrale sporgente e un portico funerario. La carta mostra un volume schematico."
       },
       "grades": {},
       "sourceIds": [
+        "annales-venetici-breves",
+        "corner-1758",
+        "trevisan-2016",
         "dorigo-1995-buildings"
       ]
     },
