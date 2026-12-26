@@ -125,6 +125,27 @@ test('the Murano church record and the promises cite two passages of the 1153 ju
   }
 })
 
+test('the dated grants at San Cipriano keep the church, fisheries and estate of Conche distinct', () => {
+  const items = histories['early-malamocco']
+  assert.equal(items.find(item => item.year === 883).grade, 'C')
+  const grants = items.filter(item => item.year >= 1092 && item.year <= 1105)
+  assert.deepEqual(grants.map(item => item.year), [1093, 1098, 1105])
+  for (const grant of grants) {
+    assert.equal(grant.grade, 'A')
+    assert.equal(grant.basis, 'primary-record')
+    assert.ok(!('pending' in grant))
+  }
+  const [plot, church, conche] = grants
+  assert.ok(plot.url.endsWith('bsb10004161?page=196'))
+  assert.ok(church.url.includes('codicediplomati00glorgoog/page/n495'))
+  assert.ok(conche.url.endsWith('bsb10004161?page=199'))
+  for (const locale of ['en', 'it']) {
+    assert.match(plot.text[locale], /Vinea Contra.*San Zaccaria.*[Cc]alle San Cipriano.*1092.*1093/s)
+    assert.match(church.text[locale], /Polirone.*Vinea Contra.*Valerium.*Cornium.*Pastene.*Sant’Ilario/s)
+    assert.match(conche.text[locale], /Conche.*Chioggia.*Scandolario.*1139/s)
+  }
+})
+
 test('the Murano transfer follows the contemporary sale and identifies the later commemorative date', () => {
   const transfer = histories['early-murano'].find(item => item.year === 1109)
   assert.equal(transfer.grade, 'A')
