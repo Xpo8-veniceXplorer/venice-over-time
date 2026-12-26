@@ -21,6 +21,12 @@ globalThis.location ??= new URL('https://example.org')
 const recorded = readdirSync(new URL('../research/data/people/', import.meta.url)).map(name => name.replace(/\.json$/, ''))
 const editions = peopleEditions.filter(id => recorded.includes(id))
 const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
+// The porters of c. 1100 from west to east, starting with one who walks 6 m, so panning east leaves that one behind first.
+const walkingPorters = () => {
+  const baked = shipped('c1100')
+  const porters = baked.people.filter(row => row[1] === 'porter').sort((a, b) => a[2] - b[2])
+  return { ...baked, people: porters.slice(porters.findIndex(row => row[8] === 6)) }
+}
 const bilingual = value => typeof value?.en === 'string' && value.en.length > 3 && typeof value?.it === 'string' && value.it.length > 3
 
 test('all editions have a people record and only those with figures offer the switch', () => {
@@ -28,6 +34,7 @@ test('all editions have a people record and only those with figures offer the sw
   assert.deepEqual([...recorded].sort(), [...peopleEditionIds].sort(), 'every edition with people has a record')
   for (const id of recorded) assert.equal(hasPeople(id), shipped(id).people.length > 0, id)
   assert.equal(hasPeople('c1500'), false)
+  assert.deepEqual(peopleEditionIds.filter(id => !hasPeople(id)), ['421', 'c540'])
   for (const id of editions) {
     assert.ok(existsSync(peopleOutputPath(id)), id + ': run node scripts/people.mjs ' + id)
     assert.deepEqual(shipped(id).record, record(id), id + ': the shipped record is stale, run node scripts/people.mjs ' + id)
@@ -137,17 +144,11 @@ for (const id of editions) {
   })
 }
 
-test('no one works at the disused harbour gate of Altinum in 421 or c. 540, and the c. 540 sites keep their people', () => {
-  const [gx, gy] = toLocal([12.400317, 45.547661])
+test('no one is drawn in 421 or c. 540, when no source places work securely enough', () => {
   for (const id of ['421', 'c540']) {
-    for (const row of shipped(id).people) {
-      const [x, y] = toLocal([row[2], row[3]])
-      assert.ok(Math.hypot(x - gx, y - gy) > 1000, row[0])
-    }
+    assert.deepEqual(shipped(id).people, [], id)
+    assert.deepEqual(shipped(id).stats, {}, id)
   }
-  assert.deepEqual(shipped('421').people, [])
-  assert.deepEqual(Object.fromEntries(Object.entries(shipped('c540').stats).map(([rule, { placed }]) => [rule, placed])),
-    { 'torcello-port': 18, 'salt-works': 17, 'fish-pond': 12 })
 })
 
 test('an edition with no one at work mounts, moves and clears without an error', () => {
@@ -245,7 +246,7 @@ test('a walking porter stays pickable, reuses ground readings and only asks for 
   t.mock.timers.enable({ apis: ['setTimeout'] })
   let now = 0, frames = 0, readings = 0, x = 100, zoom = 18
   t.mock.method(performance, 'now', () => now)
-  const baked = shipped('c540')
+  const baked = walkingPorters()
   const [row] = baked.people
   // The bearing sets where in the stride the walk starts. This one has the legs apart when the shin is picked below.
   row[4] = 115
@@ -352,7 +353,7 @@ for (const edge of [undefined, 5]) test(`a walker who pans into view after the c
   t.mock.timers.enable({ apis: ['setTimeout'] })
   let now = 0, away = false
   t.mock.method(performance, 'now', () => now)
-  const baked = shipped('c540')
+  const baked = walkingPorters()
   const [row] = baked.people
   const [lng, lat] = row.slice(2, 4)
   const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
@@ -414,7 +415,7 @@ test('every graded attribute but the roof names the sources its reasoning rests 
 })
 
 test('people show at every zoom, with dots beyond the detailed figures and no duplicates', () => {
-  const baked = shipped('c540')
+  const baked = shipped('c700')
   const [first] = baked.people.map(personPlacement)
   const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
   const scale = origin.meterInMercatorCoordinateUnits()
