@@ -52,18 +52,32 @@ test('each Lido row states the number and area of its water-sensitive cells', ()
   }
 })
 
-test('the c. 840 Fusina card keeps the radiocarbon date and links each published reading', () => {
-  const fusina = earlyPlaces.find(place => place.id === 'early-fusina').observations.find(entry => entry.year === 840)
-  assert.ok(!/landing/i.test(fusina.title.en + fusina.text.en))
-  assert.ok(fusina.text.en.includes('radiocarbon-dated to the eighth century') && fusina.text.en.includes('intended, after the Brenta mouth was diverted there after 1400, to supply'))
-  assert.ok(fusina.text.it.includes('datata al radiocarbonio') && fusina.text.it.includes('dopo il 1400'))
-  const urls = [fusina.url, 'https://www.archeosub.it/aiasub/anzio.htm', 'https://www.archeosub.it/articoli/laguna/lgnparco.htm']
+test('the Fusina locator distinguishes sample dates, reused boards and other periods', () => {
+  const site = earlyPlaces.find(place => place.id === 'early-fusina')
+  assert.deepEqual(site.coordinate, [12.2602, 45.4178])
+  assert.equal(site.coordinateSource, 'https://www.openstreetmap.org/node/1990150373')
+  assert.equal(site.type, 'locator')
+  assert.equal(site.positionGrade, 'C')
+  assert.ok(site.aliases.includes('Fusina 1'))
+  const [fusina, later] = site.observations
+  assert.equal(fusina.year, 840)
+  assert.match(fusina.text.en, /900 piles.*2021.*eighth century.*2024.*radiocarbon.*ninth and twelfth centuries.*five piles.*reused.*840.*Metamauco.*Roman pier.*1400.*modern canal junction/)
+  assert.match(fusina.text.it, /900 pali.*2021.*VIII secolo.*2024.*cinque pali.*radiocarbonio.*IX e il XII secolo.*riutilizzate.*840.*Metamauco.*molo romano.*1400.*canali odierni/)
+  assert.equal(later.year, 1000)
+  assert.match(later.text.en, /too little survives to identify an apse.*pottery.*tenth to twelfth centuries/)
+  assert.match(later.text.it, /troppo poco per riconoscervi un’abside.*ceramiche.*X e il XII secolo/)
+  const urls = ['https://doi.org/10.4000/books.efr.53825', 'https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf',
+    'https://www.archeosub.it/aiasub/anzio.htm', 'https://www.archeosub.it/articoli/laguna/lgnparco.htm']
+  const earliest = earlyCoverageRows.find(entry => entry.eraId === '421' && entry.areaId === edge)
+  assert.match(earliest.gaps[0].en, /pottery from Fusina gives no date for the piles/)
+  assert.match(earliest.gaps[0].it, /ceramiche.*Fusina non datano i pali/)
+  assert.ok(earliest.citations.some(({ url }) => url === urls[0]))
   const row = earlyCoverageRows.find(entry => entry.eraId === 'c840' && entry.areaId === edge).citations.map(({ url }) => url)
   for (const locale of ['en', 'it']) {
     const era = editions(locale).find(entry => entry.id === 'c840')
     const place = placeForEra(era, 'early-fusina', locale)
     const card = earlyStory(era, place, nearestObservation(place, era.year), { reading: 'forlati', water: 'working' }, locale, '/')
-    assert.ok(card.includes(`<span>${locale === 'it' ? 'VIII secolo' : 'Eighth century'}</span>`) && !card.includes('<span>840</span>'), locale)
+    assert.ok(card.includes(`<span>${locale === 'it' ? 'Datazione discussa' : 'Dating disputed'}</span>`) && !card.includes('<span>840</span>'), locale)
     const index = reader(locale)
     for (const url of urls) {
       assert.ok(card.includes(`href="${url}"`), `${locale} ${url}`)
@@ -75,6 +89,10 @@ test('the c. 840 Fusina card keeps the radiocarbon date and links each published
 
 test('Fusina links to the dated Brenta reaches and only shows the embankment after the inspection', () => {
   const events = histories['early-fusina']
+  const discovery = events.find(event => event.year === 1994)
+  assert.equal(discovery.url, 'https://doi.org/10.4000/books.efr.53825')
+  assert.equal(discovery.grade, 'C')
+  for (const locale of ['en', 'it']) assert.match(discovery.text[locale], /1994.*265.*1995.*2012.*2014.*179.*70/s)
   const inspection = events.find(event => event.year === 1339)
   assert.equal(inspection.grade, 'A')
   assert.equal(inspection.basis, 'primary-record')

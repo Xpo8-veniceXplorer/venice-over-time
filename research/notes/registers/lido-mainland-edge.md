@@ -86,6 +86,12 @@ These records date between 1053 and 1110. There is no area key for c. 1100 yet.
 
 **The later plural.** On [Pietro’s petition](https://www.digitale-sammlungen.de/en/view/bsb10004159?page=383) Henry V confirms estates and mentions a [port beside the monastery](https://www.digitale-sammlungen.de/en/view/bsb10004159?page=384). The [closing formula](https://www.digitale-sammlungen.de/en/view/bsb10004159?page=385) gives 27 December 1110. Henry is king of the Romans, as the supplement on p. 394 explains. The same page of volume IX opens Lothar III’s privilege for Ugerio, dated [1136 with a copy certified in 1382](https://www.digitale-sammlungen.de/en/view/bsb10004159?page=386). Both texts use the plural for the churches. This supports [Lorenzoni’s objection](https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/) to dating a merger of buildings from the supposed change to a singular. It supplies no plan.
 
+### Fusina 1 and the canal junction
+
+[Calaon 2024, §§28–31](https://doi.org/10.4000/books.efr.53825) places the submerged remains by light 265 on the Malamocco–Marghera canal at the modern Brenta outlet. The [OpenStreetMap junction](https://www.openstreetmap.org/node/1990150373), node 1990150373 version 2, joins ways 4713451 v65, 398945821 v2 and 398988094 v5. The three names are Naviglio del Brenta, Canale Malamocco Marghera and Canale Nuovo di Fusina. The point at 12.2601512 E, 45.4177715 N locates the channels. Neither the light number nor the positions of the piles were verified on that map. The medieval course stays separate.
+
+The [2021 lecture, p. 17](https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf) places the timbers in the eighth century. The later chapter assigns five samples to the ninth to twelfth centuries. The [1996 conference summary](https://www.archeosub.it/aiasub/anzio.htm) proposes water supply after 1400 and mentions butchered animal bone. The [park list](https://www.archeosub.it/articoli/laguna/lgnparco.htm) describes a Roman pier base found in 1994. These accounts leave the function and extent of the earlier remains open. The [sample comparison](../early/gaps-archaeology-lagoon-settlements.md#pre1000-southern-lagoon-fusina-report--open) explains why the locator first appears around 840 and carries no building.
+
 ### The Brenta cut and the peace
 
 **The water.** [Simonetti (2022), pp. 160–162](https://doi.org/10.17464/9788891932396_11) places the *incisio Brente* on the left bank above Noventa in 1142. The earlier trading route via Brondolo and the lagoon remained geographically distinct. Some water entered the Pluvegela and probably followed an older channel past Stra into the Tergola, Clarino and Avesa. [Bondesan and Furlanetto, §13](https://doi.org/10.4000/geomorphologie.9815) give 1143 and describe the ridge through Stra. These are the proposed dates in the c. 1160 evidence record. The [southern lagoon register](../early/pre1000/southern-lagoon.md#sant-ilario) also allows an earlier natural branch. The date of the first written reference in Moine, Corrò and Primon, 1143–1146, cannot time the start and end of the excavation.
@@ -148,7 +154,6 @@ These are differences to review, not corrections of [that note](../early/pre1000
 
 These could not be opened, so they are not registered here.
 
-- Diego Calaon’s chapter “Tra fiumi, lagune e delta” (École française de Rome, 2024) proposes the submerged site Fusina 1 and nearby finds as Metamauco. OpenEdition and the Ca’ Foscari repository refused my connection. The pre-1000 research registers it.
 - Fontes Istriae’s records 1024_PG and 1044_PG, papal privileges to Grado that name Metamauco and the abbot of Brondolo, refused the connection.
 - A monograph on Malamocco edited by Luigi Fozzati and Claudia Pizzinato (2009) appears only in a curriculum vitae in search results.
 - No separate Chioggia entry was found in the *Enciclopedia dell’Arte Medievale*.

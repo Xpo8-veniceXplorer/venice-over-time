@@ -104,7 +104,7 @@ All counts and densities are D. Positions follow the theme notes, mostly C where
 - **Roof pitch.** 50° (45–60°) from thatch practice, against 40° at Hedeby ([houses and building](houses-and-building.md); [visual references](visual-references.md)).
 - **Sea level in the 9th century.** A low stand in Zezza's model, followed by Gelichi's map, against the repo's fit ([island geography](island-geography.md)).
 - **Metamauco's site.** Four hypotheses, none confirmed ([southern lagoon](southern-lagoon.md)).
-- **Fusina 1.** 680–860, 955–1230, or 9th–12th century on five piles ([southern lagoon](southern-lagoon.md); [follow-ups](followups-and-recent.md)).
+- **Fusina 1.** The 2014 campaign summary reports 680–860. Calaon assigns five piles to the 9th–12th centuries. The values printed with error terms still lack laboratory and calibration details. The dates of the structure and its use remain open ([southern lagoon](southern-lagoon.md), [follow-ups](followups-and-recent.md)).
 - **Who allowed the eastern reclamation.** John the Deacon names Orso I (864–881); Gelichi names Giovanni (881–887) ([Rialto archaeology](rialto-archaeology.md)).
 
 ## The eleven themes

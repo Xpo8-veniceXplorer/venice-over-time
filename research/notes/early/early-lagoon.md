@@ -322,7 +322,7 @@ Sabbadino's surveys of 1546–1557 are the earliest lagoon-wide maps, but their 
 | Rialto | 45.4380 N, 12.3359 E ([places.json](../../data/places.json)) | — |
 | Historic centre | 45.4231–45.4493 N, 12.3074–12.3632 E ([production areas](../../data/production-areas.geojson)) | — |
 | Murano | 45.4575 N, 12.3536 E ([Wikipedia](https://en.wikipedia.org/wiki/Murano)) | 2.6 km |
-| Fusina | 45.4192 N, 12.2567 E ([Wikipedia](https://it.wikipedia.org/wiki/Fusina)) | 6.5 km |
+| Fusina, modern canal junction | 45.4178 N, 12.2602 E ([OpenStreetMap node 1990150373](https://www.openstreetmap.org/node/1990150373), rounded) | 6.3 km |
 | Malamocco | 45.3717 N, 12.3383 E ([Wikipedia](https://en.wikipedia.org/wiki/Malamocco)) | 7.4 km |
 | Burano | 45.486 N, 12.417 E ([Wikipedia](https://en.wikipedia.org/wiki/Burano)) | 8.3 km |
 | Torcello | 45.4966 N, 12.4173 E ([Wikipedia](https://en.wikipedia.org/wiki/Torcello)) | 9.1 km |
