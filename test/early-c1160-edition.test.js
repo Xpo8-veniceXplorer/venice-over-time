@@ -177,7 +177,20 @@ test('the records the c. 1160 review corrected say what their sources support', 
   for (const water of /** @type {const} */ (['low', 'working', 'high'])) assert.equal(reliefHeight('c1160', water, [12.35775, 45.4578]), 0, water)
   assert.ok(!record('torcello-santa-fosca').note.en.includes('switches to it. The roofs'))
   assert.deepEqual(['san-salvador-early-church', 'san-toma-early-church'].map(id => record(id).grades.date), ['B', 'B'])
-  assert.ok(!/1109/.test(record('san-salvador-early-church').note.en) && /February 1109/.test(record('murano-san-salvatore-early-church').note.en))
+  for (const era of ['c1120', 'c1160']) {
+    const rialto = earlySiteRecord('san-salvador-early-church', era)
+    const murano = earlySiteRecord('murano-san-salvatore-early-church', era)
+    assert.equal(rialto.properties.grades.date, era === 'c1160' ? 'B' : 'C')
+    assert.ok(rialto.properties.sourceIds.includes('cipriano-land'))
+    assert.match(rialto.sources['cipriano-land'].url, /bsb10004161[?]page=204$/)
+    assert.ok(!murano.properties.sourceIds.includes('cipriano-land'))
+    for (const locale of ['en', 'it']) {
+      const text = rialto.properties.note[locale]
+      assert.match(text, /1109.*Pietro Gradenigo.*de confinio S. Salvatoris.*Murano.*San Salvador.*Rialto.*[(]C[)]/s)
+      assert.equal(/(?:March|marzo) 1153.*2153/s.test(text), era === 'c1160')
+      assert.doesNotMatch(murano.properties.note[locale], /1109|Gradenigo/)
+    }
+  }
   const dock = record('c1160-ducal-dock')
   assert.deepEqual([dock.kind, dock.grades.position, dock.grades.footprint, dock.grades.date], ['locator', 'C', 'N', 'C'])
   const square = era => /** @type {any} */ (earlyLandscape(era).features.find(({ properties }) => properties.zone === 'san-marco-campanile-ground')).properties

@@ -111,6 +111,16 @@ test('the 840 pact supplies one dated Murano account with both names and the arc
   for (const locale of ['en', 'it']) assert.match(pact.text[locale], /Amorianis.*24.*Amorianenses.*Conterie/)
 })
 
+test('the Murano transfer follows the contemporary sale and identifies the later commemorative date', () => {
+  const transfer = histories['early-murano'].find(item => item.year === 1109)
+  assert.equal(transfer.grade, 'A')
+  assert.match(transfer.url, /bsb10004161[?]page=206$/)
+  for (const page of [202, 203, 204, 205, 222, 224]) {
+    assert.ok(transfer.citations.some(source => source.url.endsWith('bsb10004161?page=' + page)), String(page))
+  }
+  for (const text of Object.values(transfer.text)) assert.match(text, /1108.*1109.*1111.*1382.*1112.*1120/s)
+})
+
 test('the card list heads its entries by century', () => {
   const cases = [[50, '1st century', 'I secolo'], [1100, '11th century', 'XI secolo'], [1180, '12th century', 'XII secolo'],
     [1213, '13th century', 'XIII secolo'], [1449, '15th century', 'XV secolo'], [2016, '21st century', 'XXI secolo'],

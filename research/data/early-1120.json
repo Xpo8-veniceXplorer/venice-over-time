@@ -74,7 +74,7 @@
     "corner-1758": {
       "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758)",
       "url": "https://archive.org/details/notiziestoriched00corn",
-      "access": "Chapters on San Zaccaria (pp. 125, 130), Santa Croce di Luprio (pp. 47–48, 380–381), Santa Scolastica (p. 174), San Basso (p. 237), Santa Maria della Carità (p. 445), San Servolo (pp. 488–489), San Cipriano di Murano (pp. 640–642), Santo Stefano di Murano and Sant’Agnese read in the Internet Archive OCR, 12 December 2026. An 18th-century summary of documents, some printed in his Ecclesiae; the San Servolo grant has since been checked in the printed edition."
+      "access": "Chapters on San Zaccaria (pp. 125, 130), Santa Croce di Luprio (pp. 47–48, 380–381), Santa Scolastica (p. 174), San Basso (p. 237), Santa Maria della Carità (p. 445), San Servolo (pp. 488–489), San Cipriano di Murano (pp. 630–631), Santo Stefano di Murano and Sant’Agnese read in the Internet Archive OCR, 12 December 2026. An 18th-century summary of documents, some printed in his Ecclesiae; the page images for San Cipriano and the printed acts for San Cipriano and San Servolo have since been checked."
     },
     "dorigo-1995": {
       "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II (Treccani, 1995)",
@@ -240,6 +240,51 @@
       "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
       "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
       "access": "Read in the page image of the 1749 edition."
+    },
+    "cipriano-leave": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 192",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=202",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-patriarch": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 193",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=203",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-land": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 194",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=204",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-memory": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 195",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=205",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-sale": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 196",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=206",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-agreement": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 212",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=222",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-pledge": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 214",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=224",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-pond": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 208",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=218",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-mill": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 209",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=219",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
     }
   },
   "anchors": [
@@ -424,16 +469,19 @@
         "en": "Monks of San Cipriano move from Metamauco to Murano",
         "it": "I monaci di San Cipriano si trasferiscono da Metamauco a Murano"
       },
-      "earliest": 1108,
+      "earliest": 1109,
       "latest": 1111,
-      "primaryRecord": "Ducal and patriarchal permissions of September 1108; Pietro Gradenigo’s grant of February 1108 m.v. (1109) of an empty plot with a vineyard and a boat shed on Murano (printed by Corner, Ecclesiae Torcellanae III, pp. 192–194, not read)",
+      "primaryRecord": "Pietro Gradenigo’s gift of February 1109 and Auria’s sale of October 1111, Corner, Ecclesiae Torcellanae III, pp. 194–197.",
       "sourceIds": [
-        "corner-1758",
-        "dandolo-pastorello"
+        "cipriano-leave",
+        "cipriano-patriarch",
+        "cipriano-land",
+        "cipriano-sale",
+        "cipriano-memory"
       ],
-      "grade": "C",
+      "grade": "A",
       "secondaryOnly": false,
-      "note": "Corner (pp. 640–641) has the buildings finished in two years and the monks in the new cloister before the Paduan grant of 1112. A Gradenigo vineyard on Murano was given to the prior in 1115."
+      "note": "The permissions of September 1108 leave the destination open. The gift of February 1108 Venetian style (indiction II, February 1109) is for building on Murano. The October 1111 sale calls the monastery already transferred there. The date range brackets the transfer, not the completion of the buildings. The anniversary book copied in 1382 gives 1112."
     },
     {
       "id": "san-servolo-nuns",
@@ -1311,20 +1359,24 @@
         "it": "Assente; il priorato è ancora a Metamauco."
       },
       "c1120": {
-        "en": "The abbey of the monks from Metamauco, built 1109–1111 on Pietro Gradenigo’s plot. Generic church at the Calle San Cipriano locator; no houses.",
-        "it": "L’abbazia dei monaci venuti da Metamauco, costruita nel 1109–1111 sul fondo di Pietro Gradenigo. Chiesa generica al localizzatore di calle San Cipriano; nessuna casa."
+        "en": "The monks were on Murano by October 1111. Their agreement with Santa Maria dates to 1120. Generic church near Calle San Cipriano, without houses.",
+        "it": "I monaci erano a Murano entro l’ottobre 1111. L’accordo con Santa Maria risale al 1120. Chiesa tipo presso calle San Cipriano, senza case."
       },
       "c1160Note": {
-        "en": "Same; a three-wheel mill on Murano given in 1124.",
-        "it": "Uguale; un mulino a tre ruote a Murano donato nel 1124."
+        "en": "In December 1115 a gift names a former millpond and vineyard. In July 1124 Pietro Gradenigo gave a two-wheel mill and its pond. Neither site is mapped.",
+        "it": "Una donazione del dicembre 1115 nomina il bacino di un antico mulino e una vigna. Nel luglio 1124 Pietro Gradenigo donò un mulino a due ruote con il suo bacino. Nessuno dei due siti è localizzato."
       },
       "grades": {
         "position": "C",
-        "footprint": "D",
+        "footprint": "C",
         "date": "C"
       },
       "sourceIds": [
-        "corner-1758",
+        "cipriano-sale",
+        "cipriano-agreement",
+        "cipriano-pledge",
+        "cipriano-pond",
+        "cipriano-mill",
         "early-medieval"
       ],
       "placeId": "early-murano"
@@ -2014,9 +2066,9 @@
       "name": "San Salvador",
       "c1100": "unknown",
       "c1120": "yes-c",
-      "evidence": "Pietro Gradenigo “della Parrocchia di San Salvatore” grants the Murano plot in February 1109 (Corner’s summary, p. 641).",
+      "evidence": "The 1109 deed locates the land on Murano and names the donor as a judge from San Salvatore. His father’s parish and the Rialto context suggest San Salvador at Rialto (identification C).",
       "sourceIds": [
-        "corner-1758"
+        "cipriano-land"
       ],
       "locator": {
         "coordinate": [
@@ -2571,9 +2623,12 @@
       "name": "San Cipriano di Murano",
       "c1100": null,
       "c1120": "yes-c",
-      "evidence": "Plot granted February 1109; abbey built 1109–1111 (Corner, pp. 640–641).",
+      "evidence": "By October 1111 the monastery had moved to Murano. In August and September 1120 it settled obligations with Santa Maria. The community is attested. Its church plan is unknown.",
       "sourceIds": [
-        "corner-1758",
+        "cipriano-land",
+        "cipriano-sale",
+        "cipriano-agreement",
+        "cipriano-pledge",
         "early-medieval"
       ],
       "locator": {
@@ -3081,8 +3136,8 @@
         },
         "boatSheds": {
           "text": {
-            "en": "Cavane (boat sheds) are named on house plots in 1109 (Murano) and 1115 (San Zulian). Optional in the water-and-yards block: presence C, form D.",
-            "it": "Le cavane sono nominate nei lotti nel 1109 (Murano) e nel 1115 (San Zulian). Facoltative nel blocco acque e cortili: presenza C, forma D."
+            "en": "A deed of 1115 names a cavanna at San Zulian. A boat shed there is plausible (C), its form uncertain (D). Corner reads cavana in the Murano grant of 1109 as low marshy ground.",
+            "it": "Un atto del 1115 nomina una cavanna a San Zulian. È plausibile che vi fosse un ricovero per barche (C), di forma incerta (D). Corner interpreta la cavana nella donazione di Murano del 1109 come terreno basso e paludoso."
           },
           "grade": "C"
         }

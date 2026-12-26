@@ -54,7 +54,7 @@ The market block of c. 1100 keeps its four rows of one-storey timber stalls, as 
 
 ## Churches and the detailed sites
 
-The scene draws the 58 churches the packet selects: the 48 of c. 1120, each with a c. 1160 note, and 10 new churches as the generic church of 13 × 18 m and 7 m (position and footprint C, height, roof and appearance D), on the axis of their 1808 parcels where one is identified, otherwise laid east–west. San Basso and Santa Ternita are locators. The notes add the fires and records of 1120–1167: Olivolo burned with the bishop’s house on 17 December 1120 and was rebuilt; Angelo Raffaele burned again in 1149; San Zaccaria and San Lorenzo were rebuilt towards mid-century; San Tomà is recorded by the deed of 1121 and San Salvador by the deed of 1153 (date B each). The grant of February 1109 by Pietro Gradenigo “of the parish of San Salvatore”, of the plot on Murano for San Cipriano, which the records of c. 1100 and c. 1120 give San Salvador at Rialto, concerns Murano, so the c. 1160 record gives it to Murano’s San Salvatore.
+The scene draws the 58 churches the packet selects: the 48 of c. 1120, each with a c. 1160 note, and 10 new churches as the generic church of 13 × 18 m and 7 m (position and footprint C, height, roof and appearance D), on the axis of their 1808 parcels where one is identified, otherwise laid east–west. San Basso and Santa Ternita are locators. The notes add the fires and records of 1120–1167: Olivolo burned with the bishop’s house on 17 December 1120 and was rebuilt; Angelo Raffaele burned again in 1149; San Zaccaria and San Lorenzo were rebuilt towards mid-century; San Tomà is recorded by the deed of 1121 and San Salvador by the deed of 1153 (date B each). The [grant of February 1109](../registers/islands-murano.md) places the land on Murano. Pietro Gradenigo’s *confinio S. Salvatoris* may be San Salvador at Rialto (C). Murano’s San Salvatore has separate evidence.
 
 **The ducal centre** carries no D:
 
@@ -103,7 +103,7 @@ No belfry, cornice or spire on the campanile; no Ziani palace, Procuratie, enlar
 - **Two gaps keep Rialto from San Marco.** The houses of c. 1160 would join Rialto to the civitas by a chain of buildings each within 25 m of the next: the hamlet of San Giovanni Grisostomo filled the gap east of the Rialto forum that the houses of c. 1120 leave, and two Rialto-rise units reached the ground at San Lio. Two zones without houses, `san-giovanni-grisostomo-gap` and `san-lio-gap`, keep that open ground, as the packet asks until the Merceria became continuous in the 13th century; their outlines are the model’s (D). San Giovanni Grisostomo’s hamlet takes 17 households on the ground left.
 - **Every house and shed stands wholly on firm ground.** The terrain leaves slivers of marsh and flat between land cells, narrower than the test at points a metre apart; c. 1160 also keeps footprints off any cell edge with marsh or flat 2 cm to one side (`firmGround`).
 - **San Luca has no domus maior.** Its hamlet’s 6 households at 7% give no masonry house, and the Dandolo houses “de sancto Luca” of 1147 have no place, size or fabric in the chronicle; Dorigo’s identification of them with Ca’ Farsetti is the reading not drawn above.
-- **The grant of 1109 moves to Murano San Salvatore.** See Churches.
+- **The two churches of San Salvador.** The card for Rialto distinguishes the donor’s possible parish in 1109 from its attestation in 1153.
 
 ## Generator features added
 
