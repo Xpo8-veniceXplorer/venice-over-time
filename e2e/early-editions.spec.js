@@ -282,12 +282,15 @@ for (const [locale, t] of Object.entries(locales)) {
       await page.goto(`${t.path}?era=1846&view=3d&place=ponte-dell-accademia`)
       await expectScene(page)
       await expect(page.locator('#story h2')).toHaveText('Ponte dell’Accademia')
-      await expect(page.locator('#story .citation').first()).toHaveAttribute('href', 'https://air.iuav.it/handle/11578/275735')
+      // The full history adds the 1852 council vote, closer to 1846 than the opening of the bridge in 1854.
+      await expect(page.locator('#story .citation').first()).toHaveAttribute('href', 'https://archive.org/details/GUV1852-05/page/n47/mode/1up')
+      await expect(page.locator('#story [data-year="1854"] .citation').first()).toHaveAttribute('href', 'https://air.iuav.it/handle/11578/275735')
 
       await page.goto(`${t.path}?era=today&view=3d&place=ponte-della-costituzione`)
       await expectScene(page)
       await expect(page.locator('#story h2')).toHaveText('Ponte della Costituzione')
-      await expect(page.locator('#story .citation').first()).toHaveAttribute('href', /venice-tourism\.com.*constitution-bridge/)
+      await expect(page.locator('#story .across .current')).toHaveAttribute('data-year', '2025')
+      await expect(page.locator('#story [data-year="2008"] .citation').first()).toHaveAttribute('href', /venice-tourism\.com.*constitution-bridge/)
 
       await page.goto(`${t.path}?era=1500&view=3d&place=ponte-di-rialto`)
       await expectScene(page)
