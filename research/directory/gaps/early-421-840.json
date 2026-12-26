@@ -309,15 +309,17 @@
     "id": "early-altinum-monument-survival",
     "areaEditions": [
       "northern-lagoon/421",
-      "northern-lagoon/c540"
+      "northern-lagoon/c540",
+      "northern-lagoon/c700",
+      "northern-lagoon/c840"
     ],
     "places": [
       "early-altinum"
     ],
     "status": "contested",
     "text": {
-      "en": "At Altinum, reuse at the harbour gate and stripping in the forum are locally attested. Which monuments retained roofs in 421, whether the church was complete then, and which monuments were being stripped by c. 540 still require independently dated contexts, including in the forum.",
-      "it": "Ad Altino sono attestati riusi presso la porta portuale e spoliazioni nel foro. Per stabilire quali monumenti conservassero il tetto nel 421, se la chiesa fosse già completa e quali edifici fossero in corso di spoliazione attorno al 540 servono contesti datati indipendentemente, anche nel foro."
+      "en": "At Altinum, reuse at the harbour gate and stripping in the forum are locally attested. Which monuments retained roofs in 421, whether the church was complete then, and which monuments were being stripped by c. 540 still require independently dated contexts, including in the forum. The dates of wall and foundation removal at the church may differ. Repeated stone recovery leaves occupation around 840 uncertain.",
+      "it": "Ad Altino sono attestati riusi presso la porta portuale e spoliazioni nel foro. Per stabilire quali monumenti conservassero il tetto nel 421, se la chiesa fosse già completa e quali edifici fossero in corso di spoliazione attorno al 540 servono contesti datati indipendentemente, anche nel foro. Lo spoglio delle murature e quello delle fondazioni della chiesa potrebbero risalire a date diverse. Il ripetuto recupero di pietra lascia incerta la frequentazione attorno all’840."
     },
     "settle": {
       "en": "Published stripping dates for each monument and a phased report on the church.",
@@ -329,17 +331,21 @@
       "research/notes/early/gaps-archaeology-northern-sites.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Paiano and Delpozzo 2026 summarise the town's late phases: a bishopric in late antiquity, public structures failing only from the 7th century, and 5th-century bank works on the canal west of the gate-landing (Padua excavations, preliminary, in press). They give no stripping date for any monument or for the church.",
-        "it": "Paiano e Delpozzo 2026 riassumono le fasi tarde della città: sede vescovile nella tarda antichità, strutture pubbliche in crisi solo dal VII secolo e opere di sponda del V secolo sul canale a ovest della porta-approdo (scavi di Padova, preliminari, in stampa). Non danno date di spoliazione per alcun monumento né per la chiesa."
+        "en": "Paiano and Delpozzo 2026 summarise the town's late phases: a bishopric in late antiquity, public structures failing only from the 7th century, and 5th-century bank works on the canal west of the gate-landing (Padua excavations, preliminary, in press). They give no stripping date for any monument or for the church. In the field report the church measures about 30 × 20 m and dismantling is proposed by the first half of the seventh century. Calaon gives 32 × 20 m and puts foundation stripping at the end of the century. The two forum reports disagree on the start of stone removal. Neither pinpoints work in 840.",
+        "it": "Paiano e Delpozzo 2026 riassumono le fasi tarde della città: sede vescovile nella tarda antichità, strutture pubbliche in crisi solo dal VII secolo e opere di sponda del V secolo sul canale a ovest della porta-approdo (scavi di Padova, preliminari, in stampa). Non danno date di spoliazione per alcun monumento né per la chiesa. Per la relazione di scavo l’aula misura circa 30 × 20 m e lo smantellamento risalirebbe al più tardi alla prima metà del VII secolo. Calaon indica 32 × 20 m e colloca lo spoglio delle fondazioni alla fine del secolo. I due resoconti sul foro divergono sull’inizio delle spoliazioni. Nessuno dei due individua lavori nell’840."
       },
       "next": {
         "en": "Read the report of Furlan, Mazzocchin and Borsato on the gate-canal excavation when it appears, and look for dated robber trenches at the wall, odeon, theatre, amphitheatre and church.",
         "it": "Leggere il rapporto di Furlan, Mazzocchin e Borsato sullo scavo del canale della porta quando uscirà, e cercare fosse di spoliazione datate per mura, odeon, teatro, anfiteatro e chiesa."
       },
       "sources": [
-        "https://iris.unive.it/bitstream/10278/5118007/1/AqN%202024%20Paiano%2C%20Delpozzo.pdf"
+        "https://iris.unive.it/bitstream/10278/5118007/1/AqN%202024%20Paiano%2C%20Delpozzo.pdf",
+        "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
+        "https://www.ilgiornaledellarte.com/Articolo/Altino-riaffiora-la-citta-sepolta-scoperta-la-prima-basilica-episcopale-della-citta",
+        "https://www.ilgiornaledellarte.com/Articolo/Ad-Altino-riemergono-il-foro-le-botteghe-e-un-tratto-della-via-Annia",
+        "https://www.veneziatoday.it/cultura/scavi-altino-prima-campagna-foro-scoperte.html"
       ]
     }
   },

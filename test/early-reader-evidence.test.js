@@ -434,6 +434,28 @@ test('Altinum separates the Roman landing from later bank works and finds at Val
   }
 })
 
+test('Altinum distinguishes the church from the repeated removal of forum stone', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const id of ['421', 'c540', 'c700', 'c840']) {
+      const era = eras.find(e => e.id === id)
+      const state = readState(`?era=${id}&place=early-altinum`, eras, allPlaces)
+      const place = placeForEra(era, state.place, locale)
+      const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/')
+      if (id === 'c840') {
+        assert.match(story, /Ad-Altino-riemergono-il-foro/)
+        assert.match(story, /scavi-altino-prima-campagna-foro/)
+        assert.match(story, locale === 'it' ? /prima sia dopo il VII secolo.*Mille.*via Annia/ : /before and after the seventh century.*1000.*Via Annia/)
+      } else {
+        assert.match(story, /archeomedia.net\/altino-ve-la-chiesa/)
+        assert.match(story, /Altino-riaffiora-la-citta-sepolta/)
+        if (id === 'c700') assert.match(story, locale === 'it' ? /639.*fine del secolo.*fasi distinte/ : /639.*end of the century.*separate stages/)
+        else assert.match(story, /30 × 20 m.*32 × 20 m/)
+      }
+    }
+  }
+})
+
 test('the 421 Altinum place card shows the Campo Rialto evidence and excavation report', () => {
   const report = 'https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf'
   const notes = {
