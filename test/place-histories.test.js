@@ -111,6 +111,20 @@ test('the 840 pact supplies one dated Murano account with both names and the arc
   for (const locale of ['en', 'it']) assert.match(pact.text[locale], /Amorianis.*24.*Amorianenses.*Conterie/)
 })
 
+test('the Murano church record and the promises cite two passages of the 1153 judgment', () => {
+  const records = histories['early-murano'].filter(item => [1054, 1063].includes(item.year))
+  assert.deepEqual(records.map(x => x.year), [1054, 1063])
+  for (const [i, record] of records.entries()) {
+    assert.equal(record.grade, 'A')
+    assert.ok(record.url.endsWith('/page/n' + (786 + i) + '/mode/1up'))
+    for (const text of Object.values(record.text)) {
+      assert.match(text, /1153/)
+      if (i === 0) assert.match(text, /1054.*Santo Stefano.*San Martino.*Sant’Erasmo.*San Cipriano.*Metamauco.*1068/s)
+      else assert.match(text, /1063.*Santo Stefano.*1109.*maiores.*mediocres.*minores/s)
+    }
+  }
+})
+
 test('the Murano transfer follows the contemporary sale and identifies the later commemorative date', () => {
   const transfer = histories['early-murano'].find(item => item.year === 1109)
   assert.equal(transfer.grade, 'A')

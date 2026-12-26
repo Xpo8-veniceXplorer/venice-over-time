@@ -138,6 +138,31 @@
       "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
       "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
       "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
+    },
+    "murano-1054": {
+      "title": "Ughelli · Italia sacra V, coll. 1371–1372",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-promises": {
+      "title": "Ughelli · Italia sacra V, coll. 1373–1374",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-decree": {
+      "title": "Ughelli · Italia sacra V, coll. 1375–1376",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n788/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "corner-martino": {
+      "title": "Corner · Notizie storiche (1758), p. 621",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n704/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "corner-salvatore": {
+      "title": "Corner · Notizie storiche (1758), p. 623",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n706/mode/1up",
+      "access": "Read on the page image of the printed text."
     }
   },
   "anchors": [
@@ -314,6 +339,23 @@
       ],
       "grade": "B",
       "secondaryOnly": false
+    },
+    {
+      "id": "murano-chapels-1054",
+      "label": {
+        "en": "The duties of four churches towards Santa Maria of Murano",
+        "it": "Gli obblighi di quattro chiese verso Santa Maria di Murano"
+      },
+      "earliest": 1054,
+      "latest": 1054,
+      "primaryRecord": "Record of January 1053 Venetian style, indiction VII, transcribed in the January 1153 judgment at Rialto, Ughelli V, cols. 1371–1373.",
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Santo Stefano and San Martino are named alongside Sant’Erasmo on the shore and a San Cipriano. The last name cannot locate the later priory from Metamauco."
     },
     {
       "id": "john-the-deacon",
@@ -900,6 +942,57 @@
       "placeId": "early-murano"
     },
     {
+      "id": "murano-santo-stefano",
+      "name": {
+        "en": "Santo Stefano, Murano",
+        "it": "Santo Stefano, Murano"
+      },
+      "c1000": {
+        "en": "No record before the cutoff.",
+        "it": "Nessun documento entro il limite cronologico."
+      },
+      "c1100": {
+        "en": "The January 1054 record and the promises of 1063 and 1109 name it. A marker near Campo Santo Stefano identifies the area. No disc, volume or households.",
+        "it": "La chiesa è nominata nel documento del gennaio 1054 e nelle promesse del 1063 e del 1109. Un punto presso Campo Santo Stefano indica la zona. Nessun disco, volume o nucleo familiare."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises",
+        "early-medieval"
+      ],
+      "placeId": "early-murano"
+    },
+    {
+      "id": "murano-san-martino",
+      "name": {
+        "en": "San Martino, Murano",
+        "it": "San Martino, Murano"
+      },
+      "c1000": {
+        "en": "No record before the cutoff.",
+        "it": "Nessun documento entro il limite cronologico."
+      },
+      "c1100": {
+        "en": "Its vicar is named in the January 1054 record. A marker near Fondamenta San Martino identifies the area. No disc, volume or households.",
+        "it": "Il vicario è nominato nel documento del gennaio 1054. Un punto presso Fondamenta San Martino indica la zona. Nessun disco, volume o nucleo familiare."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises",
+        "corner-martino",
+        "early-medieval"
+      ],
+      "placeId": "early-murano"
+    },
+    {
       "id": "malamocco",
       "name": {
         "en": "Malamocco (Metamauco)",
@@ -1117,8 +1210,8 @@
       "id": "murano-san-salvatore",
       "name": "San Salvatore di Murano",
       "c1000": "unknown",
-      "c1100": "yes-c",
-      "evidence": "Built by the judge Domenico Mauro before a sentence of April 1068 (Castagnetti, n. 216; research/data/early-1050.json). Added at c. 1100 by corrections B; its disc fills no open water.",
+      "c1100": "yes",
+      "evidence": "The April 1068 decree in the 1153 judgment expressly names Domenico Mauro as builder. Corner reports a further act in 1143. The disc fills no open water.",
       "locator": {
         "coordinate": [
           12.35511,
@@ -1128,6 +1221,9 @@
         "sourceId": "early-medieval"
       },
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
+        "corner-salvatore",
         "castagnetti-1992",
         "early-medieval"
       ]

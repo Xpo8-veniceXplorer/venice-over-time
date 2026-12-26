@@ -391,25 +391,78 @@
       "title": "Corner · Ecclesiae Torcellanae III, p. 209",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=219",
       "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "murano-1054": {
+      "title": "Ughelli · Italia sacra V, coll. 1371–1372",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n786/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-promises": {
+      "title": "Ughelli · Italia sacra V, coll. 1373–1374",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n787/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-decree": {
+      "title": "Ughelli · Italia sacra V, coll. 1375–1376",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n788/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-1120": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 213",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=223",
+      "access": "Read on the page image of the printed text."
+    },
+    "corner-martino": {
+      "title": "Corner · Notizie storiche (1758), p. 621",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n704/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "corner-salvatore": {
+      "title": "Corner · Notizie storiche (1758), p. 623",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n706/mode/1up",
+      "access": "Read on the page image of the printed text."
+    },
+    "murano-1212": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 53",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=63",
+      "access": "Read on the page image of the printed text."
     }
   },
   "anchors": [
     {
+      "id": "murano-chapels-1054",
+      "label": {
+        "en": "The duties of four churches towards Santa Maria of Murano",
+        "it": "Gli obblighi di quattro chiese verso Santa Maria di Murano"
+      },
+      "earliest": 1054,
+      "latest": 1054,
+      "primaryRecord": "Record of January 1053 Venetian style, indiction VII, transcribed in the January 1153 judgment at Rialto, Ughelli V, cols. 1371–1373.",
+      "sourceIds": [
+        "murano-1054",
+        "murano-promises"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Santo Stefano and San Martino are named alongside Sant’Erasmo on the shore and a San Cipriano. The last name cannot locate the later priory from Metamauco."
+    },
+    {
       "id": "murano-san-salvatore-1068",
       "label": {
-        "en": "San Salvatore di Murano, built by the judge Domenico Mauro",
-        "it": "San Salvatore di Murano, fatto costruire dal giudice Domenico Mauro"
+        "en": "San Salvatore’s obligations to Santa Maria on Murano",
+        "it": "Gli obblighi di San Salvatore verso Santa Maria a Murano"
       },
       "earliest": 1068,
       "latest": 1068,
-      "primaryRecord": "Sentence of April 1068 (Ughelli V, coll. 1374–1375)",
+      "primaryRecord": "April 1068 decree in the judgment of January 1153, Ughelli V, cols. 1374–1375.",
       "sourceIds": [
-        "castagnetti-1992",
-        "early-1050"
+        "murano-promises",
+        "murano-decree",
+        "castagnetti-1992"
       ],
-      "grade": "C",
+      "grade": "A",
       "secondaryOnly": false,
-      "note": "Built before 1068 (Castagnetti, n. 216), as the c. 1050 packet records (anchor murano-san-salvatore). The church carries forward from c. 1120."
+      "note": "The margin corrects 1078 to 1068, consistent with indiction VI. The church was already built by the judge Domenico Mauro. Its foundation year is unknown."
     },
     {
       "id": "atrium-1102",
@@ -667,12 +720,13 @@
       },
       "earliest": 1137,
       "latest": 1137,
-      "primaryRecord": "Gift of Pietro Marcello, April 1137, printed by Corner",
+      "primaryRecord": "Pietro Marcello’s gift, April 1137, summarised by Corner, p. 621.",
       "sourceIds": [
-        "corner-murano"
+        "corner-martino"
       ],
       "grade": "C",
-      "secondaryOnly": true
+      "secondaryOnly": true,
+      "note": "The church is recorded in 1054. The 1137 gift includes the cemetery, square, vineyard and buildings."
     },
     {
       "id": "san-daniele-1138",
@@ -748,13 +802,13 @@
       },
       "earliest": 1143,
       "latest": 1143,
-      "primaryRecord": "Gift of October 1143, printed by Corner",
+      "primaryRecord": "Stefano Moro’s gift of October 1143, summarised by Corner, p. 623.",
       "sourceIds": [
-        "corner-murano"
+        "corner-salvatore"
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "Corner: built by Domenico Moro before his great-grandson’s gift of October 1143. A later confirmation of the church recorded before April 1068."
+      "note": "Corner names the founder as Domenico Moro. The April 1068 decree calls him Domenico Mauro. Corner describes a further gift dated February 1170."
     },
     {
       "id": "templars-1144",
@@ -1755,16 +1809,16 @@
         "it": "Le parrocchie di Murano e San Cipriano"
       },
       "c1120": {
-        "en": "Santa Maria; San Salvatore, built before 1068; San Cipriano, a generic church without houses; Santo Stefano unknown.",
-        "it": "Santa Maria; San Salvatore, costruito prima del 1068; San Cipriano, chiesa generica senza case; Santo Stefano incerto."
+        "en": "Santa Maria, San Salvatore and San Cipriano. Markers for Santo Stefano and San Martino.",
+        "it": "Santa Maria, San Salvatore e San Cipriano. Punti per Santo Stefano e San Martino."
       },
       "c1160": {
-        "en": "A disc at San Martino (by April 1137). San Salvatore (before 1068, still standing in 1143) and San Cipriano (no houses) as at c. 1120. Santo Stefano stays unknown, as at c. 1120. Santa Maria degli Angeli (1187) absent.",
-        "it": "Un disco a San Martino (entro l’aprile 1137). San Salvatore (prima del 1068, ancora esistente nel 1143) e San Cipriano (senza case) come nel 1120 circa. Santo Stefano resta incerto, come nel 1120 circa. Santa Maria degli Angeli (1187) assente."
+        "en": "San Martino has a disc and a generic volume after the account of the 1137 gift. Santo Stefano remains a point. San Salvatore and San Cipriano continue as at c. 1120.",
+        "it": "San Martino ha un disco e un volume tipo dopo la donazione riferita al 1137. Santo Stefano resta un punto. San Salvatore e San Cipriano come nel 1120 circa."
       },
       "c1200": {
-        "en": "The same, with Santa Maria degli Angeli.",
-        "it": "Gli stessi, con Santa Maria degli Angeli."
+        "en": "Markers for the four churches and Santa Maria degli Angeli, with schematic groups of houses near the four earlier churches.",
+        "it": "Punti per le quattro chiese e Santa Maria degli Angeli, con gruppi schematici di case presso le quattro chiese più antiche."
       },
       "grades": {
         "position": "C",
@@ -1772,9 +1826,13 @@
         "date": "C"
       },
       "sourceIds": [
-        "castagnetti-1992",
-        "corner-murano",
-        "early-1050",
+        "murano-1054",
+        "murano-promises",
+        "murano-decree",
+        "murano-1120",
+        "murano-1212",
+        "corner-martino",
+        "corner-salvatore",
         "early-1120",
         "early-medieval"
       ],
@@ -3022,12 +3080,27 @@
     {
       "id": "santo-stefano-di-murano",
       "name": "Santo Stefano di Murano",
-      "c1120": "unknown",
-      "c1160": "unknown",
-      "evidence": "As at c. 1120: Corner dates it to about the beginning of the 11th century without a record.",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "A record dated January 1054 and the promises of October 1063 and June 1109 name Santo Stefano. The judgment of January 1153 and an act of April 1212 confirm its continued use.",
       "sourceIds": [
-        "early-1120"
-      ]
+        "murano-1054",
+        "murano-promises",
+        "murano-1120",
+        "murano-1212",
+        "early-medieval"
+      ],
+      "locator": {
+        "coordinate": [
+          12.35315,
+          45.4552
+        ],
+        "method": "The later campo and the former site described by Zanetti, Guida di Murano (1866), pp. 67–70.",
+        "sourceId": "early-medieval",
+        "featureId": "medieval-murano-santo-stefano"
+      },
+      "drawn": true,
+      "drawnNote": "Church locator only. No disc or hamlet."
     },
     {
       "id": "san-secondo",
@@ -3171,11 +3244,15 @@
     {
       "id": "murano-san-martino",
       "name": "San Martino, Murano",
-      "c1120": null,
-      "c1160": "yes-c",
-      "evidence": "Standing by April 1137 (Corner).",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "The January 1054 record names the vicar. A marker in the two preceding editions becomes a generic volume here, after Corner’s account of the church, cemetery, square, vineyard and buildings in April 1137.",
       "sourceIds": [
-        "corner-murano"
+        "murano-1054",
+        "murano-promises",
+        "murano-1120",
+        "corner-martino",
+        "early-medieval"
       ],
       "locator": {
         "coordinate": [
@@ -3190,10 +3267,14 @@
     {
       "id": "murano-san-salvatore",
       "name": "San Salvatore, Murano",
-      "c1120": "yes-c",
-      "c1160": "yes-c",
-      "evidence": "Built by the judge Domenico Mauro before the sentence of April 1068 (Castagnetti, n. 216, as in the c. 1050 packet); standing by October 1143 (Corner). Carried from c. 1120. Yes (C): both records are known through secondary summaries.",
+      "c1120": "yes",
+      "c1160": "yes",
+      "evidence": "The April 1068 decree in the 1153 judgment names the church built by Domenico Mauro. The August 1120 agreement names a priest of San Salvatore. Corner reports Stefano Moro’s gift in October 1143.",
       "sourceIds": [
+        "murano-promises",
+        "murano-decree",
+        "murano-1120",
+        "corner-salvatore",
         "castagnetti-1992",
         "corner-murano",
         "early-1050",
@@ -3326,8 +3407,8 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 80 m around each selected church: the 48 of c. 1120 and 10 more that the records place between 1120 and 1160, 58 in all, 52 of them in the Rialto group.",
-            "it": "Disco di 80 m attorno a ogni chiesa selezionata: le 48 del 1120 circa e altre 10 che i documenti collocano fra il 1120 e il 1160, 58 in tutto, di cui 52 nel gruppo di Rialto."
+            "en": "Each selected church has an 80 m disc. There are 48 from c. 1120 and 10 new discs, 58 in all. San Martino on Murano previously had only a marker.",
+            "it": "Ogni chiesa selezionata ha un disco di 80 m. Ai 48 del 1120 circa se ne aggiungono 10, per un totale di 58. San Martino di Murano prima aveva solo un punto."
           },
           "eligibleStatuses": [
             "yes",
@@ -3399,11 +3480,12 @@
             "santa-scolastica",
             "san-secondo",
             "san-giacomo-in-paludo",
-            "san-clemente"
+            "san-clemente",
+            "santo-stefano-di-murano"
           ],
           "selectNote": {
-            "en": "A status selector would give 62: Santa Scolastica, San Secondo and San Giacomo in Paludo stay held as at c. 1120, and San Clemente is held on the same rule.",
-            "it": "Un selettore per stato ne darebbe 62: Santa Scolastica, San Secondo e San Giacomo in Paludo restano sospese come nel 1120 circa, e San Clemente è sospesa per la stessa regola."
+            "en": "Of 63 eligible churches, 58 have discs. Santo Stefano on Murano has a marker only. Santa Scolastica, San Secondo, San Giacomo in Paludo and San Clemente are held.",
+            "it": "Delle 63 chiese ammissibili, 58 hanno un disco. Santo Stefano di Murano ha solo un punto. Restano in sospeso Santa Scolastica, San Secondo, San Giacomo in Paludo e San Clemente."
           },
           "newAtC1160": [
             "santa-ternita",
@@ -3504,8 +3586,8 @@
         {
           "id": "lagoon",
           "text": {
-            "en": "As at c. 1120: Torcello, Murano, Ammiana and San Servolo, with no houses at San Cipriano or San Servolo; New Malamocco a label only. Murano gains the disc of San Martino; San Salvatore’s disc stands from c. 1100, where corrections B carried it. The c. 1200 groups by Murano’s churches are not carried as such, since Santo Stefano stays unknown as at c. 1120.",
-            "it": "Come nel 1120 circa: Torcello, Murano, Ammiana e San Servolo, senza case a San Cipriano né a San Servolo; Malamocco nuova solo un’etichetta. Murano acquista il disco di San Martino; quello di San Salvatore esiste dal 1100 circa, dove lo hanno riportato le correzioni B. I gruppi del 1200 circa presso le chiese di Murano non sono riportati come tali, perché Santo Stefano resta incerto come nel 1120 circa."
+            "en": "As at c. 1120: Torcello, Murano, Ammiana and San Servolo, with no houses at San Cipriano or San Servolo; New Malamocco a label only. Murano gains the disc of San Martino; San Salvatore’s disc stands from c. 1100, where corrections B carried it. Santo Stefano has a marker. There is no basis for carrying the house groups of c. 1200 back to c. 1160.",
+            "it": "Come nel 1120 circa: Torcello, Murano, Ammiana e San Servolo, senza case a San Cipriano né a San Servolo; Malamocco nuova solo un’etichetta. Murano acquista il disco di San Martino; quello di San Salvatore esiste dal 1100 circa, dove lo hanno riportato le correzioni B. Santo Stefano ha un indicatore. Mancano le basi per riportare al 1160 circa i gruppi di case del 1200 circa."
           },
           "grades": {
             "position": "C",
@@ -3910,7 +3992,8 @@
       "medieval-brenta-north-course (1143)",
       "medieval-grand-canal, Canaleclo and Giudecca channel as water",
       "medieval-san-stae in early-santa-croce.json (1127, C)",
-      "parish churches drawn by the c. 1200 blocks that are yes at c. 1160: Angelo Raffaele, San Bartolomeo, San Benetto, San Cassiano, San Giacomo di Rialto, San Gregorio, San Moisè, San Pietro di Castello, San Salvador, San Samuele, San Silvestro, San Tomà, San Zaccaria, San Zulian, Santa Maria della Carità, Santa Maria Formosa, Santa Maria Mater Domini, Santa Maria Zobenigo, Santi Apostoli"
+      "parish churches drawn by the c. 1200 blocks that are yes at c. 1160: Angelo Raffaele, San Bartolomeo, San Benetto, San Cassiano, San Giacomo di Rialto, San Gregorio, San Moisè, San Pietro di Castello, San Salvador, San Samuele, San Silvestro, San Tomà, San Zaccaria, San Zulian, Santa Maria della Carità, Santa Maria Formosa, Santa Maria Mater Domini, Santa Maria Zobenigo, Santi Apostoli",
+      "medieval-murano-santo-stefano (record of January 1054, confirmed in 1153)"
     ],
     "c1200Dated1160To1200": [
       "ducal-ziani-piazzetta, ducal-ziani-basin, ducal-ziani-towers (1172–1178)",
@@ -3934,7 +4017,7 @@
       "it": "I gruppi di isolati del 1200 circa omettono San Marcuola e San Nicolò dei Mendicoli come datati dopo il 1200, e San Trovaso come non datato; gli Annales li collocano tutti e tre prima del 1118. Il 1120 circa li disegna già tutti e tre."
     },
     "heldAtC1160": [
-      "medieval-murano-santo-stefano and medieval-murano-parish-groups as drawn at c. 1200: Santo Stefano stays unknown, as at c. 1120 (Corner’s date without a record)",
+      "medieval-murano-parish-groups remain confined to c. 1200 and c. 1346. The presence of churches alone does not locate houses.",
       "Santa Scolastica, San Secondo, San Giacomo in Paludo and San Clemente: yes or yes-c, held as at c. 1120"
     ]
   },

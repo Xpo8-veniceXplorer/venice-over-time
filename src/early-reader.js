@@ -39,7 +39,11 @@ const relatedPlaceRecords = {
   'early-fusina': ['medieval-brenta-south-course'],
   'early-altinum': ['altinum-campo-rialto-late'],
   'early-lio-piccolo': ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond'],
-  'early-murano': ['murano-san-salvatore-early-church', 'san-cipriano-di-murano-early-church', 'medieval-murano-san-cipriano'],
+  'early-murano': [
+    'medieval-murano-santo-stefano', 'medieval-murano-san-martino', 'murano-san-martino-early-church',
+    'murano-san-salvatore-early-church', 'medieval-murano-san-salvatore',
+    'san-cipriano-di-murano-early-church', 'medieval-murano-san-cipriano',
+  ],
 }
 
 const earlyPlaceRecords = {

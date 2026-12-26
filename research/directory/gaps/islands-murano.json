@@ -309,5 +309,29 @@
         "http://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte:299FN3:4dca3621-4baa-49ee-90b5-33ca42a4bb4e"
       ]
     }
+  },
+  {
+    "id": "murano-cipriano-1054",
+    "areaEditions": [
+      "northern-lagoon/c1050",
+      "northern-lagoon/c1100",
+      "northern-lagoon/c1120"
+    ],
+    "places": [
+      "early-murano"
+    ],
+    "status": "source",
+    "text": {
+      "en": "A record dated January 1054 names a church of San Cipriano among those serving Santa Maria of Murano. The prior and monks from Metamauco received their Murano plot in 1109. The earlier church has no secure location or established link to the priory.",
+      "it": "Un documento datato gennaio 1054 nomina una chiesa di San Cipriano fra quelle al servizio di Santa Maria di Murano. Il priore e i monaci di Metamauco ricevettero il terreno a Murano nel 1109. Restano ignoti la sede della chiesa più antica e il suo eventuale rapporto con il priorato."
+    },
+    "settle": {
+      "en": "A copy of the record earlier than the 1153 judgment, or a deed locating the church before the transfer and naming its patrons.",
+      "it": "Una copia del documento anteriore alla sentenza del 1153 o un atto che localizzi la chiesa prima del trasferimento e ne nomini i patroni."
+    },
+    "notes": [
+      "research/notes/registers/islands-murano.md",
+      "research/notes/early/early-1050.md"
+    ]
   }
 ]

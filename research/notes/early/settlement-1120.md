@@ -83,7 +83,8 @@ The scene draws all 48 churches the packet selects, each with its fire date, if 
 | San Nicolò dei Mendicoli | Generic church at its parish core | C (identification) |
 | San Paternian | Generic church on its 1808 parcel, a locator until c. 1100 | C (Dandolo only) |
 | San Lio, San Salvador, Santa Croce di Luprio, San Tomà | Generic church on its parcel or parish core | C |
-| San Cipriano and San Salvatore di Murano | Generic church at the street locator that keeps its name, laid east–west | C |
+| San Cipriano and San Salvatore di Murano | Generic churches at the streets that preserve their names, laid east–west | C at San Cipriano, B at San Salvatore |
+| Santo Stefano and San Martino di Murano | [January 1054 record and August 1120 agreement](../registers/islands-murano.md). Markers without volumes, discs or houses | B |
 | San Basso | A locator on its 1808 parcel (see Departures) | B |
 
 The generic church is the 13 × 18 m volume of c. 1000, 7 m high: position and footprint C, height, roof and appearance D, as these churches are not detailed sites. Santa Scolastica, San Secondo and San Giacomo in Paludo stay held, and Santa Maria della Carità is absent.
@@ -114,7 +115,7 @@ No burned-area outline, ruin or rebuilt form, and no burned San Pietro di Castel
 - **The canal front** is 26 m, ten stalls of 2.6 m, not the 27 m the packet rounds the deed’s 78 feet to.
 - **The canal front stands on the bank.** The c. 1050 packet runs the row along the block’s side nearer the canal (`marketCanalFront`), which the model draws 27–36 m from the Grand Canal, with the bank in between. The deed puts the stalls on the canal, so the row stands on the modelled bank, from the mouth of the rio of San Giovanni, where the deed puts Pietro Gradenigo’s shares. The terrain draws no rio, so the mouth is the point of the bank where the line of the block’s north-west side meets the canal, as Dorigo’s reading of the rio closing his quadrangle puts it; Agazzi’s reading would put it further north-west, towards the later Beccarie. The market’s rows keep all their stalls.
 - **The northern nuclei move.** Torcello, Murano and Ammiana keep their households, but not their buildings’ places of c. 1100. The generator draws each house’s size from its id, which names the edition, so every edition lays its nuclei out afresh; at Murano the church of San Cipriano is also a new site the houses keep off (the campanile and Santa Fosca at Torcello and San Salvatore at Murano have stood since c. 1100, by corrections B), and Torcello’s masonry houses move to its first row. Of the c. 1120 buildings, 110 of Torcello’s 318, 88 of Murano’s 210 and 13 of Ammiana’s 23 have the same footprint as at c. 1100.
-- **Generic church grades at Murano.** The packet grades the footprints of San Cipriano and San Salvatore di Murano D; the scene grades them C, as c. 1100 grades every generic church, from the measured churches of Equilo that give the 13 × 18 m volume. The packet makes Santa Maria di Murano’s status at c. 1120 probable (date C); the scene keeps the date B of the charter of February 999, as c. 1100 does, and its record cites Rando for the papal privilege of 1106.
+- **Generic church grades at Murano.** San Cipriano and San Salvatore have generic footprints at C on the evidence of the measured churches of Equilo. The 13 × 18 m model implies no measured plan on Murano. Santa Maria di Murano keeps the date B of the charter of February 999. Its record cites Rando for the papal privilege of 1106.
 
 ## People at work
 
@@ -160,4 +161,4 @@ node scripts/people.mjs c1120
 - **The flats under the new churches.** No record dates the fill under the churches of west Dorsoduro and the San Marco bend; the discs’ made ground on the flats is D.
 - **The salt pan of 1106.** Its extent, and which rio Hocquet’s source calls the rio di Castello.
 - **Population.** None is known for c. 1120.
-- **The parishes marked unknown**, and the documents behind Corner’s dates for San Cipriano, San Servolo and the Carità.
+- **The parishes marked unknown.** For San Cipriano and San Servolo see the [follow-up on the printed grants](../registers/answers-2026-12-14-c1120-c1160.md#c1120-corner-documents).
