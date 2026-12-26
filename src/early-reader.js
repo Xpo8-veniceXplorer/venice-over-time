@@ -69,6 +69,10 @@ const northernPlaceRecords = {
     c1346: 'san-francesco-minorite-site',
   },
   'early-murano': {
+    c1000: 'murano-santa-maria-early-church',
+    c1050: 'murano-santa-maria-early-church',
+    c1100: 'murano-santa-maria-early-church',
+    c1120: 'murano-santa-maria-early-church',
     c1160: donatoId,
     c1200: 'medieval-murano-donato-ground',
     c1346: 'medieval-murano-donato-ground',

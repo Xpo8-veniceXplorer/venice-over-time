@@ -201,6 +201,33 @@ test('Sparesera distinguishes the possible warehouse, later court and schematic 
   }
 })
 
+test('Murano distinguishes early reclamation, named inhabitants, the parish and later glassmaking', () => {
+  for (const locale of ['en', 'it']) {
+    const place = era => placeForEra(era, 'early-murano', locale)
+    const entry = era => place(era).observations[0]
+    const note = era => entry(era).text[locale]
+    assert.equal(place('421'), undefined)
+    for (const era of ['c540', 'c700', 'c840']) assert.equal(place(era).type, 'locator')
+    assert.match(note('c540'), locale === 'it' ? /VI secolo.*posteriore al 540/ : /sixth century.*after 540/)
+    assert.match(note('c700'), locale === 'it' ? /VII.*IX secolo.*casse di colmata/ : /seventh.*ninth century.*fill boxes/)
+    assert.match(note('c840'), locale === 'it' ? /Amorianis.*24.*trent’anni/ : /Amorianis.*24.*thirty years/)
+    assert.equal(entry('c840').url, 'https://fontesistrie.eu/840_PL')
+    assert.match(note('c1000'), /999.*Santa Maria.*979–991.*Martinus Diesenove.*958.*De Arcones/)
+    const grant = earlyLandscapeCard('c1000-murano-salt-pans-1', editions(locale).find(item => item.id === 'c1000'), { water: 'working' }, locale)
+    assert.match(grant, locale === 'it'
+      ? /Barbarano.*dopo il 958.*Nessuno dei tre perimetri/s
+      : /Barbarano.*after 958.*None of the three outlines/s)
+    for (const era of ['c1000', 'c1050', 'c1100', 'c1120']) {
+      const card = earlyFeatureCard('murano-santa-maria-early-church', era, undefined, locale)
+      assert.ok(card.includes('documenti-veneziani-venezia-34/'))
+      assert.match(card, /999/)
+    }
+    assert.match(note('c1200'), /1141/)
+    assert.doesNotMatch(note('c1200'), /1291|Conterie/)
+    assert.match(note('c1346'), /1291.*1346/)
+  }
+})
+
 test('northern place notes open the edition’s archaeological record and retain the report link', () => {
   // At c. 1000 the Torcello card opens the ninth-century church where the site packet draws it for that edition.
   const torcello1000 = earlySiteRecord('torcello-cathedral-first', 'c1000') ? 'torcello-cathedral-first' : null
@@ -214,7 +241,8 @@ test('northern place notes open the edition’s archaeological record and retain
     ['lio-piccolo', ['lio-piccolo-timber-building', 'lio-piccolo-brick-courtyard']],
     ['san-francesco-del-deserto', ['san-francesco-north-bank-palisades', 'san-francesco-north-bank-palisades-uncertain',
       null, null, null, null, null, null, null, null, 'san-francesco-minorite-site']],
-    ['murano', [null, null, null, null, null, null, null, null, 'medieval-murano-donato-apse', 'medieval-murano-donato-ground', 'medieval-murano-donato-ground']],
+    ['murano', [null, null, null, null, 'murano-santa-maria-early-church', 'murano-santa-maria-early-church',
+      'murano-santa-maria-early-church', 'murano-santa-maria-early-church', 'medieval-murano-donato-apse', 'medieval-murano-donato-ground', 'medieval-murano-donato-ground']],
     ['equilo', []],
     ['cittanova', []],
   ]

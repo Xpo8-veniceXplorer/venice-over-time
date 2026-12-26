@@ -17,7 +17,7 @@ This note covers the ground between the settlement nuclei and the water around t
 | [829] | Cittanova, Litus Bovensis | Lands, vineyards, meadows, fields, pastures and woods, with stables, horses, oxen and pigs. Ponds where water mills were built, with fishing and fowling. Vineyards on the Litus Bovensis lido. Two water-mill wheels. None of this lies in Rialto | [SAAME Venezia 4](https://saame.it/fonte/documenti-veneziani-venezia-4/) | B |
 | 840 | Rialto, Murano, Malamocco, Torcello | Rights to cut wood on the mainland "by river or by sea". Equilo may cut non-fruit trees and graze stock on the mainland edge | [Pactum Lotharii, ch. 24-25, 28](https://fontesistrie.eu/840_PL) | B |
 | 853 | San Lorenzo | A church with its house and "vineas muris vallatas", vineyards inside walls | [SAAME Venezia 5](https://saame.it/fonte/documenti-veneziani-venezia-5/) | B |
-| 958 | De Arcones, Murano marsh | A ducal salt-pan complex between the Murano marsh and the public channel to Torcello. Earth and mud are dug locally to repair its banks | [SAAME Venezia 17](https://saame.it/fonte/documenti-veneziani-venezia-17/) | B |
+| 958 | De Arcones, Murano marsh | The grant gives the Murano marsh and ducal land at opposite ends, the channel to Torcello and the Barbarano channel on the sides. Earth and mud could be taken locally to repair its banks | [SAAME Venezia 17](https://saame.it/fonte/documenti-veneziani-venezia-17/) | B |
 | 982 | San Giorgio Maggiore | Church with a vineyard beside it and marshes. A lake where a ducal mill had stood and must be rebuilt. Two more mills on the rivus Businiacus | [SAAME Venezia 25](https://saame.it/fonte/documenti-veneziani-venezia-25/) | B |
 | 991 | Chioggia Minore | Five salt pans with their dikes, first basins, loading bank, landings and drains | [SAAME Venezia 29](https://saame.it/fonte/documenti-veneziani-venezia-29/) | B |
 | 996 | Poveglia | Canals and marshes leased for fishing and fowling for 29 years, at a rent of 1,000 mullet, 12 pairs of large birds (*aucellas maiores*) and 100 eels a year | [SAAME Venezia 30](https://saame.it/fonte/documenti-veneziani-venezia-30/) | B |
@@ -72,7 +72,7 @@ No source measures land use before 1100. The shares below are derived for the ar
 | Date | Where | Evidence | Source | Grade |
 | --- | --- | --- | --- | --- |
 | 537-538 | Maritime Venetia | Salt-works with rollers ("cylindros") | [Cassiodorus](https://www.gutenberg.org/files/18590/18590-h/18590-h.htm) | C |
-| 958 | De Arcones, Murano marsh | Ducal complex built by a company of partners, rebuilt shortly before March 958 | [SAAME Venezia 17](https://saame.it/fonte/documenti-veneziani-venezia-17/) | B |
+| 958 | De Arcones, Murano marsh | Ducal complex built by a company of partners and documented in March 958. Note 2 reports no later attestation | [SAAME Venezia 17](https://saame.it/fonte/documenti-veneziani-venezia-17/) | B |
 | 991 | Chioggia Minore | Five pans in a monastery complex | [SAAME Venezia 29](https://saame.it/fonte/documenti-veneziani-venezia-29/) | B |
 | By 1001 | Between Ammiana and Costanziaco | The "Septem salaria", seven salt stores, already gone with their pans | [Hocquet, section 1](https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/) | B |
 | 1000-1050 | Venice 1, Murano 5, Lido Maggiore 2, Equilo 3, Pellestrina 1 | All complexes documented in these years lie in the northern lagoon, except the ducal Laguna at Pellestrina (1037) | [Hocquet, section 1](https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/) | B |
@@ -242,7 +242,7 @@ All shares and counts are D unless marked. Terrain heights and classes come from
 **c. 1000.**
 
 - **Closed water.** It takes 10-15% of the Rialto group: one salt-pan complex at the edge, from west Dorsoduro, Luprio or east Castello (B for the zones, D for which). A mill lake at San Giorgio (B, after 982) and on the rio di Ca' Foscari (B, C for identification). The Badoer lake is attested in 1038 (B for c. 1038, D for c. 1000). Shallow ponds between houses (D for count).
-- **Murano edge.** 3-5 salt-pan complexes, including De Arcones (B).
+- **Murano edge.** 3–5 schematic complexes. De Arcones is documented in 958, but its survival into 1000–1050 is unknown.
 - **Poveglia and southern marshes.** Leased fishing waters with reed fences and huts (B for the lease, C for the form).
 - **Gardens and pens.** Gardens and vines next to houses everywhere (C). Stake pens on the Cannaregio fringe (A).
 - **Rialto crossing.** Ferries at Rialto; no bridge (B).
@@ -300,4 +300,4 @@ All shares and counts are D unless marked. Terrain heights and classes come from
 3. **Land-use shares are derived, not measured.** A GIS of Dorigo's *Venezia romanica* atlas plates, with the 11th-12th-century ponds, salt pans and lakes, would replace the shares with mapped areas.
 4. **No ship hull of the 7th-11th centuries from the lagoon.** Only the Passaora and San Francesco del Deserto fragments. Ship types rest on eastern Mediterranean wrecks.
 5. **Archaeobotany of the Rialto core is unread here.** Marvelli's 2010 thesis covers San Marco, Ca' Vendramin and Ca' Foscari pollen and seeds.
-6. **De Arcones and the 1000-1050 Venice salt pan are not located** within their island groups. Lanfranchi's *Codice diplomatico veneziano* (typescript, Archivio di Stato di Venezia) holds the bounds.
+6. **De Arcones and the 1000-1050 Venice salt pan are not located** within their island groups. The grant of 958 gives relative bounds for De Arcones. Locating both named channels on a dated plan would help place it.

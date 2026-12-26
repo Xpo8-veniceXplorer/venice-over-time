@@ -274,8 +274,7 @@ test('c. 1100 draws every church the packet marks yes, yes-c or probable, with i
     // A church carried from c. 1000 keeps its volume and its appearance there.
     if (earlySiteRecord(id, 'c1000')) assert.deepEqual(appearanceFor('c1100', id), appearanceFor('c1000', id), id)
     assert.equal(grades.position === 'A' || grades.position === 'C', true, id)
-    // Murano's yes-c rests on Wikipedia in the packet, but #418 read the charter of 999 that Monticolo quotes: B.
-    const expected = parish.id === 'murano-santa-maria' ? 'B' : ['probable', 'yes-c'].includes(parish.c1100) || probable.has(parish.id) ? 'C' : 'B'
+    const expected = ['probable', 'yes-c'].includes(parish.c1100) || probable.has(parish.id) ? 'C' : 'B'
     assert.equal(grades.date, expected, `${id} date`)
     for (const locale of ['en', 'it']) assert.ok(label[locale] && note[locale], `${id} ${locale}`)
     const { sources } = earlySiteRecord(id, 'c1100')
