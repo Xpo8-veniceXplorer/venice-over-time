@@ -97,6 +97,22 @@ test('every moored boat floats or lies drawn up on the marsh beside its landing,
   }
 })
 
+test('the 996 lease dates people from Poveglia while reed fences remain conjectural', () => {
+  const island = data.nuclei.find(nucleus => nucleus.id === 'poveglia')
+  assert.equal(island.editions.c840.state, 'absent')
+  assert.equal(island.editions.c1000.state, 'label')
+  assert.equal(island.firstSecureDate.earliest, 996)
+  for (const id of editions) {
+    const fence = outputs[id].waterYards.fence
+    assert.equal(fence.grades.date, 'D', id)
+    assert.ok(fence.sources.some(key => outputs[id].sources[key].url.endsWith('/documenti-veneziani-venezia-30/')), id)
+    for (const locale of ['en', 'it']) {
+      assert.match(fence.note[locale], /996.*Poveglia.*San Zaccaria/, id)
+      assert.match(fence.reasoning.date[locale], /1058.*1196.*grisiole.*Ammiana.*Costanziaco/, id)
+    }
+  }
+})
+
 test('reed fish fences stand wholly on the tidal flats, never on land or in or across a channel', () => {
   for (const edition of editions) {
     const fences = of(edition, ({ kind }) => kind === 'fence')
@@ -363,6 +379,10 @@ test('a boat, ship, fish fence, garden, vineyard and pen each open a record with
       assert.match(card, /land-and-water-use\.md/, `${locale} ${item}`)
       assert.match(card, locale === 'en' ? / drawn / : /Disegnat/, `${locale} ${item}`)
     }
+    const fence = earlyBlockCard(first('fence'), era, locale)
+    assert.match(fence, locale === 'en' ? /no number of fences or households/ : /Non indica il numero di graticci o di famiglie/)
+    assert.match(fence, /1058.*1196.*grisiole/s)
+    assert.match(fence, /documenti-veneziani-venezia-30/)
     assert.match(earlyBlockCard('c840-settlement-olivolo', era, locale), locale === 'en' ? /garden/ : /orti/)
   }
 })

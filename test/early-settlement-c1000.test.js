@@ -64,8 +64,8 @@ test('c. 700 and c. 840 retain their own household groups, yards and site footpr
   // The outputs of c. 700 and c. 840 without their input hashes, with the Ca’ Foscari courtyard anchor. c. 840
   // keeps off the later land since corrections B, which it reads from a file of its own.
   const pinned = {
-    c700: ['83a301ea3ce9da53bc186b2fc4e9212d95a4304a6b8babf7684c8600ea8452a2', '80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e'],
-    c840: ['f278581817e38e0ed70880442255bbeff52160b7070d49d0a4fb92192687e74e', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
+    c700: ['7a51de0ce1ac976af0941bb44d41655492903f6e4c0ad06b0d4f27b0c56c09ea', '80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e'],
+    c840: ['42b5d061b2ed4834c04872ea8fb4d8599bad1623b6122278b287ee0e64c1686a', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
   }
   for (const [edition, [content, sites]] of Object.entries(pinned)) {
     const { inputs, ...rest } = JSON.parse(read(outputPath(edition)))

@@ -4,7 +4,7 @@
   "method": "research/notes/early/settlement-1100.md",
   "generator": "scripts/early-settlement.mjs",
   "inputs": {
-    "research/data/early-settlement.json": "40262c7149ef1340aa4ca10b4f86c0fab0ed4f322bd4608734b20ba971eaf4cb",
+    "research/data/early-settlement.json": "57185743ae3b011f504fd18417a01e3d83d31254ba0c8447bc99df0d78cefada",
     "research/data/early-settlement-1100.json": "6041d27423b899af12b8bb1382989e04dfb1a96060c3f2e671200b0131b9fd77",
     "research/data/early-settlement-corrections.json#c1100": "1c93218c66569b9ba9b6ff70513e6382e82772322ff62c30a83ece3e4b05f1b4",
     "research/data/early-lagoon/geometry-c1100.json": "5d9401622f24986488ad1bb1a27412db9b80de45939d7c0a852f9f137c59a19b",
@@ -4200,8 +4200,8 @@
     },
     "fence": {
       "note": {
-        "en": "One reed fish fence for every 15 households drawn (10–30). No count survives before 1000: the doge’s fishermen are named in 819, the people of the lagoon lived on fish in Cassiodorus, and the Poveglia lease of 996 names five fishing waters, each closed with fences. The rate gives several fences on the flats round each larger nucleus.",
-        "it": "Una chiusura da pesca in canne ogni 15 nuclei familiari disegnati (10–30). Prima del 1000 non si conserva alcun numero: i pescatori del doge sono nominati nell’819, secondo Cassiodoro la gente della laguna viveva di pesce, e la concessione di Poveglia del 996 nomina cinque acque da pesca, ciascuna chiusa da graticci. Il rapporto dà alcune chiusure sulle velme intorno a ogni nucleo maggiore."
+        "en": "The model allows one reed fence for every 15 households drawn, within a range of 10 to 30. The 996 lease to three brothers from Poveglia names waters of San Zaccaria and grants fishing rights. It gives no number of fences or households.",
+        "it": "Il modello prevede un graticcio di canne ogni 15 nuclei familiari disegnati, entro un intervallo da 10 a 30. La concessione del 996 a tre fratelli di Poveglia nomina acque di San Zaccaria e accorda diritti di pesca. Non indica il numero di graticci o di famiglie."
       },
       "grades": {
         "position": "D",
@@ -4235,14 +4235,15 @@
           "it": "Canna di laguna (C per il materiale, dalle grisiole dei documenti più tardi e dai lunghi graticci di canne del Carpaccio); il colore è di grado D."
         },
         "date": {
-          "en": "The type is known from documents of 996 and after and from later practice (C for the type). Its use at c. 700 and c. 840 is inferred from the fishermen of 819 (D).",
-          "it": "Il tipo è noto da documenti dal 996 in poi e dalla pratica successiva (C per il tipo). Il suo uso nel 700 e nell’840 circa è dedotto dai pescatori dell’819 (D)."
+          "en": "A witness in 1058 describes closing fishing waters. A record of 1196 names reed fences (grisiole) between Ammiana and Costanziaco. The fences drawn here are conjectural. Neither the fishermen recorded in 819 nor the fishing rights leased in 996 establish the use of fences.",
+          "it": "Un testimone del 1058 descrive la chiusura di acque da pesca. Un documento del 1196 menziona graticci di canne (grisiole) tra Ammiana e Costanziaco. I graticci disegnati qui sono congetturali. Né la menzione dei pescatori nell’819 né la concessione dei diritti di pesca nel 996 provano l’uso di graticci."
         }
       },
       "sources": [
         "pre1000-land-water",
         "pre1000-visual-references",
-        "zug-tucci-1992"
+        "zug-tucci-1992",
+        "saame-venezia-30"
       ]
     },
     "garden": {
@@ -4646,6 +4647,10 @@
     "saame-venezia-2": {
       "title": "SAAME, Documenti veneziani, Venezia 2 (acts dated at Rivoalto, 819)",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/"
+    },
+    "saame-venezia-30": {
+      "title": "SAAME · Documenti veneziani, Venezia 30, 1 July [996]",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-30/"
     },
     "saame-venezia-4": {
       "title": "SAAME, Documenti veneziani, Venezia 4 (will of Giustiniano Particiaco)",

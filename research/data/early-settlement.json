@@ -257,6 +257,11 @@
       "title": "Rivoalto archipelago at c. 1000 (generated)",
       "url": "research/data/early-lagoon/rivoalto-archipelago-c1000.json",
       "access": "Repository file. The made ground of c. 1000 round the places the research adds, and the discs where it puts no house before 1000."
+    },
+    "saame-venezia-30": {
+      "title": "SAAME · Documenti veneziani, Venezia 30, 1 July [996]",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-30/",
+      "access": "Latin text and historical notes. The brothers are from Poveglia. The act names canals and marshes of San Zaccaria."
     }
   },
   "nuclei": [
@@ -4144,17 +4149,17 @@
           }
         },
         "c840": {
-          "state": "label",
+          "state": "absent",
           "text": {
-            "en": "Dorigo cites 9th-century land grants here.",
-            "it": "Dorigo cita assegnazioni di terre del IX secolo."
+            "en": "Dorigo mentions grants in the ninth century. None checked places the community here by 840.",
+            "it": "Dorigo menziona assegnazioni di terre nel IX secolo. Nessuna delle fonti verificate attesta qui la comunità entro l’840."
           }
         },
         "c1000": {
           "state": "label",
           "text": {
-            "en": "Its fishing waters were leased in 996.",
-            "it": "Le sue acque da pesca furono date in concessione nel 996."
+            "en": "Three brothers from Poveglia leased fishing and fowling rights from San Zaccaria in 996. The island is a locator only.",
+            "it": "Nel 996 tre fratelli di Poveglia presero in concessione da San Zaccaria diritti di pesca e uccellagione. Il punto indica soltanto l’isola."
           }
         }
       },
@@ -4166,14 +4171,15 @@
       "coordinateSourceId": "itwiki-poveglia",
       "radiusM": 200,
       "firstSecureDate": {
-        "earliest": 800,
-        "latest": 899,
+        "earliest": 996,
+        "latest": 996,
         "text": {
-          "en": "9th-century grants (Dorigo); named by John the Deacon c. 1000.",
-          "it": "Assegnazioni del IX secolo (Dorigo); nominata da Giovanni diacono intorno al 1000."
+          "en": "The lease of 1 July [996] names three brothers de Pupilia. John the Deacon lists the island around 1000.",
+          "it": "La concessione del 1° luglio [996] nomina tre fratelli de Pupilia. Giovanni Diacono elenca l’isola intorno al Mille."
         }
       },
       "sourceIds": [
+        "saame-venezia-30",
         "dorigo-1995",
         "castagnetti-1992"
       ],
@@ -5749,7 +5755,7 @@
       "zug-tucci-1992": {
         "title": "Hannelore Zug Tucci, ‘Pesca e caccia in laguna’, in Storia di Venezia I (Treccani, 1992)",
         "url": "https://www.treccani.it/enciclopedia/pesca-e-caccia-in-laguna_(Storia-di-Venezia)/",
-        "access": "Cited through research/notes/early/pre1000/land-and-water-use.md. Fishing waters closed with grisiole, fences of reeds set upright and close."
+        "access": "Full text and notes. Note 19 cites a witness to closing waters in 1058. Note 20 cites the use of grisiole in 1196 between Ammiana and Costanziaco."
       },
       "rossi-2023": {
         "title": "Rossi et al., ‘Palazzo Priuli Manfrin a Cannaregio: nuovi dati per la prima Venezia’, Archeologia Veneta XLVI (2023)",
@@ -6091,12 +6097,13 @@
         ],
         "grade": "D",
         "reason": {
-          "en": "One reed fish fence for every 15 households drawn (10–30). No count survives before 1000: the doge’s fishermen are named in 819, the people of the lagoon lived on fish in Cassiodorus, and the Poveglia lease of 996 names five fishing waters, each closed with fences. The rate gives several fences on the flats round each larger nucleus.",
-          "it": "Una chiusura da pesca in canne ogni 15 nuclei familiari disegnati (10–30). Prima del 1000 non si conserva alcun numero: i pescatori del doge sono nominati nell’819, secondo Cassiodoro la gente della laguna viveva di pesce, e la concessione di Poveglia del 996 nomina cinque acque da pesca, ciascuna chiusa da graticci. Il rapporto dà alcune chiusure sulle velme intorno a ogni nucleo maggiore."
+          "en": "The model allows one reed fence for every 15 households drawn, within a range of 10 to 30. The 996 lease to three brothers from Poveglia names waters of San Zaccaria and grants fishing rights. It gives no number of fences or households.",
+          "it": "Il modello prevede un graticcio di canne ogni 15 nuclei familiari disegnati, entro un intervallo da 10 a 30. La concessione del 996 a tre fratelli di Poveglia nomina acque di San Zaccaria e accorda diritti di pesca. Non indica il numero di graticci o di famiglie."
         },
         "sourceIds": [
           "pre1000-land-water",
-          "zug-tucci-1992"
+          "zug-tucci-1992",
+          "saame-venezia-30"
         ]
       },
       "lengthsM": [
@@ -6150,8 +6157,8 @@
           "it": "Canna di laguna (C per il materiale, dalle grisiole dei documenti più tardi e dai lunghi graticci di canne del Carpaccio); il colore è di grado D."
         },
         "date": {
-          "en": "The type is known from documents of 996 and after and from later practice (C for the type). Its use at c. 700 and c. 840 is inferred from the fishermen of 819 (D).",
-          "it": "Il tipo è noto da documenti dal 996 in poi e dalla pratica successiva (C per il tipo). Il suo uso nel 700 e nell’840 circa è dedotto dai pescatori dell’819 (D)."
+          "en": "A witness in 1058 describes closing fishing waters. A record of 1196 names reed fences (grisiole) between Ammiana and Costanziaco. The fences drawn here are conjectural. Neither the fishermen recorded in 819 nor the fishing rights leased in 996 establish the use of fences.",
+          "it": "Un testimone del 1058 descrive la chiusura di acque da pesca. Un documento del 1196 menziona graticci di canne (grisiole) tra Ammiana e Costanziaco. I graticci disegnati qui sono congetturali. Né la menzione dei pescatori nell’819 né la concessione dei diritti di pesca nel 996 provano l’uso di graticci."
         }
       },
       "sourceIds": [

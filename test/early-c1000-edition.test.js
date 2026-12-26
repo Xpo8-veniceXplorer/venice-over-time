@@ -125,13 +125,16 @@ test('Poveglia has an island marker from c. 1000 through c. 1346 with a dated ac
       const state = readState('?era=' + era.id + '&place=early-poveglia', eras, allPlaces)
       texts[era.id] = earlyStory(era, place, entry, state, locale, '/')
       assert.ok(texts[era.id].includes(entry.title[locale]))
-      if (era.year > 1000) assert.match(texts[era.id], /insediamenti-e-populi/)
+      if (era.year > 1000 && era.year <= 1200) assert.match(texts[era.id], /insediamenti-e-populi/)
+      if (era.year === 1160 || era.year === 1346) assert.match(texts[era.id], /pesca-e-caccia-in-laguna/)
     }
     assert.match(texts.c1050, /San Zaccaria.*1069/s)
     assert.match(texts.c1100, /1069.*Sambatino.*Luprio.*S. Hermare/s)
     assert.match(texts.c1120, locale === 'en' ? /1069.*1122.*cannot tell whether/s : /1069.*1122.*Non sappiamo se/s)
+    assert.match(texts.c1160, /1141.*lacus maior.*Felice Bendullo.*1162.*Domenico Bendullo/s)
     assert.match(texts.c1160, locale === 'en' ? /March 1163.*gastaldo.*three years earlier/s : /marzo 1163.*gastaldo.*tre anni prima/s)
     assert.match(texts.c1200, locale === 'en' ? /1158.*1180.*rights belonged to Malamocco/s : /1158.*1180.*diritti di pesca spettavano a Malamocco/s)
+    assert.match(texts.c1346, locale === 'en' ? /1216.*1243.*wigeon/ : /1216.*1243.*fischioni/)
     assert.match(texts.c1346, locale === 'en' ? /October 1379.*1379 or 1380/s : /ottobre 1379.*1379 o al 1380/s)
     for (const source of ['cronacadellaguer00chin', 'cennistoricisull00frar']) assert.ok(texts.c1346.includes(source))
     for (const era of ['c1100', 'c1120', 'c1160']) {
