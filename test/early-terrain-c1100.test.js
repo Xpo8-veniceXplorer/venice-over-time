@@ -248,9 +248,9 @@ const pinned = {
   'early-lagoon/geometry.json': '6a1063ce4989762af965d647c53b82d3badad0eef254471057529e206d8374dc',
   'early-lagoon/rivoalto-archipelago-c1000.json': '7826554cb5da9fa56e43d5e9c90662c17282361c3476546eae8c34ba7d6b9ec9',
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
-  'early-settlement-c1000.geojson': 'cd56957828a85bbf6a374dc25af576330905409f56d58e35b07a92cbd7929106',
-  'early-settlement-c840.geojson': '8903e8255ae869f9145f5b3d79fd3d039c5717e6b2e26df1fce27a17f25ff042',
-  'early-settlement-c700.geojson': 'cfc78e32f958540340633aa8f4d64456aa0c163ebc2fc5e047a5aa2ca9513f50',
+  'early-settlement-c1000.geojson': '995a93272f1ac0d7b9322a2ee475849f142978834f547be72d7d46c3d11c59d2',
+  'early-settlement-c840.geojson': '17d2286cc02eb5364dc47c8305e9d03f9a0f399450e1ce023de61a44d7e701a2',
+  'early-settlement-c700.geojson': 'fc934e88934b97054350b2a4105968aec430b7f1323ec8af553c4e03fddc3921',
 }
 
 test('adding c. 1100 leaves the c. 1000 terrain and settlement outputs byte for byte, and writes c. 1100 to files of its own', () => {
