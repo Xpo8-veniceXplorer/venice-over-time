@@ -10,7 +10,8 @@ import { editionIds } from '../scripts/research-directory.mjs'
 import { rows as rightsRows, rowsFor } from '../scripts/rights-check.mjs'
 import { allPlaces, editions, nearestObservation, placeForEra, placesForEra } from '../src/catalog.js'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
-import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyEditionIds, reliefEditions } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
@@ -47,7 +48,7 @@ test('c. 1120 sits between c. 1100 and c. 1200 wherever the editions are listed'
   between(settlementEditions, 'conjectural houses')
   between(lidoMainlandAreaEditions, 'Lido area')
   between(Object.keys(appearance.editions), 'appearance')
-  between([...new Set(earlyCoverageRows.map(row => row.eraId))], 'coverage rows')
+  between([...new Set(earlyReviewRows.map(row => row.eraId))], 'coverage rows')
   assert.deepEqual(packet.proposedEditions, ['c1120'])
   const timeline = editions('en')
   const positions = timelinePositions(timeline.map(({ year }) => year))
@@ -68,7 +69,7 @@ test('c. 1120 takes the packet’s title and note in both languages', () => {
 })
 
 test('c. 1120 has the three lagoon rows of c. 1100, each open until its independent review passes', () => {
-  const rows = earlyCoverageRows.filter(row => row.eraId === 'c1120')
+  const rows = earlyReviewRows.filter(row => row.eraId === 'c1120')
   assert.deepEqual(rows.map(row => row.areaId), ['rivoalto', 'northern-lagoon', 'lido-mainland-edge'])
   for (const row of rows) {
     assert.equal(row.status, row.review.independent.status === 'passed' ? 'reviewed' : 'open', row.areaId)

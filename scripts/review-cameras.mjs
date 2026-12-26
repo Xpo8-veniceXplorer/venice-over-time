@@ -6,7 +6,7 @@ import { pathToFileURL, URL } from 'node:url'
 import { chromium } from '@playwright/test'
 import { editions, legacyEditions, places, placesForEra } from '../src/catalog.js'
 import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evidence.js'
-import { earlyCoverageRows } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera, islandOrbit, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
@@ -114,7 +114,7 @@ export function plannedReviewRecords() {
     records.push({area:row.areaId,name:row.area,era:eras.get(row.eraId).label,
       state:row.status,form:row.gaps[0].en,photos})
   }
-  return records.concat(earlyCoverageRows.map(row => earlyRecord(row, eras.get(row.eraId))))
+  return records.concat(earlyReviewRows.map(row => earlyRecord(row, eras.get(row.eraId))))
 }
 
 function earlyRecord(row, era) {

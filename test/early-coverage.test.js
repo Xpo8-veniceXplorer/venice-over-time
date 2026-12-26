@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url'
 import market from '../research/data/district-work/san-polo-market-1997.json' with { type: 'json' }
 import { areaReview } from '../src/area-review.js'
 import { editions, places } from '../src/catalog.js'
-import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
+import { earlyEditionIds } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
@@ -54,7 +55,7 @@ function checkInventories(early, late, combined) {
   assert.deepEqual(combined.rows.slice(0, 45), early.rows)
   for (const row of combined.rows) checkRowFields(row)
   for (const [index, row] of early.rows.entries()) {
-    const registry = earlyCoverageRows[index]
+    const registry = earlyReviewRows[index]
     assert.deepEqual([row.extent, row.owner, row.geometry], [registry.extent, registry.owner, registry.geometry])
     assert.equal(row.status, registry.status)
     assert.deepEqual(row.review, reviewWithReportLinks(registry.review, './'))

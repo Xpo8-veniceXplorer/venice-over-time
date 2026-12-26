@@ -2,7 +2,8 @@ import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
 import { URL, fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
-import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
+import { earlyEditionIds } from '../src/early-editions.js'
+import { earlyReviewRows } from '../src/early-review.js'
 import { evidenceAttributes } from '../src/evidence-editions.js'
 import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
@@ -216,7 +217,7 @@ const rialtoAreas = {
 }
 
 // Before c. 1200 the Rivoalto row holds the ground of all seven city areas (src/early-editions.js).
-const rivoaltoEras = new Set(earlyCoverageRows.filter(row => row.areaId === 'rivoalto').map(row => row.eraId))
+const rivoaltoEras = new Set(earlyReviewRows.filter(row => row.areaId === 'rivoalto').map(row => row.eraId))
 
 function featureAreas(era, owners, key) {
   if (!owners) throw new Error('Missing historical coverage ownership: ' + key)
@@ -309,7 +310,7 @@ export function earlyEvidence({ eraId, id, reading = defaultChurchReading, water
 
 export function earlyInventory() {
   const sources = {}
-  const rows = earlyCoverageRows.map(row => ({
+  const rows = earlyReviewRows.map(row => ({
     ...row,
     review: reviewWithReportLinks(row.review, './'),
     featureIds: [],

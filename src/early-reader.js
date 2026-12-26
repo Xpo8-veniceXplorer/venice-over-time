@@ -3,7 +3,8 @@ import { appearanceSection } from './appearance-reader.js'
 import { evidenceAttributes } from './evidence-editions.js'
 import { places } from './catalog.js'
 import { copy } from './copy.js'
-import { earlyCoverageRows, reliefEditions, reliefExaggeration } from './early-editions.js'
+import { reliefEditions, reliefExaggeration } from './early-editions.js'
+import { earlyReviewRows } from './early-review.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
@@ -1245,7 +1246,7 @@ export function earlyReview(era, state, locale, featureId = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
   const features = earlySiteFeatures(era.id, state.reading, alternativeReading(era.id, state)).features
-  const rows = earlyCoverageRows.filter(row => row.eraId === era.id)
+  const rows = earlyReviewRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(rt.title)}</h2><p>${h(era.label)} · ${h(era.title)}</p>
     ${layerChips([['', t.landscape], ...evidenceAttributes.map(attr => /** @type {[string, string]} */ ([attr, attributeName(attr, locale)]))],
       state.inspection ?? '', locale)}
