@@ -33,6 +33,15 @@ const campoRialtoRoad421 = {
 }
 const campoRialtoSource = north.sources['altinum-campo-rialto']
 
+// earlySiteRecord below limits these links to the editions that draw each feature.
+/** @type {Record<string, string[]>} */
+const relatedPlaceRecords = {
+  'early-fusina': ['medieval-brenta-south-course'],
+  'early-altinum': ['altinum-campo-rialto-late'],
+  'early-lio-piccolo': ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond'],
+  'early-murano': ['murano-san-salvatore-early-church', 'san-cipriano-di-murano-early-church', 'medieval-murano-san-cipriano'],
+}
+
 const earlyPlaceRecords = {
   'early-san-servolo': {
     c840: 'san-servolo-early-church',
@@ -559,10 +568,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p><p>${h(campoRialtoRoad421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
-  const related = era.id === 'c1346' && place.id === 'early-fusina' ? ['medieval-brenta-south-course']
-    : era.id === 'c540' && place.id === 'early-altinum' ? ['altinum-campo-rialto-late']
-      : era.id === 'c540' && place.id === 'early-lio-piccolo' ? ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond'] : []
-  const relatedLinks = related.map(id => {
+  const relatedLinks = (relatedPlaceRecords[place.id] ?? []).map(id => {
     const item = earlySiteRecord(id, era.id, state.reading)
     return item ? `<button class="notes" data-review-feature="${id}">${h(item.properties.label[locale])}</button>` : ''
   }).join('')

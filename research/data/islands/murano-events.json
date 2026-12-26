@@ -14,8 +14,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "No survey. Churches dated by Corner (Santo Stefano, San Martino, San Salvatore, San Cipriano from 1109–1111, Santa Maria degli Angeli from 1187) and the canal settlement carried back from 1500. San Mattia (1220–1224) and San Pietro Martire (1348) are absent.",
-        "it": "Nessun rilievo. Chiese datate da Corner (Santo Stefano, San Martino, San Salvatore, San Cipriano dal 1109–1111, Santa Maria degli Angeli dal 1187) e insediamento lungo il canale riportato indietro dal 1500. San Mattia (1220–1224) e San Pietro Martire (1348) sono assenti."
+        "en": "No survey. Churches dated by Corner (Santo Stefano, San Martino, San Salvatore, San Cipriano on Murano by October 1111, Santa Maria degli Angeli from 1187) and the canal settlement carried back from 1500. San Mattia (1220–1224) and San Pietro Martire (1348) are absent.",
+        "it": "Nessun rilievo. Chiese datate da Corner (Santo Stefano, San Martino, San Salvatore, San Cipriano a Murano entro ottobre 1111, Santa Maria degli Angeli dal 1187) e insediamento lungo il canale riportato indietro dal 1500. San Mattia (1220–1224) e San Pietro Martire (1348) sono assenti."
       }
     },
     "c1346": {
@@ -264,10 +264,10 @@
     {
       "id": "san-cipriano-abbey",
       "label": {
-        "en": "San Cipriano built on Murano",
-        "it": "Costruzione di San Cipriano a Murano"
+        "en": "The community of San Cipriano transfers to Murano",
+        "it": "La comunità di San Cipriano si trasferisce a Murano"
       },
-      "kind": "construction",
+      "kind": "transfer",
       "earliest": 1109,
       "latest": 1111,
       "location": [
@@ -275,15 +275,20 @@
         45.45363
       ],
       "osm": null,
-      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "primary": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=206",
       "sources": [
-        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=206",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=202",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=204",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=205",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=222",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=224",
         "https://commons.wikimedia.org/wiki/File:Vincenzo_Coronelli_Murano.jpg"
       ],
-      "grade": "C",
+      "grade": "A",
       "note": {
-        "en": "A ducal diploma of 1108 let the monks of San Cipriano leave Malamocco for anywhere in the Dogado. In February 1109 Pietro Gradenigo gave them empty land with a vineyard and boat shelter on Murano, and they moved into the new cloister after two years’ building (Corner). The 1105 gift Corner also records was an estate at Conche in the Padua diocese, not Murano land. Label point from Calle and Ramo San Cipriano; the Coronelli view draws the church on the western arm.",
-        "it": "Un diploma ducale del 1108 permise ai monaci di San Cipriano di lasciare Malamocco per qualunque luogo del Dogado. Nel febbraio 1109 Pietro Gradenigo donò loro un terreno vuoto con vigna e cavana a Murano, dove entrarono nel nuovo chiostro dopo due anni di lavori (Corner). La donazione del 1105, pure registrata da Corner, era una villa a Conche nella diocesi di Padova, non un terreno a Murano. Punto d’etichetta da calle e ramo San Cipriano; la veduta di Coronelli disegna la chiesa sul braccio occidentale."
+        "en": "In September 1108 the monks obtained permission to leave Metamauco. The February 1109 grant on Murano required them to build. An October 1111 sale says that the monastery had already moved, earlier than the 1112 date in a commemorative copy of 1382. The interval dates the transfer. The layout remains unknown. Calle San Cipriano and the later Coronelli view guide the locator.",
+        "it": "Nel settembre 1108 i monaci ottennero il permesso di lasciare Metamauco. La donazione del febbraio 1109 a Murano imponeva di costruire. Una vendita dell’ottobre 1111 attesta che il monastero si era già trasferito, prima del 1112 indicato in una memoria copiata nel 1382. L’intervallo data il trasferimento. La pianta resta ignota. Il punto si basa su calle San Cipriano e sulla veduta posteriore di Coronelli."
       },
       "position": "label"
     },

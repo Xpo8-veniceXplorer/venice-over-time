@@ -61,3 +61,44 @@ test('the San Servolo marker opens a church only when the drawn volume stands on
     for (const id of ['corner-servolo-grant', 'corner-servolo-date']) assert.ok(properties.sourceIds.includes(id) && sources[id].url)
   }
 })
+
+test('Murano separates the San Cipriano grant, transfer and later mill in both languages', () => {
+  const churchId = 'san-cipriano-di-murano-early-church'
+  const pinId = 'medieval-murano-san-cipriano'
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const era of eras.filter(({ id }) => earlyEditionIds.includes(id))) {
+      const place = placesForEra(era, locale).find(place => place.id === 'early-murano')
+      if (!place) {
+        assert.ok(era.year < 1100)
+        continue
+      }
+      const state = readState('?era=' + era.id + '&place=' + place.id, eras, allPlaces)
+      const card = earlyStory(era, place, place.observations[0], state, locale, '/')
+      const link = id => card.includes('data-review-feature="' + id + '"')
+      assert.equal(link('murano-san-salvatore-early-church'), ['c1100', 'c1120', 'c1160'].includes(era.id), era.id)
+      assert.equal(link(churchId), ['c1120', 'c1160'].includes(era.id), era.id)
+      assert.equal(link(pinId), ['c1200', 'c1346'].includes(era.id), era.id)
+      if (era.id === 'c1120') {
+        assert.match(card, /1109.*1111.*1120.*(?:wine|vino).*Santa Maria/s)
+        assert.doesNotMatch(card, /1124|1112/)
+        const { note, sourceIds, grades } = earlySiteRecord(churchId, era.id).properties
+        assert.equal(grades.date, 'C')
+        assert.match(note[locale], /1108.*1109.*cavana.*Corner.*1111.*1120/s)
+        for (const key of ['leave', 'land', 'sale', 'agreement', 'pledge']) assert.ok(sourceIds.includes('cipriano-' + key))
+        assert.ok(!sourceIds.includes('cipriano-mill'))
+      }
+      if (era.id === 'c1160') {
+        assert.match(card, /1115.*(?:two-wheel mill|mulino a due ruote).*1124/s)
+        const { note, sourceIds } = earlySiteRecord(churchId, era.id).properties
+        assert.match(note[locale], /1111.*1115.*Bergolina.*1124.*(?:two wheels|due ruote)/s)
+        for (const key of ['pond', 'mill']) assert.ok(sourceIds.includes('cipriano-' + key))
+      }
+      if (link(pinId)) {
+        const { properties } = earlySiteRecord(pinId, era.id)
+        assert.equal(properties.kind, 'locator')
+        assert.match(properties.note[locale], /1108.*1109.*1111/s)
+      }
+    }
+  }
+})

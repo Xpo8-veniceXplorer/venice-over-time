@@ -346,6 +346,51 @@
       "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
       "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
       "access": "Read in the page image of the 1749 edition."
+    },
+    "cipriano-leave": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 192",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=202",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-patriarch": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 193",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=203",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-land": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 194",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=204",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-memory": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 195",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=205",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-sale": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 196",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=206",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-agreement": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 212",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=222",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-pledge": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 214",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=224",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-pond": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 208",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=218",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
+    },
+    "cipriano-mill": {
+      "title": "Corner · Ecclesiae Torcellanae III, p. 209",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=219",
+      "access": "Read on the page image of the 1749 edition in the Bayerische Staatsbibliothek."
     }
   },
   "anchors": [
@@ -462,14 +507,17 @@
       },
       "earliest": 1109,
       "latest": 1111,
-      "primaryRecord": "Gift of Pietro Gradenigo, February 1109, printed by Corner",
+      "primaryRecord": "Pietro Gradenigo’s gift of February 1109 and Auria’s sale of October 1111, Corner, Ecclesiae Torcellanae III, pp. 194–197.",
       "sourceIds": [
-        "corner-murano",
-        "islands-murano-register"
+        "cipriano-leave",
+        "cipriano-patriarch",
+        "cipriano-land",
+        "cipriano-sale",
+        "cipriano-memory"
       ],
-      "grade": "C",
-      "secondaryOnly": true,
-      "note": "Empty land with a vineyard and a boat shelter; the new cloister after two years’ building."
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The permissions of September 1108 leave the destination open. The gift of February 1108 Venetian style (indiction II, February 1109) is for building on Murano. The October 1111 sale calls the monastery already transferred there. The date range brackets the transfer, not the completion of the buildings. The anniversary book copied in 1382 gives 1112."
     },
     {
       "id": "mint-1112",
@@ -2368,8 +2416,9 @@
       "name": "San Salvador",
       "c1120": "yes-c",
       "c1160": "yes",
-      "evidence": "Deed of March 1153 (CDV nr. 2153); the fire of 1167 began at its solario.",
+      "evidence": "The 1109 deed locates the land on Murano and names the donor as a judge from San Salvatore. His father’s parish and the Rialto context suggest San Salvador at Rialto (identification C). Deed of March 1153 (CDV nr. 2153); the fire of 1167 began at its solario.",
       "sourceIds": [
+        "cipriano-land",
         "dorigo-1995",
         "annales-venetici-breves-71",
         "medieval-edges"
@@ -2931,9 +2980,15 @@
       "name": "San Cipriano di Murano",
       "c1120": "yes-c",
       "c1160": "yes-c",
-      "evidence": "As at c. 1120: Plot granted February 1109; abbey built 1109–1111 (Corner, pp. 640–641).",
+      "evidence": "By October 1111 the monastery had moved to Murano. In August and September 1120 it settled obligations with Santa Maria. The community is attested. Its church plan is unknown. The 1115 gift describes a former millpond. The 1124 grant gives a two-wheel mill with its pond.",
       "sourceIds": [
-        "early-1120"
+        "cipriano-land",
+        "cipriano-sale",
+        "cipriano-agreement",
+        "cipriano-pledge",
+        "early-1120",
+        "cipriano-pond",
+        "cipriano-mill"
       ],
       "locator": {
         "coordinate": [
