@@ -29,8 +29,35 @@ test('the conjectural salt works and fish pond appear at Lio Piccolo in c. 540 o
   }
 })
 
+// The Canale Rigà runs between the villa on its south-east side and the water works on its north-west side.
+const alongEdges = ring => ring.slice(1).flatMap(([x2, y2], i) => {
+  const [x1, y1] = ring[i]
+  return Array.from({ length: 40 }, (_, step) => [x1 + (x2 - x1) * step / 40, y1 + (y2 - y1) * step / 40])
+})
+// OpenStreetMap way 1527450632, the modern line of the Canale Rigà beside the villa.
+const riga = [[12.48, 45.49241], [12.48124, 45.49266], [12.483, 45.49406], [12.48374, 45.49755]]
+const westOfRiga = ([x, y]) => riga.slice(1).some(([x2, y2], i) => {
+  const [x1, y1] = riga[i]
+  return y >= y1 && y < y2 && x < x1 + (x2 - x1) * (y - y1) / (y2 - y1)
+})
+
+test('both water works lie across the Canale Rigà from the villa', () => {
+  for (const id of [saltWorks, fishPond]) {
+    for (const point of polygonsOf(feature(id).geometry).flat(2)) assert.ok(westOfRiga(point), `${id} ${point}`)
+    const { note, sourceIds, grades } = feature(id).properties
+    assert.ok(sourceIds.includes('sparesera-unive-2024'), id)
+    assert.equal(grades.date, 'D', id)
+    assert.match(note.en, /beyond the Canale Rigà.*through the sixth century/)
+    assert.match(note.it, /al di là del Canale Rigà.*fino a tutto il VI secolo/)
+  }
+  for (const point of polygonsOf(feature('lio-piccolo-brick-courtyard').geometry).flat(2)) assert.ok(!westOfRiga(point), `villa ${point}`)
+  const { note } = feature(saltWorks).properties
+  assert.match(note.en, /dismantled around the middle of the fifth century, before this scene/)
+  assert.match(note.it, /smantellato verso la metà del V secolo, prima di questa scena/)
+})
+
 test('the salt works stand on the c. 540 tidal flat at every water level', () => {
-  const points = polygonsOf(feature(saltWorks).geometry).flat(2)
+  const points = polygonsOf(feature(saltWorks).geometry).flat().flatMap(alongEdges)
   for (const water of waterLevels) {
     for (const point of points) assert.equal(terrainClass(point, water), 'mudflat', `${water} ${point}`)
   }
@@ -39,7 +66,7 @@ test('the salt works stand on the c. 540 tidal flat at every water level', () =>
 test('the fish pond lies on the tidal flat and its fenced mouth opens on the channel', () => {
   const [[pond], [fence], [mouth]] = polygonsOf(feature(fishPond).geometry)
   for (const water of waterLevels) {
-    for (const point of [...pond, ...fence]) assert.equal(terrainClass(point, water), 'mudflat', `${water} ${point}`)
+    for (const point of [pond, fence].flatMap(alongEdges)) assert.equal(terrainClass(point, water), 'mudflat', `${water} ${point}`)
     // The outer corners of the mouth touch the channel.
     assert.equal(mouth.slice(0, -1).filter(point => terrainClass(point, water) === 'channel').length, 2, water)
     assert.ok(mouth.every(point => ['channel', 'mudflat'].includes(terrainClass(point, water))), water)
