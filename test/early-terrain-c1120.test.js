@@ -50,10 +50,10 @@ test('c. 1120 has the water of the same fit at the year 1120, its working level 
   assert.ok(earlySeaLevels.c1120.sourceIds.every(id => earlyLandscapeSources[id]))
 })
 
-test('the 48 discs of c. 1120 are the packet’s selectedIds, 80 m round each locator, 22 of them new', () => {
+test('the 48 discs of c. 1120 are the packet’s selectedIds, 80 m round each locator, 20 of them new', () => {
   assert.equal(rule.selectBy, 'selectedIds')
   assert.equal(rule.selectedIds.length, 48)
-  assert.equal(rule.newAtC1120.length, 21)
+  assert.equal(rule.newAtC1120.length, 20)
   const discs = new Map(archipelago.method.discs.map(([id, centre, radius, where, fresh]) => [id, { centre, radius, where, fresh }]))
   assert.deepEqual([...discs.keys()], rule.selectedIds)
   for (const id of rule.selectedIds) {
@@ -63,9 +63,9 @@ test('the 48 discs of c. 1120 are the packet’s selectedIds, 80 m round each lo
     assert.equal(where, rows.get(id).locator.method, id)
     assert.equal(fresh, rule.newAtC1120.includes(id), id)
   }
-  // The 27 discs of c. 1100 stand where they stood, among them those corrections B carried back to c. 1100.
+  // The 28 discs of c. 1100 include San Samuele at Rialto and San Salvatore di Murano.
   const old = new Map(before.method.discs.map(([id, centre]) => [id, centre]))
-  assert.equal(old.size, 27)
+  assert.equal(old.size, 28)
   for (const [id, centre] of old) assert.deepEqual(discs.get(id).centre, centre, id)
   assert.deepEqual(rule.selectedIds.filter(id => !old.has(id)).toSorted(), rule.newAtC1120.toSorted())
   for (const id of rule.carriedToC1100) assert.ok(old.has(id) && !rule.newAtC1120.includes(id), id)
@@ -77,7 +77,7 @@ test('the 48 discs of c. 1120 are the packet’s selectedIds, 80 m round each lo
 test('the new discs fill marsh and tidal flats inside the later town, and nothing at Murano, San Servolo or the zones without houses', () => {
   const [made1100, made1120] = ['c1100', 'c1120'].map(era => cell(era, 'rivoalto-made-ground'))
   const [a1100, a1120] = [made1100, made1120].map(({ geometry }) => hectares(geometry))
-  assert.ok(a1120 - a1100 >= 12 && a1120 - a1100 <= 13, `${a1100.toFixed(2)} → ${a1120.toFixed(2)} ha`)
+  assert.ok(a1120 - a1100 >= 11.7 && a1120 - a1100 <= 11.9, `${a1100.toFixed(2)} → ${a1120.toFixed(2)} ha`)
   assert.equal(made1120.properties.classification, 'land')
   assert.equal(Math.round((made1120.properties.surfaceM - earlySeaLevels.c1120.working) * 100), 45)
   const fresh = archipelago.churchDiscs
@@ -89,12 +89,17 @@ test('the new discs fill marsh and tidal flats inside the later town, and nothin
       assert.ok(!includesPoint(fresh, point), place)
     }
   }
-  // Every piece of new fill lies within a new disc, and none at Murano or San Servolo.
+  // The c. 1120 rule also fills the slivers of flat by San Samuele that the earlier marsh-only rule left.
   const fresh1120 = archipelago.method.discs.filter(([, , , , isNew]) => isNew)
+  const samuele = rows.get('san-samuele').locator.coordinate
+  assert.ok(rule.carriedToC1100.includes('san-samuele'))
+  let carriedM2 = 0
   for (const [outer] of polygonsOf(fresh)) {
-    const [lon, lat] = outer[0]
-    assert.ok(fresh1120.some(([, centre, radius]) => metres([lon, lat], centre) <= radius + 1), `${lon}, ${lat}`)
+    if (fresh1120.some(([, centre, radius]) => metres(outer[0], centre) <= radius + 1)) continue
+    assert.ok(outer.every(point => metres(point, samuele) <= 81), `unexpected fill at ${outer[0]}`)
+    carriedM2 += ringArea(outer)
   }
+  assert.ok(carriedM2 > 35 && carriedM2 < 40, `${carriedM2} m² at San Samuele`)
   for (const id of ['san-cipriano-di-murano', 'murano-san-salvatore', 'san-servolo']) {
     const { 1: centre } = archipelago.method.discs.find(([church]) => church === id)
     for (const [outer] of polygonsOf(fresh)) assert.ok(outer.every(point => metres(point, centre) > 80), id)
@@ -195,14 +200,14 @@ test('c. 1120 partitions the map at every water level, with sources and grades f
 // The terrain and settlement outputs of the editions before c. 1120, which it must leave byte for byte.
 const pinned = {
   'early-lagoon/geometry.json': 'ed8c462ddce5b53a8b2b80e3f3ecb4031d8c92a909efa35012bad84c5df89991',
-  'early-lagoon/geometry-c1100.json': '1a9779d457c07ba21e20c9e1d7cacca07f33c56d5d7e2aa8c7182bdc1932531b',
+  'early-lagoon/geometry-c1100.json': '265d7bbbd53ac26198e72c5be14143a1eb8b562f8ae55a3bcd01cf78752e6537',
   'early-lagoon/rivoalto-archipelago-c1000.json': '7826554cb5da9fa56e43d5e9c90662c17282361c3476546eae8c34ba7d6b9ec9',
-  'early-lagoon/rivoalto-archipelago-c1100.json': 'b6f154d4331ba561c4fae5ea3922c05cefd4ba868fc99de5f509df7f9fbef6e9',
+  'early-lagoon/rivoalto-archipelago-c1100.json': '86ded0aef35542674393b3924c6787cf38c239a3e6c801b1fd86c8f98e61c9cc',
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
   'early-settlement-c700.geojson': 'b1b32bd8abef3cfa2228ecee8624a47c646996e2ce4dadcc3f2a48288e848824',
   'early-settlement-c840.geojson': '6645ab9db6bebf22cac00833f0d9b8e90a8b5ba0cdaa33e252041b9eb834e456',
   'early-settlement-c1000.geojson': '298c20a3f8de040be8b6a0589f1bae047c717b197a5701c4d9073b7c00946cc6',
-  'early-settlement-c1100.geojson': 'c83e9b02924108c9233600c8acd60c3c3da7b277f246aad82ee5c94261ecdaa9',
+  'early-settlement-c1100.geojson': 'ae7ea2600769a5b3c9327a4d6d1eb49a82cdf71cbbf2b411aad2ea32c02c681e',
 }
 
 test('adding c. 1120 leaves the earlier terrain and settlement outputs byte for byte, and writes c. 1120 to files of its own', () => {

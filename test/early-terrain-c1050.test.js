@@ -21,10 +21,13 @@ test('c. 1050 has the water of the same fit at the year 1050, its working level 
   assert.ok(earlySeaLevels.c1050.sourceIds.every(id => earlyLandscapeSources[id]))
 })
 
-test('the 19 discs of c. 1050 are the packet’s churches, 60 m round the centre of each one’s c. 1100 disc', () => {
+test('the 20 discs of c. 1050 are the packet’s churches, 60 m round the centre of each one’s c. 1100 disc', () => {
   assert.equal(rule.radiusM, 60)
-  assert.equal(rule.churches.length, 19)
+  assert.equal(rule.churches.length, 20)
   const c1100 = new Map(read('early-lagoon/rivoalto-archipelago-c1100.json').method.discs.map(([id, centre]) => [id, centre]))
+  const eligible = packet.parishes.filter(row => rule.eligibleStatuses.includes(row.c1050) && c1100.has(row.id))
+  assert.deepEqual(rule.churches.toSorted(), eligible.map(row => row.id).toSorted())
+  assert.equal(eligible.find(row => row.id === 'san-samuele').c1050, 'probable')
   assert.deepEqual(archipelago.method.discs.map(([id]) => id), rule.churches)
   for (const [id, centre, radius] of archipelago.method.discs) {
     assert.deepEqual(centre, c1100.get(id), id)
@@ -71,8 +74,8 @@ test('the made ground of c. 1050 keeps all of c. 1000’s, adds the discs’ gro
     added++
     if (!within(point, c1100)) assert.fail(`${point.map(Math.round)} of c. 1050 is not made ground at c. 1100`)
   }
-  // About 1.2 ha (early-landscape.js, terrain1050Notes).
-  assert.ok(added * 25 > 8000 && added * 25 < 16000, `${added * 25} m²`)
+  // Before the terrain partition gives overlapping areas to higher-priority features.
+  assert.ok(added * 25 > 14000 && added * 25 < 16000, `${added * 25} m²`)
 })
 
 test('c. 1050 keeps the Luprio and Murano salt pans and draws no San Nicolò shore, salt pans of 1106 or Brenta', () => {

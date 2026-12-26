@@ -57,6 +57,16 @@
       "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 572: Santa Fosca and the deed of 1011",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n653/mode/1up",
       "rights": "Internet Archive scan of the 1758 edition. Historical facts cited."
+    },
+    "besta-torcello": {
+      "title": "Enrico Besta, Nuovo Archivio Veneto, n.s. 27 (1914), pp. 441–444",
+      "url": "https://archive.org/details/nuovoarchiviovenetons27",
+      "rights": "Citation only."
+    },
+    "kehr-torcello": {
+      "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
+      "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -409,11 +419,14 @@
     },
     "san-samuele-early-church": {
       "note": {
-        "en": "Excavation found mosaic floors of the same age as the San Zaccaria crypt and structures of the 9th to 11th centuries, but no record before 1000 names the church. It is probable at c. 1000 (date C). The volume stands at the San Samuele parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. At c. 1050 it is drawn as at c. 1000: no record of 1009–1051 read changes it.",
-        "it": "Lo scavo ha trovato pavimenti a mosaico coevi alla cripta di San Zaccaria e strutture del IX–XI secolo, ma nessun documento anteriore al 1000 nomina la chiesa. È probabile intorno al 1000 (data C). Il volume sorge sul nucleo parrocchiale di San Samuele, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. Intorno al 1050 il disegno è quello del 1000 circa: nessuna fonte del 1009–1051 letta lo modifica."
+        "en": "San Samuele probably stood here around 1050 (date C). Excavators found mosaic floors and structures of the ninth to eleventh centuries. Alexander II names a chapel of San Samuele at Rialto in 1064, after the July 1051 limit of this map. Its foundation date is unknown. The model follows the axis of the later church on the 1808 cadastre and uses a typical lagoon church plan of 13 × 18 m, including the porch (position and footprint C). The 7 m height, roof and wall materials are conjectural (D).",
+        "it": "Intorno al 1050 qui sorgeva probabilmente San Samuele (data C). Gli scavi hanno restituito pavimenti a mosaico e strutture del IX–XI secolo. Alessandro II nomina una cappella di San Samuele a Rialto nel 1064, dopo il luglio 1051, limite di questa carta. La data di fondazione è ignota. Il modello segue l’asse della chiesa più tarda nel catasto del 1808 e adotta una pianta tipica delle chiese lagunari di 13 × 18 m, portico compreso (posizione e impronta C). L’altezza di 7 m, la copertura e i materiali dei muri sono ipotetici (D)."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "besta-torcello",
+        "kehr-torcello"
+      ]
     },
     "san-paternian-early-church": {
       "note": {

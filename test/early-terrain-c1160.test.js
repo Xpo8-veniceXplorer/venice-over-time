@@ -68,7 +68,7 @@ test('the made ground of c. 1160 keeps every part of c. 1120’s and adds to it'
     }
   }
   assert.ok(samples > 10000, `${samples} points`)
-  // About 6.6 ha more (early-landscape.js, terrain1160Notes).
+  // About 6.6 ha more before the terrain partition assigns the overlapping ground.
   assert.ok(area(after) - area(before) > 5e4, `${area(before)} → ${area(after)}`)
 })
 
@@ -82,17 +82,17 @@ test('the Brenta enters the lagoon at Sant’Ilario at c. 1160, after the cut of
 // The terrain and settlement outputs of the editions before c. 1160, which it must leave byte for byte.
 const pinned = {
   'early-lagoon/geometry.json': 'ed8c462ddce5b53a8b2b80e3f3ecb4031d8c92a909efa35012bad84c5df89991',
-  'early-lagoon/geometry-c1100.json': '1a9779d457c07ba21e20c9e1d7cacca07f33c56d5d7e2aa8c7182bdc1932531b',
+  'early-lagoon/geometry-c1100.json': '265d7bbbd53ac26198e72c5be14143a1eb8b562f8ae55a3bcd01cf78752e6537',
   'early-lagoon/geometry-c1120.json': '33c00625cbe7a289192a885ef5df9b167736dc027cadb3d84021297caaf30b61',
   'early-lagoon/rivoalto-archipelago-c1000.json': '7826554cb5da9fa56e43d5e9c90662c17282361c3476546eae8c34ba7d6b9ec9',
-  'early-lagoon/rivoalto-archipelago-c1100.json': 'b6f154d4331ba561c4fae5ea3922c05cefd4ba868fc99de5f509df7f9fbef6e9',
-  'early-lagoon/rivoalto-archipelago-c1120.json': '273143e70184eca0b626f6e1bfed0e3e5559c1e7d185f97af077ee4e9f0640eb',
+  'early-lagoon/rivoalto-archipelago-c1100.json': '86ded0aef35542674393b3924c6787cf38c239a3e6c801b1fd86c8f98e61c9cc',
+  'early-lagoon/rivoalto-archipelago-c1120.json': 'e01480044ae081d1e894e8bb31b8b0b2cffed4c520d65a6052496dc07a4d2f20',
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
   'early-settlement-c700.geojson': 'b1b32bd8abef3cfa2228ecee8624a47c646996e2ce4dadcc3f2a48288e848824',
   'early-settlement-c840.geojson': '6645ab9db6bebf22cac00833f0d9b8e90a8b5ba0cdaa33e252041b9eb834e456',
   'early-settlement-c1000.geojson': '298c20a3f8de040be8b6a0589f1bae047c717b197a5701c4d9073b7c00946cc6',
-  'early-settlement-c1100.geojson': 'c83e9b02924108c9233600c8acd60c3c3da7b277f246aad82ee5c94261ecdaa9',
-  'early-settlement-c1120.geojson': 'bca69dc9d71880c77b4e9fc60d13bd9a36bc5219f101b174b5ae798e007e0d2a',
+  'early-settlement-c1100.geojson': 'ae7ea2600769a5b3c9327a4d6d1eb49a82cdf71cbbf2b411aad2ea32c02c681e',
+  'early-settlement-c1120.geojson': 'cbaf6a6d1805663508206f4f8a20b759c5c0c988f7049c9199141a4ab43dbc02',
 }
 
 test('adding c. 1160 leaves the earlier terrain and settlement outputs byte for byte, and writes c. 1160 to files of its own', () => {
