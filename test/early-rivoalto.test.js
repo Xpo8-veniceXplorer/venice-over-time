@@ -152,6 +152,16 @@ test('Rivoalto pins distinguish a regional description, dated timber and the inh
   }
 })
 
+test('Ca’ Foscari distinguishes the excavated sequence, residual coin and undated waterfront from the scenes', () => {
+  for (const locale of ['en', 'it']) {
+    const bank = earlyFeatureCard('ca-foscari-reclamation', 'c700', undefined, locale)
+    const ground = earlyFeatureCard('ca-foscari-reclaimed-ground', 'c840', undefined, locale)
+    assert.match(bank, /610–665.*690–770.*1[.,]8 m.*(natural ground|terreno naturale).*ZMPS/)
+    assert.match(ground, /0[.,]2 m.*518–522.*P226.*675–780.*1[.,]3 m.*(13th century|XIII secolo).*ZMPS/)
+    assert.match(ground, locale === 'en' ? /dates neither waterfront/ : /non data nessuna delle due rive/)
+  }
+})
+
 test('the 2002 calibration applies to bark-edge piles, separately from the estimated rings of US1282', () => {
   for (const locale of ['en', 'it']) {
     const malibran = earlyFeatureCard('malibran-reclamation', 'c700', undefined, locale)
@@ -160,7 +170,8 @@ test('the 2002 calibration applies to bark-edge piles, separately from the estim
       assert.match(card, /699 ± 21/)
       assert.match(card, /hal.science\/hal-02143854/)
     }
-    assert.match(malibran, /212.*661\/662/)
+    assert.match(malibran, /212.*661\/662.*227.*15 (years|anni)/)
+    assert.match(malibran, locale === 'en' ? /2012.*oak.*supplement.*elm/ : /2012.*quercia.*supplemento.*olmo/)
     assert.match(cinema, /691\/692.*US1282.*202–231/)
     for (const id of ['san-moise-early-church', 'san-gregorio-early-church']) {
       const card = earlyFeatureCard(id, 'c840', undefined, locale)
