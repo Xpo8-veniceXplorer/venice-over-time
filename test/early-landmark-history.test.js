@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import packet1160 from '../research/data/early-1160.json' with { type: 'json' }
+import sites1160 from '../research/data/early-c1160-sites.json' with { type: 'json' }
+import { allPlaces } from '../src/catalog.js'
 import { detailedSiteIds } from '../src/city-evidence.js'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandmarkHistory, earlyLandmarksForEra } from '../src/early-landmark-history.js'
+import { earlyLandscape } from '../src/early-landscape.js'
 
 test('each early edition has one bilingual, sourced state for each original detailed landmark', () => {
   assert.equal(earlyLandmarkHistory.length, 88)
@@ -104,4 +107,51 @@ test('the campanile notes keep the shaft’s disputed date and the records betwe
   }
   for (const era of ['c1050', 'c1120', 'c1160']) assert.ok(cites(era, 'icampanilidivene00levi'), era)
   assert.ok(cites('c1100', 'gri_33125014620641/page/n45') && ['c1120', 'c1160'].every(era => cites(era, 'p4arerumitalicarums22card/page/n251') && cites(era, 'pareridixvarchi00cadogoog/page/n132')))
+})
+
+test('the San Stae notes before 1127 match the terrain at the place pin and the church at each water level', () => {
+  const row = era => earlyLandmarksForEra(era).find(({ siteId }) => siteId === 'san-stae')
+  const inside = ({ type, coordinates }, [x, y]) => (type === 'MultiPolygon' ? coordinates : [coordinates]).flat().reduce((hit, ring) => {
+    let crossing = hit
+    for (let i = 1; i < ring.length; i++) {
+      const [x1, y1] = ring[i - 1]
+      const [x2, y2] = ring[i]
+      if ((y1 > y) !== (y2 > y) && x < x1 + (y - y1) * (x2 - x1) / (y2 - y1)) crossing = !crossing
+    }
+    return crossing
+  }, false)
+  const pin = allPlaces.find(({ id }) => id === 'san-stae').coordinate
+  const corners = sites1160.features.find(({ properties }) => properties.id === 'san-stae-early-church').geometry.coordinates[0].slice(1)
+  const church = [0, 1].map(axis => corners.reduce((sum, corner) => sum + corner[axis], 0) / corners.length)
+  const everyLevel = [/as mudflat at every water level/, /come velma a ogni livello d(?:’|ell’)acqua/]
+  const expected = {
+    '421': [['mudflat', 'mudflat', 'mudflat'], ...everyLevel],
+    c540: [['marsh', 'mudflat', 'mudflat'], /as marsh at low water and mudflat at working and high water/, /come barena con acqua bassa e velma con acqua di riferimento e alta/],
+    c700: [['marsh', 'marsh', 'mudflat'], /as marsh at low and working water and mudflat at high water/, /come barena con acqua bassa e di riferimento e velma con acqua alta/],
+    c840: [['mudflat', 'mudflat', 'mudflat'], ...everyLevel],
+    c1000: [['mudflat', 'mudflat', 'mudflat'], ...everyLevel],
+    c1050: [['mudflat', 'mudflat', 'mudflat'], ...everyLevel],
+    c1100: [['mudflat', 'mudflat', 'channel'], /as mudflat at low and working water and open water at high water/, /come velma con acqua bassa e di riferimento e acqua aperta con acqua alta/],
+    c1120: [['marsh', 'mudflat', 'channel'], /as marsh at low water, mudflat at working water and open water at high water/, /come barena con acqua bassa, velma con acqua di riferimento e acqua aperta con acqua alta/],
+  }
+  for (const [era, [classes, en, it]] of Object.entries(expected)) {
+    for (const [i, water] of ['low', 'working', 'high'].entries()) {
+      const { features } = earlyLandscape(era, water)
+      for (const point of [pin, church]) {
+        const cells = features.filter(({ geometry }) => inside(geometry, point))
+        assert.deepEqual(cells.map(({ properties }) => [properties.zone, properties.classification]), [['rivoalto-flats', classes[i]]], `${era} ${water}`)
+      }
+    }
+    assert.match(row(era).note.en, /on the Rivoalto tidal flats/, era)
+    assert.match(row(era).note.it, /sulle piane di marea di Rivoalto/, era)
+    assert.match(row(era).note.en, en, era)
+    assert.match(row(era).note.it, it, era)
+  }
+})
+
+test('the c. 1160 San Stae note takes the place from the 1808 parcel and the axis from the church before 1678', () => {
+  const { note, sources } = earlyLandmarksForEra('c1160').find(({ siteId }) => siteId === 'san-stae')
+  assert.match(note.en, /located by its 1808 parcel.*rebuilt from 1678.*turned 90°.*west-north-west to east-south-east.*inference/s)
+  assert.match(note.it, /localizzato dalla particella del 1808.*ricostruita dal 1678.*ruotata di 90°.*ovest-nord-ovest a est-sud-est.*inferenza/s)
+  assert.ok(sources.some(({ url }) => url.includes('chorusvenezia.org/visita/facciata-4')))
 })

@@ -22,14 +22,13 @@ const arsenalGate = reference('Giuseppe Tassini · The Arsenale land portal', 'G
 const isolotto = reference('Claudio Menichelli · The surviving fourteenth-century slip on the Isolotto', 'Claudio Menichelli · La tesa trecentesca superstite dell’Isolotto', 'https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf')
 const redentore = reference('Palladio Museum · Church of the Redentore, record 9', 'Palladio Museum · Chiesa del Redentore, scheda 9', 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9')
 const hocquet = reference('Jean-Claude Hocquet · The salt pans', 'Jean-Claude Hocquet · Le saline', 'https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/')
-const terrain = reference('Ammerman et al. 2017 · Northern Rivoalto islands in the atlas terrain', 'Ammerman et al. 2017 · Isole settentrionali di Rivoalto nel terreno dell’atlante', 'https://doi.org/10.15184/aqy.2017.164')
+const sanStaeAxis = reference('Chorus Venezia · San Stae, façade', 'Chorus Venezia · San Stae, facciata', 'https://chorusvenezia.org/visita/facciata-4/')
+const cornerStae = reference('Flaminio Corner · Historical notices of the churches of Venice (1758), p. 389', 'Flaminio Corner · Notizie storiche delle chiese e monasteri di Venezia (1758), p. 389', 'https://archive.org/details/notiziestoriched00corn')
+const terrain = reference('Ammerman et al. 2017 · Beneath the Basilica of San Marco', 'Ammerman et al. 2017 · Sotto la basilica di San Marco', 'https://doi.org/10.15184/aqy.2017.164')
 
 const before900 = ['421', 'c540', 'c700', 'c840']
 const before1100 = [...before900, 'c1000', 'c1050']
 const before1200 = [...before1100, 'c1100', 'c1120', 'c1160']
-// The atlas terrain classifies the San Stae point in the Northern Rivoalto islands.
-const earlyMarsh = ['421', 'c540']
-const earlyDryGround = ['c700', 'c840']
 const medieval = ['c1200', 'c1346']
 
 /** @param {'absent' | 'present'} state */
@@ -89,27 +88,24 @@ const histories = {
         'La chiesa votiva risale al XVII secolo. La scena medievale mostra il contesto della riva presso Punta della Trinità. Restano ignote le sagome dei singoli edifici medievali sul sito della chiesa.'), salute, dorigo),
   ],
   'san-stae': [
-    phase(earlyMarsh, 'absent', bi('Marsh before the church', 'Barena prima della chiesa'),
-      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site in the Northern Rivoalto islands, as marsh at the working water level, dry ground at low water and mudflat at high water.',
-        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito nelle isole settentrionali di Rivoalto: barena al livello di riferimento, terreno asciutto con acqua bassa e velma con acqua alta.'), sanStae, terrain),
-    phase(earlyDryGround, 'absent', bi('Low ground before the church', 'Terreno basso prima della chiesa'),
-      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site in the Northern Rivoalto islands, as low dry ground at the low and working water levels. At high water it becomes mudflat in c. 700 and marsh in c. 840.',
-        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito nelle isole settentrionali di Rivoalto, come terreno basso e asciutto ai livelli d’acqua basso e di riferimento. Con acqua alta diventa velma nel 700 circa e barena nell’840 circa.'), sanStae, terrain),
-    phase(['c1000'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
+    phase(['421', 'c840', 'c1000', 'c1050'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
       bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at every water level.',
-        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma a ogni livello d’acqua.'), sanStae),
-    phase(['c1050'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
-      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at every water level, as around 1000.',
-        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma a ogni livello dell’acqua, come intorno al Mille.'), sanStae, terrain),
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma a ogni livello d’acqua.'), sanStae, terrain),
+    phase(['c540'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as marsh at low water and mudflat at working and high water.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come barena con acqua bassa e velma con acqua di riferimento e alta.'), sanStae, terrain),
+    phase(['c700'], 'absent', bi('Marsh before the church', 'Barena prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as marsh at low and working water and mudflat at high water.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come barena con acqua bassa e di riferimento e velma con acqua alta.'), sanStae, terrain),
     phase(['c1100'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
       bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site on the Rivoalto tidal flats, as mudflat at low and working water and open water at high water.',
-        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma con acqua bassa e di riferimento e acqua aperta con acqua alta.'), sanStae),
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come velma con acqua bassa e di riferimento e acqua aperta con acqua alta.'), sanStae, terrain),
     phase(['c1120'], 'absent', bi('Tidal flat before the church', 'Velma prima della chiesa'),
       bi('No building is recorded here. The first certain mention of the church dates from 1127, and Corner notes that it is missing from the fire notices of 1106 though its neighbours burned. The atlas terrain places the site on the Rivoalto tidal flats, as marsh at low water, mudflat at working water and open water at high water.',
-        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127, e Corner nota che manca dalle notizie degli incendi del 1106 benché le chiese vicine bruciassero. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come barena con acqua bassa, velma con acqua di riferimento e acqua aperta con acqua alta.'), sanStae),
-    phase(['c1160'], 'present', bi('The church of 1127', 'La chiesa del 1127'),
-      bi('San Stae is first recorded in 1127. Around 1160 a generic church volume marks it on the axis of its 1808 parcel. Its plan, height and tower are unknown.',
-        'San Stae è attestata per la prima volta nel 1127. Intorno al 1160 un volume di chiesa generica la segna sull’asse della sua particella del 1808. Pianta, altezza e campanile sono ignoti.'), sanStae),
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127, e Corner nota che manca dalle notizie degli incendi del 1106 benché le chiese vicine bruciassero. Il terreno dell’atlante colloca il sito sulle piane di marea di Rivoalto, come barena con acqua bassa, velma con acqua di riferimento e acqua aperta con acqua alta.'), sanStae, cornerStae, terrain),
+    phase(['c1160'], 'present', bi('Church first recorded in 1127', 'Chiesa attestata dal 1127'),
+      bi('San Stae is first recorded in 1127. Around 1160 a generic church volume marks the site, located by its 1808 parcel. That parcel outlines the church rebuilt from 1678. Chorus describes the old church as turned 90° from today’s, with its front on the Salizada San Stae and its apse reaching the Rio Mocenigo, so the volume runs from west-north-west to east-south-east. Carrying that axis back to c. 1160 is an inference. The plan, height and any tower of that date are unknown.',
+        'San Stae è attestata per la prima volta nel 1127. Intorno al 1160 un volume di chiesa generica ne segna il sito, localizzato dalla particella del 1808. Quella particella delimita la chiesa ricostruita dal 1678. Chorus descrive la chiesa antica come ruotata di 90° rispetto a quella odierna, con la facciata sulla salizada San Stae e l’abside che arrivava al rio Mocenigo, perciò il volume va da ovest-nord-ovest a est-sud-est. Riportare quell’asse al 1160 circa è un’inferenza. Pianta, altezza ed eventuale campanile di quell’epoca sono ignoti.'), sanStae, sanStaeAxis),
     phase(['c1200'], 'present', bi('Earlier church of San Stae', 'Chiesa precedente di San Stae'),
       bi('San Stae is attested in 1127 as a church dependent on San Pietro. A marker locates the church site. Its plan, elevations and tower position in c. 1200 are not drawn, because no source of that date describes them.',
         'Nel 1127 San Stae è attestata come chiesa dipendente da San Pietro. Un indicatore localizza il sito della chiesa. Pianta, alzati e posizione del campanile intorno al 1200 non sono disegnati, perché nessuna fonte di quel periodo li descrive.'), sanStae),
