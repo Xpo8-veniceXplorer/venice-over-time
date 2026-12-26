@@ -40,6 +40,11 @@ const sources = {
   muranoGlass: citation('Occari, Freestone and Fenwick · Medieval glass from Santi Maria e Donato', 'Occari, Freestone e Fenwick · Vetri medievali dai Santi Maria e Donato', 'https://discovery.ucl.ac.uk/10126226/1/Occari_April_2021_SS.Maria_e_Donato_paper_reviewed.pdf'),
   muranoSalt: citation('SAAME · The De Arcones grant (March 958)', 'SAAME · La concessione di De Arcones (marzo 958)', 'https://saame.it/fonte/documenti-veneziani-venezia-17/'),
   pact: citation('Pactum Lotharii · 840', 'Pactum Lotharii · 840', 'https://fontesistrie.eu/840_PL'),
+  luprioGemine: {
+    ...citation('SAAME · Pact on the port of Pilo (January 880)', 'SAAME · Patto sul porto di Pilo (gennaio 880)', 'https://saame.it/fonte/documenti-veneziani-venezia-6/'),
+    note: bi('Luprio and the Gemine first appear in the surviving deeds examined here forty years after the pact of 840. In January 880 the witnesses include Armatus de Luprius and Vigilius de Geminis. Their names give no parish boundaries or settlement plan for 840.',
+      'Negli atti superstiti esaminati, Luprio e le Gemine compaiono per la prima volta quarant’anni dopo il patto dell’840. Nel gennaio 880 tra i testimoni figurano Armatus de Luprius e Vigilius de Geminis. I loro nomi non documentano i confini delle parrocchie o la forma dell’abitato nell’840.'),
+  },
   olivolo: citation('Gliozzo, Ferri & Braschi (2025) · Olivolo, pp. 1, 3', 'Gliozzo, Ferri & Braschi (2025) · Olivolo, pp. 1, 3', 'https://doi.org/10.1007/s12520-025-02317-0'),
   olivoloWest: citation('Fozzati & Bortoletto (2022) · Western excavation sector, p. 116', 'Fozzati e Bortoletto (2022) · Settore occidentale dello scavo, p. 116', 'https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf'),
   olivoloForti: citation('Forti · Revised Olivolo sequence, pp. 88–89', 'Forti · Sequenza riveduta di Olivolo, pp. 88–89', 'https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf'),
@@ -114,7 +119,7 @@ const editionData = [
     title: bi('The ducal seat at Rivoalto', 'La sede ducale a Rivoalto'), source: sources.pact,
     depiction: bi('The 840 pact names Rivoalto and Olivolo. The plans and elevations of the first ducal complex and church of San Marco remain provisional. The ground reclaimed at the excavated seventh-century sites is still shown as land.',
       'Il patto dell’840 nomina Rivoalto e Olivolo. Piante e alzati del primo complesso ducale e della prima chiesa di San Marco restano provvisori. Il terreno bonificato nei siti scavati del VII secolo è ancora rappresentato come terreno emerso.'),
-    accuracy: noPicture, citations: [sources.sanMarco, sources.pact, sources.foscari, sources.metamauco, sources.ilario],
+    accuracy: noPicture, citations: [sources.sanMarco, sources.pact, sources.luprioGemine, sources.foscari, sources.metamauco, sources.ilario],
   },
   {
     id: 'c1000', year: 1000, label: bi('c. 1000', '1000 circa'),
