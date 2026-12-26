@@ -35,12 +35,28 @@ export const earlyLandscapeSources = {
       it: 'La lettera del 537–538 descrive abitazioni sparse e terreni trattenuti da rami intrecciati. Offre un quadro regionale senza localizzare attività a Rivoalto o Olivolo.',
     },
   },
+  simonettiBrenta: {
+    title: 'Simonetti, Acque e dissesto idrogeologico nel Padovano (2022), pp. 160–162',
+    url: 'https://doi.org/10.17464/9788891932396_11',
+    note: {
+      en: 'Simonetti dates the cut above Noventa to 1142. The water probably followed an old bed near Stra. He dates the peace to 1144 or 1146 and cites testimony of 1174 about a bank by the abbey.',
+      it: 'Simonetti data al 1142 il taglio a monte di Noventa. L’acqua seguì probabilmente un antico alveo presso Stra. Lo studioso data la pace al 1144 o al 1146 e cita testimonianze del 1174 su un argine presso l’abbazia.',
+    },
+  },
+  pactBrenta: {
+    title: 'Corner, Ecclesiae Venetae IX, p. 338',
+    url: 'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=350',
+    note: {
+      en: 'The peace agreement allows mills as compensation for damage from the cut. It gives no date for the work and no line for the new banks.',
+      it: 'Il patto di pace consente la costruzione di mulini a risarcimento dei danni del taglio. Non precisa la data dei lavori né il tracciato delle nuove sponde.',
+    },
+  },
   moineBrenta: {
     title: 'Moine, Corrò and Primon, Paesaggi artificiali a Venezia (2017), §9.2, pp. 208–211',
     url: 'https://iris.unive.it/retrieve/e4239ddc-99b2-7180-e053-3705fe0a3322/mira-libro-cianografica-compressed.pdf',
     note: {
-      en: 'The first written mention of the Brenta’s cut into the lagoon at Sant’Ilario is a document of 1143–1146.',
-      it: 'La prima menzione scritta del taglio del Brenta in laguna a Sant’Ilario è un documento del 1143–1146.',
+      en: 'The authors place the first written reference to the cut in 1143–1146. This range dates the record.',
+      it: 'Gli autori collocano la prima menzione scritta del taglio nel 1143–1146. L’intervallo si riferisce al documento.',
     },
   },
   torcelloRenewal1008: {

@@ -39,6 +39,14 @@ test('Malamocco has one dated oath and one permission to transfer the see in bot
   assert.ok(!prior.openItems.some(row => row.id === 'c1120-new-malamocco'))
 })
 
+test('the c. 1160 record separates the proposed years of the cut from the later peace terms', () => {
+  const cut = packet.anchors.find(row => row.id === 'brenta-1143')
+  assert.deepEqual([cut.earliest, cut.latest, cut.grade, cut.secondaryOnly], [1142, 1143, 'C', false])
+  assert.ok(cut.sourceIds.includes('brenta-pact'))
+  assert.match(cut.primaryRecord, /338.*damage.*no date/)
+  assert.match(cut.note, /1144 or 1146/)
+})
+
 test('c. 1160 sits after c. 1120 and before c. 1200 wherever the editions are listed', () => {
   for (const list of [editions('en').map(({ id }) => id), earlyEditionIds, editionIds, reliefEditions, settlementEditions, peopleEditionIds,
     Object.keys(appearance.editions)]) {
@@ -217,7 +225,9 @@ test('the records the c. 1160 review corrected say what their sources support', 
   assert.match(nicolo.sources['translatio-nicolai-278'].url, /ldpd_10824499_000\/page\/n435/)
   for (const locale of /** @type {const} */ (['en', 'it'])) {
     assert.match(nicolo.properties.note[locale], /278–280/)
-    assert.match(record('medieval-brenta-north-course').note[locale], /1143–1146/)
+    const brenta = record('medieval-brenta-north-course')
+    assert.match(brenta.note[locale], /Simonetti.*1142.*1143.*1143–1146/s)
+    assert.ok(['simonetti-2022', 'brenta-pact'].every(key => brenta.sourceIds.includes(key)))
     const malamocco = nearestObservation(/** @type {any} */ (placeForEra('c1160', 'early-malamocco', locale)), 1160)
     assert.match(malamocco.text[locale], /1159.*Bartolomeo Signolo.*San Nicolò.*Domenico Bugati.*1160.*1107.*Novo Metamauco/s)
   }

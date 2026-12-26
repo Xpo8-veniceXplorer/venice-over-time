@@ -243,13 +243,14 @@ test('c. 1050 keeps locators at Burano, Mazzorbo and Poveglia and dated entries 
     assert.doesNotMatch(loss.text[locale], /give no year|non danno l’anno/)
     assert.ok(loss.citations.some(({ url }) => url.includes('bub_gb_jVY1AK4B_sgC')))
     const fusina = card('c1050', 'early-fusina').observations[0]
+    assert.match(fusina.text[locale], /Brondolo.*Chioggia.*Rialto.*Fusina 1.*1050/s)
     assert.match(fusina.text[locale], locale === 'en' ? /south of Fusina/ : /a sud di Fusina/)
     assert.doesNotMatch(fusina.text[locale], /here only after|qui la laguna solo/)
     const ilario = card('c1050', 'early-sant-ilario').observations[0]
     assert.match(ilario.text[locale], /1028.*Adviche.*Bono.*44.*Perarolo.*24.*Pedraga.*Dogaletto.*Una/s)
     assert.doesNotMatch(ilario.text[locale], /883|1143/)
     for (const link of ['page/n303/', 'page/n304/', 'venezia-2/', 'comune.mira.ve.it']) assert.ok(urls(ilario).some(url => url.includes(link)), link)
-    for (const study of ['geomorphologie.9815', 'mira-libro-cianografica']) assert.ok(urls(fusina).some(url => url.includes(study)), study)
+    for (const study of ['geomorphologie.9815', '2396_11', 'books.efr.53825']) assert.ok(urls(fusina).some(url => url.includes(study)), study)
   }
 })
 

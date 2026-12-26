@@ -272,29 +272,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "Bondesan and Furlanetto read an old Brenta mouth next to Santa Marta (A in their fig. 5) that the Venetians closed in 1191. Whether it carried water around 1160, beside the 1143 entry at the Sant’Ilario delta, and where exactly it lay, are open.",
-      "it": "Bondesan e Furlanetto leggono un’antica foce del Brenta presso Santa Marta (A nella loro fig. 5) chiusa dai Veneziani nel 1191. Restano aperti se portasse acqua intorno al 1160, accanto all’ingresso del 1143 al delta di Sant’Ilario, e dove si trovasse esattamente."
+      "en": "Bondesan and Furlanetto propose that the older outlet north of Punta dei Lovi was the one closed near Santa Marta in 1191. Its position, use around 1160 and identification with the closure remain uncertain.",
+      "it": "Bondesan e Furlanetto propongono di identificare lo sbocco più antico a nord di Punta dei Lovi con quello chiuso presso Santa Marta nel 1191. Restano incerti la posizione, l’uso intorno al 1160 e il collegamento con la chiusura."
     },
     "settle": {
-      "en": "The 1191 record they cite and a georeferenced reading of their fig. 5.",
-      "it": "Il documento del 1191 che citano e una lettura georeferenziata della loro fig. 5."
+      "en": "A dated record of the closure and a georeferenced comparison with the courses in figure 5.",
+      "it": "Un documento datato sulla chiusura e un confronto georeferenziato con i tracciati della figura 5."
     },
     "notes": [
-      "research/notes/early/early-1160.md"
+      "research/notes/early/early-1160.md",
+      "research/notes/registers/lido-mainland-edge.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Simonetti (2022, pp. 159–161) dates Padua’s cut of the Brenta above Noventa to 1142. Part of its water then ran by Stra into the Tergola, Clarino and Avesa, which entered the lagoon just below Sant’Ilario, at today’s Fusina. Before the cut the usual Brenta mouth lay near Brondolo, south of the lagoon. He names no mouth at Santa Marta and no closure of 1191. Bondesan and Furlanetto’s sentence on 1191 has no citation; they put mouth A north of Punta dei Lovi.",
-        "it": "Simonetti (2022, pp. 159–161) data al 1142 il taglio padovano del Brenta sopra Noventa. Parte delle acque passò allora per Stra nel Tergola, nel Clarino e nell’Avesa, che sfociavano in laguna poco a valle di Sant’Ilario, nell’attuale Fusina. Prima del taglio la foce consueta del Brenta era presso Brondolo, a sud della laguna. Non nomina una foce a Santa Marta né una chiusura del 1191. La frase di Bondesan e Furlanetto sul 1191 non ha citazione; essi pongono la foce A a nord di Punta dei Lovi."
+        "en": "Simonetti places the cut above Noventa in 1142. Bondesan and Furlanetto give 1143 and offer no separate citation for the closure. The peace agreement printed by Corner mentions damage, mills and freight charges. It locates no outlet at Santa Marta.",
+        "it": "Simonetti colloca il taglio a monte di Noventa nel 1142. Bondesan e Furlanetto indicano il 1143 e non citano una fonte specifica per la chiusura. Il patto di pace pubblicato da Corner menziona danni, mulini e noli. Non localizza alcuna foce presso Santa Marta."
       },
       "next": {
-        "en": "Read Simonetti, “Il delta lagunare del fiume Brenta” (2012), pp. 59–81, and his Da Padova a Venezia (2009), pp. 67–90, for the 1191 record.",
-        "it": "Leggere Simonetti, «Il delta lagunare del fiume Brenta» (2012), pp. 59–81, e il suo Da Padova a Venezia (2009), pp. 67–90, per il documento del 1191."
+        "en": "Read Simonetti, “Il delta lagunare del fiume Brenta” (2012), pp. 59–83, and his Da Padova a Venezia (2009), pp. 67–90, for the 1191 record.",
+        "it": "Leggere Simonetti, «Il delta lagunare del fiume Brenta» (2012), pp. 59–83, e il suo Da Padova a Venezia (2009), pp. 67–90, per il documento del 1191."
       },
       "sources": [
         "https://doi.org/10.4000/geomorphologie.9815",
-        "https://doi.org/10.17464/9788891932396_11"
+        "https://doi.org/10.17464/9788891932396_11",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=350",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=399"
       ]
     }
   },

@@ -94,6 +94,11 @@ test('Fusina links to the dated Brenta reaches and only shows the embankment aft
         ['brenta-south-course', id === 'c1346'],
         ['fusina-embankment', id === 'c1346'],
       ]) assert.equal(card.includes('data-review-feature="medieval-' + feature + '"'), expected, id + ' ' + feature)
+      if (id === 'c1160' || id === 'c1200') {
+        for (const term of ['1142', '1143', 'bsb10004159?page=350', '2396_11']) assert.ok(card.includes(term), term)
+        if (id === 'c1160') assert.match(card, /Simonetti.*Noventa.*Stra.*Bondesan.*1143/s)
+        if (id === 'c1200') assert.match(card, /1174.*Punta dei Lovi.*Santa Marta.*1191/s)
+      }
       if (id === 'c1200' || id === 'c1346') {
         const row = earlyCoverageRows.find(entry => entry.eraId === id && entry.areaId === edge)
         for (const { url } of [observation, ...observation.citations]) {
@@ -109,7 +114,8 @@ test('Fusina links to the dated Brenta reaches and only shows the embankment aft
 
 test('the Brenta terrain explains the water assumptions without dating an absolute bank height', () => {
   for (const [eraId, zone, years] of [
-    ['c1200', 'brenta-sant-ilario', ['1143', '1191']],
+    ['c1160', 'brenta-sant-ilario', ['1142', '1143', 'Noventa']],
+    ['c1200', 'brenta-sant-ilario', ['1142', '1143', '1191']],
     ['c1346', 'brenta-southern', ['1324', '1327']],
     ['c1346', 'fusina-embankment', ['1324', '1339']],
   ]) {

@@ -173,7 +173,7 @@ There is no plan. The rules extend c. 1100. Position is C where a church anchors
 - **A salt pan in east Castello** (`castello-salt-pans-1106`). Hocquet has a salt pan built in 1106 between the rio dell’Arsenal and the rio di Castello, worked until November 1181 at the latest. One complex of the atlas’s usual 10–15 ha, closed water, outside the San Pietro di Castello disc. The rio di Castello is taken as the canal of San Pietro (identification C). Position C, footprint D.
 - **The salt pans of Castello before 1046** (`castello-salt-pans-1046`, the record of the c. 1050 packet). Hocquet also records salt pans in Castello before August 1046, a separate record from the complex of 1106. He dates no end for them, so they stay present at c. 1120, with their geometry held as at c. 1050. Presence C, footprint N.
 - **Church discs.** The 20 new discs fill the archipelago’s marsh with made ground at +0.45 m and fill no open water, as at c. 1100.
-- **Unchanged.** The Brenta has no mouth at Fusina before 1143; the battle of 1110 on the Brenta near Sant’Ilario moves no mouth. The Lido shore, Torcello and Murano’s salt pans as at c. 1100. The 1117 earthquake leaves no dated trace in Venice except the fire. Old Metamauco is unlocated, so its loss changes no terrain.
+- **Unchanged.** The battle of 1110 on the Brenta near Sant’Ilario does not locate the mouth. The later central inflow is omitted. The Lido shore, Torcello and Murano’s salt pans as at c. 1100. The 1117 earthquake leaves no dated trace in Venice except the fire. Old Metamauco is unlocated, so its loss changes no terrain.
 
 ## The fires
 
