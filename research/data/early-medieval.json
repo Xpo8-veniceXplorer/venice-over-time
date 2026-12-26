@@ -50,6 +50,11 @@
       "url": "https://iris.unive.it/handle/10579/5624",
       "rights": "Open repository record. Citation only."
     },
+    "gregorio-house": {
+      "title": "Corner · Ecclesiae Venetae IX, p. 379",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=391",
+      "rights": "Citation only."
+    },
     "med-niero-gregorio": {
       "title": "Marina Niero, Edilizia minore a Venezia (2015), pp. 66, 149–154, 197–199",
       "url": "https://iris.unive.it/handle/10579/5624",
@@ -2439,9 +2444,9 @@
         "kind": "block",
         "height": 4,
         "label": {"en": "Dorsoduro parish and lagoon-edge blocks", "it": "Isolati di contrada e di riva a Dorsoduro"},
-        "note": {"en": "Mendicoli, Carità and San Gregorio anchor separated cores. The San Gregorio tile kiln appears in a 1197 rent. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Mendicoli, Carità e San Gregorio individuano nuclei distinti. La fornace di tegole di San Gregorio compare in una rendita del 1197. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
+        "note": {"en": "The model shows separate groups of houses at Mendicoli, Carità and San Gregorio. In June 1165 Bona gave Sant’Ilario the house where she lived in San Gregorio. It faced a canal at one end and a common lane at the other. A rent of 1197 mentions a tile kiln in the parish. The model suggests the scale of the neighbourhood. The house and kiln remain unlocated.", "it": "Il modello mostra nuclei di case distinti ai Mendicoli, alla Carità e a San Gregorio. Nel giugno 1165 Bona donò a Sant’Ilario la casa in cui abitava a San Gregorio. Un capo dava su un canale e l’altro su una calle comune. Una rendita del 1197 ricorda una fornace di tegole nella contrada. Il modello suggerisce le dimensioni dell’abitato. La casa e la fornace restano da localizzare."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
+        "sourceIds": ["med-dorigo", "med-niero", "gregorio-house", "med-modern-map"],
         "site": "medieval-dorsoduro",
         "material": "timber"
       }

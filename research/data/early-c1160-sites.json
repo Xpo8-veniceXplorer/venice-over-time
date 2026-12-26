@@ -144,6 +144,16 @@
       "title": "Simonetti · Acque e dissesto idrogeologico nel Padovano (2022), pp. 160–162",
       "url": "https://doi.org/10.17464/9788891932396_11",
       "rights": "Citation only."
+    },
+    "gregorio-sale": {
+      "title": "Corner · Ecclesiae Venetae IX, p. 376",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=388",
+      "rights": "Citation only."
+    },
+    "gregorio-access": {
+      "title": "Corner · Ecclesiae Venetae IX, p. 377",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=389",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -954,11 +964,14 @@
     },
     "san-gregorio-early-church": {
       "note": {
-        "en": "Pietro Tribuno’s chain of 897 ended at San Gregorio. It burned with the houses beside it in the fire of 5 April 1106 that began in the house of Caucanino de Gemino (Annales Venetici breves; date B). The volume marks the church’s presence, not an intact building: no record dates its rebuilding, and no ruin or burned ground is drawn. The volume is drawn as at c. 1100 (position C, footprint C); its real height, roof and fabric remain unknown (D). At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
-        "it": "La catena di Pietro Tribuno dell’897 terminava a San Gregorio. Bruciò con le case vicine nell’incendio del 5 aprile 1106, partito dalla casa di Caucanino de Gemino (Annales Venetici breves; data B). Il volume indica la presenza della chiesa, non un edificio intatto: nessuna fonte ne data la ricostruzione, e non sono disegnate rovine né aree bruciate. Il volume è disegnato come intorno al 1100 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D). Intorno al 1160 è disegnata come intorno al 1120: nessuna fonte del 1121–1160 letta la modifica."
+        "en": "San Gregorio and the houses beside it burned on 5 April 1106. In November 1140 Abbot Ugerio sold Vitale Cauco a plot in the nearby marsh. The neighbours had to be able to cross it to reach the church and go home. They could set the foot of a bridge there if necessary. The deed leaves the date of rebuilding open. The model marks the church with an approximate position and plan. Its height, roof and materials remain unknown.",
+        "it": "San Gregorio e le case vicine bruciarono il 5 aprile 1106. Nel novembre 1140 l’abate Ugerio vendette a Vitale Cauco un terreno nella palude vicina. I vicini dovevano poterlo attraversare per andare in chiesa e tornare a casa. All’occorrenza potevano appoggiarvi il piede di un ponte. L’atto non precisa quando fu ricostruita la chiesa. Il modello ne indica la posizione e la pianta approssimative. Altezza, tetto e materiali restano ignoti."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "gregorio-sale",
+        "gregorio-access"
+      ]
     },
     "san-servolo-early-church": {
       "note": {

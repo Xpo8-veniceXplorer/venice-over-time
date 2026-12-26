@@ -43,6 +43,14 @@ export const earlyLandscapeSources = {
       it: 'Simonetti data al 1142 il taglio a monte di Noventa. L’acqua seguì probabilmente un antico alveo presso Stra. Lo studioso data la pace al 1144 o al 1146 e cita testimonianze del 1174 su un argine presso l’abbazia.',
     },
   },
+  gregorioSale: {
+    title: 'Corner, Ecclesiae Venetae IX, p. 376',
+    url: 'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=388',
+    note: {
+      en: 'The deed of 1140 describes one wet plot and the width of a new channel. The limits of the marsh remain unknown.',
+      it: 'L’atto del 1140 descrive un terreno coperto d’acqua e indica la larghezza di un rio nuovo. I confini della palude restano ignoti.',
+    },
+  },
   pactBrenta: {
     title: 'Corner, Ecclesiae Venetae IX, p. 338',
     url: 'https://www.digitale-sammlungen.de/en/view/bsb10004159?page=350',

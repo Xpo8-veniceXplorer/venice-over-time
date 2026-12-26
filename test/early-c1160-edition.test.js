@@ -9,7 +9,7 @@ import { allPlaces, editions, nearestObservation, placeForEra } from '../src/cat
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
-import { earlyStory } from '../src/early-reader.js'
+import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { reliefHeight, terraces } from '../src/early-relief.js'
 import { earlyRoofForm } from '../src/early-roof-forms.js'
@@ -45,6 +45,36 @@ test('the c. 1160 record separates the proposed years of the cut from the later 
   assert.ok(cut.sourceIds.includes('brenta-pact'))
   assert.match(cut.primaryRecord, /338.*damage.*no date/)
   assert.match(cut.note, /1144 or 1146/)
+})
+
+test('San Gregorio keeps the marsh sale, way to church and later house in their own editions', () => {
+  const sale = packet.anchors.find(row => row.id === 'san-gregorio-marsh-1140')
+  assert.deepEqual([sale.earliest, sale.latest, sale.grade, sale.secondaryOnly], [1140, 1140, 'A', false])
+  const church = 'san-gregorio-early-church'
+  const district = 'medieval-dorsoduro-early'
+  for (const locale of /** @type {const} */ (['en', 'it'])) {
+    const before = earlyFeatureCard(church, 'c1120', 'forlati', locale)
+    const after = earlyFeatureCard(church, 'c1160', 'forlati', locale)
+    const later = earlyFeatureCard(district, 'c1200', 'forlati', locale)
+    assert.match(before, /1106/)
+    assert.doesNotMatch(before, /Vitale Cauco|bsb10004159[?]page=38[89]/)
+    assert.match(after, /1106.*1140.*Ugerio.*Vitale Cauco/s)
+    assert.match(after, locale === 'en' ? /bridge there if necessary/ : /All’occorrenza.*piede di un ponte/)
+    for (const src of sale.sourceIds) assert.ok(after.includes(packet.sources[src].url))
+    assert.doesNotMatch(after, /1165|Bona /)
+    assert.match(later, /1165.*Bona.*1197/s)
+    assert.match(later, /bsb10004159[?]page=391/)
+    for (const eraId of ['c1000', 'c1050', 'c1100', 'c1120', 'c1160']) {
+      const cell = earlyLandscape(eraId, 'working').features.find(f => f.properties.zone === 'san-gregorio-marsh')
+      assert.equal(cell.properties.classification, 'marsh')
+      assert.equal(cell.properties.grades.footprint, 'D')
+      const text = earlyLandscapeCard(cell.properties.id, { id: eraId, label: eraId }, { water: 'working' }, locale)
+      if (eraId === 'c1160') {
+        assert.match(text, /1140.*100.*150.*Canal Vigano.*25/s)
+        assert.ok(text.includes(packet.sources['gregorio-sale'].url))
+      } else assert.doesNotMatch(text, /Canal Vigano|bsb10004159[?]page=388/)
+    }
+  }
 })
 
 test('c. 1160 sits after c. 1120 and before c. 1200 wherever the editions are listed', () => {
