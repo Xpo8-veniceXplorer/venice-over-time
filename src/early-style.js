@@ -34,8 +34,8 @@ const bankColor = '#56786f'
 const settlementZones = ['san-marco-settlement-ground', 'torcello-cathedral-ground', 'torcello-port', 'san-francesco-monastery-ground']
 // The barrier islands between the lagoon and the sea read as dunes.
 const dunes = ['lido-barrier', 'east-barrier', 'san-nicolo-shore']
-// The salt pans of c. 1000 are closed water behind dikes. Their outlines are approximate basin extents.
-export const saltPanZones = ['rivoalto-salt-pans', 'murano-salt-pans']
+// Each salt complex is drawn as closed water within an approximate dike outline.
+const saltPanZones = ['rivoalto-salt-pans', 'murano-salt-pans', 'castello-salt-pans']
 const cityZones = ['rivoalto-north', 'rivoalto-south', 'rivoalto-flats', 'dorsoduro-flats', 'olivolo', 'rialto-east-bank', 'rialto-west-bank']
 // From c. 1200 the settled ground is the built city, so it takes the 1500 to Today
 // ground colour (palettes.plain.land in city-style.js) under the same settled texture.
