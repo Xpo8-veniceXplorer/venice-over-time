@@ -23,7 +23,7 @@ REFERENCE_LANDFORMS = [
     ]),
     ("san-nicolo-southern-bend", "San Nicolò southern approach", "Accesso meridionale a San Nicolò",
      "zendrini-ports sabbadino1556 works", -1.28, [
-        (12.374,45.441),(12.384,45.449),(12.399,45.446),(12.416,45.442),(12.419,45.436),
+        (12.374,45.441),(12.384,45.4445),(12.399,45.4425),(12.416,45.442),(12.419,45.436),
         (12.412,45.426),(12.400,45.416),(12.392,45.417),(12.404,45.428),(12.407,45.436),
         (12.393,45.439),(12.382,45.438),
     ]),
@@ -31,14 +31,17 @@ REFERENCE_LANDFORMS = [
     # San Nicolò without assigning a footprint or a length to the works.
     ("sant-erasmo-port", "Reopened Sant’Erasmo inlet", "Bocca riaperta di Sant’Erasmo",
      "zendrini-ports sabbadino1556 works", -1.2, [
-        (12.3945,45.459),(12.392,45.454),(12.3915,45.450),(12.3924,45.448),
-        (12.3955,45.4471),(12.398,45.44655),(12.3985,45.44685),(12.3941,45.44805),
-        (12.3937,45.4502),(12.395,45.454),(12.3975,45.458),
+        (12.3805,45.4590),(12.3833,45.4558),(12.38515,45.4533),(12.38855,45.4490),(12.3930,45.44435),
+        (12.3990,45.44375),(12.4035,45.4455),(12.4030,45.44665),(12.3985,45.44495),
+        (12.3942,45.4452),(12.3900,45.4495),(12.3866,45.4538),(12.3840,45.4570),
     ]),
+    # CARG 128, pp. 99 and 103: the north-eastern lagoon drained to the sea by its own mouth until
+    # the 16th century. The cell crosses the barrier and overlaps the sea. Line, width and depth are
+    # conjectural; the bed only has to stay in the channel class at the low level.
     ("lio-maggiore-inlet-reference", "Lio Maggiore outlet vicinity", "Area della bocca di Lio Maggiore",
-     "sabbadino1556 works", -0.62, [
-        (12.489,45.499),(12.496,45.498),(12.501,45.489),(12.505,45.481),(12.502,45.477),
-        (12.498,45.481),(12.495,45.488),(12.491,45.492),
+     "carg-128 sabbadino1556 works", -0.8, [
+        (12.489,45.499),(12.496,45.498),(12.501,45.489),(12.505,45.481),(12.5058,45.4752),
+        (12.4998,45.4728),(12.498,45.481),(12.495,45.488),(12.491,45.492),
     ]),
 ]
 
@@ -58,7 +61,8 @@ REFERENCE_CHANNELS = [
     ]),
     ("brenta-corbola-1500", "Brenta via Corbola toward Malamocco", "Brenta per la Corbola verso Malamocco",
      "rivers sabbadino1546", "1500", 330, [
-        (12.24,45.394),(12.249,45.387),(12.26,45.382),(12.276,45.381),(12.298,45.378),(12.318,45.373),
+        (12.24,45.394),(12.249,45.387),(12.26,45.382),(12.276,45.381),(12.298,45.378),
+        (12.304,45.366),(12.303,45.350),(12.300,45.336),
     ]),
     ("fossetta-1500", "Fossetta northern connector", "Collegamento settentrionale della Fossetta",
      "rivers", "1500", 105, [

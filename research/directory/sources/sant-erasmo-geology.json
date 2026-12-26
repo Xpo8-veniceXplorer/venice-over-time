@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0501031_litologiareg_&resourceId=c0501031_litologiareg_.4241&srsName=EPSG:4326&outputFormat=application/json",
+    "title": "Litologia regionale, feature 4241 at Sant’Erasmo (rv:c0501031_litologiareg_)",
+    "creator": "Regione del Veneto, Direzione Geologia",
+    "date": "2012",
+    "holder": "Regione del Veneto",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "The metadata record gives the Italian Open Data Licence 2.0. Credit the Regione del Veneto.",
+      "it": "La scheda dei metadati indica la Italian Open Data License 2.0. Citare la Regione del Veneto."
+    },
+    "note": {
+      "en": "The Sant’Erasmo polygon of class 4 f, mainly sand, littoral deposits. The record is stamped 9 February 2012. Read on 26 December 2026 as the control for one inferred barrier footprint from 421 to 1500. It maps modern surface deposits and does not date the shore or show an accurate shoreline.",
+      "it": "Il poligono di Sant’Erasmo della classe 4 f, sabbie prevalenti, depositi litorali. Il record porta la data del 9 febbraio 2012. Letto il 26 dicembre 2026 come riferimento per un’unica sagoma ipotetica del cordone dal 421 al 1500. Rappresenta depositi superficiali cartografati in epoca moderna: non data la linea di riva e non ne indica un tracciato accurato."
+    }
+  },
+  {
+    "url": "https://geodati.gov.it/resource/id/r_veneto:c0501031_LitologiaReg",
+    "title": "Database delle diverse litologie che compongono il territorio della Regione Veneto, scala 1:250.000",
+    "creator": "Regione del Veneto, Direzione Geologia",
+    "date": "2010, revised 2016",
+    "holder": "Regione del Veneto",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "The metadata record gives the Italian Open Data Licence 2.0. Credit the Regione del Veneto.",
+      "it": "La scheda dei metadati indica la Italian Open Data License 2.0. Citare la Regione del Veneto."
+    },
+    "note": {
+      "en": "The metadata record of the regional lithology layer. It says the polygons were digitised from the 1:100,000 author originals of the 1:250,000 geological map, and gives the licence. It states no positional accuracy for Sant’Erasmo.",
+      "it": "La scheda dei metadati dello strato litologico regionale. Indica che i poligoni sono stati digitalizzati dagli originali d’autore 1:100.000 della carta geologica 1:250.000 e riporta la licenza. Non dichiara un’accuratezza di posizione per Sant’Erasmo."
+    }
+  }
+]

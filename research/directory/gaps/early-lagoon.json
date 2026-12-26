@@ -73,18 +73,19 @@
     "status": "source",
     "work": {
       "priority": 9,
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "No open copy of the McClennen and Housley survey paper was found through the open-access index, and no field sheets or conversion sheet are online. The nine compiled points still lack survey ties.",
-        "it": "L’indice dell’accesso aperto non segnala copie aperte dell’articolo di McClennen e Housley, e in rete non ci sono schede di campagna né prospetti di conversione. I nove punti raccolti restano senza collegamento ai capisaldi."
+        "en": "McClennen and Housley measured depths below the 1897 datum. Subtracting 0.23 m from the compiled heights ties nine fitted samples to ZMPS. The other fifteen fitted samples still lack a secure tie.",
+        "it": "McClennen e Housley misurarono le profondità rispetto allo zero del 1897. Sottraendo 0,23 m dalle quote della raccolta si riferiscono allo ZMPS nove campioni del modello. Per gli altri quindici manca un riferimento certo."
       },
       "next": {
-        "en": "Obtain the survey field sheets keyed to core, profile and laboratory number and the compilation’s altitude conversion sheet. Recompute the three water levels if a tie changes the fit.",
-        "it": "Reperire le schede di campagna con carota, profilo e sigla di laboratorio e il prospetto di conversione delle quote. Ricalcolare i tre livelli se un collegamento cambia l’adattamento."
+        "en": "Check the field benchmarks and survey conversions for the other fifteen points, especially the origin of the depths in trench S10 on San Francesco.",
+        "it": "Verificare i capisaldi e le conversioni dei rilievi per gli altri quindici punti, in particolare lo zero delle profondità nella trincea S10 a San Francesco."
       },
       "sources": [
         "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
-        "https://doi.org/10.2112/03-0113.1"
+        "https://doi.org/10.2112/03-0113.1",
+        "https://repository.royalholloway.ac.uk/file/4e284bf9-b52b-588e-eae1-4ee87bc4435e/6/ChannelMeander_JCR.pdf"
       ]
     },
     "text": {
@@ -137,8 +138,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Did relative sea level differ across the lagoon? The 17 points north of 45.46° N sit 0.25 ± 0.35 m below those at Mestre and in the south, a difference under 1σ, so each edition keeps one water plane and the spatial correction stays open.",
-      "it": "Il livello relativo del mare variava da un punto all’altro della laguna? I 17 punti a nord di 45,46° N stanno 0,25 ± 0,35 m sotto quelli di Mestre e della laguna sud, una differenza inferiore a 1σ, perciò ogni edizione mantiene un unico piano d’acqua e la correzione spaziale resta aperta."
+      "en": "Did relative sea level differ across the lagoon? The 17 points north of 45.46° N sit 0.32 ± 0.35 m below those at Mestre and in the south, a difference under 1σ, so each edition keeps one water plane and the spatial correction stays open.",
+      "it": "Il livello relativo del mare variava da un punto all’altro della laguna? I 17 punti a nord di 45,46° N stanno 0,32 ± 0,35 m sotto quelli di Mestre e della laguna sud, una differenza inferiore a 1σ, perciò ogni edizione mantiene un unico piano d’acqua e la correzione spaziale resta aperta."
     },
     "settle": {
       "en": "Independently replicated northern and central index points matched within a tight age window, with a southern control.",
@@ -687,6 +688,21 @@
       "rivoalto/c840",
       "northern-lagoon/c840",
       "lido-mainland-edge/c840",
+      "rivoalto/c1000",
+      "northern-lagoon/c1000",
+      "lido-mainland-edge/c1000",
+      "rivoalto/c1050",
+      "northern-lagoon/c1050",
+      "lido-mainland-edge/c1050",
+      "rivoalto/c1100",
+      "northern-lagoon/c1100",
+      "lido-mainland-edge/c1100",
+      "rivoalto/c1120",
+      "northern-lagoon/c1120",
+      "lido-mainland-edge/c1120",
+      "rivoalto/c1160",
+      "northern-lagoon/c1160",
+      "lido-mainland-edge/c1160",
       "cannaregio/c1200",
       "castello/c1200",
       "dorsoduro/c1200",
@@ -799,12 +815,27 @@
       "lido-mainland-edge/c700",
       "rivoalto/c840",
       "northern-lagoon/c840",
-      "lido-mainland-edge/c840"
+      "lido-mainland-edge/c840",
+      "rivoalto/c1000",
+      "northern-lagoon/c1000",
+      "lido-mainland-edge/c1000",
+      "rivoalto/c1050",
+      "northern-lagoon/c1050",
+      "lido-mainland-edge/c1050",
+      "rivoalto/c1100",
+      "northern-lagoon/c1100",
+      "lido-mainland-edge/c1100",
+      "rivoalto/c1120",
+      "northern-lagoon/c1120",
+      "lido-mainland-edge/c1120",
+      "rivoalto/c1160",
+      "northern-lagoon/c1160",
+      "lido-mainland-edge/c1160"
     ],
     "status": "contested",
     "text": {
-      "en": "Which inlets were open in 421, c. 540, c. 700 and c. 840? Where was the Treporti inlet? The earlier extent of the Cavallino spit and the identity of the northeastern break in the barrier remain unknown.",
-      "it": "Quali bocche erano aperte nel 421 e verso il 540, il 700 e l’840? Dove si trovava la bocca di Treporti? Restano ignote l’estensione più antica del litorale del Cavallino e l’identità del varco a nord-est del cordone."
+      "en": "Which inlets were open at each date from 421 to c. 1160? Where was the Treporti inlet? The earlier extent of the Cavallino spit and the identity of the northeastern break in the barrier remain unknown.",
+      "it": "Quali bocche erano aperte a ciascuna data dal 421 al 1160 circa? Dove si trovava la bocca di Treporti? Restano ignote l’estensione più antica del litorale del Cavallino e l’identità del varco a nord-est del cordone."
     },
     "settle": {
       "en": "Dated coastal evidence for each inlet, read by a specialist.",
@@ -838,34 +869,41 @@
       "northern-lagoon/c540",
       "northern-lagoon/c700",
       "northern-lagoon/c840",
+      "northern-lagoon/c1000",
+      "northern-lagoon/c1050",
+      "northern-lagoon/c1100",
+      "northern-lagoon/c1120",
+      "northern-lagoon/c1160",
       "northern-lagoon/c1200",
       "northern-lagoon/c1346"
     ],
     "status": "contested",
     "text": {
-      "en": "Where did the Piave Vecchia enter the northern lagoon, and when did it leave? A 6th-century avulsion formed it, and it flowed into the lagoon “probably for some centuries”.",
-      "it": "Dove entrava la Piave Vecchia nella laguna nord, e quando ne uscì? Si formò con una rotta del VI secolo e sfociò in laguna “probabilmente per alcuni secoli”."
+      "en": "Did the Piave Vecchia ever flow directly into the northern lagoon, and if so where and until when? Bondesan and Furlanetto have it do so “probably for some centuries” after a 6th-century avulsion. The CARG notes say it seems possible to exclude important direct branches from the Roman period on. Neither gives a dated mouth, so no edition draws a Piave channel.",
+      "it": "La Piave Vecchia sfociò mai direttamente nella laguna nord e, se sì, dove e fino a quando? Per Bondesan e Furlanetto lo fece “probabilmente per alcuni secoli” dopo una rotta del VI secolo. Per le note CARG sembra si possano escludere importanti rami diretti dall’epoca romana in poi. Nessuno dei due indica una foce datata, perciò nessuna edizione disegna un canale del Piave."
     },
     "settle": {
-      "en": "Dated channel and core evidence for the river’s mouth.",
-      "it": "Prove datate da canali e carotaggi per la foce del fiume."
+      "en": "Dated channel and core evidence for a direct mouth in the lagoon, or for its absence.",
+      "it": "Prove datate da canali e carotaggi per una foce diretta in laguna, o per la sua assenza."
     },
     "notes": [
       "research/notes/early/early-lagoon.md",
+      "research/notes/early/pre1000/land-and-water-use.md",
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "A full-text search of Zendrini’s tome I finds the Piave only in works after 1400, such as the Argine di S. Marco and the Taglio di Re. It gives no mouth of the sixth-century course.",
-        "it": "Una ricerca nel testo del tomo I di Zendrini trova la Piave solo in lavori posteriori al 1400, come l’argine di S. Marco e il Taglio di Re. Non indica la foce del corso del VI secolo."
+        "en": "Peat at the base of the river sand near Caposile shows that the branch became active only after AD 530–680 (CARG, p. 88). This is an earliest date and does not prove a 6th-century avulsion. The ridge lies east of the map frame. Bondesan and Meneghel (p. 357, after Comel 1961) put the mouth a little south of Musile in 1110, without naming the document. Medieval overflow fed marsh on the lagoon’s eastern edge (CARG, p. 103), which does not show a permanent branch. Zendrini’s tome I finds the Piave only in works after 1400.",
+        "it": "La torba alla base delle sabbie fluviali presso Caposile mostra che il ramo si attivò solo dopo il 530–680 d.C. (CARG, p. 88). È una data minima e non prova una rotta del VI secolo. Il dosso è a est del riquadro della carta. Bondesan e Meneghel (p. 357, da Comel 1961) pongono la foce poco a sud di Musile nel 1110, senza citare il documento. Le esondazioni medievali alimentarono paludi sul margine orientale della laguna (CARG, p. 103), ma non dimostrano un ramo permanente. Il tomo I di Zendrini cita la Piave solo in lavori posteriori al 1400."
       },
       "next": {
-        "en": "Date the Caligo sediment tongue and other branching traces where they meet lagoonal deposits.",
-        "it": "Datare la lingua di sedimenti del Caligo e le altre tracce di diramazione dove incontrano i depositi lagunari."
+        "en": "Date the Caligo sediment tongue and other branching traces where they meet lagoonal deposits, and trace the document behind Comel’s date of 1110.",
+        "it": "Datare la lingua di sedimenti del Caligo e le altre tracce di diramazione dove incontrano i depositi lagunari, e rintracciare il documento alla base della data del 1110 di Comel."
       },
       "sources": [
         "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
+        "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/Pag.%20193%20-416_0.pdf",
         "https://doi.org/10.4000/geomorphologie.9815",
         "https://www.digitale-sammlungen.de/en/view/bsb10052634"
       ]
@@ -878,13 +916,18 @@
       "northern-lagoon/c540",
       "northern-lagoon/c700",
       "northern-lagoon/c840",
+      "northern-lagoon/c1000",
+      "northern-lagoon/c1050",
+      "northern-lagoon/c1100",
+      "northern-lagoon/c1120",
+      "northern-lagoon/c1160",
       "northern-lagoon/c1200",
       "northern-lagoon/c1346"
     ],
     "status": "contested",
     "text": {
-      "en": "Where did the Sile’s main channel run, and where were the mouths of the Dese and the Zero, before 1500?",
-      "it": "Dove scorreva il ramo principale del Sile, e dove si trovavano le foci del Dese e dello Zero, prima del 1500?"
+      "en": "Where did the Sile’s main channel run, and where were the mouths of the Dese and the Zero, before 1500? The Sile’s presence near Altino is inferred (C). The single line drawn for it in every edition, 290 m wide, is schematic (D).",
+      "it": "Dove scorreva il ramo principale del Sile, e dove si trovavano le foci del Dese e dello Zero, prima del 1500? La presenza del Sile presso Altino è dedotta (C). La linea unica che lo rappresenta in ogni edizione, larga 290 m, è schematica (D)."
     },
     "settle": {
       "en": "Dated channel and core evidence for each river.",
@@ -892,13 +935,14 @@
     },
     "notes": [
       "research/notes/early/early-lagoon.md",
+      "research/notes/early/pre1000/land-and-water-use.md",
       "research/notes/early/gaps-lagoon-medieval-landforms.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "A full-text search of Zendrini’s tome I finds the Sile, Dese and Zero only in decrees after 1400: the Dese and Marzenego to the Treporti, and the Sile and Zero to be led away from Mestre. None gives a course or mouth before 1400.",
-        "it": "Una ricerca nel testo del tomo I di Zendrini trova Sile, Dese e Zero solo in decreti posteriori al 1400: Dese e Marzenego ai Treporti, Sile e Zero da allontanare da Mestre. Nessuno indica un corso o una foce anteriore al 1400."
+        "en": "The CARG notes (p. 102) move the Sile into the Altino area at the end of the Roman period, with a delta of several mouths. The seven mouths they name are of the 15th century and do not fix an earlier course. A full-text search of Zendrini’s tome I finds the Sile, Dese and Zero only in decrees after 1400: the Dese and Marzenego to the Treporti, and the Sile and Zero to be led away from Mestre. None gives a course or mouth before 1400.",
+        "it": "Le note CARG (p. 102) spostano il Sile nell’area di Altino alla fine dell’epoca romana, con un delta a più foci. Le sette foci che nominano sono del XV secolo e non fissano un corso più antico. Una ricerca nel testo del tomo I di Zendrini trova Sile, Dese e Zero solo in decreti posteriori al 1400: Dese e Marzenego ai Treporti, Sile e Zero da allontanare da Mestre. Nessuno indica un corso o una foce anteriore al 1400."
       },
       "next": {
         "en": "Tie dated fills to the Dossa, Cenesa, Dese and Zero sections and look for 14th-century decrees on these outlets.",
@@ -1214,6 +1258,9 @@
   {
     "id": "early-san-nicolo-shore",
     "areaEditions": [
+      "lido-mainland-edge/c1100",
+      "lido-mainland-edge/c1120",
+      "lido-mainland-edge/c1160",
       "lido-mainland-edge/c1200",
       "lido-mainland-edge/c1346"
     ],

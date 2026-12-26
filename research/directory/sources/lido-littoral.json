@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0501031_litologiareg_&resourceId=c0501031_litologiareg_.4988&srsName=EPSG:4326&outputFormat=application/json",
+    "title": "Litologia regionale, feature 4988 at the Lido (rv:c0501031_litologiareg_)",
+    "creator": "Regione del Veneto, Direzione Geologia",
+    "date": "2012",
+    "holder": "Regione del Veneto",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "The metadata record gives the Italian Open Data Licence 2.0. Credit the Regione del Veneto.",
+      "it": "La scheda dei metadati indica la Italian Open Data License 2.0. Citare la Regione del Veneto."
+    },
+    "note": {
+      "en": "The Lido polygon of class 4 f, mainly sand, littoral deposits: 848 ha and about 12.5 km long. The record is stamped 9 February 2012. Read on 26 December 2026 to check the size of the schematic early barrier. It maps modern surface deposits, including the ends that grew after the jetties, and does not date a shore or give a medieval width.",
+      "it": "Il poligono del Lido della classe 4 f, sabbie prevalenti, depositi litorali: 848 ha e circa 12,5 km di lunghezza. Il record porta la data del 9 febbraio 2012. Letto il 26 dicembre 2026 per verificare le dimensioni del cordone schematico delle epoche più antiche. Rappresenta depositi superficiali cartografati in epoca moderna, comprese le estremità cresciute dopo la costruzione delle dighe: non data una linea di riva e non indica una larghezza medievale."
+    }
+  },
+  {
+    "url": "https://doi.org/10.3390/w15101927",
+    "title": "Long-Term Evolution of an Urban Barrier Island: The Case of Venice Lido (Northern Adriatic Sea, Italy)",
+    "creator": "E. Molinaroli, M. Peschiutta and F. Rizzetto",
+    "date": "2023",
+    "holder": "Water (MDPI)",
+    "type": "article",
+    "rights": "cleared",
+    "reuse": {
+      "en": "Published under CC BY 4.0. Credit the authors and the journal.",
+      "it": "Pubblicato con licenza CC BY 4.0. Citare gli autori e la rivista."
+    },
+    "note": {
+      "en": "A study of the Lido shoreline from aerial photographs of 1955–2019. Sections 2 and 4.8 report advances of more than 450 m near the south Lido jetty and 300 m near the north Malamocco jetty between 1886 and 1951, and slower growth after 1955. It dates the jetties to 1891 and 1928, which differs from Muraca (1982). It measures no medieval shoreline.",
+      "it": "Uno studio della linea di riva del Lido su fotografie aeree del 1955–2019. I paragrafi 2 e 4.8 riportano avanzamenti di oltre 450 m presso la diga sud del Lido e di 300 m presso la diga nord di Malamocco tra il 1886 e il 1951, e una crescita più lenta dopo il 1955. Data le dighe al 1891 e al 1928, diversamente da Muraca (1982). Non misura alcuna linea di riva medievale."
+    }
+  }
+]

@@ -205,7 +205,7 @@ test('lakes, ponds, salt pans and the San Giorgio mill lake are closed water at 
     for (const water of scenarios) assert.equal(earlyLandscape('c1000', water).features.find(({ properties }) => properties.zone === zone).properties.classification, 'channel', `${zone} ${water}`)
     for (const era of [...before, 'c1200', 'c1346', '1500']) assert.equal(cell(era, zone), undefined, `${zone} ${era}`)
   }
-  // The salt pans lie on flats, not on the channels of the 2002 survey, which are the same at c. 840.
+  // The salt pans lie on flats, not on the channels of the 2002 survey as c. 840 draws them.
   const channels = cell('c840', 'lagoon-channels').geometry
   for (const zone of ['rivoalto-salt-pans', 'murano-salt-pans']) {
     for (const polygon of cell('c1000', zone).geometry.coordinates) {
@@ -219,13 +219,12 @@ test('lakes, ponds, salt pans and the San Giorgio mill lake are closed water at 
   assert.ok(cell('c1000', 'rivoalto-marsh-islands').properties.note.en.includes(`about ${Math.round(area('rivoalto-marsh-islands'))} ha`))
 })
 
-// The churches of c. 1000 with a locator in research/notes/early/pre1000/churches-and-elite.md: fourteen secure (San
-// Paternian is not located) and five probable. A church stood on dry ground.
+// The c. 1000 church models need dry ground. San Paternian is a locator only on its later parcel in the marsh.
 const churches = {
-  'San Marco': [12.340105, 45.434588], 'San Teodoro': [12.340367, 45.43495], 'San Zaccaria': [12.34357, 45.43471],
+  'San Marco': [12.340105, 45.434588], 'San Teodoro': [12.339776, 45.434887], 'San Zaccaria': [12.34357, 45.43471],
   'San Lorenzo': [12.34547, 45.43729], 'San Severo': [12.34357, 45.43619], 'San Pietro di Olivolo': [12.35982, 45.43454],
   'San Moisè': [12.33617, 45.43309], 'San Gregorio': [12.33396, 45.43067], 'San Zulian': [12.33864, 45.43581],
-  'San Silvestro': [12.3334, 45.43743], 'Santa Maria Zobenigo': [12.3328, 45.43262], 'San Servolo': [12.357473, 45.418516],
+  'San Silvestro': [12.3334, 45.43743], 'Santa Maria Zobenigo': [12.3328, 45.43262], 'San Servolo': [12.3563, 45.4199],
   'San Giorgio Maggiore': [12.34328, 45.42939], 'Santi Apostoli': [12.33675, 45.44049], 'San Bartolomeo': [12.33646, 45.43755],
   'Santa Maria Formosa': [12.34104, 45.43703], 'San Zan Degolà': [12.3279, 45.4416], 'San Samuele': [12.32829, 45.43362],
 }
@@ -238,22 +237,79 @@ test('every located church of c. 1000 stands on land at working water', () => {
   }
 })
 
-test('c. 1000 keeps the regional landforms of c. 840 and changes only the Rialto group, the salt-pan edges and San Giorgio', () => {
+test('c. 1000 keeps the regional landforms of c. 840 and changes only the Rialto group, the Olivolo channel, the salt-pan edges and San Giorgio', () => {
   const working = era => earlySeaLevels[era].working
   const [c840, c1000] = ['c840', 'c1000'].map(era => new Map(earlyLandscape(era).features.map(feature => [feature.properties.zone, feature])))
   const changed = new Set(['rivoalto-flats', 'dorsoduro-flats', 'western-flats', 'murano-flats', 'rivoalto-marsh-islands', 'rivoalto-creeks',
-    'rivoalto-channel', 'rivoalto-north', 'rivoalto-south', 'san-marco-tidal-basin', 'san-marco-settlement-ground', 'early-church-ground'])
+    'rivoalto-channel', 'rivoalto-north', 'rivoalto-south', 'san-marco-tidal-basin', 'san-marco-settlement-ground', 'early-church-ground',
+    // The redrawn Olivolo channel trades ground with these two; the next test accounts for it.
+    'olivolo-channel', 'lagoon', 'lagoon-channels'])
   for (const [zone, feature] of c840) {
+    // The brushwood of c. 840 lies under the bank of c. 1000, tested below.
+    if (zone === 'priuli-manfrin-marsh') continue
     const later = c1000.get(zone)
     assert.ok(later, zone)
     assert.equal(Math.round((later.properties.surfaceM - working('c1000')) * 100), Math.round((feature.properties.surfaceM - working('c840')) * 100), zone)
     // Noding against the new cells can add a vertex to a neighbour's outline, but not move its ground.
     if (!changed.has(zone)) assert.ok(Math.abs(hectares(later.geometry) - hectares(feature.geometry)) < 0.01, zone)
   }
-  // The San Nicolò monastery dates from 1053, and the Brenta reaches the lagoon only after 1143; the Piave Vecchia stays.
+  // The San Nicolò monastery dates from 1053, and the Brenta reaches the lagoon only after 1143.
+  // The Piave Vecchia’s direct inflow is disputed and its main course lies east of the frame (CARG sheet 128, pp. 88–89, 102–103).
   assert.equal(c1000.get('san-nicolo-shore'), undefined)
   assert.equal(c1000.get('brenta-sant-ilario'), undefined)
-  assert.ok(c1000.get('piave-vecchia'))
+  assert.equal(c1000.get('piave-vecchia'), undefined)
+})
+
+test('the Olivolo channel narrows to about 70 m by Santa Ternita from c. 1000, and the lagoon changes only where it moved', () => {
+  const [c840, c1000] = ['c840', 'c1000'].map(era => zone => cell(era, zone).geometry)
+  // The 1130 deed places a house at Santa Ternita, so the 215 m channel of c. 840 narrows beside it (archipelago_c1000.py).
+  assert.ok(Math.abs(hectares(c840('olivolo-channel')) - 97.76) < 0.1)
+  assert.ok(Math.abs(hectares(c1000('olivolo-channel')) - 85.25) < 0.1)
+  for (const [point, least, most] of [[[12.346, 45.443], 210, 220], [[12.35035, 45.4375], 65, 80], [[12.3507, 45.4365], 65, 80],
+    [[12.359, 45.431], 210, 220], [[12.374, 45.4385], 210, 220]]) {
+    assert.ok(includesPoint(c1000('olivolo-channel'), point), `${point} in the channel`)
+    const width = chord(c1000('olivolo-channel'), point)
+    assert.ok(width >= least && width <= most, `${point} ${width.toFixed(1)} m`)
+  }
+  const corridor = [12.34, 45.428, 12.378, 45.4511]
+  const [west, south, east, north] = corridor
+  for (const [zone, gain] of [['lagoon', 11.54], ['lagoon-channels', 1.89]]) {
+    const [before, after] = [c840(zone), c1000(zone)]
+    const inside = hectares(after, corridor) - hectares(before, corridor)
+    assert.ok(Math.abs(inside - gain) < 0.05, `${zone} ${inside.toFixed(2)} ha`)
+    assert.ok(Math.abs(hectares(after) - hectares(before) - inside) < 0.01, `${zone} outside the corridor`)
+    // Every 20 m: ground enters the zone only from the old channel and leaves it only for the new one. Noding moves an edge under 1 m.
+    let moved = 0
+    for (let lon = west; lon < east; lon += 20 / metresPerLongitude) {
+      for (let lat = south; lat < north; lat += 20 / metresPerDegree) {
+        const point = [lon, lat]
+        const [was, is] = [includesPoint(before, point), includesPoint(after, point)]
+        if (was === is) continue
+        moved++
+        const channel = is ? c840('olivolo-channel') : c1000('olivolo-channel')
+        assert.ok(includesPoint(channel, point) || distance(is ? before : after, point) < 1, `${zone} ${point}`)
+      }
+    }
+    assert.ok(moved > 100, `${zone} ${moved} points`)
+  }
+})
+
+test('Palazzo Priuli Manfrin is a patch of wet marsh at c. 840 and a low bank over it from c. 1000', () => {
+  const [marsh, bank] = [cell('c840', 'priuli-manfrin-marsh'), cell('c1000', 'priuli-manfrin-bank')]
+  // Rossi et al. 2023: a brushwood surface of 772–977, then the emerged plot of a reed mat of 893–1155 and a stake pen.
+  assert.ok(Math.abs(hectares(marsh.geometry) - 0.025) < 0.002)
+  assert.ok(Math.abs(hectares(bank.geometry) - 0.25) < 0.01)
+  for (const corner of marsh.geometry.coordinates.flat(2)) assert.ok(includesPoint(bank.geometry, corner), `${corner} under the bank`)
+  assert.equal(Math.round((marsh.properties.surfaceM - earlySeaLevels.c840.working) * 100), 8)
+  assert.equal(Math.round((bank.properties.surfaceM - earlySeaLevels.c1000.working) * 100), 35)
+  const classes = (era, zone) => scenarios.map(water => earlyLandscape(era, water).features.find(({ properties }) => properties.zone === zone).properties.classification)
+  assert.equal(classes('c840', 'priuli-manfrin-marsh')[1], 'marsh')
+  assert.deepEqual(classes('c1000', 'priuli-manfrin-bank'), ['land', 'land', 'marsh'])
+  for (const era of [...before, 'c1200', 'c1346', '1500']) {
+    assert.equal(cell(era, 'priuli-manfrin-bank'), undefined, era)
+    if (era !== 'c840') assert.equal(cell(era, 'priuli-manfrin-marsh'), undefined, era)
+  }
+  assert.equal(cell('c1000', 'priuli-manfrin-marsh'), undefined)
 })
 
 test('c. 1000 partitions the map at every water level, with sources and grades for each cell, and stands on the relief', () => {
@@ -308,13 +364,13 @@ test('the San Marco campanile base of 888–912 stands on ground at every water 
 // The records of every other edition as they were before c. 1000 was added. A deliberate change to one of them
 // updates its hash here.
 const records = {
-  '421': '327c4dabfe9daa604147cf541aa66af233c32a9be3cc94e12535c85a58f40628',
-  c540: '03a04d4340f5641048f97afef9b31693571b12126ef6fe1ebfa5a93eabac00d7',
-  c700: 'd25677d68c3189be006ff3dc1587e8f554dee2662add432b94a4d9dd7abaf363',
-  c840: '9fb3016180f7bbf8f0d3c2205dc518c9945819a8ad037c0944c928d76ae3fbb5',
-  c1200: 'd3f5b3919e6c25cc2d953fe843dc36c723369e277517740b41230d8e5395e965',
-  c1346: '1ef2662cf6e95960c163c77db94a3bae2a5abae9db27fddf57b34d6e7e885b5b',
-  '1500': '8e4e288d31089420afa80c944274920479f6fcd7d997ab2e82db89e4ccffb73a',
+  '421': 'dc4dcea61a50583fb8f741bd89e05dbf7f832c055442d22e558024c1a48ab50c',
+  c540: '07f0d52b0501cb4090194387e9e536efe9a8c460ec856c11e141d91db049bd47',
+  c700: '2f3009f4fa3c758964e01346fc1298d4e44a5835b06d16f01ee4d8136171800d',
+  c840: '1573b2f2f67c7881b282fed34cf0ef484861378dd8545584b98f564df5d46798',
+  c1200: '351c07b65290dd9c4bc0b99b0abb91ef3aa25d517aeafd96ed0d24f2ca38e2ce',
+  c1346: 'fb230cbc07fb6d6b87b8beaa13dd0991d39caf9cb544077988c24169b458f2a7',
+  '1500': 'ae518434a70b4d32fee52aa34a293fb2dc0fd5f301349cfeb02c42591d18b55a',
 }
 
 test('adding c. 1000 leaves every other edition of the terrain as it was', () => {
@@ -324,19 +380,72 @@ test('adding c. 1000 leaves every other edition of the terrain as it was', () =>
   }
 })
 
-test('the small square connects the campanile to San Marco and leaves the Batario open', () => {
-  for (const era of ['c1000', 'c1100', 'c1120']) {
+// The Rio Batario's study axis, read from di Lenardo et al. (2025, fig. 1) registered on nine control points. It runs from
+// the mouth to the water of the Rio del Cappello, whose two points are on its bed in the 1808 register (way/5911).
+const batarioAxis = [[12.338707, 45.4339], [12.338287, 45.434739]]
+const batarioStudies = [[12.338597, 45.434118], [12.338529, 45.434268], [12.338426, 45.434508]]
+const rioDelCappello = [[12.33816, 45.434915], [12.33817, 45.43508]]
+const batarioEras = ['c1000', 'c1050', 'c1100', 'c1120', 'c1160']
+
+/** A point moved a distance in metres square to the axis, east of it when positive. */
+function besideAxis([lon, lat], metres) {
+  const [[x1, y1], [x2, y2]] = batarioAxis
+  const [dx, dy] = [(x2 - x1) * metresPerLongitude, (y2 - y1) * metresPerDegree]
+  const length = Math.hypot(dx, dy)
+  return [lon + metres * dy / length / metresPerLongitude, lat - metres * dx / length / metresPerDegree]
+}
+/** The classes of the terrain cells at a point. Each point lies in exactly one cell. */
+const classesAt = (features, point) => features.filter(({ geometry }) => includesPoint(geometry, point)).map(({ properties }) => properties.classification)
+/** Whether a point is open. Tidal flats count as marsh at low water, so marsh closes the rio only at the higher levels. */
+const isOpen = (features, water, point) => {
+  const classes = classesAt(features, point)
+  return classes.length === 1 && classes[0] !== 'land' && (water === 'low' || classes[0] !== 'marsh')
+}
+
+test('the study points of the Batario lie on its registered axis', () => {
+  const axis = { type: 'Polygon', coordinates: [[...batarioAxis, batarioAxis[0]]] }
+  for (const point of batarioStudies) assert.ok(distance(axis, point) < 2, String(point))
+})
+
+test('the Batario is open along its study axis into the Rio del Cappello from c. 1000 to c. 1160', () => {
+  const course = [...batarioAxis, ...rioDelCappello]
+  for (const era of batarioEras) {
     for (const water of scenarios) {
-      const ground = cell(era, 'san-marco-campanile-ground', water)
-      for (const point of [[12.33905, 45.43404], [12.33905, 45.43424], [12.33912, 45.43442]]) {
-        assert.ok(includesPoint(ground.geometry, point), era + ' ' + point)
+      const { features } = earlyLandscape(era, water)
+      for (const point of batarioStudies) {
+        // The narrowest secondary rio is 8 m wide (land-and-water-use.md); half a metre a side is left for drawing.
+        for (const metres of [-3.5, 0, 3.5]) {
+          assert.ok(isOpen(features, water, besideAxis(point, metres)), `${era} ${water} ${point} at ${metres} m`)
+        }
       }
+      // No ground closes the rio between the study points: a sample at least every 3 m from the mouth to the Cappello.
+      for (const [i, to] of course.slice(1).entries()) {
+        const from = course[i]
+        const steps = Math.ceil(Math.hypot((to[0] - from[0]) * metresPerLongitude, (to[1] - from[1]) * metresPerDegree) / 3)
+        for (let step = 0; step <= steps; step++) {
+          const point = from.map((value, axis) => value + (to[axis] - value) * step / steps)
+          assert.ok(isOpen(features, water, point), `${era} ${water} course ${point}`)
+        }
+      }
+    }
+  }
+})
+
+test('the banks of the Batario stay ground: San Geminiano to the west, the small square and San Marco to the east', () => {
+  for (const era of batarioEras) {
+    for (const water of scenarios) {
+      const { features } = earlyLandscape(era, water)
+      const ground = features.find(({ properties }) => properties.zone === 'san-marco-campanile-ground')
       assert.equal(ground.properties.classification, 'land')
-      // Follow the earlier inlet past the overlap of the San Geminiano and San Basso discs.
-      const flats = cell(era, 'rivoalto-flats', water)
-      for (const point of [[12.33868, 45.43398], [12.33868, 45.43433], [12.33868, 45.43483],
-        [12.33868, 45.4351], [12.33882, 45.4353], [12.33903, 45.4355]]) {
-        assert.ok(includesPoint(flats.geometry, point), era + ' ' + point)
+      for (const point of [[12.33905, 45.43404], [12.33905, 45.43424], [12.33912, 45.43442]]) {
+        assert.ok(includesPoint(ground.geometry, point), `${era} ${point}`)
+      }
+      // A 20 m rio, the widest the note allows, ends 10 m from its axis. The square starts further off, and north of it
+      // the east side is not all ground at c. 1000.
+      const west = batarioStudies.map(point => besideAxis(point, -14))
+      const east = batarioStudies.slice(0, 2).map(point => besideAxis(point, 27))
+      for (const point of [...west, ...east, [12.3378, 45.4342], churches['San Marco']]) {
+        assert.deepEqual(classesAt(features, point), ['land'], `${era} ${water} ${point}`)
       }
     }
   }

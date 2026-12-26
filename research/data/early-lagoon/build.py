@@ -10,11 +10,19 @@ from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
 
 from landforms import (
-    ARCHIPELAGO, BATHYMETRY, BATHYMETRY_ZONES, BOUNDS, BUILT_GROUND, CASTELLO_EAST_SECTOR, CHANNEL_OUTLINES,
-    CHANNEL_OUTLINES_C1000, CHANNELS, CUT_BY_CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET,
+    ARCHIPELAGO, BASIN_FLATS, BASIN_MIN_WIDTH_M, BATHYMETRY, BATHYMETRY_ZONES, BOUNDS, BUILT_GROUND,
+    ARCHIPELAGO_C1000, CASTELLO_EAST_SECTOR, CHANNELS, CUT_BY_CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET,
     SAN_MARCO_BASIN_REACH, SITES_BEFORE_900, edition_entry, elevation_in,
 )
 from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
+
+# Before 900 these channels follow a dated outline rather than a centre line and width.
+CHANNEL_OUTLINES = {"rivoalto-channel": ARCHIPELAGO["grandCanal"]}
+# At c. 1000 the banks have advanced by fill (archipelago_c1000.py).
+CHANNEL_OUTLINES_C1000 = {
+    "rivoalto-channel": ARCHIPELAGO_C1000["grandCanal"],
+    "olivolo-channel": ARCHIPELAGO_C1000["olivoloChannel"],
+}
 
 EARTH_RADIUS_M = 6371008.8
 METRES_PER_DEGREE = math.pi * EARTH_RADIUS_M / 180
@@ -207,6 +215,61 @@ def built_ground(era, clipped, assigned, working):
     return pieces
 
 
+def area_m2(geometry):
+    return geometry.area * METRES_PER_LONGITUDE * METRES_PER_DEGREE
+
+
+def split_basin(era, features, levels):
+    """Split the finished cells of the lagoon basin into flats and the channels of the 2002 survey (BASIN_FLATS).
+
+    A patch keeps its id and label for its flats, and its channels take the patch's number under lagoon-channels.
+    A patch with no flats wide enough to draw stays whole, as it was. Returns the features and the area in square
+    metres whose class changes with the water.
+    """
+    mask = shape(BATHYMETRY["channels"])
+    zone, en, it, refs, elevation, _ = next(entry for entry in BATHYMETRY_ZONES if entry[0] == "lagoon-channels")
+
+    def narrow(piece):
+        metric = affinity.scale(piece, METRES_PER_LONGITUDE, METRES_PER_DEGREE, origin=(0, 0))
+        return metric.buffer(-BASIN_MIN_WIDTH_M / 2).is_empty
+
+    def record(feature, height, pieces, **fields):
+        surface = round(levels[1] + height, 4)
+        pieces = sorted(pieces, key=lambda piece: piece.bounds)
+        return {**feature, "surfaceM": surface, "classes": [classify(surface, water) for water in levels],
+                "geometry": mapping(MultiPolygon(pieces) if len(pieces) > 1 else pieces[0]), **fields}
+
+    out, uncertainty_area = [], 0
+    for feature in features:
+        if feature["zone"] != "lagoon":
+            out.append(feature)
+            continue
+        cell = shape(feature["geometry"])
+        # Node once, unsnapped, so both classes share their vertices and the patch keeps its outline.
+        faces = [face for face in polygonize(unary_union([cell.boundary, mask.boundary]))
+                 if cell.covers(face.representative_point())]
+        channels = unary_union([face for face in faces if mask.covers(face.representative_point())])
+        flats = unary_union([face for face in faces if not mask.covers(face.representative_point())])
+        # Narrow flats join the channel first, then any channel still too narrow joins the flats.
+        channels = unary_union([channels, *filter(narrow, polygons(flats))])
+        kept = [piece for piece in polygons(channels) if not narrow(piece)]
+        dropped = [piece for piece in polygons(channels) if narrow(piece)]
+        flats = list(polygons(unary_union([*(piece for piece in polygons(flats) if not narrow(piece)), *dropped])))
+        # If the entire original patch is narrower than the drawing limit, moving
+        # the channel pieces back to the flats would otherwise reclassify it.
+        if not flats or narrow(cell):
+            out.append(feature)
+            continue
+        out.append(record(feature, BASIN_FLATS[era], flats))
+        if out[-1]["classes"][0] != out[-1]["classes"][-1]:
+            uncertainty_area += sum(area_m2(piece) for piece in flats)
+        if kept:
+            part = feature["id"].rsplit("-", 1)[1]
+            out.append(record(feature, elevation, kept, id=f"{era}-{zone}-{part}", zone=zone,
+                              label={"en": en, "it": it}, sourceIds=refs.split()))
+    return out, uncertainty_area
+
+
 def edition(era, levels):
     low, working, high = levels
     zones = []
@@ -305,6 +368,9 @@ def edition(era, levels):
                 "classes": classifications,
                 "geometry": mapping(piece),
             })
+    if era in BASIN_FLATS:
+        features, flats_area = split_basin(era, features, levels)
+        uncertainty_area += flats_area
     return {
         "levels": {"low": low, "working": working, "high": high, "uncertaintyAreaM2": round(uncertainty_area)},
         "features": sorted(features, key=lambda feature: feature["id"]),
