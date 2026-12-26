@@ -86,9 +86,10 @@ const readRecord = path => JSON.parse(readFileSync(new URL(`../public${path}`, i
 // Editor checks of the sites added after a row's editor audit.
 const editorAddenda = { c540: ['/reviews/district-audits/northern-lagoon-c540-editor-water-works.json'] }
 
-test('the northern stage audits record every current grade from 421 to c. 840', () => {
+test('the northern stage audits and subsequent editorial changes account for every current grade from 421 to c. 840', () => {
   const report = auditEarlyPolygons()
-  for (const [eraId, sites, cells] of [['421', 12, 30], ['c540', 17, 35], ['c700', 6, 34], ['c840', 2, 34]]) {
+  const changes = readRecord('/reviews/district-audits/northern-lagoon-early-editor-changes.json')
+  for (const [eraId, sites, cells, sensitive] of [['421', 12, 24, 10], ['c540', 16, 25, 12], ['c700', 7, 24, 10], ['c840', 2, 24, 11]]) {
     const suffix = eraId === '421' ? '-rerun' : ''
     const editor = JSON.parse(readFileSync(new URL(`../public/reviews/district-audits/northern-lagoon-${eraId}-editor${suffix}.json`, import.meta.url), 'utf8'))
     const edition = report.editions.find(edition => edition.eraId === eraId)
@@ -98,34 +99,62 @@ test('the northern stage audits record every current grade from 421 to c. 840', 
     const archaeology = reviewRecords[key].archaeology
     const redrawn = archaeology.date >= redrawDate
     assert.equal(north(edition.sites).length, sites)
-    if (!redrawn) assert.equal(north(edition.terrain).length, cells)
-    if (redrawn) {
-      // The registered decision is the linked re-check's own, and the redrawn
-      // terrain still has the counts the flag recorded and the re-check confirmed.
-      if (archaeology.record !== redrawRecord) {
-        const recheck = readRecord(archaeology.record)
-        assert.deepEqual([recheck.key, recheck.stage], [key, 'archaeology'])
-        assert.deepEqual(recheck.registryEntry, archaeology)
-        const graded = records => records.map(({ id, grades, sensitive }) => ({ id, grades, sensitive }))
-          .sort((a, b) => a.id.localeCompare(b.id))
-        const checked = recheck.checks.find(check => check.id === 'terrain-records').records
-        assert.deepEqual(graded(north(edition.terrain)), graded(checked), eraId)
-      }
+    const terrain = north(edition.terrain)
+    assert.equal(terrain.length, cells, eraId)
+    assert.equal(terrain.filter(record => record.sensitive).length, sensitive, eraId)
+    // Check the archived decision against the version it reviewed. Only the
+    // explicitly recorded editorial changes may differ in the current version.
+    if (redrawn && archaeology.record !== redrawRecord) {
+      const recheck = readRecord(archaeology.record)
+      assert.deepEqual([recheck.key, recheck.stage], [key, 'archaeology'])
+      assert.deepEqual(recheck.registryEntry, archaeology)
+      const checked = recheck.checks.find(check => check.id === 'terrain-records').records
       const { terrainRecords, sensitiveRecords } = readRecord(redrawRecord).rows[key]
-      assert.equal(north(edition.terrain).length, terrainRecords, eraId)
-      assert.equal(north(edition.terrain).filter(record => record.sensitive).length, sensitiveRecords, eraId)
+      assert.equal(checked.length, terrainRecords, eraId)
+      assert.equal(checked.filter(record => record.sensitive).length, sensitiveRecords, eraId)
+      const expected = new Map(checked.map(record => [record.id, record]))
+      for (const change of changes.terrain.filter(change => change.eras.includes(eraId))) {
+        const id = eraId + '-' + (change.withdraw ?? change.add)
+        if (change.withdraw) assert.ok(expected.delete(id), id)
+        else {
+          assert.ok(!expected.has(id), id)
+          expected.set(id, { id, grades: change.grades, sensitive: change.sensitive })
+          const record = terrain.find(row => row.id === id)
+          for (const source of change.sources) assert.ok(record.sourceIds.includes(source), source)
+        }
+      }
+      const graded = records => records.map(({ id, grades, sensitive }) => ({ id, grades, sensitive }))
+        .sort((a, b) => a.id.localeCompare(b.id))
+      assert.deepEqual(graded(terrain), graded([...expected.values()]), eraId)
     }
     const records = new Map([...north(edition.sites), ...(redrawn ? [] : north(edition.terrain))].map(record => [record.id, record]))
     const addenda = (editorAddenda[eraId] ?? []).map(readRecord)
     for (const addendum of addenda) assert.deepEqual([addendum.key, addendum.stage, addendum.addendumTo], [key, 'editor', editor.record])
     const findings = [...editor.findings, ...addenda.flatMap(addendum => addendum.findings)]
       .filter(({ layer }) => !redrawn || layer !== 'terrain')
-    assert.deepEqual(findings.map(({ id }) => id).sort(), [...records.keys()].sort(), eraId)
     if (archaeology.record === redrawRecord) assert.equal(archaeology.status, 'corrections-required')
+    const expected = new Map()
     for (const { id, attributes } of findings) {
-      const record = records.get(id)
-      assert.deepEqual(record.grades, Object.fromEntries(Object.entries(attributes).map(([name, { grade }]) => [name, grade])), id)
+      assert.ok(!expected.has(id), id)
       for (const [name, { grade, outcome }] of Object.entries(attributes)) assert.equal(outcome === 'not-applicable', grade === 'N', `${id}/${name}`)
+      expected.set(id, Object.fromEntries(Object.entries(attributes).map(([name, { grade }]) => [name, grade])))
+    }
+    for (const change of changes.sites.filter(change => change.eras.includes(eraId))) {
+      for (const id of change.ids) {
+        assert.equal(expected.has(id), !change.add, id)
+        if (change.withdraw) {
+          expected.delete(id)
+          continue
+        }
+        const grades = expected.get(id) ?? {}
+        for (const [attr, grade] of Object.entries(change.before ?? {})) assert.equal(grades[attr], grade, id)
+        expected.set(id, { ...grades, ...change.after })
+        for (const source of change.sources) assert.ok(records.get(id).sourceIds.includes(source), source)
+      }
+    }
+    assert.deepEqual([...expected.keys()].sort(), [...records.keys()].sort(), eraId)
+    for (const [id, record] of records) {
+      assert.deepEqual(record.grades, expected.get(id), id)
       assert.equal(record.placeholderAttributes.includes('roof'), record.grades.roof === 'D', id)
     }
     if (redrawn) continue

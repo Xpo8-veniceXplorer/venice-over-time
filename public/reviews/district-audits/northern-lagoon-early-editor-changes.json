@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-26",
+  "area": "northern-lagoon",
+  "scope": {
+    "en": "Editorial changes since the recorded reviews. Earlier decisions apply to the versions reviewed. These changes have no new independent or archaeological decision.",
+    "it": "Modifiche redazionali successive alle verifiche registrate. I giudizi precedenti riguardano le versioni allora esaminate. Queste modifiche non hanno ricevuto una nuova valutazione indipendente o archeologica."
+  },
+  "terrain": [
+    {
+      "eras": ["c540", "c700", "c840"],
+      "withdraw": "piave-vecchia-1",
+      "reason": {
+        "en": "Peat dated to AD 530–680 precedes the active channel. Even later, direct flow into the lagoon is disputed. See early-lagoon.md, Rivers.",
+        "it": "La torba datata al 530–680 d.C. precede il corso attivo. Anche in seguito lo sbocco diretto in laguna è discusso. Si veda early-lagoon.md, Rivers."
+      }
+    },
+    {
+      "eras": ["421", "c540", "c700", "c840"],
+      "add": "dossa-channel-1",
+      "grades": { "position": "D", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "D" },
+      "sensitive": false,
+      "sources": ["landscape/dolce-piles", "landscape/north1983", "landscape/bathymetry2002"],
+      "reason": {
+        "en": "Piles indicate an old bank between Sant’Ariano and La Cura. The line follows the 2002 survey. The early date, width, depth and appearance are conjectural.",
+        "it": "I pali indicano una riva antica tra Sant’Ariano e La Cura. Il tracciato segue il rilievo del 2002. Datazione antica, larghezza, profondità e aspetto sono ipotetici."
+      }
+    }
+  ],
+  "sites": [
+    {
+      "eras": ["421", "c540"],
+      "ids": ["altinum-theatre", "altinum-odeon"],
+      "before": { "footprint": "A" },
+      "after": { "footprint": "C" },
+      "sources": ["site/altinum/altinum-aerial-plan"],
+      "reason": {
+        "en": "The search circles clip the crop marks. Their positions come from the aerial plan, but the outlines are estimates.",
+        "it": "I cerchi di ricerca tagliano le tracce nella vegetazione. Le posizioni provengono dalla pianta aerea, i contorni sono stimati."
+      }
+    },
+    {
+      "eras": ["c540"],
+      "ids": ["torcello-port-warehouse"],
+      "withdraw": true,
+      "reason": {
+        "en": "The earlier reading of the Area 5000 quay does not date the warehouse. See north.md, Torcello.",
+        "it": "La datazione più antica della banchina dell’Area 5000 non data il magazzino. Si veda north.md, Torcello."
+      }
+    },
+    {
+      "eras": ["c700"],
+      "ids": ["torcello-port-warehouse"],
+      "add": true,
+      "after": { "position": "C", "footprint": "C", "height": "C", "roof": "D", "appearance": "C", "date": "C" },
+      "sources": ["site/torcello/torcello-scavata-area-5000", "site/torcello/torcello-classe-warehouse-comparison", "site/torcello/torcello-forti-sequence"],
+      "reason": {
+        "en": "The revised sequence allows a warehouse beside the quay around 700. The plan and walls combine excavation and comparison with Classe. The roof is hypothetical.",
+        "it": "La sequenza rivista ammette un magazzino presso la banchina verso il 700. Pianta e muri derivano dallo scavo e dal confronto con Classe. Il tetto è ipotetico."
+      }
+    },
+    {
+      "eras": ["c700"],
+      "ids": ["altinum-episcopal-spoliation"],
+      "before": { "appearance": "D" },
+      "after": { "appearance": "C" },
+      "sources": ["site/altinum/altinum-late-church"],
+      "reason": {
+        "en": "The tint marks the inferred course of the robbed walls of the hall. The surface around 700 is unknown.",
+        "it": "La tinta indica l’andamento ipotetico dei muri asportati dell’aula. L’aspetto del suolo verso il 700 è ignoto."
+      }
+    },
+    {
+      "eras": ["c700", "c840"],
+      "ids": ["torcello-baptistery-first"],
+      "before": { "footprint": "C", "height": "D", "roof": "D", "appearance": "C" },
+      "after": { "footprint": "N", "height": "N", "roof": "N", "appearance": "N" },
+      "sources": ["site/torcello/torcello-gorini-phases", "site/torcello/torcello-gelichi-2017"],
+      "reason": {
+        "en": "The first baptistery is a point. The remains do not establish its plan or elevation. The octagon is one proposal.",
+        "it": "Il primo battistero è indicato da un punto. I resti non ne stabiliscono la pianta né l’alzato. L’ottagono è una delle ipotesi."
+      }
+    }
+  ]
+}
