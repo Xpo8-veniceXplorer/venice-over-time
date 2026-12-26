@@ -445,6 +445,9 @@ test('the c. 840 reader retains eighteen communities with attributed anchors and
       const notes = earlyEditionNotes(era, locale)
       assert.equal(notes.includes('data-early-pact'), era.id === 'c840', era.id)
       if (era.id !== 'c840') continue
+      assert.match(notes, /880.*Armatus de Luprius.*Vigilius de Geminis/s)
+      assert.ok(notes.includes('https://saame.it/fonte/documenti-veneziani-venezia-6/'))
+      assert.doesNotMatch(notes.match(/<details data-early-pact>.*?<\/details>/s)[0], /de Luprius|de Geminis/)
       const entry = notes.match(/<li><b>Fossone<\/b>.*?<\/li>/s)?.[0]
       assert.match(entry, /Fossiones.*999.*Fossones.*Cavanella d’Adige.*\(C\)/s)
       assert.match(entry, locale === 'it' ? /ignoto.*IX secolo/ : /ninth-century settlement is unknown/)
