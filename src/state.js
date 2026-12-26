@@ -19,8 +19,12 @@ export const torcelloHouseReading = 'timber-houses'
 // as early as c. 700, where it replaces the warehouse on the same spot. By default the scene leaves both out.
 /** @type {Record<string, string>} */
 export const harbourReadings = { c540: 'early-quay', c700: 'early-timber-house' }
-/** The harbour reading an edition offers, or '' for its default. @param {string} eraId @param {unknown} value */
-export const harbourReading = (eraId, value) => Object.hasOwn(harbourReadings, eraId) && value === harbourReadings[eraId] ? harbourReadings[eraId] : ''
+/** The harbour reading an edition offers, or '' for its default. The state joins both editions' choices with a comma.
+ * @param {string} eraId @param {unknown} value */
+export const harbourReading = (eraId, value) => Object.hasOwn(harbourReadings, eraId) && String(value).split(',').includes(harbourReadings[eraId]) ? harbourReadings[eraId] : ''
+/** Set one edition's harbour reading and keep the other's. @param {string} eraId @param {unknown} harbour @param {unknown} value */
+export const chooseHarbour = (eraId, harbour, value) => Object.keys(harbourReadings)
+  .map(id => harbourReading(id, id === eraId ? value : harbour)).filter(Boolean).join(',')
 // The Rialto crossing of c. 1200 as a bridge of boats. By default the scene keeps the ferry.
 export const boatBridgeReading = 'boat-bridge'
 // The later dating of the standing Santa Fosca omits it in all three editions. The west narthex
@@ -50,7 +54,7 @@ export const c1050Readings = /** @type {const} */ ({
 export const alternativeReading = (eraId, state) => eraId === 'c540' ? [state.houses, harbourReading(eraId, state.harbour)].filter(Boolean).join(',')
   : eraId === 'c700' ? harbourReading(eraId, state.harbour)
   : eraId === 'c1100' || eraId === 'c1120' ? Object.entries(c1120Readings).filter(([key]) => state[key]).map(([, { site }]) => site).join(',')
-  : eraId === 'c1160' ? Object.entries(c1160Readings).filter(([key]) => state[key]).flatMap(([, { sites }]) => sites).join(',')
+  : eraId === 'c1160' ? Object.entries(c1160Readings).filter(([key]) => state[key] && !(key === 'fosca' && state.torcello)).flatMap(([, { sites }]) => sites).join(',')
   : eraId === 'c1050' ? Object.entries(c1050Readings).filter(([key]) => state[key]).flatMap(([, { sites }]) => sites).join(',')
   : eraId === 'c1200' ? [state.arcades, state.crossing].filter(Boolean).join(',')
     : state.arcades ?? ''
@@ -200,7 +204,7 @@ export function readState(search, eras, places) {
     crossing: readingEra === 'c1200' && params.get('crossing') === boatBridgeReading ? boatBridgeReading : '',
     houses: (era.id === 'c540' || (comparing && compareFrom === 'c540')) && params.get('houses') === torcelloHouseReading
       ? torcelloHouseReading : '',
-    harbour: harbourReading(readingEra, params.get('harbour')),
+    harbour: params.get('harbour') === harbourReadings[readingEra] ? harbourReadings[readingEra] : '',
     narthex: ['c1100', 'c1120'].includes(readingEra) && params.get('narthex') === c1120Readings.narthex.value
       ? c1120Readings.narthex.value : '',
     fosca: foscaEditions.includes(readingEra) && !laterReadings.torcello && params.get('fosca') === c1120Readings.fosca.value
@@ -219,6 +223,41 @@ export function readState(search, eras, places) {
     todaySplit: view === '3d' && era.id !== 'today' && Number.isFinite(requestedSplit),
   }
 }
+
+// The editions whose links carry each choice. Harbour readings are kept for each edition by chooseHarbour.
+const choiceEditions = {
+  water: earlyEditionIds, reading: earlyEditionIds, inscription: torcelloInscription.eras, settlement: settlementEditions,
+  houses: ['c540'], cathedral: ['c1050'], narthex: foscaEditions, fosca: foscaEditions,
+  torcello: ['c1160'], batario: ['c1160'], arcades: ['c1200'], crossing: ['c1200'],
+}
+/** The choices kept in a history entry, since its link carries only those of the edition shown. */
+export const savedChoices = (state) => Object.fromEntries([...Object.keys(choiceEditions), 'harbour', 'chosenPlace']
+  .map(key => [key, state[key] ?? '']))
+/** Add the saved choices that a link leaves out. The link decides every choice it can carry.
+ * @param {ReturnType<typeof readState>} linked @param {any} saved */
+export function restoreChoices(linked, saved) {
+  const eraId = linked.compareFrom || linked.era
+  const hidden = Object.entries(choiceEditions).filter(([key, editions]) =>
+    saved?.[key] && (!editions.includes(eraId) || (key === 'fosca' && linked.torcello)))
+  return {
+    ...linked,
+    .../** @type {Partial<ReturnType<typeof readState>>} */ (Object.fromEntries(hidden.map(([key]) => [key, saved[key]]))),
+    harbour: chooseHarbour(eraId, saved?.harbour, linked.harbour),
+    chosenPlace: String(saved?.chosenPlace ?? ''),
+  }
+}
+/** The place shown on reaching an edition. A chosen place it lacks is kept until an edition has it again.
+ * @param {{place: string, chosenPlace: string}} state @param {{id: string}[]} places @param {() => {id: string}} nearest */
+export function arrivalPlace(state, places, nearest) {
+  const has = (id) => places.some(place => place.id === id)
+  const chosen = state.chosenPlace || state.place
+  if (has(chosen)) return { place: chosen, chosenPlace: '' }
+  return { place: has(state.place) ? state.place : nearest().id, chosenPlace: chosen }
+}
+/** The Torcello choices after its c. 1160 control changes. The cathedral alone keeps the Santa Fosca reading of c. 1100 and c. 1120.
+ * @param {string} value @param {string} fosca */
+export const chooseTorcello = (value, fosca) => value === c1160Readings.torcello.value ? { torcello: value, fosca }
+  : { torcello: '', fosca: value === c1160Readings.fosca.value ? value : '' }
 
 export function stateURL(state, href) {
   const url = new URL(href)
