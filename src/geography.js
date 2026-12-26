@@ -126,13 +126,14 @@ export function mountMap(
   let arcades = state.arcades
   let crossing = state.crossing
   let houses = state.houses
+  let harbour = state.harbour
   let narthex = state.narthex
   let fosca = state.fosca
   let torcello = state.torcello
   let batario = state.batario
   let cathedral = state.cathedral
   // The alternative readings the site packets take for the edition shown (state.js).
-  const alternative = () => alternativeReading(current.id, { arcades, crossing, houses, narthex, fosca, torcello, batario, cathedral })
+  const alternative = () => alternativeReading(current.id, { arcades, crossing, houses, harbour, narthex, fosca, torcello, batario, cathedral })
   let settlement = state.settlement
   let terrainReference = state.terrainReference
   let selected = state.place
@@ -773,8 +774,9 @@ export function mountMap(
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
         (nextEra.id === 'c1200' && (arcades !== next.arcades || crossing !== next.crossing)) || (nextEra.id === 'c540' && houses !== next.houses) ||
+        (['c540', 'c700'].includes(nextEra.id) && harbour !== next.harbour) ||
         (foscaEditions.includes(nextEra.id) && fosca !== next.fosca) ||
-        (nextEra.id === 'c1120' && narthex !== next.narthex) ||
+        (['c1100', 'c1120'].includes(nextEra.id) && narthex !== next.narthex) ||
         (nextEra.id === 'c1160' && (narthex !== next.narthex || torcello !== next.torcello || batario !== next.batario)) ||
         (nextEra.id === 'c1050' && cathedral !== next.cathedral) ||
         (settlementEditions.includes(nextEra.id) && settlement !== next.settlement)
@@ -786,6 +788,7 @@ export function mountMap(
       arcades = next.arcades
       crossing = next.crossing
       houses = next.houses
+      harbour = next.harbour
       narthex = next.narthex
       fosca = next.fosca
       torcello = next.torcello

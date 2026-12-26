@@ -163,16 +163,30 @@ test('the filled Rio Batario stands at the ground beside it, and the default rea
     const [ax, ay] = ring[i]
     return (ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)
   }).length % 2 === 1
-  // The point the review measured, in the channel between the basilica and San Geminiano.
-  const point = [12.3386, 45.4345]
-  assert.ok(inside(point))
+  // On the axis read from di Lenardo et al. (2025, fig. 1), registered on nine control points.
+  const studies = [[12.338597, 45.434118], [12.338529, 45.434268], [12.338426, 45.434508]]
+  for (const point of studies) assert.ok(inside(point), String(point))
+  // The Rio del Cappello beyond the axis was still water in the 1808 register, so the filling leaves it out.
+  const cappello = [12.33816, 45.434915]
+  assert.ok(!inside(cappello))
+  // The note gives the area drawn.
+  const [perLongitude, perLatitude] = [111195 * Math.cos(45.4343 * Math.PI / 180), 111195]
+  const area = Math.abs(ring.slice(1).reduce((/** @type {number} */ sum, /** @type {number[]} */ [bx, by], /** @type {number} */ i) => {
+    const [ax, ay] = ring[i].map((/** @type {number} */ value, /** @type {number} */ axis) => value - ring[0][axis])
+    return sum + ax * (by - ring[0][1]) - (bx - ring[0][0]) * ay
+  }, 0)) / 2 * perLongitude * perLatitude
+  const stated = Number(properties.note.en.match(/about ([\d,]+) m²/)?.[1].replace(',', ''))
+  assert.ok(Math.abs(area - stated) < 20, `${area.toFixed(0)} m² drawn, ${stated} m² in the note`)
   for (const water of /** @type {const} */ (['low', 'working', 'high'])) {
     const ground = reliefHeight('c1160', water, properties.raisesTo, { reading: 'dorigo', arcades: alternative })
     assert.ok(ground > 0.5, `${water} ground ${ground}`)
-    assert.equal(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: '' }), 0, water)
-    assert.ok(Math.abs(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: alternative }) - ground) < 0.01, water)
-    // The square keeps its level, and the basin just beyond the rio's mouth and the palace dock stay water, in both readings.
-    for (const [place, at] of [['square', [12.3393, 45.4344]], ['basin', [12.33868, 45.4338]], ['dock', sites.get('c1160-ducal-dock').geometry.coordinates]]) {
+    for (const point of studies) {
+      assert.equal(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: '' }), 0, `${water} ${point}`)
+      assert.ok(Math.abs(reliefHeight('c1160', water, point, { reading: 'dorigo', arcades: alternative }) - ground) < 0.01, `${water} ${point}`)
+    }
+    // The square keeps its level, and the basin just beyond the rio's mouth, the palace dock and the Cappello stay water, in both readings.
+    for (const [place, at] of [['square', [12.3393, 45.4344]], ['basin', [12.33868, 45.4338]], ['dock', sites.get('c1160-ducal-dock').geometry.coordinates],
+      ['cappello', cappello]]) {
       const levels = ['', alternative].map(arcades => reliefHeight('c1160', water, at, { reading: 'dorigo', arcades }))
       assert.equal(levels[0], levels[1], `${water} ${place}`)
       assert.equal(levels[0] > 0.5, place === 'square', `${water} ${place}`)
@@ -216,13 +230,21 @@ test('what must not appear at c. 1160', () => {
   assert.equal(sites.get('san-matteo-di-rialto-early-church').properties.kind, 'building')
 })
 
+test('c. 1160 dates San Daniele by the gift to Fruttuaria of 1138 (B), with its place on the western bank still inferred', () => {
+  const { grades, note, sourceIds } = sites.get('san-daniele-early-church').properties
+  assert.deepEqual([grades.position, grades.date], ['C', 'B'])
+  assert.ok(sourceIds.includes('corner-daniele-1138'))
+  assert.match(note.en, /1138.*Fruttuaria.*western bank.*inferred/)
+  assert.match(note.it, /1138.*Fruttuaria.*riva occidentale.*dedotto/)
+})
+
 test('the records the c. 1160 review corrected say what their sources support', () => {
   const record = id => /** @type {any} */ (earlySiteRecord(id, 'c1160')).properties
-  // The Donato ground and canal and the two pievi are carried back from c. 1200; the baptistery label and the Torcello
-  // groups are left out (settlement-1160.md, departures).
+  // The Donato ground and canal and the two pievi are carried back from c. 1200. The baptistery is a label only.
   for (const id of ['medieval-murano-donato-ground', 'medieval-murano-donato-channel']) assert.notEqual(sites.get(id)?.geometry.type, 'Point', id)
   for (const id of ['medieval-burano-pievi', 'medieval-mazzorbo-pieve']) assert.equal(sites.get(id)?.properties.kind, 'locator', id)
-  assert.ok(!sites.has('medieval-torcello-groups') && ![...sites.keys()].some(id => /baptistery/.test(id)))
+  assert.ok(!sites.has('medieval-torcello-groups'))
+  assert.equal(sites.get('torcello-baptistery')?.properties.kind, 'locator')
   // Ground has no height or roof; its settled surface is an inference (C), not a D, on a detailed record after 900.
   assert.deepEqual(['height', 'roof', 'appearance'].map(key => record('medieval-murano-donato-ground').grades[key]), ['N', 'N', 'C'])
   const mazzorbo = record('medieval-mazzorbo-pieve').note

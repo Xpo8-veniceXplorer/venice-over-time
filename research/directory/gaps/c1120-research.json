@@ -28,8 +28,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Which churches had been rebuilt by c. 1120 after the fires of 1106 and 1117? San Zaccaria may have been nearing completion under Vita Michiel (Trevisan), though Dorigo favours a later date for both San Zaccaria and San Lorenzo. The map marks both sites schematically.",
-      "it": "Quali chiese erano già ricostruite intorno al 1120 dopo gli incendi del 1106 e del 1117? A San Zaccaria i lavori potevano essere quasi conclusi sotto Vita Michiel (Trevisan), ma Dorigo propone una data più tarda sia per San Zaccaria sia per San Lorenzo. La carta indica entrambi i siti in modo schematico."
+      "en": "Which churches had been rebuilt by c. 1120 after the fires of 1106 and 1117? San Zaccaria may have been nearing completion under Vita Michiel (Trevisan), though Dorigo favours a later date for both San Zaccaria and San Lorenzo. The map gives San Zaccaria an estimated volume and San Lorenzo a generic church.",
+      "it": "Quali chiese erano già ricostruite intorno al 1120 dopo gli incendi del 1106 e del 1117? A San Zaccaria i lavori potevano essere quasi conclusi sotto Vita Michiel (Trevisan), ma Dorigo propone una data più tarda sia per San Zaccaria sia per San Lorenzo. La carta dà a San Zaccaria un volume stimato e a San Lorenzo una chiesa generica."
     },
     "settle": {
       "en": "Consecration records, inscriptions or deeds that date the rebuilding of individual churches between 1106 and 1160.",
@@ -39,10 +39,10 @@
       "research/notes/early/early-1120.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Trevisan (2016, pp. 54–66) dates San Zaccaria’s Romanesque church as one building begun just after the 1106 fire, perhaps in 1107, and probably finished under Abbess Vita Michiel (1116–1124). He notes San Lorenzo’s phase after 1106 and fire traces in its excavation. Moscardo (2023) dates San Nicolò dei Mendicoli’s present church to the start of the second half of the 12th century. No date was found for the other churches.",
-        "it": "Trevisan (2016, pp. 54–66) data la chiesa romanica di San Zaccaria come un unico edificio iniziato subito dopo l’incendio del 1106, forse nel 1107, e compiuto probabilmente sotto la badessa Vita Michiel (1116–1124). Ricorda la fase di San Lorenzo posteriore al 1106 e le tracce dell’incendio nel suo scavo. Moscardo (2023) data la chiesa attuale di San Nicolò dei Mendicoli all’inizio della seconda metà del XII secolo. Per le altre chiese non si è trovata alcuna data."
+        "en": "Trevisan (2016, pp. 54–66) dates San Zaccaria’s Romanesque church as one building begun just after the 1106 fire, perhaps in 1107, and probably finished under Abbess Vita Michiel (1116–1124). He notes San Lorenzo’s phase after 1106 and fire traces in its excavation. Moscardo (2023) dates San Nicolò dei Mendicoli’s present church to the start of the second half of the 12th century. At Sant’Agostin the excavator places foundations of a 12th-century church after a great fire, without a year (Bortoletto 2000, p. 14). No date was found for the other churches.",
+        "it": "Trevisan (2016, pp. 54–66) data la chiesa romanica di San Zaccaria come un unico edificio iniziato subito dopo l’incendio del 1106, forse nel 1107, e compiuto probabilmente sotto la badessa Vita Michiel (1116–1124). Ricorda la fase di San Lorenzo posteriore al 1106 e le tracce dell’incendio nel suo scavo. Moscardo (2023) data la chiesa attuale di San Nicolò dei Mendicoli all’inizio della seconda metà del XII secolo. A Sant’Agostin l’archeologo colloca le fondazioni di una chiesa del XII secolo dopo un grande incendio, senza indicare l’anno (Bortoletto 2000, p. 14). Per le altre chiese non si è trovata alcuna data."
       },
       "next": {
         "en": "Read De Min (1994, 1999) on San Lorenzo and Dorigo, Venezia romanica (2003), pp. 84–93, for the other churches.",
@@ -50,7 +50,8 @@
       },
       "sources": [
         "https://air.uniud.it/handle/11390/1088669",
-        "https://doi.org/10.12876/ocnus3109"
+        "https://doi.org/10.12876/ocnus3109",
+        "https://www.insula.it/images/pdf/resource/quadernipdf/Q05-03.pdf"
       ]
     }
   },
@@ -61,8 +62,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "c. 1120 draws the west narthex of the c. 1200 edition in bare brick at date C, on Dandolo’s burial of Doge Vitale Michiel “in atrio ducalis capele” in 1102, Lorenzoni’s view that the Contarini building probably had its atrium, and the Procuratoria’s façade remains of the 11th or early 12th century. c. 1100 stays without it because the record dates from 1102. No source dates the narthex’s fabric, so the reading without it stays switchable.",
-      "it": "Il 1120 circa disegna il nartece occidentale dell’edizione del 1200 in laterizio a vista con data C, sulla base della sepoltura del doge Vitale Michiel «in atrio ducalis capele» nel 1102 riferita da Dandolo, dell’opinione di Lorenzoni che l’edificio contariniano avesse probabilmente l’atrio e dei resti della facciata dell’XI o del primo XII secolo conservati dalla Procuratoria. Il 1100 circa ne resta privo perché la fonte è del 1102. Nessuna fonte data le murature del nartece, perciò la lettura senza nartece resta selezionabile."
+      "en": "c. 1120 draws the west narthex of the c. 1200 edition in bare brick at date C, on Dandolo’s burial of Doge Vitale Michiel “in atrio ducalis capele” in 1102, Lorenzoni’s view that the Contarini building probably had its atrium, and the Procuratoria’s façade remains of the 11th or early 12th century. c. 1100 now draws it by default too, at C and with the same switch, because Zuliani puts the atrium in Contarini’s programme. No source dates the narthex’s fabric, so the reading without it stays switchable.",
+      "it": "Il 1120 circa disegna il nartece occidentale dell’edizione del 1200 in laterizio a vista con data C, sulla base della sepoltura del doge Vitale Michiel «in atrio ducalis capele» nel 1102 riferita da Dandolo, dell’opinione di Lorenzoni che l’edificio contariniano avesse probabilmente l’atrio e dei resti della facciata dell’XI o del primo XII secolo conservati dalla Procuratoria. Ora anche il 1100 circa lo disegna per impostazione predefinita, con grado C e la stessa scelta, perché Zuliani pone l’atrio nel programma di Contarini. Nessuna fonte data le murature del nartece, perciò la lettura senza nartece resta selezionabile."
     },
     "settle": {
       "en": "A fabric study or the Procuratoria’s dating of the west narthex, or the original position of the doges’ tombs of 1096–1102.",
@@ -72,10 +73,10 @@
       "research/notes/early/early-1120.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Cantone (2016, pp. 143–145) summarises the building phases. Zuliani puts the atrium in Contarini’s programme at the end of the 11th century, Polacco adds the narthex in the early 12th century, and Demus dates the porch mosaics to the last quarter of the 11th century. Leo da Molino gave the porch door in 1112. Only Polacco’s reading might put the narthex after 1120.",
-        "it": "Cantone (2016, pp. 143–145) riassume le fasi costruttive. Zuliani pone l’atrio nel programma di Contarini alla fine dell’XI secolo, Polacco aggiunge il nartece nel primo XII secolo e Demus data i mosaici del portale all’ultimo quarto dell’XI secolo. Leone da Molin donò la porta del portale nel 1112. Solo la lettura di Polacco potrebbe porre il nartece dopo il 1120."
+        "en": "Cantone (2016, pp. 144 and 146) summarises the building phases. Zuliani puts the atrium in Contarini’s programme, and she cites him for its building at the end of the 11th century. Polacco has the inner portal serve as a façade portal until a change in the early 12th century joined it to an outer one. Demus dates the inner portal’s mosaics to the last quarter of the 11th century, which does not date the narthex. Leo da Molino commissioned the portal’s door in 1112. Only Polacco’s reading might put the narthex after 1120.",
+        "it": "Cantone (2016, pp. 144 e 146) riassume le fasi costruttive. Zuliani pone l’atrio nel programma di Contarini, e Cantone lo cita per la sua costruzione alla fine dell’XI secolo. Per Polacco il portale interno fu un portale di facciata finché una modifica dell’inizio del XII secolo lo collegò a uno esterno. Demus data i mosaici del portale interno all’ultimo quarto dell’XI secolo, il che non data il nartece. Leone da Molin commissionò la porta del portale nel 1112. Solo la lettura di Polacco potrebbe porre il nartece dopo il 1120."
       },
       "next": {
         "en": "Read Zuliani, Veneto romanico (2008), p. 50, and Polacco, La basilica d’oro (1991), pp. 30–34, for the date of the narthex.",
@@ -142,8 +143,8 @@
       "it": "Hocquet data una salina tra il rio dell’Arsenal e il rio di Castello al 1106–1181 e la fine delle saline di Luprio a poco dopo il 1107. Il terreno del 1120 circa aggiunge il complesso del 1106 a Castello, mantiene presenti con geometria sospesa le saline distinte che Hocquet registra a Castello prima dell’agosto 1046 e toglie il complesso di Luprio, ma l’estensione del complesso di Castello è quella consueta dell’atlante di 10–15 ha e il rio di Castello è inteso come il canale di San Pietro."
     },
     "settle": {
-      "en": "The deeds behind Hocquet’s note 9, which may give the salt pan’s bounds and name the rio.",
-      "it": "Gli atti citati nella nota 9 di Hocquet, che potrebbero dare i confini della salina e nominare il rio."
+      "en": "Hocquet’s article of 1969–70, pp. 568–569, and the deed behind it, which may give the salt pan’s bounds and name the rio.",
+      "it": "L’articolo di Hocquet del 1969–70, pp. 568–569, e l’atto su cui si basa, che potrebbe dare i confini della salina e nominare il rio."
     },
     "notes": [
       "research/notes/early/early-1120.md"
@@ -207,8 +208,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "No population is known for c. 1120. The households follow the c. 1100 densities on the ground each nucleus holds, with new hamlets at 14 per ha round the churches first recorded in the fire notices.",
-      "it": "Non si conosce alcuna popolazione per il 1120 circa. I nuclei familiari seguono le densità del 1100 sul terreno di ciascun nucleo, con nuovi abitati a 14 per ha attorno alle chiese attestate per la prima volta nelle notizie degli incendi."
+      "en": "No population is known for c. 1120. The households follow the c. 1100 densities on the ground each nucleus holds, with hamlets at 14 per ha round fourteen churches, most of them named in the fire notices.",
+      "it": "Non si conosce alcuna popolazione per il 1120 circa. I nuclei familiari seguono le densità del 1100 sul terreno di ciascun nucleo, con abitati a 14 per ha attorno a quattordici chiese, quasi tutte nominate nelle notizie degli incendi."
     },
     "settle": {
       "en": "A count of households, hearths or tithe payers for Rivoalto around 1120.",
@@ -374,8 +375,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Pietro Gradenigo gave land on Murano in 1109. The deed calls him a judge from San Salvatore. The family’s ties to Rialto suggest San Salvador there, but Murano had a church of the same name.",
-      "it": "Nel 1109 Pietro Gradenigo donò un terreno a Murano. L’atto lo dice giudice della contrada di San Salvatore. I legami della famiglia con Rialto suggeriscono San Salvador a Rialto, ma esisteva una chiesa omonima anche a Murano."
+      "en": "Pietro Gradenigo gave land on Murano in 1109. The deed calls him a judge from San Salvatore. The family’s ties to Rialto suggest San Salvador there, but Murano had a church of the same name. The privileges of 1141 and 1148 place San Salvador in Rivoalto, but they do not say where this judge lived.",
+      "it": "Nel 1109 Pietro Gradenigo donò un terreno a Murano. L’atto lo dice giudice della contrada di San Salvatore. I legami della famiglia con Rialto suggeriscono San Salvador a Rialto, ma esisteva una chiesa omonima anche a Murano. I privilegi del 1141 e del 1148 collocano San Salvador in Rivoalto, ma non dicono dove abitasse questo giudice."
     },
     "settle": {
       "en": "A deed naming the same judge and locating his home in the parish of San Salvador at Rialto or San Salvatore on Murano.",

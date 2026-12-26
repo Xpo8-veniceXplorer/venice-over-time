@@ -73,10 +73,30 @@
       "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
       "rights": "Citation only."
     },
+    "cadastre-1808-san-zan-degola": {
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the church of San Zan Degolà, parcel 11076 (way/21199)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. The parcel outline locates and orients the later church."
+    },
+    "corner-trovaso-1041": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 240–242, agreement over Santi Gervasio e Protasio, June 1041",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n264/mode/1up",
+      "rights": "Citation only."
+    },
+    "osm-san-trovaso": {
+      "title": "OpenStreetMap · San Trovaso, the parish core san-trovaso of medieval-edges.json",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. The later church, used to place the c. 1050 locator approximately."
+    },
     "santa-fosca-gift": {
       "title": "Corner · Ecclesiae Torcellanae I, p. 93",
       "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
       "rights": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
+    "annales-venetici-breves": {
+      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70: the dedication of San Marco on 8 October 1094 and the fires of 28 January and 5 April 1106",
+      "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
+      "rights": "Internet Archive scan of the 1883 edition. Dates and names cited."
     }
   },
   "features": [
@@ -288,6 +308,45 @@
         ],
         "site": "torcello"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.32603,
+          45.43079
+        ]
+      },
+      "properties": {
+        "id": "c1050-san-trovaso-church",
+        "eras": [
+          "c1050"
+        ],
+        "kind": "locator",
+        "height": 0,
+        "label": {
+          "en": "San Trovaso · church recorded in 1041",
+          "it": "San Trovaso · chiesa attestata nel 1041"
+        },
+        "note": {
+          "en": "In June 1041 the patriarch of Grado and the bishop of Olivolo agreed to hold the church of Santi Gervasio e Protasio jointly and to choose its vicar together (Corner V, pp. 240–242; date B). Corner prints an old copy without subscriptions. The text places the church “de rivo mennolario”, a rio not yet located. The point marks the later parish church of San Trovaso (position C). Its link with the church of 1041 is uncertain, and the site of 1041 may have been elsewhere. The agreement gives no plan, size or material, and no building or ground is drawn. The terrain model shows low flats at this point. That is no evidence of the ground on which the church stood.",
+          "it": "Nel giugno 1041 il patriarca di Grado e il vescovo di Olivolo si accordarono per tenere in comune la chiesa dei Santi Gervasio e Protasio e sceglierne insieme il vicario (Corner V, pp. 240–242; data B). Corner stampa una copia antica priva di sottoscrizioni. Il testo colloca la chiesa “de rivo mennolario”, un rio non ancora localizzato. Il punto indica la chiesa parrocchiale successiva di San Trovaso (posizione C). Il suo legame con la chiesa del 1041 è incerto, e il sito del 1041 poteva trovarsi altrove. L’accordo non ne dà pianta, misure o materiali, e non sono disegnati né edifici né terreno. Il modello del terreno mostra in questo punto piane basse. Ciò non prova su quale suolo sorgesse la chiesa."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "B"
+        },
+        "sourceIds": [
+          "corner-trovaso-1041",
+          "osm-san-trovaso"
+        ],
+        "site": "san-trovaso"
+      }
     }
   ],
   "c1050SiteEvidence": {
@@ -317,8 +376,8 @@
     },
     "san-zaccaria-early-church": {
       "note": {
-        "en": "The monastery of the will of [829] still stands at c. 1000; Doge Pietro Tradonico was buried in its atrium in 864 (John the Deacon; date B). The volume marks the vicinity of the present church. The plan, wall height and fabric, and roof remain unknown. At c. 1050 it is drawn as at c. 1000: no record of 1009–1051 read changes it.",
-        "it": "Il monastero del testamento del [829] esiste ancora intorno al 1000; il doge Pietro Tradonico fu sepolto nel suo atrio nell’864 (Giovanni Diacono; data B). Il volume indica l’area della chiesa attuale. Restano ignoti la pianta, l’altezza e i materiali dei muri e la copertura. Intorno al 1050 il disegno è quello del 1000 circa: nessuna fonte del 1009–1051 letta lo modifica."
+        "en": "The monastery of the will of [829] still stands at c. 1000; Doge Pietro Tradonico was buried in its atrium in 864 (John the Deacon; date B). The 24 × 12 m outline marks a possible site beneath the old nuns’ church, located from the 1808 parcels DP and DO. The early church’s size is unknown. The plan, wall height and fabric, and roof remain unknown. At c. 1050 it is drawn as at c. 1000: no record of 1009–1051 read changes it.",
+        "it": "Il monastero del testamento del [829] esiste ancora intorno al 1000; il doge Pietro Tradonico fu sepolto nel suo atrio nell’864 (Giovanni Diacono; data B). La sagoma di 24 × 12 m indica una possibile ubicazione sotto la chiesa vecchia delle monache, individuata grazie alle particelle DP e DO del 1808. Le dimensioni della prima chiesa sono ignote. Restano ignoti la pianta, l’altezza e i materiali dei muri e la copertura. Intorno al 1050 il disegno è quello del 1000 circa: nessuna fonte del 1009–1051 letta lo modifica."
       },
       "grades": {},
       "sourceIds": []
@@ -424,11 +483,13 @@
     },
     "san-zan-degola-early-church": {
       "note": {
-        "en": "Its records begin in 1007, read only through later works, so the church is probable at c. 1000 (date C). The volume stands at the San Zan Degolà parish core, laid east–west by conjecture: no church parcel was identified there in the 1808 cadastre (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. At c. 1050 it is drawn as at c. 1000: no record of 1009–1051 read changes it.",
-        "it": "I suoi documenti iniziano nel 1007, letti solo attraverso opere successive: la chiesa è dunque probabile intorno al 1000 (data C). Il volume sorge sul nucleo parrocchiale di San Zan Degolà, orientato da est a ovest per congettura: nel catasto del 1808 non vi è stata individuata la particella della chiesa (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. Intorno al 1050 il disegno è quello del 1000 circa: nessuna fonte del 1009–1051 letta lo modifica."
+        "en": "Its records begin in 1007, read only through later works, so the church is probable at c. 1000 (date C). The volume stands on the main body of the later church in the 1808 cadastre (parcel 11076) and follows its axis. That the early church stood on the same ground is inferred from this later building (position C). No plan of the early church survives, and no record read gives its size. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn. At c. 1050 it is drawn as at c. 1000.",
+        "it": "I suoi documenti iniziano nel 1007, letti solo attraverso opere successive: la chiesa è dunque probabile intorno al 1000 (data C). Il volume sorge sul corpo principale della chiesa più tarda nel catasto del 1808 (particella 11076) e ne segue l’asse. Che la prima chiesa sorgesse sullo stesso terreno è dedotto da questo edificio più tardo (posizione C). Non si conserva alcuna pianta della prima chiesa, e nessuna fonte letta ne dà le misure. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Non si disegna il campanile.Intorno al 1050 il disegno è quello del 1000 circa."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "cadastre-1808-san-zan-degola"
+      ]
     },
     "san-samuele-early-church": {
       "note": {
@@ -527,14 +588,15 @@
     },
     "san-stin-early-church": {
       "note": {
-        "en": "The Badoer division of 24 April 1038 bounds a vineyard on “vinea et territorio de aecclaesia sancti stephani” and runs along the “rivo publico beati Stefani”, so the church stood (Baracchi, doc. I, pp. 314–315; Codice diplomatico veneziano, nr. 83; date B). It burned in the fire of 1105 or 1106 and was demolished in 1810. The volume stands at the San Stin parish core, on the axis of the church parcel the 1808 register draws there (SD) (position C), as at c. 1100. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-        "it": "La divisione Badoer del 24 aprile 1038 confina una vigna con “vinea et territorio de aecclaesia sancti stephani” e corre lungo il “rivo publico beati Stefani”, perciò la chiesa esisteva (Baracchi, doc. I, pp. 314–315; Codice diplomatico veneziano, nr. 83; data B). Bruciò nell’incendio del 1105 o 1106 e fu demolita nel 1810. Il volume sorge sul nucleo parrocchiale di San Stin, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (SD) (posizione C), come intorno al 1100. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        "en": "The Badoer division of 24 April 1038 bounds a vineyard on “vinea et territorio de aecclaesia sancti stephani” and runs along the “rivo publico beati Stefani”, so the church stood (Baracchi, doc. I, pp. 314–315; Codice diplomatico veneziano, nr. 83; date B). It burned in the fire of 28 January 1106 and was demolished in 1810. The volume stands inside the parcel of the later church in the 1808 register (SD) and follows its axis, as at c. 1100. That the early church stood on the same ground is inferred from this later parcel (position C). No plan of the early church survives, and the deed does not give its size. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "La divisione Badoer del 24 aprile 1038 confina una vigna con “vinea et territorio de aecclaesia sancti stephani” e corre lungo il “rivo publico beati Stefani”, perciò la chiesa esisteva (Baracchi, doc. I, pp. 314–315; Codice diplomatico veneziano, nr. 83; data B). Bruciò nell’incendio del 28 gennaio 1106 e fu demolita nel 1810. Il volume sorge entro la particella della chiesa più tarda nel catasto del 1808 (SD) e ne segue l’asse, come intorno al 1100. Che la prima chiesa sorgesse sullo stesso terreno è dedotto da questa particella più tarda (posizione C). Non si conserva alcuna pianta della prima chiesa, e l’atto non ne dà le misure. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
       },
       "grades": {
         "date": "B"
       },
       "sourceIds": [
-        "baracchi-1038"
+        "baracchi-1038",
+        "annales-venetici-breves"
       ]
     },
     "san-giovanni-elemosinario-early-church": {
@@ -587,6 +649,26 @@
         "torcello-campanile-iccd",
         "santa-fosca-gift"
       ]
+    },
+    "medieval-murano-santo-stefano": {
+      "note": {
+        "en": "A record of January 1054 preserved in a judgment of 1153 describes the customary duties of the vicar of Santo Stefano at Santa Maria. Some witnesses recalled sixty to seventy years of service. The church probably existed around 1050 (date C). The approximate location follows Campo Santo Stefano. The model shows marsh here at high water. The plan is unknown.",
+        "it": "Un atto del gennaio 1054 conservato in una sentenza del 1153 descrive gli obblighi consueti del vicario di Santo Stefano presso Santa Maria. Alcuni testimoni ricordavano da sessanta a settant’anni di servizio. La chiesa esisteva probabilmente già intorno al 1050 (data C). La posizione approssimativa segue campo Santo Stefano. Con l’acqua alta il modello mostra qui una barena. La pianta è ignota."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "medieval-murano-san-martino": {
+      "note": {
+        "en": "A record of January 1054 preserved in a judgment of 1153 describes the customary duties of the vicar of San Martino at Santa Maria. The witnesses for San Martino gave no length of service. Even the identification with Murano is inferred from the context. The church probably existed around 1050 (date C). The approximate location follows Fondamenta San Martino. The model shows marsh here at high water. The plan is unknown.",
+        "it": "Un atto del gennaio 1054 conservato in una sentenza del 1153 descrive gli obblighi consueti del vicario di San Martino presso Santa Maria. I testimoni per San Martino non precisarono la durata del servizio. Anche l’identificazione con Murano si deduce dal contesto. La chiesa esisteva probabilmente già intorno al 1050 (data C). La posizione approssimativa segue fondamenta San Martino. Con l’acqua alta il modello mostra qui una barena. La pianta è ignota."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
     }
   }
 }

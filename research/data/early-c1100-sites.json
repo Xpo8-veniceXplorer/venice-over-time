@@ -6,12 +6,12 @@
   },
   "method": "research/notes/early/settlement-1100.md",
   "note": {
-    "en": "The site records c. 1100 adds, and the state at c. 1100 of each record of c. 1000 or c. 1200 it draws, kept in a file of their own so the site packets of #418 stay as they were. src/early-sites.js draws a record listed under c1100SiteEvidence at c. 1100 with that evidence, and with the geometry given there, if any.",
-    "it": "Le schede dei siti che il 1100 circa aggiunge, e lo stato intorno al 1100 di ogni scheda del 1000 o del 1200 circa che disegna, in un file a sé perché i pacchetti dei siti di #418 restino come erano. src/early-sites.js disegna intorno al 1100 una scheda elencata in c1100SiteEvidence con quella testimonianza, e con la geometria indicata, se c’è."
+    "en": "The site records c. 1100 adds, and the state at c. 1100 of each record of c. 1000, c. 1120, c. 1160 or c. 1200 it draws, kept in a file of their own so the site packets of #418 stay as they were. src/early-sites.js draws a record listed under c1100SiteEvidence at c. 1100 with that evidence, and with the geometry given there, if any.",
+    "it": "Le schede dei siti che il 1100 circa aggiunge, e lo stato intorno al 1100 di ogni scheda del 1000, del 1120, del 1160 o del 1200 circa che disegna, in un file a sé perché i pacchetti dei siti di #418 restino come erano. src/early-sites.js disegna intorno al 1100 una scheda elencata in c1100SiteEvidence con quella testimonianza, e con la geometria indicata, se c’è."
   },
   "sources": {
     "cadastre-1808-c1100": {
-      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the lettered church parcels at San Stin (SD), San Giovanni Elemosinario (RE), San Benetto (Q), Sant’Agostin (SG), San Giacomo di Rialto (RA), San Cassiano (RU) and Santa Maria Mater Domini (SI), and San Boldo (parcel 10740)",
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the lettered church parcels at San Stin (SD), San Giovanni Elemosinario (RE), San Benetto (Q), Sant’Agostin (SG), Sant’Aponal (RM), San Giacomo di Rialto (RA), San Cassiano (RU), Santa Maria Mater Domini (SI) and San Simeone Profeta (SR), and San Boldo (parcel 10740)",
       "url": "https://doi.org/10.5281/zenodo.16761169",
       "rights": "CC BY 4.0. Parcel outlines locate and orient the later churches."
     },
@@ -53,6 +53,11 @@
     "castagnetti-1992": {
       "title": "Andrea Castagnetti · Insediamenti e “populi”, Storia di Venezia I (1992)",
       "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "rights": "Citation only."
+    },
+    "bortoletto-2000": {
+      "title": "Bortoletto (2000), I livelli pavimentali verificati in quattro recenti scavi archeologici, pp. 13–14",
+      "url": "https://www.insula.it/images/pdf/resource/quadernipdf/Q05-03.pdf",
       "rights": "Citation only."
     },
     "sanudo-1105-fire": {
@@ -105,10 +110,170 @@
       "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
       "rights": "Citation only."
     },
+    "corner-marcuola-1070": {
+      "title": "Corner · Supplementa, XIV (1749), p. 42",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=48",
+      "rights": "Citation only."
+    },
+    "besta-1899": {
+      "title": "Enrico Besta, L’Ateneo veneto 22/1 (1899), p. 184",
+      "url": "https://archive.org/details/lateneovenetorivista22a/page/n191/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-trovaso-1041": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 240–242, agreement over Santi Gervasio e Protasio, June 1041",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n264/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-daniele-1084": {
+      "title": "Corner · Ecclesiae Venetae IV (1749), pp. 184–185, Marina Bugari’s gift of two salt pans to Domenico Muisolo, November 1084",
+      "url": "https://archive.org/details/ecclesiaeveneta02unkngoog/page/n234/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-cassiano-1070": {
+      "title": "Corner · Ecclesiae Venetae III (1749), pp. 57–61, deeds of Patriarch Domenico Marango for San Silvestro, 1069 more veneto (1070), with the grant to Domenico Barucio of February on pp. 59–60",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=79",
+      "rights": "Citation only."
+    },
+    "corner-simeone-1081": {
+      "title": "Corner · Ecclesiae Venetae III (1749), pp. 309–310, the Teupolo gift to San Giorgio Maggiore, January 1080 more veneto (1081)",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=331",
+      "rights": "Citation only."
+    },
+    "corner-simeone-series": {
+      "title": "Corner · Ecclesiae Venetae VI (1749), p. 390, list of the parish priests of San Simeone Profeta",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004156?page=408",
+      "rights": "Citation only."
+    },
     "annales-venetici-breves": {
-      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70: the fires of 28 January and 5 April 1106",
+      "title": "Annales Venetici breves, ed. Henry Simonsfeld, MGH Scriptores 14 (1883), p. 70: the dedication of San Marco on 8 October 1094 and the fires of 28 January and 5 April 1106",
       "url": "https://archive.org/details/gri_33125006186684/page/70/mode/1up",
       "rights": "Internet Archive scan of the 1883 edition. Dates and names cited."
+    },
+    "dorigo-1998-patriarchs": {
+      "title": "Wladimiro Dorigo · Il palazzo e la cappella dei patriarchi di Grado in Venezia (1156–1451) (1998), p. 36",
+      "url": "https://hrcak.srce.hr/file/264598",
+      "rights": "Citation only."
+    },
+    "dandolo-pastorello": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Ester Pastorello, RIS² XII/1 (1938–1958), pp. 224–232",
+      "url": "https://archive.org/details/rerumitalicarums121card",
+      "rights": "Internet Archive scan. Historical facts cited."
+    },
+    "gelichi-ferri-moine-2017": {
+      "title": "Sauro Gelichi, Margherita Ferri and Cecilia Moine · Venezia e la laguna tra IX e X secolo, SCISAM 8 (2017), p. 114: a house with land, oven and well near San Tommaso, 1096",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "rights": "Citation only. The publisher restricts redistribution of the PDF."
+    },
+    "corner-toma-1110": {
+      "title": "Corner · Ecclesiae Venetae VIII (1749), p. 107, “Phaletrus de confinio S. Thome” in the account of the translation of St Stephen",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004158?page=115",
+      "rights": "Citation only."
+    },
+    "corner-toma-1110-date": {
+      "title": "Corner · Ecclesiae Venetae VIII (1749), p. 110, the date of the translation of St Stephen, 25 May 1110",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004158?page=118",
+      "rights": "Citation only."
+    },
+    "corner-agnese-1081": {
+      "title": "Corner · Ecclesiae Venetae V (1749), p. 153, Pietro, parish priest of Sant’Agnese, in a parchment of 1081",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004155?page=169",
+      "rights": "Citation only."
+    },
+    "chronicon-salvatoris-parchments": {
+      "title": "Francesco de Gratia, Chronicon monasterii S. Salvatoris Venetiarum (1766), p. VIII, the editor’s report of surviving parchments of 1078, 1111, 1117 and 1127",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10006453?page=12",
+      "rights": "Citation only."
+    },
+    "chronicon-salvatoris-1078": {
+      "title": "Francesco de Gratia, Chronicon monasterii S. Salvatoris Venetiarum (1766), p. XII, Felice Mauro, parish priest in 1078",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10006453?page=16",
+      "rights": "Citation only."
+    },
+    "corner-salvador-1078": {
+      "title": "Corner · Ecclesiae Venetae II (1749), p. 244, Felice Mauro, parish priest of San Salvador in 1078, after Mozzagrugno",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004152?page=266",
+      "rights": "Citation only."
+    },
+    "cecchetti-1060": {
+      "title": "B. Cecchetti · La vita dei veneziani fino al 1200 (1870), p. 39, Sant’Apollinare, May 1060",
+      "url": "https://archive.org/details/bub_gb_8T03SNpi_ggC",
+      "rights": "Citation only."
+    },
+    "predelli-1060": {
+      "title": "R. Predelli · Le reliquie dell’archivio dell’Ordine teutonico in Venezia (1905), p. 6, n. 1, the burial grant of May 1060",
+      "url": "https://www.mgh-bibliothek.de/dokumente/a/a008125.pdf",
+      "rights": "Citation only."
+    },
+    "berton-aponal": {
+      "title": "N. Berton · La facciata della chiesa di Sant’Aponal (2023), pp. 11–12",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2025/09/8129_ATENEORivista_2023_II.pdf",
+      "rights": "Citation only."
+    },
+    "cantone-2016-porch": {
+      "title": "Valentina Cantone · On the Mosaic of the Main Porch of San Marco in Venice (2016), pp. 144–146",
+      "url": "https://publ.actual-art.org/aptha/en/article/view/10529",
+      "rights": "Citation only."
+    },
+    "mazzoleni-1084": {
+      "title": "J. Mazzoleni · Esempi di scritture cancelleresche, curiali e minuscole, pl. XVIII, p. 23, August 1084",
+      "url": "https://archive.org/details/esempidiscrittur00mazzuoft",
+      "rights": "Citation only."
+    },
+    "corner-1088": {
+      "title": "F. Corner · Ecclesiae Venetae III (1749), pp. 155–156, pledge of October 1088",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=175",
+      "rights": "Citation only."
+    },
+    "archivio-veneto-1156": {
+      "title": "Archivio Veneto VII (1874), no. XXV, pp. 361–362, July 1156",
+      "url": "https://archive.org/details/ArchivioVeneto7",
+      "rights": "Citation only."
+    },
+    "corner-angelo-1069": {
+      "title": "Corner · Ecclesiae Venetae III (1749), pp. 57–58, January 1069 or 1070",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=78",
+      "rights": "Citation only."
+    },
+    "corner-angelo-vii": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 57, seventh indiction",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=77",
+      "rights": "Citation only."
+    },
+    "corner-mauro-1084": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 63, deed of July 1084",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=83",
+      "rights": "Citation only."
+    },
+    "corner-angelo-titles": {
+      "title": "Corner · Ecclesiae Venetae, on the two titles of Sant’Angelo",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004163?page=299",
+      "rights": "Citation only."
+    },
+    "corner-1093-basso": {
+      "title": "Corner · Ecclesiae Torcellanae III, pp. 185–186. Grant to San Cipriano, January 1093",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=196",
+      "rights": "Citation only."
+    },
+    "loreo-1094": {
+      "title": "Privilege for Loreo, 1094, in Muratori, col. 253",
+      "url": "https://archive.org/details/RerumItalicarumScriptores12/page/n154/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-basso": {
+      "title": "Corner · Ecclesiae Venetae V, pp. 113–114. The two churches of San Basso",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004155?page=130",
+      "rights": "Citation only."
+    },
+    "corner-agata": {
+      "title": "Corner · Notizie storiche (1758), p. 348. The priest of Sant’Agata and the salt pans",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n417/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-paternian-1097": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 64, oath of the bishop-elect of Equilo, December 1097",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=84",
+      "rights": "Read on the page image, 26 December 2026."
     }
   },
   "features": [
@@ -119,24 +284,24 @@
         "coordinates": [
           [
             [
-              12.3268454,
-              45.4380482
+              12.326821,
+              45.4378251
             ],
             [
-              12.3270743,
-              45.4380679
+              12.32705,
+              45.4378435
             ],
             [
-              12.3270946,
-              45.4379518
+              12.3270688,
+              45.4377273
             ],
             [
-              12.3268657,
-              45.4379321
+              12.3268398,
+              45.4377089
             ],
             [
-              12.3268454,
-              45.4380482
+              12.326821,
+              45.4378251
             ]
           ]
         ]
@@ -153,8 +318,8 @@
           "it": "San Stin · prima chiesa"
         },
         "note": {
-          "en": "The division of the Badoer property at San Stin in April 1038, with stone corner markers and a public rio, names the place (Dorigo, from the Codice diplomatico veneziano, nr. 83; date B). The church burned in the fire of 1105 or 1106 and was demolished in 1810. The volume stands at the San Stin parish core, on the axis of the church parcel the 1808 register draws there (SD) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "La divisione della proprietà Badoer a San Stin nell’aprile 1038, con pietre di confine e un rio pubblico, nomina il luogo (Dorigo, dal Codice diplomatico veneziano, nr. 83; data B). La chiesa bruciò nell’incendio del 1105 o 1106 e fu demolita nel 1810. Il volume sorge sul nucleo parrocchiale di San Stin, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (SD) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "The division of the Badoer property at San Stin in April 1038, with stone corner markers and a public rio, names the place (Dorigo, from the Codice diplomatico veneziano, nr. 83; date B). The church burned in the fire of 28 January 1106 and was demolished in 1810. The volume stands inside the parcel of the later church in the 1808 register (SD) and follows its axis. That the early church stood on the same ground is inferred from this later parcel (position C). No plan of the early church survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La divisione della proprietà Badoer a San Stin nell’aprile 1038, con pietre di confine e un rio pubblico, nomina il luogo (Dorigo, dal Codice diplomatico veneziano, nr. 83; data B). La chiesa bruciò nell’incendio del 28 gennaio 1106 e fu demolita nel 1810. Il volume sorge entro la particella della chiesa più tarda nel catasto del 1808 (SD) e ne segue l’asse. Che la prima chiesa sorgesse sullo stesso terreno è dedotto da questa particella più tarda (posizione C). Non si conserva alcuna pianta della prima chiesa. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
         },
         "grades": {
           "position": "C",
@@ -168,7 +333,8 @@
           "dorigo-1995-buildings",
           "sanudo-1105-fire",
           "dorigo-1995-equilo",
-          "cadastre-1808-c1100"
+          "cadastre-1808-c1100",
+          "annales-venetici-breves"
         ],
         "site": "san-stin"
       }
@@ -301,24 +467,24 @@
         "coordinates": [
           [
             [
-              12.3284285,
-              45.4386393
+              12.3281435,
+              45.4385964
             ],
             [
-              12.3286,
-              45.4387476
+              12.3283188,
+              45.4387016
             ],
             [
-              12.3287115,
-              45.4386607
+              12.3284269,
+              45.4386126
             ],
             [
-              12.32854,
-              45.4385524
+              12.3282516,
+              45.4385074
             ],
             [
-              12.3284285,
-              45.4386393
+              12.3281435,
+              45.4385964
             ]
           ]
         ]
@@ -335,8 +501,8 @@
           "it": "Sant’Agostin · prima chiesa"
         },
         "note": {
-          "en": "A Tiepolo of the confinio of Sant’Agostino is recorded in 1088 (Castagnetti; date B), and the construction surface of about 1000 excavated there was probably laid for a first church. It burned in the fire of 1105 or 1106. The volume stands at the Sant’Agostin parish core, on the axis of the church parcel the 1808 register draws there (SG) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "Un Tiepolo del confinio di Sant’Agostino è attestato nel 1088 (Castagnetti; data B), e il piano di cantiere del 1000 circa scavato sul posto fu probabilmente steso per una prima chiesa. Bruciò nell’incendio del 1105 o 1106. Il volume sorge sul nucleo parrocchiale di Sant’Agostin, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (SG) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "A Tiepolo of the confinio of Sant’Agostino is recorded in 1088 (Castagnetti; date B), and the construction surface of about 1000 excavated there was probably laid for a first church. It burned in the fire of 28 January 1106. The foundations of the 12th-century church cut some of the first church’s graves (Bortoletto, p. 14), so the two shared at least part of the site. The volume stands inside the parcel of the later church in the 1808 register (SG) and follows its axis. Its exact place and direction are inferred from this later parcel (position C). No plan of the early church is known. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "Un Tiepolo del confinio di Sant’Agostino è attestato nel 1088 (Castagnetti; data B), e il piano di cantiere del 1000 circa scavato sul posto fu probabilmente steso per una prima chiesa. Bruciò nell’incendio del 28 gennaio 1106. Le fondazioni della chiesa del XII secolo tagliarono alcune tombe della prima chiesa (Bortoletto, p. 14), perciò le due condivisero almeno parte del sito. Il volume sorge entro la particella della chiesa più tarda nel catasto del 1808 (SG) e ne segue l’asse. Posizione esatta e orientamento sono dedotti da questa particella più tarda (posizione C). Non si conosce alcuna pianta della prima chiesa. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
         },
         "grades": {
           "position": "C",
@@ -348,11 +514,78 @@
         },
         "sourceIds": [
           "castagnetti-1992",
+          "bortoletto-2000",
           "sanudo-1105-fire",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100",
+          "annales-venetici-breves"
+        ],
+        "site": "sant-agostin"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3324548,
+              45.4379789
+            ],
+            [
+              12.3326433,
+              45.438072
+            ],
+            [
+              12.332739,
+              45.4379763
+            ],
+            [
+              12.3325505,
+              45.4378832
+            ],
+            [
+              12.3324548,
+              45.4379789
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sant-aponal-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Sant’Aponal · early church",
+          "it": "Sant’Aponal · prima chiesa"
+        },
+        "note": {
+          "en": "Cecchetti and Predelli describe a grant of burial ground in May 1060 to two men who helped pay for repairs to Sant’Apollinare. A deed of October 1088 names the church and its parish priest, Domenico Campulo. The parish appears in records of 1084 and 1156. The foundation date of 1034 is traditional. The model follows the axis of parcel RM in the 1808 register. The 13 × 18 m plan is an analogy with early churches at Equilo. The height of 7 m, roof and walls are conjectural. No tower is shown.",
+          "it": "Cecchetti e Predelli riferiscono che nel maggio 1060 fu concesso un terreno per la sepoltura a due uomini che avevano contribuito alle riparazioni di Sant’Apollinare. Un atto dell’ottobre 1088 nomina la chiesa e il suo pievano, Domenico Campulo. La parrocchia compare in documenti del 1084 e del 1156. La fondazione nel 1034 è di tradizione. Il modello segue l’asse della particella RM del catasto del 1808. La pianta di 13 × 18 m si basa sul confronto con le prime chiese di Equilo. L’altezza di 7 m, il tetto e le pareti sono ipotetici. Il campanile non è raffigurato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "cecchetti-1060",
+          "predelli-1060",
+          "mazzoleni-1084",
+          "corner-1088",
+          "archivio-veneto-1156",
+          "berton-aponal",
           "dorigo-1995-equilo",
           "cadastre-1808-c1100"
         ],
-        "site": "sant-agostin"
+        "site": "sant-aponal"
       }
     },
     {
@@ -457,8 +690,70 @@
           "it": "San Cassiano · prima chiesa"
         },
         "note": {
-          "en": "The church burned in the fire of 1105 or 1106, so it stood a few years before (date C); no earlier record was read. The volume stands at the San Cassiano parish core, on the axis of the church parcel the 1808 register draws there (RU) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "La chiesa bruciò nell’incendio del 1105 o 1106, perciò esisteva pochi anni prima (data C); non è stata letta alcuna attestazione precedente. Il volume sorge sul nucleo parrocchiale di San Cassiano, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (RU) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "In February 1070 the notary Domenico Saturnino is named as parish priest of San Cassiano (“Ecclesie S. Cassiani Plebanum”). The deed is dated 1069, indiction VIII, in the Venetian year that began in March. The church burned on 28 January 1106 (Annales Venetici breves), so it is drawn as standing at c. 1100 (date B). Its foundation date is unknown. The volume stands at the San Cassiano parish core, on the axis of the church parcel the 1808 register draws there (RU) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "Nel febbraio 1070 il notaio Domenico Saturnino è detto pievano di San Cassiano («Ecclesie S. Cassiani Plebanum»). L’atto è datato 1069, indizione VIII, secondo l’anno veneto che iniziava a marzo. La chiesa bruciò il 28 gennaio 1106 (Annales Venetici breves), perciò è disegnata come esistente intorno al 1100 (data B). La data di fondazione è ignota. Il volume sorge sul nucleo parrocchiale di San Cassiano, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (RU) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "corner-cassiano-1070",
+          "annales-venetici-breves",
+          "sanudo-1105-fire",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "san-cassiano"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3243679,
+              45.4407032
+            ],
+            [
+              12.324559,
+              45.4407937
+            ],
+            [
+              12.3246521,
+              45.4406968
+            ],
+            [
+              12.324461,
+              45.4406063
+            ],
+            [
+              12.3243679,
+              45.4407032
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-simeone-profeta-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Simeone Profeta · early church",
+          "it": "San Simeone Profeta · prima chiesa"
+        },
+        "note": {
+          "en": "In January 1081 the notary Tribuno Calvo is named as parish priest of “Sancti Simeonis”. The deed is dated 1080, indiction IV, in the Venetian year that began in March. It does not say which San Simeone. Corner’s list of priests places him at San Simeone Profeta, with Pietro Regino after him in 1090. We follow that identification, which is an inference (date C). The foundation date is unknown. The volume stands at the San Simeone Profeta parish core, aligned with the long walls of the church parcel in the 1808 register (SR), which also takes in attached rooms (position C). The early church’s exact site and orientation are unknown. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "Nel gennaio 1081 il notaio Tribuno Calvo è detto pievano «Sancti Simeonis». L’atto è datato 1080, indizione IV, secondo l’anno veneto che iniziava a marzo. Non precisa di quale San Simeone si tratti. L’elenco dei pievani di Corner lo colloca a San Simeone Profeta, seguito da Pietro Regino nel 1090. Seguiamo questa identificazione, che è un’inferenza (data C). La data di fondazione è ignota. Il volume sorge sul nucleo parrocchiale di San Simeone Profeta, allineato ai muri lunghi della particella della chiesa nel catasto del 1808 (SR), che comprende anche locali annessi (posizione C). L’ubicazione esatta e l’orientamento della prima chiesa sono ignoti. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
         },
         "grades": {
           "position": "C",
@@ -469,11 +764,12 @@
           "date": "C"
         },
         "sourceIds": [
-          "sanudo-1105-fire",
+          "corner-simeone-1081",
+          "corner-simeone-series",
           "dorigo-1995-equilo",
           "cadastre-1808-c1100"
         ],
-        "site": "san-cassiano"
+        "site": "san-simeone-profeta"
       }
     },
     {
@@ -517,8 +813,8 @@
           "it": "Santa Maria Mater Domini · prima chiesa"
         },
         "note": {
-          "en": "The church burned in the fire of 1105 or 1106, so it stood a few years before (date C); no earlier record was read. The volume stands at the Santa Maria Mater Domini parish core, on the axis of the church parcel the 1808 register draws there (SI) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "La chiesa bruciò nell’incendio del 1105 o 1106, perciò esisteva pochi anni prima (data C); non è stata letta alcuna attestazione precedente. Il volume sorge sul nucleo parrocchiale di Santa Maria Mater Domini, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (SI) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "The church burned in the fire of 28 January 1106, so it stood a few years before (date C); no earlier record was read. The volume stands at the Santa Maria Mater Domini parish core, on the axis of the church parcel the 1808 register draws there (SI) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La chiesa bruciò nell’incendio del 28 gennaio 1106, perciò esisteva pochi anni prima (data C); non è stata letta alcuna attestazione precedente. Il volume sorge sul nucleo parrocchiale di Santa Maria Mater Domini, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (SI) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
         },
         "grades": {
           "position": "C",
@@ -531,7 +827,8 @@
         "sourceIds": [
           "sanudo-1105-fire",
           "dorigo-1995-equilo",
-          "cadastre-1808-c1100"
+          "cadastre-1808-c1100",
+          "annales-venetici-breves"
         ],
         "site": "santa-maria-mater-domini"
       }
@@ -577,8 +874,8 @@
           "it": "Sant’Agata (San Boldo) · prima chiesa"
         },
         "note": {
-          "en": "The church burned in the fire of 1105 or 1106, so it stood a few years before (date C); no earlier record was read. Medieval-edges has no parish core for it, so the volume stands on the church the 1808 register draws as parcel 10740, “Chiesa soppressa de Santi Ubaldo, ed Agata”, demolished in 1826, on its axis (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
-          "it": "La chiesa bruciò nell’incendio del 1105 o 1106, perciò esisteva pochi anni prima (data C); non è stata letta alcuna attestazione precedente. I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sulla chiesa che il catasto del 1808 disegna come particella 10740, «Chiesa soppressa de Santi Ubaldo, ed Agata», demolita nel 1826, e ne segue l’asse (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+          "en": "Corner reports that a deed of 1088 names Marcello Ziani, parish priest of Sant’Agata, in connection with salt pans he had left to San Giorgio Maggiore. He identifies the church with San Boldo. The text survives here only in his summary. The church burned on 28 January 1106 and probably stood here around 1100 (date C). Medieval-edges has no parish core for it, so the volume stands on the church the 1808 register draws as parcel 10740, “Chiesa soppressa de Santi Ubaldo, ed Agata”, demolished in 1826, on its axis (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "Secondo Corner un atto del 1088 menziona Marcello Ziani, pievano di Sant’Agata, a proposito delle saline che aveva lasciato a San Giorgio Maggiore. Corner identifica la chiesa con San Boldo. Per l’atto disponiamo solo del suo riassunto. La chiesa bruciò il 28 gennaio 1106 e probabilmente sorgeva qui intorno al 1100 (data C). I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sulla chiesa che il catasto del 1808 disegna come particella 10740, «Chiesa soppressa de Santi Ubaldo, ed Agata», demolita nel 1826, e ne segue l’asse (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
         },
         "grades": {
           "position": "C",
@@ -591,7 +888,9 @@
         "sourceIds": [
           "sanudo-1105-fire",
           "dorigo-1995-equilo",
-          "cadastre-1808-c1100"
+          "cadastre-1808-c1100",
+          "annales-venetici-breves",
+          "corner-agata"
         ],
         "site": "sant-agata-san-boldo"
       }
@@ -678,8 +977,8 @@
           "it": "San Silvestro · la vigna"
         },
         "note": {
-          "en": "In 1070 the patriarch held a house with heated rooms on several floors at San Silvestro, granted with a vineyard, and in 1098 the vineyard was parcelled but not built on, its rent reserved for the church and its belfry. The packet reads this in Agazzi’s chapter, which cites no deed that was read here, so the date is C. The vineyard lay beside the church (position C); its outline and size are unknown, so it is a locator, not a drawn ground. It stays open: the conjectural houses keep off the ground nearest the church.",
-          "it": "Nel 1070 il patriarca teneva a San Silvestro una casa con stanze riscaldate su più piani, concessa con una vigna, e nel 1098 la vigna fu lottizzata ma non edificata, con la rendita riservata alla chiesa e al suo campanile. Il pacchetto lo legge nel capitolo di Agazzi, che non cita alcun atto letto qui, perciò la data è C. La vigna era accanto alla chiesa (posizione C); perimetro e misura sono ignoti, perciò è un indicatore, non un terreno disegnato. Resta aperta: le case congetturali stanno lontane dal terreno più vicino alla chiesa."
+          "en": "In February 1070 the patriarch of Grado was already granting plots inside the vineyard of San Silvestro (Corner III, pp. 59–61). Domenico Barucio and his brother paid 40 pounds, spent on restoring the patriarch’s main house, and owed the church five pounds of oil a year. They also owed the quintello, a payment to the church if the plot was sold. Agazzi says that by the late 11th century the whole vineyard was parcelled but not built on, and that in 1098 the quintello was set aside for repairs to the church and its belfry. The deed of 1098 was not read here, so the date is C. The vineyard belonged to the church and is placed beside it (position C); its outline and size are unknown, so it is a locator, not a drawn ground. It stays open: the conjectural houses keep off the ground nearest the church.",
+          "it": "Nel febbraio 1070 il patriarca di Grado concedeva già lotti all’interno della vigna di San Silvestro (Corner III, pp. 59–61). Domenico Barucio e suo fratello pagarono 40 lire, spese per restaurare la casa maggiore del patriarca, e dovevano alla chiesa cinque libbre d’olio l’anno. Dovevano anche il quintello, un pagamento alla chiesa in caso di vendita del lotto. Secondo Agazzi, alla fine dell’XI secolo l’intera vigna era lottizzata ma non edificata, e nel 1098 il quintello fu destinato ai restauri della chiesa e del suo campanile. L’atto del 1098 non è stato letto qui, perciò la data è C. La vigna apparteneva alla chiesa ed è collocata accanto a essa (posizione C); perimetro e misura sono ignoti, perciò è un indicatore, non un terreno disegnato. Resta aperta: le case congetturali stanno lontane dal terreno più vicino alla chiesa."
         },
         "grades": {
           "position": "C",
@@ -690,6 +989,7 @@
           "date": "C"
         },
         "sourceIds": [
+          "corner-cassiano-1070",
           "agazzi-2023"
         ],
         "site": "san-silvestro"
@@ -699,8 +999,8 @@
   "c1100SiteEvidence": {
     "san-zaccaria-early-church": {
       "note": {
-        "en": "The will of [829] names the monastery of San Zaccaria. The annals record the church and convent burning on 5 April 1106 (B). The map shows their site shortly before the fire. The building’s form is uncertain.",
-        "it": "Il testamento del [829] menziona il monastero di San Zaccaria. Gli annali registrano l’incendio della chiesa e del monastero il 5 aprile 1106 (B). La carta ne indica il sito poco prima dell’incendio. La forma dell’edificio è incerta."
+        "en": "The will of [829] names the monastery of San Zaccaria. The annals record the church and convent burning on 5 April 1106 (B). The 24 × 12 m outline marks a possible site beneath the old nuns’ church, located from the 1808 parcels DP and DO. The early church’s size is unknown.",
+        "it": "Il testamento del [829] menziona il monastero di San Zaccaria. Gli annali registrano l’incendio della chiesa e del monastero il 5 aprile 1106 (B). La sagoma di 24 × 12 m indica una possibile ubicazione sotto la chiesa vecchia delle monache, individuata grazie alle particelle DP e DO del 1808. Le dimensioni della prima chiesa sono ignote."
       },
       "grades": {
         "date": "B"
@@ -815,15 +1115,17 @@
     },
     "san-silvestro-early-church": {
       "note": {
-        "en": "Victor, its priest, became patriarch about 878 (date B). In 1070 the patriarch held a house with heated rooms on several floors here, and in 1098 the church’s vineyard was parcelled, its rent reserved for the church and its belfry (Agazzi). No belfry is drawn: no source gives its form. The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "Vittore, suo prete, divenne patriarca intorno all’878 (data B). Nel 1070 il patriarca vi teneva una casa con stanze riscaldate su più piani, e nel 1098 la vigna della chiesa fu lottizzata, con la rendita riservata alla chiesa e al suo campanile (Agazzi). Nessun campanile è disegnato: nessuna fonte ne dà la forma. Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "Victor, its priest, became patriarch about 878 (date B). A deed that Dorigo dates to 1070 entrusts its parish priest with San Silvestro and the church of San Giovanni or All Saints, which had a house, heated rooms with an upper floor and other heated rooms (Corner III, p. 57). In February 1070 the patriarch was restoring his main house (“domo majore”) and granting plots in the church’s vineyard. Dorigo thinks that house was probably the one with the heated rooms, but the deeds do not say so. In 1098 the quintello, a payment due when a plot was sold, was set aside for repairs to the church and its belfry (Agazzi). No belfry is drawn: no source gives its form. The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Vittore, suo prete, divenne patriarca intorno all’878 (data B). Un atto che Dorigo data al 1070 affida al pievano San Silvestro e la chiesa di San Giovanni o di Ognissanti, che aveva una casa, stanze riscaldate con un piano superiore e altre stanze riscaldate (Corner III, p. 57). Nel febbraio 1070 il patriarca restaurava la sua casa maggiore («domo majore») e concedeva lotti nella vigna della chiesa. Per Dorigo quella casa era probabilmente la stessa delle stanze riscaldate, ma gli atti non lo dicono. Nel 1098 il quintello, un pagamento dovuto alla vendita di un lotto, fu destinato ai restauri della chiesa e del suo campanile (Agazzi). Nessun campanile è disegnato: nessuna fonte ne dà la forma. Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
       },
       "grades": {
         "date": "B"
       },
       "sourceIds": [
         "john-the-deacon-c1000",
-        "agazzi-2023"
+        "agazzi-2023",
+        "corner-cassiano-1070",
+        "dorigo-1998-patriarchs"
       ]
     },
     "santa-maria-zobenigo-early-church": {
@@ -852,15 +1154,17 @@
     },
     "santi-apostoli-early-church": {
       "note": {
-        "en": "No record before 1100 names the church, but it burned in the fire of 1105 or 1106, and the deed of 1112 places the forum between San Bartolomeo and Santi Apostoli, so it is probable at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
-        "it": "Nessuna fonte anteriore al 1100 nomina la chiesa, ma bruciò nell’incendio del 1105 o 1106, e l’atto del 1112 colloca il foro tra San Bartolomeo e i Santi Apostoli, perciò è probabile intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+        "en": "In January 1093 Giovanni, archdeacon of Grado, signed a grant at Rialto as vicar of Santi Apostoli. This attests a church of that name (date B). The link to this site is inferred. The church burned on 28 January 1106. In 1112 a deed placed the forum between San Bartolomeo and Santi Apostoli. The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Nel gennaio 1093 Giovanni, arcidiacono di Grado, sottoscrisse a Rialto una concessione come vicario dei Santi Apostoli. È così attestata una chiesa con questo nome (data B). Il legame con questo sito è ipotetico. La chiesa bruciò il 28 gennaio 1106. Un atto del 1112 colloca il foro fra San Bartolomeo e i Santi Apostoli. Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
       },
       "grades": {
-        "date": "C"
+        "date": "B"
       },
       "sourceIds": [
         "dorigo-1995-buildings",
-        "sanudo-1105-fire"
+        "sanudo-1105-fire",
+        "annales-venetici-breves",
+        "corner-1093-basso"
       ]
     },
     "san-bartolomeo-early-church": {
@@ -926,13 +1230,50 @@
     },
     "san-paternian-early-church": {
       "note": {
-        "en": "Gelichi, Ferri and Moine cite a 10th-century document for San Paternian, near San Silvestro, which was not read (date C). The 1808 register draws the church as parcel 1264, demolished in 1871 for Campo Manin. The c. 1100 terrain still draws marsh there, and no disc of c. 1100 reaches it, so it stays a locator without a volume (position C).",
-        "it": "Gelichi, Ferri e Moine citano per San Paternian, vicino a San Silvestro, un documento del X secolo che non è stato letto (data C). Il catasto del 1808 disegna la chiesa come particella 1264, demolita nel 1871 per campo Manin. Il terreno del 1100 circa vi disegna ancora barena, e nessun disco del 1100 circa la raggiunge, perciò resta un indicatore senza volume (posizione C)."
+        "en": "In the oath of December 1097 Giovanni Causatorta is named as palace notary and parish priest of San Paternian (date B). The location and alignment follow parcel 1264 of the 1808 register, the later church demolished for Campo Manin in 1871 (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Nel giuramento del dicembre 1097 Giovanni Causatorta è detto notaio di palazzo e pievano di San Paternian (data B). Posizione e orientamento seguono la particella 1264 del catasto del 1808, la chiesa più tarda demolita nel 1871 per aprire campo Manin (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
       },
       "grades": {
-        "date": "C"
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
       },
-      "sourceIds": []
+      "sourceIds": [
+        "corner-paternian-1097",
+        "cadastre-1808-c1100",
+        "dorigo-1995-equilo"
+      ],
+      "kind": "building",
+      "height": 7,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3341491,
+              45.4353572
+            ],
+            [
+              12.3343659,
+              45.4354126
+            ],
+            [
+              12.3344229,
+              45.4353028
+            ],
+            [
+              12.3342061,
+              45.4352474
+            ],
+            [
+              12.3341491,
+              45.4353572
+            ]
+          ]
+        ]
+      }
     },
     "rialto-forum": {
       "kind": "locator",
@@ -1183,15 +1524,16 @@
     },
     "ducal-basilica": {
       "note": {
-        "en": "The church of Doge Domenico Contarini, begun by tradition in 1063 and consecrated in 1094 (the Procuratoria’s chronology; date C, the consecration record not read). It survives as the core of today’s basilica, so its Greek cross, five dome bays and three eastern apses give the plan and position (position A, footprint C as simplified). Lorenzoni describes its low domes and exposed brick: the model draws the brick walls to the springing of the domes at 19 m and low brick domes over them, the form drawn for c. 1200, carried back from the surviving fabric and the measured surveys (height and roof C). The marble skin, the raised lead-covered domes, the bronze horses and the marble and bronze west front are later. The west narthex drawn for c. 1200 is left out: no source read dates it to 1094. Mosaic work inside had begun in 1071–1084.",
-        "it": "La chiesa del doge Domenico Contarini, iniziata secondo la tradizione nel 1063 e consacrata nel 1094 (cronologia della Procuratoria; data C, senza lettura dell’atto di consacrazione). Sopravvive come nucleo della basilica attuale, perciò la croce greca, le cinque campate cupolate e le tre absidi orientali ne danno pianta e posizione (posizione A, impronta C in forma semplificata). Lorenzoni ne descrive le basse cupole e la muratura a mattoni a vista: il modello disegna i muri di laterizio fino all’imposta delle cupole a 19 m e sopra basse cupole in laterizio, la forma disegnata per il 1200 circa, riportata dalla fabbrica superstite e dai rilievi (altezza e copertura C). Il rivestimento marmoreo, le cupole rialzate coperte di piombo, i cavalli di bronzo e la facciata occidentale in marmo e bronzo sono più tardi. Il nartece occidentale disegnato per il 1200 circa è omesso: nessuna fonte letta lo data al 1094. All’interno i mosaici erano iniziati nel 1071–1084."
+        "en": "Tradition dates the start of Doge Domenico Contarini’s church to 1063. The Annales Venetici breves record its dedication on 8 October 1094 (p. 70, date B). It survives as the core of today’s basilica, so its Greek cross, five dome bays and three eastern apses give the plan and position (position A, footprint C as simplified). Lorenzoni describes its low domes and exposed brick: the model draws the brick walls to the springing of the domes at 19 m and low brick domes over them, the form drawn for c. 1200, carried back from the surviving fabric and the measured surveys (height and roof C). The marble skin, the raised lead-covered domes, the bronze horses and the marble and bronze west front are later. The west narthex can be hidden to compare the two readings. Mosaic work inside had begun in 1071–1084.",
+        "it": "La tradizione fa risalire al 1063 l’inizio della chiesa del doge Domenico Contarini. Gli Annales Venetici breves ne registrano la dedicazione l’8 ottobre 1094 (p. 70, data B). Sopravvive come nucleo della basilica attuale, perciò la croce greca, le cinque campate cupolate e le tre absidi orientali ne danno pianta e posizione (posizione A, impronta C in forma semplificata). Lorenzoni ne descrive le basse cupole e la muratura a mattoni a vista: il modello disegna i muri di laterizio fino all’imposta delle cupole a 19 m e sopra basse cupole in laterizio, la forma disegnata per il 1200 circa, riportata dalla fabbrica superstite e dai rilievi (altezza e copertura C). Il rivestimento marmoreo, le cupole rialzate coperte di piombo, i cavalli di bronzo e la facciata occidentale in marmo e bronzo sono più tardi. Il nartece occidentale si può nascondere per confrontare le due letture. All’interno i mosaici erano iniziati nel 1071–1084."
       },
       "grades": {
-        "date": "C"
+        "date": "B"
       },
       "sourceIds": [
         "procuratoria-chronology",
-        "lorenzoni"
+        "lorenzoni",
+        "annales-venetici-breves"
       ]
     },
     "torcello-cathedral-orseolo": {
@@ -1319,6 +1661,221 @@
       },
       "grades": {
         "date": "B"
+      },
+      "sourceIds": []
+    },
+    "san-marcuola-early-church": {
+      "note": {
+        "en": "Domenico Stornato and his relatives gave marsh and water to the church of “S. Hermacore, & S. Johannis Baptiste de Luprio”, Sant’Ermagora, later San Marcuola. Corner prints the date as January 1070, indiction III, from a later copy. The year and indiction disagree: the possible years are 1065, 1070, 1071 and 1080, all before 1100 (date B). In October 1090 a deed cited by Besta names the “rivo sancti Hermacore”, a canal and not the building. Dandolo says the church was newly built when relics of John the Baptist were placed there. He gives no date for that, only that Bishop Vitale Michiel, from 1108, later searched the altar for them. Whether the building of c. 1100 was that one is unknown. The volume stands at the San Marcuola parish core, on the axis of the church parcel the 1808 register draws there (HV) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "Domenico Stornato e i suoi parenti donarono palude e acqua alla chiesa di «S. Hermacore, & S. Johannis Baptiste de Luprio», Sant’Ermagora, poi San Marcuola. Corner stampa la data gennaio 1070, indizione III, da una copia più tarda. Anno e indizione non concordano: gli anni possibili sono 1065, 1070, 1071 e 1080, tutti anteriori al 1100 (data B). Nell’ottobre 1090 un atto citato da Besta nomina il «rivo sancti Hermacore», un rio e non l’edificio. Dandolo dice che la chiesa era costruita da poco quando vi furono deposte reliquie di Giovanni Battista. Non ne dà la data: dice solo che il vescovo Vitale Michiel, dal 1108, le cercò poi nell’altare. Non si sa se l’edificio del 1100 circa fosse quello. Il volume sorge sul nucleo parrocchiale di San Marcuola, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (HV) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "corner-marcuola-1070",
+        "besta-1899",
+        "dandolo-pastorello"
+      ]
+    },
+    "san-trovaso-early-church": {
+      "note": {
+        "en": "In June 1041 the patriarch of Grado and the bishop of Olivolo agreed to hold the church of Santi Gervasio e Protasio, later San Trovaso, jointly. Corner prints an old copy without subscriptions. The church burned on 5 April 1106 (Annales Venetici breves), so it is drawn as standing at c. 1100 (date B). The agreement places it “de rivo mennolario”, a canal not yet located, so the link with the later site is an inference. The volume stands at the San Trovaso parish core, on the axis of the church parcel the 1808 register draws there (VO) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "Nel giugno 1041 il patriarca di Grado e il vescovo di Olivolo si accordarono per tenere in comune la chiesa dei Santi Gervasio e Protasio, poi San Trovaso. Corner stampa una copia antica priva di sottoscrizioni. La chiesa bruciò il 5 aprile 1106 (Annales Venetici breves), perciò è disegnata come esistente intorno al 1100 (data B). L’accordo la colloca «de rivo mennolario», un rio non ancora localizzato: il legame con il sito più tardo è quindi un’inferenza. Il volume sorge sul nucleo parrocchiale di San Trovaso, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (VO) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "corner-trovaso-1041",
+        "annales-venetici-breves"
+      ]
+    },
+    "san-daniele-early-church": {
+      "note": {
+        "en": "In November 1084 Marina Bugari gave away two salt pans at Pellestrina and reserved a yearly payment of salt from each to the church of San Daniele (Corner IV, pp. 184–185). The deed does not say where the church stood. In June 1138 San Daniele is placed “in castello” (CDV nr. 881, read through Dorigo). That the two records mean the same church is an inference (date C). No separate 1808 church row was found: the convent’s parcel 8894 covers the site (Sommarioni, reg. 5, p. 37). The volume stands in the north-east range of that parcel, on the western bank of the Rielo de San Daniel. The place is inferred from Ughi’s plan of c. 1729 and de’ Barbari’s view of 1500, which show the church beside the convent on that bank (position C). The bearing of 109° follows the later site and is also inferred. No source shows that the later church kept the medieval outline or place. No medieval plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "Nel novembre 1084 Marina Bugari donò due saline a Pellestrina, riservando su ciascuna un censo annuo in sale alla chiesa di San Daniele (Corner IV, pp. 184–185). L’atto non dice dove sorgesse la chiesa. Nel giugno 1138 San Daniele è collocata «in castello» (CDV nr. 881, letto tramite Dorigo). Che i due documenti indichino la stessa chiesa è un’inferenza (data C). Nel registro del 1808 non è stata trovata una voce distinta per la chiesa: la particella 8894 del convento comprende il sito (Sommarioni, reg. 5, p. 37). Il volume sorge nell’ala nord-orientale di quella particella, sulla riva occidentale del rielo de San Daniel. Il luogo è dedotto dalla pianta di Ughi del 1729 circa e dalla veduta di de’ Barbari del 1500, che mostrano la chiesa accanto al convento su quella riva (posizione C). Anche l’orientamento di 109° è dedotto dal sito più tardo. Nessuna fonte dimostra che la chiesa più tarda conservasse il perimetro o il luogo di quella medievale. Non si conserva alcuna pianta medievale. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "corner-daniele-1084",
+        "dorigo-1995-buildings"
+      ]
+    },
+    "san-toma-early-church": {
+      "note": {
+        "en": "In 1096 a house with land, an oven and a well is recorded near San Tommaso, later San Tomà (Gelichi, Ferri and Moine 2017, p. 114). The original deed is not identified, and the record names the place, not the building. The account of the translation of St Stephen, dated 25 May 1110, lists “Phaletrus de confinio S. Thome” among the men on the ship (Corner VIII, pp. 107 and 110). That the church stood at c. 1100 is therefore an inference (date C). Its foundation date is unknown. The volume stands at the San Tomà parish core, on the axis of the church parcel the 1808 register draws there (TK) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "Nel 1096 è attestata una casa con terreno, forno e pozzo presso San Tommaso, poi San Tomà (Gelichi, Ferri e Moine 2017, p. 114). L’atto originale non è identificato, e la notizia nomina il luogo, non l’edificio. Il racconto della traslazione di santo Stefano, datata 25 maggio 1110, elenca «Phaletrus de confinio S. Thome» fra gli uomini a bordo della nave (Corner VIII, pp. 107 e 110). Che la chiesa esistesse intorno al 1100 è quindi un’inferenza (data C). La data di fondazione è ignota. Il volume sorge sul nucleo parrocchiale di San Tomà, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (TK) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "gelichi-ferri-moine-2017",
+        "corner-toma-1110",
+        "corner-toma-1110-date",
+        "dorigo-1995-equilo"
+      ]
+    },
+    "sant-agnese-early-church": {
+      "note": {
+        "en": "Corner reports a parchment of 1081 that names Pietro as parish priest of Sant’Agnese (V, p. 153). He does not print its text or report a foundation date from it. The church burned on 5 April 1106 (Annales Venetici breves), so it is drawn as standing at c. 1100 (date C). Its foundation date is unknown. The volume stands on the centroid of the church the 1808 register draws as parcel VS, “Chiesa Parrocchiale di Sant’Agnese”, on its axis (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "Corner riferisce di una pergamena del 1081 che nomina Pietro pievano di Sant’Agnese (V, p. 153). Non ne stampa il testo e non ne riporta alcuna data di fondazione. La chiesa bruciò il 5 aprile 1106 (Annales Venetici breves), perciò è disegnata come esistente intorno al 1100 (data C). La data di fondazione è ignota. Il volume sorge sul baricentro della chiesa che il catasto del 1808 disegna come particella VS, “Chiesa Parrocchiale di Sant’Agnese”, e ne segue l’asse (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "corner-agnese-1081",
+        "annales-venetici-breves",
+        "dorigo-1995-equilo"
+      ]
+    },
+    "san-salvador-early-church": {
+      "note": {
+        "en": "The chronicle of the monastery of San Salvador names Felice Mauro as parish priest in 1078 (1766 edition, p. XII). Its editor says that the parchment of that year survived, but does not print it (p. VIII). Corner repeats the name from Mozzagrugno (II, p. 244). Murano also had a church of San Salvatore, built by the judge Domenico Mauro. Without the text of the parchment, we cannot rule out a confusion between the two. That the church at Rialto stood at c. 1100 is therefore an inference (date C). Its foundation date is unknown. The volume stands at the San Salvador parish core, on the axis of the church parcel the 1808 register draws there (H) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+        "it": "La cronaca del monastero di San Salvador nomina Felice Mauro come pievano nel 1078 (edizione del 1766, p. XII). Il curatore dice che la pergamena di quell’anno si conservava, ma non la stampa (p. VIII). Corner riprende il nome da Mozzagrugno (II, p. 244). Anche a Murano c’era una chiesa di San Salvatore, fatta costruire dal giudice Domenico Mauro. Senza il testo della pergamena non si può escludere una confusione fra le due. Che la chiesa di Rialto esistesse intorno al 1100 è quindi un’inferenza (data C). La data di fondazione è ignota. Il volume sorge sul nucleo parrocchiale di San Salvador, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (H) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "chronicon-salvatoris-1078",
+        "chronicon-salvatoris-parchments",
+        "corner-salvador-1078",
+        "castagnetti-1992",
+        "dorigo-1995-equilo"
+      ]
+    },
+    "ducal-basilica-west": {
+      "note": {
+        "en": "The west porch may already have stood around 1100. Zuliani assigns a two-storey porch to Contarini’s building programme. Lorenzoni describes an atrium on the west side, and Dandolo, writing much later, places the burial of Doge Vitale Michiel in the atrium in 1102. None of this establishes completion by the dedication in 1094. The alternative follows Polacco’s later dating of the outer portal. The model takes the position, plan and height from the surviving basilica and shows one storey with a terrace above 10 m of exposed brickwork. The arrangement of the four openings is projected back from the twelfth century. All six grades are C.",
+        "it": "Il portico occidentale poteva già esistere intorno al 1100. Zuliani attribuisce al programma edilizio di Contarini un portico a due piani. Lorenzoni descrive un atrio sul lato ovest e Dandolo, scrivendo molto più tardi, vi colloca la sepoltura del doge Vitale Michiel nel 1102. Non sappiamo se fosse già finito alla dedicazione del 1094. La lettura alternativa segue la datazione più tarda del portale esterno proposta da Polacco. Posizione, pianta e altezza derivano dalla basilica superstite. Il modello ipotizza un solo piano con una terrazza sopra muri di laterizio a vista alti 10 m e retrodata la disposizione dei quattro varchi del XII secolo. Tutti e sei i gradi sono C."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "dandolo-pastorello",
+        "lorenzoni-1992",
+        "procuratoria-facade",
+        "cantone-2016-porch",
+        "lorenzoni-2000-venezia"
+      ]
+    },
+    "san-provolo-early-church": {
+      "note": {
+        "en": "The annals name San Provolo among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). Medieval-edges has no parish core for it, so the volume stands on the centroid of the church the 1808 register draws as parcel 3758, “Chiesa di S. Provolo”, on its axis (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Gli annali includono San Provolo tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sul baricentro della chiesa che il catasto del 1808 disegna come particella 3758, “Chiesa di S. Provolo”, e ne segue l’asse (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "san-basso-early-church": {
+      "note": {
+        "en": "In January 1093 a priest of San Basso named Giovanni signed a grant to San Cipriano. A vicar of the same name served the ducal palace in 1094. That office points to the church by San Marco, though a convent at Malamocco also bore the name. The annals name San Basso among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). The marker follows parcel 2207 of the 1808 register, north of the basilica (position C). This later parcel is narrower than the standard church model and the early plan is unknown.",
+        "it": "Nel gennaio 1093 Giovanni, pievano di San Basso, sottoscrisse una concessione a San Cipriano. Nel 1094 un vicario dello stesso nome era notaio del palazzo ducale. La carica fa pensare alla chiesa presso San Marco, anche se il nome indicava anche un monastero a Malamocco. Gli annali includono San Basso tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). Il punto segue la particella 2207 del catasto del 1808, a nord della basilica (posizione C). La particella più tarda è più stretta del modello di chiesa e la pianta antica è ignota."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "corner-1093-basso",
+        "loreo-1094",
+        "corner-basso"
+      ]
+    },
+    "san-geminiano-early-church": {
+      "note": {
+        "en": "The old church stood beside the rio Batario before the Piazza was enlarged. Walls and graves found in the square do not establish its exact site or plan. The annals name San Geminiano among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). The approximate location is borrowed from the settlement model. The east–west axis is a conjecture (C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Prima dell’ampliamento della Piazza la chiesa sorgeva presso il rio Batario. I muri e le tombe rinvenuti in Piazza non ne fissano né il sito preciso né la pianta. Gli annali includono San Geminiano tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). La posizione approssimativa deriva dal modello insediativo. L’asse est–ovest è ipotetico (C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "sant-angelo-early-church": {
+      "note": {
+        "en": "A deed of January 1069 or 1070 calls Tino parish priest of San Michele Arcangelo. The opening gives the seventh indiction, the close the eighth. In July 1084 Tino signs for San Mauro. Corner’s identification of the two churches with Sant’Angelo remains uncertain. The annals name Sant’Angelo among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). Medieval-edges has no parish core for it, so the volume stands on the centroid of the church the 1808 register draws as parcel M, “Chiesa Parrocchiale di S. Angelo”, demolished in 1837, on its axis (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Un atto del gennaio 1069 o 1070 chiama Tino pievano di San Michele Arcangelo. All’inizio compare l’indizione settima, alla fine l’ottava. Nel luglio 1084 Tino firma per San Mauro. Resta incerta l’identificazione delle due chiese con Sant’Angelo proposta da Corner. Gli annali includono Sant’Angelo tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sul baricentro della chiesa che il catasto del 1808 disegna come particella M, “Chiesa Parrocchiale di S. Angelo”, demolita nel 1837, e ne segue l’asse (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "corner-angelo-1069",
+        "corner-angelo-vii",
+        "corner-mauro-1084",
+        "corner-angelo-titles"
+      ]
+    },
+    "san-maurizio-early-church": {
+      "note": {
+        "en": "The annals name San Maurizio among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). Medieval-edges has no parish core for it, so the volume stands on the centroid of the church the 1808 register draws as parcel G, “Chiesa Parrocchiale di S. Maurizio”, on its axis (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Gli annali includono San Maurizio tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sul baricentro della chiesa che il catasto del 1808 disegna come particella G, “Chiesa Parrocchiale di S. Maurizio”, e ne segue l’asse (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "san-vidal-early-church": {
+      "note": {
+        "en": "The annals name San Vidal among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). Medieval-edges has no parish core for it, so the volume stands on the centroid of the church the 1808 register draws as parcel BB, “Chiesa di S. Vitale”, on its axis (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Gli annali includono San Vidal tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sul baricentro della chiesa che il catasto del 1808 disegna come particella BB, “Chiesa di S. Vitale”, e ne segue l’asse (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "san-barnaba-early-church": {
+      "note": {
+        "en": "The annals name San Barnaba among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). Medieval-edges has no parish core for it, so the volume stands on the centroid of the church the 1808 register draws as parcel VE, “Chiesa Parrocchiale di San Barnaba”, on its axis (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Gli annali includono San Barnaba tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sul baricentro della chiesa che il catasto del 1808 disegna come particella VE, “Chiesa Parrocchiale di San Barnaba”, e ne segue l’asse (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "san-basilio-early-church": {
+      "note": {
+        "en": "The annals name San Basilio (San Basegio) among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). Medieval-edges has no parish core for it, so the volume stands on the centroid of the church the 1808 register draws as parcel UT, “Chiesa di San Basilio”, a subsidiary of San Trovaso, demolished in the 19th century, on its axis (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Gli annali includono San Basilio (San Basegio) tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sul baricentro della chiesa che il catasto del 1808 disegna come particella UT, “Chiesa di San Basilio”, succursale di San Trovaso, demolita nel XIX secolo, e ne segue l’asse (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "angelo-raffaele-early-church": {
+      "note": {
+        "en": "The annals name Angelo Raffaele among the churches that burned with nearby houses on 5 April 1106. We infer that it already stood here around 1100 (date C). The volume stands at the Angelo Raffaele parish core, on the axis of the church parcel the 1808 register draws there (UM) (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Gli annali includono Angelo Raffaele tra le chiese bruciate con le case vicine il 5 aprile 1106. Si presume che sorgesse qui già intorno al 1100 (data C). Il volume sorge sul nucleo parrocchiale di Angelo Raffaele, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (UM) (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "san-nicolo-dei-mendicoli-early-church": {
+      "note": {
+        "en": "The annals name San Nicolò of Dorsoduro in the fire of 5 April 1106. We infer that this was San Nicolò dei Mendicoli and that it already stood here around 1100 (date C). The volume stands at the San Nicolò dei Mendicoli parish core, on the axis of the church parcel the 1808 register draws there (UI) (position C). The 13 × 18 m footprint including the porch follows the three-aisled churches of Equilo (C). The flat top at 7 m marks the height of their nave eaves. The real height, roof and wall materials are unknown (D).",
+        "it": "Gli annali menzionano San Nicolò di Dorsoduro nell’incendio del 5 aprile 1106. Si ipotizza che fosse San Nicolò dei Mendicoli e che sorgesse qui già intorno al 1100 (data C). Il volume sorge sul nucleo parrocchiale di San Nicolò dei Mendicoli, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (UI) (posizione C). L’impronta di 13 × 18 m, portico compreso, segue le chiese a tre navate di Equilo (C). La sommità piana a 7 m indica la quota di gronda della navata centrale di quel tipo. Altezza effettiva, tetto e materiali delle pareti sono ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
       },
       "sourceIds": []
     }

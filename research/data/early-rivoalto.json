@@ -140,9 +140,14 @@
       "rights": "Citation only."
     },
     "cadastre-1808": {
-      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the churches of San Moisè, San Severo (parcel 3786) and San Gregorio",
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the churches of San Moisè, San Severo (parcel 3786), San Gregorio and San Pietro di Castello (parcel CL) and the convent and church of San Zaccaria (parcels DP and DO)",
       "url": "https://doi.org/10.5281/zenodo.16761169",
       "rights": "CC BY 4.0. Parcel outlines locate and orient the later churches."
+    },
+    "annales-p71": {
+      "title": "Annales Venetici breves, MGH Scriptores 14, p. 71: the earthquake and fire of 3 January 1117 and the fire at San Pietro of 17 December 1120",
+      "url": "https://archive.org/details/gri_33125006186684/page/71/mode/1up",
+      "rights": "Citation only."
     },
     "saame-venezia-2": {
       "title": "Privilege of Agnello and Giustiniano Particiaco for San Servolo and Sant’Ilario (819), 14th-century copy · SAAME, Venezia 2",
@@ -185,7 +190,7 @@
       "rights": "Citation only."
     },
     "cadastre-1808-c1000": {
-      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the churches of San Zulian, San Silvestro, Santa Maria Zobenigo, Santi Apostoli, San Bartolomeo, Santa Maria Formosa and San Samuele, and San Paternian (parcel 1264)",
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the churches of San Zulian, San Silvestro, Santa Maria Zobenigo, Santi Apostoli, San Bartolomeo, Santa Maria Formosa and San Samuele, San Paternian (parcel 1264) and San Zan Degolà (parcel 11076)",
       "url": "https://doi.org/10.5281/zenodo.16761169",
       "rights": "CC BY 4.0. Parcel outlines locate and orient the later churches."
     },
@@ -198,6 +203,26 @@
       "title": "OpenStreetMap · San Giorgio Maggiore",
       "url": "https://www.openstreetmap.org/way/138804537",
       "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern site anchor."
+    },
+    "corner-san-matteo-1166": {
+      "title": "Corner · Ecclesiae Venetae III, p. 179: Sidiana Sanudo’s gift of land to San Matteo and its parish priests, September 1166",
+      "url": "https://archive.org/details/ecclesiaeveneta02corngoog/page/n215/mode/1up",
+      "rights": "Internet Archive scan of the 1749 edition. Historical facts cited."
+    },
+    "corner-san-matteo-priests": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 176, the parish priests of San Matteo from 1312",
+      "url": "https://archive.org/details/ecclesiaeveneta02corngoog/page/n212/mode/1up",
+      "rights": "Internet Archive scan of the 1749 edition. Historical facts cited."
+    },
+    "san-nicolo-survey-2025": {
+      "title": "Lazzaretto et al., San Nicolò del Lido (2025), pp. 2990–2993: beam seats, length and width of the Romanesque basilica",
+      "url": "https://doi.org/10.3280/oa-1430-c910",
+      "rights": "Citation and reported measurements only. The published figures and model retain their original rights."
+    },
+    "cadastre-1808-san-matteo": {
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the church parcel of San Matteo, RT (way/16770)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. The parcel outline locates and orients the later church."
     }
   },
   "features": [
@@ -776,11 +801,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.3596946, 45.4344622],
-            [12.3600285, 45.434525],
-            [12.3599854, 45.4346378],
-            [12.3596515, 45.434575],
-            [12.3596946, 45.4344622]
+            [12.359648, 45.4345519],
+            [12.3599577, 45.4344435],
+            [12.360032, 45.4345481],
+            [12.3597223, 45.4346565],
+            [12.359648, 45.4345519]
           ]
         ]
       },
@@ -797,8 +822,8 @@
           "it": "Olivolo · cattedrale di San Pietro"
         },
         "note": {
-          "en": "Orso’s will of 853, preserved in an 11th-century copy, says he built the cathedral from its foundations. Lorenzoni infers construction c. 822–823 and consecration c. 831–832. The early cathedral’s plan, elevation and materials are unknown. The model is an inferred volume at the modern church site.",
-          "it": "Il testamento di Orso dell’853, conservato in una copia dell’XI secolo, ricorda che costruì la cattedrale dalle fondamenta. Lorenzoni propone una costruzione intorno all’822–823 e una consacrazione intorno all’831–832. Pianta, alzato e materiali della prima cattedrale sono ignoti. Il modello propone un volume indicativo sul sito della chiesa attuale."
+          "en": "Orso’s will of 853, preserved in an 11th-century copy, says he built the cathedral from its foundations. Lorenzoni infers construction c. 822–823 and consecration c. 831–832. The early cathedral’s plan, elevation and materials are unknown. The model is an inferred volume at the modern church site. Its long axis, 116.5° clockwise from north, follows the church the 1808 cadastre draws there and the present one. That is an inference from the continuity of the site (position C): both outlines show the church rebuilt in 1596–1619, and no plan of an earlier one is known. A further doubt applies before 1120: Orso’s cathedral burned on 17 December 1120, and no source read says that its replacement kept the same axis. The 27 × 13 m size is assumed, not measured (footprint C).",
+          "it": "Il testamento di Orso dell’853, conservato in una copia dell’XI secolo, ricorda che costruì la cattedrale dalle fondamenta. Lorenzoni propone una costruzione intorno all’822–823 e una consacrazione intorno all’831–832. Pianta, alzato e materiali della prima cattedrale sono ignoti. Il modello propone un volume indicativo sul sito della chiesa attuale. L’asse maggiore, a 116,5° da nord in senso orario, segue la chiesa che il catasto del 1808 vi disegna e quella attuale. È una deduzione dalla continuità del sito (posizione C): entrambi i perimetri mostrano la chiesa ricostruita nel 1596–1619, e di una precedente non si conosce alcuna pianta. Prima del 1120 si aggiunge un altro dubbio: la cattedrale di Orso bruciò il 17 dicembre 1120, e nessuna fonte letta dice che quella nuova ne abbia mantenuto l’asse. Le dimensioni, 27 × 13 m, sono ipotizzate, non misurate (impronta C)."
         },
         "grades": {
           "position": "C",
@@ -811,7 +836,9 @@
         "sourceIds": [
           "orso-will",
           "lorenzoni-1992",
-          "osm-san-pietro"
+          "osm-san-pietro",
+          "cadastre-1808",
+          "annales-p71"
         ],
         "site": "olivolo"
       }
@@ -875,11 +902,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.343163, 45.4346917],
-            [12.3434624, 45.4346432],
-            [12.343497, 45.4347483],
-            [12.3431976, 45.4347968],
-            [12.343163, 45.4346917]
+            [12.3434509, 45.4345841],
+            [12.3437578, 45.4345879],
+            [12.3437551, 45.4346959],
+            [12.3434482, 45.4346921],
+            [12.3434509, 45.4345841]
           ]
         ]
       },
@@ -896,8 +923,8 @@
           "it": "San Zaccaria · chiesa del monastero"
         },
         "note": {
-          "en": "Giustiniano Particiaco’s will, usually dated to 829 and preserved in a 14th-century copy, attests the monastery and records earlier gifts of land and liturgical furnishings. Lorenzoni tentatively dates a mosaic fragment below the San Tarasio chapel floor to the ninth century and mentions a possible short stretch of wall. Barral i Altet dates the medieval pavement in the San Tarasio chapel to the first half of the twelfth century. Whether the lower fragment Lorenzoni cites belongs to an earlier floor remains uncertain. The volume marks the vicinity of the present church. The c. 840 plan, wall height and fabric, and roof remain unknown.",
-          "it": "Il testamento di Giustiniano Particiaco, datato di solito all’829 e conservato in una copia del XIV secolo, attesta il monastero e registra precedenti donazioni di terre e arredi liturgici. Lorenzoni attribuisce in via ipotetica al IX secolo un frammento di mosaico sotto il pavimento della cappella di San Tarasio e menziona un possibile breve tratto di muro. Barral i Altet data alla prima metà del XII secolo il pavimento medievale della cappella di San Tarasio. Resta incerto se il frammento più basso citato da Lorenzoni appartenga a un pavimento precedente. Il volume indica l’area della chiesa attuale. Restano ignoti la pianta, l’altezza e i materiali dei muri e la copertura della chiesa intorno all’840."
+          "en": "Giustiniano Particiaco’s will, usually dated to 829 and preserved in a 14th-century copy, attests the monastery and records earlier gifts of land and liturgical furnishings. Lorenzoni tentatively dates a mosaic fragment below the San Tarasio chapel floor to the ninth century and mentions a possible short stretch of wall. Barral i Altet dates the medieval pavement in the San Tarasio chapel to the first half of the twelfth century. Whether the lower fragment Lorenzoni cites belongs to an earlier floor remains uncertain. The 24 × 12 m outline marks a possible site beneath the old nuns’ church, located from the 1808 parcels DP and DO. The early church’s size is unknown. The c. 840 plan, wall height and fabric, and roof remain unknown.",
+          "it": "Il testamento di Giustiniano Particiaco, datato di solito all’829 e conservato in una copia del XIV secolo, attesta il monastero e registra precedenti donazioni di terre e arredi liturgici. Lorenzoni attribuisce in via ipotetica al IX secolo un frammento di mosaico sotto il pavimento della cappella di San Tarasio e menziona un possibile breve tratto di muro. Barral i Altet data alla prima metà del XII secolo il pavimento medievale della cappella di San Tarasio. Resta incerto se il frammento più basso citato da Lorenzoni appartenga a un pavimento precedente. La sagoma di 24 × 12 m indica una possibile ubicazione sotto la chiesa vecchia delle monache, individuata grazie alle particelle DP e DO del 1808. Le dimensioni della prima chiesa sono ignote. Restano ignoti la pianta, l’altezza e i materiali dei muri e la copertura della chiesa intorno all’840."
         },
         "grades": {
           "position": "C",
@@ -912,7 +939,8 @@
           "lorenzoni-1992",
           "barral-san-zaccaria-pavement",
           "gelichi-ferri-moine-2017",
-          "osm-san-zaccaria"
+          "osm-san-zaccaria",
+          "cadastre-1808"
         ],
         "site": "san-zaccaria"
       }
@@ -1294,8 +1322,8 @@
           "it": "San Giorgio Maggiore · chiesa del monastero"
         },
         "note": {
-          "en": "In 982 the doge granted the church of San Giorgio, with its buildings, books, vineyard, marsh and a former palace mill, to the monk Giovanni Morosini, who founded the Benedictine monastery (date B). The volume stands at the parish core on the island, laid east–west by conjecture, since the 1808 cadastre does not cover the island (position C). The monastery buildings are not drawn. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
-          "it": "Nel 982 il doge concesse la chiesa di San Giorgio, con edifici, libri, vigna, barene e un antico mulino del palazzo, al monaco Giovanni Morosini, che vi fondò il monastero benedettino (data B). Il volume sorge sul nucleo parrocchiale dell’isola, orientato da est a ovest per congettura, perché il catasto del 1808 non copre l’isola (posizione C). Gli edifici del monastero non sono disegnati. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+          "en": "On 20 December 982 the doge granted the church of San Giorgio, with its buildings, books, vineyard, marsh and the lake where a palace mill had stood, to the monk Giovanni Morosini, who founded the Benedictine monastery (date B). The volume stands at the parish core on the island, laid east–west by conjecture, since the 1808 cadastre does not cover the island (position C). The monastery buildings are not drawn. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Il 20 dicembre 982 il doge concesse la chiesa di San Giorgio, con edifici, libri, vigna, barene e il lago dove sorgeva un mulino del palazzo, al monaco Giovanni Morosini, che vi fondò il monastero benedettino (data B). Il volume sorge sul nucleo parrocchiale dell’isola, orientato da est a ovest per congettura, perché il catasto del 1808 non copre l’isola (posizione C). Gli edifici del monastero non sono disegnati. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
         },
         "grades": {
           "position": "C",
@@ -1452,11 +1480,11 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.3277847, 45.4415415],
-            [12.3280153, 45.4415415],
-            [12.3280153, 45.4416585],
-            [12.3277847, 45.4416585],
-            [12.3277847, 45.4415415]
+            [12.3277996, 45.4415303],
+            [12.3280262, 45.4415008],
+            [12.3280565, 45.4416158],
+            [12.3278299, 45.4416453],
+            [12.3277996, 45.4415303]
           ]
         ]
       },
@@ -1470,8 +1498,8 @@
           "it": "San Zan Degolà · prima chiesa"
         },
         "note": {
-          "en": "Its records begin in 1007, read only through later works, so the church is probable at c. 1000 (date C). The volume stands at the San Zan Degolà parish core, laid east–west by conjecture: no church parcel was identified there in the 1808 cadastre (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
-          "it": "I suoi documenti iniziano nel 1007, letti solo attraverso opere successive: la chiesa è dunque probabile intorno al 1000 (data C). Il volume sorge sul nucleo parrocchiale di San Zan Degolà, orientato da est a ovest per congettura: nel catasto del 1808 non vi è stata individuata la particella della chiesa (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+          "en": "Its records begin in 1007, read only through later works, so the church is probable at c. 1000 (date C). The volume stands on the main body of the later church in the 1808 cadastre (parcel 11076) and follows its axis. That the early church stood on the same ground is inferred from this later building (position C). No plan of the early church survives, and no record read gives its size. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "I suoi documenti iniziano nel 1007, letti solo attraverso opere successive: la chiesa è dunque probabile intorno al 1000 (data C). Il volume sorge sul corpo principale della chiesa più tarda nel catasto del 1808 (particella 11076) e ne segue l’asse. Che la prima chiesa sorgesse sullo stesso terreno è dedotto da questo edificio più tardo (posizione C). Non si conserva alcuna pianta della prima chiesa, e nessuna fonte letta ne dà le misure. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Non si disegna il campanile."
         },
         "grades": {
           "position": "C",
@@ -1483,7 +1511,8 @@
         },
         "sourceIds": [
           "dorigo-1995-buildings",
-          "dorigo-1995-equilo"
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1000"
         ],
         "site": "san-zan-degola"
       }
@@ -1649,13 +1678,62 @@
         ],
         "site": "ducal-centre"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3333153, 45.4388403],
+            [12.3334331, 45.438771],
+            [12.3333617, 45.4387113],
+            [12.3332439, 45.4387806],
+            [12.3333153, 45.4388403]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-matteo-di-rialto-church",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 4.7,
+        "label": {
+          "en": "San Matteo di Rialto · parish church",
+          "it": "San Matteo di Rialto · chiesa parrocchiale"
+        },
+        "note": {
+          "en": "In September 1166 Sidiana Sanudo gave land to the church of San Matteo and to the parish priests serving there. Corner prints the deed (III, p. 179). This names a working parish, where the deed of February 1156 only promises a church (date B). Corner lists its priests from 1312 (p. 176) and cites a will of 1347 witnessed by Marco de Vivianis, priest of San Matteo, so the church is drawn at c. 1200 and c. 1346. It stands inside the church parcel the 1808 register draws (RT), on its axis. That the medieval church stood there is inferred from the continuity of the site (position C). Corner reports a restoration in 1615 and a rebuilding from the foundations in the 1730s, so the 1808 outline is not used as the medieval plan. No medieval plan or height is recorded. The footprint keeps the size drawn at c. 1160, about 12.0 × 8.7 m: the lagoon church of 13 × 18 m, from the measured churches of Equilo, reduced to fit the plot of 1156 (footprint C). The height of 4.7 m is scaled from San Nicolò al Lido, a basilica of about 23 × 14 m whose surviving beam seats stand at about 9 m in the nave and 6.77 m in the aisles. Scaled by length or by width, the nave seats give about 4.7 to 5.6 m here. The lower value is drawn, for a small parish church (height C). A single gable of clay tile along the length is the simplest church roof. Dorigo records 12,000 tiles a year paid as rent by the San Gregorio kiln in 1197 (roof C). The walls are taken as small altinella brick, which Dorigo calls the main material of the city’s building after the fires of 1106–1167 (appearance C). Aisles, apse, porch and openings are unknown and are not drawn. No bell tower is drawn.",
+          "it": "Nel settembre 1166 Sidiana Sanudo donò un terreno alla chiesa di San Matteo e ai pievani che vi officiavano. Corner stampa l’atto (III, p. 179). L’atto nomina una parrocchia attiva, mentre quello del febbraio 1156 promette soltanto una chiesa (data B). Corner ne elenca i sacerdoti dal 1312 (p. 176) e cita un testamento del 1347 con il teste Marco de Vivianis, prete di San Matteo: la chiesa è perciò disegnata intorno al 1200 e al 1346. Sorge dentro la particella della chiesa disegnata dal catasto del 1808 (RT), sul suo asse. Che la chiesa medievale sorgesse lì è dedotto dalla continuità del sito (posizione C). Corner riferisce un restauro nel 1615 e una ricostruzione dalle fondamenta negli anni Trenta del Settecento, perciò il contorno del 1808 non è usato come pianta medievale. Non è documentata alcuna pianta o altezza medievale. L’impronta mantiene le misure disegnate intorno al 1160, circa 12,0 × 8,7 m: la chiesa lagunare di 13 × 18 m, ricavata dalle chiese misurate a Equilo, ridotta per stare nel terreno del 1156 (impronta C). L’altezza di 4,7 m è ricavata in proporzione da San Nicolò al Lido, basilica di circa 23 × 14 m i cui appoggi delle travi superstiti stanno a circa 9 m nella navata centrale e a 6,77 m in quelle laterali. In proporzione alla lunghezza o alla larghezza, gli appoggi della navata centrale danno qui da circa 4,7 a 5,6 m. È disegnato il valore minore, per una piccola chiesa parrocchiale (altezza C). Un unico tetto a due falde in coppi lungo l’asse maggiore è la copertura di chiesa più semplice. Dorigo registra 12.000 coppi all’anno pagati come affitto dalla fornace di San Gregorio nel 1197 (tetto C). I muri sono resi in piccoli mattoni, le altinelle, che Dorigo indica come materiale principale dell’edilizia cittadina dopo gli incendi del 1106–1167 (aspetto C). Navate laterali, abside, portico e aperture sono ignoti e non sono disegnati. Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "corner-san-matteo-1166",
+          "corner-san-matteo-priests",
+          "cadastre-1808-san-matteo",
+          "dorigo-1995-equilo",
+          "san-nicolo-survey-2025",
+          "dorigo-1995-buildings"
+        ],
+        "site": "san-matteo-di-rialto"
+      }
     }
   ],
   "c1000SiteEvidence": {
     "san-zaccaria-early-church": {
       "note": {
-        "en": "The monastery of the will of [829] still stands at c. 1000; Doge Pietro Tradonico was buried in its atrium in 864 (John the Deacon; date B). The volume marks the vicinity of the present church. The plan, wall height and fabric, and roof remain unknown.",
-        "it": "Il monastero del testamento del [829] esiste ancora intorno al 1000; il doge Pietro Tradonico fu sepolto nel suo atrio nell’864 (Giovanni Diacono; data B). Il volume indica l’area della chiesa attuale. Restano ignoti la pianta, l’altezza e i materiali dei muri e la copertura."
+        "en": "The monastery of the will of [829] still stands at c. 1000; Doge Pietro Tradonico was buried in its atrium in 864 (John the Deacon; date B). The 24 × 12 m outline marks a possible site beneath the old nuns’ church, located from the 1808 parcels DP and DO. The early church’s size is unknown. The plan, wall height and fabric, and roof remain unknown.",
+        "it": "Il monastero del testamento del [829] esiste ancora intorno al 1000; il doge Pietro Tradonico fu sepolto nel suo atrio nell’864 (Giovanni Diacono; data B). La sagoma di 24 × 12 m indica una possibile ubicazione sotto la chiesa vecchia delle monache, individuata grazie alle particelle DP e DO del 1808. Le dimensioni della prima chiesa sono ignote. Restano ignoti la pianta, l’altezza e i materiali dei muri e la copertura."
       },
       "grades": {
         "date": "B"
@@ -1684,8 +1762,8 @@
     },
     "olivolo-early-cathedral": {
       "note": {
-        "en": "Orso’s cathedral, built from its foundations by 853, stands at c. 1000; the conspirators of 976 met there (date B). Its plan, elevation and materials are unknown. The model keeps the inferred volume of c. 840 at the modern church site.",
-        "it": "La cattedrale di Orso, costruita dalle fondamenta entro l’853, esiste ancora intorno al 1000; vi si riunirono i congiurati del 976 (data B). Pianta, alzato e materiali sono ignoti. Il modello mantiene il volume indicativo dell’840 circa sul sito della chiesa attuale."
+        "en": "Orso’s cathedral, built from its foundations by 853, stands at c. 1000; the conspirators of 976 met there (date B). Its plan, elevation and materials are unknown. The model keeps the inferred volume of c. 840 at the modern church site. Its long axis, 116.5° clockwise from north, follows the church the 1808 cadastre draws there and the present one. That is an inference from the continuity of the site (position C): both outlines show the church rebuilt in 1596–1619, and no plan of an earlier one is known. A further doubt applies before 1120: Orso’s cathedral burned on 17 December 1120, and no source read says that its replacement kept the same axis. The 27 × 13 m size is assumed, not measured (footprint C).",
+        "it": "La cattedrale di Orso, costruita dalle fondamenta entro l’853, esiste ancora intorno al 1000; vi si riunirono i congiurati del 976 (data B). Pianta, alzato e materiali sono ignoti. Il modello mantiene il volume indicativo dell’840 circa sul sito della chiesa attuale. L’asse maggiore, a 116,5° da nord in senso orario, segue la chiesa che il catasto del 1808 vi disegna e quella attuale. È una deduzione dalla continuità del sito (posizione C): entrambi i perimetri mostrano la chiesa ricostruita nel 1596–1619, e di una precedente non si conosce alcuna pianta. Prima del 1120 si aggiunge un altro dubbio: la cattedrale di Orso bruciò il 17 dicembre 1120, e nessuna fonte letta dice che quella nuova ne abbia mantenuto l’asse. Le dimensioni, 27 × 13 m, sono ipotizzate, non misurate (impronta C)."
       },
       "grades": {
         "date": "B"
@@ -1693,7 +1771,9 @@
       "sourceIds": [
         "orso-will",
         "lorenzoni-1992",
-        "osm-san-pietro"
+        "osm-san-pietro",
+        "cadastre-1808",
+        "annales-p71"
       ]
     },
     "san-moise-early-church": {

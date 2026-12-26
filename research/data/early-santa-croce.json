@@ -32,6 +32,11 @@
       "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/71-chiesa-di-san-stae",
       "rights": "Citation only. Text and images retain their original rights."
     },
+    "med-stae-chorus": {
+      "title": "Chorus Venezia, Chiesa di San Stae, facciata: the old church’s axis, front and apse",
+      "url": "https://chorusvenezia.org/visita/facciata-4/",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
     "med-degola": {
       "title": "Venice Tourism, San Zan Degolà",
       "url": "https://www.venice-tourism.com/en/luoghi/santa-croce-district/san-zan-degol%C3%A0-st-johan-beheaded",
@@ -69,9 +74,9 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "San Stae", "it": "San Stae"},
-        "note": {"en": "The church is attested in 1127 and recorded as a collegiate church in 1331. No plan, elevation or tower position of the medieval church is known, so this edition marks the site with a label and draws no building. Footprint, height, roof and appearance therefore do not apply. The present façade follows Rossi’s design of 1709.", "it": "La chiesa è attestata nel 1127 e ricordata come collegiata nel 1331. Non si conoscono la pianta, gli alzati né la posizione del campanile della chiesa medievale, perciò l’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio. Pianta, altezza, copertura e aspetto non sono quindi pertinenti. La facciata attuale segue il progetto di Rossi del 1709."},
+        "note": {"en": "The church is attested in 1127 and recorded as a collegiate church in 1331. No measured plan, elevation or tower position of the medieval church is known, so this edition marks the site with a label and draws no building. Footprint, height, roof and appearance therefore do not apply. Chorus describes the church replaced from 1678 as five-aisled and turned 90° from today’s, with its front on the Salizada San Stae and its apse reaching the Rio Mocenigo, but does not date that plan. The present façade follows Rossi’s design of 1709.", "it": "La chiesa è attestata nel 1127 e ricordata come collegiata nel 1331. Non si conoscono una pianta misurata, gli alzati né la posizione del campanile della chiesa medievale, perciò l’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio. Pianta, altezza, copertura e aspetto non sono quindi pertinenti. Chorus descrive la chiesa sostituita dal 1678 come un edificio a cinque navate, ruotato di 90° rispetto a quello odierno, con la facciata sulla salizada San Stae e l’abside che arrivava al rio Mocenigo, ma non data quella pianta. La facciata attuale segue il progetto di Rossi del 1709."},
         "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
-        "sourceIds": ["med-stae", "med-modern-map"],
+        "sourceIds": ["med-stae", "med-stae-chorus", "med-modern-map"],
         "site": "medieval-santa-croce",
         "placeId": "san-stae"
       }

@@ -208,8 +208,8 @@ const earlyCityAnchors = {
     }),
     'basilica-di-san-marco': anchor('Contarini basilica of San Marco', 'Basilica contariniana di San Marco', 'structure', {
       text: {
-        en: 'Doge Domenico Contarini began the new church by tradition in 1063, and it was consecrated in 1094. It survives as the core of today’s basilica. Around 1100 its brick was bare and its domes low; the marble skin, the raised domes and the horses came later.',
-        it: 'Il doge Domenico Contarini iniziò la nuova chiesa secondo la tradizione nel 1063, ed essa fu consacrata nel 1094. Sopravvive come nucleo della basilica attuale. Intorno al 1100 i mattoni erano a vista e le cupole basse; il rivestimento marmoreo, le cupole rialzate e i cavalli vennero più tardi.',
+        en: 'Doge Domenico Contarini began the new church by tradition in 1063, and it was consecrated in 1094. It survives as the core of today’s basilica. Around 1100 its brick was bare and its domes low. The west porch may already have stood. The marble facing, raised domes and horses came later.',
+        it: 'Il doge Domenico Contarini iniziò la nuova chiesa secondo la tradizione nel 1063, ed essa fu consacrata nel 1094. Sopravvive come nucleo della basilica attuale. Intorno al 1100 i mattoni erano a vista e le cupole basse. Il portico occidentale poteva già esistere. Il rivestimento marmoreo, le cupole rialzate e i cavalli vennero più tardi.',
       },
     }),
   },

@@ -233,16 +233,16 @@ test('changing water level and church reading replaces the corresponding evidenc
 })
 
 test('the Altinum hall uses its footprint in plan and its member mesh in 3D', () => {
-  const style = earlyStyle('c540')
+  const style = earlyStyle('c540', { arcades: torcelloHouseReading })
   const { features } = style.sources['early-sites'].data
   const hall = features.find(({ properties }) => properties.id === 'altinum-episcopal-church')
-  const warehouse = features.find(({ properties }) => properties.id === 'torcello-port-warehouse')
+  const houses = features.find(({ properties }) => properties.id === torcelloHouses)
   const filter = layer => featureFilter(style.layers.find(({ id }) => id === layer).filter).filter
   const polygon = feature => ({ type: 3, properties: feature.properties })
   assert.equal(hall.properties.wall_colour, '#8b8277')
   assert.ok(filter('early-site')({ zoom: 19 }, polygon(hall)))
   assert.ok(!filter('early-site-volume')({ zoom: 19 }, polygon(hall)))
-  assert.ok(filter('early-site-volume')({ zoom: 19 }, polygon(warehouse)))
+  assert.ok(filter('early-site-volume')({ zoom: 19 }, polygon(houses)))
 })
 
 test('working water shows the class of sensitive terrain, and the inspection views outline it with dashes', () => {
@@ -365,7 +365,7 @@ test('site volumes use the supplied top and base and can show an attribute grade
 test('rendered walls follow dated materials and site evidence in plan and volume', () => {
   const cases = [
     ['c540', 'torcello-north-timber-houses', 'timber'],
-    ['c540', 'torcello-port-warehouse', 'reused-roman-brick'],
+    ['c700', 'torcello-port-warehouse', 'reused-roman-brick'],
     ['c840', 'ducal-castrum', 'masonry', '#817a6c'],
     ['c1200', 'ducal-basilica-west', 'altinella-brick'],
     ['c1200', 'medieval-giudecca-early', 'timber'],
@@ -399,8 +399,8 @@ test('excavated material and inferred colour are independently inspectable', () 
   assert.equal(evaluate('c540', 'roof', excavatedWalls), '#dedcd4')
   assert.equal(evaluate('421', 'roof', 'lio-piccolo-timber-building'), gradeColors.D)
   const warehouse = 'torcello-port-warehouse'
-  assert.equal(evaluate('c540', 'material', warehouse, 'early-site-volume'), gradeColors.C)
-  assert.equal(evaluate('c540', 'colour', warehouse, 'early-site-volume'), gradeColors.C)
+  assert.equal(evaluate('c700', 'material', warehouse, 'early-site-volume'), gradeColors.C)
+  assert.equal(evaluate('c700', 'colour', warehouse, 'early-site-volume'), gradeColors.C)
 
   const brickFront = 'ducal-basilica-west'
   const marbleFront = 'ducal-basilica-west-marble'

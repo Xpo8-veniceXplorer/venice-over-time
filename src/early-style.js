@@ -572,7 +572,7 @@ export function earlyStyle(eraId, {
       'fill-extrusion-vertical-gradient': !grade,
     },
   })
-  if (!flat && eraId === 'c540') style.layers.push(
+  if (!flat && eraId === 'c700') style.layers.push(
     {
       id: 'early-site-upper-wall', type: 'fill-extrusion', source: 'early-sites',
       filter: ['has', 'upper_wall_base'],
