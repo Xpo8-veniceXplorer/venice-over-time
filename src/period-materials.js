@@ -24,6 +24,15 @@ export const periodAppearanceSources = {
     kind: 'survey',
     scope: { buildingId: donatoId, eraIds: ['c1160', 'c1200', 'c1346'], fields: ['wall', 'trim', 'colour'] },
   },
+  'murano-donato-rahtgens': {
+    ...donatoPacket.sources.rahtgens,
+    kind: 'survey',
+    note: {
+      en: 'Describes the old brick, the traces of blind arches and windows found before and during the works of 1858–1873, and roof timbers of the fourteenth or fifteenth century.',
+      it: 'Descrive i laterizi antichi, le tracce di arcate cieche e finestre viste prima e durante i lavori del 1858–1873 e le capriate del XIV o XV secolo.',
+    },
+    scope: { buildingId: donatoId, eraIds: ['c1160', 'c1200', 'c1346'], fields: ['wall', 'trim'] },
+  },
 }
 
 /** @typedef {keyof typeof periodMaterials} MaterialId */
@@ -118,72 +127,63 @@ const timberArcadeAppearance = {
   } },
 }
 
-// c. 1160 keeps this note on the apse's walls.
-const donatoApseWall = /** @type {Appearance['wall']} */ ({ value: 'masonry', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
-  en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The modeled nave walls are schematic.',
-  it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata nel modello sono schematici.',
-} })
-
+// The walls behind the apse are drawn without openings. Rahtgens records early ones, but not a complete first arrangement.
 /** @type {Partial<Appearance>} */
 const donatoApseAppearance = {
-  wall: { ...donatoApseWall, note: {
-    en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The nave and aisle walls behind it are plain masses in the same brick, inferred from the apse, since no record gives their doors and windows in 1141 or by 1200 (C).',
-    it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata e delle navatelle alle sue spalle sono masse lisce dello stesso laterizio, dedotto dall’abside, perché nessuna fonte ne dà porte e finestre nel 1141 o entro il 1200 (C).',
+  wall: { value: 'masonry', grade: 'B', sourceIds: ['murano-donato-ruskin', 'murano-donato-rahtgens'], note: {
+    en: 'Ruskin records yellow structural brick and red decorative brick on the apse. Rahtgens found the same material in the few old, accessible surfaces of the rest of the church. The nave, aisle, choir and transept walls are drawn as plain masses in the same brick (C). Early blind arches and windows did survive on the transept, with traces of blind arcading on the aisles and north clerestory, but the full arrangement is not known, so the model draws no doors or windows there.',
+    it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. Rahtgens trovò lo stesso materiale nelle poche superfici antiche e accessibili del resto della chiesa. I muri di navata, navatelle, coro e transetto sono resi come masse lisce dello stesso laterizio (C). Sul transetto si conservavano arcate cieche e finestre antiche, con tracce di arcate cieche sulle navatelle e sul cleristorio nord, ma la disposizione completa non è nota, perciò il modello non vi disegna porte né finestre.',
   } },
-  trim: { value: 'marble', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
-    en: 'The apse has marble shafts and inlay. The model simplifies their colours and carving.',
-    it: 'L’abside presenta fusti e intarsi in marmo. Il modello ne semplifica tinte e intagli.',
+  trim: { value: 'marble', grade: 'B', sourceIds: ['murano-donato-ruskin', 'murano-donato-rahtgens'], note: {
+    en: 'The apse has marble shafts and inlay. The model simplifies their colours and carving. It leaves out the small marble shafts that Rahtgens describes on the south front of the transept.',
+    it: 'L’abside presenta fusti e intarsi in marmo. Il modello ne semplifica tinte e intagli. Omette le colonnine marmoree che Rahtgens descrive sulla fronte sud del transetto.',
   } },
-  colour: { value: donatoBrickColour, grade: 'C', sourceIds: ['murano-donato-ruskin'], note: {
-    en: 'The ochre, red and pale tones are approximate display colours for the apse.',
-    it: 'I toni ocra, rossi e chiari sono tinte indicative per rappresentare l’abside.',
+  colour: { value: donatoBrickColour, grade: 'C', sourceIds: ['murano-donato-ruskin', 'murano-donato-rahtgens'], note: {
+    en: 'The ochre, red and pale tones are approximate display colours. Rahtgens describes the old brick as mostly yellow and light red, with some red-brown, grey and greenish pieces.',
+    it: 'I toni ocra, rossi e chiari sono tinte indicative. Rahtgens descrive i laterizi antichi come in prevalenza gialli e rosso chiaro, con alcuni pezzi bruno-rossi, grigi e verdastri.',
   } },
-  roof: { value: 'clay-roof-tile', grade: 'C', sourceIds: ['murano-donato-ruskin', 'dorigo-buildings', 'torcello-cathedral-iccd'], note: {
-    en: 'No source read names the covering. The rent paid in curved clay tiles in 1197 that Dorigo reads shows local supply from that year, and the surviving medieval churches of the lagoon carry such tiles, as the heritage catalogue records at Torcello, so the apse cone, the nave gable and the aisle lean-tos are taken as tiled in them, as on Torcello and San Nicolò at c. 1200. They are drawn in the tile tone of the later editions of the church.',
-    it: 'Nessuna fonte letta nomina il manto. Il canone in coppi del 1197 letto da Dorigo documenta la disponibilità locale da quell’anno, e le chiese medievali superstiti della laguna portano coppi, come il catalogo dei beni culturali registra a Torcello, perciò il cono dell’abside, il tetto a due falde della navata e gli spioventi delle navatelle sono considerati coperti di coppi, come a Torcello e a San Nicolò intorno al 1200. Sono resi nella tinta dei coppi delle edizioni successive della chiesa.',
+  roof: { value: 'clay-roof-tile', grade: 'C', sourceIds: ['murano-donato-rahtgens', 'dorigo-buildings', 'torcello-cathedral-iccd'], note: {
+    en: 'No source read names the covering. The rent paid in curved clay tiles in 1197 that Dorigo reads establishes local supply by that year, and the heritage catalogue records such tiles on the surviving cathedral at Torcello. The apse cone, the gables of nave, choir and transept and the aisle lean-tos are therefore drawn in them, as on Torcello and San Nicolò at c. 1200, in the tile tone of the later editions of the church. The forms follow the surveys Rahtgens prints. He dates the roof timbers to the fourteenth or fifteenth century, so the pitch at c. 1200 is inferred.',
+    it: 'Nessuna fonte letta nomina il manto. Il canone in coppi del 1197 letto da Dorigo attesta la disponibilità locale entro quell’anno, e il catalogo dei beni culturali registra coppi sulla cattedrale conservata di Torcello. Il cono dell’abside, i tetti a due falde di navata, coro e transetto e gli spioventi delle navatelle sono perciò resi in coppi, come a Torcello e a San Nicolò intorno al 1200, nella tinta delle edizioni successive della chiesa. Le forme seguono i rilievi pubblicati da Rahtgens. Egli data le capriate al XIV o XV secolo, perciò la pendenza intorno al 1200 è dedotta.',
   } },
-  facade: { value: 'none', grade: 'C', sourceIds: ['murano-donato-ruskin'], note: {
-    en: 'Ruskin measured the apse and its arcades, which the model draws; the nave and aisles behind it are plain masses, since no record gives their doors and windows in 1141 or by 1200.',
-    it: 'Ruskin misurò l’abside e le sue arcate, che il modello disegna; navata e navatelle alle sue spalle sono masse lisce, perché nessuna fonte ne dà porte e finestre nel 1141 o entro il 1200.',
+  facade: { value: 'none', grade: 'C', sourceIds: ['murano-donato-ruskin', 'murano-donato-rahtgens'], note: {
+    en: 'The model draws the apse arcades that Ruskin measured and leaves the other walls plain. Rahtgens records early blind arches and windows on the transept, a zigzag frieze on its south front, double blind arches on the north clerestory and pilaster strips on the aisles. The middle of the west front keeps a two-light window, now walled up, and a door with Byzantine mouldings. He could not establish the first arrangement of the south clerestory, or whether the upper middle bay of the south transept front held a window.',
+    it: 'Il modello disegna le arcate dell’abside misurate da Ruskin e lascia lisci gli altri muri. Rahtgens documenta arcate cieche e finestre antiche sul transetto, un fregio a zigzag sulla sua fronte sud, doppie arcate cieche sul cleristorio nord e lesene sulle navatelle. La parte centrale della facciata ovest conserva una bifora, ora murata, e una porta con modanature bizantine. Egli non poté stabilire la disposizione originaria del cleristorio sud, né se la campata centrale superiore della fronte sud del transetto avesse una finestra.',
   } },
 }
 
-// c. 1160 draws the apse of c. 1200, carried back to the church of 1141: no curved tile before 1197, and no grade D on a
-// detailed site after 900.
+// c. 1160 draws the church of c. 1200, carried back to the building of 1141: flanged tiles by analogy, and no grade D
+// on a detailed site after 900.
 /** @type {Partial<Appearance>} */
 const donatoApse1160 = {
   ...donatoApseAppearance,
-  wall: donatoApseWall,
   trim: { ...donatoApseAppearance.trim, grade: /** @type {const} */ ('C'), note: {
-    en: 'The marble shafts and inlay of the standing apse are carried back to the church of 1141. The model simplifies their colours and carving.',
-    it: 'I fusti e gli intarsi marmorei dell’abside conservata sono riportati alla chiesa del 1141. Il modello ne semplifica tinte e intagli.',
+    en: 'The marble shafts and inlay of the standing apse are carried back to the church of 1141. The model simplifies their colours and carving. It leaves out the small marble shafts that Rahtgens describes on the south front of the transept.',
+    it: 'I fusti e gli intarsi marmorei dell’abside conservata sono riportati alla chiesa del 1141. Il modello ne semplifica tinte e intagli. Omette le colonnine marmoree che Rahtgens descrive sulla fronte sud del transetto.',
   } },
-  roof: { value: 'roman-flanged-roof-tile', grade: 'C', sourceIds: ['murano-donato-ruskin', 'altinum-late-church'], note: {
-    en: 'The atlas dates the lagoon’s curved tiles from 1197, so the low roofs of 1141, the apse cone, the nave gable and the aisle lean-tos, are drawn in reused Roman flanged tiles, as at Torcello and San Nicolò at c. 1120.',
-    it: 'L’atlante data i coppi della laguna dal 1197, perciò i bassi tetti del 1141, il cono dell’abside, il tetto a due falde della navata e gli spioventi delle navatelle, sono resi con tegole romane ad alette di reimpiego, come a Torcello e a San Nicolò intorno al 1120.',
-  } },
-  facade: { value: 'none', grade: 'C', sourceIds: ['murano-donato-ruskin'], note: {
-    en: 'Ruskin measured the apse and its arcades, which the model draws; the nave and aisles behind it are plain masses, since no record gives their doors and windows in 1141.',
-    it: 'Ruskin misurò l’abside e le sue arcate, che il modello disegna; navata e navatelle alle sue spalle sono masse lisce, perché nessuna fonte ne dà porte e finestre nel 1141.',
-  } },
+  roof: { value: 'roman-flanged-roof-tile', grade: 'C',
+    sourceIds: ['murano-donato-rahtgens', 'dorigo-buildings', 'altinum-late-church', 'altinum-survey-flanged-tiles'], note: {
+      en: 'No source read names the covering. A rent payable in curved tiles documents supply by 1197. For this earlier date the apse cone, the gables of nave, choir and transept and the aisle lean-tos are drawn in reused Roman flanged tiles, as at Torcello and San Nicolò at c. 1160. The forms follow the surveys Rahtgens prints. He dates the roof timbers to the fourteenth or fifteenth century, so the pitch of 1141 is inferred.',
+      it: 'Nessuna fonte letta nomina il manto. Un canone in coppi ne documenta la disponibilità entro il 1197. Per questa data anteriore il cono dell’abside, i tetti a due falde di navata, coro e transetto e gli spioventi delle navatelle sono resi con tegole romane ad alette di reimpiego, come a Torcello e a San Nicolò intorno al 1160. Le forme seguono i rilievi pubblicati da Rahtgens. Egli data le capriate al XIV o XV secolo, perciò la pendenza del 1141 è dedotta.',
+    } },
 }
 
 // c. 1346 draws the church of c. 1200 (early-donato.js), with the same evidence carried to its date.
+const donatoArchiveLimit = {
+  en: ' The church archive holds no building records before the sixteenth century, so any change by 1346 is unknown.',
+  it: ' L’archivio della chiesa non conserva notizie di lavori anteriori al XVI secolo, perciò eventuali modifiche entro il 1346 restano ignote.',
+}
+/** @param {AppearanceField<unknown> | undefined} field */
+const until1346 = field => ({ en: field?.note?.en + donatoArchiveLimit.en, it: field?.note?.it + donatoArchiveLimit.it })
 /** @type {Partial<Appearance>} */
 const donatoApse1346 = {
   ...donatoApseAppearance,
-  wall: { ...donatoApseWall, note: {
-    en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The nave and aisle walls behind it are plain masses in the same brick, inferred from the apse, since no record gives their doors and windows in 1141 or by 1346 (C).',
-    it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata e delle navatelle alle sue spalle sono masse lisce dello stesso laterizio, dedotto dall’abside, perché nessuna fonte ne dà porte e finestre nel 1141 o entro il 1346 (C).',
-  } },
+  wall: { ...donatoApseAppearance.wall, note: until1346(donatoApseAppearance.wall) },
   roof: { ...donatoApseAppearance.roof, note: {
-    en: 'No source read names the covering. The rent paid in curved clay tiles in 1197 that Dorigo reads shows local supply from that year, and the surviving medieval churches of the lagoon carry such tiles, as the heritage catalogue records at Torcello, so the apse cone, the nave gable and the aisle lean-tos are taken as tiled in them, as on Torcello and San Nicolò at c. 1346. They are drawn in the tile tone of the later editions of the church.',
-    it: 'Nessuna fonte letta nomina il manto. Il canone in coppi del 1197 letto da Dorigo documenta la disponibilità locale da quell’anno, e le chiese medievali superstiti della laguna portano coppi, come il catalogo dei beni culturali registra a Torcello, perciò il cono dell’abside, il tetto a due falde della navata e gli spioventi delle navatelle sono considerati coperti di coppi, come a Torcello e a San Nicolò intorno al 1346. Sono resi nella tinta dei coppi delle edizioni successive della chiesa.',
+    en: 'No source read names the covering. The rent paid in curved clay tiles in 1197 that Dorigo reads establishes local supply by that year, and the heritage catalogue records such tiles on the surviving cathedral at Torcello. The apse cone, the gables of nave, choir and transept and the aisle lean-tos are therefore drawn in them, as on Torcello and San Nicolò at c. 1346, in the tile tone of the later editions of the church. The forms follow the surveys Rahtgens prints. He dates the roof timbers to the fourteenth or fifteenth century, so they may be later than 1346 and the pitch is inferred.',
+    it: 'Nessuna fonte letta nomina il manto. Il canone in coppi del 1197 letto da Dorigo attesta la disponibilità locale entro quell’anno, e il catalogo dei beni culturali registra coppi sulla cattedrale conservata di Torcello. Il cono dell’abside, i tetti a due falde di navata, coro e transetto e gli spioventi delle navatelle sono perciò resi in coppi, come a Torcello e a San Nicolò intorno al 1346, nella tinta delle edizioni successive della chiesa. Le forme seguono i rilievi pubblicati da Rahtgens. Egli data le capriate al XIV o XV secolo, perciò possono essere posteriori al 1346 e la pendenza è dedotta.',
   } },
-  facade: { ...donatoApseAppearance.facade, note: {
-    en: 'Ruskin measured the apse and its arcades, which the model draws; the nave and aisles behind it are plain masses, since no record gives their doors and windows in 1141 or by 1346.',
-    it: 'Ruskin misurò l’abside e le sue arcate, che il modello disegna; navata e navatelle alle sue spalle sono masse lisce, perché nessuna fonte ne dà porte e finestre nel 1141 o entro il 1346.',
-  } },
+  facade: { ...donatoApseAppearance.facade, note: until1346(donatoApseAppearance.facade) },
 }
 
 /** @type {Partial<Appearance>} */
