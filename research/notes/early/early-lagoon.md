@@ -1,6 +1,6 @@
 # The lagoon before 1500
 
-This note covers the physical landscape and water for the seven early editions (421, c. 540, c. 700, c. 840, c. 1000, c. 1200 and c. 1346), with 1500 as the tie-in. Settlements, buildings, quays, palisades and site-specific reclamation belong to the settlement notes. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). The model’s water and ground heights are in metres relative to the Punta della Salute tide-gauge zero of 1897 (ZMPS). Published observations retain their original vertical reference. A source label of “MSL” does not identify a levelling benchmark or reference period by itself.
+This note covers the physical landscape and water for the eleven early editions from 421 to c. 1346, with 1500 as the tie-in. Settlements, buildings, quays, palisades and site-specific reclamation belong to the settlement notes. Grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard). The model’s water and ground heights are in metres relative to the Punta della Salute tide-gauge zero of 1897 (ZMPS). Published observations retain their original vertical reference. A source label of “MSL” does not identify a levelling benchmark or reference period by itself.
 
 ## The water and land at each date
 
@@ -13,6 +13,10 @@ Water levels in this table are the working levels fitted to measured index point
 | c. 700 | About −0.83 m. A contested reading has a brief 7th-century fall that exposed lagoon floors. | C |
 | c. 840 | About −0.77 m. Rivoalto is an archipelago of marsh islands. The ducal seat had moved from Metamauco to Rivoalto around 811. The old site of Metamauco remains unlocated. The Piave Vecchia probably still enters the northern lagoon. [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) | C |
 | c. 1000 | About −0.70 m. The natural islands of c. 840 remain, and made ground of 864–1000 joins them, with Pietro Tribuno's civitas strip on the San Marco basin. Salt pans and mill lakes close water at the margins, none documented before 958. The Piave Vecchia probably still enters the northern lagoon; the Brenta does not yet. [Island geography](pre1000/island-geography.md#c-1000) · [Land and water](pre1000/land-and-water-use.md) | C |
+| c. 1050 | About −0.68 m. The low scenario brings the open flats to the waterline. The Luprio salt pans and the San Giorgio mill lake retain their earlier ground. [Terrain](settlement-1050.md) | C |
+| c. 1100 | About −0.66 m. The model adds made ground around the parish settlements and carries the Lido shore to the San Nicolò precinct. [Terrain](settlement-1100.md) | C |
+| c. 1120 | About −0.65 m. The Luprio salt pans have gone. In Castello the map shows a separate salt complex documented in 1106. [Terrain](settlement-1120.md) | C |
+| c. 1160 | About −0.64 m. The Brenta now enters the lagoon near Sant’Ilario after the cut at Stra. The ground around the Castello salt pans remains schematic. [Terrain](settlement-1160.md) | C |
 | c. 1200 | About −0.62 m. After 1143 the Brenta enters at the S. Ilario delta and, at times, at Fusina. The Sile builds deltas toward Torcello. Old Metamauco is abandoned. | C |
 | c. 1346 | About −0.56 m. The Brenta turned south in 1324. The bank ordered that year was inspected in 1339. Surges were frequent in 1250–1350. S. Nicolò faces east and S. Erasmo is open. | C |
 | 1500 | About −0.65 m. Fusina was closed in 1438–1439, and the Brenta was sent toward Malamocco in 1452. The Brenta Nova is under construction (1488–1507). The S. Nicolò channel bends south. The northern monasteries are being abandoned. | B where the woodcut shows it, C otherwise |
@@ -70,23 +74,42 @@ For 421 and c. 540 there is no dated central counterpart to the San Francesco ob
 
 [sea-level-index-points.json](../../data/early-lagoon/sea-level-index-points.json) records every point with its source row or page, laboratory code, calibrated age range, sample altitude, indicative meaning, relative sea level, published error, datum and datum group. [early-sea-levels.mjs](../../../scripts/early-sea-levels.mjs) derives the levels from it and writes [sea-levels.json](../../data/early-lagoon/sea-levels.json), which the terrain builder reads. The levels are conditional on a linear trend, independent point errors and the assumed datum conversion. The sensitivity table shows how far each choice moves them.
 
-- **Points fitted.** All 24 intercalated and basal index points in Vacchi et al. 2016, region 16, that lie inside the map and have a calibrated age midpoint in the last 3,000 years. They come from cores and an archaeological trench in the northern lagoon, at Mestre on the western edge and in the southern lagoon, dated between about 1100 BCE and AD 1424. None lies in the historic centre. Their published errors are 0.54–1.2 m. For most rows the error equals the indicative half-range and the listed terms combined in quadrature; rows 616–618 publish ±1.00 m where that combination gives ±1.10 m. [Vacchi et al. 2016, workbook rows 585–619](https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx) · [Fontana et al. 2017, p. 6, for the protocol](https://doi.org/10.1016/j.quaint.2016.12.038)
+- **Points fitted.** All 24 intercalated and basal index points in Vacchi et al. 2016, region 16, that lie inside the map and have a calibrated age midpoint in the last 3,000 years. They come from cores and an archaeological trench in the northern lagoon, at Mestre on the western edge and in the southern lagoon, dated between about 1100 BCE and AD 1424. None lies in the historic centre. Their published errors are 0.54–1.2 m. The workbook check below compares those errors with totals reconstructed from the listed terms. [Vacchi et al. 2016, workbook rows 585–619](https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx) · [Fontana et al. 2017, p. 6, for the protocol](https://doi.org/10.1016/j.quaint.2016.12.038)
 - **Fit.** A weighted linear fit of relative sea level against time. The workbook states no confidence level, so treating each published error as one standard deviation is a modelling convention. Each calibrated range is read as 2σ, and its age error enters through the fitted rate. The fit treats the points as independent, although nine McClennen–Housley rows share one site and one pair of coordinates. The rate is 0.43 mm/yr and the reduced χ² 0.43: the points scatter less than their stated errors, so the fit error is not scaled down.
 - **Datum.** The compiled "MSL" names no benchmark, so each point joins a datum group that spans the ties that could apply. The nine McClennen–Housley rows span −0.30 to +0.33 m: their survey used ZMPS with a tide correction, but several compiled altitudes sit 0.21–0.30 m above it. The other 15 rows span 0 (ZMPS) to +0.33 m (mean sea level over the last fifteen years of ISPRA's series), with IGM 1942 at +0.2356 m between. Each group converts by the middle of its span, with a uniform uncertainty across it. No group could be tied to a single benchmark from the sources read. [ISPRA, p. 2](https://climadat.isprambiente.it/wp-content/uploads/2024/01/Indicatore-Lmm-a-Venezia.pdf) · [Comune di Venezia](https://www.comune.venezia.it/it/content/riferimenti-altimetrici) · [McClennen and Housley 2006, table 2](https://doi.org/10.2112/03-0113.1)
 - **Low, working and high.** Working is the fitted mean at the edition year. Low and high take the wider of two ranges: ±1σ, combining the fit and datum-group uncertainty, and the spread of working levels across the sensitivity cases below. The band widens after AD 1000 because the compilation has five points after AD 1000 and none after AD 1424.
 - **Northern lagoon.** With a common rate, the 17 points north of 45.46° N sit 0.25 ± 0.35 m below the seven points at Mestre and in the southern lagoon. The difference is under 1σ, so each edition keeps one plane and the spatial correction stays open.
 
+**Checking the vertical errors.** Column J of the [workbook](https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx) labels the radiocarbon age error 1σ. Column W gives a vertical error in metres (±), with no stated confidence level. The [December reading of Vacchi et al., §§3.4 and 3.6](../registers/answers-2026-12-14-early-lagoon.md#early-lagoon-vacchi-beltrame) describes adding the half indicative range and other errors in quadrature. For each of the 22 fitted rows with numeric limits in R, the ledger records the square root of the sum of the squared half-range and each squared term in U. It rounds this check to 0.001 m for reproducibility. The source terms are themselves rounded.
+
+| Workbook rows | Error in W (m) | From listed terms (m) |
+| --- | ---: | ---: |
+| 585 | 1.10 | 1.086 |
+| 586–587 | 0.60 | 0.656 |
+| 589–591 | 0.65 | 0.650 |
+| 595–597, 599–601, 604–606 | 1.20 | 1.179 |
+| 607 | 0.58 | 0.624 |
+| 614, 619 | 0.60 | 0.678 |
+| 615 | 0.70 | 0.678 |
+| 616–618 | 1.00 | 1.100 |
+
+The main fit retains W for all 24 points. One test replaces W with the totals above. A second takes the larger of W and the reconstructed total. Both retain W for rows 608 and 613 because their HAT–MSL range has no numeric limits in R. A span of 0.60 m inferred from the reference level would yield 0.480 m for row 608, substantially below the published 0.65 m. The source gives no basis for narrowing that error. The two tests lower the rounded working estimates by 0.02 m and 0.01–0.02 m respectively. Both remain within the existing scenarios. The published working levels and terrain stay unchanged.
+
 **Sensitivity of the working level (m ZMPS).** Each case changes one choice and keeps the others.
 
-| Edition | ±1σ | Every datum group at its lowest or highest tie | Age windows of 2,500–4,500 years | One source left out |
-| --- | --- | --- | --- | --- |
-| 421 | −1.13 to −0.77 | −1.14 to −0.76 | −0.96 to −0.81 | −1.11 to −0.85 |
-| c. 540 | −1.09 to −0.71 | −1.09 to −0.71 | −0.91 to −0.80 | −1.07 to −0.80 |
-| c. 700 | −1.03 to −0.63 | −1.02 to −0.64 | −0.85 to −0.80 | −1.01 to −0.73 |
-| c. 840 | −0.99 to −0.56 | −0.96 to −0.58 | −0.79 to −0.76 | −0.96 to −0.67 |
-| c. 1000 | −0.94 to −0.47 | −0.89 to −0.52 | −0.79 to −0.69 | −0.90 to −0.60 |
-| c. 1200 | −0.89 to −0.35 | −0.81 to −0.43 | −0.78 to −0.59 | −0.83 to −0.49 |
-| c. 1346 | −0.85 to −0.27 | −0.74 to −0.37 | −0.78 to −0.52 | −0.78 to −0.42 |
+| Edition | ±1σ | Lowest or highest datum ties | Age windows of 2,500–4,500 years | One source left out | Errors from terms | Published error as floor |
+| --- | --- | --- | --- | --- | --- | --- |
+| 421 | −1.13 to −0.77 | −1.14 to −0.76 | −0.96 to −0.81 | −1.11 to −0.85 | −0.97 | −0.96 |
+| c. 540 | −1.09 to −0.71 | −1.09 to −0.71 | −0.91 to −0.80 | −1.07 to −0.80 | −0.92 | −0.91 |
+| c. 700 | −1.03 to −0.63 | −1.02 to −0.64 | −0.85 to −0.80 | −1.01 to −0.73 | −0.85 | −0.85 |
+| c. 840 | −0.99 to −0.56 | −0.96 to −0.58 | −0.79 to −0.76 | −0.96 to −0.67 | −0.79 | −0.79 |
+| c. 1000 | −0.94 to −0.47 | −0.89 to −0.52 | −0.79 to −0.69 | −0.90 to −0.60 | −0.72 | −0.72 |
+| c. 1050 | −0.93 to −0.44 | −0.87 to −0.50 | −0.79 to −0.66 | −0.88 to −0.57 | −0.70 | −0.70 |
+| c. 1100 | −0.91 to −0.41 | −0.85 to −0.47 | −0.79 to −0.64 | −0.87 to −0.54 | −0.68 | −0.68 |
+| c. 1120 | −0.91 to −0.40 | −0.84 to −0.47 | −0.79 to −0.63 | −0.86 to −0.53 | −0.67 | −0.67 |
+| c. 1160 | −0.90 to −0.38 | −0.82 to −0.45 | −0.79 to −0.61 | −0.84 to −0.51 | −0.66 | −0.65 |
+| c. 1200 | −0.89 to −0.35 | −0.81 to −0.43 | −0.78 to −0.59 | −0.83 to −0.49 | −0.64 | −0.63 |
+| c. 1346 | −0.85 to −0.27 | −0.74 to −0.37 | −0.78 to −0.52 | −0.78 to −0.42 | −0.58 | −0.57 |
 
 The 2,500-year window drops the oldest five points and flattens the trend to about −0.8 m at every date. Windows of 3,000–4,500 years move each level by 0.04 m or less. Leaving out the McClennen–Housley rows raises the levels by 0.10–0.12 m; leaving out Serandrei-Barbero et al. 2006 lowers them by 0.16–0.22 m.
 
@@ -101,6 +124,10 @@ The levels are grade C: measured index points of grade A for position and age, c
 | c. 700 | −0.83 | −1.03 to −0.63 | −1.23 to −0.43 | 1.2 m | Rows 586, 599, 616 |
 | c. 840 | −0.77 | −0.99 to −0.56 | −1.20 to −0.34 | 1.1 m | Rows 586, 599, 600, 616, 618 |
 | c. 1000 | −0.70 | −0.94 to −0.47 | −1.17 to −0.23 | 1.0 m | Rows 586, 587, 595 |
+| c. 1050 | −0.68 | −0.93 to −0.44 | −1.17 to −0.20 | 1.0 m | Rows 587, 595, 596 |
+| c. 1100 | −0.66 | −0.91 to −0.41 | −1.16 to −0.16 | 1.0 m | Rows 587, 595, 596, 619 |
+| c. 1120 | −0.65 | −0.91 to −0.40 | −1.16 to −0.15 | 1.0 m | Rows 587, 596, 619 |
+| c. 1160 | −0.64 | −0.90 to −0.38 | −1.16 to −0.12 | 1.0 m | Rows 596, 619 |
 | c. 1200 | −0.62 | −0.89 to −0.35 | −1.15 to −0.09 | 1.0 m | Rows 596, 619 |
 | c. 1346 | −0.56 | −0.85 to −0.27 | −1.14 to +0.03 | 0.9 m | Row 613 |
 | 1500 | −0.65 | −0.8 to −0.45 | — | 1.0 m | Not derived. The reference keeps its back-calculation from later stair and algae-line evidence |
@@ -212,6 +239,10 @@ The contested Treporti ridge appears under Contested readings below. No physical
 | c. 700 | −0.83 | −0.83 to −0.53 | −1.33 to −0.83 | +0.17 |
 | c. 840 | −0.77 | −0.77 to −0.47 | −1.27 to −0.77 | +0.23 |
 | c. 1000 | −0.70 | −0.70 to −0.40 | −1.20 to −0.70 | +0.30 |
+| c. 1050 | −0.68 | −0.68 to −0.38 | −1.18 to −0.68 | +0.32 |
+| c. 1100 | −0.66 | −0.66 to −0.36 | −1.16 to −0.66 | +0.34 |
+| c. 1120 | −0.65 | −0.65 to −0.35 | −1.15 to −0.65 | +0.35 |
+| c. 1160 | −0.64 | −0.64 to −0.34 | −1.14 to −0.64 | +0.36 |
 | c. 1200 | −0.62 | −0.62 to −0.32 | −1.12 to −0.62 | +0.38 |
 | c. 1346 | −0.56 | −0.56 to −0.26 | −1.06 to −0.56 | +0.44 |
 | 1500 | −0.65 | −0.65 to −0.35 | −1.15 to −0.65 | +0.35 |
@@ -323,7 +354,7 @@ The −1.4 ± 0.7 m Roman figure is from the 2022 comment. Fontana et al. 2017 g
 ## Gaps and sources to acquire
 
 - **Ammerman et al. 1999, figs 2–3, and Ammerman 2005, fig. 13.2**, the central curve. *Antiquity*, paywalled. Its ZMPS-tied points would enter the index-point ledger once their indicative meaning is known.
-- **Vacchi et al. 2016, article text**, to confirm the confidence level of the workbook errors and ranges. Beltrame et al. 2025 and the San Francesco survey tables, to re-check the comparison values recorded from earlier readings.
+- **Vacchi et al. 2016, underlying records.** The published method leaves the confidence of the vertical errors unspecified. Seek the unrounded terms, the calibration intervals and the local tide references for rows 608 and 613. Beltrame et al. 2025 and the San Francesco survey tables, to re-check the comparison values recorded from earlier readings.
 - **Ammerman et al. 1995, “More on the origins of Venice.”** The late-Roman elevation estimate still needs the original text. Housley et al. 2004 was inspected for the original ZMPS site heights.
 - **Serandrei Barbero et al. 1997**, *Palaeogeography, Palaeoclimatology, Palaeoecology* 136. Seek the original sections, levelling and indicative range underlying the −2.15 m San Francesco estimate. Seek the tide-gauge tie for the Torcello core as a separate check.
 - **Camuffo et al. 2017**, water-stair table, and **Enzi & Camuffo 1995**, surge list. Springer.

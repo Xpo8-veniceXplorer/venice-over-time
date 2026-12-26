@@ -487,9 +487,23 @@ test('sensitive terrain cards show the mapped class, uncertainty and localized d
         assert.ok(feature)
         const markup = earlyLandscapeCard(feature.properties.id, era, { water, terrainReference }, locale)
         const description = t.landscapeKinds[feature.properties.classification] + ' · ' + t.landscapeKinds.uncertain
+        const level = new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format(earlySeaLevels[terrainId][water])
+        assert.ok(markup.includes(`${t.waterOptions[water]} · ${level} m ZMPS`))
         assert.ok(markup.includes(`<p>${escape(description)}</p>`))
         assert.ok(markup.includes(`<p>${escape(t.waterDatum)}</p>`))
       }
+    }
+  }
+})
+
+test('deeper water over the open basin is distinct from a named channel', () => {
+  for (const locale of ['en', 'it']) {
+    for (const [eraId, water] of [['c1160', 'high'], ['c1200', 'working'], ['c1346', 'working']]) {
+      const era = editions(locale).find(item => item.id === eraId)
+      const cells = earlyLandscape(eraId, water).features
+      const card = zone => earlyLandscapeCard(cells.find(f => f.properties.zone === zone).id, era, { water }, locale)
+      assert.ok(card('lagoon').includes(locale === 'en' ? 'Open lagoon water' : 'Acque aperte della laguna'))
+      assert.ok(card('torcello-channel').includes(`<p>${copy[locale].early.landscapeKinds.channel}</p>`))
     }
   }
 })

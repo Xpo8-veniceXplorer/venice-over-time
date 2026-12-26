@@ -242,6 +242,21 @@
       "rivoalto/c840",
       "northern-lagoon/c840",
       "lido-mainland-edge/c840",
+      "rivoalto/c1000",
+      "northern-lagoon/c1000",
+      "lido-mainland-edge/c1000",
+      "rivoalto/c1050",
+      "northern-lagoon/c1050",
+      "lido-mainland-edge/c1050",
+      "rivoalto/c1100",
+      "northern-lagoon/c1100",
+      "lido-mainland-edge/c1100",
+      "rivoalto/c1120",
+      "northern-lagoon/c1120",
+      "lido-mainland-edge/c1120",
+      "rivoalto/c1160",
+      "northern-lagoon/c1160",
+      "lido-mainland-edge/c1160",
       "cannaregio/c1200",
       "castello/c1200",
       "dorsoduro/c1200",
@@ -266,22 +281,22 @@
     ],
     "status": "source",
     "text": {
-      "en": "The confidence level of the errors and ranges in the Vacchi et al. (2016) workbook needs the article text. Several San Francesco del Deserto altitudes in that compilation differ from the original survey by 0.21–0.30 m, and the comparison values from Beltrame et al. (2025) and the survey tables need re-checking.",
-      "it": "Il livello di confidenza degli errori e degli intervalli nella tabella di Vacchi e colleghi (2016) richiede il testo dell’articolo. Diverse quote di San Francesco del Deserto in quella raccolta differiscono di 0,21–0,30 m dal rilievo originale, e i valori di confronto tratti da Beltrame e colleghi (2025) e dalle tabelle di rilievo vanno ricontrollati."
+      "en": "Vacchi et al. give no confidence level for the vertical errors. How were the unrounded totals derived, and which tides set the ranges at rows 608 and 613? Several San Francesco del Deserto altitudes differ from the original survey by 0.21–0.30 m. The comparison with Beltrame et al. (2025) remains open.",
+      "it": "Vacchi e colleghi non indicano il livello di confidenza degli errori verticali. Come si ottennero i totali prima degli arrotondamenti e quali maree definiscono gli intervalli alle righe 608 e 613? Diverse quote di San Francesco del Deserto differiscono dal rilievo originale di 0,21–0,30 m. Resta aperto il confronto con Beltrame e colleghi (2025)."
     },
     "settle": {
-      "en": "The article text of Vacchi et al. 2016, and a re-check against Beltrame et al. 2025 and the San Francesco survey tables.",
-      "it": "Il testo dell’articolo di Vacchi e colleghi 2016, e un nuovo controllo su Beltrame e colleghi 2025 e sulle tabelle di rilievo di San Francesco."
+      "en": "Recover the original error calculations, calibration intervals and tidal benchmarks. Compare the dated San Francesco survey with Beltrame et al. (2025), including endnote 3.",
+      "it": "Recuperare i calcoli originali degli errori, gli intervalli di calibrazione e i capisaldi di marea. Confrontare il rilievo datato di San Francesco con Beltrame e colleghi (2025), compresa la nota finale 3."
     },
     "notes": [
       "research/notes/early/early-lagoon.md",
       "research/notes/early/gaps-lagoon-medieval-water.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "The article states no confidence level for the vertical error. Its §3.4 adds the errors in quadrature, with the half indicative range as one term, and the worked example in §3.6 gives 0.55 m. Recomputed with that rule, rows 594–600 match (0.65 m; 1.18 m entered as 1.2), but rows 614 and 619 give 0.68 m against 0.6, and rows 616–618 give 1.10 m against 1.0. Beltrame §3.1 ties the Scanello layer at −2.10 to −2.20 m to Punta Salute 1897. The San Francesco comparison and endnote 3 were not in the text retrieved.",
-        "it": "L’articolo non indica un livello di confidenza per l’errore verticale. Il §3.4 somma gli errori in quadratura, con la metà dell’intervallo indicativo come termine, e l’esempio del §3.6 dà 0,55 m. Ricalcolate con questa regola, le righe 594–600 tornano (0,65 m; 1,18 m riportato come 1,2), ma le righe 614 e 619 danno 0,68 m contro 0,6 e le righe 616–618 danno 1,10 m contro 1,0. Beltrame §3.1 riferisce lo strato di Scanello a −2,10/−2,20 m a Punta Salute 1897. Il confronto con San Francesco e la nota 3 non erano nel testo recuperato."
+        "en": "The workbook labels radiocarbon errors 1σ in J and vertical errors ± m in W. Using the quadrature rule in §§3.4 and 3.6 reported in the December register, we recomputed 22 totals from the limits in R and terms in U. The two alternative fits lower rounded working levels by 1–2 cm, within the existing bands. Rows 608 and 613 have no numeric limits in R. Beltrame §3.1 ties the Scanello layer at −2.10 to −2.20 m to Punta Salute 1897.",
+        "it": "Il foglio indica 1σ per gli errori radiocarbonici in J e ± m per gli errori verticali in W. Con la somma in quadratura dei §§3.4 e 3.6 riportata nel registro di dicembre abbiamo ricalcolato 22 totali dai limiti in R e dai termini in U. Le due stime alternative abbassano di 1–2 cm i livelli di riferimento arrotondati, entro le fasce esistenti. Alle righe 608 e 613 mancano limiti numerici in R. Beltrame §3.1 riferisce lo strato di Scanello tra −2,10 e −2,20 m a Punta Salute 1897."
       },
       "next": {
         "en": "Read Beltrame §2.1 and endnote 3 in the publisher’s full text, and check the San Francesco values against the survey’s dated table.",

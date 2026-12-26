@@ -1085,12 +1085,14 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     : earlyLandscapeSources[key]).filter(Boolean) || []
   const classLabel = feature?.zone === 'adriatic'
     ? (locale === 'en' ? 'Open sea' : 'Mare aperto')
+    : feature?.zone === 'lagoon' && feature.classification === 'channel'
+    ? (locale === 'en' ? 'Open lagoon water' : 'Acque aperte della laguna')
     : t.landscapeKinds[feature?.classification]
   const terrainClass = feature && [classLabel, feature.uncertain && t.landscapeKinds.uncertain]
     .filter(Boolean).join(' · ')
   const number = new Intl.NumberFormat(locale, { minimumFractionDigits: 2 })
   return `<div class="review-panel"><h2${rialtoSite ? ' tabindex="-1"' : ''}>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
-    <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
+    <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])} · ${number.format(earlySeaLevels[terrainId][water])} m ZMPS</p>
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
     ${feature ? `<p>${h(terrainClass)}</p>` : ''}

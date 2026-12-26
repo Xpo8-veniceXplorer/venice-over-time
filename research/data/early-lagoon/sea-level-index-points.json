@@ -71,7 +71,9 @@
    "title": "Vacchi et al. (2016), Multiproxy assessment of Holocene relative sea-level changes in the western Mediterranean, Earth-Science Reviews 155, 172–197, supplementary workbook (region 16, Venice lagoon and Friuli lagoons)",
    "url": "https://doi.org/10.1016/j.earscirev.2016.02.002",
    "dataUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
-   "access": "Workbook downloaded and read row by row. The article text was not reachable in this pass; its method is read from the workbook columns and from Fontana et al. (2017, p. 6), who apply the same protocol. RSL is the sample altitude minus the reference water level. For most rows the published ± error equals the indicative half-range and the listed terms combined in quadrature; rows 616–618 publish ±1.00 m where that combination gives ±1.10 m. The workbook does not state a confidence level for the errors; treating them as 1σ is a modelling convention of this ledger."
+   "access": "The workbook was read directly. Of 41 rows within the atlas extent, the ledger records all 36 intercalated or basal samples and both marine limits. The three terrestrial limits (626–628) predate 5,000 cal BP. The December source register reports the error calculation in §§3.4 and 3.6 of the accepted manuscript.",
+   "workbookSha256": "da4974424a0225f8d2fcab6a24792ffb63a0913350e5ae0d4e865ac48391a8a7",
+   "verticalErrors": "rslErrorM preserves column W (± m). Its confidence level is unspecified. Column J gives 1σ for radiocarbon age only. The model treats W as one standard deviation for weighting. For the fitted samples with numeric limits in R, rslErrorFromTermsM combines half the indicative range and every listed term in U in quadrature, rounded to 0.001 m for reproducibility. These checks use rounded inputs. For HAT–MSL the workbook gives no numeric span, so both sensitivity fits keep W."
   },
   "fontana2017": {
    "title": "Fontana et al. (2017), Lagoonal settlements and relative sea level during Bronze Age in Northern Adriatic, Quaternary International 439, 17–36",
@@ -194,6 +196,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.1,
+   "rslErrorFromTermsM": 1.086,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -226,6 +229,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "rslErrorFromTermsM": 0.656,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -258,6 +262,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "rslErrorFromTermsM": 0.656,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -322,6 +327,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.65,
+   "rslErrorFromTermsM": 0.65,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -354,6 +360,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.65,
+   "rslErrorFromTermsM": 0.65,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -386,6 +393,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.65,
+   "rslErrorFromTermsM": 0.65,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -514,6 +522,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -546,6 +555,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -578,6 +588,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "note": "The workbook assigns this 1570 BP result to OxA-10722; the primary report identifies OxA-10721.",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
@@ -643,6 +654,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -675,6 +687,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -707,6 +720,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -803,6 +817,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -835,6 +850,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -867,6 +883,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -899,6 +916,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.58,
+   "rslErrorFromTermsM": 0.624,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -1123,6 +1141,7 @@
    "referenceWaterLevelM": -0.52,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "rslErrorFromTermsM": 0.678,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -1155,6 +1174,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.7,
+   "rslErrorFromTermsM": 0.678,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -1187,6 +1207,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1,
+   "rslErrorFromTermsM": 1.1,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -1219,6 +1240,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1,
+   "rslErrorFromTermsM": 1.1,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -1251,6 +1273,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1,
+   "rslErrorFromTermsM": 1.1,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -1283,6 +1306,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "rslErrorFromTermsM": 0.678,
    "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
