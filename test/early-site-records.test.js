@@ -23,8 +23,11 @@ test('visible early sites resolve to their dated, localized evidence and coordin
         }
         assert.ok(p.label.en && p.label.it && p.note.en && p.note.it)
         assert.ok(p.sourceIds.length && p.sourceIds.every(id => record.sources[id]?.url.startsWith('https://') && record.sources[id].rights), p.id)
+        // The 1346 Brenta course and bank are plans. Neither models a vertical profile.
+        const brentaPlan = ['medieval-brenta-south-course', 'medieval-fusina-embankment'].includes(p.id)
+        if (brentaPlan) assert.deepEqual([era, p.height, p.height_grade], ['c1346', 0, 'N'])
         for (const attr of evidenceAttributes) {
-          const allowsNotApplicable = attr === 'roof' || (attr === 'height' && ['land', 'surface'].includes(p.kind)) ||
+          const allowsNotApplicable = attr === 'roof' || (attr === 'height' && (brentaPlan || ['land', 'surface'].includes(p.kind))) ||
             (p.kind === 'locator' && attr !== 'position' && attr !== 'date') || (attr === 'footprint' && p.id === earlyPiazzaId)
           assert.match(p[attr + '_grade'], allowsNotApplicable ? /^[ABCDN]$/ : /^[ABCD]$/, p.id)
           assert.equal(p[attr + '_grade'], record.properties.grades[attr])
