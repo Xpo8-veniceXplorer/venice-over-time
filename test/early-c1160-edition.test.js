@@ -163,7 +163,7 @@ test('the campanile stands at its full height without its head, the towers whole
 
 test('what must not appear at c. 1160', () => {
   const ids = [...sites.keys()]
-  for (const pattern of [/arsenale/, /ziani/, /farsetti/, /loredan/, /rialto-boats/, /patriarch/, /columns/, /procuratie/, /malamocco-new|new-malamocco/,
+  for (const pattern of [/arsenale/, /ziani/, /farsetti/, /loredan/, /rialto-boats/, /patriarch/, /columns/, /procuratie/, /malamocco-new|new-malamocco-(?:ground|blocks)/,
     /santa-scolastica/, /san-secondo/, /san-giacomo-in-paludo/, /san-clemente/, /carita.*1200/]) {
     assert.ok(!ids.some(id => pattern.test(id)), String(pattern))
   }
@@ -219,7 +219,7 @@ test('the records the c. 1160 review corrected say what their sources support', 
     assert.match(nicolo.properties.note[locale], /278–280/)
     assert.match(record('medieval-brenta-north-course').note[locale], /1143–1146/)
     const malamocco = nearestObservation(/** @type {any} */ (placeForEra('c1160', 'early-malamocco', locale)), 1160)
-    assert.match(malamocco.text[locale], /Novo Metamauco.*1107.*1110.*Chioggia Maggiore/s)
+    assert.match(malamocco.text[locale], /1159.*Bartolomeo Signolo.*San Nicolò.*Domenico Bugati.*1160.*1107.*Novo Metamauco/s)
   }
   // The church of 1141 is roofed in the colour of reused Roman flanged tiles.
   const donato = /** @type {any} */ (earlySceneLandmarks('c1160', [...sites.values()]).find(({ id }) => id === 'medieval-murano-donato-apse'))

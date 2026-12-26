@@ -373,42 +373,46 @@
     }
   },
   {
-    "id": "c1160-new-malamocco",
+    "id": "c1160-new-malamocco-plan",
     "areaEditions": [
-      "lido-mainland-edge/c1200"
+      "lido-mainland-edge/c1160",
+      "lido-mainland-edge/c1200",
+      "lido-mainland-edge/c1346"
     ],
     "places": [
       "early-malamocco"
     ],
     "status": "source",
     "text": {
-      "en": "No dated record read places the houses of New Malamocco before c. 1200. The date of 1107 for the new village rests on Italian Wikipedia and secondary accounts, and no record of 1120–1160 was found, so the proposed c. 1160 edition shows New Malamocco as a label, with no village ground and no house groups.",
-      "it": "Nessun documento datato letto colloca le case di Malamocco nuova prima del 1200 circa. La data del 1107 per il nuovo villaggio si basa su Wikipedia in italiano e su resoconti secondari, e non è stato trovato alcun documento del 1120–1160, perciò l’edizione proposta del 1160 circa mostra Malamocco nuova come un’etichetta, senza terreno di villaggio né gruppi di case."
+      "en": "The oath of June 1107 names New Malamocco. Testimony from 1159–60 names Santa Maria and its priest. We lack a measured location and plan of that church, its relation to the later building and the layout of the village.",
+      "it": "Il giuramento del giugno 1107 nomina Malamocco nuova. Le deposizioni del 1159–60 nominano Santa Maria e il suo pievano. Mancano la posizione rilevata e la pianta della chiesa, il rapporto con l’edificio successivo e la disposizione del borgo."
     },
     "settle": {
-      "en": "A dated deed, tithe or church record naming houses or a pieve at New Malamocco before c. 1200, or a dated layer in the excavations that reached its 12th-century deposits.",
-      "it": "Un atto, una decima o un documento ecclesiastico datato che nomini case o una pieve a Malamocco nuova prima del 1200 circa, oppure uno strato datato negli scavi che ne hanno raggiunto i depositi del XII secolo."
+      "en": "A georeferenced excavation plan with dated church and domestic levels that distinguish the twelfth-century phases.",
+      "it": "Una pianta di scavo georeferenziata con livelli datati della chiesa e dell’abitato che distingua le fasi del XII secolo."
     },
     "notes": [
       "research/notes/early/early-1160.md",
+      "research/notes/early/medieval.md",
       "research/notes/early/pre1000/southern-lagoon.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "No record of Methamaucum novum was found in Corner’s printed deeds of 1108–1109 or in his Notizie. The “1107” probably comes from Bishop Stefano Badoer’s oath of 1107 as bishop of Malamocco (Corner, Notizie, p. 672). That concerns the bishop’s title, not a village. Gloria’s Codice diplomatico padovano for 1101–1183 has no entry for Malamocco or Metamauco in its index (pp. 584–590). Kehr’s notice of the see (IP VII/2, p. 116) names no New Malamocco.",
-        "it": "Nei documenti del 1108–1109 stampati da Corner e nelle sue Notizie non si è trovata alcuna attestazione di Methamaucum novum. Il «1107» deriva probabilmente dal giuramento del vescovo Stefano Badoer, nel 1107, come vescovo di Malamocco (Corner, Notizie, p. 672). Riguarda il titolo del vescovo, non un villaggio. Il Codice diplomatico padovano di Gloria per il 1101–1183 non ha voci per Malamocco o Metamauco nel suo indice (pp. 584–590). La scheda di Kehr sulla sede (IP VII/2, p. 116) non nomina una Malamocco nuova."
+        "en": "The fourth judgment of the Codex Publicorum preserves accounts of settlement and fishing rent. Levi says the later church was rebuilt over an older one. The evidence supports an approximate church marker from c. 1160.",
+        "it": "La quarta sentenza del Codex Publicorum conserva testimonianze sull’insediamento e sul canone di pesca. Levi dice che la chiesa fu rifabbricata su una più antica. Le fonti consentono di indicare la chiesa con un punto approssimativo dal 1160 circa."
       },
       "next": {
-        "en": "Search Lanfranchi’s San Giorgio Maggiore volumes (1968) and Coleti’s San Moisè documents (1758) for a record of Malamocco on the Lido before c. 1200.",
-        "it": "Cercare nei volumi di Lanfranchi su San Giorgio Maggiore (1968) e nei documenti di San Moisè di Coleti (1758) un documento su Malamocco al Lido prima del 1200 circa."
+        "en": "Compare the full excavation records for Campo della Chiesa with the present church and the boundaries in the fourth judgment.",
+        "it": "Confrontare la documentazione integrale degli scavi di campo della Chiesa con l’edificio attuale e i confini nella quarta sentenza."
       },
       "sources": [
-        "https://archive.org/details/notiziestoriched00corn",
-        "https://babel.hathitrust.org/cgi/pt?id=hvd.hxj8vk&seq=200",
-        "https://archive.org/details/ecclesiaeveneta00pasqgoog",
-        "https://www.digitale-sammlungen.de/en/view/bsb11500987?page=139",
-        "https://babel.hathitrust.org/cgi/pt?id=uc1.%24c153747&seq=544"
+        "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n72/mode/1up",
+        "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n74/mode/1up",
+        "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n76/mode/1up",
+        "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n77/mode/1up",
+        "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n100/mode/1up",
+        "https://archive.org/details/icampanilidivene00levi/page/n73/mode/1up"
       ]
     }
   },

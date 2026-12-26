@@ -36,6 +36,7 @@ const campoRialtoSource = north.sources['altinum-campo-rialto']
 // earlySiteRecord below limits these links to the editions that draw each feature.
 /** @type {Record<string, string[]>} */
 const relatedPlaceRecords = {
+  'early-malamocco': ['medieval-new-malamocco-santa-maria', 'medieval-new-malamocco-ground', 'medieval-new-malamocco-blocks'],
   'early-fusina': ['medieval-brenta-south-course'],
   'early-altinum': ['altinum-campo-rialto-late'],
   'early-lio-piccolo': ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond'],

@@ -200,6 +200,36 @@
       "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
       "rights": "Citation only. Text and images retain their original rights."
     },
+    "med-malamocco-oath": {
+      "title": "Vianelli · Nuova serie I, p. 59",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n72/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-waters": {
+      "title": "Vianelli · Nuova serie I, p. 61",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n74/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-witness": {
+      "title": "Vianelli · Nuova serie I, p. 63",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n76/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-rent": {
+      "title": "Vianelli · Nuova serie I, p. 64",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n77/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-archpriests": {
+      "title": "Vianelli · Nuova serie I, p. 85",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n100/mode/1up",
+      "rights": "Citation only."
+    },
+    "med-malamocco-levi": {
+      "title": "Levi · I campanili di Venezia, p. 72, §100",
+      "url": "https://archive.org/details/icampanilidivene00levi/page/n73/mode/1up",
+      "rights": "Citation only."
+    },
     "med-malamocco": {
       "title": "Laura Mannoni, Malamocco, Enciclopedia Italiana (1934)",
       "url": "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
@@ -452,6 +482,7 @@
       "medieval-lido-mainland": {
         "San Nicolò al Lido": [12.380852, 45.427925],
         "Present Malamocco, atlas place early-malamocco": [12.3383, 45.3717],
+        "Santa Maria Assunta, Malamocco, OSM way 146081882": [12.33831, 45.37245],
         "Fusina, atlas place early-fusina": [12.2567, 45.4192]
       },
       "medieval-san-polo": {
@@ -524,10 +555,17 @@
         "med-modern-map"
       ]
     },
+    "medieval-new-malamocco-santa-maria": {
+      "note": {
+        "en": "In 1159–60 witnesses recalled fishing rights held by Santa Maria at New Malamocco. Vianelli lists an archpriest in 1191. The church was probably in use around 1200. Levi says the later Santa Maria Assunta was rebuilt over an older church. Its site gives an approximate position. The medieval plan and height are unknown.",
+        "it": "Nel 1159–60 alcuni testimoni ricordarono i diritti di pesca di Santa Maria a Malamocco nuova. Vianelli segnala un arciprete nel 1191. La chiesa era probabilmente in uso intorno al 1200. Levi scrive che la successiva Santa Maria Assunta fu rifabbricata su una chiesa più antica. Il sito dà una posizione approssimativa. Pianta e altezza medievali restano ignote."
+      },
+      "sourceIds": ["med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-levi", "med-malamocco-archpriests", "med-modern-map"]
+    },
     "medieval-new-malamocco-ground": {
       "note": {
-        "en": "Mannoni records that the sea destroyed the old settlement in 1107 and that it was rebuilt further inland on the Lido. Position and date (C) refer to the village as a whole around 1200. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
-        "it": "Mannoni riferisce che il mare distrusse l’antico abitato nel 1107 e che esso fu ricostruito più all’interno, sul Lido. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1200. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
+        "en": "Mannoni dates the loss of the old town to 1107. The oath of that year names New Malamocco but gives no date for the loss. Excavation reached twelfth-century layers. In 1159–60 witnesses described the village and the fishing waters of Santa Maria. Position and date (C) refer to the village as a whole around 1200. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
+        "it": "Mannoni data al 1107 la perdita dell’antico abitato. Il giuramento di quell’anno nomina Malamocco nuova ma non data la scomparsa del centro antico. Lo scavo ha raggiunto livelli del XII secolo. Nel 1159–60 alcuni testimoni descrissero il borgo e le acque di pesca di Santa Maria. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1200. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
     },
@@ -567,13 +605,20 @@
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"}
     },
+    "medieval-new-malamocco-santa-maria": {
+      "note": {
+        "en": "Vianelli records archpriests of Santa Maria in 1284 and 1307. A notice from the Patriarchate dates the parish to 1300. Testimony from 1159–60 already names a parish priest. The record supports a church at New Malamocco around 1346. The point follows the later church, rebuilt over an earlier one according to Levi. No medieval plan or height is known.",
+        "it": "Vianelli segnala arcipreti di Santa Maria nel 1284 e nel 1307. Una nota del Patriarcato data la parrocchia al 1300. Le testimonianze del 1159–60 nominano già un pievano. Le fonti indicano la presenza di una chiesa a Malamocco nuova intorno al 1346. Il punto segue la chiesa successiva, rifabbricata secondo Levi su una più antica. Pianta e altezza medievali restano ignote."
+      },
+      "sourceIds": ["med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-levi", "med-malamocco-archpriests", "med-malamocco-parish", "med-modern-map"]
+    },
     "medieval-new-malamocco-ground": {
       "note": {
-        "en": "Twelfth-century deposits, records of waters used by the community and the reported parish foundation in 1300 support a settlement on the lagoon side of the Lido around 1346. Position and date (C) refer to the village as a whole. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
-        "it": "I depositi del XII secolo, le testimonianze sull’uso delle acque da parte della comunità e la fondazione della parrocchia, datata al 1300, indicano un abitato sul lato lagunare del Lido intorno al 1346. Posizione e data (C) si riferiscono al borgo nel suo insieme. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
+        "en": "Testimony from 1159–60 names the priest of Santa Maria. Vianelli records archpriests in 1284 and 1307. The Patriarchate reports 1300 for the parish. The settlement on the lagoon side of the Lido is therefore older than that date. Position and date (C) refer to the village as a whole around 1346. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
+        "it": "Le deposizioni del 1159–60 nominano il pievano di Santa Maria. Vianelli segnala arcipreti nel 1284 e nel 1307. Il Patriarcato data la parrocchia al 1300. Il borgo sul lato lagunare del Lido è dunque anteriore a quella data. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1346. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
-      "sourceIds": ["med-malamocco", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
+      "sourceIds": ["med-malamocco-oath", "med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-archpriests", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
     },
     "medieval-new-malamocco-blocks": {
       "note": {
@@ -581,7 +626,7 @@
         "it": "I due volumi bassi indicano la zona in cui sorse il nuovo borgo. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1346. Numero, posizione, sagoma, altezza e sommità piana dei volumi sono schematici. Restano ignoti il tracciato delle vie medievali, i materiali e le finiture delle pareti, la forma e il manto dei tetti, gli elementi decorativi, nonché la posizione e la forma di porte e finestre."
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
-      "sourceIds": ["med-malamocco", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
+      "sourceIds": ["med-malamocco-oath", "med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-archpriests", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
     },
     "medieval-murano-parish-groups": {
       "note": {
@@ -1292,6 +1337,21 @@
     },
     {
       "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.33831, 45.37245]},
+      "properties": {
+        "id": "medieval-new-malamocco-santa-maria",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "Santa Maria, New Malamocco · church locator", "it": "Santa Maria, Malamocco nuova · indicatore della chiesa"},
+        "note": {"en": "Testimony from 1159–60 names Santa Maria at New Malamocco. The point marks the approximate area of the later church. Its medieval plan is unknown.", "it": "Le deposizioni del 1159–60 nominano Santa Maria a Malamocco nuova. Il punto indica la zona approssimativa della chiesa successiva. La pianta medievale è ignota."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-levi", "med-modern-map"],
+        "site": "medieval-lido-mainland"
+      }
+    },
+    {
+      "type": "Feature",
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1304,9 +1364,9 @@
         "kind": "land",
         "height": 0,
         "label": {"en": "New Malamocco village ground", "it": "Terreno del nuovo borgo di Malamocco"},
-        "note": {"en": "The replacement village grew on the sheltered side of the Lido after the old settlement was lost. The polygon only indicates the later village site. The original Metamauco remains unlocated.", "it": "Il nuovo borgo crebbe sul lato riparato del Lido dopo la perdita dell’abitato antico. Il poligono indica soltanto la sede successiva. L’antica Metamauco rimane senza localizzazione certa."},
+        "note": {"en": "The oath of June 1107 names New Malamocco. The shaded area marks the later village on the lagoon side of the Lido. The position of old Metamauco remains unknown.", "it": "Il giuramento del giugno 1107 nomina Malamocco nuova. L’area colorata indica il borgo successivo sul lato lagunare del Lido. Il sito dell’antica Metamauco resta ignoto."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-malamocco", "med-modern-map"],
+        "sourceIds": ["med-malamocco", "med-malamocco-oath", "med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -2719,9 +2779,9 @@
         "kind": "block",
         "height": 4,
         "label": {"en": "New Malamocco village groups", "it": "Gruppi di case del nuovo borgo di Malamocco"},
-        "note": {"en": "Two low volumes suggest the small replacement settlement on the lagoon side. Its medieval streets, roofscape and growth rate are unresolved.", "it": "Due volumi bassi evocano il piccolo abitato sorto sulla riva lagunare. Vie, coperture e ritmo di crescita medievali rimangono incerti."},
+        "note": {"en": "The two low blocks suggest the settlement mentioned by witnesses in 1159–60. The houses, their number and the street layout are uncertain.", "it": "I due volumi bassi suggeriscono l’abitato ricordato dai testimoni nel 1159–60. Restano incerti la forma e il numero delle case e la disposizione delle vie."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-malamocco", "med-modern-map"],
+        "sourceIds": ["med-malamocco-oath", "med-malamocco-waters", "med-malamocco-witness", "med-malamocco-rent", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },

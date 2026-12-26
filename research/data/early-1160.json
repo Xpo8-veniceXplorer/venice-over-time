@@ -466,6 +466,26 @@
       "title": "Ughelli · Italia sacra V, col. 1344",
       "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n772/mode/1up",
       "access": "Read on the page image of the printed edition."
+    },
+    "med-malamocco-waters": {
+      "title": "Vianelli · Nuova serie I, p. 61",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n74/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "med-malamocco-witness": {
+      "title": "Vianelli · Nuova serie I, p. 63",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n76/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "med-malamocco-rent": {
+      "title": "Vianelli · Nuova serie I, p. 64",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n77/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "med-malamocco-levi": {
+      "title": "Levi · I campanili di Venezia, p. 72, §100",
+      "url": "https://archive.org/details/icampanilidivene00levi/page/n73/mode/1up",
+      "access": "Read on the page image of the printed edition."
     }
   },
   "anchors": [
@@ -1077,6 +1097,24 @@
       "grade": "C",
       "secondaryOnly": true,
       "note": "Contested: the Procuratoria and Dorigo date the continuous marble skin after 1204, and an anonymous 15th-century chronicle (Ongania doc. 812) ties the marble to 1204."
+    },
+    {
+      "id": "new-malamocco-testimony",
+      "label": {
+        "en": "Witnesses recall the fishing rights of Santa Maria at New Malamocco",
+        "it": "I testimoni ricordano i diritti di pesca di Santa Maria a Malamocco nuova"
+      },
+      "earliest": 1159,
+      "latest": 1160,
+      "primaryRecord": "Bartolomeo and Michele Signolo, December 1159 and January 1160, in the fourth judgment of the Codex Publicorum (1284), extracts in Vianelli, I, pp. 61, 63–64.",
+      "sourceIds": [
+        "med-malamocco-witness",
+        "med-malamocco-rent",
+        "med-malamocco-waters"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "January 1159 in Venetian style, indiction VIII, is January 1160. The statements refer to earlier agreements with Domenico Bugati, priest of Santa Maria. The dates apply to the testimony. Neither dates the foundation of the church or locates its building."
     },
     {
       "id": "deed-1161",
@@ -1908,12 +1946,12 @@
         "it": "Il giuramento di Stefano Badoer nomina Malamocco nuova nel giugno 1107. Entro l’aprile 1110 la cattedrale dell’antica Metamauco era sommersa. Il doge autorizzò il trasferimento a Chioggia Maggiore. Il punto indica il borgo odierno. Le case restano da localizzare."
       },
       "c1160": {
-        "en": "The new settlement is named in June 1107. Its position is approximate. No plan locates its houses around 1160. The old town remains unlocated.",
-        "it": "Il nuovo abitato è nominato nel giugno 1107. La sua posizione è approssimativa. Nessuna pianta ne localizza le case intorno al 1160. Il sito dell’antico centro resta ignoto."
+        "en": "The testimony of December 1159 and January 1160 names Santa Maria and its former priest. A point indicates the approximate site of the later church. The witnesses describe residence at New Malamocco, but give no street plan or house locations.",
+        "it": "Le deposizioni del dicembre 1159 e del gennaio 1160 nominano Santa Maria e il suo precedente pievano. Un punto indica il sito approssimativo della chiesa successiva. I testimoni parlano di abitanti a Malamocco nuova ma non indicano la pianta delle strade né la posizione delle case."
       },
       "c1200": {
-        "en": "New village.",
-        "it": "Villaggio nuovo."
+        "en": "Church marker and two schematic groups of houses.",
+        "it": "Indicatore della chiesa e due gruppi schematici di case."
       },
       "grades": {
         "position": "C",
@@ -1930,7 +1968,11 @@
         "vianelli-p68",
         "ughelli-variant",
         "vianelli-feast",
-        "southern-lagoon-note"
+        "southern-lagoon-note",
+        "med-malamocco-waters",
+        "med-malamocco-witness",
+        "med-malamocco-rent",
+        "med-malamocco-levi"
       ],
       "placeId": "early-malamocco"
     },
@@ -3653,8 +3695,8 @@
         {
           "id": "lagoon",
           "text": {
-            "en": "As at c. 1120: Torcello, Murano, Ammiana and San Servolo, with no houses at San Cipriano or San Servolo; New Malamocco a label only. Murano gains the disc of San Martino; San Salvatore’s disc stands from c. 1100, where corrections B carried it. Santo Stefano has a marker. There is no basis for carrying the house groups of c. 1200 back to c. 1160.",
-            "it": "Come nel 1120 circa: Torcello, Murano, Ammiana e San Servolo, senza case a San Cipriano né a San Servolo; Malamocco nuova solo un’etichetta. Murano acquista il disco di San Martino; quello di San Salvatore esiste dal 1100 circa, dove lo hanno riportato le correzioni B. Santo Stefano ha un indicatore. Mancano le basi per riportare al 1160 circa i gruppi di case del 1200 circa."
+            "en": "As at c. 1120: Torcello, Murano, Ammiana and San Servolo, with no houses at San Cipriano or San Servolo; New Malamocco has a marker for Santa Maria, with no village ground or houses. Murano gains the disc of San Martino; San Salvatore’s disc stands from c. 1100, where corrections B carried it. Santo Stefano has a marker. There is no basis for carrying the house groups of c. 1200 back to c. 1160.",
+            "it": "Come nel 1120 circa: Torcello, Murano, Ammiana e San Servolo, senza case a San Cipriano né a San Servolo; a Malamocco nuova un punto indica Santa Maria, senza terreno del borgo né case. Murano acquista il disco di San Martino; quello di San Salvatore esiste dal 1100 circa, dove lo hanno riportato le correzioni B. Santo Stefano ha un indicatore. Mancano le basi per riportare al 1160 circa i gruppi di case del 1200 circa."
           },
           "grades": {
             "position": "C",
@@ -4060,7 +4102,8 @@
       "medieval-grand-canal, Canaleclo and Giudecca channel as water",
       "medieval-san-stae in early-santa-croce.json (1127, C)",
       "parish churches drawn by the c. 1200 blocks that are yes at c. 1160: Angelo Raffaele, San Bartolomeo, San Benetto, San Cassiano, San Giacomo di Rialto, San Gregorio, San Moisè, San Pietro di Castello, San Salvador, San Samuele, San Silvestro, San Tomà, San Zaccaria, San Zulian, Santa Maria della Carità, Santa Maria Formosa, Santa Maria Mater Domini, Santa Maria Zobenigo, Santi Apostoli",
-      "medieval-murano-santo-stefano (record of January 1054, confirmed in 1153)"
+      "medieval-murano-santo-stefano (record of January 1054, confirmed in 1153)",
+      "medieval-new-malamocco-santa-maria (the priest and fishing rights in testimony of December 1159 and January 1160)"
     ],
     "c1200Dated1160To1200": [
       "ducal-ziani-piazzetta, ducal-ziani-basin, ducal-ziani-towers (1172–1178)",
@@ -4071,7 +4114,7 @@
       "medieval-ca-loredan (late 12th–early 13th century)",
       "medieval-ca-farsetti (contested: after 1147 or c. 1205–1209)",
       "the Arsenale features: medieval-arsenale-vecchio, -walls, -corner-towers, -water-gate, -old-sheds, -yard-ground-early (Dorigo, last decades of the 12th century; act of 1220)",
-      "medieval-new-malamocco-ground and medieval-new-malamocco-blocks (no dated record read places the village’s houses before c. 1200; label only at c. 1160)",
+      "medieval-new-malamocco-ground and medieval-new-malamocco-blocks (the testimony describes inhabitants but gives no house sites or street plan)",
       "medieval-murano-santa-maria-degli-angeli (1187)",
       "ammiana-benedictine-site (nunnery 1185)",
       "giudecca-west-church and Santi Biagio e Cataldo (1188)",
@@ -4204,10 +4247,10 @@
       }
     },
     {
-      "id": "new-malamocco",
+      "id": "new-malamocco-plan",
       "text": {
-        "en": "The oath of June 1107 names New Malamocco. The layout of its streets and houses around 1160 remains unknown.",
-        "it": "Il giuramento del giugno 1107 nomina Malamocco nuova. La disposizione delle strade e delle case intorno al 1160 rimane ignota."
+        "en": "The church, village and fishing rights are attested. The location and shape of Santa Maria and the layout of the village around 1160 need archaeological evidence.",
+        "it": "Sono attestati la chiesa, il borgo e i diritti di pesca. Per la posizione e la forma di Santa Maria e per la pianta del borgo intorno al 1160 servono dati archeologici."
       }
     },
     {

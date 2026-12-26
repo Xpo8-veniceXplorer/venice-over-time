@@ -2,12 +2,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { Color, createExpression, featureFilter } from '@maplibre/maplibre-gl-style-spec'
-import { allPlaces, editions } from '../src/catalog.js'
-import { earlyPlaces } from '../src/early-editions.js'
+import { allPlaces, editions, placeForEra } from '../src/catalog.js'
+import { earlyCoverageRows, earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyDorsoduroRoofs, earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
 import { rooflessEarlyVolume } from '../src/early-roof-forms.js'
-import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
+import { earlyFeatureCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
 import { finishLandmarkMesh } from '../src/engraving.js'
@@ -111,6 +111,61 @@ test('medieval features have closed local geometry and bilingual evidence', () =
   for (const id of Object.keys(c1200SiteEvidence)) assert.ok(byId.get(id)?.properties.eras.includes('c1200'), id)
   for (const id of Object.keys(c1346SiteEvidence)) assert.ok(byId.get(id)?.properties.eras.includes('c1346'), id)
   assert.deepEqual([...cited].sort(), Object.keys(sources).sort())
+})
+
+test('the oath, the church and the village blocks enter the Malamocco cards at different dates', () => {
+  const church = 'medieval-new-malamocco-santa-maria'
+  const ground = 'medieval-new-malamocco-ground'
+  const blocks = 'medieval-new-malamocco-blocks'
+  const position = [12.33831, 45.37245]
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const year of [840, 1000, 1050, 1100, 1120, 1160, 1200, 1346]) {
+      const era = eras.find(edition => edition.id === 'c' + year)
+      const village = placeForEra(era, 'early-malamocco', locale)
+      assert.equal(village.name, year < 1107
+        ? locale === 'en' ? 'Present-day Malamocco' : 'Malamocco attuale'
+        : locale === 'en' ? 'New Malamocco' : 'Malamocco nuova')
+      const [entry] = village.observations
+      assert.equal(entry.year, year)
+      const state = readState('?era=' + era.id + '&place=early-malamocco', eras, allPlaces)
+      const card = earlyStory(era, village, entry, state, locale, '/')
+      for (const id of [church, ground, blocks]) {
+        const included = year >= (id === church ? 1160 : 1200)
+        assert.equal(card.includes('data-review-feature="' + id + '"'), included, id + era.id)
+        assert.equal(Boolean(earlySiteRecord(id, era.id)), included, id + era.id)
+      }
+      if (year === 1120) assert.match(entry.text[locale], /1107.*Novo Metamauco.*1110.*Chioggia Maggiore/s)
+      if (year < 1160) continue
+      const coverage = earlyCoverageRows.find(row => row.areaId === 'lido-mainland-edge' && row.eraId === era.id)
+      assert.match(coverage.geometry[locale], /Santa Maria/)
+      if (year === 1160) assert.match(coverage.gaps[0][locale], /1159–60.*Santa Maria/)
+      const record = earlySiteRecord(church, era.id)
+      const feature = earlySiteFeatures(era.id).features.find(f => f.properties.id === church)
+      assert.deepEqual(feature.geometry, { type: 'Point', coordinates: position })
+      const { kind, height, grades, sourceIds, note } = record.properties
+      assert.equal(kind, 'locator')
+      assert.equal(height, 0)
+      assert.deepEqual(grades, { position: 'C', footprint: 'N', height: 'N', roof: 'N', appearance: 'N', date: year === 1160 ? 'B' : 'C' })
+      assert.ok(sourceIds.every(id => record.sources[id]?.url))
+      assert.equal(sourceIds.includes('med-malamocco-parish'), year === 1346)
+      const evidence = earlyFeatureCard(church, era.id, undefined, locale)
+      for (const n of [74, 76, 77]) assert.ok(evidence.includes('bub_gb_jVY1AK4B_sgC/page/n' + n + '/'))
+      if (year === 1160) {
+        assert.match(note[locale], /Bartolomeo Signolo/)
+        assert.match(note[locale], /1159.*1160.*Domenico Bugati.*Levi/s)
+      }
+      if (year === 1200) assert.match(entry.text[locale], /1107.*1159–60.*Santa Maria.*1191.*1200/s)
+      if (year === 1346) assert.match(entry.text[locale], /1159–60.*1284.*1307.*1300.*1346/s)
+      if (year !== 1346) assert.doesNotMatch(note[locale], /1300|1346/)
+      if (year < 1200) continue
+      for (const id of [ground, blocks]) {
+        const site = earlySiteRecord(id, era.id).properties
+        assert.ok(site.sourceIds.includes('med-malamocco-oath') && site.sourceIds.includes('med-malamocco-waters'))
+        assert.equal(site.sourceIds.includes('med-malamocco-parish'), year === 1346)
+      }
+    }
+  }
 })
 
 test('c. 1346 Malamocco grades location and date at village scale in the map and both cards', () => {
