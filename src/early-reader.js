@@ -534,10 +534,13 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p><p>${h(campoRialtoRoad421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
-  const campoRialto540 = era.id === 'c540' && place.id === 'early-altinum' &&
-    earlySiteRecord('altinum-campo-rialto-late', era.id, state.reading)
-  const campoRialtoLink = campoRialto540
-    ? `<button class="notes" data-review-feature="altinum-campo-rialto-late">${h(campoRialto540.properties.label[locale])}</button>` : ''
+  const related = era.id !== 'c540' ? []
+    : place.id === 'early-altinum' ? ['altinum-campo-rialto-late']
+      : place.id === 'early-lio-piccolo' ? ['lio-piccolo-salt-works', 'lio-piccolo-fish-pond'] : []
+  const relatedLinks = related.map(id => {
+    const item = earlySiteRecord(id, era.id, state.reading)
+    return item ? `<button class="notes" data-review-feature="${id}">${h(item.properties.label[locale])}</button>` : ''
+  }).join('')
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend ? `<h3>${h(t.early.legend)}</h3>` : ''}${brief([legend ? t.early.legendNote : (locale === 'it' && era.depictionIt) || era.depiction], locale)}`
   const notes = `${legend && !showScene ? legend : ''}${campoRialtoNote}
@@ -546,7 +549,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   return `<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : ''}
     ${!showScene || apostoli1200 ? `<p class="evidence"><span>${h(evidenceDate)}</span>${h(evidenceLabel)}</p>${note}` : ''}
-    ${campoRialtoLink}
+    ${relatedLinks}
     ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
     </div></section>
     <div class="model-actions story-actions">
