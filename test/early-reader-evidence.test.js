@@ -207,6 +207,10 @@ test('Murano distinguishes early reclamation, named inhabitants, the parish and 
     const entry = era => place(era).observations[0]
     const note = era => entry(era).text[locale]
     assert.equal(place('421'), undefined)
+    const era540 = editions(locale).find(item => item.id === 'c540')
+    const story = earlyStory(era540, place('c540'), entry('c540'), { water: 'working' }, locale, '/')
+    assert.ok(story.includes(`<span>${era540.label}</span>${copy[locale].early.editionEvidence}`))
+    assert.doesNotMatch(story, /<span>540<\/span>/)
     for (const era of ['c540', 'c700', 'c840']) assert.equal(place(era).type, 'locator')
     assert.match(note('c540'), locale === 'it' ? /VI secolo.*posteriore al 540/ : /sixth century.*after 540/)
     assert.match(note('c700'), locale === 'it' ? /VII.*IX secolo.*casse di colmata/ : /seventh.*ninth century.*fill boxes/)

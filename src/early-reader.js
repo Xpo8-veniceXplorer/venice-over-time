@@ -501,11 +501,11 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${readings(`<section class="model-note">${earlyControls(era, state, locale)}
       <div class="model-actions">${terrainLink}</div></section>
       <section class="model-note"><h3>${h(t.areaSources)}</h3>${sourceList(area.citations, locale)}</section>`, locale)}`
-  const exact = observation.year === era.year && !observation.dateLabel
-  const evidenceDate = observation.dateLabel?.[locale] ?? observation.year
+  const forEdition = observation.year === era.year
+  const evidenceDate = observation.dateLabel?.[locale] ?? (forEdition ? era.label : observation.year)
   const northernLocator = era.id === 'c840' && ['early-altinum', 'early-ammiana'].includes(place.id)
-  const evidenceLabel = place.type === 'future-site' || northernLocator ? t.early.orientationPoint : exact ? t.evidence : t.nearest
-  const oldAnchor = !place.id.startsWith('early-') && !exact
+  const evidenceLabel = place.type === 'future-site' || northernLocator ? t.early.orientationPoint : forEdition ? t.early.editionEvidence : t.nearest
+  const oldAnchor = !place.id.startsWith('early-') && !forEdition
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
   const rivoaltoAnchor = ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
   const rivoalto421 = era.id === '421' && rivoaltoAnchor
