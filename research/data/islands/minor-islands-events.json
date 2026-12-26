@@ -13,27 +13,28 @@
    "id": "san-servolo-1109-nuns",
    "island": "san-servolo",
    "label": {
-    "en": "Nuns of Santi Basso e Leone settle on San Servolo",
-    "it": "Le monache dei Santi Basso e Leone si stabiliscono a San Servolo"
+    "en": "The nuns of Santi Basso e Leone receive the church of San Servolo",
+    "it": "Le monache dei Santi Basso e Leone ricevono la chiesa di San Servolo"
    },
    "kind": "foundation",
    "earliest": "1109-02",
-   "latest": "1109-02",
+   "latest": "1110-02",
    "location": [
     12.35736,
     45.41861
    ],
    "locator": "label-only",
    "osm": "way/172262441",
-   "primary": false,
+   "primary": true,
    "sources": [
-    "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up",
-    "https://archive.org/details/veneziaelesuelag22corr/page/495/mode/1up"
+    "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+    "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+    "https://archive.org/details/notiziestoriched00corn/page/n562/mode/1up"
    ],
-   "grade": "C",
+   "grade": "A",
    "note": {
-    "en": "Corner (1758, p. 488) and Venezia e le sue lagune (1847, p. 495): Benedictine monks from 819; the nuns of Malamocco from 1109; the convent rebuilt then. A church with a small convent in c. 1200 and c. 1346. No form or position.",
-    "it": "Corner (1758, p. 488) e Venezia e le sue lagune (1847, p. 495): monaci benedettini dall'819; le monache di Malamocco dal 1109, quando il convento fu rifatto. Una chiesa con un piccolo convento nel 1200 e 1346 circa. Nessuna forma né posizione."
+    "en": "Corner prints February 1109 with indiction II in the deed. His commentary reads indiction III and converts the year to 1110. The grant falls within those limits. It dates neither the nuns’ arrival nor any rebuilding. The abbot grants stone and timber buildings without a plan.",
+    "it": "Nell’atto Corner stampa febbraio 1109 con indizione II. Nel commento legge indizione III e converte l’anno in 1110. La concessione rientra in questi limiti. Non data né l’arrivo delle monache né una ricostruzione. L’abate concede edifici in muratura e legno senza indicarne la pianta."
    }
   },
   {

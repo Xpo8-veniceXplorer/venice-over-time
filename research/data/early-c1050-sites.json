@@ -67,6 +67,16 @@
       "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
       "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
       "rights": "Citation only."
+    },
+    "corner-servolo-grant": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 107–108, grant of San Servolo to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+      "rights": "Citation only."
+    },
+    "corner-servolo-date": {
+      "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -339,11 +349,14 @@
     },
     "san-servolo-early-church": {
       "note": {
-        "en": "The privilege of 819 names the church of San Servolo, and Otto III landed there in 1001 (John the Deacon), so it stands at c. 1000 (date B). The place of the church on the island is unknown: the volume stands at the island’s centre, within about 150 m (position C), laid east–west by conjecture. The monastery buildings are not drawn. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. At c. 1050 it is drawn as at c. 1000: no record of 1009–1051 read changes it.",
-        "it": "Il privilegio dell’819 nomina la chiesa di San Servolo, e Ottone III vi sbarcò nel 1001 (Giovanni Diacono): esiste dunque intorno al 1000 (data B). Il punto in cui sorgeva la chiesa sull’isola è ignoto: il volume sta al centro dell’isola, entro circa 150 m (posizione C), orientato da est a ovest per congettura. Gli edifici del monastero non sono disegnati. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. Intorno al 1050 il disegno è quello del 1000 circa: nessuna fonte del 1009–1051 letta lo modifica."
+        "en": "John the Deacon places Otto III at San Servolo’s church in 1001. The church appears again in a grant of 1109 or 1110. Together these records support its presence around 1050 (date B). The model places it within about 150 m of the island’s centre (position C). Its 13 × 18 m plan including the porch follows early churches at Equilo (footprint C). The 7 m height, roof and wall materials remain unknown (D). No bell tower or convent buildings are drawn.",
+        "it": "Giovanni Diacono colloca Ottone III presso la chiesa di San Servolo nel 1001. La chiesa ricompare in una concessione del 1109 o 1110. I due documenti ne indicano la presenza intorno al 1050 (data B). Il modello la colloca al centro dell’isola con un’incertezza di circa 150 m (posizione C). La pianta di 13 × 18 m, portico compreso, segue le chiese altomedievali di Equilo (impronta C). L’altezza di 7 m è ipotetica e la copertura e i materiali delle pareti sono ignoti (D). La carta non raffigura il campanile né gli edifici del monastero."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "corner-servolo-grant",
+        "corner-servolo-date"
+      ]
     },
     "san-teodoro-early-church": {
       "note": {

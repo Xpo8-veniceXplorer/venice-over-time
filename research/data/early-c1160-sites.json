@@ -109,6 +109,11 @@
       "title": "Italian Wikipedia, ‘Duomo di Murano’ (Niero 1999, p. 64, for the floor inscription)",
       "url": "https://it.wikipedia.org/wiki/Duomo_di_Murano",
       "rights": "Citation only."
+    },
+    "corner-servolo-1205": {
+      "title": "Corner, Ecclesiae Venetae V, p. 109, Pietro Ziani’s gift to San Servolo",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n129/mode/1up",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -925,11 +930,13 @@
     },
     "san-servolo-early-church": {
       "note": {
-        "en": "The monastery church on San Servolo, named in 819. In February 1109 the abbot of Sant’Ilario gave it to Abbess Vita and the nuns of Santi Basso e Leone, who left Metamauco as the sea took it (Corner’s summary; date C, the grant not read). No houses are drawn on the island. The volume is drawn as at c. 1100 (position C, footprint C); its real height, roof and fabric remain unknown (D). At c. 1160 it is drawn as at c. 1120: no record of 1121–1160 read changes it.",
-        "it": "La chiesa del monastero sull’isola di San Servolo, nominata nell’819. Nel febbraio 1109 l’abate di Sant’Ilario la diede alla badessa Vita e alle monache dei Santi Basso e Leone, che lasciavano Metamauco mentre il mare la sommergeva (sunto di Corner; data C, la concessione non letta). Sull’isola non sono disegnate case. Il volume è disegnato come intorno al 1100 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D). Intorno al 1160 è disegnata come intorno al 1120: nessuna fonte del 1121–1160 letta la modifica."
+        "en": "In February 1109 or 1110 the nuns of Santi Basso e Leone received the church, vineyard and waters of San Servolo. Another grant names its abbess in 1205. The convent probably remained in use around 1160 (date C). Only the church is drawn, with its approximate island position and generic plan (position C, footprint C). Its height, roof and materials remain unknown (D).",
+        "it": "Nel febbraio 1109 o 1110 le monache dei Santi Basso e Leone ricevettero la chiesa, la vigna e le acque di San Servolo. Un’altra donazione ne nomina la badessa nel 1205. Il monastero era probabilmente in uso intorno al 1160 (data C). La carta mostra solo la chiesa, con posizione indicativa sull’isola e pianta tipo (posizione C, impronta C). L’altezza, la copertura e i materiali restano ignoti (D)."
       },
       "grades": {},
-      "sourceIds": []
+      "sourceIds": [
+        "corner-servolo-1205"
+      ]
     },
     "san-teodoro-early-church": {
       "note": {

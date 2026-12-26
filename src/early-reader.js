@@ -34,6 +34,14 @@ const campoRialtoRoad421 = {
 const campoRialtoSource = north.sources['altinum-campo-rialto']
 
 const earlyPlaceRecords = {
+  'early-san-servolo': {
+    c840: 'san-servolo-early-church',
+    c1000: 'san-servolo-early-church',
+    c1050: 'san-servolo-early-church',
+    c1100: 'san-servolo-early-church',
+    c1120: 'san-servolo-early-church',
+    c1160: 'san-servolo-early-church',
+  },
   'early-fusina': {
     c1160: 'medieval-brenta-north-course',
     c1200: 'medieval-brenta-north-course',

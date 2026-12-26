@@ -67,7 +67,7 @@
     "saame-san-servolo-819": {
       "title": "SAAME, Documenti Veneziani, Venezia 2",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
-      "access": "Read for the pre-1000 church note; cited here through it."
+      "access": "May 819 charter, including the continued staffing of San Servolo, checked in the SAAME edition."
     },
     "procuratoria-campanile": {
       "title": "Procuratoria di San Marco, ‘Campanile’",
@@ -233,6 +233,21 @@
       "title": "Paul Fridolin Kehr, Italia pontificia VII/2 (1925), pp. 88, 90 n. 9",
       "url": "https://babel.hathitrust.org/cgi/pt?id=wu.89097237788",
       "access": "Regest and manuscript history recorded in research/notes/registers/answers-2026-12-14-early-lagoon.md. Kehr restores 30 June 1064 in place of the copy’s 1164."
+    },
+    "john-san-servolo-1001": {
+      "title": "Giovanni Diacono, Cronaca veneziana, ed. Monticolo, p. 162, lines 5–19",
+      "url": "https://archive.org/details/cronachevenezian00mont/page/n205/mode/1up",
+      "access": "Page image of the 1890 edition. Otto III lands at San Servolo after dark."
+    },
+    "corner-servolo-grant": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 107–108, grant of San Servolo to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+      "access": "Read in the page image of the 1749 edition."
+    },
+    "corner-servolo-date": {
+      "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+      "access": "Read in the page image of the 1749 edition."
     }
   },
   "anchors": [
@@ -317,11 +332,12 @@
       "primaryRecord": "John the Deacon, pp. 162–163",
       "sourceIds": [
         "churches-and-elite",
-        "john-the-deacon"
+        "john-the-deacon",
+        "john-san-servolo-1001"
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "Read through the atlas's pre-1000 church note."
+      "note": "The night landing at San Servolo and the meeting with the doge are on p. 162, checked in the printed edition."
     },
     {
       "id": "san-zan-degola-1007",
@@ -1137,16 +1153,16 @@
         "it": "San Servolo"
       },
       "c1000": {
-        "en": "Monastery church of 819; generic church.",
-        "it": "Chiesa del monastero dell’819; chiesa generica."
+        "en": "Monastic church recorded in 819 and 1001.",
+        "it": "Chiesa del monastero attestata nell’819 e nel 1001."
       },
       "c1050": {
-        "en": "Same.",
-        "it": "Uguale."
+        "en": "The church probably remained in use. The model uses a generic plan.",
+        "it": "La chiesa era probabilmente ancora in uso. Il modello adotta una pianta tipo."
       },
       "c1100": {
-        "en": "Same.",
-        "it": "Uguale."
+        "en": "The church appears in the grant of 1109 or 1110.",
+        "it": "La chiesa compare nella concessione del 1109 o 1110."
       },
       "grades": {
         "position": "C",
@@ -1154,7 +1170,10 @@
       },
       "sourceIds": [
         "saame-san-servolo-819",
-        "churches-and-elite"
+        "churches-and-elite",
+        "john-san-servolo-1001",
+        "corner-servolo-grant",
+        "corner-servolo-date"
       ]
     },
     {
@@ -1996,10 +2015,13 @@
       "id": "san-servolo",
       "name": "San Servolo",
       "c1050": "yes",
-      "evidence": "Monastery of 819; Otto III landed at its church in 1001.",
+      "evidence": "Monks and worship recorded in 819. Otto III landed at the church in 1001. The grant of February 1109 or 1110 names it again.",
       "sourceIds": [
         "saame-san-servolo-819",
-        "churches-and-elite"
+        "churches-and-elite",
+        "john-san-servolo-1001",
+        "corner-servolo-grant",
+        "corner-servolo-date"
       ],
       "siteRecord": "san-servolo-early-church",
       "disc": false,

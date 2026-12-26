@@ -321,8 +321,8 @@
     "work": {
       "checked": "2026-12-14",
       "result": {
-        "en": "The 1109 gift is not in print. Corner (Ecclesiae Venetae IX, p. 312) dates it only from Dandolo, and Kehr (IP VII/2, p. 192) finds no surviving privilege. Corner’s San Lio list takes the 1109 vicar from Dandolo, then jumps to a pievano of 1316. Dandolo calls the Metamauco nuns’ house “Sancti Leonis” in the next paragraph. The San Servolo grant of 1109 names the nuns “Sancti Bassi & Sancti Leonis de Methamauco”.",
-        "it": "La donazione del 1109 non è stampata. Corner (Ecclesiae Venetae IX, p. 312) la data solo da Dandolo, e Kehr (IP VII/2, p. 192) non trova alcun privilegio superstite. L’elenco di Corner per San Lio ricava il vicario del 1109 da Dandolo e passa poi a un pievano del 1316. Dandolo chiama «Sancti Leonis» il monastero delle monache di Metamauco nel paragrafo successivo. La concessione di San Servolo del 1109 nomina le monache «Sancti Bassi & Sancti Leonis de Methamauco»."
+        "en": "The 1109 gift is not in print. Corner (Ecclesiae Venetae IX, p. 312) dates it only from Dandolo, and Kehr (IP VII/2, p. 192) finds no surviving privilege. Corner’s San Lio list takes the 1109 vicar from Dandolo, then jumps to a pievano of 1316. Dandolo calls the Metamauco nuns’ house “Sancti Leonis” in the next paragraph. The San Servolo grant of 1109 or 1110 names the nuns “Sancti Bassi & Sancti Leonis de Methamauco”.",
+        "it": "La donazione del 1109 non è stampata. Corner (Ecclesiae Venetae IX, p. 312) la data solo da Dandolo, e Kehr (IP VII/2, p. 192) non trova alcun privilegio superstite. L’elenco di Corner per San Lio ricava il vicario del 1109 da Dandolo e passa poi a un pievano del 1316. Dandolo chiama «Sancti Leonis» il monastero delle monache di Metamauco nel paragrafo successivo. La concessione di San Servolo del 1109 o 1110 nomina le monache «Sancti Bassi & Sancti Leonis de Methamauco»."
       },
       "next": {
         "en": "Find a deed naming San Lio or its confinio before 1125 in the Codice diplomatico veneziano.",
@@ -370,5 +370,31 @@
         "https://archive.org/details/venetiacittnobil00sans"
       ]
     }
+  },
+  {
+    "id": "c1120-san-servolo-indiction",
+    "areaEditions": [
+      "lido-mainland-edge/c1120",
+      "lido-mainland-edge/c1160"
+    ],
+    "places": [
+      "early-san-servolo",
+      "early-malamocco",
+      "early-sant-ilario"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Corner prints February 1109 with indiction II in the grant of San Servolo to Abbess Vita. His commentary gives indiction III and converts the same Venetian year to February 1110. The grant does not date the nuns’ arrival.",
+      "it": "Corner stampa febbraio 1109 con indizione II nella concessione di San Servolo alla badessa Vita. Nel commento indica l’indizione III e converte lo stesso anno veneziano nel febbraio 1110. La concessione non data l’arrivo delle monache."
+    },
+    "settle": {
+      "en": "Compare the year and indiction in the exemplar from Santa Maria dell’Umiltà or an independent critical edition. A separate dated record of occupation would establish when the community had moved.",
+      "it": "Confrontare anno e indizione nell’esemplare di Santa Maria dell’Umiltà o in un’edizione critica indipendente. Un’attestazione datata della presenza delle monache chiarirebbe quando la comunità si era trasferita."
+    },
+    "notes": [
+      "research/notes/registers/answers-2026-12-14-c1120-c1160.md",
+      "research/notes/registers/islands-minor.md",
+      "research/notes/early/early-1120.md"
+    ]
   }
 ]

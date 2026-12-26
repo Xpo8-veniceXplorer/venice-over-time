@@ -150,7 +150,7 @@
     "corner-san-servolo": {
       "title": "Corner, Notizie storiche, p. 488 (San Servolo)",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up",
-      "access": "Read through research/notes/registers/islands-minor.md."
+      "access": "The monks are recorded by 819 on p. 488. The grant to the nuns is on p. 489 and in Ecclesiae Venetae V."
     },
     "corner-santo-spirito": {
       "title": "Corner, Notizie storiche, p. 493 (Santo Spirito)",
@@ -336,6 +336,16 @@
       "title": "c. 1200 and c. 1346 · Romanesque and Gothic Venice",
       "url": "research/notes/early/early-1200-1346.md",
       "access": "Repository note."
+    },
+    "corner-servolo-grant": {
+      "title": "Corner, Ecclesiae Venetae V, pp. 107–108, grant of San Servolo to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n127/mode/1up",
+      "access": "Read in the page image of the 1749 edition."
+    },
+    "corner-servolo-date": {
+      "title": "Corner, Ecclesiae Venetae V, p. 96, dating of the grant to Abbess Vita",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n116/mode/1up",
+      "access": "Read in the page image of the 1749 edition."
     }
   },
   "anchors": [
@@ -436,11 +446,13 @@
       "sourceIds": [
         "southern-lagoon-note",
         "dorigo-1995",
-        "enwiki-malamocco"
+        "enwiki-malamocco",
+        "corner-servolo-grant",
+        "corner-servolo-date"
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "San Cipriano’s monks leave by ducal leave of September 1108, the nuns of Santi Basso e Leone go to San Servolo in February 1109, and the bishop moves to Chioggia in 1110 (Piovanelli, Rando, via the southern-lagoon note). Dorigo: “Matamaucum vetus è inghiottita dalle acque nel 1110 ca.” A new village at Malamocco is reported from 1107 only by Italian Wikipedia and secondary accounts; no dated record read places its houses before c. 1200, so New Malamocco is a label at c. 1160."
+      "note": "San Cipriano’s monks leave by ducal leave of September 1108, the nuns of Santi Basso e Leone receive the church of San Servolo in February 1109 or 1110, and the bishop moves to Chioggia in 1110 (Piovanelli, Rando, via the southern-lagoon note). Dorigo: “Matamaucum vetus è inghiottita dalle acque nel 1110 ca.” A new village at Malamocco is reported from 1107 only by Italian Wikipedia and secondary accounts; no dated record read places its houses before c. 1200, so New Malamocco is a label at c. 1160."
     },
     {
       "id": "san-cipriano-murano",
@@ -1785,8 +1797,8 @@
         "it": "Monasteri delle isole minori"
       },
       "c1120": {
-        "en": "San Servolo drawn (nuns from 1109); San Secondo and San Giacomo in Paludo yes-c but held.",
-        "it": "San Servolo disegnato (monache dal 1109); San Secondo e San Giacomo in Paludo yes-c ma sospesi."
+        "en": "San Servolo drawn (church granted to the nuns in 1109 or 1110); San Secondo and San Giacomo in Paludo yes-c but held.",
+        "it": "San Servolo disegnato (chiesa concessa alle monache nel 1109 o 1110); San Secondo e San Giacomo in Paludo yes-c ma sospesi."
       },
       "c1160": {
         "en": "As at c. 1120: San Servolo drawn; San Secondo and San Giacomo in Paludo held. San Clemente (hospice, 1141) is yes-c and held on the same rule. Not before 1160: San Lazzaro (1182), San Giorgio in Alga (consecrated 1228); Santo Spirito and Sant’Elena unresolved.",
@@ -1807,7 +1819,9 @@
         "corner-santo-spirito",
         "corner-san-giorgio-in-alga",
         "islands-minor-register",
-        "early-1120"
+        "early-1120",
+        "corner-servolo-grant",
+        "corner-servolo-date"
       ]
     }
   ],
@@ -2935,9 +2949,11 @@
       "name": "San Servolo",
       "c1120": "yes",
       "c1160": "yes",
-      "evidence": "As at c. 1120: Monks from 819; nuns of Santi Basso e Leone from February 1109.",
+      "evidence": "Monks attested in 819. Abbot Pietro granted the church to the nuns of Santi Basso e Leone in February 1109 or 1110. Continued use around 1160 is inferred.",
       "sourceIds": [
-        "early-1120"
+        "early-1120",
+        "corner-servolo-grant",
+        "corner-servolo-date"
       ],
       "locator": {
         "coordinate": [
