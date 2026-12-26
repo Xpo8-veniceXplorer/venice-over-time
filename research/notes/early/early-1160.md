@@ -36,6 +36,7 @@ Each row gives the earliest and latest supported dates. “Primary” means a da
 | House at San Tomà with well, oven, calle and a shared *piscina* | Mar 1121 | 1121 | CDV nr. 591 | Dorigo, n. 83 | B | |
 | Relics of San Donato brought to Murano | 1125 | 1125 | Not read | [Italian Wikipedia](https://it.wikipedia.org/wiki/Duomo_di_Murano), citing Ramelli 2000, p. 35 | C | *Secondary only* |
 | Half a stone house at Santa Ternita with vineyard, garden, fishpond, well and oven | Feb 1130 | 1130 | CDV nr. 708 | Dorigo, n. 81 | B | |
+| San Lorenzo and San Felice dispute fishing at Cenegia before the ducal court | July 1131 | 1131 | Roberti I, no. 9, cited | [Castagnetti, nn. 157–159](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) | C | The documents read in court recall the earlier dispute. |
 | Two houses on the Canal at San Giovanni Elemosinario: a portico, an *andedus* to the water, a loggia on the first floor of each | Jun 1134 | 1134 | CDV nr. 792 | Dorigo, n. 135 | B | |
 | Pietro Marcello hands over San Martino of Murano | Apr 1137 | 1137 | Gift described by Corner, p. 621 | [Murano register](../registers/islands-murano.md) | C | Includes a cemetery, square, vineyard and other buildings |
 | San Daniele given to the Cistercians, “ecclesiam sancti Danielis positam in castello” | Jun 1138 | 1138 | CDV nr. 881 | Dorigo, n. 72 | B | |

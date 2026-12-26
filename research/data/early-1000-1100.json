@@ -395,6 +395,40 @@
       "note": "Santo Stefano and San Martino are named alongside Sant’Erasmo on the shore and a San Cipriano. The last name cannot locate the later priory from Metamauco."
     },
     {
+      "id": "torcello-pievi-1064",
+      "label": {
+        "en": "The seven pievi of Torcello (Lido Bovense, Ammiana, Costanziaco, two at Burano, Mazzorbo and Murano)",
+        "it": "Le sette pievi di Torcello (lido Bovense, Ammiana, Costanziaco, due a Burano, Mazzorbo e Murano)"
+      },
+      "earliest": 1064,
+      "latest": 1064,
+      "primaryRecord": "Alexander II to Urso, bishop of Torcello, 30 June 1064 (Besta, pp. 443–444, with the date restored by Kehr VII/2, p. 90 no. 9).",
+      "sourceIds": [
+        "besta-torcello",
+        "kehr-torcello",
+        "castagnetti-1992"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The list includes churches built and to be built (constructas et construendas). The date is that of the list. The privilege neither dates individual foundations nor locates their buildings."
+    },
+    {
+      "id": "ammiana-1096",
+      "label": {
+        "en": "A dispute at Cenegia remembered at Torcello",
+        "it": "Una lite a Cenegia ricordata a Torcello"
+      },
+      "earliest": 1096,
+      "latest": 1096,
+      "primaryRecord": "Roberti I, pp. 148–149 no. 4, cited by Castagnetti, November 1096.",
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Castagnetti, notes 153–159. The date is that of Bono Aurio’s recollection. The first judgment was earlier. The grounds and the parish church have no plan here."
+    },
+    {
       "id": "john-the-deacon",
       "label": {
         "en": "John the Deacon writes the Istoria Veneticorum",
