@@ -24,6 +24,21 @@ globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
 const packet = JSON.parse(readFileSync(new URL('../research/data/early-1160.json', import.meta.url), 'utf8'))
 const sites = new Map(earlySiteFeatures('c1160').features.map(feature => [feature.properties.id, feature]))
 
+test('Malamocco has one dated oath and one permission to transfer the see in both editions', () => {
+  const prior = JSON.parse(readFileSync(new URL('../research/data/early-1120.json', import.meta.url), 'utf8'))
+  for (const current of [prior, packet]) {
+    const anchors = current.anchors.filter(row => /Metamauco|New Malamocco|Chioggia Maggiore/.test(row.label.en))
+    for (const [id, year, leaf] of [['novo-metamauco-oath', 1107, 72], ['see-to-chioggia', 1110, 82]]) {
+      const event = anchors.find(row => row.id === id)
+      assert.deepEqual([event.earliest, event.latest, event.grade, event.secondaryOnly], [year, year, 'A', false])
+      assert.ok(event.sourceIds.some(key => current.sources[key].url.includes('bub_gb_jVY1AK4B_sgC/page/n' + leaf + '/')))
+    }
+    assert.equal(anchors.filter(row => row.sourceIds.includes('vianelli-1790')).length, 1)
+    assert.ok(!current.anchors.some(row => row.id === 'metamauco-lost'))
+  }
+  assert.ok(!prior.openItems.some(row => row.id === 'c1120-new-malamocco'))
+})
+
 test('c. 1160 sits after c. 1120 and before c. 1200 wherever the editions are listed', () => {
   for (const list of [editions('en').map(({ id }) => id), earlyEditionIds, editionIds, reliefEditions, settlementEditions, peopleEditionIds,
     Object.keys(appearance.editions)]) {
@@ -204,7 +219,7 @@ test('the records the c. 1160 review corrected say what their sources support', 
     assert.match(nicolo.properties.note[locale], /278–280/)
     assert.match(record('medieval-brenta-north-course').note[locale], /1143–1146/)
     const malamocco = nearestObservation(/** @type {any} */ (placeForEra('c1160', 'early-malamocco', locale)), 1160)
-    assert.match(malamocco.text[locale], locale === 'en' ? /^By April 1110 the cathedral/ : /^Entro l’aprile 1110 la cattedrale/)
+    assert.match(malamocco.text[locale], /Novo Metamauco.*1107.*1110.*Chioggia Maggiore/s)
   }
   // The church of 1141 is roofed in the colour of reused Roman flanged tiles.
   const donato = /** @type {any} */ (earlySceneLandmarks('c1160', [...sites.values()]).find(({ id }) => id === 'medieval-murano-donato-apse'))

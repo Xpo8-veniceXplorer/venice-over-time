@@ -202,11 +202,6 @@
       "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Elena_(Venezia)",
       "access": "Read 12 December 2026. A chapel of 1028 and the relics of 1211, both unsourced."
     },
-    "enwiki-malamocco": {
-      "title": "English Wikipedia, ‘Malamocco’",
-      "url": "https://en.wikipedia.org/wiki/Malamocco",
-      "access": "Read through research/notes/early/early-1200-1346.md."
-    },
     "conoscere-rialto": {
       "title": "Conoscere Venezia, Rialto bridge",
       "url": "https://www.conoscerevenezia.it/?p=22584",
@@ -426,6 +421,51 @@
       "title": "Corner · Ecclesiae Torcellanae III, p. 53",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=63",
       "access": "Read on the page image of the printed text."
+    },
+    "vianelli-p68": {
+      "title": "Vianelli, Nuova serie, I, p. 68",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n81/mode/1up",
+      "access": "Read 12 December 2026: the date of the decree in Ughelli and in the Chioggia and Vicenza copies."
+    },
+    "vianelli-oath": {
+      "title": "Vianelli · Nuova serie I, p. 59",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n72/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "vianelli-oath-signatures": {
+      "title": "Vianelli · Nuova serie I, p. 60",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n73/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "vianelli-1790": {
+      "title": "Vianelli · Nuova serie I, p. 69",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n82/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "vianelli-decree": {
+      "title": "Vianelli · Nuova serie I, p. 70",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n83/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "vianelli-feast": {
+      "title": "Vianelli · Nuova serie I, p. 76",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n91/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "corner-oath": {
+      "title": "Corner · Ecclesiae Venetae III, p. 65",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=85",
+      "access": "Read on the page image of the printed edition."
+    },
+    "corner-oath-signatures": {
+      "title": "Corner · Ecclesiae Venetae III, p. 66",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=86",
+      "access": "Read on the page image of the printed edition."
+    },
+    "ughelli-variant": {
+      "title": "Ughelli · Italia sacra V, col. 1344",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n772/mode/1up",
+      "access": "Read on the page image of the printed edition."
     }
   },
   "anchors": [
@@ -533,24 +573,43 @@
       "note": "Hocquet, section 1: built in 1106 and worked until November 1181 at the latest, so it stands at c. 1160."
     },
     {
-      "id": "metamauco-lost",
+      "id": "novo-metamauco-oath",
       "label": {
-        "en": "Old Metamauco lost; the see moves to Chioggia",
-        "it": "Perdita dell’antica Metamauco; la sede vescovile passa a Chioggia"
+        "en": "Stefano Badoer swears obedience at New Malamocco",
+        "it": "Stefano Badoer giura obbedienza a Malamocco nuova"
       },
       "earliest": 1107,
-      "latest": 1116,
-      "primaryRecord": null,
+      "latest": 1107,
+      "primaryRecord": "Oath of the bishop-elect, June 1107, Novo Metamauco, Vianelli I, pp. 59–60 and Corner, Ecclesiae Venetae III, pp. 65–66.",
       "sourceIds": [
-        "southern-lagoon-note",
-        "dorigo-1995",
-        "enwiki-malamocco",
-        "corner-servolo-grant",
-        "corner-servolo-date"
+        "vianelli-oath",
+        "vianelli-oath-signatures",
+        "corner-oath",
+        "corner-oath-signatures"
       ],
-      "grade": "C",
-      "secondaryOnly": true,
-      "note": "San Cipriano’s monks leave by ducal leave of September 1108, the nuns of Santi Basso e Leone receive the church of San Servolo in February 1109 or 1110, and the bishop moves to Chioggia in 1110 (Piovanelli, Rando, via the southern-lagoon note). Dorigo: “Matamaucum vetus è inghiottita dalle acque nel 1110 ca.” A new village at Malamocco is reported from 1107 only by Italian Wikipedia and secondary accounts; no dated record read places its houses before c. 1200, so New Malamocco is a label at c. 1160."
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The dating clause names the new settlement. Vianelli prints indiction XV, which matches June 1107. Corner prints X. The two editions transmit one act. Its date does not establish when the settlement began or locate the old town."
+    },
+    {
+      "id": "see-to-chioggia",
+      "label": {
+        "en": "The doge authorises the transfer of the see to Chioggia Maggiore",
+        "it": "Il doge autorizza il trasferimento della sede a Chioggia Maggiore"
+      },
+      "earliest": 1110,
+      "latest": 1110,
+      "primaryRecord": "Ordelaffo Falier’s decree at Rialto in April 1110, indiction III, Pacta II, p. 149, in Vianelli I, pp. 69–71.",
+      "sourceIds": [
+        "vianelli-1790",
+        "vianelli-decree",
+        "vianelli-p68",
+        "ughelli-variant",
+        "vianelli-feast"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The preamble describes the cathedral as already submerged after damage by sea and fire. Ughelli prints 10 April 1100, incompatible with indiction III and Falier’s term. The Pacta copy gives April 1110 without a day. The move itself and the loss of the whole town are undated. San Cipriano’s permission to leave in 1108 supplies no lower bound for the loss of the cathedral. The grant names Bishop Enrico Grancarolo and Domenico Bello, gastaldo of Chioggia, and includes the relics, books and property of the see."
     },
     {
       "id": "san-cipriano-murano",
@@ -1845,12 +1904,12 @@
         "it": "Malamocco"
       },
       "c1120": {
-        "en": "Old Metamauco’s cathedral under the sea by April 1110; label only.",
-        "it": "La cattedrale dell’antica Metamauco sotto il mare entro l’aprile 1110; solo etichetta."
+        "en": "Stefano Badoer’s oath names New Malamocco in June 1107. By April 1110 the cathedral of old Metamauco was under water. The doge authorised a move to Chioggia Maggiore. The pin marks today’s village. The houses remain unlocated.",
+        "it": "Il giuramento di Stefano Badoer nomina Malamocco nuova nel giugno 1107. Entro l’aprile 1110 la cattedrale dell’antica Metamauco era sommersa. Il doge autorizzò il trasferimento a Chioggia Maggiore. Il punto indica il borgo odierno. Le case restano da localizzare."
       },
       "c1160": {
-        "en": "Old Metamauco lost (1107–1116), named in the edition note only. New Malamocco as a label at the present village, with no ground and no house groups: no dated record read places its houses before c. 1200. The see moved to Chioggia in 1110 (outside the scene).",
-        "it": "Antica Metamauco perduta (1107–1116), nominata solo nella nota dell’edizione. Malamocco nuova come etichetta presso il borgo attuale, senza terreno né gruppi di case: nessun documento datato letto ne colloca le case prima del 1200 circa. La sede passò a Chioggia nel 1110 (fuori scena)."
+        "en": "The new settlement is named in June 1107. Its position is approximate. No plan locates its houses around 1160. The old town remains unlocated.",
+        "it": "Il nuovo abitato è nominato nel giugno 1107. La sua posizione è approssimativa. Nessuna pianta ne localizza le case intorno al 1160. Il sito dell’antico centro resta ignoto."
       },
       "c1200": {
         "en": "New village.",
@@ -1859,11 +1918,19 @@
       "grades": {
         "position": "C",
         "footprint": "N",
-        "date": "C"
+        "date": "A"
       },
       "sourceIds": [
-        "southern-lagoon-note",
-        "enwiki-malamocco"
+        "vianelli-oath",
+        "vianelli-oath-signatures",
+        "corner-oath",
+        "corner-oath-signatures",
+        "vianelli-1790",
+        "vianelli-decree",
+        "vianelli-p68",
+        "ughelli-variant",
+        "vianelli-feast",
+        "southern-lagoon-note"
       ],
       "placeId": "early-malamocco"
     },
@@ -4139,8 +4206,8 @@
     {
       "id": "new-malamocco",
       "text": {
-        "en": "No dated record read places New Malamocco’s houses before c. 1200; the 1107 date rests on Italian Wikipedia and secondary accounts.",
-        "it": "Nessun documento datato letto colloca le case di Malamocco nuova prima del 1200 circa; la data del 1107 si basa su Wikipedia in italiano e su resoconti secondari."
+        "en": "The oath of June 1107 names New Malamocco. The layout of its streets and houses around 1160 remains unknown.",
+        "it": "Il giuramento del giugno 1107 nomina Malamocco nuova. La disposizione delle strade e delle case intorno al 1160 rimane ignota."
       }
     },
     {

@@ -233,9 +233,13 @@ test('c. 1050 keeps locators at Burano, Mazzorbo and Poveglia and dated entries 
     const malamocco = card('c1050', 'early-malamocco').observations[0]
     assert.match(malamocco.text[locale], locale === 'en' ? /still inhabited[\s\S]*No excavation, core or survey locates[\s\S]*April 1110/ : /ancora abitata[\s\S]*Nessuno scavo, carotaggio o indagine localizza[\s\S]*aprile 1110/)
     assert.ok(urls(malamocco).some(url => url.includes('bub_gb_jVY1AK4B_sgC')), 'the decree of 1110')
-    // The linked history entry of 1110 gives the decree too.
+    // The dated act concerns the transfer. The loss of the rest of the town remains undated.
     const loss = histories['early-malamocco'].find(({ year }) => year === 1110)
-    assert.match(loss.text[locale], locale === 'en' ? /April 1110[\s\S]*decree let the bishop move the see/ : /aprile 1110[\s\S]*decreto permise al vescovo di trasferire la sede/)
+    assert.equal(loss.grade, 'A')
+    assert.ok(loss.url.endsWith('/page/n82/mode/1up'))
+    assert.match(loss.text[locale], locale === 'en'
+      ? /April 1110.*authorised Bishop Enrico Grancarolo.*Chioggia Maggiore.*no date.*whole town/s
+      : /aprile 1110.*autorizzò il vescovo Enrico Grancarolo.*Chioggia Maggiore.*Non specifica.*intero abitato/s)
     assert.doesNotMatch(loss.text[locale], /give no year|non danno l’anno/)
     assert.ok(loss.citations.some(({ url }) => url.includes('bub_gb_jVY1AK4B_sgC')))
     const fusina = card('c1050', 'early-fusina').observations[0]

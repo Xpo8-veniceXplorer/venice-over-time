@@ -62,9 +62,9 @@
       "access": "Pp. 224–232 (book IX, chapters 11–12) read in the Internet Archive OCR, 12 December 2026; p. 225 checked against the page image. A 14th-century chronicle; for the fires it follows a copy of the Annales Venetici breves."
     },
     "vianelli-1790": {
-      "title": "Girolamo Vianelli, Nuova serie de’ vescovi di Malamocco e di Chioggia, I (1790), pp. 68–71",
+      "title": "Vianelli · Nuova serie I, p. 69",
       "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n82/mode/1up",
-      "access": "Pp. 68–69 read in the page images, 12 December 2026. The decree is printed from a copy of the Pacta, book II, p. 149."
+      "access": "Read on the page image of the printed edition."
     },
     "vianelli-p68": {
       "title": "Vianelli, Nuova serie, I, p. 68",
@@ -320,6 +320,41 @@
       "title": "Corner · Ecclesiae Torcellanae III, p. 53",
       "url": "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=63",
       "access": "Read on the page image of the printed text."
+    },
+    "vianelli-oath": {
+      "title": "Vianelli · Nuova serie I, p. 59",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n72/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "vianelli-oath-signatures": {
+      "title": "Vianelli · Nuova serie I, p. 60",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n73/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "vianelli-decree": {
+      "title": "Vianelli · Nuova serie I, p. 70",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n83/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "vianelli-feast": {
+      "title": "Vianelli · Nuova serie I, p. 76",
+      "url": "https://archive.org/details/bub_gb_jVY1AK4B_sgC/page/n91/mode/1up",
+      "access": "Read on the page image of the printed edition."
+    },
+    "corner-oath": {
+      "title": "Corner · Ecclesiae Venetae III, p. 65",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=85",
+      "access": "Read on the page image of the printed edition."
+    },
+    "corner-oath-signatures": {
+      "title": "Corner · Ecclesiae Venetae III, p. 66",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004153?page=86",
+      "access": "Read on the page image of the printed edition."
+    },
+    "ughelli-variant": {
+      "title": "Ughelli · Italia sacra V, col. 1344",
+      "url": "https://archive.org/details/bub_gb_dSy2h6jifCUC/page/n772/mode/1up",
+      "access": "Read on the page image of the printed edition."
     }
   },
   "anchors": [
@@ -497,23 +532,23 @@
       "note": "68 days after the first. The annals name 23 churches and count 24, “cum omnibus adiecenciis casis”: San Lorenzo with its convent, San Zaccaria with its convent, San Severo, San Provolo, Santa Maria Formosa, Santa Scolastica, San Marco with the doge’s palace, San Basso, San Zulian, San Geminiano, San Moisè, Santa Maria Zobenigo, Sant’Angelo, San Maurizio, San Vidal, San Samuele, San Gregorio, Sant’Agnese, San Gervasio (San Trovaso), San Barnaba, San Basilio, San Raffaele and San Nicolò de Dorsoduro. Simonsfeld (n. 7) notes that Dandolo adds San Paternian. Dandolo (p. 225) has “aliquali parte capele et palacii ducalis”, some part of the chapel and palace, and finds the extent hard to believe but credible given the combustible buildings."
     },
     {
-      "id": "metamauco-lost",
+      "id": "novo-metamauco-oath",
       "label": {
-        "en": "Cathedral of Metamauco wrecked and under the sea; see moved to Chioggia",
-        "it": "Cattedrale di Metamauco distrutta e sommersa; sede trasferita a Chioggia"
+        "en": "Stefano Badoer swears obedience at New Malamocco",
+        "it": "Stefano Badoer giura obbedienza a Malamocco nuova"
       },
-      "earliest": 1108,
-      "latest": 1110,
-      "primaryRecord": "Decree of Ordelaffo Falier, April 1110, indiction III, Rialto (Pacta, book II, p. 149, printed by Vianelli, pp. 69–70)",
+      "earliest": 1107,
+      "latest": 1107,
+      "primaryRecord": "Oath of the bishop-elect, June 1107, Novo Metamauco, Vianelli I, pp. 59–60 and Corner, Ecclesiae Venetae III, pp. 65–66.",
       "sourceIds": [
-        "vianelli-1790",
-        "vianelli-p68",
-        "dandolo-pastorello",
-        "corner-1758"
+        "vianelli-oath",
+        "vianelli-oath-signatures",
+        "corner-oath",
+        "corner-oath-signatures"
       ],
-      "grade": "B",
+      "grade": "A",
       "secondaryOnly": false,
-      "note": "The decree says the cathedral, “plurimis periculis penitus dirupta, marisque profligationibus et incendii devastationibus miserabiliter submersa”, had lost its standing and its place. B for the latest date. Ughelli and the Chioggia and Vicenza copies read 10 April 1100, indiction III; Vianelli corrects the year to 1110 by the indiction and Ordelaffo’s dogate (p. 68). The earliest date is Corner’s summary of the ducal diploma of 1108 that let the monks of San Cipriano leave because the sea had begun to ruin the town (C). Dandolo (p. 225) says the whole town was finally submerged; his wording follows the decree."
+      "note": "The dating clause names the new settlement. Vianelli prints indiction XV, which matches June 1107. Corner prints X. The two editions transmit one act. Its date does not establish when the settlement began or locate the old town."
     },
     {
       "id": "san-cipriano-to-murano",
@@ -575,19 +610,22 @@
     {
       "id": "see-to-chioggia",
       "label": {
-        "en": "Decree moving the see of Metamauco to Chioggia Maggiore",
-        "it": "Decreto di trasferimento della sede di Metamauco a Chioggia Maggiore"
+        "en": "The doge authorises the transfer of the see to Chioggia Maggiore",
+        "it": "Il doge autorizza il trasferimento della sede a Chioggia Maggiore"
       },
       "earliest": 1110,
       "latest": 1110,
-      "primaryRecord": "Decree of April 1110 (Pacta, book II, p. 149)",
+      "primaryRecord": "Ordelaffo Falier’s decree at Rialto in April 1110, indiction III, Pacta II, p. 149, in Vianelli I, pp. 69–71.",
       "sourceIds": [
         "vianelli-1790",
-        "vianelli-p68"
+        "vianelli-decree",
+        "vianelli-p68",
+        "ughelli-variant",
+        "vianelli-feast"
       ],
-      "grade": "B",
+      "grade": "A",
       "secondaryOnly": false,
-      "note": "Bishop Henricus, the gastaldo Domenico Bello and the clergy and people of Chioggia and of the diocese of Metamauco may move the see, the relics of Felix and Fortunatus, the books and the treasure to Chioggia Maggiore. Dandolo (p. 226) puts it in Ordelaffo’s eighth year."
+      "note": "The preamble describes the cathedral as already submerged after damage by sea and fire. Ughelli prints 10 April 1100, incompatible with indiction III and Falier’s term. The Pacta copy gives April 1110 without a day. The move itself and the loss of the whole town are undated. San Cipriano’s permission to leave in 1108 supplies no lower bound for the loss of the cathedral. The grant names Bishop Enrico Grancarolo and Domenico Bello, gastaldo of Chioggia, and includes the relics, books and property of the see."
     },
     {
       "id": "brenta-battle-1110",
@@ -1560,18 +1598,28 @@
         "it": "Abitata; solo etichetta."
       },
       "c1120": {
-        "en": "Old Metamauco’s cathedral under the sea by April 1110 and the see at Chioggia. Label only, never geometry. No record read before 1120 places the new village, so no houses are drawn.",
-        "it": "La cattedrale dell’antica Metamauco sott’acqua entro l’aprile 1110 e la sede a Chioggia. Solo etichetta, mai geometria. Nessuna fonte letta anteriore al 1120 colloca il nuovo abitato, quindi nessuna casa."
+        "en": "Stefano Badoer’s oath names New Malamocco in June 1107. By April 1110 the cathedral of old Metamauco was under water. The doge authorised a move to Chioggia Maggiore. The pin marks today’s village. The houses remain unlocated.",
+        "it": "Il giuramento di Stefano Badoer nomina Malamocco nuova nel giugno 1107. Entro l’aprile 1110 la cattedrale dell’antica Metamauco era sommersa. Il doge autorizzò il trasferimento a Chioggia Maggiore. Il punto indica il borgo odierno. Le case restano da localizzare."
       },
       "c1160Note": {
-        "en": "Same label; for the c. 1160 research: whether a dated record places New Malamocco.",
-        "it": "Stessa etichetta; per la ricerca sul 1160 circa: se un documento datato colloca Malamocco nuova."
+        "en": "The new settlement is named in June 1107. Its position is approximate. No plan locates its houses around 1160. The old town remains unlocated.",
+        "it": "Il nuovo abitato è nominato nel giugno 1107. La sua posizione è approssimativa. Nessuna pianta ne localizza le case intorno al 1160. Il sito dell’antico centro resta ignoto."
       },
       "grades": {
-        "date": "B"
+        "position": "C",
+        "footprint": "N",
+        "date": "A"
       },
       "sourceIds": [
+        "vianelli-oath",
+        "vianelli-oath-signatures",
+        "corner-oath",
+        "corner-oath-signatures",
         "vianelli-1790",
+        "vianelli-decree",
+        "vianelli-p68",
+        "ughelli-variant",
+        "vianelli-feast",
         "lido-register"
       ],
       "placeId": "early-malamocco"
@@ -3437,8 +3485,8 @@
         "it": "1120 circa · Dopo i grandi incendi"
       },
       "note": {
-        "en": "Around 1120 San Marco and the doge’s palace are back in use after the fire of April 1106, which with the fire of that January burned some thirty churches and their houses from Castello to Dorsoduro. Old Metamauco’s cathedral has gone under the sea, and its bishop now sits at Chioggia. Most houses are still timber, roofed with thatch or shingles. Reconstructed from documents; no picture or survey survives.",
-        "it": "Intorno al 1120 San Marco e il palazzo del doge sono di nuovo in uso dopo l’incendio dell’aprile 1106, che con quello del gennaio precedente bruciò una trentina di chiese e le loro case da Castello a Dorsoduro. La cattedrale dell’antica Metamauco è finita sotto il mare e il suo vescovo risiede ora a Chioggia. Quasi tutte le case sono ancora di legno, coperte di paglia o di scandole. Ricostruzione da documenti; non sopravvive alcuna immagine né rilievo."
+        "en": "Around 1120 San Marco and the doge’s palace are back in use after the fire of April 1106, which with the fire of that January burned some thirty churches and their houses from Castello to Dorsoduro. The oath of 1107 names New Malamocco. By April 1110 the old cathedral was under water and the doge had authorised a move to Chioggia. Most houses are still timber, roofed with thatch or shingles. Reconstructed from documents; no picture or survey survives.",
+        "it": "Intorno al 1120 San Marco e il palazzo del doge sono di nuovo in uso dopo l’incendio dell’aprile 1106, che con quello del gennaio precedente bruciò una trentina di chiese e le loro case da Castello a Dorsoduro. Il giuramento del 1107 nomina Malamocco nuova. Entro l’aprile 1110 la vecchia cattedrale era sommersa e il doge aveva autorizzato il trasferimento a Chioggia. Quasi tutte le case sono ancora di legno, coperte di paglia o di scandole. Ricostruzione da documenti; non sopravvive alcuna immagine né rilievo."
       }
     }
   },
@@ -3467,8 +3515,8 @@
     {
       "id": "metamauco-date",
       "text": {
-        "en": "1108–April 1110 (Corner’s 1108 diploma; the decree) against a surge of 1116 (English Wikipedia) or 1110 (Fees). Nothing read supports 1116.",
-        "it": "1108–aprile 1110 (diploma del 1108 in Corner; il decreto) contro una mareggiata del 1116 (Wikipedia inglese) o del 1110 (Fees). Nulla di quanto letto sostiene il 1116."
+        "en": "The decree gives April 1110 as a latest bound for the loss of the cathedral. Neither the oath at New Malamocco in 1107 nor the permission to leave San Cipriano in 1108 dates the loss of the whole town. No dated record here supports a single surge in 1116.",
+        "it": "Il decreto fissa l’aprile 1110 come termine ultimo per la perdita della cattedrale. Né il giuramento a Malamocco nuova nel 1107 né il permesso di lasciare San Cipriano nel 1108 datano la scomparsa dell’intero abitato. Nessun documento datato qui esaminato attesta una singola mareggiata nel 1116."
       }
     },
     {
@@ -3527,13 +3575,6 @@
       "text": {
         "en": "No population is known for c. 1120.",
         "it": "Non si conosce alcuna popolazione per il 1120 circa."
-      }
-    },
-    {
-      "id": "c1120-new-malamocco",
-      "text": {
-        "en": "No dated record read places New Malamocco before 1120.",
-        "it": "Nessun documento datato letto colloca Malamocco nuova prima del 1120."
       }
     },
     {
