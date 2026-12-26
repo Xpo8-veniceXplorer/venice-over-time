@@ -39,7 +39,7 @@
       "san-polo": {
         "blockGroups": 121,
         "openPlots": 188,
-        "roofUnits": 1255
+        "roofUnits": 1254
       },
       "santa-croce": {
         "blockGroups": 93,
@@ -78,12 +78,12 @@
         "masonryShare": 0.0524,
         "openPlots": 2157,
         "openShare": 0.3072,
-        "roofUnits": 4865,
+        "roofUnits": 4864,
         "shingleShare": 0.0448,
         "storeys": {
-          "1": 4865
+          "1": 4864
         },
-        "strawShare": 0.8294,
+        "strawShare": 0.8296,
         "target": {
           "masonry": 0.05,
           "masonryRange": [
@@ -97,7 +97,7 @@
             20
           ]
         },
-        "tileShare": 0.1258
+        "tileShare": 0.1256
       }
     },
     "churchSites": {
@@ -112,6 +112,7 @@
       "san-gregorio": "roof-epfl1808-5606-block-efd0bd334e673609",
       "san-marcuola": "roof-epfl1808-15844-block-b0993cf24b8fd902",
       "san-marziale": "roof-epfl1808-15838-block-748f3b70bce0069d",
+      "san-matteo-di-rialto": "roof-epfl1808-15907-block-8d43f0759eabe0c8",
       "san-moise": "roof-epfl1808-15806-block-1424cec24b39d104",
       "san-nicolo-dei-mendicoli": "roof-epfl1808-15972-block-4c0a71718f952304",
       "san-pantalon": "roof-epfl1808-15952-block-28717820a4fe8b90",
@@ -134,14 +135,14 @@
       "santi-simone-e-giuda": "roof-epfl1808-15932-block-9e641de7d9b814c2"
     },
     "dropped": {
-      "churchSite": 31,
+      "churchSite": 32,
       "edgeBand": 2,
       "institutional": 13,
       "openPassage": 262,
       "outsideOrCut": 3447,
       "sliver": 983
     },
-    "gzipBytes": 746737,
+    "gzipBytes": 747511,
     "landmarks": {
       "campanili": [
         "san-samuele"
@@ -310,9 +311,10 @@
       "medieval-san-silvestro-palace": 631,
       "medieval-zanipolo-marsh": 0,
       "rio-de-la-maddalena-fill": 534,
+      "san-matteo-di-rialto-church": 104,
       "santa-lucia-church": 5032
     },
-    "roofUnits": 8823
+    "roofUnits": 8822
   },
   "c1346": {
     "absorbed": {
@@ -354,7 +356,7 @@
       "san-polo": {
         "blockGroups": 125,
         "openPlots": 118,
-        "roofUnits": 1488
+        "roofUnits": 1487
       },
       "santa-croce": {
         "blockGroups": 101,
@@ -390,13 +392,13 @@
         "tileShare": 0.8735
       },
       "outskirts": {
-        "masonryShare": 0.381,
+        "masonryShare": 0.3811,
         "openPlots": 1117,
         "openShare": 0.1617,
-        "roofUnits": 5792,
-        "shingleShare": 0.1355,
+        "roofUnits": 5791,
+        "shingleShare": 0.1356,
         "storeys": {
-          "1": 3599,
+          "1": 3598,
           "2": 2193
         },
         "strawShare": 0.2105,
@@ -413,7 +415,7 @@
             80
           ]
         },
-        "tileShare": 0.654
+        "tileShare": 0.6539
       },
       "reclaimed": {
         "masonryShare": 0.2237,
@@ -454,6 +456,7 @@
       "san-gregorio": "roof-epfl1808-5606-block-efd0bd334e673609",
       "san-marcuola": "roof-epfl1808-15844-block-b0993cf24b8fd902",
       "san-marziale": "roof-epfl1808-15838-block-748f3b70bce0069d",
+      "san-matteo-di-rialto": "roof-epfl1808-15907-block-8d43f0759eabe0c8",
       "san-moise": "roof-epfl1808-15806-block-1424cec24b39d104",
       "san-nicolo-dei-mendicoli": "roof-epfl1808-15972-block-4c0a71718f952304",
       "san-pantalon": "roof-epfl1808-15952-block-28717820a4fe8b90",
@@ -478,14 +481,14 @@
       "santo-stefano": "roof-epfl1808-15846-block-98f5470db6dd2e52"
     },
     "dropped": {
-      "churchSite": 33,
+      "churchSite": 34,
       "edgeBand": 5,
       "institutional": 13,
       "openPassage": 255,
       "outsideOrCut": 1251,
       "sliver": 1062
     },
-    "gzipBytes": 891461,
+    "gzipBytes": 892237,
     "landmarks": {
       "campanili": [
         "san-nicolo-dei-mendicoli",
@@ -585,8 +588,9 @@
       "arsenale-nuovo-ground": 51646,
       "bake-santa-chiara": 3538,
       "c1346-giudecca-channel-1": 37282,
-      "c1346-lagoon-1": 3931,
+      "c1346-lagoon-1": 3316,
       "c1346-lagoon-2": 327,
+      "c1346-lagoon-channels-1": 615,
       "c1346-medieval-grand-canal-1": 6870,
       "c1346-olivolo-channel-1": 675,
       "c1346-olivolo-channel-2": 5826,
@@ -653,21 +657,22 @@
       "medieval-zanipolo-site": 7693,
       "medieval-zattere-timber-yard": 293,
       "rio-de-la-maddalena-fill": 534,
+      "san-matteo-di-rialto-church": 104,
       "sant-elena-islet": 13045,
       "santa-croce-giudecca-monastery": 7864,
       "zanipolo-grant": 26120,
       "zirada-hospital": 1964
     },
-    "roofUnits": 11312
+    "roofUnits": 11311
   },
   "inputs": {
     "blocks-1500.geojson.gz": "be4e9a620027de25c69ff0e79283fb6cacf575a6a246900b8599e306718f5b1e",
-    "canals-c1200.geojson.gz": "f5e4f8a41a61d5c51ec6ed08bf26b02e394ad3b7d670a315fee1dad8aaa99d0e",
-    "canals-c1346.geojson.gz": "a29174064aee38b4413e37a35efcfa095ee2f1ea7e5f6a1fba99790fa943b1a3",
-    "earlySites": "8814ab05a3dd847d94a4c897a020cb50df90ba3fe647e13fd494005eff07134c",
-    "events.json": "0ce06b67549fcbbdb4aba5341e996d95ff33d00af72a4069f2b93359c73973e6",
-    "medieval-edges.json": "e6d12207a82bc4ebbebea313461ed3bbc48878b0c17d63f03ee307bbae8f41de",
-    "medieval-landmarks.json": "002dabfb172c60f34dce4f53464fd2e89f1f39d0e5bf1e41d32fb5fde376cbdd",
+    "canals-c1200.geojson.gz": "f275484ce12be3b8d02eaa99b0620e0df2459e5f851373e3d5f18893ee3f6d26",
+    "canals-c1346.geojson.gz": "10272f044228455416c4f5739aed407f519be4b1b2344c75db9f2724f1458b1d",
+    "earlySites": "30109b05ec0ce9a0efbfac36a6c0127996c33742a3284ce3d347d96806cda71d",
+    "events.json": "c2d18ac976255945652c1a0ebf8533042e76babb192be5b863c62b2707678161",
+    "medieval-edges.json": "abc6b20e303448a8d8dc6c8d2c79239fbd60c064044c5753530992b089d25a67",
+    "medieval-landmarks.json": "b196d5db620f80f419ec5f28a62b92c3e5ec8182c5ae8a7d7d5a1b9234ad034a",
     "san-marco-lost-buildings.json": "3c76f599ea28f2ac8e6cb05478c30acb8289499c06616600c854cb2e139ef168"
   },
   "palaces": [
