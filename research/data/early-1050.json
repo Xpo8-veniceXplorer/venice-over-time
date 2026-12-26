@@ -2284,8 +2284,8 @@
       "conditionalOn": "builtGround.c1050.parts.c1000-ground",
       "grade": "C (the count of 300); D (the extent, which is conjectural, and the depth). The derived density is D.",
       "note": {
-        "en": "The civitas keeps its c. 1000 extent and households at c. 1050, so the inference of c. 1000 stands; the c. 1000 build drew the strip at 25–40 per ha (33.4 drawn).",
-        "it": "La civitas mantiene al 1050 circa l’estensione e i nuclei familiari del 1000 circa, perciò l’inferenza del 1000 circa resta valida; la costruzione del 1000 circa ha disegnato la fascia a 25–40 per ha (33,4 disegnati)."
+        "en": "The model keeps the 450 households of the civitas within the same range of 25–40 per hectare. The ground available gives 33.8 per hectare around 1000 and 33.4 around 1050.",
+        "it": "Il modello mantiene i 450 nuclei familiari della civitas entro lo stesso intervallo di 25–40 per ettaro. Sul terreno disponibile la densità è di 33,8 nuclei per ettaro intorno al 1000 e di 33,4 intorno al 1050."
       }
     },
     "parameters": {
@@ -2667,15 +2667,15 @@
             "it": "Nome di file proposto: il terreno del 1050 circa non esiste ancora. Il costruttore lo scrive come build.py scrive geometry-c1100.json."
           },
           "archipelagoHouseholds": {
-            "value": 1796,
+            "value": 1789,
             "range": [
               984,
               2648
             ],
             "grade": "D",
             "reason": {
-              "en": "No count exists for c. 1050. The working value is the sum of the Rialto nuclei: the 1,805 households of c. 1000, less 15 at Rialto Nova for the market ground of 1051, plus 6 at San Stin. The range is the sum of their ranges.",
-              "it": "Non esiste alcun conteggio per il 1050 circa. Il valore di lavoro è la somma dei nuclei di Rialto: i 1.805 nuclei familiari del 1000 circa, meno 15 a Rialto Nova per l’area del mercato del 1051, più 6 a San Stin. L’intervallo è la somma dei loro intervalli."
+              "en": "No count survives. From the c. 1000 target of 1,795 households the model subtracts 12 at Rialto Nova for the market ground of 1051 and adds six at San Stin. Of the resulting 1,789, the model places 1,777. The Ca’ Foscari bank lacks room for 12.",
+              "it": "Non si conserva alcun conteggio. Dai 1.795 nuclei familiari stimati per il 1000 circa il modello ne sottrae 12 a Rialto Nova per il mercato del 1051 e ne aggiunge sei a San Stin. Dei 1.789 così ottenuti ne colloca 1.777. Sulla riva di Ca’ Foscari manca lo spazio per 12."
             },
             "sourceIds": [
               "early-settlement",
@@ -3013,15 +3013,15 @@
             },
             "massing": "default-on",
             "households": {
-              "value": 65,
+              "value": 63,
               "range": [
                 40,
                 120
               ],
               "grade": "D",
               "basis": {
-                "en": "The 80 households of c. 1000 (on 3.5 ha) less those on the market block of 1051 (0.63 ha), which the deed shows as stalls, solarii, empty ground and a garden: the hamlet keeps its c. 1000 density of 22.9 per ha on about 2.9 ha, 65 households.",
-                "it": "Gli 80 nuclei familiari del 1000 circa (su 3,5 ha) meno quelli sull’isolato del mercato del 1051 (0,63 ha), che l’atto mostra come botteghe, solari, terreno vacuo e un orto: l’abitato mantiene la densità del 1000 circa di 22,9 per ha su circa 2,9 ha, 65 nuclei."
+                "en": "The deed of 1051 records stalls, solarii, empty ground and a garden on the market block. After excluding it the model has 2.52 ha available on the Rialto Nova bank. At the c. 1000 density of 25 per hectare it holds 63 households.",
+                "it": "L’atto del 1051 registra botteghe, solari, terreno vacuo e un orto sull’isolato del mercato. Escluso l’isolato, il modello dispone di 2,52 ha sulla riva di Rialto Nova. Alla densità del 1000 circa, 25 nuclei familiari per ettaro, ne accoglie 63."
               },
               "sourceIds": [
                 "early-settlement",
@@ -3029,7 +3029,7 @@
               ]
             },
             "extentHa": {
-              "value": 2.9,
+              "value": 2.52,
               "range": [
                 2,
                 5

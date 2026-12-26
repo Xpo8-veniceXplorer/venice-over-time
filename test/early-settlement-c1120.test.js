@@ -65,11 +65,12 @@ test('the Rialto archipelago draws every household of its nuclei at c. 1120, fro
   assert.equal(output.method, 'research/notes/early/settlement-1120.md')
   assert.deepEqual(Object.keys(output.inputs), ['research/data/early-settlement.json', 'research/data/early-settlement-1100.json',
     'research/data/early-settlement-1120.json', 'research/data/early-lagoon/geometry-c1120.json',
-    'research/data/early-lagoon/rivoalto-archipelago-c1120.json', 'earlySites'])
+    'research/data/early-lagoon/rivoalto-archipelago-c1120.json',
+    'research/data/early-lagoon/rivoalto-archipelago.json', 'earlySites'])
   assert.equal(JSON.parse(read('research/data/early-settlement-1120.json')).inherits, 'c1100')
 })
 
-test('the c. 1120 groups replace the five pre-fire estimates once and keep the other c. 1100 households', () => {
+test('the c. 1120 groups replace the six pre-fire estimates once and keep the other c. 1100 households', () => {
   const was = new Map(groupsOf(before).map(properties => [properties.setting, properties]))
   for (const [id, old] of was) {
     const now = group(id)
@@ -95,7 +96,9 @@ test('a church hamlet assessed at c. 1120 stands at 14 households per ha on the 
   // The nuclei placed before the new hamlets, and how far from its anchors each has a building.
   const older = data.nuclei.filter(({ editions }) => editions.c1120?.massing === 'default-on' && !editions.c1120.yields && !editions.c1120.market)
     .map(nucleus => ({ id: nucleus.id, anchors: (nucleus.editions.c1120.anchors ?? nucleus.anchors).map(({ coordinate }) => toLocal(coordinate)) }))
-  const reachOf = (point, { anchors }) => Math.min(...anchors.map(anchor => distance(point, anchor)))
+  const axis = edgesOf(JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago.json')).grandCanalAxis.map(toLocal))
+  const reachOf = (point, { anchors }) => Math.min(...anchors.map(anchor =>
+    axis.some(segment => crosses([point, anchor], segment)) ? Infinity : distance(point, anchor)))
   const holderReach = new Map(older.map(nucleus => [nucleus.id,
     Math.max(0, ...buildings.filter(({ properties }) => properties.setting === nucleus.id).map(building => reachOf(centroid(ringOf(building)), nucleus)))]))
   const fresh = groups.filter(group => group.disc_ground_ha !== undefined)

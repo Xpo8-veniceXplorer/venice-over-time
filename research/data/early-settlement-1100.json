@@ -124,10 +124,10 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1100.json",
       "archipelagoHouseholds": {
-        "value": 1926,
+        "value": 1921,
         "range": [
           1055,
-          2826
+          2827
         ],
         "grade": "D",
         "reason": {
@@ -1084,8 +1084,8 @@
           ],
           "grade": "D",
           "basis": {
-            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 40 of 45. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
-            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 40 su 45. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+            "en": "The model allows 40 households here around 1100. With the inferred reclamation towards San Barnaba the western bank has more room than around 1000. The evidence gives no population count.",
+            "it": "Il modello prevede qui 40 nuclei familiari intorno al 1100. Con le bonifiche ipotizzate verso San Barnaba la riva occidentale offre più spazio che intorno al Mille. Le fonti non danno un conteggio della popolazione."
           },
           "sourceIds": [
             "early-1000-1100",
@@ -1456,15 +1456,15 @@
         },
         "massing": "default-on",
         "households": {
-          "value": 55,
+          "value": 52,
           "range": [
             40,
             120
           ],
           "grade": "D",
           "basis": {
-            "en": "The bank reserved for the Gradenigo shops of 1051 leaves space for 55 of the 80 households drawn around 1000, at the model limit of 20 per hectare. The change in density is an assumption.",
-            "it": "La riva riservata alle botteghe dei Gradenigo del 1051 lascia spazio a 55 degli 80 nuclei familiari disegnati intorno al 1000, al limite di 20 per ettaro del modello. La variazione della densità è ipotetica."
+            "en": "After reserving the bank for the Gradenigo shops, about 2.64 ha are available for 52 households on this side of the Grand Canal. The upper density of 20 per hectare is an assumption.",
+            "it": "Riservata la riva alle botteghe dei Gradenigo, su questo lato del Canal Grande restano circa 2,64 ha per 52 nuclei familiari. La densità massima di 20 per ettaro è ipotetica."
           },
           "sourceIds": [
             "early-1000-1100",
@@ -1583,15 +1583,15 @@
         },
         "massing": "default-on",
         "households": {
-          "value": 46,
+          "value": 43,
           "range": [
             40,
             120
           ],
           "grade": "D",
           "basis": {
-            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 46 of 55. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
-            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 46 su 55. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+            "en": "About 2.18 ha on this bank of the Grand Canal can hold 43 households at up to 20 per hectare. The lower count than around 1000 follows from the density assumption. No loss of population is recorded.",
+            "it": "Circa 2,18 ha su questa riva del Canal Grande possono accogliere 43 nuclei familiari alla densità massima di 20 per ettaro. Il calo rispetto al 1000 circa dipende dalla densità ipotizzata. Non si ha notizia di un calo demografico."
           },
           "sourceIds": [
             "early-1000-1100",
@@ -1899,15 +1899,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 10,
+            "value": 2,
             "range": [
-              6,
-              14
+              1,
+              2
             ],
             "grade": "D",
             "basis": {
-              "en": "At 14 households per hectare on 0.70 ha of available ground within 80 m of the church site, the model places 10 households here. The working range of 8–20 per hectare gives 6–14. No count survives.",
-              "it": "Su 0,70 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 10 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 6–14. Non si conservano conteggi."
+              "en": "The model assigns 14 households per hectare to 0.12 ha of available ground within 80 m of the church. This gives 2 households, with a range of 1–2 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 0,12 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 2 nuclei, con un intervallo di 1–2 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1000-1100",
@@ -1915,9 +1915,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.7,
+            "value": 0.12,
             "range": [
-              0.49,
+              0.08,
               2.01
             ],
             "grade": "D"
@@ -2254,8 +2254,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "At 14 households per hectare on 0.31 ha of available ground within 80 m of the church site, the model places 4 households here. The working range of 8–20 per hectare gives 2–6. No count survives.",
-              "it": "Su 0,31 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 4 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 2–6. Non si conservano conteggi."
+              "en": "The model assigns 14 households per hectare to 0.30 ha of available ground within 80 m of the church. This gives 4 households, with a range of 2–6 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 0,30 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 4 nuclei, con un intervallo di 2–6 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1000-1100",
@@ -2263,9 +2263,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.31,
+            "value": 0.3,
             "range": [
-              0.22,
+              0.21,
               2.01
             ],
             "grade": "D"
@@ -2584,15 +2584,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 7,
+            "value": 16,
             "range": [
-              4,
-              10
+              9,
+              23
             ],
             "grade": "D",
             "basis": {
-              "en": "At 14 households per hectare on 0.50 ha of available ground within 80 m of the church site, the model places 7 households here. The working range of 8–20 per hectare gives 4–10. No count survives.",
-              "it": "Su 0,50 ha di terreno disponibile entro 80 m dal sito della chiesa, il modello colloca 7 nuclei familiari alla densità di 14 per ettaro. Con 8–20 nuclei per ettaro se ne ottengono 4–10. Non si conservano conteggi."
+              "en": "The model assigns 14 households per hectare to 1.17 ha of available ground within 80 m of the church. This gives 16 households, with a range of 9–23 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 1,17 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 16 nuclei, con un intervallo di 9–23 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1000-1100",
@@ -2600,9 +2600,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.5,
+            "value": 1.17,
             "range": [
-              0.35,
+              0.82,
               2.01
             ],
             "grade": "D"

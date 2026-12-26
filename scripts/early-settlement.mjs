@@ -116,10 +116,13 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
   const huts = entry.huts ? bi(
     `${entry.huts} work ${entry.huts === 1 ? 'hut' : 'huts'} beside the dated reclamation patch.`,
     `${entry.huts} ${entry.huts === 1 ? 'capanna' : 'capanne'} da lavoro accanto all’area di bonifica datata.`) : bi('', '')
+  const bank = nucleus.area === 'rivoalto' ? bi(
+    'Each plot belongs to the nearest settlement on its own side of the Grand Canal.',
+    'Il modello assegna ogni terreno all’abitato più vicino sulla stessa riva del Canal Grande.') : bi('', '')
   const reasoning = {
     position: join(bi(
-      `The nucleus is located by ${list('en', 'and')} (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.`,
-      `Il nucleo è localizzato da ${list('it', 'e')} (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa.`), rows?.reason ?? bi('', '')),
+      `The model uses ${list('en', 'and')} to locate the settlement (C). It places buildings first along banks facing water or marsh, then farther inland. Individual positions are illustrative.`,
+      `Per localizzare l’abitato il modello usa ${list('it', 'e')} (C). Dispone gli edifici prima lungo le rive, di fronte all’acqua o alla barena, poi più all’interno. La posizione dei singoli edifici è indicativa.`), bank, rows?.reason ?? bi('', '')),
     footprint: join(P.houseFootprintM.reason, P.secondaryBuilding.reason, large?.reason ?? bi('', ''), bi(
       'Grade D under the rule for conjectural massing before 1500.', 'Grado D secondo la regola per i volumi congetturali anteriori al 1500.')),
     height: join(P.storeys.reason, elite?.reason ?? bi('', '')),
@@ -293,6 +296,9 @@ export function editionInputs(edition) {
 }
 
 export function buildEditions() {
+  const axisPath = 'research/data/early-lagoon/rivoalto-archipelago.json'
+  const archipelago = read(axisPath)
+  const canalAxis = JSON.parse(archipelago).grandCanalAxis.map(toLocal)
   const result = {}
   for (const edition of editions) {
     const { data, terrain, settlementText, own, terrainFile, terrainText } = editionInputs(edition)
@@ -427,10 +433,10 @@ export function buildEditions() {
     // hamlets of c. 1120 claim their ground before the churches new at c. 1160 take theirs.
     const later = nuclei.filter(({ entry }) => entry.yields)
     const first = nuclei.filter(({ entry }) => !entry.yields).map(targetOf)
-    const placement = placeSettlement({ edition, land, highLand, water: waterPolygons, exclusions, rules, nuclei: first })
+    const placement = placeSettlement({ edition, land, highLand, canalAxis, water: waterPolygons, exclusions, rules, nuclei: first })
     const passes = editions.filter(at => later.some(({ nucleus }) => nucleus.introducedIn === at))
     /** @type {((point: number[]) => boolean)[]} */
-    const holds = [heldGround({ land, nuclei: first, report: placement.report })]
+    const holds = [heldGround({ land, canalAxis, nuclei: first, report: placement.report })]
     for (const at of passes) {
       const group = later.filter(({ nucleus }) => nucleus.introducedIn === at).map(targetOf)
       const standing = [...placement.buildings, ...placement.landings].map(({ id, quad }) => ({ id, polygon: [[...quad, quad[0]]] }))
@@ -443,12 +449,12 @@ export function buildEditions() {
       const held = counted ? (/** @type {number[]} */ point) => older.some(([[x, y], radius]) => Math.hypot(point[0] - x, point[1] - y) <= radius)
         : holds.length === 1 ? holds[0] : (/** @type {number[]} */ point) => holds.some(holdsPoint => holdsPoint(point))
       const after = placeSettlement({
-        edition, land, highLand, water: waterPolygons, exclusions: [...exclusions, ...standing], rules, nuclei: group, held,
+        edition, land, highLand, canalAxis, water: waterPolygons, exclusions: [...exclusions, ...standing], rules, nuclei: group, held,
       })
       placement.buildings.push(...after.buildings)
       placement.landings.push(...after.landings)
       placement.report.push(...after.report)
-      holds.push(heldGround({ land, nuclei: group, report: after.report }))
+      holds.push(heldGround({ land, canalAxis, nuclei: group, report: after.report }))
     }
     // The stalls of a market, in rows inside its block, clear of the churches and every other site.
     for (const { nucleus, entry } of markets) {
@@ -472,7 +478,7 @@ export function buildEditions() {
     const excludeShips = new Set(W.ships.excludeZones)
     const underWay = underWayGroups(W, edition)
     const yards = placeWaterAndYards({
-      edition, land, highLand, water: waterPolygons,
+      edition, land, highLand, canalAxis, water: waterPolygons,
       shipWater: polygonsOf(({ classes, zone }) => classes[1] === 'channel' && !excludeShips.has(zone)),
       mudflat: polygonsOf(({ classes }) => classes[1] === 'mudflat'),
       marsh: polygonsOf(({ classes }) => classes[1] === 'marsh'),
@@ -646,6 +652,7 @@ export function buildEditions() {
           ...Object.fromEntries(own.map(({ path, text }) => [path, sha256(text)])),
           [terrainFile]: sha256(terrainText),
           ...(discsText && { [E.neverBefore1000.file]: sha256(discsText) }),
+          [axisPath]: sha256(archipelago),
           earlySites: sha256(JSON.stringify([...footprints])),
         },
         summary: {

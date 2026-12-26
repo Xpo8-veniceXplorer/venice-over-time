@@ -25,25 +25,25 @@ Positions are C where a text, parish or church places the ground; outlines, area
 
 ## Households
 
-The model draws 2,047 households in the Rialto archipelago, against 1,926 at c. 1100. Across the lagoon it draws 2,327, against 2,206. These are conjectural counts (D). The fire accounts give no population figures.
+The model draws 2,040 households in the Rialto archipelago, against 1,921 at c. 1100. Across the lagoon it draws 2,320, against 2,201. These are conjectural counts (D). The fire accounts give no population figures.
 
-The established groups retain their households, including 55 at Rialto Nova beside the shops on the canal. The model then assigns 14 households per available hectare around the following 14 churches. Six groups replace provisional estimates for c. 1100 at San Barnaba, San Basilio, Angelo Raffaele, San Trovaso, San Vidal and San Samuele. At the first five the church models take the place of the open cores reserved in the earlier edition. San Samuele already has a church in the earlier edition. No house is counted in both groups at the same date.
+The established groups retain their households, including 52 at Rialto Nova beside the shops on the canal. The model then assigns 14 households per available hectare around the following 14 churches. Six groups replace provisional estimates for c. 1100 at San Barnaba, San Basilio, Angelo Raffaele, San Trovaso, San Vidal and San Samuele. At the first five the church models take the place of the open cores reserved in the earlier edition. San Samuele already has a church in the earlier edition. No house is counted in both groups at the same date.
 
 | Hamlet | Households | Free disc ground | Record |
 | --- | ---: | ---: | --- |
 | Sant’Angelo | 14 | 0.97 ha | Burned 5 April 1106 |
 | San Maurizio | 1 | 0.08 ha | Burned 5 April 1106 |
 | San Vidal | 18 | 1.32 ha | Burned 5 April 1106 |
-| San Samuele | 11 | 0.75 ha | Burned 5 April 1106 |
+| San Samuele | 17 | 1.18 ha | Burned 5 April 1106 |
 | Sant’Agnese | 4 | 0.31 ha | Burned 5 April 1106 |
 | San Trovaso | 28 | 2.00 ha | Burned 5 April 1106 |
-| San Barnaba | 16 | 1.17 ha | Burned 5 April 1106 |
+| San Barnaba | 11 | 0.81 ha | Burned 5 April 1106 |
 | San Basilio | 25 | 1.80 ha | Burned 5 April 1106 |
 | Angelo Raffaele | 27 | 1.96 ha | Burned 5 April 1106 |
 | San Nicolò dei Mendicoli | 25 | 1.75 ha | Burned 5 April 1106 (identification C) |
 | San Paternian | 18 | 1.29 ha | Burned 5 April 1106 (Dandolo) |
 | Santa Croce di Luprio | 16 | 1.14 ha | Given to the Cluniacs in 1109 |
-| San Tomà | 8 | 0.54 ha | Deed of March 1121 |
+| San Tomà | 6 | 0.40 ha | Deed of March 1121 |
 | San Salvatore di Murano | 3 | 0.21 ha | Built before 1068 |
 
 San Provolo, San Basso, San Marcuola and San Lio get no hamlet: San Zaccaria, the civitas, Ca’ Vendramin and the hamlets round them hold all the land of their discs. San Geminiano and San Salvador already anchor the civitas and the Rialto rise. San Cipriano and San Servolo have no houses, as the packet says, and nor do New Malamocco, the market block or the vineyard. Torcello, Murano and Ammiana keep their households of c. 1100, but most of their buildings stand elsewhere than at c. 1100 (see Departures).
@@ -52,7 +52,7 @@ San Provolo, San Basso, San Marcuola and San Lio get no hamlet: San Zaccaria, th
 
 - **Type, upper floors and roofs** as at c. 1100: houses of 4.5–5 × 8–10 m with eaves at 2.6–3.0 m; 10% of the households in a two-level house with eaves at 5.5 m; reed thatch at 50° and shingle at 40°, no curved clay tile.
 - **Masonry.** 5% of the households (3–8%) have a masonry house, a domus maior of 8 × 15 m with walls of reused Roman brick and altinella brick in turn. At c. 1120 each stands in the first row on the bank, its timber buildings behind it on the plot, as the deed of July 1115 at San Zulian describes a stone house with a stone upper building on the bank beside timber and stone buildings (placement C). A nucleus with no first-row slot, Murano, whose houses stand in inland rows, places its masonry houses by the rule of c. 1100, in any of its slots: five, as at c. 1100. Where a nucleus's first row has no slot left for a domus maior, as in the civitas, the household has a timber two-level house and the next two-level house is masonry instead, so the drawn share is 4.8%.
-- **Drawn.** 2,327 houses, of which 10.1% have an upper floor and 111 (4.8%) are masonry, 106 of them in the first row and Murano's five in its inland rows; 4,667 buildings in all, against 4,419 at c. 1100, and 1,349 landings.
+- **Drawn.** Of 2,320 houses, 234 (10.1%) have an upper floor and 111 (4.8%) are masonry. Of the masonry houses, 106 stand in the first row and Murano’s five stand inland. The model draws 4,650 buildings in all, against 4,408 at c. 1100, and 1,349 landings.
 
 ## The Rialto market and the Gradenigo canal front
 
@@ -110,7 +110,7 @@ No burned-area outline, ruin or rebuilt form, and no burned San Pietro di Castel
 - **The zones without houses of c. 1000 lapse where the new hamlets stand.** At c. 1100 the broad polygon for west Dorsoduro already gives way to the 300 m western exclusion disc, allowing San Basilio and Angelo Raffaele. At c. 1120 the Luprio–Dorsoduro marsh and the Frari–San Tomà ponds also lose their broad exclusions (`lapsedZones`). The five exclusion discs remain in force.
 - **San Basso is a locator.** Its 1808 parcel lies a few metres from the Contarini church’s north flank, on ground the model draws 0.45 m lower than the ducal ground; the relief cannot set a volume there level with its own ground without lifting it onto the basilica’s terrace, so it is a locator, as San Paternian was at c. 1100.
 - **San Geminiano has no earlier volume.** The packet says San Geminiano was drawn as a church from c. 1000; it was a settlement anchor only, so c. 1120 adds its volume.
-- **New hamlets only on free ground.** The packet’s rule, read with “Each c. 1100 nucleus keeps its households”, gives the new hamlets only the disc land no older nucleus holds, so four new churches get none, and the archipelago draws 2,047 households rather than the larger figure the full discs would give.
+- **New hamlets only on free ground.** The packet’s rule, read with “Each c. 1100 nucleus keeps its households”, gives the new hamlets only the disc land no older nucleus holds, so four new churches get none, and the archipelago draws 2,040 households.
 - **The canal front** is 26 m, ten stalls of 2.6 m, not the 27 m the packet rounds the deed’s 78 feet to.
 - **The canal front stands on the bank.** The c. 1050 packet runs the row along the block’s side nearer the canal (`marketCanalFront`), which the model draws 27–36 m from the Grand Canal, with the bank in between. The deed puts the stalls on the canal, so the row stands on the modelled bank, from the mouth of the rio of San Giovanni, where the deed puts Pietro Gradenigo’s shares. The terrain draws no rio, so the mouth is the point of the bank where the line of the block’s north-west side meets the canal, as Dorigo’s reading of the rio closing his quadrangle puts it; Agazzi’s reading would put it further north-west, towards the later Beccarie. The market’s rows keep all their stalls.
 - **The northern nuclei move.** Torcello, Murano and Ammiana keep their households, but not their buildings’ places of c. 1100. The generator draws each house’s size from its id, which names the edition, so every edition lays its nuclei out afresh; at Murano the church of San Cipriano is also a new site the houses keep off (the campanile and Santa Fosca at Torcello and San Salvatore at Murano have stood since c. 1100, by corrections B), and Torcello’s masonry houses move to its first row. Of the c. 1120 buildings, 110 of Torcello’s 318, 88 of Murano’s 210 and 13 of Ammiana’s 23 have the same footprint as at c. 1100.
@@ -118,7 +118,7 @@ No burned-area outline, ruin or rebuilt form, and no burned San Pietro di Castel
 
 ## People at work
 
-The [c. 1120 record](../../data/people/c1120.json) uses the same activities and rules as [c. 1100](../city/people-at-work.md). The generator places 1,386 people across the lagoon. It shows 1,071 gardeners and 240 herders on the settlement plots, plus 17 porters and 58 marketgoers at Rialto. The gardeners and herders disappear when the conjectural settlement is switched off. These figures illustrate activity. The sources supply no headcount.
+The [c. 1120 record](../../data/people/c1120.json) uses the same activities and rules as [c. 1100](../city/people-at-work.md). The generator places 8,495 figures across the lagoon. It shows 7,065 around the houses, 1,076 gardeners and 238 herders on the settlement plots, 17 porters and 94 marketgoers at Rialto, three carriers at Torcello and two at San Nicolò. The gardeners and herders disappear when the conjectural settlement is switched off. These figures illustrate activity. The sources supply no headcount.
 
 ## Contested readings
 
@@ -156,9 +156,8 @@ node scripts/people.mjs c1120
 
 ## Gaps
 
-- **The extent of the fires.** No deed of 1106–1120 read describes burned or rebuilt plots, so the hamlets keep the households of c. 1100.
+- **The extent of the fires.** No deed of 1106–1120 read describes the extent of the burned or rebuilt plots. The six revised estimates reflect the available ground around the churches.
 - **The flats under the new churches.** No record dates the fill under the churches of west Dorsoduro and the San Marco bend; the discs’ made ground on the flats is D.
 - **The salt pan of 1106.** Its extent, and which rio Hocquet’s source calls the rio di Castello.
 - **Population.** None is known for c. 1120.
-- **Later land at c. 1000 and c. 1100.** Those editions do not apply the later-land exclusion and, byte for byte as they stand, draw a few Olivolo houses, landings, boats and ships on the water before the Arsenale dry docks (`bake-arsenale-before-dry-docks`): 5 buildings and 4 landings at c. 1000, 9 buildings and 9 landings at c. 1100.
 - **The parishes marked unknown**, and the documents behind Corner’s dates for San Cipriano, San Servolo and the Carità.

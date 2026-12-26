@@ -1365,8 +1365,8 @@
             ],
             "grade": "D",
             "basis": {
-              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
-              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+              "en": "The model allows up to 25 households per hectare. On the bank of the Grand Canal where the courtyard was excavated, only 33 of the proposed 45 households fit.",
+              "it": "Il modello prevede fino a 25 nuclei familiari per ettaro. Sulla riva del Canal Grande dove è stato scavato il cortile c’è spazio solo per 33 dei 45 nuclei ipotizzati."
             },
             "sourceIds": [
               "synthesis-pre1000",
@@ -1389,11 +1389,11 @@
         }
       },
       "coordinate": [
-        12.3266,
-        45.4345
+        12.32641,
+        45.43455
       ],
-      "coordinateMethod": "Palace locator in early-700-840.md",
-      "coordinateSourceId": "early-700-840",
+      "coordinateMethod": "The courtyard reclamation shown in early-rivoalto.json, positioned relative to the palace using Meadows et al., fig. 1 (research/notes/early/rivoalto.md).",
+      "coordinateSourceId": "early-rivoalto",
       "radiusM": 40,
       "firstSecureDate": {
         "earliest": 610,
@@ -1407,7 +1407,8 @@
         "early-700-840",
         "synthesis-pre1000",
         "pre1000-rialto-archaeology",
-        "meadows-2012"
+        "meadows-2012",
+        "early-rivoalto"
       ],
       "grades": {
         "position": "C",
@@ -1424,10 +1425,10 @@
             "it": "lo scavo di Ca’ Foscari"
           },
           "coordinate": [
-            12.3266,
-            45.4345
+            12.32641,
+            45.43455
           ],
-          "sourceId": "early-700-840"
+          "sourceId": "early-rivoalto"
         }
       ]
     },
@@ -2671,15 +2672,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 80,
+            "value": 75,
             "range": [
               40,
               120
             ],
             "grade": "D",
             "basis": {
-              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The island geography adds the Rialto Nova island at c. 1000.",
-              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La geografia delle isole aggiunge l’isola di Rialto Nova intorno al 1000."
+              "en": "The island and San Silvestro together have about 3 ha available on this bank of the Grand Canal. At the upper density of 25 households per hectare the model fits 75.",
+              "it": "L’isola e San Silvestro dispongono insieme di circa 3 ha su questa riva del Canal Grande. Alla densità massima di 25 nuclei familiari per ettaro il modello ne colloca 75."
             },
             "sourceIds": [
               "synthesis-pre1000",
@@ -2984,15 +2985,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 55,
+            "value": 50,
             "range": [
               40,
               120
             ],
             "grade": "D",
             "basis": {
-              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
-              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+              "en": "On the San Zan Degolà bank of the Grand Canal about 2.04 ha are available. The model fits 50 households within the upper density of 25 per hectare.",
+              "it": "Sulla riva del Canal Grande di San Zan Degolà sono disponibili circa 2,04 ha. Il modello vi colloca 50 nuclei familiari entro il limite di 25 per ettaro."
             },
             "sourceIds": [
               "synthesis-pre1000",
@@ -4577,8 +4578,8 @@
       "maxDepthM": 600,
       "grade": "D",
       "text": {
-        "en": "Each nucleus fills the slots nearest its anchors, a row further back counting as 15 m further away, up to the edge of its largest extent, within the uncertainty of its position plus the radius of that extent, and never beyond 300 m. It holds no more households than its firm ground carries at the highest density of its range. The first three rows on water banks come first, then those on marsh edges. Only when those are full do deeper rows, 11 m apart and still facing the bank, take the remaining houses, as where the terrain model draws no creek near a church. Buildings keep 1 m apart and 2 m from any detailed site or never-before-1000 zone. A slot nearer another nucleus’s anchors belongs to that nucleus.",
-        "it": "Ogni nucleo occupa i posti più vicini ai suoi punti di riferimento, contando una fila più arretrata come 15 m più lontana, fino al limite della sua estensione massima, entro l’incertezza della sua posizione più il raggio di quell’estensione, e mai oltre 300 m. Non accoglie più nuclei familiari di quanti il suo terreno solido ne regga alla densità massima del suo intervallo. Vengono prima le tre file sulle rive d’acqua, poi quelle sui margini di barena. Solo quando sono piene, file più interne, distanti 11 m e sempre rivolte alla riva, accolgono le case restanti, come dove il modello del terreno non disegna canali vicino a una chiesa. Gli edifici restano a 1 m l’uno dall’altro e a 2 m da ogni sito di dettaglio e da ogni zona senza case prima del 1000. Un posto più vicino ai riferimenti di un altro nucleo appartiene a quel nucleo."
+        "en": "Each nucleus fills the slots nearest its anchors, a row further back counting as 15 m further away, up to the edge of its largest extent, within the uncertainty of its position plus the radius of that extent, and never beyond 300 m. It holds no more households than its firm ground carries at the highest density of its range. The first three rows on water banks come first, then those on marsh edges. Only when those are full do deeper rows, 11 m apart and still facing the bank, take the remaining houses, as where the terrain model draws no creek near a church. Buildings keep 1 m apart and 2 m from any detailed site or never-before-1000 zone. A slot belongs to the nearest anchor on its side of the Grand Canal. The straight line from the slot to the anchor must stay clear of the modelled centre line.",
+        "it": "Ogni nucleo occupa i posti più vicini ai suoi punti di riferimento, contando una fila più arretrata come 15 m più lontana, fino al limite della sua estensione massima, entro l’incertezza della sua posizione più il raggio di quell’estensione, e mai oltre 300 m. Non accoglie più nuclei familiari di quanti il suo terreno solido ne regga alla densità massima del suo intervallo. Vengono prima le tre file sulle rive d’acqua, poi quelle sui margini di barena. Solo quando sono piene, file più interne, distanti 11 m e sempre rivolte alla riva, accolgono le case restanti, come dove il modello del terreno non disegna canali vicino a una chiesa. Gli edifici restano a 1 m l’uno dall’altro e a 2 m da ogni sito di dettaglio e da ogni zona senza case prima del 1000. Ogni posto spetta al punto di riferimento più vicino sulla stessa riva del Canal Grande. Il segmento fra i due punti non deve intersecare l’asse del canale nel modello."
       }
     },
     "c700": {

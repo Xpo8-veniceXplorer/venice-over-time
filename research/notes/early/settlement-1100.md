@@ -30,8 +30,8 @@ Positions are C where a text, parish or church places the ground; outlines, area
 
 The packet gives densities and no count, and no population is known for c. 1100. The counts follow from the packet’s densities on the ground each nucleus holds:
 
-- **The civitas** keeps its planned rows. The packet raises its density from 20–35 to 25–40 households per ha. The midpoint rises by 18%, so the strip’s 450 households of c. 1000 rise to 530, at 37.1 per ha on 14.28 ha.
-- **The church hamlets and Rialto** stand at 8–20 households per ha (12–25 at c. 1000). The older household targets were capped at 20 per hectare on the ground available before the five extensions. Ca’ Foscari keeps its original target of 40 even where the extension towards San Barnaba increases the available ground. No record dates a loss before the fires of 1106.
+- **The civitas** keeps its planned rows. The packet raises its density from 20–35 to 25–40 households per ha. The midpoint rises by 18%, so the strip’s 450 households of c. 1000 rise to 530, at 37.1 per ha on 14.29 ha.
+- **The church hamlets and Rialto** stand at 8–20 households per ha (12–25 at c. 1000). The model allows up to 20 households per hectare on each settlement’s [own bank of the Grand Canal](settlement-700-840.md). Ca’ Foscari keeps its original target of 40 even where the extension towards San Barnaba increases the available ground. No record dates a loss before the fires of 1106.
 - **Two new hamlets** stand at the working density of 14 per ha on the ground round their churches that no older hamlet holds nearer: San Stin, whose plots the Badoer divided in 1038, and San Benetto, where a two-storey timber house stood on the monastery’s ground in 1069. Sant’Agata (San Boldo) joins the Luprio hamlet of San Giacomo dall’Orio.
 - **Six groups inferred from the fire.** San Samuele joins the five sites on the flats. The [privilege of 1064](../registers/answers-2026-12-14-early-lagoon.md#northern-lagoon-reg-1064-privilege) names its chapel at Rialto, and the annals record it burning with the houses beside it in April 1106. The older settlements take their ground first. Each of the six groups then receives 14 households per hectare of remaining land within 80 m of the church site, rounded to the nearest household. At the five sites on the flats a 24 m square centred on each locator keeps buildings and yards clear of the possible church site. Its dimensions allow the generic 13 × 18 m church at any angle. The date of the fire is secure. The presence of each neighbourhood around 1100 is inferred. At San Samuele the drawn church itself reserves its footprint. No fire damage appears in this edition.
 - **Torcello, Murano and Ammiana** keep their household targets of c. 1000.
@@ -39,40 +39,40 @@ The packet gives densities and no count, and no population is known for c. 1100.
 
 | Nucleus | Households (c. 1000) | Extent | Density |
 | --- | ---: | ---: | ---: |
-| Civitas strip | 530 (450) | 14.28 ha | 37.1 |
+| Civitas strip | 530 (450) | 14.29 ha | 37.1 |
 | San Zaccaria | 78 (80) | 3.9 ha | 19.9 |
 | San Lorenzo and San Severo | 70 (70) | 3.7 ha | 18.9 |
-| Olivolo | 120 (120) | 7.6 ha | 15.9 |
-| Ca’ Foscari | 40 (45) | 3.20 ha | 12.5 |
+| Olivolo | 120 (120) | 7.50 ha | 16.0 |
+| Ca’ Foscari | 40 (33) | 3.03 ha | 13.2 |
 | Malibran | 57 (70) | 2.86 ha | 20.0 |
-| Ca’ Vendramin | 54 (65) | 2.7 ha | 19.9 |
-| The Rialto rise | 80 (80) | 4.4 ha | 18.3 |
-| The bend at San Polo | 100 (100) | 7.9 ha | 12.6 |
+| Ca’ Vendramin | 54 (65) | 2.89 ha | 18.7 |
+| The Rialto rise | 80 (80) | 4.50 ha | 17.8 |
+| The bend at San Polo | 100 (100) | 7.96 ha | 12.6 |
 | Santi Apostoli | 64 (80) | 3.2 ha | 19.8 |
 | San Zulian | 62 (70) | 3.1 ha | 19.8 |
 | Santa Maria Formosa | 100 (100) | 5.6 ha | 18.0 |
 | Sant’Antonin and San Martino | 80 (80) | 5.7 ha | 14.0 |
 | Eastern Dorsoduro | 80 (80) | 5.7 ha | 14.0 |
-| Rialto Nova and San Silvestro | 55 (80) | 2.79 ha | 19.7 |
+| Rialto Nova and San Silvestro | 52 (75) | 2.64 ha | 19.7 |
 | The upper bend | 100 (100) | 5.6 ha | 17.7 |
 | Luprio, San Giacomo dall’Orio and San Boldo | 80 (80) | 6.2 ha | 13.0 |
-| San Zan Degolà | 46 (55) | 2.4 ha | 19.6 |
+| San Zan Degolà | 43 (50) | 2.18 ha | 19.8 |
 | San Stin | 10 (—) | 0.7 ha | 14.3 |
 | San Benetto | 30 (—) | 2.2 ha | 13.8 |
-| San Barnaba | 10 (—) | 0.70 ha | 14.3 |
+| San Barnaba | 2 (—) | 0.12 ha | 16.7 |
 | San Basilio | 22 (—) | 1.56 ha | 14.1 |
 | Angelo Raffaele | 22 (—) | 1.57 ha | 14.0 |
 | San Trovaso | 25 (—) | 1.78 ha | 14.0 |
-| San Vidal | 4 (—) | 0.31 ha | 13.0 |
-| San Samuele | 7 (—) | 0.50 ha | 14.0 |
-| San Salvatore di Murano | 3 (—) | 0.20 ha | 14.9 |
+| San Vidal | 4 (—) | 0.30 ha | 13.3 |
+| San Samuele | 16 (—) | 1.17 ha | 13.7 |
+| San Salvatore di Murano | 3 (—) | 0.20 ha | 15.0 |
 
-The Rialto archipelago draws 1,926 households, against 1,805 at c. 1000. The six inferred groups account for 90 households on 6.42 ha. Every count, extent and density is D. Rialto Nova loses ground to the market block and the San Silvestro vineyard, as the 1051 division puts shops and houses on the market ground.
+The Rialto archipelago draws 1,921 households, against 1,783 at c. 1000. The six inferred groups account for 91 households on 6.50 ha. The Ca’ Foscari settlement occupies much of the land near San Barnaba but none across the canal at San Samuele. Every count, extent and density is D. Rialto Nova loses ground to the market block and the San Silvestro vineyard, as the 1051 division puts shops and houses on the market ground.
 
 ## Houses
 
 - **Type.** The packet’s ordinary house of 4 × 6 m to 5 × 10 m, its type the 5 × 9 m house of Torcello Area 1000: each house is drawn 4.5 or 5 m wide and 8, 9 or 10 m long, one storey with eaves at 2.6, 2.8 or 3.0 m, within the packet’s 2.5–3.2 m. c. 1000 keeps the sizes of the pre-1000 synthesis (2.0–2.8 m eaves, widths to 5.5 m), the departure [settlement, c. 1000](settlement-1000.md#houses) records. The model allows one shed or dependant’s house per household.
-- **Household yards.** Each secondary building stands behind its main house, within 25 m measured centre to centre, on the same stretch of firm ground. If the line between them crosses water or marsh, or no suitable plot is available, the model omits the shed. The 25 m limit is a placement choice (D). The 2,206 households drawn across the lagoon each have a main house. The model records separately how many of their secondary buildings fit.
+- **Household yards.** Each secondary building stands behind its main house, within 25 m measured centre to centre, on the same stretch of firm ground. If the line between them crosses water or marsh, or no suitable plot is available, the model omits the shed. The 25 m limit is a placement choice (D). The model draws 2,201 main houses across the lagoon. With 2,073 secondary buildings and 134 shops and stalls, it draws 4,408 buildings in all.
 - **Upper floors.** 10% of the households (5–15%, the packet) have a two-level house, spread through each nucleus, with eaves at 5.5 m, within the packet’s 5.0–6.5 m for two storeys. Dorigo finds an upper floor in 4 of 57 deeds before 1100: C for the direction, D for the value.
 - **Masonry.** 5% of the households (3–8%) have a masonry house: half the two-level houses, spread among them, drawn as Dorigo’s *domus maiores* at 8 × 15 m, the smallest of the packet’s 8–12 × 15–20 m, so that they fit the bank plots of the hamlets, with walls of reused Roman brick and of altinella brick in turn. Dorigo finds masonry in 3 of 57 deeds before 1100, and the oldest masonry reused Roman brick and stone. The atlas’s altinella brick starts in 1100. The other two-level houses keep the 5 × 9 m type.
 - **Roofs.** Reed thatch at 50° and shingle at 40° on the two-level and masonry houses and on 6% of the rest. No curved clay tile on any house: the tile kiln is first recorded in 1197.

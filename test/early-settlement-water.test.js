@@ -124,7 +124,10 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
       [id, (states[edition]?.anchors ?? points ?? []).map(({ coordinate }) => toLocal(coordinate))]))
     // A market's stalls stand in its block and take no part in the houses' placement.
     const drawn = groups(edition).filter(({ properties }) => !properties.stalls).map(({ properties }) => properties.setting)
-    const distance = (point, id) => Math.min(...anchors.get(id).map(([x, y]) => Math.hypot(point[0] - x, point[1] - y)))
+    const axis = JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago.json')).grandCanalAxis.map(toLocal)
+    const segments = axis.slice(1).map((point, i) => [axis[i], point])
+    const distance = (point, id) => Math.min(...anchors.get(id).map(at => segments.some(([a, b]) => crosses(point, at, a, b))
+      ? Infinity : Math.hypot(point[0] - at[0], point[1] - at[1])))
     const reach = new Map(groups(edition).map(({ properties }) => [properties.setting, properties.reach_m]))
     const sites = []
     for (const reading of churchReadings) {

@@ -28,12 +28,12 @@ c. 1050 extends the generators of c. 1000 and keeps its inputs and outputs in fi
 
 ## Households
 
-No count exists for c. 1050. The c. 1000 densities stand, and only the two changes dated records locate are made: Rialto Nova loses the market ground of 1051 and keeps its c. 1000 density (65 households on 2.9 ha), and San Stin is new (6 households, 4–8). The Rialto archipelago draws 1,796 households (984–2,648), against 1,805 at c. 1000 and 1,926 at c. 1100; the lagoon 2,073 of 2,086 in all, against 2,082 at c. 1000, with Ammiana again holding 12 of its 25.
+No count exists for c. 1050. The model keeps the c. 1000 densities and changes two groups. Excluding the market ground of 1051 leaves Rialto Nova 2.52 ha for 63 households at 25 per ha. San Stin gains six households (4–8). The Rialto archipelago draws 1,777 of 1,789 households (984–2,648), against 1,783 at c. 1000 and 1,921 at c. 1100. The whole lagoon draws 2,054 of 2,079, against 2,060 at c. 1000. Ca’ Foscari holds 33 of 45 on its own bank of the Grand Canal and Ammiana 12 of 25.
 
 | Nucleus | c. 1000 | c. 1050 | Rule |
 | --- | ---: | ---: | --- |
 | Civitas strip | 450 | 450 | Unchanged |
-| Rialto Nova and San Silvestro | 80 | 65 | Loses the market block of 1051 at its c. 1000 density |
+| Rialto Nova and San Silvestro | 75 | 63 | Loses the market block of 1051 at its c. 1000 density |
 | San Stin | — | 6 | The packet’s count: its 60 m disc’s free ground at 14 per ha; one household has the Badoer house |
 | Every other nucleus | as drawn | unchanged | No record changes them between 1008 and 1051 |
 
@@ -42,7 +42,7 @@ No count exists for c. 1050. The c. 1000 densities stand, and only the two chang
 - **Type, upper floors and roofs** as at c. 1000: houses of 4.5–5.5 × 8–10 m with eaves of 2.0–2.8 m; 7.5% of the households in a two-level house of 5 × 9 m; reed thatch at 50° and shingle at 40°, no curved clay tile.
 - **Masonry.** 3% of the households (2–5%), as the packet sets it, have a two-level *domus maior* of 8 × 15 m with eaves at 5.5 m, among the two-level houses, walled in reused Roman brick only: the atlas’s altinella brick starts in 1100. Masonry first appears in deeds in 1038 and 1048.
 - **The Badoer house of 1038.** San Stin’s six households would round to no two-level or masonry house, so the hamlet sets its own counts (elite 1, masonry 1): one household has a masonry *domus maior* with an upper floor (position C, form D). The deed’s walls, arch, portico, vault, heated rooms, boathouse and court with a well go in the record (`fixedBuildings`), not the model. That house, `c1050-san-stin-elite-001`, carries the record (`fixed: badoer-house-1038`), so its card and the review view give appearance C, from the deed’s masonry wall, arch, vault, heated rooms and boathouse, and date B, from the deed of 24 April 1038; its footprint, height and roof stay D, and the hamlet’s other houses keep the nucleus’s grades.
-- **Drawn.** 2,073 houses, 157 (7.6%) with an upper floor and 62 (3.0%) masonry; 4,024 buildings in all, against 4,040 at c. 1000, and 1,108 landings. Every house and shed stands wholly on firm ground at the working level.
+- **Drawn.** Of 2,054 houses, 157 (7.6%) have an upper floor and 62 (3.0%) are masonry. The model draws 3,997 buildings in all, against 4,006 at c. 1000, and 1,101 landings. Every house and shed stands wholly on firm ground at the working level.
 
 ## The Rialto bank in July 1051
 
@@ -75,7 +75,7 @@ The switch follows the c. 1160 pattern (`c1050Readings` in state.js): the readin
 
 ## People at work
 
-c. 1050 draws the people at work of c. 1000 ([record](../../data/people/c1050.json)): gardeners and herders at the gardens and pens of the conjectural settlement, and, from [island-people.json](../../data/island-people.json), the carriers at the Torcello quay (700–1120). `node scripts/people.mjs c1050` places 1,126, against 1,129 at c. 1000. A carrier at a landing who starts on dry ground keeps to it ([people.mjs](../../../scripts/people.mjs)); the people of every other edition are unchanged.
+c. 1050 draws the people at work of c. 1000 ([record](../../data/people/c1050.json)): gardeners and herders at the gardens and pens of the conjectural settlement, and, from [island-people.json](../../data/island-people.json), the carriers at the Torcello quay (700–1120). `node scripts/people.mjs c1050` places 5,415 figures across the lagoon, against 4,025 at c. 1000. These include 4,293 figures around the houses, 904 gardeners, 215 herders and three quay carriers. A carrier at a landing who starts on dry ground keeps to it ([people.mjs](../../../scripts/people.mjs)).
 
 ## What must not appear
 

@@ -24,19 +24,21 @@ c. 1160 extends the generators of c. 1120 and keeps its inputs and outputs in fi
 
 ## Households
 
-No population is known for c. 1160. The densities stay those of c. 1100 and c. 1120. Each nucleus and hamlet of c. 1120 keeps its household target. Ammiana draws 12 of its 25, as at c. 1120, because its firm ground holds no more; the only new shortfall is Murano San Salvatore, which draws 2 of its 3 (see Departures). The hamlets of the new churches are counted by the generator from their ground: 14 households per ha (8–20) on the land of the church’s 80 m disc that none of the 48 discs of c. 1120 covers, outside the sites, the zones without houses, the later land and the buildings already placed. Only those discs are left out: the ground the older nuclei hold beyond them, out to their extent, is not, so a new hamlet’s houses may stand inside an older nucleus’s extent, as all of San Daniele’s, its two-level house among them, stand inside Olivolo’s. The Rialto archipelago draws 2,132 of its 2,133 households (range 1,172–3,120), against 2,047 at c. 1120, and the lagoon 2,425 of 2,440 in all, against 2,327.
+No population is known for c. 1160. The densities stay those of c. 1100 and c. 1120. Each nucleus and hamlet of c. 1120 keeps its household target. Ammiana draws 12 of its 25, as at c. 1120, because its firm ground holds no more. Two other groups fall short. San Salvatore di Murano draws two of three households and Santa Maria in Broglio three of four (see Departures). The hamlets of the new churches are counted by the generator from their ground: 14 households per ha (8–20) on the land of the church’s 80 m disc that none of the 48 discs of c. 1120 covers, outside the sites, the zones without houses, the later land and the buildings already placed. Only those discs are left out: the ground the older nuclei hold beyond them, out to their extent, is not, so a new hamlet’s houses may stand inside an older nucleus’s extent, as all of San Daniele’s, its two-level house among them, stand inside Olivolo’s. The Rialto archipelago draws 2,126 of its 2,127 households (range 1,172–3,120), against 2,040 at c. 1120. The lagoon draws 2,419 of 2,434 in all, against 2,320.
 
 | Hamlet | Households | Free disc ground | Record |
 | --- | ---: | ---: | --- |
 | San Daniele | 10 | 0.69 ha | Given to the Cistercians, June 1138 |
 | Santa Maria della Carità | 16 | 1.17 ha | Founded about 1120–1124; church by 1134 |
-| San Stae, extending Santa Maria Mater Domini | 11 | 0.80 ha | 1127 |
+| San Stae, extending Santa Maria Mater Domini | 12 | 0.83 ha | 1127 |
 | San Giovanni Grisostomo, extending Santi Apostoli | 17 | 1.21 ha | Confinio, January 1151 |
-| San Matteo, extending San Giovanni Elemosinario | 15 | 1.05 ha | Founded February 1156 |
+| San Matteo, extending San Giovanni Elemosinario | 15 | 1.06 ha | Founded February 1156 |
 | San Luca, extending San Paternian | 6 | 0.41 ha | Dandolo houses, 1147 |
 | Santa Maria in Broglio, extending San Moisè | 3 of 4 | 0.28 ha | Before June 1144 |
 | Santi Filippo e Giacomo, extending San Teodoro | 7 | 0.47 ha | Before November 1153 |
 | San Martino di Murano, extending Santa Maria | 14 | 0.98 ha | Standing by April 1137 |
+
+The available ground in the table sets the household estimate. The model rounds its target extent to the nearest tenth of a hectare, then measures the land out to that extent or the last house or shed, whichever is farther. At San Stae it counts twelve households from 0.83 ha and places them on 0.80 ha.
 
 Santa Ternita has no hamlet (see Departures). No houses stand at San Cipriano, at San Servolo, in the market block, in the vineyard or at New Malamocco.
 
@@ -44,7 +46,7 @@ Santa Ternita has no hamlet (see Departures). No houses stand at San Cipriano, a
 
 - **Type, upper floors and roofs** as at c. 1120: houses of 4.5–5 × 8–10 m; 10% of the households in a two-level house; reed thatch at 50° and shingle at 40°, no curved clay tile.
 - **Masonry.** 7% of the households (5–10%, up from 3–8%), as the packet sets it: domus maiores of 8 × 15 m with walls of reused Roman brick and altinella brick in turn and shingle roofs, as the walled house at San Marco of 1161 was shingled. Each stands in the first row on the bank, as the deed of 1115 at San Zulian describes; Murano, whose houses stand in inland rows, places its masonry houses among them. Where a first row is full the household has a timber two-level house, so the drawn share is 6.3%.
-- **Drawn.** 2,425 houses, 10.2% with an upper floor and 152 (6.3%) masonry; 4,828 buildings in all, against 4,667 at c. 1120, and 1,333 landings. Every house and shed stands wholly on firm ground at the working level (see Departures).
+- **Drawn.** Of 2,419 houses, 245 (10.1%) have an upper floor and 150 (6.2%) are masonry. The model draws 4,820 buildings in all, against 4,650 at c. 1120, and 1,334 landings. Every house and shed stands wholly on firm ground at the working level (see Departures).
 
 ## The Rialto market, the canal front and San Matteo
 
@@ -77,7 +79,7 @@ Each switch follows the c. 1120 pattern (`c1160Readings` in state.js): the readi
 
 ## People at work
 
-c. 1160 draws the people at work of c. 1120 ([record](../../data/people/c1160.json)) with the same activities and rules, the market-goers dated to 1160: gardeners, herders, porters at the market and people coming and going round it. No place they anchor to changes at c. 1160; the market rule’s reasoning adds the stalls of 1156. `scripts/people.mjs` also adds, after the edition’s record, the island rules of [island-people.json](../../data/island-people.json) whose years cover 1160: `island-nicolo` places two carriers delivering on the lagoon side of San Nicolò al Lido, an inference from the monastery’s boat channel serving its western range (Bernardello and Merlo, 2021, pp. 68–75; position C). `node scripts/people.mjs c1160` places 1,374: 1,061 gardeners, 236 herders, 17 porters at the market, 58 people coming and going round it and the two carriers.
+c. 1160 draws the people at work of c. 1120 ([record](../../data/people/c1160.json)) with the same activities and rules, the market-goers dated to 1160: gardeners, herders, porters at the market and people coming and going round it. No place they anchor to changes at c. 1160; the market rule’s reasoning adds the stalls of 1156. `scripts/people.mjs` also adds, after the edition’s record, the island rules of [island-people.json](../../data/island-people.json) whose years cover 1160: `island-nicolo` places two carriers delivering on the lagoon side of San Nicolò al Lido, an inference from the monastery’s boat channel serving its western range (Bernardello and Merlo, 2021, pp. 68–75; position C). `node scripts/people.mjs c1160` places 11,033 figures across the lagoon. These include 9,591 around the houses, 1,064 gardeners, 235 herders, 17 market porters, 124 marketgoers and the two carriers.
 
 ## What must not appear
 

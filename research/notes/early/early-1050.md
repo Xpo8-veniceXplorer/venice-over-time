@@ -176,12 +176,12 @@ No count of inhabitants or houses exists for c. 1050. The tithe lists end with P
 
 | Nucleus | c. 1000 | c. 1050 | c. 1100 | Rule |
 | --- | ---: | ---: | ---: | --- |
-| Civitas strip | 450 at 33.4 per ha | 450 | 530 | Unchanged. The c. 1100 rise follows that packet’s higher density range, not a dated record |
-| Rialto Nova and San Silvestro | 80 on 3.5 ha | about 65 | 56 | Loses the market block of 1051 and keeps its c. 1000 density of 22.9 per ha |
+| Civitas strip | 450 at 33.8 per ha | 450 | 530 | Unchanged. The c. 1100 rise follows that packet’s higher density range, not a dated record |
+| Rialto Nova and San Silvestro | 75 on 3 ha | 63 on 2.52 ha | 52 | Loses the market block of 1051 and keeps its c. 1000 density of 25 per ha |
 | San Stin | — | about 6 (4–8) | 10 | The ground of its 60 m disc that no older hamlet holds, at 14 per ha (8–20), the density c. 1100 gives the same hamlet. One of its households has the Badoer house of 1038, fixed in the packet (`fixedBuildings`), because six households at the edition’s shares would round to no upper-floor and no masonry house. The deed names seven people with houses or land there, a check graded C: the Badoer cousins Orso and Truno, Truno’s father, Marino Heliadi, Leo Mauro, Giovanni de Lino and the priest Domenico Mauro |
 | Every other hamlet, Torcello, Murano, Ammiana | as drawn | unchanged | as drawn | No record changes them between 1008 and 1051. Ground the discs add stays yards and gardens |
 
-The archipelago then draws about 1,796 households, against 1,805 at c. 1000 and 1,837 at c. 1100. The builder’s sum of the nuclei is the working value. Every count, extent and density is D. The small fall from c. 1000 is the market ground that the deed of 1051 shows as stalls, solarii, empty ground and a garden. Dorigo reads that holding as old, so the 80 households c. 1000 places there are themselves doubtful. San Benetto (1069) has no hamlet yet.
+The archipelago draws 1,777 households, against 1,783 at c. 1000 and 1,921 at c. 1100. Its working value is 1,789. The ground on the Ca’ Foscari bank falls twelve households short at both c. 1000 and c. 1050. Every count, extent and density is D. The small fall from c. 1000 is the market ground that the deed of 1051 shows as stalls, solarii, empty ground and a garden. Dorigo reads that holding as old, so the 75 households c. 1000 places at Rialto Nova and San Silvestro are themselves doubtful. San Benetto (1069) has no hamlet yet.
 
 ## Ordinary houses
 

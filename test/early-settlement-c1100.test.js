@@ -74,7 +74,8 @@ test('the Rialto archipelago draws every household of its nuclei at c. 1100, mor
   assert.equal(output.method, 'research/notes/early/settlement-1100.md')
   // c. 1100 reads its packet and terrain from files of its own.
   assert.deepEqual(Object.keys(output.inputs), ['research/data/early-settlement.json', 'research/data/early-settlement-1100.json',
-    'research/data/early-settlement-corrections.json#c1100', 'research/data/early-lagoon/geometry-c1100.json', 'research/data/early-lagoon/rivoalto-archipelago-c1100.json', 'earlySites'])
+    'research/data/early-settlement-corrections.json#c1100', 'research/data/early-lagoon/geometry-c1100.json', 'research/data/early-lagoon/rivoalto-archipelago-c1100.json',
+    'research/data/early-lagoon/rivoalto-archipelago.json', 'earlySites'])
 })
 
 test('the civitas stands at 25–40 households per ha in its planned rows, grown with the packet’s civitas density', () => {
