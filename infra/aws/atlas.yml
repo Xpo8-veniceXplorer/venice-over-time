@@ -20,6 +20,12 @@ Parameters:
   HostedZoneId:
     Type: AWS::Route53::HostedZone::Id
     Description: The Route 53 zone that holds both names
+  GitHubSubject:
+    Type: String
+    Default: repo:Xpo8-veniceXplorer@368200115/venice-over-time@1467529097:ref:refs/heads/main
+    Description: >-
+      The only GitHub Actions runs that may publish, those on main. The IDs keep
+      a repository that later takes the same name out.
 
 Resources:
   Bucket:
@@ -271,7 +277,56 @@ Resources:
         DNSName: !GetAtt Distribution.DomainName
         HostedZoneId: Z2FDTNDATAQYW2
 
+  # GitHub signs each workflow run's identity, so no AWS key is stored there. An
+  # account holds one provider for GitHub, so it outlives this stack.
+  GitHubProvider:
+    Type: AWS::IAM::OIDCProvider
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  # .github/workflows/deploy.yml publishes with this role. It can add releases and
+  # switch between them, but cannot delete one or change this stack.
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Publishes the Venice over time atlas from GitHub Actions
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Ref GitHubProvider
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
+      Policies:
+        - PolicyName: publish
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [cloudformation:DescribeStacks, cloudformation:GetTemplate]
+                Resource: !Sub 'arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${AWS::StackName}/*'
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Bucket.Arn
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:AbortMultipartUpload]
+                Resource:
+                  - !Sub '${Bucket.Arn}/releases/*'
+                  - !Sub '${Bucket.Arn}/pages/*'
+              - Effect: Allow
+                Action: [cloudfront-keyvaluestore:DescribeKeyValueStore, cloudfront-keyvaluestore:UpdateKeys]
+                Resource: !GetAtt Store.Arn
+
 Outputs:
+  DeployRole:
+    Value: !GetAtt DeployRole.Arn
   Bucket:
     Value: !Ref Bucket
   Store:

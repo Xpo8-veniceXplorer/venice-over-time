@@ -203,3 +203,17 @@ test('S3 objects carry the headers the staging server sends', async () => {
   // A build from before the sidecar keeps the plain context, as serve.mjs sends it.
   assert.deepEqual(objectHeaders('modern/lagoon-context.geojson', ['modern/lagoon-context.geojson']), { type: types['.geojson'] })
 })
+
+test('only the publishing workflow’s runs on main can use the deploy role, and it cannot delete a release', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8')
+  const role = template.slice(template.indexOf('\n  DeployRole:'), template.indexOf('\nOutputs:'))
+  assert.match(template, /Default: repo:Xpo8-veniceXplorer@\d+\/venice-over-time@\d+:ref:refs\/heads\/main\n/)
+  assert.match(role, /StringEquals:\n\s+token\.actions\.githubusercontent\.com:aud: sts\.amazonaws\.com\n\s+token\.actions\.githubusercontent\.com:sub: !Ref GitHubSubject\n/)
+  assert.doesNotMatch(role, /Delete|:\*[\],\n]|iam:/)
+  // Only the job that publishes can sign in, and it installs no packages.
+  assert.equal(workflow.match(/id-token: write/g).length, 1)
+  const publish = workflow.slice(workflow.indexOf('\n  publish:'), workflow.indexOf('\n  smoke:'))
+  assert.match(publish, /id-token: write/)
+  assert.doesNotMatch(publish, /npm (ci|install)/)
+  assert.match(workflow, new RegExp('SITE: https://' + template.match(/DomainName:\n\s+Type: String\n\s+Default: (\S+)/)[1] + '\n'))
+})
