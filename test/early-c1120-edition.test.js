@@ -358,6 +358,8 @@ test('the later dating of Santa Fosca keeps the tower in every affected edition 
       const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, href)
       assert.ok(story.includes('value="later" selected>'))
       assert.match(story, /Forlati.*Brunetti/s)
+      assert.match(story, /Trevisan.*1095–1125.*Tigler/s)
+      assert.ok(story.includes('https://air.uniud.it/handle/11390/1088669'))
       assert.match(story, /1011\/12/)
       assert.ok(!story.includes('data-review-feature="' + site + '"'))
       assert.ok(story.includes('torcello_(Enciclopedia-Italiana)'))

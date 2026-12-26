@@ -217,13 +217,13 @@ const c1120ReadingText = {
   fosca: {
     heading: { en: 'The date of Santa Fosca at Torcello', it: 'La datazione di Santa Fosca a Torcello' },
     note: {
-      en: 'The deed of January 1011/12 names Santa Fosca but gives no plan. Lorenzoni places the Greek-cross church in the Orseolo works of the first half of the 11th century (C). Forlati and Brunetti date it to the late 12th century. In that reading the map omits the surviving form. We do not know what preceded it.',
-      it: 'L’atto del gennaio 1011/12 nomina Santa Fosca ma non ne dà la pianta. Lorenzoni colloca la chiesa a croce greca nel cantiere orseoliano della prima metà dell’XI secolo (C). Forlati e Brunetti la datano alla fine del XII secolo. In questa lettura la carta omette la forma conservata. Non sappiamo che aspetto avesse la chiesa precedente.',
+      en: 'The deed of January 1011/12 names Santa Fosca but gives no plan. Lorenzoni places the Greek-cross church in the Orseolo works of the first half of the 11th century (C). Forlati and Brunetti date it to the late 12th century. In that reading the map omits the surviving form. The deed leaves the church’s form unknown. Trevisan dates the apse cornices to about 1095–1125. He disputes Tigler’s date for the church, the second quarter of the 12th century.',
+      it: 'L’atto del gennaio 1011/12 nomina Santa Fosca ma non ne dà la pianta. Lorenzoni colloca la chiesa a croce greca nel cantiere orseoliano della prima metà dell’XI secolo (C). Forlati e Brunetti la datano alla fine del XII secolo. In questa lettura la carta omette la forma conservata. L’atto non dice che forma avesse la chiesa. Trevisan data le cornici absidali al 1095–1125 circa. Contesta la datazione della chiesa al secondo quarto del XII secolo proposta da Tigler.',
     },
     shown: { en: 'First half of the 11th century (Lorenzoni)', it: 'Prima metà dell’XI secolo (Lorenzoni)' },
     other: { en: 'Late 12th century (Forlati and Brunetti)', it: 'Fine del XII secolo (Forlati e Brunetti)' },
     record: { en: 'Santa Fosca', it: 'Santa Fosca' },
-    sources: ['lorenzoni-1992', 'torcello-forlati-brunetti-1937', 'santa-fosca-gift'],
+    sources: ['lorenzoni-1992', 'torcello-forlati-brunetti-1937', 'trevisan-2016-cornices', 'santa-fosca-gift'],
   },
 }
 
@@ -275,8 +275,8 @@ const c1160ReadingText = {
   torcello: {
     heading: { en: 'Torcello’s campanile and Santa Fosca', it: 'Il campanile di Torcello e Santa Fosca' },
     note: {
-      en: 'The regional record dates the tower to the 11th century. Lorenzoni places the Greek-cross church in the first half of that century (C). Forlati and Brunetti date it to the late 12th century. That reading keeps the campanile. The church named in January 1011/12 may have looked different. A third option shows only the cathedral.',
-      it: 'La scheda regionale data il campanile all’XI secolo. Lorenzoni colloca la chiesa a croce greca nella prima metà dello stesso secolo (C). Forlati e Brunetti la datano alla fine del XII secolo. Questa lettura mantiene il campanile. La chiesa citata nel gennaio 1011/12 poteva avere un aspetto diverso. Una terza opzione mostra la sola cattedrale.',
+      en: 'The regional record dates the tower to the 11th century. Lorenzoni places the Greek-cross church in the first half of that century (C). Forlati and Brunetti date it to the late 12th century. That reading keeps the campanile. The church named in January 1011/12 may have looked different. A third option shows only the cathedral. Trevisan dates the apse cornices to about 1095–1125. He disputes Tigler’s date for the church, the second quarter of the 12th century.',
+      it: 'La scheda regionale data il campanile all’XI secolo. Lorenzoni colloca la chiesa a croce greca nella prima metà dello stesso secolo (C). Forlati e Brunetti la datano alla fine del XII secolo. Questa lettura mantiene il campanile. La chiesa citata nel gennaio 1011/12 poteva avere un aspetto diverso. Una terza opzione mostra la sola cattedrale. Trevisan data le cornici absidali al 1095–1125 circa. Contesta la datazione della chiesa al secondo quarto del XII secolo proposta da Tigler.',
     },
     shown: { en: 'Cathedral, campanile and Santa Fosca (Lorenzoni)', it: 'Cattedrale, campanile e Santa Fosca (Lorenzoni)' },
     other: { en: 'The cathedral alone, as at c. 1050', it: 'La sola cattedrale, come nel 1050 circa' },
