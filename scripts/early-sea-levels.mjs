@@ -159,7 +159,7 @@ export function deriveSeaLevels(ledger) {
   return {
     format: 1,
     ledger: 'sea-level-index-points.json',
-    method: 'Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, each converted to ZMPS by the middle of its datum group’s candidate ties. Working is the fitted mean at the edition year. Low and high are the wider of ±1σ (fit and datum-group uncertainty) and the range of working levels across the sensitivity cases. We treat the published vertical errors as 1σ for weighting. Their confidence level is unspecified. The errorsFromTerms fit uses the reconstructed errors wherever the workbook supplies explicit indicative limits. The reportedErrorFloor fit uses the larger of the published and reconstructed errors there. The levels are conditional on the linear model, independent point errors and the assumed conversion.',
+    method: 'Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, converted to ZMPS using the survey correction for the McClennen and Housley cores and the midpoint of the candidate ties for the other points. Working is the fitted mean at the edition year. Low and high are the wider of ±1σ (fit and datum-group uncertainty) and the range of working levels across the sensitivity cases. We treat the published vertical errors as 1σ for weighting. Their confidence level is unspecified. The errorsFromTerms fit uses the reconstructed errors wherever the workbook supplies explicit indicative limits. The reportedErrorFloor fit uses the larger of the published and reconstructed errors there. The levels are conditional on the linear model, independent point errors and the assumed conversion.',
     fit: {
       points: points.length,
       rateMmPerYear: round(fit.beta[1]),

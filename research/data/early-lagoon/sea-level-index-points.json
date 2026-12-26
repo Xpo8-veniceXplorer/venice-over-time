@@ -35,26 +35,20 @@
   },
   {
    "id": "san-francesco-compilation",
-   "offsetRangeM": [
-    -0.3,
-    -0.21
-   ],
-   "statement": "Several San Francesco altitudes in the compilation sit 0.21–0.30 m above the original ZMPS tide-corrected survey (compare row 597 at −1.74 m with OxA-10721 at −1.995 to −1.970 m).",
+   "offsetM": -0.23,
+   "statement": "The survey corrected each depth to 1897 mean sea level (ZMPS). Vacchi rows 595–606 give altitude N as 0.23 m minus that depth O. Subtract 0.23 m from the compiled heights and relative levels to recover the rounded survey reference.",
    "source": "mcclennen2006",
-   "locator": "tables 1–2; Vacchi workbook rows 595–606",
-   "checked": false
+   "locator": "p. 934 and tables 1–2, pp. 937–938, compared with Vacchi workbook rows 595–606, columns N and O",
+   "checked": true
   }
  ],
  "datumGroups": [
   {
    "id": "survey-crosswalk",
    "ties": [
-    "san-francesco-compilation",
-    "zmps",
-    "igm1942",
-    "recent-msl"
+    "san-francesco-compilation"
    ],
-   "basis": "McClennen and Housley (2006) surveyed against ZMPS with a tide correction, but several compiled altitudes sit 0.21–0.30 m above that survey (recorded from an earlier reading, not re-checked). The compiled reference is therefore unresolved and spans the crosswalk and the three standard ties."
+   "basis": "The twelve compiled depths reproduce the published 1897 depths to within 0.07 m of the sample midpoints. Keep the workbook values and their vertical errors, including sampling and levelling. The single correction removes the common shift, without an additional IGM42 or modern water-level offset. The island trench has a different reference and stays in the unresolved group."
   },
   {
    "id": "unresolved",
@@ -100,7 +94,8 @@
   "mcclennen2006": {
    "title": "McClennen and Housley (2006), Late-Holocene Channel Meander Migration and Mudflat Accumulation Rates, Lagoon of Venice, Journal of Coastal Research 22, tables 1–2",
    "url": "https://doi.org/10.2112/03-0113.1",
-   "access": "Paywalled. Recorded in research/notes/early/early-lagoon.md from an earlier reading; the source was not reachable in this pass."
+   "access": "Open copy read. The authors reduced core depths to 1897 mean sea level using tide gauges (p. 934). Table 2 pairs these depths with radiocarbon results. The channel deposits can contain reworked material and age inversions.",
+   "openUrl": "https://repository.royalholloway.ac.uk/file/4e284bf9-b52b-588e-eae1-4ee87bc4435e/6/ChannelMeander_JCR.pdf"
   },
   "beltrame2025": {
    "title": "Beltrame et al. (2025), Geophysical Prospecting for the Detection of Buried and Shallow Submerged Archaeological Sites of Roman Period in the Lagoon of Venice, Archaeological Prospection",
@@ -514,7 +509,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -1.26,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     895,
     1117
@@ -547,7 +542,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -1.59,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     1036,
     1240
@@ -568,7 +563,7 @@
    "lat": 45.47,
    "lon": 12.41,
    "originalReference": "McClennen and Housley, 2006",
-   "labCode": "OxA-10722",
+   "labCode": "OxA-10721",
    "material": "Plant remains",
    "facies": "Open lagoon",
    "indexType": "intercalated",
@@ -580,7 +575,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -0.74,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     403,
     571
@@ -591,7 +586,8 @@
    "rslErrorFromTermsM": 1.179,
    "datumGroup": "survey-crosswalk",
    "note": "The workbook assigns this 1570 BP result to OxA-10722; the primary report identifies OxA-10721.",
-   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
+   "compiledLabCode": "OxA-10722"
   },
   {
    "id": "vacchi2016-row598",
@@ -602,7 +598,7 @@
    "lat": 45.47,
    "lon": 12.41,
    "originalReference": "McClennen and Housley, 2006",
-   "labCode": "OxA-1076",
+   "labCode": "OxA-10722",
    "material": "Plant remains",
    "facies": "Open lagoon",
    "indexType": "intercalated",
@@ -614,7 +610,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -0.97,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     -2457,
     -2143
@@ -623,7 +619,9 @@
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
    "datumGroup": "survey-crosswalk",
-   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
+   "compiledLabCode": "OxA-1076",
+   "note": "The workbook prints OxA-1076. Table 2 assigns the E32-4 sample to OxA-10722."
   },
   {
    "id": "vacchi2016-row599",
@@ -646,7 +644,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -1.17,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     656,
     936
@@ -679,7 +677,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -1.97,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     713,
     974
@@ -712,7 +710,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -2.07,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     -378,
     -119
@@ -745,7 +743,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -2.37,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     -1257,
     -1009
@@ -777,7 +775,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -1.95,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     -2466,
     -1783
@@ -809,7 +807,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -1.66,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     -833,
     -540
@@ -842,7 +840,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -2.11,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     -1105,
     -804
@@ -875,7 +873,7 @@
    "indicativeMeaning": "MSL to -2",
    "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
    "rslM": -1.39,
-   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "datum": "Compiled altitude equals +0.23 m minus depth below 1897 mean sea level (ZMPS).",
    "calYear": [
     84,
     336
@@ -1645,7 +1643,7 @@
     -1.231,
     -1.187
    ],
-   "note": "Eq. 7a gives −1.187 m and eq. 7b −1.231 m at 1350 relative to the year-2000 level. Converting needs the year-2000 mean on ZMPS, which the sources read here do not tabulate."
+   "note": "Eq. 7a gives −1.187 m and eq. 7b −1.231 m at 1350 relative to the year-2000 level. The 2000 mean at PSMSL station 168 is +0.255 m ZMPS (7148 minus 6893 mm RLR). The fits therefore give approximately −0.932 and −0.976 m ZMPS. They share a series and are comparison values only."
   }
  ]
 }
