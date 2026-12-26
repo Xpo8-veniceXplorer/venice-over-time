@@ -471,6 +471,11 @@
         "it": "Comunicato universitario citato per i magazzini attivi tra il 500 e il 600 d.C. e costruiti con laterizi romani di reimpiego, a sostegno di un impianto nel VI secolo e non alla fine del V."
       }
     },
+    "torcello-gift-1001": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 67",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4kUGhSPooF/full/1600,/0/default.jpg",
+      "rights": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
     "john-deacon-1008": {
       "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171: the Torcello church renewed in 1008",
       "url": "https://archive.org/details/cronachevenezian00mont/page/171/mode/1up",
@@ -2942,8 +2947,8 @@
       "kind": "surface",
       "height": 0,
       "note": {
-        "en": "The episcopal church of the 7th to 9th centuries, with the mosaic floor raised under Bishop Deusdedit II (864–867), still stands at c. 1000: in 1008, John the Deacon records, Bishop Orso Orseolo began to renew the church, worn out by age (date B). The coloured area is the 31 × 17 m envelope of c. 840 inside the later cathedral (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a floor on the ground without height or roof.",
-        "it": "La chiesa episcopale del VII–IX secolo, con il pavimento a mosaico rialzato sotto il vescovo Deusdedit II (864–867), esiste ancora intorno al 1000: nel 1008, racconta Giovanni Diacono, il vescovo Orso Orseolo cominciò a rinnovare la chiesa, consumata dal tempo (data B). L’area colorata è l’ingombro di 31 × 17 m dell’840 circa entro la cattedrale successiva (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnata come pavimento sul terreno senza altezza né copertura."
+        "en": "The earlier church still stood around 1000 with the mosaic floor raised under Bishop Deusdedit II (864–867). A promise in 999 and a gift in 1001 name Bishop Valerio. John the Deacon writes that in 1008 Doge Pietro II had the ageing house and church of Santa Maria renewed when his son Orso became bishop. The colour indicates the mosaic floor within a proposed 31 × 17 m rectangle, using the earlier church as a guide. The floor’s exact limits, the walls, their height and the roof remain unknown.",
+        "it": "Intorno al Mille la chiesa precedente era ancora in piedi con il pavimento a mosaico rialzato sotto il vescovo Deusdedit II (864–867). Una promessa del 999 e una donazione del 1001 nominano il vescovo Valerio. Secondo Giovanni Diacono nel 1008, quando suo figlio Orso divenne vescovo, il doge Pietro II fece rinnovare la casa e la chiesa di Santa Maria, ormai fatiscenti. Il colore indica il pavimento a mosaico entro un rettangolo ipotetico di 31 × 17 m ricavato dalla chiesa più antica. Restano incerti i limiti esatti del pavimento, i muri, la loro altezza e il tetto."
       },
       "grades": {
         "height": "N",
@@ -2951,6 +2956,8 @@
         "date": "B"
       },
       "sourceIds": [
+        "saame-murano-999",
+        "torcello-gift-1001",
         "john-deacon-1008",
         "torcello-cathedral-phases",
         "torcello-scavata-church-sequence",

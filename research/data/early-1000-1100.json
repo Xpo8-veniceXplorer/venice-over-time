@@ -183,6 +183,21 @@
       "url": "https://saame.it/fonte/placiti-veneti-veneto-15/",
       "title": "SAAME · Placiti Veneti, Veneto 15",
       "access": "Read in the digital edition."
+    },
+    "torcello-gift-1001": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 67",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4kUGhSPooF/full/1600,/0/default.jpg",
+      "access": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
+    "torcello-gift-close": {
+      "title": "Corner · Ecclesiae Torcellanae I, p. 68",
+      "url": "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4kUGoyvdwX/full/1600,/0/default.jpg",
+      "access": "Page image of the 1749 edition at the Österreichische Nationalbibliothek. Citation only."
+    },
+    "john-deacon-1008": {
+      "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171",
+      "url": "https://archive.org/details/cronachevenezian00mont/page/171/mode/1up",
+      "access": "Read on the page image of the printed edition."
     }
   },
   "anchors": [
@@ -378,6 +393,24 @@
       "secondaryOnly": false
     },
     {
+      "id": "torcello-gift-1001",
+      "label": {
+        "en": "A grant to the see of Santa Maria at Torcello",
+        "it": "Una donazione alla sede di Santa Maria a Torcello"
+      },
+      "earliest": 1001,
+      "latest": 1001,
+      "primaryRecord": "March 1001 at Torcello, indiction XIV, Corner, Ecclesiae Torcellanae I, pp. 67–68, A.",
+      "sourceIds": [
+        "torcello-gift-1001",
+        "torcello-gift-close",
+        "saame-murano-999"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "Giovanni Stornado acts for Pietro Faletro. The three working wheels belong to one mill. Neither its position nor the extent of the pond follows from the place of execution."
+    },
+    {
       "id": "murano-chapels-1054",
       "label": {
         "en": "The duties of four churches towards Santa Maria of Murano",
@@ -452,13 +485,14 @@
       },
       "earliest": 1008,
       "latest": 1008,
-      "primaryRecord": "John the Deacon, last chapter",
+      "primaryRecord": "John the Deacon, ed. Monticolo, p. 171, lines 15–26.",
       "sourceIds": [
+        "john-deacon-1008",
         "lorenzoni-1992"
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "Raised in a second phase under Bishop Vitale, inferred c. 1020s–1040s."
+      "note": "Doge Pietro II commissioned the work as his son Orso succeeded Valerio. Lorenzoni infers a second phase under Bishop Vitale, c. 1020s–1040s."
     },
     {
       "id": "deed-1013",
@@ -963,7 +997,10 @@
       },
       "sourceIds": [
         "lorenzoni-1992",
-        "early-north"
+        "early-north",
+        "saame-murano-999",
+        "torcello-gift-1001",
+        "john-deacon-1008"
       ],
       "coordinate": [
         12.41927,
@@ -975,7 +1012,7 @@
           "file": "research/data/early-north.json",
           "featureId": "torcello-cathedral-first",
           "use": "location-only",
-          "note": "The early episcopal church floor (late 7th or early 8th century) locates the church. The later 864–867 phase and the church's plan, elevation and roof in c. 1000 are unresolved, and no attribute of the early floor is carried forward."
+          "note": "The mapped 31 × 17 m area follows the proposed earlier basilica inside the later cathedral. Its mosaic tint represents the floor attributed to 864–867. The walls, exact ninth-century extent, elevation and roof remain unresolved."
         },
         "c1100": {
           "file": "research/data/early-north.json",

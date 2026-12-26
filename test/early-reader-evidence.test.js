@@ -96,6 +96,27 @@ test('the reading selector shows each first church interpretation and its citati
   }
 })
 
+test('Valerio’s see at Torcello and the mill gift do not change the earlier church floor', () => {
+  const id = 'torcello-cathedral-first'
+  const { sources, properties } = earlySiteRecord(id, 'c1000')
+  const charter = sources['torcello-gift-1001'].url
+  assert.equal(properties.height, 0)
+  assert.equal(properties.grades.date, 'B')
+  for (const locale of ['en', 'it']) {
+    const card = placeForEra('c1000', 'early-torcello', locale).observations[0]
+    assert.match(card.text[locale], /999.*Valerio.*1001.*(three working mill wheels|tre ruote di mulino).*Pietro II.*1008.*1007/)
+    assert.ok(card.citations.some(c => c.url === charter))
+    const floor = earlyFeatureCard(id, 'c1000', undefined, locale)
+    assert.match(floor, /864–867.*999.*1001.*1008.*31 × 17 m/)
+    assert.ok(floor.includes(escape(charter)))
+    for (const era of ['c700', 'c840']) {
+      const early = earlyFeatureCard(id, era, undefined, locale)
+      assert.ok(!early.includes(escape(charter)))
+      assert.doesNotMatch(early, /Valerio|Solenicus/)
+    }
+  }
+})
+
 test('Torcello readings change only the first church note, date, date grade and citations', () => {
   const id = 'torcello-cathedral-first'
   const withoutReading = ({ properties, sources }) => ({
