@@ -28,8 +28,8 @@ const campoRialto421 = {
   it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
 }
 const campoRialtoRoad421 = {
-  en: 'At Campo Rialto, excavators found a few paving blocks from a Roman road resurfacing and compact clay at both edges of the road. The clay may have been a walking surface or bedding for paving. The excavators place the final stripping of the road and the quarter’s apsed building in a phase provisionally dated from the second half of the fifth century into the sixth. The road surface and its margins around 421 remain uncertain.',
-  it: 'A Campo Rialto gli scavatori hanno rinvenuto alcuni basoli di un rifacimento della strada romana e argilla compatta su entrambi i margini. L’argilla poteva costituire un piano di calpestio o servire da sottofondo per una pavimentazione. Gli scavatori collocano la spoliazione finale della strada e dell’edificio absidato del quartiere in una fase datata in via preliminare tra la seconda metà del V e il VI secolo. La superficie della strada e dei suoi margini intorno al 421 resta incerta.',
+  en: 'At Campo Rialto, east of the monumental quarter, a 20 × 14.5 m apsed building probably still stood in 421. Excavators found a few paving blocks from a Roman road resurfacing and compact clay at both edges of the road. The clay may have been a walking surface or bedding for paving. The excavators place the final stripping of the road and the quarter’s apsed building in a phase provisionally dated from the second half of the fifth century into the sixth. The road surface and its margins around 421 remain uncertain.',
+  it: 'A Campo Rialto, a est del quartiere monumentale, un edificio absidato di 20 × 14,5 m era probabilmente ancora in piedi nel 421. Gli scavatori hanno rinvenuto alcuni basoli di un rifacimento della strada romana e argilla compatta su entrambi i margini. L’argilla poteva costituire un piano di calpestio o servire da sottofondo per una pavimentazione. Gli scavatori collocano la spoliazione finale della strada e dell’edificio absidato del quartiere in una fase datata in via preliminare tra la seconda metà del V e il VI secolo. La superficie della strada e dei suoi margini intorno al 421 resta incerta.',
 }
 const campoRialtoSource = north.sources['altinum-campo-rialto']
 
@@ -178,7 +178,6 @@ function torcelloHouseControls(state, locale) {
   </section>`
 }
 
-function arcadeControls(state, locale) {
 // The disputed dates of the Area 5000 harbour remains, with the record each reading draws, if any.
 const harbourText = {
   c540: {
@@ -228,6 +227,7 @@ function harbourControls(era, state, locale) {
   </section>`
 }
 
+function arcadeControls(state, locale) {
   const it = locale === 'it'
   return `<section class="model-note" aria-labelledby="arcade-heading">
     <h3 id="arcade-heading">${h(arcadeView.label[locale])}</h3>
@@ -311,10 +311,10 @@ const c1120ReadingText = {
     other: { en: 'Without the narthex (Polacco)', it: 'Senza nartece (Polacco)' },
     record: { en: 'West narthex', it: 'Nartece occidentale' },
     sources: ['dandolo-pastorello', 'lorenzoni-1992', 'procuratoria-facade'],
-  },
     // Cantone’s survey, which reports Zuliani and Polacco.
     survey: { title: { en: 'Cantone (2016), pp. 143–145, on Zuliani and Polacco', it: 'Cantone (2016), pp. 143–145, su Zuliani e Polacco' },
       url: 'https://publ.actual-art.org/aptha/en/article/view/10529' },
+  },
   fosca: {
     heading: { en: 'The date of Santa Fosca at Torcello', it: 'La datazione di Santa Fosca a Torcello' },
     note: {
@@ -346,8 +346,8 @@ function earlyReadingControls(era, key, state, locale) {
       </label>
     </div>
     ${text.sources.map(id => storyCitation(sources[id].url, localized(sources[id].title, locale))).join('')}
-    ${state[key] ? '' : `<div class="model-actions"><button class="notes" data-review-feature="${site}">${h(text.record[locale])}</button></div>`}
     ${'survey' in text ? storyCitation(text.survey.url, text.survey.title[locale]) : ''}
+    ${state[key] ? '' : `<div class="model-actions"><button class="notes" data-review-feature="${site}">${h(text.record[locale])}</button></div>`}
   </section>`
 }
 
@@ -958,7 +958,8 @@ const settlementWords = {
       'boat-drawn-up': `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard, drawn up on the marsh beside ` +
         'the landing of a conjectural house.',
       'boat-under-way': `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard.`,
-      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard and a mast of ${n(f.mast)} m with its yard across; no sail is set.`,
+      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard and a mast of ${n(f.mast)} m with a sloping lateen yard running fore and aft. No sail is set. ` +
+        'The two quarter rudders are inferred by comparison with Byzantine ships (C); their size and position are conjectural (D).',
       fence: `Reeds set upright and close in a straight run of ${n(f.length)} m, ${n(f.height)} m above the water.`,
       garden: `${n(f.width)} × ${n(f.length)} m behind its house, inside a wattle fence ${n(f.height)} m high.`,
       vineyard: `${n(f.width)} × ${n(f.length)} m, inside a wall ${n(f.height)} m high.`,
@@ -1036,7 +1037,8 @@ const settlementWords = {
       'boat-drawn-up': `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero, tirata in secco sulla barena ` +
         'accanto all’approdo di una casa congetturale.',
       'boat-under-way': `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero.`,
-      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero e un albero di ${n(f.mast)} m con il pennone di traverso; nessuna vela è spiegata.`,
+      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero e un albero di ${n(f.mast)} m con l’antenna inclinata nel senso della lunghezza. Nessuna vela è spiegata. ` +
+        'I due timoni laterali sono dedotti dal confronto con navi bizantine (C); le loro dimensioni e la posizione sono congetturali (D).',
       fence: `Canne infisse diritte e fitte in un tratto rettilineo di ${n(f.length)} m, alte ${n(f.height)} m sopra l’acqua.`,
       garden: `${n(f.width)} × ${n(f.length)} m dietro la sua casa, entro un graticcio di vimini alto ${n(f.height)} m.`,
       vineyard: `${n(f.width)} × ${n(f.length)} m, entro un muro alto ${n(f.height)} m.`,

@@ -203,8 +203,8 @@ test('the northern 421 reader labels inapplicable roofs and keeps current notes 
       .match(/<section data-area-id="northern-lagoon">[\s\S]*?<\/section>/)[0]
     const north = review('421')
     assert.match(north, locale === 'it'
-      ? /Edizione attuale.*[\s\S]*12 indicatori di sito e 23 unità di terreno/
-      : /Current release.*[\s\S]*12 site markers and 23 terrain cells/)
+      ? /Edizione attuale.*[\s\S]*12 indicatori di sito e 24 unità di terreno/
+      : /Current release.*[\s\S]*12 site markers and 24 terrain cells/)
     assert.match(north, locale === 'it'
       ? /Rimossa la precedente sponda di Sparesera.*trincea scavata/
       : /former Sparesera bank removed.*excavated trench/)
@@ -556,8 +556,8 @@ test('the 421 Altinum place card shows the Campo Rialto evidence and excavation 
     it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
   }
   const road = {
-    en: 'At Campo Rialto, excavators found a few paving blocks from a Roman road resurfacing and compact clay at both edges of the road. The clay may have been a walking surface or bedding for paving. The excavators place the final stripping of the road and the quarter’s apsed building in a phase provisionally dated from the second half of the fifth century into the sixth. The road surface and its margins around 421 remain uncertain.',
-    it: 'A Campo Rialto gli scavatori hanno rinvenuto alcuni basoli di un rifacimento della strada romana e argilla compatta su entrambi i margini. L’argilla poteva costituire un piano di calpestio o servire da sottofondo per una pavimentazione. Gli scavatori collocano la spoliazione finale della strada e dell’edificio absidato del quartiere in una fase datata in via preliminare tra la seconda metà del V e il VI secolo. La superficie della strada e dei suoi margini intorno al 421 resta incerta.',
+    en: 'At Campo Rialto, east of the monumental quarter, a 20 × 14.5 m apsed building probably still stood in 421. Excavators found a few paving blocks from a Roman road resurfacing and compact clay at both edges of the road. The clay may have been a walking surface or bedding for paving. The excavators place the final stripping of the road and the quarter’s apsed building in a phase provisionally dated from the second half of the fifth century into the sixth. The road surface and its margins around 421 remain uncertain.',
+    it: 'A Campo Rialto, a est del quartiere monumentale, un edificio absidato di 20 × 14,5 m era probabilmente ancora in piedi nel 421. Gli scavatori hanno rinvenuto alcuni basoli di un rifacimento della strada romana e argilla compatta su entrambi i margini. L’argilla poteva costituire un piano di calpestio o servire da sottofondo per una pavimentazione. Gli scavatori collocano la spoliazione finale della strada e dell’edificio absidato del quartiere in una fase datata in via preliminare tra la seconda metà del V e il VI secolo. La superficie della strada e dei suoi margini intorno al 421 resta incerta.',
   }
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
@@ -575,12 +575,12 @@ test('the 421 Altinum place card shows the Campo Rialto evidence and excavation 
   assert.ok(!earlySiteFeatures('421').features.some(({ properties }) => properties.id.includes('campo-rialto')))
 })
 
-test('the c. 540 Ghiacciaia card places Campo Rialto to the west and keeps its road fabric, stripping and possible continued use', () => {
+test('the c. 540 Ghiacciaia card places Campo Rialto east of the monumental quarter and keeps its road fabric, stripping and possible continued use', () => {
   const id = 'altinum-campo-rialto-late'
   const { sources } = earlySiteRecord(id, 'c540')
   for (const [locale, road, stripping, swatch] of [
-    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.', /Painted wall plaster and marble fragments came from the stripping fills/, /West of Ghiacciaia, at Campo Rialto in the monumental quarter/],
-    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.', /Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo/, /A ovest della Ghiacciaia, a Campo Rialto nel quartiere monumentale/],
+    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.', /Painted wall plaster and marble fragments came from the stripping fills/, /Ghiacciaia\/Campo Rialto lies in this locality, east of the monumental quarter/],
+    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.', /Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo/, /Ghiacciaia\/Campo Rialto, si trova in questa località, a est del quartiere monumentale/],
   ]) {
     const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
     assert.ok(markup.includes(road))

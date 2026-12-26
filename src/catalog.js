@@ -188,12 +188,15 @@ const earlyCityAnchors = {
     'ponte-di-rialto': {
       ...anchor('Rialto market', 'Mercato di Rialto', 'locator', {
         text: {
-          en: 'By 1100 a market of shops stood on the Rialto bank, on Gradenigo and Aurio land, round San Giovanni Elemosinario. The Gradenigo division of 1051 lists its shops, and in 1097 the Aurio brothers gave a row of them to the doge and people. Dorigo gives the first market block as about 89 × 71 m. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265. The number and layout of the stalls remain unknown.',
-          it: 'Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe, su terre Gradenigo e Aurio, attorno a San Giovanni Elemosinario. La divisione Gradenigo del 1051 ne elenca le botteghe, e nel 1097 i fratelli Aurio ne donarono una fila al doge e al popolo. Dorigo indica per il primo isolato del mercato circa 89 × 71 m. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265. Numero e disposizione delle bancarelle restano ignoti.',
+          en: 'By 1100 a market of shops stood on the Rialto bank, on Gradenigo and Aurio land, round San Giovanni Elemosinario. The Gradenigo division of 1051 lists its shops, and in May 1097 the Aurio brothers gave an existing row of shops to the doge and people. Dorigo gives the first market block as about 89 × 71 m. No bridge crossed the Grand Canal: later accounts date one to 1173 at the earliest, and Dandolo’s chronicle places a timber bridge under 1264–1265. The number and layout of the stalls remain unknown.',
+          it: 'Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe, su terre Gradenigo e Aurio, attorno a San Giovanni Elemosinario. La divisione Gradenigo del 1051 ne elenca le botteghe, e nel maggio 1097 i fratelli Aurio donarono al doge e al popolo una fila di botteghe già esistente. Dorigo indica per il primo isolato del mercato circa 89 × 71 m. Nessun ponte attraversava il Canal Grande: i racconti più tardi ne datano uno non prima del 1173, e la cronaca di Dandolo colloca un ponte di legno negli anni 1264–1265. Numero e disposizione delle bancarelle restano ignoti.',
         },
         source: 'Wladimiro Dorigo · Medieval buildings',
         url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
-        citations: [dandoloBridge, malgarottoBridge],
+        citations: [{
+          title: { en: 'Romanin I, pp. 396–397 · Gift of May 1097', it: 'Romanin I, pp. 396–397 · Donazione del maggio 1097' },
+          url: 'https://archive.org/details/storiadocumentat01roma/page/396/mode/1up',
+        }, dandoloBridge, malgarottoBridge],
       }),
       // The pin stands in the market block (rialto-market-block in research/data/early-c1100-sites.json) and opens its record.
       coordinate: [12.334988, 45.438595],
