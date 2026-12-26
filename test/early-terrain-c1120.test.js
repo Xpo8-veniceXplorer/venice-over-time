@@ -158,7 +158,7 @@ test('every church disc of c. 1120 centres on land at working water, and the Gra
     assert.ok(Math.abs(hectares(cell('c1120', zone).geometry) - hectares(cell('c1100', zone).geometry)) < 0.05, zone)
   }
   assert.match(cell('c1120', 'rivoalto-channel').properties.note.en, /c\. 1120 is drawn as at c\. 1000/)
-  // No Brenta mouth at Fusina before 1143; the Lido shore at San Nicolò as at c. 1100.
+  // The central Brenta inflow follows the 1140s diversion. The San Nicolò shore stays as at c. 1100.
   assert.equal(cell('c1120', 'brenta-sant-ilario'), undefined)
   assert.ok(cell('c1120', 'piave-vecchia'))
   assert.ok(cell('c1120', 'san-nicolo-shore'))

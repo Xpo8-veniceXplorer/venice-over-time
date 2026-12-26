@@ -213,7 +213,7 @@ The archipelago draws 1,777 households, against 1,783 at c. 1000 and 1,921 at c.
 - **Church discs.** Made ground at +0.45 m where the 20 discs of 60 m meet the archipelago’s marsh, outside the firm ground, the lakes, the canal and the zones without houses at c. 1050. Positions C, outlines D.
 - **San Stin.** The c. 1000 zone without houses over the Frari–San Tomà ponds lapses; the Badoer lake and the other ponds stay water.
 - **Salt pans.** The complex the c. 1000 terrain draws on the Luprio margin stays; Hocquet has the Luprio pans give way only shortly after 1107. Salt pans already stood at Castello before August 1046 ([Hocquet](https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/)). They are present at c. 1050 (date C) but held: Hocquet places them no more closely than Castello, so no polygon is drawn. c. 1100 draws none there either, so once they are located both editions should take them together.
-- **Not yet.** No San Nicolò shore on the Lido (1053–1063). No salt-pan complex between the rio dell’Arsenal and the rio di Castello (1106). The Brenta reaches the lagoon only after 1143.
+- **Not yet.** No San Nicolò shore on the Lido (1053–1063). No salt-pan complex between the rio dell’Arsenal and the rio di Castello (1106). The later central Brenta inflow near Fusina is omitted.
 
 ## What must not appear
 

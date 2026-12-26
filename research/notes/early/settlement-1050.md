@@ -24,7 +24,7 @@ c. 1050 extends the generators of c. 1000 and keeps its inputs and outputs in fi
 - **Church discs.** A disc of 60 m round each of the packet’s 20 churches, on the centre of its c. 1100 disc, fills the archipelago’s marsh with made ground at +0.45 m, clear of the firm ground, the lakes, the canal, the San Gregorio marsh and the eight zones without houses that hold at c. 1050. The circles add 1.50 ha before the terrain partition. After overlaps with other features are removed, made ground grows from 28.79 ha to 30.23 ha, all of it inside the made ground of c. 1100. The 60 m around San Samuele follow its probable presence here. The first written evidence dates to 1064.
 - **The small square** round the campanile base takes c. 1050 grades of its own: footprint, height and appearance C, from Lorenzoni’s square closing just west of the campanile, di Lenardo et al.’s Rio Batario, the level of the ducal ground the church and the tower’s base of 912 stand on, and no paving before Ziani (src/early-landscape.js, `terrain1050Grades`).
 - **Held.** Hocquet’s salt pans at Castello before August 1046 stand at c. 1050 (date C) without a polygon, since he places them no closer than Castello.
-- **Not yet.** No San Nicolò shore (1053–1063), no salt pans of 1106 in Castello, no Brenta mouth (1143).
+- **Not yet.** No San Nicolò shore (1053–1063), no salt pans of 1106 in Castello, no later central Brenta inflow near Fusina.
 
 ## Households
 
@@ -58,7 +58,7 @@ The scene draws the 22 churches the packet marks yes, yes (C) or probable, witho
 
 **Locators.** Burano, Mazzorbo and Poveglia appear as geographic labels. The [pact of 840](https://fontesistrie.eu/840_PL) names the Buriani. [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) records tithe payers from Burano around 1000 and connects the Capello family with Mazzorbo. His concluding review traces their signatures back to 960. [Paoletti, pp. 132–133](https://archive.org/details/ilfioredivenezia01paol/page/n157/mode/2up), calls Giovanni Trono “di Mazorbo” in the grant of 1046. The marsh granted for a hospice was at San Giacomo in Paludo. Neither source locates a house on Mazzorbo. The list of pievi of 1064 falls after this edition. Three brothers of Poveglia leased fishing and fowling in marshes of San Zaccaria in 996 (SAAME, Venezia 30). John the Deacon lists Poveglia around 1000. Continued occupation around 1050 is inferred (C). The model shows tidal flat at all three points at the working water level. No houses are drawn.
 
-The cards of Malamocco, Fusina and Sant’Ilario have c. 1050 entries: old Metamauco still inhabited and unlocated, with the tithe lists, the twelve pievani of 1044 and the decree of April 1110; the later Brenta outflow south of Fusina and the Una at Sant’Ilario, with the cut of 1143 (Bondesan and Furlanetto) and its first written mention of 1143–1146 (Moine, Corrò and Primon).
+The c. 1050 cards distinguish old Metamauco, the earlier Brenta route by Brondolo and the farms acquired by the abbot of Sant’Ilario in 1028. The later inflow is discussed in [the Brenta register](../registers/lido-mainland-edge.md#the-brenta-cut-and-the-peace).
 
 ## Readings
 

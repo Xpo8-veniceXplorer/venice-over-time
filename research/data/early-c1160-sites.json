@@ -134,6 +134,16 @@
       "title": "Corner · Notizie storiche (1758), p. 621",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n704/mode/1up",
       "rights": "Citation only."
+    },
+    "brenta-pact": {
+      "title": "Corner · Ecclesiae Venetae IX, p. 338",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=350",
+      "rights": "Citation only."
+    },
+    "simonetti-2022": {
+      "title": "Simonetti · Acque e dissesto idrogeologico nel Padovano (2022), pp. 160–162",
+      "url": "https://doi.org/10.17464/9788891932396_11",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -1451,8 +1461,8 @@
     },
     "medieval-brenta-north-course": {
       "note": {
-        "en": "Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta: Bondesan and Furlanetto (§13, citing Cessi, Fersuoch and Bortolami) date the cut to 1143, and Moine, Corrò and Primon (§9.2, pp. 208–211) give its first written mention as a document of 1143–1146 (date C). The ribbon is that course, the one the c. 1200 edition draws, carried back to c. 1160 (position and footprint C); its reach, banks and depth are uncertain (depth D). A second branch flowed out south of Fusina; it is not drawn, and the Fusina 1 pin, which marks an eighth-century timber structure, does not mark it. Water has no roof.",
-        "it": "Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario: Bondesan e Furlanetto (§13, che citano Cessi, Fersuoch e Bortolami) datano il taglio al 1143, e Moine, Corrò e Primon (§9.2, pp. 208–211) ne danno la prima menzione scritta in un documento del 1143–1146 (data C). La fascia è quel corso, quello che disegna l’edizione del 1200 circa, riportato al 1160 circa (posizione e impronta C); tracciato, sponde e profondità restano incerti (profondità D). Un secondo ramo sfociava a sud di Fusina; non è disegnato, e il segnaposto di Fusina 1, che indica una struttura lignea dell’VIII secolo, non lo indica. L’acqua non ha copertura."
+        "en": "Simonetti dates Padua’s diversion above Noventa to 1142. Bondesan and Furlanetto give 1143. The peace agreement already mentions damage from the cut. The band shows one possible inflow near Sant’Ilario, as around 1200. A separate outlet south of Fusina is omitted. The exact course, width and banks are uncertain. Moine, Corrò and Primon date the written reference to 1143–1146. The general position and outline are grade C. Depth is conjectural. The Fusina 1 marker locates archaeological finds.",
+        "it": "Simonetti data al 1142 la deviazione padovana a monte di Noventa. Bondesan e Furlanetto indicano il 1143. Il patto di pace ricorda già i danni del taglio. La fascia indica una possibile immissione presso Sant’Ilario, come intorno al 1200. Si omette lo sbocco distinto a sud di Fusina. Il tracciato esatto, la larghezza e le sponde sono incerti. Moine, Corrò e Primon datano la testimonianza scritta al 1143–1146. Posizione generale e sagoma sono di grado C. La profondità è ipotetica. Il punto di Fusina 1 indica i ritrovamenti archeologici."
       },
       "grades": {
         "roof": "N",
@@ -1460,7 +1470,9 @@
       },
       "sourceIds": [
         "bondesan-furlanetto",
-        "moine-corro-primon-2017"
+        "moine-corro-primon-2017",
+        "simonetti-2022",
+        "brenta-pact"
       ]
     },
     "medieval-murano-santo-stefano": {

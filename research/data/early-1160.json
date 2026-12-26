@@ -486,6 +486,16 @@
       "title": "Levi · I campanili di Venezia, p. 72, §100",
       "url": "https://archive.org/details/icampanilidivene00levi/page/n73/mode/1up",
       "access": "Read on the page image of the printed edition."
+    },
+    "brenta-pact": {
+      "title": "Corner · Ecclesiae Venetae IX, p. 338",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=350",
+      "access": "Read in the published text."
+    },
+    "simonetti-2022": {
+      "title": "Simonetti · Acque e dissesto idrogeologico nel Padovano (2022), pp. 160–162",
+      "url": "https://doi.org/10.17464/9788891932396_11",
+      "access": "Read in the published text."
     }
   },
   "anchors": [
@@ -859,19 +869,21 @@
     {
       "id": "brenta-1143",
       "label": {
-        "en": "Padua diverts the Brenta at Stra; it enters the lagoon at the Sant’Ilario delta",
-        "it": "Padova devia il Brenta a Stra; entra in laguna al delta di Sant’Ilario"
+        "en": "Padua diverts part of the Brenta towards the Sant’Ilario delta",
+        "it": "Padova devia parte del Brenta verso il delta di Sant’Ilario"
       },
-      "earliest": 1143,
+      "earliest": 1142,
       "latest": 1143,
-      "primaryRecord": null,
+      "primaryRecord": "The peace agreement printed by Corner IX, p. 338, acknowledges damage from the cut. It supplies no date for the excavation.",
       "sourceIds": [
+        "simonetti-2022",
         "bondesan-furlanetto",
+        "brenta-pact",
         "southern-lagoon-note"
       ],
       "grade": "C",
-      "secondaryOnly": true,
-      "note": "Bondesan and Furlanetto §13, citing Cessi, Fersuoch and Bortolami; a second branch outflowed south of Fusina. The southern-lagoon note dates the cut 1143–1146 after Moine, Corrò and Primon."
+      "secondaryOnly": false,
+      "note": "The range covers the proposed dates of the diversion. Simonetti, pp. 160–161, places it above Noventa in 1142 with a probable course past Stra. Bondesan and Furlanetto §13 give 1143. The peace is dated 1144 in Corner and 1144 or 1146 in Simonetti, p. 161 n. 21. Neither the peace nor the date of the first written reference measures the duration of works."
     },
     {
       "id": "murano-san-salvatore-1143",
@@ -1983,16 +1995,16 @@
         "it": "Brenta"
       },
       "c1120": {
-        "en": "Does not reach the lagoon.",
-        "it": "Non raggiunge la laguna."
+        "en": "No central inflow drawn near Fusina. The main route to the lagoon went by Brondolo.",
+        "it": "Nessuna immissione nella laguna centrale disegnata presso Fusina. La via principale verso la laguna passava per Brondolo."
       },
       "c1160": {
-        "en": "Enters the lagoon at the Sant’Ilario delta since 1143, with a branch south of Fusina: the c. 1200 ribbon.",
-        "it": "Entra in laguna al delta di Sant’Ilario dal 1143, con un ramo a sud di Fusina: il nastro del 1200 circa."
+        "en": "A single band towards the Sant’Ilario delta after the diversion of 1142 or 1143. No individual mouth is traced.",
+        "it": "Una sola fascia verso il delta di Sant’Ilario dopo la deviazione del 1142 o 1143. Nessuna singola foce è tracciata."
       },
       "c1200": {
-        "en": "Same.",
-        "it": "Uguale."
+        "en": "The same general direction. The proposed closure near Santa Marta in 1191 remains unverified.",
+        "it": "Stessa direzione generale. La presunta chiusura presso Santa Marta nel 1191 resta da verificare."
       },
       "grades": {
         "position": "C",
@@ -2000,7 +2012,9 @@
         "date": "C"
       },
       "sourceIds": [
+        "simonetti-2022",
         "bondesan-furlanetto",
+        "brenta-pact",
         "early-medieval"
       ],
       "placeId": "early-sant-ilario"
@@ -4026,12 +4040,17 @@
       {
         "id": "brenta",
         "text": {
-          "en": "The Brenta course to the Sant’Ilario delta and the branch south of Fusina (1143), as the c. 1200 ribbon.",
-          "it": "Il corso del Brenta verso il delta di Sant’Ilario e il ramo a sud di Fusina (1143), come il nastro del 1200 circa."
+          "en": "One schematic inflow towards the Sant’Ilario delta as around 1200. The proposed branch south of Fusina has no separate course on the map.",
+          "it": "Un’immissione schematica verso il delta di Sant’Ilario come intorno al 1200. Il ramo ipotizzato a sud di Fusina non ha un tracciato distinto sulla carta."
         },
         "grade": "C",
         "featureRefs": [
           "medieval-brenta-north-course"
+        ],
+        "sourceIds": [
+          "simonetti-2022",
+          "bondesan-furlanetto",
+          "brenta-pact"
         ]
       },
       {
@@ -4098,7 +4117,7 @@
       "Murano’s churches of San Martino, San Salvatore and San Cipriano, by their discs and locators",
       "medieval-burano-pievi and medieval-mazzorbo-pieve (1064 list, repeated in the text attributed to Paschal II, 1111 for the Mazzorbo community, 1151 for one priest of Burano)",
       "medieval-torcello-groups",
-      "medieval-brenta-north-course (1143)",
+      "medieval-brenta-north-course (diversion dated 1142 or 1143)",
       "medieval-grand-canal, Canaleclo and Giudecca channel as water",
       "medieval-san-stae in early-santa-croce.json (1127, C)",
       "parish churches drawn by the c. 1200 blocks that are yes at c. 1160: Angelo Raffaele, San Bartolomeo, San Benetto, San Cassiano, San Giacomo di Rialto, San Gregorio, San Moisè, San Pietro di Castello, San Salvador, San Samuele, San Silvestro, San Tomà, San Zaccaria, San Zulian, Santa Maria della Carità, Santa Maria Formosa, Santa Maria Mater Domini, Santa Maria Zobenigo, Santi Apostoli",

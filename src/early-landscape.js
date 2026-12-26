@@ -458,8 +458,8 @@ const terrain1160Notes = {
     it: 'Intorno al 1160 il Canal Grande è disegnato come intorno al 1000: il corso dell’840 circa tra rive avanzate con interramenti, largo circa 58–84 m a nord di Rialto e 116–122 m più a sud. Nessuna fonte data un cambiamento delle sue rive tra il 1000 e il 1160, e nessun ponte lo attraversa prima del 1173 o del 1180 circa. Corso, larghezze e profondità sono schematici (D).',
   },
   'brenta-sant-ilario': {
-    en: 'Padua cut the Brenta at Stra and sent it into the lagoon at the Sant’Ilario delta, with a second branch south of Fusina: Bondesan and Furlanetto (§13) date the cut to 1143, and Moine, Corrò and Primon (§9.2) give its first written mention as a document of 1143–1146 (date C). The inflow follows the course the c. 1200 edition draws; the branch south of Fusina is not drawn. Its reach, width and banks are schematic (D).',
-    it: 'Padova tagliò il Brenta a Stra e lo immise in laguna nel delta di Sant’Ilario, con un secondo ramo a sud di Fusina: Bondesan e Furlanetto (§13) datano il taglio al 1143, e Moine, Corrò e Primon (§9.2) ne danno la prima menzione scritta in un documento del 1143–1146 (data C). L’immissione segue il corso che disegna l’edizione del 1200 circa; il ramo a sud di Fusina non è disegnato. Tracciato, larghezza e sponde sono schematici (D).',
+    en: 'Simonetti dates Padua’s diversion above Noventa to 1142. Bondesan and Furlanetto give 1143. The peace agreement already mentions damage from the cut. The band shows one possible inflow near Sant’Ilario, as around 1200. A separate outlet south of Fusina is omitted. The exact course, width and banks are uncertain.',
+    it: 'Simonetti data al 1142 la deviazione padovana a monte di Noventa. Bondesan e Furlanetto indicano il 1143. Il patto di pace ricorda già i danni del taglio. La fascia indica una possibile immissione presso Sant’Ilario, come intorno al 1200. Si omette lo sbocco distinto a sud di Fusina. Il tracciato esatto, la larghezza e le sponde sono incerti.',
   },
   'san-marco-campanile-ground': {
     en: 'The small square in front of San Marco, round the campanile raised to its full height in 1148–1156. Lorenzoni has it close “all’incirca subito ad occidente del campanile”, and di Lenardo et al. (§3.1) have the Rio Batario cross it about 60 m from the basilica, so the model draws about 0.38 ha from the church front to the bank of the rio, round the tower’s base of 912, 12 m square (Procuratoria) (position and footprint C). It lies level with the ducal ground, at 0.9 m in the model: the basilica of 1094 and the tower’s foundations of 912 stand on that ground, and the square between them is taken at their level (height C). It is trodden earth: no source dates paving in the square before Ziani’s works of 1172–1178 (appearance C). Its exact banks and level are unknown.',
@@ -469,7 +469,7 @@ const terrain1160Notes = {
 // What c. 1160 grades and cites of its own: the square round the campanile, from the records its note gives, and the
 // written date of the Brenta's cut.
 const terrain1160Grades = { 'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' } }
-const terrain1160Sources = { 'san-marco-campanile-ground': ['san-marco-phases'], 'brenta-sant-ilario': ['moineBrenta'] }
+const terrain1160Sources = { 'san-marco-campanile-ground': ['san-marco-phases'], 'brenta-sant-ilario': ['moineBrenta', 'simonettiBrenta', 'pactBrenta'] }
 // From c. 1000 the square round the campanile base and the ground of the Torcello cathedral, both on detailed sites, take
 // cited C grades and the sources of their notes.
 const terrain1000Grades = {
@@ -561,8 +561,8 @@ const inletTerrain = {
 
 const brentaTerrain = {
   'c1200-brenta-sant-ilario-1': {
-    en: 'The Brenta reached the Sant’Ilario delta after the cut of 1143. A mouth near Santa Marta was closed in 1191. Its identification with the older branch is probable. This band shows the direction of inflow near Fusina. The separate mouths, the width and the depth around 1200 remain uncertain.',
-    it: 'Il Brenta raggiunse il delta di Sant’Ilario dopo il taglio del 1143. Nel 1191 fu chiusa una foce presso Santa Marta, probabilmente quella del ramo più antico. La fascia indica la direzione del deflusso presso Fusina. Restano incerte le singole foci, la larghezza e la profondità intorno al 1200.',
+    en: 'The diversion of 1142 or 1143 brought Brenta water towards Sant’Ilario. Bondesan and Furlanetto suggest that an older mouth north of Punta dei Lovi was the one closed in 1191 near Santa Marta. The band shows the general direction of flow near Fusina. Individual mouths, width and depth around 1200 remain uncertain.',
+    it: 'La deviazione del 1142 o 1143 portò acque del Brenta verso Sant’Ilario. Bondesan e Furlanetto ipotizzano che la foce più antica a nord di Punta dei Lovi fosse quella chiusa nel 1191 presso Santa Marta. La fascia mostra la direzione generale del deflusso presso Fusina. Restano incerte le singole foci, la larghezza e la profondità intorno al 1200.',
   },
   'c1346-brenta-southern-1': {
     en: 'The cut ordered in 1324 ran west of the bank towards Volpego. The provincial atlas dates the diversion’s completion to 1327. The band ends at the tidal flats opposite San Marco in Boccalama. Its width and bed level are model assumptions. The changing flats give no date for the closure of a mouth.',
@@ -700,6 +700,7 @@ export function earlyLandscape(eraId, water = 'working') {
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
           sourceIds: natural.has(eraId) && properties.zone === 'lagoon' ? [...properties.sourceIds, 'bathymetry2002']
+            : properties.id === 'c1200-brenta-sant-ilario-1' ? [...properties.sourceIds, 'simonettiBrenta']
             : properties.id === 'c1346-san-nicolo-inlet-1' ? ['zendrini-ports', ...properties.sourceIds]
             : eraId === 'c1050' && properties.zone === 'rivoalto-made-ground' ? [...properties.sourceIds, 'besta-torcello', 'kehr-torcello']
             : eraId === 'c1100' && properties.zone === 'rivoalto-made-ground' ? [...properties.sourceIds, 'besta-torcello', 'kehr-torcello', 'annales-venetici-breves']

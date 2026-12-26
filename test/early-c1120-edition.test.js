@@ -136,8 +136,7 @@ test('the reader and the catalogue open every c. 1120 place, terrain cell and re
     for (const leaf of [72, 82, 83]) assert.ok(story.includes('bub_gb_jVY1AK4B_sgC/page/n' + leaf + '/'))
     assert.ok(story.includes('bsb10004153?page=85'))
     assert.ok(story.includes(h(locale === 'en' ? 'Vianelli · The decree of 1110' : 'Vianelli · Il decreto del 1110')))
-    // The Fusina card cites Dandolo for the battle of 1110 and Bondesan and Furlanetto for the Brenta's cut of 1143, and
-    // the Sant’Ilario card cites the grant, the dating note and both ends of Henry V’s privilege.
+    // The battle and the later diversion are distinct. The abbey card links both ends of Henry V’s privilege.
     const cited = id => {
       const [entry] = placeForEra(era, id, locale).observations
       return [entry.url, ...(entry.citations ?? []).map(({ url }) => url)]

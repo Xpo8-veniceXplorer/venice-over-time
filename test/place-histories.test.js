@@ -115,6 +115,21 @@ test('Sant’Ilario separates the disputed double dedication from dated sales an
   }
 })
 
+test('the Brenta cut predates the compensation and the 1174 evidence of an abbey bank', () => {
+  const cut = histories['early-fusina'].find(item => item.year === 1143)
+  const peace = histories['early-sant-ilario'].find(item => item.year === 1144)
+  const bank = histories['early-sant-ilario'].find(item => item.year === 1174)
+  assert.ok(peace.url.endsWith('bsb10004159?page=350'))
+  assert.ok(peace.citations.some(c => c.url.endsWith('bsb10004165?page=399')))
+  for (const locale of ['en', 'it']) {
+    assert.match(cut.dateLabel[locale], /1142.*1143/)
+    assert.match(cut.text[locale], /Brondolo.*Noventa.*Pluvegela.*Stra.*1143/s)
+    assert.ok(cut.text[locale].includes('1142'))
+    assert.match(peace.text[locale], /Noventa.*(April, May and August|aprile, maggio e agosto).*1144.*1146/s)
+    assert.match(bank.text[locale], /1174.*Brenta.*Fusina.*1346/s)
+  }
+})
+
 test('Sant’Ilario distinguishes the mandate, rebuilding bequest and documented move to San Gregorio', () => {
   const items = histories['early-sant-ilario'].filter(item => item.year >= 1177 && item.year <= 1346)
   assert.deepEqual(items.map(item => item.year), [1177, 1191, 1205, 1216, 1247, 1249, 1305, 1313])

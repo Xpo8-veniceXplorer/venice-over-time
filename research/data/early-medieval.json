@@ -180,6 +180,11 @@
       "url": "https://visit.venice.it/things-to-do/venice-murano-glass-history",
       "rights": "Citation only. Text and images retain their original rights."
     },
+    "med-simonetti": {
+      "title": "Simonetti, Acque e dissesto idrogeologico nel Padovano (2022), pp. 160–162",
+      "url": "https://doi.org/10.17464/9788891932396_11",
+      "rights": "Citation only."
+    },
     "med-brenta": {
       "title": "A. Bondesan and P. Furlanetto, historical channel changes and palaeohydrography (2012)",
       "url": "https://doi.org/10.4000/geomorphologie.9815",
@@ -1384,9 +1389,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Brenta toward the Sant’Ilario delta", "it": "Brenta verso il delta di Sant’Ilario"},
-        "note": {"en": "The 1143 diversion sent the Brenta into the lagoon at the Sant’Ilario delta. Bondesan and Furlanetto suggest that the older mouth was the one Venice closed in 1191 near Santa Marta. A second branch flowed out south of Fusina. The ribbon shows the general direction of flow around 1200. Individual mouths and banks remain uncertain.", "it": "La deviazione del 1143 immise il Brenta in laguna nel delta di Sant’Ilario. Secondo Bondesan e Furlanetto la foce più antica era probabilmente quella chiusa da Venezia nel 1191 presso Santa Marta. Un secondo ramo sfociava a sud di Fusina. La fascia indica la direzione generale del deflusso intorno al 1200. Le singole foci e le sponde restano incerte."},
+        "note": {"en": "The diversion of 1142 or 1143 brought Brenta water towards Sant’Ilario. Bondesan and Furlanetto suggest that an older mouth north of Punta dei Lovi was the one closed in 1191 near Santa Marta. The band shows the general direction of flow near Fusina. Individual mouths, width and depth around 1200 remain uncertain.", "it": "La deviazione del 1142 o 1143 portò acque del Brenta verso Sant’Ilario. Bondesan e Furlanetto ipotizzano che la foce più antica a nord di Punta dei Lovi fosse quella chiusa nel 1191 presso Santa Marta. La fascia mostra la direzione generale del deflusso presso Fusina. Restano incerte le singole foci, la larghezza e la profondità intorno al 1200."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
+        "sourceIds": ["med-brenta", "med-simonetti", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },

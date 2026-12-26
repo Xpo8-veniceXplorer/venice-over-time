@@ -72,7 +72,7 @@ test('the made ground of c. 1160 keeps every part of c. 1120’s and adds to it'
   assert.ok(area(after) - area(before) > 5e4, `${area(before)} → ${area(after)}`)
 })
 
-test('the Brenta enters the lagoon at Sant’Ilario at c. 1160, after the cut of 1143, and not at c. 1120', () => {
+test('the Brenta enters the lagoon at Sant’Ilario at c. 1160, after the diversion of the 1140s, and not at c. 1120', () => {
   const zones = era => new Set(earlyLandscape(era, 'working').features.map(({ properties }) => properties.zone))
   assert.ok(zones('c1160').has('brenta-sant-ilario'))
   assert.ok(!zones('c1120').has('brenta-sant-ilario'))
