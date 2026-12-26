@@ -135,10 +135,25 @@ test('the c. 840 church cards show inferred grades and cite the project and cons
       assert.equal((card.match(/<dd>D<\/dd>/g) || []).length, 2, reading + '/' + locale)
       assert.ok(card.includes(sources.lorenzoni.url))
       assert.ok(card.includes(sources['will-829'].url))
+      assert.ok(card.includes(sources['john-deacon-829'].url))
+      assert.ok(card.includes(sources['translatio-marci'].url))
+      assert.match(card, /Giustiniano.*Giovanni.*Translatio.*(Jerusalem|Gerusalemme)/)
       assert.ok(card.includes(sources['will-829'].note[locale]))
       assert.ok(card.includes(sources['procuratoria-chronology'].url))
       assert.ok(card.includes(sources['basilica-timbers'].note[locale]))
     }
+  }
+})
+
+test('the restoration after 976 precedes Pietro II’s marble and gold chapel', () => {
+  for (const locale of ['en', 'it']) {
+    for (const id of ['ducal-castrum-hall', 'ducal-first-dorigo', 'ducal-first-dorigo-atrium']) {
+      const { note, sourceIds } = earlySiteRecord(id, 'c1000').properties
+      assert.match(note[locale], /976.*Pietro I Orseolo/)
+      assert.ok(sourceIds.includes('john-deacon-1001'))
+    }
+    const hall = earlySiteRecord('ducal-castrum-hall', 'c1000').properties.note[locale]
+    assert.match(hall, locale === 'it' ? /1004.*1006.*Pietro II.*cappella.*omette/ : /Pietro II.*chapel.*1004.*1006.*leaves/)
   }
 })
 
