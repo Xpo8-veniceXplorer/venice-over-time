@@ -353,7 +353,7 @@ const special = { 'basilica-di-san-marco': 'ducal-basilica', 'san-pietro-di-cast
 const featureOf = id => special[id] ?? `${id}-early-church`
 const fires = packet.fires.lists
 
-test('c. 1120 draws each of the 48 selected churches, with its fire date in its record and its date graded from its status', () => {
+test('c. 1120 draws each of the 52 selected churches, with its fire date in its record and its date graded from its status', () => {
   const land = terrain.editions.c1120.features.filter(({ classes }) => classes[1] === 'land')
   // Records of 1120 or earlier make a church B; identifications and later records C. Murano's church keeps the B of the
   // charter of 999; San Servolo and San Nicolò al Lido keep their landmark grades, and San Nicolò dei Mendicoli's
@@ -369,8 +369,10 @@ test('c. 1120 draws each of the 48 selected churches, with its fire date in its 
     if (kind === 'building') assert.ok(probes(feature).every(point => land.some(({ geometry }) => inGeometry(point, geometry))), `${id} on land`)
   }
   // San Basso, beside San Marco, is a locator: a volume there could not stand level on its own ground.
-  assert.equal(sites.get('san-basso-early-church').properties.kind, 'locator')
-  assert.equal(rule.selectedIds.filter(id => sites.get(featureOf(id)).properties.kind === 'building').length, 47)
+  // San Teodoro has no separate volume after the Contarini rebuilding.
+  assert.deepEqual(rule.selectedIds.filter(id => sites.get(featureOf(id)).properties.kind === 'locator').toSorted(), ['san-basso', 'san-teodoro'])
+  assert.equal(rule.selectedIds.length, 52)
+  assert.equal(rule.selectedIds.filter(id => sites.get(featureOf(id)).properties.kind === 'building').length, 50)
   // Each church named in the fire notices carries its date of fire.
   const dates = { '1106-01-28': /28 January 1106/, '1106-04-05': /5 April 1106/, '1106-04-05-dandolo-only': /5 April 1106/, '1117-01-03': /3 January 1117/,
     '1120-12-17-after-edition': /17 December 1120/ }

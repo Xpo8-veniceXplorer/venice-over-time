@@ -26,6 +26,31 @@
       "title": "OpenStreetMap, read through the Overpass API",
       "url": "https://www.openstreetmap.org/copyright",
       "access": "Street and church ways that place the churches new at c. 1160, as research/data/early-1160.json gives them."
+    },
+    "ughi-1729": {
+      "title": "Lodovico Ughi, plan of Venice, c. 1729 (Library of Congress 2006629148)",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "access": "Compared with the 1808 parcel of San Daniele to infer which range holds the church’s place."
+    },
+    "barbari-1500": {
+      "title": "Jacopo de’ Barbari, View of Venice (1500), Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "access": "CC0 image. Compared with the 1808 parcel of San Daniele to infer which range holds the church’s place."
+    },
+    "corner-carita": {
+      "title": "Corner · Ecclesiae Venetae V (1749), pp. 158–159, Santa Maria della Carità",
+      "url": "https://archive.org/details/ecclesiaeveneta00pasqgoog/page/n178/mode/1up",
+      "access": "Printed letters of Calixtus II and Innocent II, and Giovanni Polano’s gift of 1142."
+    },
+    "corner-san-matteo": {
+      "title": "Corner · Ecclesiae Venetae III (1749), pp. 177–178, Leonardo Coronario’s gift of the plot for San Matteo, February 1155 Venetian style (1156)",
+      "url": "https://archive.org/details/ecclesiaeveneta02corngoog/page/n213/mode/1up",
+      "access": "Printed deed. It records the plan to found the church, not a finished building."
+    },
+    "corner-san-matteo-1166": {
+      "title": "Corner · Ecclesiae Venetae III (1749), p. 179, Sidiana Sanudo’s gift of land to San Matteo and its parish priests, September 1166",
+      "url": "https://archive.org/details/ecclesiaeveneta02corngoog/page/n215/mode/1up",
+      "access": "Printed deed. First record read of the church, its priests and its confinio."
     }
   },
   "sharedParameters": {},
@@ -41,8 +66,8 @@
         "fromNuclei": true,
         "grade": "D",
         "reason": {
-          "en": "No population is known for c. 1160. The working value is the sum of the Rialto nuclei: every nucleus and hamlet of c. 1120 with its households, and the hamlets of the churches new at c. 1160 at 14 households per ha on the land of their discs that no c. 1120 disc covers; the range is the sum of their ranges. It follows from the ground, not from a record.",
-          "it": "Non si conosce alcuna popolazione per il 1160 circa. Il valore di lavoro è la somma dei nuclei di Rialto: ogni nucleo e abitato del 1120 circa con i suoi nuclei familiari, e gli abitati delle chiese nuove intorno al 1160 a 14 nuclei per ha sul terreno dei loro dischi che nessun disco del 1120 circa copre; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
+          "en": "No population is known for c. 1160. The working value is the sum of the Rialto nuclei: every nucleus and hamlet of c. 1120 with its households, and the hamlets of the churches new at c. 1160 at 14 households per ha on the land of their discs outside the discs of the other churches of c. 1120; the range is the sum of their ranges. It follows from the ground, not from a record.",
+          "it": "Non si conosce alcuna popolazione per il 1160 circa. Il valore di lavoro è la somma dei nuclei di Rialto: ogni nucleo e abitato del 1120 circa con i suoi nuclei familiari, e gli abitati delle chiese nuove intorno al 1160 a 14 nuclei per ha sul terreno dei loro dischi fuori dai dischi delle altre chiese del 1120 circa; l’intervallo è la somma dei loro intervalli. Deriva dal terreno, non da una fonte."
         },
         "sourceIds": [
           "early-1160",
@@ -91,200 +116,200 @@
           },
           "polygon": [
             [
-              12.325469,
-              45.4439
+              12.325809,
+              45.44368
             ],
             [
-              12.3254624,
-              45.4439704
+              12.3258024,
+              45.4437504
             ],
             [
-              12.3254428,
-              45.4440397
+              12.3257828,
+              45.4438197
             ],
             [
-              12.3254105,
-              45.4441065
+              12.3257505,
+              45.4438865
             ],
             [
-              12.325366,
-              45.4441698
+              12.325706,
+              45.4439498
             ],
             [
-              12.3253101,
-              45.4442285
+              12.3256501,
+              45.4440085
             ],
             [
-              12.3252438,
-              45.4442815
+              12.3255838,
+              45.4440615
             ],
             [
-              12.3251681,
-              45.4443281
+              12.3255081,
+              45.4441081
             ],
             [
-              12.3250845,
-              45.4443673
+              12.3254245,
+              45.4441473
             ],
             [
-              12.3249943,
-              45.4443985
+              12.3253343,
+              45.4441785
             ],
             [
-              12.324899,
-              45.4444212
+              12.325239,
+              45.4442012
             ],
             [
-              12.3248004,
-              45.444435
+              12.3251404,
+              45.444215
             ],
             [
-              12.3247,
-              45.4444396
+              12.32504,
+              45.4442196
             ],
             [
-              12.3245996,
-              45.444435
+              12.3249396,
+              45.444215
             ],
             [
-              12.324501,
-              45.4444212
+              12.324841,
+              45.4442012
             ],
             [
-              12.3244057,
-              45.4443985
+              12.3247457,
+              45.4441785
             ],
             [
-              12.3243155,
-              45.4443673
+              12.3246555,
+              45.4441473
             ],
             [
-              12.3242319,
-              45.4443281
+              12.3245719,
+              45.4441081
             ],
             [
-              12.3241562,
-              45.4442815
+              12.3244962,
+              45.4440615
             ],
             [
-              12.3240899,
-              45.4442285
+              12.3244299,
+              45.4440085
             ],
             [
-              12.324034,
-              45.4441698
+              12.324374,
+              45.4439498
             ],
             [
-              12.3239895,
-              45.4441065
+              12.3243295,
+              45.4438865
             ],
             [
-              12.3239572,
-              45.4440397
+              12.3242972,
+              45.4438197
             ],
             [
-              12.3239376,
-              45.4439704
+              12.3242776,
+              45.4437504
             ],
             [
-              12.323931,
-              45.4439
+              12.324271,
+              45.44368
             ],
             [
-              12.3239376,
-              45.4438296
+              12.3242776,
+              45.4436096
             ],
             [
-              12.3239572,
-              45.4437603
+              12.3242972,
+              45.4435403
             ],
             [
-              12.3239895,
-              45.4436935
+              12.3243295,
+              45.4434735
             ],
             [
-              12.324034,
-              45.4436302
+              12.324374,
+              45.4434102
             ],
             [
-              12.3240899,
-              45.4435715
+              12.3244299,
+              45.4433515
             ],
             [
-              12.3241562,
-              45.4435185
+              12.3244962,
+              45.4432985
             ],
             [
-              12.3242319,
-              45.4434719
+              12.3245719,
+              45.4432519
             ],
             [
-              12.3243155,
-              45.4434327
+              12.3246555,
+              45.4432127
             ],
             [
-              12.3244057,
-              45.4434015
+              12.3247457,
+              45.4431815
             ],
             [
-              12.324501,
-              45.4433788
+              12.324841,
+              45.4431588
             ],
             [
-              12.3245996,
-              45.443365
+              12.3249396,
+              45.443145
             ],
             [
-              12.3247,
-              45.4433604
+              12.32504,
+              45.4431404
             ],
             [
-              12.3248004,
-              45.443365
+              12.3251404,
+              45.443145
             ],
             [
-              12.324899,
-              45.4433788
+              12.325239,
+              45.4431588
             ],
             [
-              12.3249943,
-              45.4434015
+              12.3253343,
+              45.4431815
             ],
             [
-              12.3250845,
-              45.4434327
+              12.3254245,
+              45.4432127
             ],
             [
-              12.3251681,
-              45.4434719
+              12.3255081,
+              45.4432519
             ],
             [
-              12.3252438,
-              45.4435185
+              12.3255838,
+              45.4432985
             ],
             [
-              12.3253101,
-              45.4435715
+              12.3256501,
+              45.4433515
             ],
             [
-              12.325366,
-              45.4436302
+              12.325706,
+              45.4434102
             ],
             [
-              12.3254105,
-              45.4436935
+              12.3257505,
+              45.4434735
             ],
             [
-              12.3254428,
-              45.4437603
+              12.3257828,
+              45.4435403
             ],
             [
-              12.3254624,
-              45.4438296
+              12.3258024,
+              45.4436096
             ],
             [
-              12.325469,
-              45.4439
+              12.325809,
+              45.44368
             ]
           ],
           "grade": {
@@ -463,6 +488,224 @@
             "en": "No continuous strip joins Rialto to San Marco: the Merceria became continuous only in the 13th century (Dorigo), so no chain of buildings each within 25 m of the next may join the civitas to Rialto (early-1160.md, Open ground). Where the houses of c. 1160 would close the gap, this zone keeps them off; its place follows the gap the houses of c. 1120 leave, and its outline is the model’s, not a record’s (outline D).",
             "it": "Nessuna fascia continua unisce Rialto a San Marco: la Merceria divenne continua solo nel XIII secolo (Dorigo), quindi nessuna catena di edifici, ciascuno entro 25 m dal successivo, può unire la civitas a Rialto (early-1160.md, Terreno aperto). Dove le case del 1160 circa chiuderebbero il varco, questa zona le tiene lontane; la sua posizione segue il varco lasciato dalle case del 1120 circa, e il suo perimetro è del modello, non di una fonte (perimetro D)."
           }
+        },
+        {
+          "id": "olivolo-trench-gardens",
+          "label": {
+            "en": "The garden soils of the Olivolo excavation",
+            "it": "I livelli di orto dello scavo di Olivolo"
+          },
+          "polygon": [
+            [
+              12.3605293,
+              45.4342436
+            ],
+            [
+              12.3605271,
+              45.4342671
+            ],
+            [
+              12.3605205,
+              45.4342903
+            ],
+            [
+              12.3605097,
+              45.4343126
+            ],
+            [
+              12.3604949,
+              45.4343337
+            ],
+            [
+              12.3604762,
+              45.4343533
+            ],
+            [
+              12.360454,
+              45.4343711
+            ],
+            [
+              12.3604288,
+              45.4343866
+            ],
+            [
+              12.3604008,
+              45.4343997
+            ],
+            [
+              12.3603707,
+              45.4344101
+            ],
+            [
+              12.3603389,
+              45.4344177
+            ],
+            [
+              12.3603059,
+              45.4344223
+            ],
+            [
+              12.3602724,
+              45.4344239
+            ],
+            [
+              12.3602389,
+              45.4344223
+            ],
+            [
+              12.3602059,
+              45.4344177
+            ],
+            [
+              12.3601741,
+              45.4344101
+            ],
+            [
+              12.360144,
+              45.4343997
+            ],
+            [
+              12.360116,
+              45.4343866
+            ],
+            [
+              12.3600908,
+              45.4343711
+            ],
+            [
+              12.3600686,
+              45.4343533
+            ],
+            [
+              12.3600499,
+              45.4343337
+            ],
+            [
+              12.3600351,
+              45.4343126
+            ],
+            [
+              12.3600243,
+              45.4342903
+            ],
+            [
+              12.3600177,
+              45.4342671
+            ],
+            [
+              12.3600155,
+              45.4342436
+            ],
+            [
+              12.3600177,
+              45.4342201
+            ],
+            [
+              12.3600243,
+              45.4341969
+            ],
+            [
+              12.3600351,
+              45.4341746
+            ],
+            [
+              12.3600499,
+              45.4341535
+            ],
+            [
+              12.3600686,
+              45.4341339
+            ],
+            [
+              12.3600908,
+              45.4341161
+            ],
+            [
+              12.360116,
+              45.4341006
+            ],
+            [
+              12.360144,
+              45.4340875
+            ],
+            [
+              12.3601741,
+              45.4340771
+            ],
+            [
+              12.3602059,
+              45.4340695
+            ],
+            [
+              12.3602389,
+              45.4340649
+            ],
+            [
+              12.3602724,
+              45.4340633
+            ],
+            [
+              12.3603059,
+              45.4340649
+            ],
+            [
+              12.3603389,
+              45.4340695
+            ],
+            [
+              12.3603707,
+              45.4340771
+            ],
+            [
+              12.3604008,
+              45.4340875
+            ],
+            [
+              12.3604288,
+              45.4341006
+            ],
+            [
+              12.360454,
+              45.4341161
+            ],
+            [
+              12.3604762,
+              45.4341339
+            ],
+            [
+              12.3604949,
+              45.4341535
+            ],
+            [
+              12.3605097,
+              45.4341746
+            ],
+            [
+              12.3605205,
+              45.4341969
+            ],
+            [
+              12.3605271,
+              45.4342201
+            ],
+            [
+              12.3605293,
+              45.4342436
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "reason": {
+            "en": "The trench south of the San Pietro di Castello apse found no building after the 8th century, only soils read as garden or orchard from the 9th to the 14th century (C). The published accounts give its distance from the church, about 15–20 m, but no surveyed outline, so the 20 m circle is the model’s own (D), round a point placed to about 30 m. No conjectural house, shed or landing stands in it. The houses beyond it remain estimates, not finds.",
+            "it": "Il saggio a sud dell’abside di San Pietro di Castello non ha trovato edifici posteriori all’VIII secolo, solo terreni interpretati come orto o frutteto dal IX al XIV secolo (C). Le pubblicazioni ne danno la distanza dalla chiesa, circa 15–20 m, ma nessun perimetro rilevato, perciò il cerchio di 20 m è del modello (D), attorno a un punto collocato con un margine di circa 30 m. Nessuna casa, annesso o approdo congetturale vi sorge. Le case all’esterno restano stime, non ritrovamenti."
+          },
+          "sourceIds": [
+            "mombelli-2020",
+            "gelichi-ferri-moine-2017",
+            "pre1000-rialto-archaeology"
+          ]
         }
       ],
       "firmGround": {
@@ -475,57 +718,19 @@
       "olderDiscs": {
         "file": "research/data/early-lagoon/rivoalto-archipelago-c1160.json",
         "reason": {
-          "en": "A hamlet new at c. 1160 takes the land of its church’s 80 m disc that none of the 48 discs of c. 1120 covers, as the packet founds a new hamlet where a new disc meets no c. 1120 disc, and an extension disc adds the land beyond the disc it extends. Only those discs are left out: the ground the older nuclei hold beyond them, out to their extent, is not, so a new hamlet’s houses may stand inside an older nucleus’s extent, as all of San Daniele’s stand inside Olivolo’s.",
-          "it": "Un abitato nuovo intorno al 1160 prende il terreno del disco di 80 m della sua chiesa che nessuno dei 48 dischi del 1120 circa copre, come il pacchetto fonda un nuovo abitato dove un nuovo disco non incontra alcun disco del 1120 circa, e un disco di estensione aggiunge il terreno oltre il disco che estende. Sono esclusi solo quei dischi: il terreno che i nuclei più antichi occupano oltre di essi, fino alla loro estensione, non lo è, perciò le case di un abitato nuovo possono sorgere entro l’estensione di un nucleo più antico, come tutte quelle di San Daniele sorgono entro quella di Olivolo."
+          "en": "The model reserves the 52 church discs of c. 1120 for the settlements that already stood there. San Daniele keeps its own disc when its hamlet first appears. Houses outside the older discs still keep clear of earlier houses and landings, even where the two hamlets overlap.",
+          "it": "Il modello riserva i 52 dischi delle chiese del 1120 circa agli abitati già presenti. San Daniele conserva il proprio disco quando compare il suo abitato. Fuori dai dischi precedenti le case restano distanti dalle abitazioni e dagli approdi più antichi anche dove i due abitati si sovrappongono."
         }
       }
     }
   },
-  "nuclei": {
-    "san-maurizio": {
-      "c1160": {
-        "state": "present",
-        "text": {
-          "en": "Houses round San Maurizio, whose church burned with the houses beside it in 1106.",
-          "it": "Case attorno a San Maurizio, la cui chiesa bruciò con le case vicine nel 1106."
-        },
-        "massing": "default-on",
-        "households": {
-          "value": 1,
-          "range": [
-            1,
-            2
-          ],
-          "grade": "D",
-          "basis": {
-            "en": "The model assigns 14 households per hectare to 0.08 ha of available ground within 80 m of the church. This gives one household, with a range of 1–2 at 8–20 per hectare. At c. 1160 it keeps that one household, as every hamlet of c. 1120 keeps its own. The nuclei placed before it lay out afresh, so its house stands further from the church and the drawn extent is 0.25 ha: 4 households per ha, below the packet’s 8–20.",
-            "it": "Il modello assegna 14 nuclei familiari per ettaro agli 0,08 ha disponibili entro 80 m dalla chiesa. Ne risulta un nucleo, con un intervallo di 1–2 alla densità di 8–20 per ettaro. Intorno al 1160 conserva quel nucleo, come ogni abitato del 1120 circa conserva i propri. I nuclei collocati prima di esso si dispongono di nuovo, perciò la sua casa sorge più lontano dalla chiesa e l’estensione disegnata è di 0,25 ha: 4 nuclei per ha, sotto gli 8–20 del pacchetto."
-          },
-          "sourceIds": [
-            "early-1120",
-            "synthesis-pre1000"
-          ]
-        },
-        "extentHa": {
-          "value": 0.08,
-          "range": [
-            0.06,
-            8
-          ],
-          "grade": "D"
-        },
-        "yields": {
-          "discM": 80
-        }
-      }
-    }
-  },
+  "nuclei": {},
   "newNuclei": [
     {
-      "id": "san-daniele",
+      "id": "santa-ternita",
       "name": {
-        "en": "San Daniele",
-        "it": "San Daniele"
+        "en": "Santa Ternita",
+        "it": "Santa Ternita"
       },
       "kind": "house-cluster",
       "area": "rivoalto",
@@ -533,15 +738,15 @@
         "c1160": {
           "state": "present",
           "text": {
-            "en": "Houses round San Daniele, a hamlet new at c. 1160.",
-            "it": "Case attorno a San Daniele, un abitato nuovo intorno al 1160."
+            "en": "Houses near the inferred church site. The position of the property sold in 1130 is unknown.",
+            "it": "Case presso il sito ipotizzato della chiesa. La posizione del bene venduto nel 1130 è ignota."
           },
           "massing": "default-on",
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 0.69 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 10.",
-              "it": "Il modello individua 0,69 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 10 nuclei."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -563,23 +768,23 @@
         }
       },
       "coordinate": [
-        12.35729,
-        45.43489
+        12.348995,
+        45.437191
       ],
-      "coordinateMethod": "Ramo San Daniel, OpenStreetMap way 219330218, read through the Overpass API; the street keeps the name of the demolished church, ±100 m. No 1808 church parcel identified.",
-      "coordinateSourceId": "osm-overpass",
-      "radiusM": 60,
+      "coordinateMethod": "Centre of the larger outline of church parcel BV in the 1808 cadastre (EPFL way/11206, reg. 6bis, p. 210). The medieval plan is unknown.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 80,
       "firstSecureDate": {
-        "earliest": 1138,
-        "latest": 1138,
+        "earliest": 1130,
+        "latest": 1130,
         "text": {
-          "en": "“Ecclesiam sancti Danielis positam in castello”, given to the Cistercians in June 1138 (CDV nr. 881, read through Dorigo, n. 72).",
-          "it": "“Ecclesiam sancti Danielis positam in castello”, data ai cistercensi nel giugno 1138 (CDV nr. 881, letto tramite Dorigo, n. 72)."
+          "en": "Sale of half a stone house at Santa Ternita in February 1130 (CDV 708, in Dorigo, n. 81).",
+          "it": "Vendita di metà di una casa di pietra a Santa Ternita nel febbraio 1130 (CDV 708, in Dorigo, nota 81)."
         }
       },
       "sourceIds": [
         "early-1160",
-        "osm-overpass"
+        "epfl-1808"
       ],
       "grades": {
         "position": "C",
@@ -591,14 +796,97 @@
       "anchors": [
         {
           "name": {
-            "en": "the San Daniele church site",
-            "it": "il sito della chiesa di San Daniele"
+            "en": "the inferred site of Santa Ternita",
+            "it": "il sito ipotizzato di Santa Ternita"
           },
           "coordinate": [
-            12.35729,
-            45.43489
+            12.348995,
+            45.437191
           ],
-          "sourceId": "osm-overpass"
+          "sourceId": "epfl-1808"
+        }
+      ]
+    },
+    {
+      "id": "san-daniele",
+      "name": {
+        "en": "San Daniele",
+        "it": "San Daniele"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1160": {
+          "state": "present",
+          "text": {
+            "en": "Houses round the inferred site of San Daniele, first drawn at c. 1160.",
+            "it": "Case attorno al sito ipotizzato di San Daniele, disegnate per la prima volta intorno al 1160."
+          },
+          "massing": "default-on",
+          "households": {
+            "grade": "D",
+            "basis": {
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
+            },
+            "sourceIds": [
+              "early-1160",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 1,
+            "range": [
+              0.1,
+              8
+            ],
+            "grade": "D"
+          },
+          "yields": {
+            "discM": 80,
+            "perHa": 14
+          }
+        }
+      },
+      "coordinate": [
+        12.35677,
+        45.43509
+      ],
+      "coordinateMethod": "Approximate centre of the north-east range of 1808 parcel 8894, the suppressed monastery of San Daniele (EPFL relation/59; Sommarioni, reg. 5, p. 37), about 246 m from San Pietro di Castello, on the west bank. The range is inferred to be the church’s place from Ughi’s plan of c. 1729 and de’ Barbari’s view of 1500. The register has no separate church parcel, and nothing proves that the church of 1138 stood on the same spot.",
+      "coordinateSourceId": "epfl-1808",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1138,
+        "latest": 1138,
+        "text": {
+          "en": "“Ecclesiam sancti Danielis positam in castello”, given to the Cistercians in June 1138 (CDV nr. 881, read through Dorigo, n. 72).",
+          "it": "“Ecclesiam sancti Danielis positam in castello”, data ai cistercensi nel giugno 1138 (CDV nr. 881, letto tramite Dorigo, n. 72)."
+        }
+      },
+      "sourceIds": [
+        "early-1160",
+        "epfl-1808",
+        "ughi-1729",
+        "barbari-1500"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the inferred site of the church of San Daniele",
+            "it": "il sito ipotizzato della chiesa di San Daniele"
+          },
+          "coordinate": [
+            12.35677,
+            45.43509
+          ],
+          "sourceId": "epfl-1808"
         }
       ]
     },
@@ -621,8 +909,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 1.17 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 16.",
-              "it": "Il modello individua 1,17 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 16 nuclei."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -651,20 +939,21 @@
       "coordinateSourceId": "medieval-edges",
       "radiusM": 60,
       "firstSecureDate": {
-        "earliest": 1120,
-        "latest": 1134,
+        "earliest": 1121,
+        "latest": 1142,
         "text": {
-          "en": "Founded by Marco Giuliani about 1120–1124, a church by 1134 (Corner, p. 445; secondary only).",
-          "it": "Fondata da Marco Giuliani intorno al 1120–1124, chiesa nel 1134 (Corner, p. 445; solo fonte secondaria)."
+          "en": "Planned by Marco Giuliani, with a foundation stone sent on 24 July 1121 (year from Jaffé, no. 6924); a church with a prior by 1142 (Corner V, pp. 158–159).",
+          "it": "Progettata da Marco Giuliani, con una pietra per le fondamenta inviata il 24 luglio 1121 (anno da Jaffé, n. 6924); chiesa con un priore entro il 1142 (Corner V, pp. 158–159)."
         }
       },
       "sourceIds": [
         "early-1160",
+        "corner-carita",
         "medieval-edges"
       ],
       "grades": {
         "position": "C",
-        "date": "C",
+        "date": "B",
         "footprint": "D",
         "height": "D",
         "roof": "D"
@@ -702,8 +991,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 0.83 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 12. The area occupied by the houses and yards is slightly smaller.",
-              "it": "Il modello individua 0,83 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 12 nuclei. Le case e i cortili occupano una superficie leggermente inferiore."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -783,8 +1072,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 1.21 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 17. The area occupied by the houses and yards is slightly smaller.",
-              "it": "Il modello individua 1,21 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 17 nuclei. Le case e i cortili occupano una superficie leggermente inferiore."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -806,23 +1095,22 @@
         }
       },
       "coordinate": [
-        12.33725,
-        45.43916
+        12.33696,
+        45.4392
       ],
-      "coordinateMethod": "Present church, OpenStreetMap way 138804284, read through the Overpass API; the church stands on its medieval site (C).",
-      "coordinateSourceId": "osm-overpass",
+      "coordinateMethod": "Street and houses opposite the present façade according to Corner. The exact centre and axis on the street and 1808 parcels 2904 and 2905 are inferred (C).",
+      "coordinateSourceId": "early-1160",
       "radiusM": 60,
       "firstSecureDate": {
-        "earliest": 1151,
-        "latest": 1151,
+        "earliest": 1152,
+        "latest": 1152,
         "text": {
-          "en": "The confinio of the brothers Basilio in the charter of January 1151 (Ongania, doc. 79, p. 9).",
-          "it": "Il confinio dei fratelli Basilio nella quietanza del gennaio 1151 (Ongania, doc. 79, p. 9)."
+          "en": "The confinio of the Basilio brothers in the charter of January 1152 (1151 more veneto, Monticolo, p. 238).",
+          "it": "Il confinio dei fratelli Basilio nella quietanza del gennaio 1152 (1151 more veneto, Monticolo, p. 238)."
         }
       },
       "sourceIds": [
-        "early-1160",
-        "osm-overpass"
+        "early-1160"
       ],
       "grades": {
         "position": "C",
@@ -838,10 +1126,10 @@
             "it": "il sito della chiesa di San Giovanni Grisostomo"
           },
           "coordinate": [
-            12.33725,
-            45.43916
+            12.33696,
+            45.4392
           ],
-          "sourceId": "osm-overpass"
+          "sourceId": "early-1160"
         }
       ]
     },
@@ -857,15 +1145,15 @@
         "c1160": {
           "state": "present",
           "text": {
-            "en": "Houses round San Matteo, beside the hamlet of San Giovanni Elemosinario.",
-            "it": "Case attorno a San Matteo, accanto all’abitato di San Giovanni Elemosinario."
+            "en": "Houses round the inferred site of San Matteo, beside the hamlet of San Giovanni Elemosinario. That the church and these houses stood by c. 1160 is an inference (C).",
+            "it": "Case attorno al sito ipotizzato di San Matteo, accanto all’abitato di San Giovanni Elemosinario. Che la chiesa e queste case esistessero già intorno al 1160 è un’inferenza (C)."
           },
           "massing": "default-on",
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 1.06 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 15.",
-              "it": "Il modello individua 1,06 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 15 nuclei."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -887,27 +1175,29 @@
         }
       },
       "coordinate": [
-        12.33323,
-        45.43883
+        12.3333385,
+        45.4387758
       ],
-      "coordinateMethod": "Campiello San Mattio, OpenStreetMap way 498881572, read through the Overpass API; ±40 m. No 1808 church parcel identified.",
-      "coordinateSourceId": "osm-overpass",
+      "coordinateMethod": "Inside the church parcel of San Matteo in the 1808 register (RT, EPFL way/16770), on the long axis of the later church, about 74 m from the nearest edge of the market block and 130 m from its centre. That the first church stood on the site of the later one is inferred (C): the deed of 1156 gives no compass direction.",
+      "coordinateSourceId": "epfl-1808",
       "radiusM": 60,
       "firstSecureDate": {
         "earliest": 1156,
-        "latest": 1157,
+        "latest": 1166,
         "text": {
-          "en": "Founded in February 1156 on a tiny free plot among the stalls (CDV nr. 2250, read through Dorigo, n. 58).",
-          "it": "Fondata nel febbraio 1156 su una minuscola area libera fra le bancarelle (CDV nr. 2250, letto tramite Dorigo, n. 58)."
+          "en": "In February 1156 Leonardo Coronario gave a plot at Rialto on which San Matteo was to be founded (Corner III, pp. 177–178). The deed records the plan to build, not a finished church. The first record read of the church, its parish priests and its confinio is of September 1166 (p. 179), after this edition. No record read says when the church was finished.",
+          "it": "Nel febbraio 1156 Leonardo Coronario donò un terreno a Rialto sul quale si doveva fondare San Matteo (Corner III, pp. 177–178). L’atto registra il progetto di costruire, non una chiesa compiuta. La prima attestazione letta della chiesa, dei suoi pievani e del suo confinio è del settembre 1166 (p. 179), dopo questa edizione. Nessuna fonte letta dice quando la chiesa fu compiuta."
         }
       },
       "sourceIds": [
         "early-1160",
-        "osm-overpass"
+        "epfl-1808",
+        "corner-san-matteo",
+        "corner-san-matteo-1166"
       ],
       "grades": {
         "position": "C",
-        "date": "B",
+        "date": "C",
         "footprint": "D",
         "height": "D",
         "roof": "D"
@@ -915,14 +1205,14 @@
       "anchors": [
         {
           "name": {
-            "en": "the San Matteo church site",
-            "it": "il sito della chiesa di San Matteo"
+            "en": "the inferred site of the church of San Matteo",
+            "it": "il sito ipotizzato della chiesa di San Matteo"
           },
           "coordinate": [
-            12.33323,
-            45.43883
+            12.3333385,
+            45.4387758
           ],
-          "sourceId": "osm-overpass"
+          "sourceId": "epfl-1808"
         }
       ]
     },
@@ -945,8 +1235,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 0.41 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 6. The area occupied by the houses and yards is slightly smaller.",
-              "it": "Il modello individua 0,41 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 6 nuclei. Le case e i cortili occupano una superficie leggermente inferiore."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -1026,8 +1316,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 0.28 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 4.",
-              "it": "Il modello individua 0,28 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 4 nuclei."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -1100,15 +1390,15 @@
         "c1160": {
           "state": "present",
           "text": {
-            "en": "Houses round Santi Filippo e Giacomo, beside the hamlet of San Teodoro.",
-            "it": "Case attorno a Santi Filippo e Giacomo, accanto all’abitato di San Teodoro."
+            "en": "Houses round Santi Filippo e Giacomo, beside the older houses near the former San Teodoro.",
+            "it": "Case attorno a Santi Filippo e Giacomo, accanto alle case più antiche presso l’antica San Teodoro."
           },
           "massing": "default-on",
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 0.47 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 7.",
-              "it": "Il modello individua 0,47 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 7 nuclei."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -1188,8 +1478,8 @@
           "households": {
             "grade": "D",
             "basis": {
-              "en": "The model finds 0.98 ha available within 80 m of the church, outside the areas set aside around the 48 churches of c. 1120. At 14 households per hectare this gives an estimate of 14.",
-              "it": "Il modello individua 0,98 ha disponibili entro 80 m dalla chiesa, fuori dalle aree riservate alle 48 chiese del 1120 circa. Con una densità di 14 nuclei familiari per ettaro si ottiene una stima di 14 nuclei."
+              "en": "The estimate allows 14 households per hectare of available ground within 80 m of the church site, outside the areas reserved for the other churches of c. 1120.",
+              "it": "La stima prevede 14 nuclei familiari per ettaro di terreno disponibile entro 80 m dal sito della chiesa, fuori dalle aree riservate alle altre chiese del 1120 circa."
             },
             "sourceIds": [
               "early-1160",
@@ -1251,5 +1541,56 @@
       ]
     }
   ],
-  "waterAndYards": {}
+  "waterAndYards": {
+    "underWay": {
+      "c1160": [
+        {
+          "value": 25,
+          "range": [
+            15,
+            40
+          ],
+          "area": "rivoalto",
+          "reason": {
+            "en": "Rialto and the basin at c. 1160: as at c. 1000, 15–40 small boats under way, the land-and-water theme’s count; no count for c. 1160 is known.",
+            "it": "Rialto e il bacino intorno al 1160: come intorno al 1000, 15–40 piccole barche in navigazione, il numero del tema su terre e acque; non si conosce un numero per il 1160 circa."
+          }
+        },
+        {
+          "value": 15,
+          "range": [
+            10,
+            25
+          ],
+          "nuclei": [
+            "torcello"
+          ],
+          "reason": {
+            "en": "Torcello at c. 1160: as at c. 1000, 10–25 small boats under way.",
+            "it": "Torcello intorno al 1160: come intorno al 1000, 10–25 piccole barche in navigazione."
+          }
+        }
+      ]
+    },
+    "ships": {
+      "c1160": {
+        "value": 13,
+        "range": [
+          8,
+          20
+        ],
+        "at": {
+          "civitas-strip": 3,
+          "olivolo": 2,
+          "rialto-rise": 2,
+          "grand-canal-bend": 1,
+          "torcello": 5
+        },
+        "reason": {
+          "en": "At c. 1160, as at c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels; no count for c. 1160 is known. No galleys are drawn: no Venetian galley of this date survives to give their form. The hull sizes are assumed from older wrecks; the latest dates from about 1025.",
+          "it": "Intorno al 1160, come intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi; non si conosce un numero per il 1160 circa. Nessuna galea è disegnata: non si conserva alcuna galea veneziana di quest’epoca che ne dia la forma. Le misure degli scafi sono ipotizzate da relitti più antichi; il più recente è del 1025 circa."
+        }
+      }
+    }
+  }
 }

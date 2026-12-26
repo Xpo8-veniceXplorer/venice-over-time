@@ -12,6 +12,7 @@ import { appearanceFor } from '../src/period-materials.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const packet = JSON.parse(read('research/data/early-1000-1100.json'))
+const packet1120 = JSON.parse(read('research/data/early-1120.json'))
 const { data, terrain } = editionInputs('c1100')
 const E = data.parameters.c1100
 const output = JSON.parse(read(outputPath('c1100')))
@@ -51,6 +52,15 @@ const onLaterLand = feature => {
     (ring.some(point => inRing(point, later.ring)) || later.ring.some(point => inRing(point, ring)) ||
       edgesOfRing(ring).some(edge => edgesOfRing(later.ring).some(other => crossing(edge, other)))))
 }
+const meets = (a, b) => a.some(point => inRing(point, b)) || b.some(point => inRing(point, a)) ||
+  edgesOfRing(a).some(edge => edgesOfRing(b).some(other => crossing(edge, other)))
+const toSegment = ([x, y], [[ax, ay], [bx, by]]) => {
+  const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
+  return Math.hypot(ax + t * (bx - ax) - x, ay + t * (by - ay) - y)
+}
+/** The gap between two footprints in metres, 0 where they meet. */
+const gap = (a, b) => meets(a, b) ? 0 : Math.min(...a.flatMap(point => edgesOfRing(b).map(edge => toSegment(point, edge))),
+  ...b.flatMap(point => edgesOfRing(a).map(edge => toSegment(point, edge))))
 const centroid = ring => [0, 1].map(axis => ring.slice(0, -1).reduce((sum, point) => sum + point[axis], 0) / (ring.length - 1))
 const sides = ring => ring.slice(1).map((point, i) => Math.hypot(point[0] - ring[i][0], point[1] - ring[i][1]))
 /** The corners, pulled 1 cm inside, and the middle of a footprint in local metres. */
@@ -78,16 +88,18 @@ test('the Rialto archipelago draws every household of its nuclei at c. 1100, mor
     'research/data/early-lagoon/rivoalto-archipelago.json', 'earlySites'])
 })
 
-test('the civitas stands at 25–40 households per ha in its planned rows, grown with the packet’s civitas density', () => {
+test('the civitas stands at 25–40 households per ha in its planned rows and keeps its households of c. 1000', () => {
   const strip = group('civitas-strip')
   assert.deepEqual(E.densityPerHa.civitas.range, packet.houses.parameters.c1100.densityPerHa.civitas)
   assert.ok(strip.density_per_ha >= 25 && strip.density_per_ha <= 40, `${strip.density_per_ha} per ha`)
   assert.ok(strip.extent_ha >= 9 && strip.extent_ha <= 15, `${strip.extent_ha} ha`)
   assert.equal(strip.planned_rows, true)
-  // The middle of the packet's civitas range rises from 27.5 to 32.5 per ha; the strip's 450 households of c. 1000 rise with it.
-  const middle = edition => packet.houses.parameters[edition].densityPerHa.civitas.reduce((a, b) => a + b) / 2
-  const grown = of(before, 'block-group').find(({ properties }) => properties.setting === 'civitas-strip').properties.households * middle('c1100') / middle('c1000')
-  assert.equal(strip.households, Math.round(grown / 10) * 10)
+  // The settlement of c. 1000 already counts the strip at the density of c. 1100, so its households do not rise again.
+  assert.deepEqual(E.densityPerHa.civitas, data.parameters.c1000.densityPerHa.civitas)
+  const { c1000, c1100 } = data.nuclei.find(({ id }) => id === 'civitas-strip').editions
+  assert.equal(c1100.households.value, c1000.households.value)
+  assert.deepEqual(c1100.households.range, c1000.households.range)
+  assert.equal(strip.households_target, c1100.households.value)
   assert.equal(strip.households, strip.households_target)
 })
 
@@ -245,7 +257,14 @@ test('no building of c. 1100 stands in a lake, salt pan or mill lake, or where t
   }
 })
 
-// Each church the packet marks yes, yes-c or probable at c. 1100, and the site record that draws it.
+const discRule = packet.builtGround.c1100.parts.find(({ id }) => id === 'church-discs')
+// The churches the packet marks yes, yes-c or probable at c. 1100, less those it holds.
+const selected = packet.parishes.filter(({ id, c1100 }) => discRule.eligibleStatuses.includes(c1100) && !discRule.notSelected?.includes(id))
+// The churches carried back from c. 1120: ten the annals burn on 5 April 1106, and San Paternian, whose priest signs in 1097.
+const carriedBack = ['san-provolo', 'san-basso', 'san-geminiano', 'sant-angelo', 'san-maurizio', 'san-vidal', 'san-barnaba', 'san-basilio',
+  'angelo-raffaele', 'san-nicolo-dei-mendicoli', 'san-paternian']
+
+// Each selected church, and the site record that draws it.
 const churchFeatures = {
   'basilica-di-san-marco': 'ducal-basilica', 'san-teodoro': 'san-teodoro-early-church', 'santa-maria-zobenigo': 'santa-maria-zobenigo-early-church',
   'san-gregorio': 'san-gregorio-early-church', 'san-moise': 'san-moise-early-church', 'san-zulian': 'san-zulian-early-church',
@@ -258,40 +277,144 @@ const churchFeatures = {
   'santa-maria-formosa': 'santa-maria-formosa-early-church', 'san-giacomo-di-rialto': 'san-giacomo-di-rialto-early-church',
   'san-cassiano': 'san-cassiano-early-church', 'santa-maria-mater-domini': 'santa-maria-mater-domini-early-church',
   'sant-agata-san-boldo': 'sant-agata-san-boldo-early-church', 'san-samuele': 'san-samuele-early-church',
+  'sant-aponal': 'sant-aponal-early-church', 'san-salvador': 'san-salvador-early-church', 'san-marcuola': 'san-marcuola-early-church',
+  'san-toma': 'san-toma-early-church', 'san-simeone-profeta': 'san-simeone-profeta-early-church', 'san-trovaso': 'san-trovaso-early-church',
+  'san-daniele': 'san-daniele-early-church', 'sant-agnese': 'sant-agnese-early-church',
+  ...Object.fromEntries(carriedBack.map(id => [id, id + '-early-church'])),
 }
 
-test('c. 1100 draws every church the packet marks yes, yes-c or probable, with its date graded from its record', () => {
-  const eligible = packet.parishes.filter(({ c1100 }) => ['yes', 'yes-c', 'probable'].includes(c1100))
-  assert.deepEqual(eligible.map(({ id }) => id).toSorted(), Object.keys(churchFeatures).toSorted())
+test('the made ground of c. 1100 has one 80 m disc for each of the 47 churches selected, Sant’Aponal among them', () => {
+  const { discs } = JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago-c1100.json')).method
+  assert.equal(discs.length, 47)
+  assert.deepEqual(discs.map(([id]) => id).toSorted(), Object.keys(churchFeatures).toSorted())
+  for (const [id, , radius] of discs) assert.equal(radius, 80, id)
+  const [, centre] = discs.find(([id]) => id === 'sant-aponal')
+  assert.deepEqual(centre, packet.parishes.find(({ id }) => id === 'sant-aponal').locator.coordinate)
+})
+
+test('the eleven churches carried back stand at c. 1100 as at c. 1120, dated from their own records', () => {
+  const rule1120 = packet1120.builtGround.c1120.parts.find(({ id }) => id === 'church-discs')
+  const { discs } = JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago-c1100.json')).method
+  const lists = packet1120.fires.lists
+  for (const id of carriedBack) {
+    assert.ok(rule1120.selectedIds.includes(id) && rule1120.carriedToC1100.includes(id) && !rule1120.newAtC1120.includes(id), id)
+    // The annals name ten in the April fire. Only Dandolo adds San Paternian, and its record of 1097 does not need him.
+    const paternian = id === 'san-paternian'
+    assert.deepEqual([lists['1106-04-05'].includes(id), lists['1106-04-05-dandolo-only'].includes(id)], [!paternian, paternian], id)
+    // A priest signed for San Basso in 1093. Which of the two churches he served is inferred.
+    const status = paternian ? 'yes' : id === 'san-basso' ? 'yes-c' : 'probable'
+    assert.equal(packet.parishes.find(parish => parish.id === id)?.c1100, status, id)
+    const { locator } = packet1120.parishes.find(parish => parish.id === id)
+    assert.deepEqual(discs.find(([church]) => church === id)?.[1], locator.coordinate, id)
+
+    const church = churchFeatures[id]
+    const later = earlySiteFeatures('c1120').features.find(({ properties }) => properties.id === church)
+    const feature = sites.get(church)
+    assert.ok(feature, church)
+    assert.equal(feature.properties.kind, id === 'san-basso' ? 'locator' : 'building', church)
+    assert.deepEqual([feature.geometry, feature.properties.kind, feature.properties.height],
+      [later.geometry, later.properties.kind, later.properties.height], church)
+    assert.deepEqual(feature.properties.grades, { ...later.properties.grades, date: paternian ? 'B' : 'C' }, church)
+    for (const locale of ['en', 'it']) {
+      assert.match(feature.properties.note[locale], paternian ? /1097/ : /1106/, `${church} ${locale}`)
+      assert.notEqual(feature.properties.note[locale], later.properties.note[locale], `${church} ${locale}`)
+    }
+    // Volumes keep the neutral fabric of c. 1120, not the edition's default wattle and daub.
+    if (id !== 'san-basso') {
+      for (const part of ['wall', 'roof']) {
+        const [now, then] = ['c1100', 'c1120'].map(era => appearanceFor(era, church)[part])
+        assert.deepEqual([now.value, now.grade], [then.value, then.grade], `${church} ${part}`)
+      }
+    }
+    // The fire supports a church six years before it, not in the editions of c. 1000 and c. 1050.
+    for (const era of ['c1000', 'c1050']) assert.equal(earlySiteRecord(church, era)?.properties.kind, paternian ? 'locator' : undefined, `${church} ${era}`)
+  }
+})
+
+test('Santa Scolastica is probable at c. 1100 but held, with no disc, marker, volume or hamlet', () => {
+  assert.ok(packet1120.fires.lists['1106-04-05'].includes('santa-scolastica'))
+  assert.equal(packet.parishes.find(({ id }) => id === 'santa-scolastica')?.c1100, 'probable')
+  assert.deepEqual(discRule.notSelected, ['santa-scolastica'])
+  const { discs } = JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago-c1100.json')).method
+  assert.ok(!discs.some(([id]) => id === 'santa-scolastica'))
+  assert.deepEqual([...sites.keys()].filter(id => id.includes('scolastica')), [])
+  assert.equal(group('santa-scolastica'), undefined)
+})
+
+test('each church reserve of the 1106 fire holds its own church, whole, and no other', () => {
+  const reserves = E.neverZones.filter(({ id }) => id.endsWith('-church-core'))
+  assert.deepEqual(reserves.map(({ id }) => id.replace('-church-core', '')).toSorted(),
+    ['angelo-raffaele', 'san-barnaba', 'san-basilio', 'san-nicolo-dei-mendicoli', 'san-trovaso', 'san-vidal'])
+  const churches = [...sites.values()].filter(({ properties }) => properties.kind === 'building')
+  for (const { id, polygon, grade } of reserves) {
+    assert.deepEqual(grade, { presence: 'C', outline: 'D' }, id)
+    const ring = polygon.map(toLocal)
+    const inside = churches.filter(({ geometry }) => polygonsOf(geometry).some(([outer]) => meets(outer.map(toLocal), ring)))
+    assert.deepEqual(inside.map(({ properties }) => properties.id), [churchFeatures[id.replace('-church-core', '')]], id)
+    for (const church of inside) assert.ok(probes(church).every(point => inRing(point, ring)), `${church.properties.id} within ${id}`)
+  }
+})
+
+test('the settlement keeps off every selected church volume, its buildings and plots by the site margin', () => {
+  const placed = output.features.filter(({ geometry }) => geometry.type === 'Polygon')
+    .map(({ geometry, properties }) => ({ properties, ring: geometry.coordinates[0].map(toLocal) }))
+    .map(feature => ({ ...feature, box: boxOf(feature.ring) }))
+  const margin = data.parameters.placement.siteMarginM
+  const volumes = Object.values(churchFeatures).map(id => sites.get(id)).filter(feature => feature?.properties.kind === 'building')
+  assert.equal(volumes.length, 45)
+  const close = []
+  for (const { geometry, properties: { id } } of volumes) {
+    for (const ring of polygonsOf(geometry).map(([outer]) => outer.map(toLocal))) {
+      const [w, s, e, n] = boxOf(ring)
+      for (const { properties, ring: other, box } of placed) {
+        if (box[0] > e + margin || box[2] < w - margin || box[1] > n + margin || box[3] < s - margin) continue
+        const between = gap(ring, other)
+        // Landings and hulls need only stay clear. The coordinates are rounded to about 1 cm.
+        const least = ['roof-unit', 'open-plot'].includes(properties.kind) ? margin - 0.05 : 0
+        if (between === 0 || between < least) close.push(`${properties.id} ${between.toFixed(2)} m from ${id}`)
+      }
+    }
+  }
+  assert.deepEqual(close, [])
+})
+
+test('c. 1100 draws 45 of the 47 selected churches as volumes and San Basso and San Teodoro as markers, each date graded from its record', () => {
+  assert.deepEqual(discRule.eligibleStatuses, ['yes', 'yes-c', 'probable'])
+  assert.deepEqual(selected.map(({ id }) => id).toSorted(), Object.keys(churchFeatures).toSorted())
   const land = terrain.editions.c1100.features.filter(({ classes }) => classes[1] === 'land')
-  // No record of 1100 or earlier names these, so they are probable (C) whatever the packet's status says.
-  const probable = new Set(['san-moise', 'san-gregorio', 'san-bartolomeo', 'santi-apostoli', 'basilica-di-san-marco', 'san-nicolo-al-lido'])
-  for (const parish of eligible) {
+  // These records rely on a later account, an identification or continuity from an earlier church.
+  const inferred = new Set(['san-moise', 'san-gregorio', 'san-bartolomeo', 'san-nicolo-al-lido'])
+  for (const parish of selected) {
     const id = churchFeatures[parish.id]
     const feature = sites.get(id)
     assert.ok(feature, `${parish.id}: ${id}`)
     const { grades, kind, label, note, sourceIds } = feature.properties
-    assert.equal(kind, 'building', id)
-    // A church carried from c. 1000 keeps its volume and its appearance there.
-    if (earlySiteRecord(id, 'c1000')) assert.deepEqual(appearanceFor('c1100', id), appearanceFor('c1000', id), id)
+    // San Basso, beside San Marco, is a locator: a volume there could not stand level on its own ground. San Teodoro has
+    // no separate volume after the Contarini rebuilding.
+    assert.equal(kind, ['san-basso', 'san-teodoro'].includes(parish.id) ? 'locator' : 'building', id)
+    // A church drawn as a volume in both editions keeps its appearance of c. 1000. San Paternian was only a locator there.
+    if (kind === 'building' && earlySiteRecord(id, 'c1000')?.properties.kind === 'building') assert.deepEqual(appearanceFor('c1100', id), appearanceFor('c1000', id), id)
     assert.equal(grades.position === 'A' || grades.position === 'C', true, id)
     const expected = parish.id === 'san-samuele' ? 'A'
-      : ['probable', 'yes-c'].includes(parish.c1100) || probable.has(parish.id) ? 'C' : 'B'
+      : ['probable', 'yes-c'].includes(parish.c1100) || inferred.has(parish.id) ? 'C' : 'B'
     assert.equal(grades.date, expected, `${id} date`)
     for (const locale of ['en', 'it']) assert.ok(label[locale] && note[locale], `${id} ${locale}`)
     const { sources } = earlySiteRecord(id, 'c1100')
     assert.ok(sourceIds.every(source => sources[source]?.url.startsWith('https://') && sources[source].rights), id)
-    assert.ok(probes(feature).every(point => land.some(({ geometry }) => inGeometry(point, geometry))), `${id} on land`)
+    const ground = feature.geometry.type === 'Point' ? [toLocal(feature.geometry.coordinates)] : probes(feature)
+    assert.ok(ground.every(point => land.some(({ geometry }) => inGeometry(point, geometry))), `${id} on land`)
   }
   // The new churches of c. 1100 are the generic early church of the editions before, at their parish cores.
-  for (const id of Object.values(churchFeatures).filter(id => !earlySiteRecord(id, 'c1000') && id.endsWith('-early-church'))) {
+  const generic = Object.values(churchFeatures).filter(id => id.endsWith('-early-church') && id !== 'san-basso-early-church' &&
+    earlySiteRecord(id, 'c1000')?.properties.kind !== 'building')
+  for (const id of generic) {
     const { properties } = sites.get(id)
     assert.deepEqual([properties.height, properties.grades.footprint, properties.grades.height, properties.grades.roof], [7, 'C', 'D', 'D'], id)
     const [width, length] = sides(ringOf(sites.get(id))).slice(0, 2).toSorted((a, b) => a - b)
     assert.ok(width >= 12 && width <= 14 && length >= 15 && length <= 20, `${id} ${width.toFixed(1)} × ${length.toFixed(1)} m`)
   }
-  // The churches of c. 1000 that the packet leaves out still stand: San Servolo and San Paternian's locator.
-  for (const id of ['san-servolo-early-church', 'san-paternian-early-church']) assert.ok(sites.has(id), id)
+  // San Servolo, a church of c. 1000 that the packet leaves out, still stands.
+  assert.ok(sites.has('san-servolo-early-church'))
   // Only a parish church outside the detailed sites keeps a D, as at c. 1000, for its unknown height, roof and fabric.
   // The market, vineyard, forum, castle, campanile, Torcello and San Nicolò carry none.
   for (const { properties } of sites.values()) {
@@ -306,15 +429,20 @@ test('c. 1100 draws every church the packet marks yes, yes-c or probable, with i
 test('the Contarini church of 1094 stands with low brick domes beside the old castle, whose plans keep clear of it, with no grade D', () => {
   assert.ok(!sites.has('ducal-first-dorigo') && !sites.has('ducal-first-dorigo-atrium'), 'the first San Marco is gone')
   const basilica = sites.get('ducal-basilica').properties
-  assert.deepEqual(basilica.grades, { position: 'A', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' })
+  assert.deepEqual(basilica.grades, { position: 'A', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'B' })
   assert.equal(basilica.height, 19)
-  assert.match(basilica.note.en, /consecrated in 1094/)
-  assert.match(basilica.note.it, /consacrata nel 1094/)
-  // Only the low brick domes of the Contarini church; no raised domes, west front, horses or later palace.
-  assert.deepEqual(earlyDucalLandmarks('c1100').map(({ id }) => id), ['ducal-basilica'])
+  assert.match(basilica.note.en, /Annales Venetici breves.*dedication on 8 October 1094/)
+  assert.match(basilica.note.it, /Annales Venetici breves.*dedicazione l’8 ottobre 1094/)
+  // The low brick domes and west porch precede the marble front and raised domes.
+  assert.deepEqual(earlyDucalLandmarks('c1100').map(({ id }) => id), ['ducal-basilica', 'ducal-basilica-west'])
   const domes = earlyDucalLandmarks('c1100')[0].build(false)
   assert.equal(domes.name, 'Low masonry domes')
-  assert.ok(!sites.has('ducal-basilica-west') && !sites.has('ducal-basilica-west-marble') && !sites.has('ducal-campanile'))
+  assert.ok(sites.has('ducal-basilica-west') && !sites.has('ducal-basilica-west-marble') && !sites.has('ducal-campanile'))
+  // The west porch is a hypothesis, C throughout, and lower than the church it stands against.
+  const porch = sites.get('ducal-basilica-west').properties
+  assert.equal(porch.kind, 'building')
+  assert.deepEqual(porch.grades, { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' })
+  assert.ok(porch.height > 0 && porch.height < basilica.height, `${porch.height} m`)
   assert.deepEqual(appearanceFor('c1100', 'ducal-basilica').trim.value, 'altinella-brick')
   // The castle is a plan on the ground, without height, clipped where the church stands.
   for (const id of ['ducal-castrum', 'ducal-castrum-towers', 'ducal-castrum-hall']) {
@@ -411,13 +539,25 @@ test('San Samuele is probable in 1050, attested by 1064 and surrounded by inferr
   assert.equal(cluster.editions.c1100.households.grade, 'D')
 })
 
+test('San Lorenzo di Ammiana is present at c. 1100, but no conjectural home or church is drawn there', () => {
+  const entry = data.nuclei.find(({ id }) => id === 'ammiana').editions.c1100
+  assert.deepEqual([entry.state, entry.massing], ['present', 'optional-off'])
+  for (const field of ['households', 'extentHa']) assert.ok(!Object.hasOwn(entry, field), field)
+  assert.deepEqual([...sites.values()].filter(({ properties }) => properties.site === 'san-lorenzo-di-ammiana' && properties.kind === 'building')
+    .map(({ properties }) => properties.id), [])
+  assert.deepEqual(output.features.filter(({ properties }) => properties.setting === 'ammiana').map(({ properties }) => properties.id), [])
+})
+
 test('corrections B: c. 1100 keeps off the later land with its boats under way at Olivolo, and draws the San Salvatore hamlet', () => {
   assert.equal(E.laterLand.kind, 'later-land')
   for (const feature of output.features.filter(({ geometry }) => geometry.type === 'Polygon')) {
     assert.ok(!onLaterLand(feature), feature.properties.id)
   }
-  // The boats under way the later land displaces are refitted at Olivolo, not given to other hamlets, and none is dropped.
-  assert.deepEqual([group('olivolo').under_way, output.summary.waterAndYards.underWay.dropped], [6, 0])
+  // The connected-water and bank-clearance tests leave one of the 25 Rialto boats off Olivolo.
+  const moving = output.features.filter(({ properties }) => properties.item === 'boat-under-way')
+  assert.equal(moving.filter(({ properties }) => properties.setting === 'olivolo').length, 1)
+  assert.equal(group('olivolo').under_way, 1)
+  assert.deepEqual([moving.length, output.summary.waterAndYards.underWay.dropped], [40, 0])
   assert.equal(group('olivolo').households, group('olivolo').households_target)
   assert.deepEqual([group('murano-san-salvatore').households, group('murano-san-salvatore').households_target], [3, 3])
   // c. 1120 keeps its own San Salvatore entry, and neither it nor c. 1160 reads the correction.

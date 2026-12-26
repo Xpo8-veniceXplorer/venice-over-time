@@ -64,8 +64,8 @@ test('c. 700 and c. 840 retain their own household groups, yards and site footpr
   // The outputs of c. 700 and c. 840 without their input hashes, with the Ca’ Foscari courtyard anchor. c. 840
   // keeps off the later land since corrections B, which it reads from a file of its own.
   const pinned = {
-    c700: ['7a51de0ce1ac976af0941bb44d41655492903f6e4c0ad06b0d4f27b0c56c09ea', '80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e'],
-    c840: ['42b5d061b2ed4834c04872ea8fb4d8599bad1623b6122278b287ee0e64c1686a', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
+    c700: ['c191db4ebe11c5c06fc1b1b9b39206db38c56c2bf1747576a02342f083e64e2e', 'f4b7a4c7f1bc2222d6b2dde0291f86bd7498e4b484e9626a65c167ae3e40f1c8'],
+    c840: ['7bd45139071347e002263c46a480ba4918025a1d7a8283310ab6e3eef1f078db', '3841b69e9d73a0e594bc70fc07b5f00b5fa53ef0fcda43085c4569919d149d40'],
   }
   for (const [edition, [content, sites]] of Object.entries(pinned)) {
     const { inputs, ...rest } = JSON.parse(read(outputPath(edition)))
@@ -229,8 +229,9 @@ test('c. 1000 draws the nineteen churches of the church research, fourteen secur
       assert.ok(feature, `${name} ${reading}`)
       const { grades, site, kind, label, note: text, sourceIds } = feature.properties
       assert.equal(grades.position, 'C', name)
-      // A dated record before 1000 names each secure church but San Paternian, read only through a later summary.
-      assert.equal(grades.date, secure.includes(name) && name !== 'San Paternian' ? 'B' : 'C', name)
+      // A dated record before 1000 names each secure church but San Paternian, read only through a later summary. San
+      // Teodoro's record is its fire of 976; that it stands at c. 1000 is inferred.
+      assert.equal(grades.date, secure.includes(name) && !['San Paternian', 'San Teodoro'].includes(name) ? 'B' : 'C', name)
       for (const locale of ['en', 'it']) assert.ok(label[locale] && text[locale], `${name} ${locale}`)
       const { sources } = earlySiteRecord(idFor(reading), 'c1000', reading)
       assert.ok(sourceIds.every(id => sources[id]?.url.startsWith('https://') && sources[id].rights), name)

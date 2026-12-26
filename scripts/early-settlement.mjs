@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
 import { URL, fileURLToPath, pathToFileURL } from 'node:url'
 import { earlySiteFeatures } from '../src/early-sites.js'
-import { corners, heldGround, localPolygons, placeBankStalls, placeSettlement, placeStalls, region, solid, toLngLat, toLocal } from '../src/early-settlement-placement.js'
+import { bounds, corners, heldGround, localPolygons, placeBankStalls, placeSettlement, placeStalls, polygonContains, polygonMeetsQuad, region, solid, toLngLat, toLocal } from '../src/early-settlement-placement.js'
 import { hullOutline, placeWaterAndYards } from '../src/early-settlement-water.js'
 import { churchReadings } from '../src/state.js'
 
@@ -98,7 +98,7 @@ function disc(centre, radius) {
   return [...ring, ring[0]]
 }
 
-function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
+function profileFor(edition, { nucleus, entry, anchors }, data, sources, row) {
   const P = data.parameters
   const E = P[edition]
   const known = ids => [...new Set(ids)].filter(id => Object.hasOwn(sources, id))
@@ -155,7 +155,10 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
   }
   return {
     label: nucleus.name,
-    note: join(entry.text, households?.basis ?? entry.hutBasis, huts),
+    note: join(entry.text, entry.yields?.perHa ? bi(
+      `The model finds ${number(row.discGroundHa, 'en')} ha available within ${entry.yields.discM} m of the church site. At ${entry.yields.perHa} households per hectare this gives an estimate of ${row.households.target}.`,
+      `Il modello individua ${number(row.discGroundHa, 'it')} ha disponibili entro ${entry.yields.discM} m dal sito della chiesa. Con ${entry.yields.perHa} nuclei familiari per ettaro si ottiene una stima di ${row.households.target} nuclei.`
+    ) : households?.basis ?? entry.hutBasis, huts),
     grades: { ...grades, material: P.walls.grade.material, colour: P.walls.grade.colour },
     reasoning,
     // A house a deed records keeps the grades and reasoning the deed gives it; its modelled form keeps the nucleus's.
@@ -257,6 +260,70 @@ function rectOf(geometry) {
   const length = Math.hypot(...along)
   return { centre: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], u: [along[0] / length, along[1] / length],
     halfLength: length / 2, halfWidth: Math.hypot(...across) / 2 }
+}
+
+// The least water at the low level under a boat under way (D). Inferred: src/boat-forms.js gives a flat hull a draught of
+// 0.3 of its freeboard, so 0.09 m for the logboat and 0.12 m for the plank boat, and no source gives either laden. The
+// terrain has one surface for each zone, so this keeps boats off the flats left with a few centimetres.
+export const underWayDepthM = 0.1
+// How far past a cell's edge to look for the next cell. Joined cells share an edge, so this only clears the rounding of
+// their coordinates. Any wider strip of marsh or land parts two waters: under a metre of made ground closes a Rialto pond.
+const joinM = 0.1
+// Diked salt pans and the mill lake are closed basins: no hull enters or crosses one, though a flat may touch their edge.
+const closedBasin = (/** @type {string} */ zone) => /-(salt-pans|mill-lake)$/.test(zone)
+
+/**
+ * The polygons of the cells that pass a test and that a hull can reach from the Adriatic through such cells, in cell order.
+ * @param {any[]} cells Terrain cells, the Adriatic among them. @param {(cell: any) => boolean} passable
+ */
+export function reachedFromSea(cells, passable) {
+  const items = cells.filter(passable).flatMap(cell => localPolygons(cell.geometry).map(polygon => ({ cell, polygon, box: bounds(polygon[0]) })))
+  const reached = new Set(items.filter(({ cell }) => cell.zone === 'adriatic'))
+  const queue = [...reached]
+  let left = items.filter(item => !reached.has(item))
+  while (queue.length && left.length) {
+    for (const ring of queue.pop().polygon) {
+      for (let i = 1; i < ring.length; i++) {
+        const [a, b] = [ring[i - 1], ring[i]]
+        const [w, s, e, n] = bounds([a, b])
+        const near = left.filter(({ box }) => box[0] <= e + joinM && w - joinM <= box[2] && box[1] <= n + joinM && s - joinM <= box[3])
+        const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+        if (!near.length || !length) continue
+        const normal = [-(b[1] - a[1]) / length, (b[0] - a[0]) / length]
+        // A point in every metre of the edge, so the mouth of a narrow creek counts.
+        const steps = Math.ceil(length)
+        for (let k = 0; k < steps; k++) {
+          const at = (k + 0.5) / steps
+          for (const off of [joinM, -joinM]) {
+            const point = [a[0] + (b[0] - a[0]) * at + normal[0] * off, a[1] + (b[1] - a[1]) * at + normal[1] * off]
+            for (const item of near) {
+              if (reached.has(item) || !polygonContains(point, item.polygon)) continue
+              reached.add(item)
+              queue.push(item)
+            }
+          }
+        }
+        left = left.filter(item => !reached.has(item))
+      }
+    }
+  }
+  return items.filter(item => reached.has(item))
+}
+
+/**
+ * The water where ships and boats under way may lie. Ships keep to channels joined to the sea by channels, outside the
+ * excluded zones. A boat under way may cross the flats at the working level, so any water joined to the sea then is open
+ * to it, but it is drawn only where the low level leaves it `underWayDepthM`. Moored and drawn-up boats use neither.
+ * @param {any[]} cells @param {{low: number}} levels @param {Set<string>} excludeShips
+ */
+export function navigableWater(cells, levels, excludeShips) {
+  // The levels and surfaces are whole centimetres.
+  const depthCm = (/** @type {{surfaceM: number}} */ { surfaceM }) => Math.round((levels.low - surfaceM) * 100)
+  return {
+    ships: reachedFromSea(cells, ({ classes, zone }) => classes[1] === 'channel' && !closedBasin(zone) && !excludeShips.has(zone)).map(({ polygon }) => polygon),
+    underWay: reachedFromSea(cells, ({ classes, zone }) => water.includes(classes[1]) && !closedBasin(zone))
+      .filter(({ cell }) => water.includes(cell.classes[0]) && depthCm(cell) >= underWayDepthM * 100).map(({ polygon }) => polygon),
+  }
 }
 
 /** The groups of boats under way in an edition: one, or one for each place the land-and-water theme counts them. */
@@ -398,6 +465,30 @@ export function buildEditions() {
       // The masonry houses of an edition that has them take the domus maior's footprint, two storeys high.
       ...(E.masonry && { masonry: { type: 'elite', width: E.masonry.footprintM[0], length: E.masonry.footprintM[1], eaves: E.masonry.drawnEavesM, storeys: E.masonry.storeys, wall: P.walls.house } }),
     }
+    // An excavated large building with a place of its own, such as the Olivolo building of c. 700, takes its nucleus's first
+    // household. It claims its ground before the houses are placed, and every other building keeps the site margin from it.
+    const excavated = nuclei.flatMap(({ nucleus, entry }) => (entry.fixedBuildings ?? []).filter(({ centre }) => centre).map(record => {
+      if (record.count !== 1 || entry.large !== 1 || eliteCount(entry, E) || entry.yields) {
+        throw new Error(`${nucleus.id}: ${record.id} must be the one large building of a nucleus without two-level houses that does not yield`)
+      }
+      const turn = record.bearingDeg * Math.PI / 180
+      const { width, length, eaves, storeys } = types.large
+      const rect = { centre: toLocal(record.centre), u: [Math.sin(turn), Math.cos(turn)], halfLength: length / 2, halfWidth: width / 2 }
+      const quad = corners(rect)
+      const margin = corners(rect, P.placement.siteMarginM)
+      const [ground, high] = [region(land), region(highLand)]
+      if (!ground.containsQuad(quad) || !solid(ground, rect, E.groundCheck?.spacingM) ||
+        exclusions.some(({ polygon }) => polygonMeetsQuad(polygon, margin))) {
+        throw new Error(`${nucleus.id}: ${record.id} is not wholly on free land in ${edition}`)
+      }
+      exclusions.push({ id: record.id, polygon: [[...quad, quad[0]]] })
+      return { record, building: {
+        id: `${edition}-${nucleus.id}-large-001`, nucleus: nucleus.id, type: 'large', household: 0, quad, rect, eaves, storeys,
+        wall: record.walls, roof: 'reed-thatch', pitch: P.roof.pitchDeg.thatch, row: 0,
+        marshAtHigh: !high.containsQuad(quad) || !solid(high, rect, E.groundCheck?.spacingM),
+        slot: { point: [rect.centre[0] - rect.u[0] * length / 2, rect.centre[1] - rect.u[1] * length / 2], inward: rect.u, setback: 0 },
+      } }
+    }))
     const plannedRows = E.plannedRows && { frontageM: E.plannedRows.frontageM.value, setbacksM: E.plannedRows.setbacksM, periodM: E.plannedRows.periodM }
     const targetOf = ({ nucleus, entry, anchors }) => ({
       id: nucleus.id, anchors: anchors.map(({ coordinate }) => toLocal(coordinate)),
@@ -416,8 +507,8 @@ export function buildEditions() {
       frontageM: E.frontageM.value, setbacksM: P.rows.setbacksM, rowPenaltyM: P.placement.rowPenaltyM, gapM: P.placement.gapM,
       siteMarginM: P.placement.siteMarginM, sampleM: P.placement.sampleM, maxReachM: P.placement.maxReachM, maxDepthM: P.placement.maxDepthM,
       ...(E.groundCheck && { groundCheckM: E.groundCheck.spacingM }),
-      // c. 1160 also keeps every building off the slivers of marsh and flat between two land cells.
-      ...(E.firmGround && { slivers: true }),
+      // The metre grid can miss a narrow strip of marsh between two made-ground cells.
+      slivers: Boolean(E.groundCheck || E.firmGround),
       buildingsPerHousehold: E.buildingsPerHousehold.value,
       landing: { widthM: P.landing.widthM.value, reachM: P.landing.reachM },
       types, houseWidthsM: P.houseFootprintM.drawnWidths, houseLengthsM: P.houseFootprintM.drawnLengths,
@@ -433,18 +524,36 @@ export function buildEditions() {
     // hamlets of c. 1120 claim their ground before the churches new at c. 1160 take theirs.
     const later = nuclei.filter(({ entry }) => entry.yields)
     const first = nuclei.filter(({ entry }) => !entry.yields).map(targetOf)
+    // The generated houses are the households after an excavated building's.
+    for (const { building } of excavated) {
+      const target = first.find(({ id }) => id === building.nucleus)
+      target.households--
+      target.large--
+    }
     const placement = placeSettlement({ edition, land, highLand, canalAxis, water: waterPolygons, exclusions, rules, nuclei: first })
+    for (const { building } of excavated) {
+      for (const other of placement.buildings) if (other.nucleus === building.nucleus && other.household !== null) other.household++
+      placement.buildings.splice(placement.buildings.findIndex(({ nucleus }) => nucleus === building.nucleus), 0, building)
+      const row = placement.report.find(({ id }) => id === building.nucleus)
+      for (const count of [row.households, row.buildings]) {
+        count.placed++
+        count.target++
+      }
+      row.roofedM2 += Math.round(4 * building.rect.halfLength * building.rect.halfWidth)
+      row.roofedSharePct = Math.round(row.roofedM2 / (row.extentHa * 1e4) * 1000) / 10
+      row.densityPerHa = Math.round(row.households.placed / row.extentHa * 10) / 10
+      if (building.marshAtHigh) row.marshAtHigh++
+    }
     const passes = editions.filter(at => later.some(({ nucleus }) => nucleus.introducedIn === at))
     /** @type {((point: number[]) => boolean)[]} */
     const holds = [heldGround({ land, canalAxis, nuclei: first, report: placement.report })]
     for (const at of passes) {
       const group = later.filter(({ nucleus }) => nucleus.introducedIn === at).map(targetOf)
       const standing = [...placement.buildings, ...placement.landings].map(({ id, quad }) => ({ id, polygon: [[...quad, quad[0]]] }))
-      // Hamlets counted from their ground (c. 1160) take the land of their church's disc that no older church's disc
-      // covers, as the packet founds a hamlet where a new disc meets none of the edition before; older nuclei's buildings
-      // and landings stay clear of them.
+      // A new hamlet yields to every other older church disc. San Daniele has a church before it
+      // has a hamlet, so its own disc is available when we first place its houses in c. 1160.
       const counted = group.some(({ perHa }) => perHa) && E.olderDiscs
-      const older = counted ? JSON.parse(read(E.olderDiscs.file)).method.discs.filter(disc => !disc[4])
+      const older = counted ? JSON.parse(read(E.olderDiscs.file)).method.discs.filter(disc => !disc[4] && !group.some(nucleus => nucleus.id === disc[0]))
         .map(([, centre, radius]) => [toLocal(centre), radius]) : []
       const held = counted ? (/** @type {number[]} */ point) => older.some(([[x, y], radius]) => Math.hypot(point[0] - x, point[1] - y) <= radius)
         : holds.length === 1 ? holds[0] : (/** @type {number[]} */ point) => holds.some(holdsPoint => holdsPoint(point))
@@ -475,14 +584,14 @@ export function buildEditions() {
       placement.buildings.push(...stalls)
       placement.report.push(report)
     }
-    const excludeShips = new Set(W.ships.excludeZones)
+    const navigable = navigableWater(cells, terrain.editions[edition].levels, new Set(W.ships.excludeZones))
     const underWay = underWayGroups(W, edition)
     const yards = placeWaterAndYards({
       edition, land, highLand, canalAxis, water: waterPolygons,
-      shipWater: polygonsOf(({ classes, zone }) => classes[1] === 'channel' && !excludeShips.has(zone)),
+      shipWater: navigable.ships.filter(near),
       mudflat: polygonsOf(({ classes }) => classes[1] === 'mudflat'),
       marsh: polygonsOf(({ classes }) => classes[1] === 'marsh'),
-      lowWater: polygonsOf(({ classes }) => water.includes(classes[0])),
+      lowWater: navigable.underWay.filter(near),
       shore: polygonsOf(({ classes }) => ['land', 'marsh'].includes(classes[1])),
       exclusions,
       nuclei: nuclei.map(({ nucleus, anchors }) => {
@@ -514,7 +623,8 @@ export function buildEditions() {
     const group = id => `${edition}-settlement-${id}`
     // The block groups and profiles follow the packet's order of the nuclei, markets among them.
     const ordered = drawnNuclei(edition, data)
-    const profiles = Object.fromEntries(ordered.map(entry => [entry.nucleus.id, profileFor(edition, entry, data, editionSources)]))
+    const profiles = Object.fromEntries(ordered.map(entry => [entry.nucleus.id,
+      profileFor(edition, entry, data, editionSources, placement.report.find(row => row.id === entry.nucleus.id))]))
     const features = []
     for (const { nucleus, entry, anchors } of ordered) {
       const row = placement.report.find(({ id }) => id === nucleus.id)
@@ -538,9 +648,9 @@ export function buildEditions() {
       })
     }
     // A house a deed records is the first of its nucleus's two-level houses with the deed's walls.
-    const fixed = new Map()
+    const fixed = new Map(excavated.map(({ record, building }) => [building.id, record.id]))
     for (const { nucleus, entry } of ordered) {
-      for (const record of entry.fixedBuildings ?? []) {
+      for (const record of (entry.fixedBuildings ?? []).filter(({ centre }) => !centre)) {
         const houses = placement.buildings.filter(building => building.nucleus === nucleus.id && building.type === 'elite' &&
           building.wall === record.walls && !fixed.has(building.id)).slice(0, record.count)
         if (houses.length < record.count) throw new Error(`${nucleus.id}: no two-level house of ${record.walls} for ${record.id}`)

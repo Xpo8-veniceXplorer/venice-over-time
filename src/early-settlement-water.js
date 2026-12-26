@@ -2,9 +2,9 @@
 // of src/early-settlement-placement.js. scripts/early-settlement.mjs feeds both and writes their output to
 // research/data/early-settlement-<edition>.geojson. The app reads only that output, never this module.
 //
-// Gardens and pens stand behind the houses on the firm ground of their nucleus. Moored boats lie beside the
-// landings, wholly on water. Ships moor along deep channels, never in the creeks. Fish fences run along marsh
-// and island edges on the tidal flats, never in a channel. Boats under way keep off the banks.
+// Gardens and pens stand behind the houses on the firm ground of their nucleus, on the same bank as their house.
+// Moored boats lie beside the landings, wholly on water. Ships moor along deep channels, never in the creeks. Fish
+// fences run along marsh and island edges on the tidal flats, never in a channel. Boats under way keep off the banks.
 import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region, settlementOwner, solid, spatialIndex } from './early-settlement-placement.js'
 
 /** @typedef {import('./early-settlement-placement.js').Polygon} Polygon */
@@ -28,11 +28,23 @@ import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region
  *   yards: {gapM: number, depthM: number, stepM: number}}} WaterRules
  */
 
-/** A boat's outline: pointed at both ends, widest a little forward of the middle. @param {Rect} rect */
-export function hullOutline({ centre: [cx, cy], u: [ux, uy], halfLength: l, halfWidth: w }) {
+/**
+ * A hull's outline, the bow first along `u`, pointed at both ends. A boat keeps its full beam from half the way to the
+ * stern to 0.4 of the way to the bow. A ship (`fullBow`) keeps it from 0.4 of the way to the stern to half the way to the
+ * bow, so its bow is the fuller end. That form is inferred, not measured: Pulak and others call the bow of Yenikapı 5
+ * presumably fuller (https://doi.org/10.1111/1095-9270.12083), and no Venetian wreck records it. Both shares are drawing
+ * values (D).
+ * @param {Rect & {fullBow?: boolean}} rect
+ */
+export function hullOutline({ centre: [cx, cy], u: [ux, uy], halfLength: l, halfWidth: w, fullBow = false }) {
   const at = (s, t) => [cx + ux * s - uy * t, cy + uy * s + ux * t]
-  return [at(l, 0), at(0.4 * l, w), at(-0.5 * l, w), at(-l, 0), at(-0.5 * l, -w), at(0.4 * l, -w)]
+  const [fore, aft] = fullBow ? [0.5, -0.4] : [0.4, -0.5]
+  return [at(l, 0), at(fore * l, w), at(aft * l, w), at(-l, 0), at(aft * l, -w), at(fore * l, -w)]
 }
+
+// The clear channel round a ship, in metres. src/early-relief.js draws the ground on a grid of about 3.35 m and blends each
+// height into the next, so a bank or dry flat stands above the water this far into the channel and would heel a hull there.
+const shipClearM = 3.4
 
 /** How many items `count` households call for at one item per `per` households, or `per` items each. */
 const share = (count, per) => Math.round(count / per)
@@ -102,8 +114,10 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
         const across = side * (width + rules.yards.gapM) / 2
         /** @type {Rect} */
         const rect = { centre: [px + ux * depth - uy * across, py + uy * depth + ux * across], u: [ux, uy], halfLength: length / 2, halfWidth: width / 2 }
-        if (!inside(rect, nucleus) || !free(rect, rules.yards.gapM) || !clear(rect) || !land.containsQuad(corners(rect)) ||
+        if (!inside(rect, nucleus) || !free(rect, rules.yards.gapM) || !clear(rect) || !land.containsQuad(corners(rect), true) ||
           !solid(land, rect, rules.groundCheckM)) continue
+        // As with a shed, the way from the house to its plot crosses no creek or marsh.
+        if (!land.containsSegment(house.rect.centre, rect.centre)) continue
         occupy(rect, use)
         const plot = { id: nextId(nucleus.id, use), nucleus: nucleus.id, use, household: house.household, rect,
           marshAtHigh: !highLand.containsQuad(corners(rect)) || !solid(highLand, rect, rules.groundCheckM) }
@@ -144,7 +158,7 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
 
   // Moored boats: alongside each landing, or across its head, one a landing first, then a second while the nucleus needs boats.
   /** @type {{id: string, nucleus: string, kind: 'boat' | 'ship', mooring: 'landing' | 'under-way' | 'ship', type: HullType,
-   *   landing?: string, rect: Rect, drawnUp?: boolean, marshAtHigh: boolean}[]} */
+   *   landing?: string, rect: Rect & {fullBow?: boolean}, drawnUp?: boolean, marshAtHigh: boolean}[]} */
   const boats = []
   const boatType = key => {
     let value = draw(key)
@@ -222,9 +236,9 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
         const away = off + type.beamM / 2
         /** @type {Rect} */
         const rect = { centre: [px + ux * away, py + uy * away], u: [-uy, ux], halfLength: type.lengthM / 2, halfWidth: type.beamM / 2 }
-        if (!shipWater.containsQuad(corners(rect)) || !clear(rect) || !free(rect, rules.ships.gapM)) continue
+        if (!shipWater.containsQuad(corners(rect, shipClearM)) || !clear(rect) || !free(rect, rules.ships.gapM)) continue
         occupy(rect, 'ship')
-        boats.push({ id: nextId(id, 'ship'), nucleus: id, kind: 'ship', mooring: 'ship', type, rect, marshAtHigh: false })
+        boats.push({ id: nextId(id, 'ship'), nucleus: id, kind: 'ship', mooring: 'ship', type, rect: { ...rect, fullBow: true }, marshAtHigh: false })
         row.ships.placed++
         break
       }

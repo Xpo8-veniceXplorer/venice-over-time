@@ -1,31 +1,33 @@
 [
   {
     "id": "c1000-early-square-extent",
-    "areaEditions": ["rivoalto/c1000", "rivoalto/c1100"],
+    "areaEditions": ["rivoalto/c1000", "rivoalto/c1050", "rivoalto/c1100", "rivoalto/c1120", "rivoalto/c1160"],
     "status": "source",
     "text": {
-      "en": "The small square before Ziani’s enlargement in 1172–1178 is drawn as open ground between San Marco and the campanile. Its boundaries and the course of the rio Batario remain uncertain.",
-      "it": "La piazza prima dell’ampliamento di Ziani del 1172–1178 è resa come spazio aperto tra San Marco e il campanile. Restano incerti i suoi limiti e il corso del rio Batario."
+      "en": "The small square before Ziani’s enlargement in 1172–1178 is drawn as open ground from San Marco past the campanile to the rio Batario. Across the later Piazza the rio follows a modern reconstruction (di Lenardo et al. 2025, fig. 1). Its link north to the Rio del Cappello is inferred from the water of 1808. No surveyed bank fixes the rio or the edge of the square.",
+      "it": "La piazza prima dell’ampliamento di Ziani del 1172–1178 è resa come spazio aperto da San Marco, oltre il campanile, fino al rio Batario. Nell’area della futura Piazza il rio segue una ricostruzione moderna (di Lenardo et al. 2025, fig. 1). Il collegamento a nord con il Rio del Cappello è dedotto dall’acqua del 1808. Nessuna sponda rilevata fissa il rio o il margine della piazza."
     },
     "settle": {
-      "en": "A dated core, excavation or deed that bounds the square before 1172, for example a dated paving or fill level under the present Piazza.",
-      "it": "Un carotaggio, uno scavo o un atto datato che delimiti la piazza prima del 1172, per esempio un livello datato di pavimentazione o di riporto sotto la Piazza attuale."
+      "en": "A dated core, excavation or deed that bounds the square before 1172, for example a surveyed bank of the rio Batario or a dated paving or fill level under the present Piazza.",
+      "it": "Un carotaggio, uno scavo o un atto datato che delimiti la piazza prima del 1172, per esempio una sponda rilevata del rio Batario o un livello datato di pavimentazione o di riporto sotto la Piazza attuale."
     },
     "notes": [
       "research/notes/early/settlement-1000.md",
+      "research/notes/early/settlement-1120.md",
       "research/notes/early/early-1000-1100.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "The campanile foundation works of 2009–2012 found, under three paving levels, the bank of a canal crossing the Piazza, probably the rio Batario; the oldest structures are of the late 12th century (La Nuova Venezia, 22 June 2011). The press gives no position or level for the bank. The report, NAVe 1 (2012), pp. 80–87, is sold and was not read. Ammerman and others (2017) date canal fills in cores around the Piazza to AD 600–800 but bound no square.",
-        "it": "I lavori alle fondazioni del campanile del 2009–2012 hanno trovato, sotto tre livelli di pavimentazione, la sponda di un canale che attraversava la piazza, probabilmente il rio Batario; le strutture più antiche sono della fine del XII secolo (La Nuova Venezia, 22 giugno 2011). La stampa non dà posizione né quota della sponda. La relazione, NAVe 1 (2012), pp. 80–87, è a pagamento e non è stata letta. Ammerman e altri (2017) datano al 600–800 d.C. i riempimenti di canali nei carotaggi attorno alla piazza, ma non delimitano la piazza."
+        "en": "Di Lenardo and others (2025, § 3.1) put the rio about 60 m from the basilica, on reconstructions that follow 19th-century surveys. The campanile foundation works of 2009–2012 found, under three paving levels, the bank of a canal crossing the Piazza, probably the rio Batario; the oldest structures are of the late 12th century (La Nuova Venezia, 22 June 2011). The press gives no position or level for the bank. The report, NAVe 1 (2012), pp. 80–87, is sold and was not read. Ammerman and others (2017) date canal fills in cores around the Piazza to AD 600–800 but bound no square.",
+        "it": "Di Lenardo e altri (2025, § 3.1) pongono il rio a circa 60 m dalla basilica, su ricostruzioni che seguono indagini del XIX secolo. I lavori alle fondazioni del campanile del 2009–2012 hanno trovato, sotto tre livelli di pavimentazione, la sponda di un canale che attraversava la piazza, probabilmente il rio Batario; le strutture più antiche sono della fine del XII secolo (La Nuova Venezia, 22 giugno 2011). La stampa non dà posizione né quota della sponda. La relazione, NAVe 1 (2012), pp. 80–87, è a pagamento e non è stata letta. Ammerman e altri (2017) datano al 600–800 d.C. i riempimenti di canali nei carotaggi attorno alla piazza, ma non delimitano la piazza."
       },
       "next": {
         "en": "Read Asta, Bortoletto and others, NAVe 1 (2012), pp. 80–87, for the position and level of the canal bank.",
         "it": "Leggere Asta, Bortoletto e altri, NAVe 1 (2012), pp. 80–87, per la posizione e la quota della sponda del canale."
       },
       "sources": [
+        "https://doi.org/10.3390/heritage8020075",
         "https://www.nuovavenezia.it/cronaca/venezia-ritrovato-lantico-rio-batarioscorreva-in-piazza-san-marco-l5it7ekf",
         "https://www.torrossa.com/it/resources/an/2995787",
         "https://www.cambridge.org/core/journals/antiquity/article/beneath-the-basilica-of-san-marco-new-light-on-the-origins-of-venice/FDA5F093BCB35B9484E577A8539BC358"
