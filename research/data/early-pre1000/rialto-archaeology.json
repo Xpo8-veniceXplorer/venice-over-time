@@ -22,21 +22,21 @@
           "locator": "pp. 124-126 and n. 8",
           "evidence": "excavation",
           "grade": "A",
-          "modelUse": "Position about [12.3247, 45.4439] (OSM node 14270342501 for the palace, courtyard about 20 m west, +/-20 m). Date grade A for a used brushwood surface, not a building. Do not show land here in c. 700; a wet bank edge with a brushwood standing is possible from the late 8th century."
+          "modelUse": "Pit PT02 centred on [12.32479, 45.44368] +/-3 m: fig. 1 registered to the palace footprint, OpenStreetMap relation 2298573 (method in the land-and-water-use register). This replaces [12.3247, 45.4439] +/-20 m, about 25 m to the north. Date grade A for a used brushwood surface, not a building. Do not show land here in c. 700. At c. 840 show a wet brushwood surface at the water's edge, with no pen, fence or garden."
         },
         {
-          "claim": "A reed (Typha) laid surface US 2006 raised the area above water, dated 893-1155 (2 sigma; 944-1052 at 71%). A row of vertical stakes US 2016, 892-1152 (940-1050 at 72.7%), is read as a pen for animals; coprophilous fungi in US 2006 and 2014 support stalling of livestock.",
-          "locator": "pp. 126-127, 138-139 and nn. 10, 13",
+          "claim": "A reed (Typha) laid surface US 2006 was meant to raise the area above water, though its plant and pollen remains still show strong fresh and salt water influence. It is dated 893-1155 (2 sigma; 944-1052 at 71%). A row of vertical stakes US 2016, 892-1152 (940-1050 at 72.7%), is read as perhaps a pen for animals (C); coprophilous fungi in US 2006 and 2014 support stalling of livestock.",
+          "locator": "pp. 126-127, 138-139; pp. 140-141, nn. 10, 13",
           "evidence": "excavation",
           "grade": "A",
-          "modelUse": "c. 1000: show emerged open ground with a stake fence (pen) and garden, not houses, at the canal edge. Fence: vertical stakes without horizontal ties, east-west."
+          "modelUse": "c. 1000 and c. 1050, the likeliest range: show damp open ground with a reed mat and a stake fence (pen, C), with no houses and no garden. At c. 1100 the fence is possible but less likely. Fence: vertical stakes without horizontal ties, east-west; its line is not registered (+/-5 m, C) and the pen's size is D."
         },
         {
-          "claim": "The authors conclude that by the end of the first millennium the zone was emerged ground, probably garden or open vegetated ground, and that in the central medieval centuries the area was parcelled into emerged plots of mixed housing, garden and stock use facing shallow canals, velme and barene. Diet from the late 8th to 12th century: millet and panic, vegetables, chestnuts, walnuts, grapes, peaches, figs; cattle, sheep or goats kept for secondary products.",
+          "claim": "The authors conclude that by the end of the first millennium the zone was emerged ground, probably garden or open vegetated ground (p. 127), but their conclusions add that no particular crops seem to have been grown there, that the foods seem to have come from elsewhere and that the area was used to stable livestock (p. 139). They add that in the central decades of the Middle Ages the area was parcelled into emerged plots of mixed housing, garden and stock use facing shallow canals, velme and barene. Diet from the late 8th to 12th century: millet and panic, vegetables, chestnuts, walnuts, grapes, peaches, figs; cattle, sheep or goats kept for secondary products.",
           "locator": "pp. 127, 138-139",
           "evidence": "excavation",
           "grade": "C",
-          "modelUse": "Cannaregio canal edge at c. 1000: low land with gardens, pens and marsh margins, scattered rather than built-up. No continuous frontage."
+          "modelUse": "Cannaregio canal edge at c. 1000: low damp ground with pens and marsh margins, scattered rather than built-up. No continuous frontage. Assert no garden on this plot: the report offers it only as an alternative to open vegetated ground."
         },
         {
           "claim": "The archival record puts the urban development of the Cannaregio canal sector in the 13th-14th century, with the early residential and productive nuclei between the Grand Canal bank and the Ponte delle Guglie; the palace plot belongs to that oldest nucleus. The 13th-century wall footing USM 2000 has oak and alder piles with heads at -0.60 m.",
@@ -46,7 +46,7 @@
           "modelUse": "Masonry on this plot starts in the 13th century. Nothing masonry before c. 1200."
         }
       ],
-      "limits": "Small windows dug for a building project to -2.20 m; the deposit is fragmented by modern works. Wide radiocarbon ranges. The pen and garden readings are the authors' interpretation of a few square metres. CC BY 4.0 on Zenodo."
+      "limits": "Small windows dug for a building project to -2.20 m; the deposit is fragmented by modern works. Wide radiocarbon ranges. The pen is the authors' interpretation of one pit of about 4.9 x 2.3 m, and a garden is only one of two uses they suggest. CC BY 4.0 on Zenodo."
     },
     {
       "id": "dada-negrelli-2025-olivolo-preview",
@@ -227,11 +227,11 @@
       "relevance": "high",
       "findings": [
         {
-          "claim": "The Olivolo excavation began as a 3 x 6 m trench about 15 m south of the apse of San Pietro and reached 115 m2 by 1989, with a western extension towards the church in 1992. The top of the lagoon-bottom silt (Period 1) lies at -1.90 to -2.20 m; two large squared posts at -1.75/-1.80 m; a mortared foundation of sesquipedal bricks without piles at -1.60 to -2.00 m.",
+          "claim": "The Olivolo excavation began as a 3 x 6 m trench about 15 m south of the apse of San Pietro and reached 115 m2 by 1989, with a western extension towards the church in 1992. The top of the lagoon-bottom silt (Period 1) lies at -1.90 to -2.20 m; two large squared posts at -1.75/-1.80 m. A separate, undated wall foundation, US 288, of mortared sesquipedal bricks without piles, lies at -1.60 to -2.00 m; Tuzzato thought it probably older than all the other masonry. It does not belong to the Period 3 square building.",
           "locator": "pp. 8-14, citing Tuzzato 1991, 1993, 1994",
           "evidence": "excavation",
           "grade": "A",
-          "modelUse": "Olivolo trench locator about 15 m south of the apse of San Pietro, near [12.3602, 45.4343] (+/-30 m); early surfaces 1.6-2.2 m below present mean sea level."
+          "modelUse": "Olivolo trench locator about 15 m south of the apse of San Pietro, near [12.3602, 45.4343] (+/-30 m). The levels are those of Period 1 deposits and US 288. Do not use them as the floor level of the square building, which these pages do not give."
         },
         {
           "claim": "Period 2: a Typha-leaf floor 4-6 cm thick, then four successive timber bank structures, parallel and stepping west to east about 2 m and 1.5 m apart, each lasting about ten years, dated in Tuzzato's account from the 6th to the start of the 7th century. They widened the east shore of the island step by step. A marine rise drowned the first use surface before resettlement.",
@@ -241,11 +241,11 @@
           "modelUse": "Olivolo east shore c. 600-700: a revetted bank of posts and inclined beams, advancing eastward in steps of 1.5-2 m. The revised sequence (Gliozzo et al. 2025) moves this period to the late 6th to late 7th century."
         },
         {
-          "claim": "Period 3: a first square timber building on four post pits, 3.4-3.6 m a side, with a yellow beaten-silt floor and a Roman-brick hearth 0.80 x 0.90 m; replaced by a building about 7 m square (four times the area) on footings of reused brick, roof tile and stone bonded with clay, with a floor of thin alternating silt and shell layers, later extended west to a rectangle. An infant was buried in an amphora beside a wall. The Heraclius tremissis and three seals came from its demolition layers.",
-          "locator": "pp. 20-23",
+          "claim": "Period 3: four foundation pits, probably for timber posts, mark a first square structure 3.4-3.6 m a side with a yellow beaten-silt floor and a Roman-brick hearth 0.80 x 0.90 m. A square room with sides of about 7 m replaced it, on clay-bonded footings of reused brick, roof tile and stone, with a floor of thin alternating silt and shell layers. In a second phase the building was enlarged west, or a room was added there, making a rectangle with no visible partition; no length is given. Traces of an older brick foundation run parallel, just over 1 m west of the square building's west wall and beneath the building; they are not the added room. Tuzzato dated the square building to the first half of the 7th century. The Heraclius tremissis and three seals came from the layers over its remains. An infant was buried in an amphora west of wall US 19 and parallel to it, mouth to the south.",
+          "locator": "pp. 20-22 and figs 8-9, citing Tuzzato 1991, p. 99, and 1993, pp. 73-74",
           "evidence": "excavation",
           "grade": "A",
-          "modelUse": "Olivolo c. 700-800: one building about 7 x 7 m (later about 7 x 10 m), low masonry footing of reused brick with timber walls above; earlier hut 3.5 m square. Footprint dimensions A, placement C."
+          "modelUse": "Olivolo c. 700: one square building about 7 m a side, 5.70 m inside (Ardizzon 1996), on a low footing of reused brick, probably with timber walls above. The 3.4-3.6 m post structure is earlier and lies under it, so never draw both. The west room is a later phase: its size is unknown (D), and no source read gives 10 m. Square dimensions A as recorded, date and placement C, exact bearing not established."
         },
         {
           "claim": "Period 4 has no structures: after the 8th century no building was found in the trench, the big building was robbed of its bricks, and mixed soils read as garden or orchard accumulated from the 9th to the 14th century. Tuzzato links the clearance to the cathedral works and reads the ground east of the apse as kept open for a garden, with a cemetery north of the church; an adult female burial lay to the south.",
@@ -255,7 +255,44 @@
           "modelUse": "Olivolo c. 840 and c. 1000: open garden ground east and south of the cathedral; no house massing in the 15-30 m behind the apse."
         }
       ],
-      "limits": "A thesis summarising Tuzzato's preliminary notes and unpublished reports; the period dates are the original ones, partly superseded by the 2025 monograph. Radiocarbon results on the 1992 posts were not found by the author."
+      "limits": "A thesis summarising Tuzzato's preliminary notes and unpublished reports; the period dates are the original ones, partly superseded by the 2025 monograph. Radiocarbon results on the 1992 posts (US 276 and US 287) were not found by the author. The thesis does not say whether the 7 m is an outside measurement. Pages 7-26 re-read on 26 December 2026 in the Internet Archive capture of 28 December 2025; the plan in fig. 9 was not measured."
+    },
+    {
+      "id": "ardizzon-1996-olivolo-coarse-ware",
+      "citation": "V. Ardizzon, \"Recipienti in ceramica grezza da San Pietro di Castello (Venezia). Indagini archeologiche 1989-1992\", in V. Ardizzon and M. Bortoletto, \"Recipienti in ceramica grezza dalla laguna di Venezia\", in G. P. Brogiolo and S. Gelichi (eds), Le ceramiche altomedievali (fine VI-X secolo) in Italia settentrionale: produzione e commerci, SAP, Mantova 1996, pp. 33 ff.",
+      "url": "https://www.saplibri.it/download/534/5b62ee48e840/07-ceramiche-altomed-in-italia-settentrionale.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Period 3 has at least two buildings, one over the other. Four foundation pits, probably for timber posts, outline the older one, 3.40 x 3.60 m, with a brick hearth of about 0.90 x 0.80 m. Fills then prepared the ground for the second, whose complete perimeter was found for one square room measuring 5.70 x 5.70 m inside. At least one other room was added on its west side. The walls, of reused Roman brick, had been almost wholly robbed.",
+          "locator": "p. 37",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Olivolo c. 700: a room 5.70 m square inside. Set beside Tuzzato's sides of about 7 m, read as the outside, this implies walls of about 0.65 m (our inference, C). The west room is later and has no published size here."
+        },
+        {
+          "claim": "Ardizzon places the building's abandonment probably after the cathedral was built in 830-841. Finds from Periods 1-3 are dated only broadly to the 5th-7th centuries. The abandonment layers held three seals of the 6th and 7th centuries, a Heraclius tremissis and a Constans II 40-nummi piece of 655-658. A floor of the remodelled last phase held coins of 542-552 and 552-565. An amphora of the late 6th to first half of the 7th century, under a floor level, held an infant burial.",
+          "locator": "pp. 36-38",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "These finds do not fix the construction date: the coins and seals are residual or come from abandonment layers. Keep the building's presence at c. 700 at C."
+        },
+        {
+          "claim": "The wall foundation found in the west part of the excavation belongs to Period 1, the oldest level, not to the Period 3 buildings. Favero and Vinals's reconstructed sea level rose from -1.60 to -1 m between the 5th and the 8th-9th century and settled at about -1.30 m while the main settlement phases developed. The excavation covered about 130 m2 in all.",
+          "locator": "pp. 36-37, notes 1 and 4",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "The -1.30 m is an ancient sea level, not a floor. The summary gives no floor level for the square room."
+        }
+      ],
+      "limits": "Only pp. 33-38 were read, on 26 December 2026. A preliminary summary within a pottery study, based on Tuzzato's stratigraphy; the 1992 results had not yet been fully revised. It gives no bearing."
     },
     {
       "id": "percivaldi-2024-san-geminiano",
@@ -584,11 +621,11 @@
       "relevance": "high",
       "findings": [
         {
-          "claim": "The 2021-2024 reassessment of the Olivolo sequence (Dadà and Negrelli 2025) gives Period 1 waterfront structures (4th to mid-6th century), Period 2 roads linking a building to the lagoon (end of 6th to end of 7th century), and Period 3 a new building of at least two rooms, probably timber above foundations of brick, roof tile and reused stone, with clay-packed floors (beginning of 8th to beginning of 9th century). The building was abandoned before or around the construction of the nearby cathedral; it may have been the residence of a magister militum or an archive.",
+          "claim": "The 2021-2024 reassessment of the Olivolo sequence (Dadà and Negrelli 2025) gives Period 1 waterfront structures (4th to mid-6th century), Period 2 roads linking a building to the lagoon (end of 6th to end of 7th century), and Period 3 a new building of at least two rooms, probably timber above foundations of brick, roof tile and reused stone, with clay-packed floors (beginning of 8th to beginning of 9th century). It replaced an earlier building that was dismantled. The article gives no room sizes, levels or bearing. The building was abandoned before or around the construction of the nearby cathedral; it may have been the residence of a magister militum or an archive.",
           "locator": "introduction and fig. 1",
           "evidence": "excavation",
           "grade": "C",
-          "modelUse": "Olivolo c. 700-800: one public or elite building of at least two rooms on a brick and stone footing; by c. 840 it is gone and the cathedral stands nearby."
+          "modelUse": "Olivolo in the 8th century: one public or elite building of at least two rooms on a brick and stone footing. At c. 700 it stands on the boundary between Periods 2 and 3, so its presence is C. The two rooms describe the whole period and do not show that the west room stood by c. 700. By c. 840 the building is gone and the cathedral stands nearby."
         },
         {
           "claim": "Olivolo lies near the port entrance, sheltered by the ancient barrier islands of Sant'Erasmo and Sant'Elena. Its glass includes the earliest plant-ash glass of the 8th century in the lagoon and Levantine natron glass only in later phases.",
@@ -1010,14 +1047,14 @@
       "relevance": "medium",
       "findings": [
         {
-          "claim": "By the 982 donation the monks received the church of San Giorgio 'with all its building, books, treasure and vineyard' and the marshes belonging to it; Olmo reports a small church from 790. The 10th-century complex was rebuilt after the fire and earthquake of 1205 and 1229. No archaeological evidence of the medieval complex is available; geophysical tests were still to be made.",
+          "claim": "By the 982 donation the monks received the church of San Giorgio 'with all its building, books, treasure and vineyard' and the marshes belonging to it; Olmo reports a small church from 790. The authors infer a substantial 13th-century rebuilding of the 10th-century complex after a fire and an earthquake, which they date to 1205 and 1229 from Sansovino (1581). No archaeological evidence of the medieval complex is available; geophysical tests were still to be made.",
           "locator": "pp. 60-61, 74",
           "evidence": "document",
           "grade": "B",
           "modelUse": "San Giorgio c. 1000: one small church with monastic buildings, a vineyard and marsh; no other settlement on the island. Form unknown (D)."
         }
       ],
-      "limits": "Architectural history from documents; the 790 date is a 17th-century tradition."
+      "limits": "Architectural history from documents; the 790 date is a 17th-century tradition. Sansovino's 1229 is a date for the earthquake, not for a completed rebuilding; INGV's CFTI5Med (event 00089) places the earthquake that damaged one side of the monastery on 25 December 1222."
     },
     {
       "id": "forti-thesis-archaeobotany",
