@@ -92,7 +92,8 @@ export function steeringTriangles(outline, freeboard, base = 0) {
   const length = Math.hypot(bow[0] - stern[0], bow[1] - stern[1])
   const [ux, uy] = [(bow[0] - stern[0]) / length, (bow[1] - stern[1]) / length]
   const [shaft, blade, rake] = [0.15, 0.45, 0.6]
-  return [[outline[middle - 1], 1], [outline[middle + 1], -1]].flatMap(([quarter, side]) => {
+  return [1, -1].flatMap(side => {
+    const quarter = outline[middle - side]
     // Where the shaft crosses the gunwale, two fifths of the way from the full beam to the stern, clear of the planks.
     const [x, y] = [0, 1].map(axis => quarter[axis] + (stern[axis] - quarter[axis]) * 0.4 + [-uy, ux][axis] * side * shaft)
     const at = (/** @type {number} */ z, along = 0) => {
