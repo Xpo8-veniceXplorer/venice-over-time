@@ -92,8 +92,12 @@ export async function publish(input) {
       : await readFile(join(copy, manifestName), 'utf8'))
     if (manifest.version !== version) throw new Error('Manifest does not name release ' + version)
     const paths = [...manifest.files.map(([path]) => path), manifestName]
-    if (!restoring) {
+    // A version names its files' contents, so a release that is already stored, such as after a
+    // change to the guides alone, needs no second upload.
+    const uploaded = list(bucket, `releases/${version}/`)
+    if (!restoring && !paths.every(path => uploaded.has(`releases/${version}/${path}`)))
       await upload(copy, scratch, paths, prefix)
+    if (!restoring) {
       const plain = join(scratch, 'pages')
       const written = await writePages(copy, plain, version)
       if (written.length)

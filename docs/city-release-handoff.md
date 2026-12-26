@@ -191,11 +191,15 @@ The atlas's host is `https://venicethroughtime.venicexplorer.com/`, built by [`i
 
 ```sh
 aws cloudformation deploy --region us-east-1 --template-file infra/aws/atlas.yml \
-  --stack-name vx-old-map --parameter-overrides HostedZoneId=<venicexplorer.com zone ID> \
+  --capabilities CAPABILITY_IAM --stack-name vx-old-map --parameter-overrides HostedZoneId=<venicexplorer.com zone ID> \
   DomainName=venicethroughtime.venicexplorer.com
 ```
 
-Publish a verified build, or make an earlier release current again by its manifest version. The script uploads each file with the headers `serve.mjs` sends, checks that every manifested file is stored, and only then switches `current`. Earlier release directories stay, so open tabs and shared links keep working. A switch reaches CloudFront's edge in about a minute and settles within about two. Until then, a new visitor can land on either release, and each is complete. A 200 MB build took 7–20 minutes to upload from the owner's connection.
+Every push to `main` builds and publishes the atlas ([Deploy](../.github/workflows/deploy.yml)). It runs CI first unless the pull request already passed it on the same files, then checks that the new release answers. It signs in with the stack's `DeployRole`, which only runs on `main` can use and which can add and switch releases but not change the stack. The repository variable `AWS_DEPLOY_ROLE` holds the role's ARN, the stack's `DeployRole` output. When a change to `infra/aws/atlas.yml` reaches `main`, someone signed in to AWS updates the stack with the command above. Until then each run publishes its release but ends red.
+
+To restore an earlier release, run the second command below. The next push to `main` publishes `main` again, so revert the fault there too.
+
+The same script publishes a verified build by hand, or makes an earlier release current again by its manifest version. The script uploads each file with the headers `serve.mjs` sends, checks that every manifested file is stored, and only then switches `current`. Earlier release directories stay, so open tabs and shared links keep working. A switch reaches CloudFront's edge in about a minute and settles within about two. Until then, a new visitor can land on either release, and each is complete. A 200 MB build took 7–20 minutes to upload from the owner's connection.
 
 ```sh
 node scripts/release/publish-aws.mjs dist
