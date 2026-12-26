@@ -89,7 +89,7 @@ Today draws 13,000 people in the historic city, the owner's choice of 14 Decembe
 | 1997 | 68,600 | A | 18,725 | 18,725 | 1.3882 |
 | Today | 47,625 | A | 13,000 | 13,000 | 0.9633 |
 
-421 and c. 540 have no residents in the future city, so they draw no one there. The bake aims 3% above each target and leaves out the surplus passers-by in a seeded order, so every edition holds its target exactly.
+For 421 and c. 540 the atlas has no secure evidence of settlement in the future historic centre. The estimate of zero there is a modelling assumption (D). The bake aims 3% above each target and leaves out the surplus passers-by in a seeded order, so every edition holds its target exactly.
 
 ## Editions
 
@@ -97,8 +97,8 @@ The totals include the passers-by and the islands. The last column lists the tra
 
 | Edition | People | Kinds of work |
 | --- | ---: | --- |
-| 421 | 24 | Porters at Altinum's harbour gate |
-| c. 540 | 71 | Porters at Altinum and on Torcello's quay; salt workers and fishers at Lio Piccolo, conjectural |
+| 421 | 0 | No workplace located securely enough for this date |
+| c. 540 | 47 | 18 porters at Torcello, 17 salt workers and 12 fishers at Lio Piccolo. The two Lio Piccolo groups are conjectural. |
 | c. 700 | 291 | Gardeners and herders of the conjectural settlement |
 | c. 840 | 1341 | Gardeners and herders of the conjectural settlement |
 | c. 1000 | 4025 | Gardeners and herders of the conjectural settlement |
@@ -118,7 +118,9 @@ The totals include the passers-by and the islands. The last column lists the tra
 
 ### 421 and c. 540
 
-No picture survives from before 900, so these people rest on archaeology and documents. At Altinum the porters illustrate the movement of materials in the district of the Roman gate. Its channel had filled in the early second century and a kiln replaced the warehouse in the third or fourth. Bank works reported just west of the gate suggest fifth-century activity. Neither the exact work sites nor any sixth-century use of the landing is known ([ArcheoVeneto](https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144), [Paiano and Delpozzo, § 2.3](https://hdl.handle.net/10278/5118007)). In c. 540 more stand on Torcello's late antique quay by the port warehouse ([Calaon 2019](https://iris.unive.it/handle/10278/3725838)). Cassiodorus tells the maritime tribunes in 537–538 that their whole effort goes into the salt pans and that they live chiefly on fish ([Variae XII.24](https://fontesistrie.eu/537_CV3)), so salt workers with rakes and fishers with the catch stand at Lio Piccolo, beside the salt works and fish pond the atlas draws by conjecture. Those pans lie on tidal flat below the working water, so the workers stand on the island's dry shore next to them, and the card marks them conjectural.
+The 421 map draws no workers. Neither early edition puts porters at the Roman harbour gate of Altinum. Its channel had filled in the early second century and a kiln replaced the warehouse in the third or fourth. Bank works reported just west of the gate suggest fifth-century activity. Neither the exact work sites nor any sixth-century use of the landing is known ([ArcheoVeneto](https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144), [Paiano and Delpozzo, § 2.3](https://hdl.handle.net/10278/5118007)). A possible warehouse at [I Portoni](../early/north.md#altinum) may belong to the late Roman period. It gives no firm date for loading at that site either.
+
+In c. 540 porters stand on Torcello’s late antique quay by the possible warehouse ([Calaon 2019](https://iris.unive.it/handle/10278/3725838)). Cassiodorus tells the maritime tribunes in 537–538 that their whole effort goes into the salt pans and that they live chiefly on fish ([Variae XII.24](https://fontesistrie.eu/537_CV3)), so salt workers with rakes and fishers with the catch stand at Lio Piccolo, beside the salt works and fish pond the atlas draws by conjecture. Those pans lie on tidal flat below the working water, so the workers stand on the island's dry shore next to them, and the card marks them conjectural.
 
 ### c. 700 to c. 1100
 
