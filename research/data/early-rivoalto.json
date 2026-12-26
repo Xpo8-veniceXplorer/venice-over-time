@@ -5,6 +5,19 @@
       "url": "https://doi.org/10.1017/S0033822200047251",
       "rights": "Citation only."
     },
+    "pignatelli-2014": {
+      "title": "Olivia Pignatelli · Venise, de sa fondation à son apogée comme puissance maritime (2014), p. 103",
+      "url": "https://hal.science/hal-02143854",
+      "rights": { "en": "Citation only.", "it": "Solo citazione." }
+    },
+    "saame-before-1000": {
+      "title": {
+        "en": "SAAME · Venetian deeds before 1000, documents 1–36",
+        "it": "SAAME · Documenti veneziani anteriori al Mille, nn. 1–36"
+      },
+      "url": "https://saame.it/fonte/documenti-veneziani/",
+      "rights": { "en": "Citation only.", "it": "Solo citazione." }
+    },
     "meadows-2018-supplement": {
       "title": "Meadows, Martinelli and Fozzati · Early settlement chronology, supplementary models (2020 update)",
       "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
@@ -404,8 +417,8 @@
           "it": "Teatro Malibran · legni datati"
         },
         "note": {
-          "en": "Structure E cross-matches to year 212 of the floating eastern Veneto oak chronology. Its oak timbers keep the bark edge, so year 212 is their felling year. Tree rings date the structure itself. Radiocarbon calibration puts it roughly in the mid to later 7th century. The ground patch marks the theatre site approximately. The trench plan and the length and survival of the bank at exactly AD 700 are unresolved. Year 212 is a relative tree-ring year, not AD 212. Dated timber does not establish an exposed timber facade, roof material or a continuous reclaimed bank at this date.",
-          "it": "La struttura E corrisponde all’anno 212 della cronologia fluttuante del rovere dell’area veneta orientale. I suoi legni di rovere conservano l’ultimo anello sotto la corteccia, quindi l’anno 212 è quello dell’abbattimento. Gli anelli datano la struttura stessa. La calibrazione radiocarbonica la colloca all’incirca tra la metà e la seconda parte del VII secolo. L’area piana indica la posizione approssimativa del sito del teatro. La planimetria dello scavo, la lunghezza della sponda e la sua persistenza esattamente nel 700 restano da chiarire. L’anno 212 è un anno relativo della sequenza dendrocronologica, non il 212 d.C. Il legno datato non dimostra la presenza di una facciata lignea, il materiale di una copertura o una sponda bonificata continua a questa data."
+          "en": "The oak timbers of Structure E retain the bark edge. Their last ring matches year 212 of the regional oak sequence, a relative date. Pignatelli reports felling in autumn–winter 661/662 at the Malibran. The 2002 calibration places the last ring of the entire sequence at AD 699 ± 21 years. This uncertainty also applies to the felling date. The marker gives the approximate position of the excavation. The length of the bank and how much survived around 700 remain uncertain.",
+          "it": "I legni di quercia della struttura E conservano l’ultimo anello sotto la corteccia. Corrisponde all’anno 212 della sequenza regionale delle querce, una data relativa. Pignatelli colloca l’abbattimento al Malibran nell’autunno-inverno 661/662. La calibrazione del 2002 data l’ultimo anello dell’intera sequenza al 699 ± 21 anni d.C. La stessa incertezza vale per la data di abbattimento. Il segno indica la posizione approssimativa dello scavo. Restano incerte la lunghezza della sponda e la parte che si conservava intorno al 700."
         },
         "grades": {
           "position": "C",
@@ -416,6 +429,7 @@
           "date": "A"
         },
         "sourceIds": [
+          "pignatelli-2014",
           "meadows-2018-supplement",
           "meadows-2012-ca-foscari",
           "osm-malibran"
@@ -494,8 +508,8 @@
           "it": "Ex Cinema San Marco · opere di sponda"
         },
         "note": {
-          "en": "Excavators recorded piles and bank works near the former Cinema San Marco. For post US1282 the 2012 study gives ring 191 at the heartwood–sapwood boundary. Adding 11–40 estimated missing rings gives felling rings 202–231 in the floating oak chronology, broadly in the seventh century. The updated supplement repeats the estimate and also prints 201 in one model comment. The dated post is a structural timber of the works. The marker uses published vicinity maps. The trench position, extent of the works and their condition around 700 are uncertain.",
-          "it": "Lo scavo presso l’ex Cinema San Marco ha documentato pali e opere di sponda. Per il palo US1282 lo studio del 2012 indica l’anello 191 al limite tra durame e alburno. Aggiungendo gli 11–40 anelli mancanti stimati si ottengono gli anelli di abbattimento 202–231 della cronologia fluttuante del rovere, indicativamente nel VII secolo. Il supplemento aggiornato ripete la stima e in un commento al modello riporta anche 201. Il palo datato è un elemento strutturale delle opere. Il segno si basa sulle mappe d’insieme pubblicate. Restano incerti la posizione della trincea, l’estensione delle opere e il loro stato intorno al 700."
+          "en": "For piles with the last ring under the bark, Pignatelli reports felling in autumn–winter 691/692. The 2002 calibration places the end of the regional oak sequence at AD 699 ± 21 years, with the same uncertainty for this felling date. Post US1282 has a separate estimate. The 2012 study adds 11–40 missing rings to ring 191 at the heartwood–sapwood boundary, giving years 202–231 of the relative sequence. The updated supplement uses that range despite a comment giving 201. The trench position, extent of the bank works and their condition around 700 are uncertain.",
+          "it": "Per i pali che conservano l’ultimo anello sotto la corteccia, Pignatelli colloca l’abbattimento nell’autunno-inverno 691/692. La calibrazione del 2002 data la fine della sequenza regionale delle querce al 699 ± 21 anni d.C. La stessa incertezza vale per questa data di abbattimento. Per il palo US1282 la stima è distinta. Lo studio del 2012 aggiunge 11–40 anelli mancanti all’anello 191, al limite tra durame e alburno, ottenendo gli anni 202–231 della sequenza relativa. Il supplemento aggiornato usa questo intervallo benché un commento riporti 201. Restano incerti la posizione della trincea, l’estensione delle opere di sponda e il loro stato intorno al 700."
         },
         "grades": {
           "position": "C",
@@ -506,6 +520,7 @@
           "date": "A"
         },
         "sourceIds": [
+          "pignatelli-2014",
           "meadows-2018-supplement",
           "meadows-2012-ca-foscari",
           "fozzati-bortoletto-2022",
@@ -921,8 +936,8 @@
           "it": "San Moisè · prima chiesa"
         },
         "note": {
-          "en": "John the Deacon, writing about 1000, says that Christopher, plebanus of San Moisè, became bishop of Olivolo in the 810s or 820s, so the church stood by c. 840 (date C). Gelichi, Ferri and Moine count it among the few 9th-century churches round the San Marco basin. The volume stands at the San Moisè parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. The ground under it joins the 7th-century bank works at the former Cinema San Marco; its outline is schematic.",
-          "it": "Giovanni Diacono, che scriveva intorno al 1000, racconta che Cristoforo, pievano di San Moisè, divenne vescovo di Olivolo negli anni Dieci o Venti del IX secolo: la chiesa esisteva dunque intorno all’840 (data C). Gelichi, Ferri e Moine la contano tra le poche chiese del IX secolo intorno al bacino di San Marco. Il volume sorge sul nucleo parrocchiale di San Moisè, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. Il terreno sotto la chiesa si unisce alle opere di sponda del VII secolo dell’ex Cinema San Marco; il suo perimetro è schematico."
+          "en": "John the Deacon, writing around 1000, says that Christopher, parish priest of San Moisè, became bishop of Olivolo in the 810s or 820s. None of the 36 Venetian deeds before 1000 in the SAAME collection names the church. Its presence around 840 is inferred from the chronicle (date C). Gelichi, Ferri and Moine count it among the few 9th-century churches round the San Marco basin. The volume stands at the San Moisè parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). The model omits a bell tower. The ground under it joins the 7th-century bank works at the former Cinema San Marco; its outline is schematic.",
+          "it": "Giovanni Diacono, che scriveva intorno al Mille, racconta che Cristoforo, pievano di San Moisè, divenne vescovo di Olivolo negli anni Dieci o Venti del IX secolo. Nessuno dei 36 documenti veneziani anteriori al Mille nella raccolta SAAME nomina la chiesa. La sua presenza intorno all’840 si deduce dalla cronaca (data C). Gelichi, Ferri e Moine la contano tra le poche chiese del IX secolo intorno al bacino di San Marco. Il volume sorge sul nucleo parrocchiale di San Moisè, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Il modello omette il campanile. Il terreno sotto la chiesa si unisce alle opere di sponda del VII secolo dell’ex Cinema San Marco; il suo perimetro è schematico."
         },
         "grades": {
           "position": "C",
@@ -933,6 +948,7 @@
           "date": "C"
         },
         "sourceIds": [
+          "saame-before-1000",
           "john-the-deacon",
           "gelichi-ferri-moine-2017-churches",
           "dorigo-1995-equilo",
@@ -1010,8 +1026,8 @@
           "it": "San Gregorio · prima chiesa"
         },
         "note": {
-          "en": "John the Deacon says that two conspirators were hanged near the church of San Gregorio in the 820s, so it stood by c. 840 (date C); in 897 the iron chain across the mouth of the Grand Canal ended there. Gelichi, Ferri and Moine place it at the mouth of the Grand Canal among the few 9th-century churches round the San Marco basin. The volume stands at the San Gregorio parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it. Dorsoduro was reclaimed only after 864, so the church stands on a small patch of ground in the tidal flats; its outline is schematic.",
-          "it": "Giovanni Diacono racconta che due congiurati furono impiccati presso la chiesa di San Gregorio negli anni Venti del IX secolo: la chiesa esisteva dunque intorno all’840 (data C); nell’897 vi terminava la catena di ferro tesa alla foce del Canal Grande. Gelichi, Ferri e Moine la collocano alla foce del Canal Grande tra le poche chiese del IX secolo intorno al bacino di San Marco. Il volume sorge sul nucleo parrocchiale di San Gregorio, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile. Dorsoduro fu bonificato solo dopo l’864, perciò la chiesa sorge su una piccola area emersa tra le velme; il suo perimetro è schematico."
+          "en": "John the Deacon, writing around 1000, places the hanging of two conspirators near San Gregorio in the 820s. He also records the chain that ended here in 897. None of the 36 Venetian deeds before 1000 in the SAAME collection names the church. Its presence around 840 is inferred from the chronicle (date C). Gelichi, Ferri and Moine place it at the mouth of the Grand Canal among the few 9th-century churches round the San Marco basin. The volume stands at the San Gregorio parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). The model omits a bell tower. Dorsoduro was reclaimed only after 864, so the church stands on a small patch of ground in the tidal flats; its outline is schematic.",
+          "it": "Giovanni Diacono, che scriveva intorno al Mille, racconta che due congiurati furono impiccati presso San Gregorio negli anni Venti del IX secolo. Ricorda anche la catena che nell’897 terminava qui. Nessuno dei 36 documenti veneziani anteriori al Mille nella raccolta SAAME nomina la chiesa. La sua presenza intorno all’840 si deduce dalla cronaca (data C). Gelichi, Ferri e Moine la collocano alla foce del Canal Grande tra le poche chiese del IX secolo intorno al bacino di San Marco. Il volume sorge sul nucleo parrocchiale di San Gregorio, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Il modello omette il campanile. Dorsoduro fu bonificato solo dopo l’864, perciò la chiesa sorge su una piccola area emersa tra le velme; il suo perimetro è schematico."
         },
         "grades": {
           "position": "C",
@@ -1022,6 +1038,7 @@
           "date": "C"
         },
         "sourceIds": [
+          "saame-before-1000",
           "john-the-deacon",
           "gelichi-ferri-moine-2017-churches",
           "dorigo-1995-equilo",

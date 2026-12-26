@@ -36,6 +36,9 @@ test('c. 540 Notes distinguish Cassiodorus’s letter from the manuscript transc
       : /Dorigo questioned whether.*Venetian Lagoon.*remain uncertain/)
     assert.ok(markup.includes(`href="${fontes}"`))
     assert.ok(markup.includes(`href="${dorigo}"`))
+    assert.match(markup, /O’Donnell.*538.*Bjornlie.*540/)
+    assert.ok(markup.includes('faculty.georgetown.edu/jod/texts/cassbook/chap4.html'))
+    assert.ok(markup.includes('content.ucpress.edu/title/9780520297364/9780520297364_intro.pdf'))
     assert.ok(markup.includes(escape(locale === 'it'
       ? 'Solo collegamento alla fonte. Diritti di riproduzione da verificare.'
       : 'Source link only. Reproduction rights are unconfirmed.')))
