@@ -304,9 +304,9 @@ test('Ammiana’s first two editions show dated locators with source limits in b
     ['421', 'ammiana-late-roman-villa', ['ammiana-2007-early-layers', 'ammiana-rosada-zabeo'],
       /beaten-lime surface.*exposure in 421 are uncertain.*tesserae.*redeposited.*grade D/,
       /battuto di calce.*se fosse in vista nel 421.*tessere musive.*ridepositati.*grado D/],
-    ['c540', 'ammiana-reclamation', ['ammiana-reclamation-summary', 'ammiana-castratium-gelichi'],
-      /reclamation followed flooding.*around 540 uncertain \(grade D\).*later building on pillars/,
-      /bonifica del VI secolo seguì.*intorno al 540 \(grado D\).*successivo edificio su pilastri/],
+    ['c540', 'ammiana-reclamation', ['ammiana-reclamation-summary', 'ammiana-castratium-gelichi', 'ammiana-modrzewska-2016'],
+      /reclamation after flooding.*house remained in use.*seventh or eighth century.*uncertain \(grade D\)/,
+      /bonifica nel VI secolo.*casa rimase in uso.*VII o VIII secolo.*intorno al 540 \(grado D\)/],
   ]
   for (const [eraId, id, sourceIds, en, it] of phases) {
     const { properties, sources } = earlySiteRecord(id, eraId)
@@ -333,6 +333,21 @@ test('Ammiana’s first two editions show dated locators with source limits in b
       const card = earlyFeatureCard(id, eraId, undefined, locale)
       assert.match(card, evidence)
       for (const sourceId of sourceIds) assert.ok(card.includes(`href="${escape(sources[sourceId].url)}"`))
+    }
+  }
+})
+
+test('Ammiana distinguishes the age of reused amphorae, burials and habitation', () => {
+  for (const locale of ['en', 'it']) {
+    const it = locale === 'it'
+    const graves = earlyFeatureCard('ammiana-cemetery', 'c700', undefined, locale)
+    assert.match(graves, it ? /Anfore del VI secolo.*VIII o IX secolo/ : /Sixth-century amphorae.*eighth or ninth century/)
+    const note = id => placeForEra(id, 'early-ammiana', locale).observations[0]
+    assert.match(note('c840').text[locale], it ? /lastra di pietra.*isole vicine/ : /stone slab.*neighbouring islands/)
+    assert.equal(note('c840').citations.filter(c => c.url === 'https://fontesistrie.eu/840_PL').length, 1)
+    for (const id of ['c1000', 'c1050']) {
+      assert.match(note(id).text[locale], it ? /uso funerario.*XI secolo/ : /burial use.*eleventh century/)
+      assert.ok(note(id).citations.some(c => c.url === note('c840').url))
     }
   }
 })
