@@ -101,6 +101,28 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 self.assertEqual("fusina-embankment" in zones, era == "c1346")
                 self.assertEqual("brenta-southern" in zones, era == "c1346")
 
+    def test_sant_erasmo_opens_by_the_southwest_tip_towards_san_nicolo(self):
+        tip = project(Point(12.395, 45.448))
+        for era, approach in (("c1346", "san-nicolo-inlet"), ("1500", "san-nicolo-southern-bend")):
+            terrain = self.terrain[era]
+            with self.subTest(era=era):
+                port = next(g for f, g in terrain if f["zone"] == "sant-erasmo-port")
+                nicolo = next(g for f, g in terrain if f["zone"] == approach)
+                barrier = next(g for f, g in terrain if f["zone"] == "sant-erasmo")
+                self.assertTrue(port.disjoint(barrier))
+                self.assertLess(port.distance(tip), 150)
+                self.assertTrue(port.contains(project(Point(12.393, 45.451))))
+                for f, g in terrain:
+                    if f["zone"] == "sant-erasmo-inlet":
+                        self.assertGreater(port.distance(g), 2000)
+                # Before the closure the currents meet. The later Garzina separates them.
+                if era == "c1346":
+                    self.assertGreater(port.boundary.intersection(nicolo.boundary).length, 0)
+                else:
+                    self.assertTrue(port.disjoint(nicolo))
+                for scenario in range(3):
+                    self.assertTrue(surfaces(terrain, scenario, "channel").covers(port.union(nicolo)))
+
     def test_brenta_runs_west_of_the_bank_and_reaches_volpego(self):
         terrain = self.terrain["c1346"]
         bank = project(self.medieval["medieval-fusina-embankment"])

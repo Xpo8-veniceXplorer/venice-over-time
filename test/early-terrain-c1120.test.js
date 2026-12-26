@@ -199,15 +199,15 @@ test('c. 1120 partitions the map at every water level, with sources and grades f
 
 // The terrain and settlement outputs of the editions before c. 1120, which it must leave byte for byte.
 const pinned = {
-  'early-lagoon/geometry.json': 'ea90c71d60c1c796278565b07daf1f492188d5b935efd9b4c758a5004c00750b',
-  'early-lagoon/geometry-c1100.json': '265d7bbbd53ac26198e72c5be14143a1eb8b562f8ae55a3bcd01cf78752e6537',
+  'early-lagoon/geometry.json': '6a1063ce4989762af965d647c53b82d3badad0eef254471057529e206d8374dc',
+  'early-lagoon/geometry-c1100.json': '5d9401622f24986488ad1bb1a27412db9b80de45939d7c0a852f9f137c59a19b',
   'early-lagoon/rivoalto-archipelago-c1000.json': '7826554cb5da9fa56e43d5e9c90662c17282361c3476546eae8c34ba7d6b9ec9',
   'early-lagoon/rivoalto-archipelago-c1100.json': '86ded0aef35542674393b3924c6787cf38c239a3e6c801b1fd86c8f98e61c9cc',
   'early-lagoon/waterway-banks.json': '459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03',
-  'early-settlement-c700.geojson': 'cb35d1b78328c50fc9b6867a137500361621ef6d4abaf3e697133756e1172d67',
-  'early-settlement-c840.geojson': 'd785ce3396180099d8999c3857b7a1bf5fb3f0cc67918c0df700e33abb35125f',
-  'early-settlement-c1000.geojson': 'b52545deaece600185dedb2c80bf5c14461678831d89b366aee349e84c6a59b9',
-  'early-settlement-c1100.geojson': 'ffb73e8848c10c2866eab949d984ac6587444df99716c707bbde96287ed3c8f9',
+  'early-settlement-c700.geojson': 'cfc78e32f958540340633aa8f4d64456aa0c163ebc2fc5e047a5aa2ca9513f50',
+  'early-settlement-c840.geojson': '8903e8255ae869f9145f5b3d79fd3d039c5717e6b2e26df1fce27a17f25ff042',
+  'early-settlement-c1000.geojson': 'cd56957828a85bbf6a374dc25af576330905409f56d58e35b07a92cbd7929106',
+  'early-settlement-c1100.geojson': '019a39fa2c17bed597bbc496f33e3ca6548a3aa690092fe5c9e3797c14b43c67',
 }
 
 test('adding c. 1120 leaves the earlier terrain and settlement outputs byte for byte, and writes c. 1120 to files of its own', () => {

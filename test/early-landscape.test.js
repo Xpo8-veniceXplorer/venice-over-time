@@ -181,8 +181,37 @@ test('river corridors reflect the modelled Piave and Brenta chronology', () => {
   assert.ok(hasZone('c1200', 'brenta-sant-ilario'))
   assert.equal(hasZone('c1346', 'brenta-sant-ilario'), false)
   assert.ok(hasZone('c1346', 'brenta-southern'))
-  assert.ok(hasZone('c1346', 'sant-erasmo-inlet'))
-  assert.ok(hasZone('c1346', 'san-nicolo-inlet'))
+})
+
+test('the Vignole inlet and the conjectural northeastern break have separate dates and evidence', () => {
+  for (const era of Object.keys(earlySeaLevels)) {
+    const { features } = earlyLandscape(era)
+    const breaks = features.filter(f => f.properties.zone === 'sant-erasmo-inlet')
+    assert.ok(breaks.length, era)
+    for (const { properties: p } of breaks) {
+      assert.match(p.label.en, /Conjectural opening/)
+      assert.match(p.label.it, /Bocca ipotetica/)
+      assert.equal(p.grades.position, 'D')
+      assert.equal(p.grades.date, 'D')
+      assert.ok(!p.sourceIds.includes('zendrini-ports'))
+    }
+    const ports = features.filter(f => f.properties.zone === 'sant-erasmo-port')
+    const dated = era === 'c1346' || era === '1500'
+    assert.equal(ports.length, dated ? 1 : 0, era)
+    if (!dated) continue
+    const nicolo = features.find(f => f.properties.zone === (era === 'c1346' ? 'san-nicolo-inlet' : 'san-nicolo-southern-bend'))
+    for (const { properties: p } of [ports[0], nicolo]) {
+      assert.deepEqual([p.grades.position, p.grades.date, p.grades.footprint, p.grades.height, p.grades.roof], ['C', 'C', 'D', 'D', 'N'])
+      assert.ok(p.sourceIds.includes('zendrini-ports'), p.id)
+      assert.ok(p.note.en && p.note.it)
+    }
+    for (const lang of ['en', 'it']) {
+      const { note } = ports[0].properties
+      assert.match(note[lang], era === 'c1346' ? /1349.+Vignole.+1350.+1351/ : /1360.+1362.+Garzina.+1500/)
+      assert.match(nicolo.properties.note[lang], /Fuosa/)
+      assert.match(earlyLandscapeSources['zendrini-ports'].note[lang], /1350.+1410/)
+    }
+  }
 })
 
 test('unknown water scenarios reproduce the working classifications and styling', () => {

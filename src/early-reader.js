@@ -1107,7 +1107,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
       ${rivoalto421Notes(locale)}` : ''}
     ${feature ? `${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
     ${terrainReference && !feature ? `<h3>${h(t.terrainSources)}</h3>
-      ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
+      ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557', 'zendrini-ports']
         .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
     ${waterEvidence(terrainId, locale)}</div>`
 }

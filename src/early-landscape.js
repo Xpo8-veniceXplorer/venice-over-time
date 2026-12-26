@@ -497,7 +497,7 @@ const medievalLagoonZones = new Set([
   'adriatic', 'altinum', 'ammiana', 'ammiana-motta', 'brenta-sant-ilario', 'brenta-southern', 'costanziaco', 'fusina-embankment',
   'costanziaco-la-cura', 'east-barrier', 'lagoon', 'landward-marsh', 'lido-barrier', 'mainland', 'malamocco-inlet',
   'murano-flats', 'northern-margin', 'san-francesco-marsh', 'san-francesco-monastery-ground', 'san-nicolo-inlet',
-  'san-nicolo-shore', 'sant-erasmo', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-cathedral-ground', 'torcello-channel',
+  'san-nicolo-shore', 'sant-erasmo', 'sant-erasmo-inlet', 'sant-erasmo-port', 'sile-inflow', 'torcello-cathedral-ground', 'torcello-channel',
   'torcello-delta', 'torcello-shore', 'treporti-flats', 'western-flats',
 ])
 // The barrier's lagoon front at the San Nicolò monastery (research/data/early-lagoon/landforms.py).
@@ -535,6 +535,30 @@ const rivoaltoEarlyZones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south', 'rivoalto-creeks', 'rivoalto-marsh-islands',
 ])
+const northeastOpening = {
+  en: 'The model leaves a break at the northeast end of the Sant’Erasmo barrier. Its position, width, depth and date are conjectural. No dated evidence identifies a port here.',
+  it: 'Il modello lascia un varco all’estremità nordorientale del cordone di Sant’Erasmo. Posizione, larghezza, profondità e data sono ipotetiche. Nessuna testimonianza datata identifica qui un porto.',
+}
+
+const inletTerrain = {
+  'c1346-sant-erasmo-port-1': {
+    en: 'In 1349 Venice considered closing the inlet between the Vignole marshes and Sant’Erasmo. This is the first record Zendrini found, three years after this map. His reconstruction for 1350 shows the channel meeting the approach to San Nicolò. The inlet is inferred here. Its banks and depth are unknown. Work on the closure was underway in 1351.',
+    it: 'Nel 1349 Venezia valutò di chiudere la bocca fra le paludi delle Vignole e Sant’Erasmo. È la prima notizia trovata da Zendrini, tre anni dopo la data della carta. Nella sua ricostruzione del 1350 il canale incontra l’accesso a San Nicolò. Qui la presenza della bocca è dedotta. Sponde e profondità sono ignote. Nel 1351 i lavori di chiusura erano in corso.',
+  },
+  'c1346-san-nicolo-inlet-1': {
+    en: 'Zendrini reconstructs the approach to Venice around 1350 with the outer channel, the Fuosa, running east. He suggests that the outgoing currents from Sant’Erasmo and San Nicolò met at nearly a right angle. The 1349 record reports silting at the Punta de Cadelle. The angle, banks and depth around 1346 remain uncertain.',
+    it: 'Nella ricostruzione di Zendrini per il 1350 il canale esterno di accesso a Venezia, la Fuosa, corre verso levante. Secondo una sua ipotesi le correnti di riflusso di Sant’Erasmo e San Nicolò si incontravano quasi ad angolo retto. Il documento del 1349 riferisce di interramenti alla punta de Cadelle. Angolo, sponde e profondità intorno al 1346 restano incerti.',
+  },
+  '1500-sant-erasmo-port-1': {
+    en: 'In 1360 Venice ordered a gap of forty paces in the barrier across the inlet. Inspectors saw the completed opening in July 1362. The Garzina piling was intended to keep the currents apart. The model shows separate approaches around 1500. The forty paces apply to the earlier works. The width and depth in 1500 remain unknown.',
+    it: 'Nel 1360 Venezia ordinò di aprire un varco di quaranta passi nello sbarramento della bocca. Nel luglio 1362 gli ispettori videro l’apertura ultimata. La palificata della Garzina doveva separare le correnti. Il modello mostra gli accessi distinti intorno al 1500. I quaranta passi si riferiscono ai lavori precedenti. Larghezza e profondità nel 1500 restano ignote.',
+  },
+  '1500-san-nicolo-southern-bend-1': {
+    en: 'Zendrini describes the outer channel, the Fuosa, turning gradually from east to south as it shoaled. He links this change to the growing use of Malamocco by loaded ships. The bend shown here is approximate. Its course and depth in 1500 are unknown.',
+    it: 'Zendrini descrive il canale esterno, la Fuosa, che col progressivo interramento piegò da levante a mezzogiorno. Collega questo mutamento al crescente uso di Malamocco da parte delle navi cariche. La curva qui indicata è approssimativa. Tracciato e profondità nel 1500 sono ignoti.',
+  },
+}
+
 const brentaTerrain = {
   'c1200-brenta-sant-ilario-1': {
     en: 'The Brenta reached the Sant’Ilario delta after the cut of 1143. A mouth near Santa Marta was closed in 1191. Its identification with the older branch is probable. This band shows the direction of inflow near Fusina. The separate mouths, the width and the depth around 1200 remain uncertain.',
@@ -653,7 +677,8 @@ export function earlyLandscape(eraId, water = 'working') {
         : eraId === 'c1100' ? terrain1100Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1120' ? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone]
         : eraId === 'c1160' ? terrain1160Notes[properties.zone] ?? terrain1120Notes[properties.zone] ?? terrain1000Notes[properties.zone] : undefined
-      const medievalNote = brentaTerrain[properties.id] ?? (eraId === 'c1200' && cannaregio1200Terrain[properties.zone])
+      const northeast = properties.zone === 'sant-erasmo-inlet'
+      const medievalNote = inletTerrain[properties.id] ?? brentaTerrain[properties.id] ?? (eraId === 'c1200' && cannaregio1200Terrain[properties.zone])
       const giudeccaNote = giudeccaTerrain[properties.zone]
       // On the natural archipelago the 2002 survey and the archipelago explain their own cells; a row's general note follows.
       const ownNote = natural.has(eraId)
@@ -675,6 +700,7 @@ export function earlyLandscape(eraId, water = 'working') {
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
           sourceIds: natural.has(eraId) && properties.zone === 'lagoon' ? [...properties.sourceIds, 'bathymetry2002']
+            : properties.id === 'c1346-san-nicolo-inlet-1' ? ['zendrini-ports', ...properties.sourceIds]
             : eraId === 'c1050' && properties.zone === 'rivoalto-made-ground' ? [...properties.sourceIds, 'besta-torcello', 'kehr-torcello']
             : eraId === 'c1100' && properties.zone === 'rivoalto-made-ground' ? [...properties.sourceIds, 'besta-torcello', 'kehr-torcello', 'annales-venetici-breves']
             // On the natural archipelago the drawn islands and Olivolo keep only the archipelago's firm ground.
@@ -710,6 +736,7 @@ export function earlyLandscape(eraId, water = 'working') {
             } : {}),
             ...(builtGround ? { roof: 'N' } : {}),
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
+            ...(northeast ? { position: 'D', date: 'D' } : {}),
             ...(natural.has(eraId) ? bathymetryGrades[properties.zone] : {}),
             ...(after1000.has(eraId) ? terrain1000Grades[properties.zone] : {}),
             ...(eraId === 'c1160' ? terrain1160Grades[properties.zone] : {}),
@@ -725,6 +752,7 @@ export function earlyLandscape(eraId, water = 'working') {
           ...(giudeccaNote ? { note: giudeccaNote } : {}),
           ...(ownNote ? { note: ownNote } : {}),
           ...(rivoalto540 ? { note: withOwn(rivoalto540Limit) } : northScenario ? { note: withOwn(northScenarioNote) } : {}),
+          ...(northeast ? { note: northeastOpening } : {}),
           ...(medievalGround ? { note: medievalRivoaltoGround } : medievalCanal ? { note: medievalGrandCanal } : {}),
           ...(lidoTerrainGrades[reviewed] ? { note: withOwn({
             en: 'Schematic research preview: the exact phase boundary, date and elevation are unresolved. Position C means broad regional orientation only; named inlet alignments remain D. Water scenarios describe model sensitivity, not dated flooding or abandonment.',

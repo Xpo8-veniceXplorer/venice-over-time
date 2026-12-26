@@ -500,7 +500,7 @@ test('terrain sources show the translated notes with their original citations', 
     const reference = { water: 'working', terrainReference: true }
     const panels = [
       [earlyLandscapeCard('', era, reference, locale), [
-        'woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557', ...earlySeaLevels['1500'].sourceIds,
+        'woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557', 'zendrini-ports', ...earlySeaLevels['1500'].sourceIds,
       ]],
       [earlyEditionNotes(era, locale), earlySeaLevels[era.id].sourceIds],
     ]
