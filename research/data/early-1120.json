@@ -427,6 +427,22 @@
       "note": "Santo Stefano and San Martino are named alongside Sant’Erasmo on the shore and a San Cipriano. The last name cannot locate the later priory from Metamauco."
     },
     {
+      "id": "ammiana-1096",
+      "label": {
+        "en": "A dispute at Cenegia remembered at Torcello",
+        "it": "Una lite a Cenegia ricordata a Torcello"
+      },
+      "earliest": 1096,
+      "latest": 1096,
+      "primaryRecord": "Roberti I, pp. 148–149 no. 4, cited by Castagnetti, November 1096.",
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Castagnetti, notes 153–159. The date is that of Bono Aurio’s recollection. The first judgment was earlier. The grounds and the parish church have no plan here."
+    },
+    {
       "id": "torcello-campanile-11th",
       "label": {
         "en": "Torcello campanile built",
@@ -494,6 +510,38 @@
       "grade": "C",
       "secondaryOnly": true,
       "note": "Interior; not drawn. It shows the church in use the year before the fires."
+    },
+    {
+      "id": "ammiana-1105",
+      "label": {
+        "en": "Salt pans leased to partners from Lido Albo",
+        "it": "Saline concesse in locazione ai consorti di Lido Albo"
+      },
+      "earliest": 1105,
+      "latest": 1105,
+      "primaryRecord": "Codice diplomatico veneziano, July 1105, cited by Castagnetti.",
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Castagnetti, note 160, gives the parties. No precise position is inferred for the works."
+    },
+    {
+      "id": "altino-estates",
+      "label": {
+        "en": "Estates at Altino in a disputed privilege",
+        "it": "Terre ad Altino in un privilegio discusso"
+      },
+      "earliest": 1105,
+      "latest": 1106,
+      "primaryRecord": "Privilege attributed to Paschal II for Bishop Stefano, Besta, pp. 441–442.",
+      "sourceIds": [
+        "besta-torcello"
+      ],
+      "grade": "C",
+      "secondaryOnly": false,
+      "note": "The copy gives 1105. Besta discusses Paschal II at Guastalla in 1106 and questions the rota. No estate or settlement boundary is drawn."
     },
     {
       "id": "fire-1106-january",

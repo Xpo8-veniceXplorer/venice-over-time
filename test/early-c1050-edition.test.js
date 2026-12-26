@@ -189,15 +189,36 @@ test('the Altino oath is later evidence in c. 1050 and the decree dates the next
     const before = placeForEra('c1050', 'early-altinum', locale).observations[0]
     assert.equal(before.year, 1050)
     assert.match(before.text[locale], it ? /1024.*decreto successivo.*1052.*incerto l’anno/ : /1024.*later decree.*1052.*year uncertain/)
-    for (const id of ['c1100', 'c1120', 'c1160']) {
+    const later = placeForEra('c1100', 'early-altinum', locale)
+    assert.equal(later.type, 'locator')
+    const [decree] = later.observations
+    assert.equal(decree.year, 1052)
+    assert.match(decree.text[locale], it ? /14 gennaio.*Vitale.*Sant’Ilario.*a Treviso/ : /14 January.*Vitale.*Sant’Ilario.*at Treviso/)
+    assert.equal(decree.url, packet.sources['altino-oath'].url)
+    assert.ok(decree.citations.some(({ url }) => url === packet.sources['altino-decree'].url))
+    for (const id of ['c1120', 'c1160']) {
       const place = placeForEra(id, 'early-altinum', locale)
       assert.equal(place.type, 'locator')
-      const [decree] = place.observations
-      assert.equal(decree.year, 1052)
-      assert.match(decree.text[locale], it ? /14 gennaio.*Vitale.*Sant’Ilario.*a Treviso/ : /14 January.*Vitale.*Sant’Ilario.*at Treviso/)
-      assert.equal(decree.url, packet.sources['altino-oath'].url)
-      assert.ok(decree.citations.some(({ url }) => url === packet.sources['altino-decree'].url))
+      const [estates] = place.observations
+      assert.equal(estates.year, 1106)
+      assert.match(estates.text[locale], it ? /1105.*1106.*dubita.*autenticità/ : /1105.*1106.*questions.*authenticity/)
+      assert.match(estates.url, /nuovoarchiviovenetons27/)
     }
+  }
+})
+
+test('Ammiana separates San Lorenzo from San Felice and dates the two fishing hearings', () => {
+  const list = histories['early-ammiana'].find(row => row.year === 1064)
+  assert.equal(list.grade, 'A')
+  for (const locale of ['en', 'it']) {
+    const notes = id => placeForEra(id, 'early-ammiana', locale).observations[0].text[locale]
+    assert.match(list.text[locale], /San Lorenzo.*Piave.*1164.*1064/)
+    assert.doesNotMatch(notes('c1050'), /Cenegia|1096/)
+    assert.match(notes('c1100'), /1064.*1096.*Cenegia/)
+    assert.doesNotMatch(notes('c1100'), /1105|1131/)
+    assert.match(notes('c1120'), /1096.*Cenegia.*1105.*Bono Aurio.*Lido Albo/)
+    assert.doesNotMatch(notes('c1120'), /1131/)
+    assert.match(notes('c1160'), /1131.*Cenegia.*1153.*Filippo e Giacomo/)
   }
 })
 
