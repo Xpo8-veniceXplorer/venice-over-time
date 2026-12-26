@@ -848,9 +848,11 @@ document.addEventListener('change', (event) => {
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
   else if (field.matches('[data-torcello-houses]')) state.houses = field.value === torcelloHouseReading ? torcelloHouseReading : ''
   else if (field.matches('[data-c1120-narthex]')) state.narthex = field.value === c1120Readings.narthex.value ? field.value : ''
-  else if (field.matches('[data-c1120-fosca]')) state.fosca = field.value === c1120Readings.fosca.value ? field.value : ''
+  else if (field.matches('[data-c1100-fosca], [data-c1120-fosca], [data-c1160-torcello]')) {
+    state.fosca = field.value === c1120Readings.fosca.value ? field.value : ''
+    state.torcello = field.value === c1160Readings.torcello.value ? field.value : ''
+  }
   else if (field.matches('[data-c1160-narthex]')) state.narthex = field.value === c1160Readings.narthex.value ? field.value : ''
-  else if (field.matches('[data-c1160-torcello]')) state.torcello = field.value === c1160Readings.torcello.value ? field.value : ''
   else if (field.matches('[data-c1160-batario]')) state.batario = field.value === c1160Readings.batario.value ? field.value : ''
   else if (field.matches('[data-c1050-cathedral]')) state.cathedral = field.value === c1050Readings.cathedral.value ? field.value : ''
   else if (field.matches('[data-early-settlement]')) state.settlement = field.value === hiddenSettlement ? hiddenSettlement : ''

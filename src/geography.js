@@ -3,7 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
-import { alternativeReading, insideFootprint, settlementEditions } from './state.js'
+import { alternativeReading, foscaEditions, insideFootprint, settlementEditions } from './state.js'
 import { modernStyle } from './modern.js'
 import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
@@ -772,7 +772,8 @@ export function mountMap(
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
         (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses) ||
-        (nextEra.id === 'c1120' && (narthex !== next.narthex || fosca !== next.fosca)) ||
+        (foscaEditions.includes(nextEra.id) && fosca !== next.fosca) ||
+        (nextEra.id === 'c1120' && narthex !== next.narthex) ||
         (nextEra.id === 'c1160' && (narthex !== next.narthex || torcello !== next.torcello || batario !== next.batario)) ||
         (nextEra.id === 'c1050' && cathedral !== next.cathedral) ||
         (settlementEditions.includes(nextEra.id) && settlement !== next.settlement)

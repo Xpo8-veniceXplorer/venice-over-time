@@ -135,6 +135,7 @@ test('each c. 1160 reading leaves out or draws its sites in both views, the mesh
   const ids = ['ducal-basilica-west', 'torcello-campanile', 'torcello-santa-fosca']
   const filled = 'c1160-rio-batario-filled'
   for (const [state, absent, drawn] of [[{}, [], false], [{ narthex: 'absent' }, ['ducal-basilica-west'], false],
+    [{ fosca: 'later' }, ['torcello-santa-fosca'], false],
     [{ torcello: 'cathedral-only' }, ['torcello-campanile', 'torcello-santa-fosca'], false], [{ batario: 'filled' }, [], true]]) {
     const alternative = alternativeReading('c1160', state)
     const { features } = earlySiteFeatures('c1160', 'dorigo', alternative)

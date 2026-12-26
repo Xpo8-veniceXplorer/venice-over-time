@@ -311,29 +311,35 @@
     ],
     "status": "contested",
     "text": {
-      "en": "The proposed c. 1160 edition shows Torcello’s campanile and Santa Fosca in their c. 1200 forms at grade C, on the regional heritage record’s 11th-century date for the tower and Lorenzoni’s proposal that Santa Fosca belongs to the Orseolo works of the first half of the 11th century. No dated record of either before 1160 was read; the cathedral-only reading, as at c. 1050, stays switchable; c. 1100 draws both since corrections B.",
-      "it": "L’edizione proposta del 1160 circa mostra il campanile e Santa Fosca di Torcello nelle forme del 1200 circa con grado C, sulla data all’XI secolo della torre nella scheda regionale dei beni culturali e sulla proposta di Lorenzoni che Santa Fosca appartenga ai lavori orseoliani della prima metà dell’XI secolo. Non è stato letto alcun documento datato di nessuno dei due prima del 1160; la lettura con la sola cattedrale, come intorno al 1050, resta selezionabile; dalle correzioni B il 1100 circa li disegna entrambi."
+      "en": "The campanile is dated to the 11th century as a whole. The deed of January 1011/12 names Santa Fosca without describing it. Lorenzoni’s early date for the Greek-cross church is the default. A later reading follows Forlati and Brunetti (1937) and omits this form in c. 1100, c. 1120 and c. 1160. Both readings show it by c. 1200 (C). The cathedral-only option at c. 1160 omits both tower and church.",
+      "it": "Il campanile nel suo insieme è datato all’XI secolo. L’atto del gennaio 1011/12 nomina Santa Fosca senza descriverla. La datazione alta di Lorenzoni per la chiesa a croce greca è la lettura predefinita. Quella più tarda di Forlati e Brunetti (1937) omette questa forma nel 1100, 1120 e 1160 circa. Entrambe la mostrano intorno al 1200 (C). Intorno al 1160 l’opzione con la sola cattedrale omette sia il campanile sia la chiesa."
     },
     "settle": {
-      "en": "A dated record or building study for the campanile and Santa Fosca before 1160.",
-      "it": "Un documento datato o uno studio edilizio per il campanile e Santa Fosca prima del 1160."
+      "en": "A dated building phase for the tower and a study tying the apse cornice to a construction phase of the Greek-cross church.",
+      "it": "Una fase datata del campanile e uno studio che colleghi la cornice absidale a una fase costruttiva della chiesa a croce greca."
     },
     "notes": [
       "research/notes/early/early-1160.md",
-      "research/notes/early/early-1000-1100.md"
+      "research/notes/early/early-1000-1100.md",
+      "research/notes/registers/answers-2026-12-14-c1120-c1160.md",
+      "research/notes/registers/northern-lagoon.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "Santa Fosca is settled for c. 1160. Trevisan (2016) dates its apse cornice to about 1095–1125, and Tigler (2013), as he reports, to the second quarter of the 12th century; both are before 1160. No dated record or study of the campanile was found.",
-        "it": "Santa Fosca è risolta per il 1160 circa. Trevisan (2016) ne data la cornice absidale al 1095–1125 circa, e Tigler (2013), come egli riferisce, al secondo quarto del XII secolo; entrambe le date sono anteriori al 1160. Non si è trovato alcun documento datato né studio del campanile."
+        "en": "Trevisan (2016, pp. 64–66) dates the apse cornice by comparison with Caorle and San Zaccaria to the late 11th or first quarter of the 12th century. This range includes both 1100 and 1120 and cannot date the entire church. He reports Tigler’s proposal of the second quarter of the 12th century. Forlati and Brunetti explicitly date the Greek-cross church to the late 12th century. Neither the gift of 1011/12 nor the fishing testimony of 1128 and 1137 dates the masonry.",
+        "it": "Trevisan (2016, pp. 64–66) data la cornice absidale, per confronto con Caorle e San Zaccaria, fra la fine dell’XI e il primo quarto del XII secolo. L’intervallo comprende il 1100 e il 1120 e non data l’intera chiesa. Riferisce la proposta di Tigler del secondo quarto del XII secolo. Forlati e Brunetti datano esplicitamente la chiesa a croce greca alla fine del XII secolo. Né la donazione del 1011/12 né le testimonianze sulla pesca del 1128 e del 1137 datano le murature."
       },
       "next": {
-        "en": "Find a dated building study of the Torcello campanile.",
-        "it": "Trovare uno studio edilizio datato del campanile di Torcello."
+        "en": "Read Tigler (2013, pp. 269–271) directly and seek an excavation or fabric study dating the walls and stages of the tower.",
+        "it": "Leggere direttamente Tigler (2013, pp. 269–271) e cercare uno scavo o uno studio degli alzati che dati le murature e le fasi del campanile."
       },
       "sources": [
-        "https://air.uniud.it/handle/11390/1088669"
+        "https://air.uniud.it/handle/11390/1088669",
+        "https://www.treccani.it/enciclopedia/torcello_(Enciclopedia-Italiana)/",
+        "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+        "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnBnnmaq/full/1600,/0/default.jpg",
+        "https://api.onb.ac.at/iiif/image/v3/108F0EAF/uk4nGb4nbnJLKbj7/full/1600,/0/default.jpg"
       ]
     }
   },
