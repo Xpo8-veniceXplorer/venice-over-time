@@ -31,6 +31,24 @@ function archPanel(centre, base, spring, halfSpan, rise) {
   return [[centre - halfSpan, base], [centre + halfSpan, base], ...roundedHead(centre, spring, halfSpan, rise)]
 }
 
+/**
+ * One bay of the west front before its marble: a shallow blind arch in brick on the wall at x, with a door where one is given.
+ * The Procuratoria counts four entrances and, in the southern bay, a later chapel's window. Sizes and mouldings are inferred (C).
+ */
+function brickBay(g, x, y, spring, halfSpan, rise, door) {
+  const edge = .4
+  // The backs reach into the wall, whose outer bays turn away slightly at the corners.
+  westProfile(g, archPanel(y, .15, spring, halfSpan, rise), x - .08, .4, 'brick')
+  westProfile(g, [[y + halfSpan, .15], [y + halfSpan + edge, .15],
+    ...roundedHead(y, spring, halfSpan + edge, rise + edge),
+    [y - halfSpan - edge, .15], [y - halfSpan, .15],
+    ...roundedHead(y, spring, halfSpan, rise).reverse()], x - .26, .58, 'brick')
+  if (door) westProfile(g, archPanel(y, .15, door.spring, door.halfSpan, door.halfSpan), x - .14, .12, 'ink')
+}
+
+const mainDoor = { spring: 3.9, halfSpan: 1.5 }
+const sideDoor = { spring: 2.7, halfSpan: 1.1 }
+
 function firstChurch(reading, overview) {
   const g = new LandmarkGeometry(overview)
   const roof = (west, east, y, eaves, width, rise) => eastWestRoof(g, west, east, y, eaves, width, rise, 'wall')
@@ -84,6 +102,8 @@ function contariniRoof(raised, overview) {
     g.round(x, y, spring + high - .05, .14 * radius, .16 * radius, 1.8, 'ink')
     g.dome(x, y, spring + high + 1.74, .17 * radius, .9, 'lead')
   }
+  // The door from the west into the nave. The narthex hides it wherever one is drawn.
+  if (!raised) brickBay(g, -20, 2, 5.4, 3, 3.8, mainDoor)
   return g.finish(raised ? 'Lead-covered outer domes' : 'Low masonry domes')
 }
 
@@ -114,7 +134,9 @@ function westFront(raised, overview) {
     const width = central ? 3.0 : 2.5
     const spring = central ? 5.4 : 4.7
     const rise = central ? 3.8 : 2.4
-    westProfile(g, archPanel(y, .15, spring, width, rise), -25.55, .12, 'ink')
+    if (raised) westProfile(g, archPanel(y, .15, spring, width, rise), -25.55, .12, 'ink')
+    // The southern bay (index 0) stays blind.
+    else brickBay(g, -25.5, y, spring, width, rise, central ? mainDoor : index > 0 && sideDoor)
     if (raised) {
       if (central) {
         // The Procuratoria dates three stepped archivolts to the mid-13th century.
@@ -249,7 +271,7 @@ export function earlyDucalLandmarks(eraId, reading = defaultChurchReading) {
     return [{ id: 'ducal-first-' + selected, coordinate: ducalAnchor, bearing, pickable: true,
       build: overview => firstChurch(selected, overview) }]
   }
-  // c. 1100 draws the Contarini church of 1094 with the low brick domes of c. 1200, and none of the later works.
+  // c. 1100 draws the Contarini church of 1094 with the low brick domes of c. 1200 and its west door, and none of the later works.
   if (eraId === 'c1100') return [{ id: 'ducal-basilica', coordinate: ducalAnchor, bearing, build: overview => contariniRoof(false, overview) }]
   // c. 1120 adds the bare brick west narthex of c. 1200, without its later marble and bronze.
   if (eraId === 'c1120') return [
