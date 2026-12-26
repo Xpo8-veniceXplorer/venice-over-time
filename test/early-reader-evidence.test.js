@@ -376,7 +376,7 @@ test('Ammiana’s medieval stories distinguish founding from occupation and keep
     const record = earlySiteRecord(id, eraId)
     const en = earlyFeatureCard(id, eraId, undefined, 'en')
     const it = earlyFeatureCard(id, eraId, undefined, 'it')
-    for (const sourceId of ['ammiana-excavations', 'ammiana-2007-uts1000', 'ammiana-moine-plan']) {
+    for (const sourceId of ['ammiana-excavations', 'ammiana-2007-uts1000', 'ammiana-moine-plan', 'ammiana-fishery-1195']) {
       const link = `href="${escape(record.sources[sourceId].url)}"`
       assert.ok(en.includes(link))
       assert.ok(it.includes(link))
@@ -394,6 +394,28 @@ test('Ammiana’s medieval stories distinguish founding from occupation and keep
       assert.match(story, phase[locale])
       assert.ok(story.includes(`data-review-feature="${id}"`))
     }
+  }
+})
+
+test('the protection of San Felice is dated from the closing formula and the regest', () => {
+  for (const locale of ['en', 'it']) {
+    const it = locale === 'it'
+    const card = (era, id) => placeForEra(era, 'early-' + id, locale).observations[0]
+    const nuns = card('c1200', 'ammiana')
+    assert.match(nuns.text[locale], /1185.*1180.*Sant’Andrea.*1195.*24 soldi.*1198.*San Felice/)
+    assert.doesNotMatch(nuns.text[locale], /1205|1232|1273/)
+    for (const page of [350, 351, 354]) assert.ok(nuns.citations.some(({ url }) => url.endsWith('page=' + page)))
+    const city = card('c1200', 'altinum')
+    assert.match(city.text[locale], it ? /17 ottobre 1198.*San Felice.*Santo Stefano/ : /17 October 1198.*San Felice.*Santo Stefano/)
+    for (const place of [city, nuns]) {
+      const urls = [place.url, ...place.citations.map(({ url }) => url)]
+      assert.ok(urls.some(url => url.endsWith('page=340')))
+      assert.ok(urls.some(url => url.endsWith('page=342')))
+      assert.ok(urls.some(url => url.includes('RegestaPontificumRomanorumVol.1/page/n51/')))
+    }
+    const late = card('c1346', 'altinum')
+    assert.equal(late.year, 1346)
+    assert.match(late.text[locale], it ? /1198.*incerto.*1346/ : /1198.*leaves open.*1346/)
   }
 })
 
