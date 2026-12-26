@@ -107,6 +107,16 @@ test('Torcello readings change only the first church note, date, date grade and 
     assert.equal(sites.find(site => site.id === id).date_grade, 'C')
     const record = (site, inscription) => earlySiteRecord(site, era, undefined, undefined, inscription)
     const baseline = sites.map(site => record(site.id, 'gelichi'))
+    for (const locale of ['en', 'it']) {
+      const card = earlyFeatureCard(id, era, undefined, locale)
+      assert.equal(card, earlyFeatureCard(id, era, undefined, locale, '', 'lazzarini-pertusi'))
+      assert.match(card, locale === 'it'
+        ? /1° settembre al 5 ottobre 639.*grado A riguarda solo la data della dedicazione.*1895.*reimpiego.*ambulacro.*facciata.*Torcello \(C\).*pavimento.*\(C\)/
+        : /1 September to 5 October 639.*Grade A applies only to the dedication date.*1895.*reused.*ambulatory.*façade.*Torcello remains inferred \(C\).*floor \(C\)/)
+      assert.ok(card.includes('3734543/1/VENEZIA%208%20DE%20RUBEIS.pdf'))
+      for (const alternative of ['gelichi', 'cessi'])
+        assert.doesNotMatch(earlyFeatureCard(id, era, undefined, locale, '', alternative), /De Rubeis/)
+    }
     for (const [inscription, date, grade, text] of [
       ['lazzarini-pertusi', '639 (dedication under this reading)', 'A', /link to Torcello remains inferred/],
       ['cessi', 'Late seventh or early eighth century', 'C', /reused at Torcello/],

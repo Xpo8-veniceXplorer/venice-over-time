@@ -167,12 +167,12 @@ test('Torcello inscription readings round-trip in c. 700, c. 840 and their Today
       const today = { ...state, era: 'today', view: 'today', compareFrom: era, compareView: state.view }
       assert.deepEqual(reopen(today), today)
     }
-    assert.equal(readState(query, en, allPlaces).inscription, 'gelichi')
-    assert.equal(readState(`${query}&inscription=constructor`, en, allPlaces).inscription, 'gelichi')
+    assert.equal(readState(query, en, allPlaces).inscription, 'lazzarini-pertusi')
+    assert.equal(readState(`${query}&inscription=constructor`, en, allPlaces).inscription, 'lazzarini-pertusi')
   }
   const url = 'https://example.org/?era=c540&place=early-torcello&inscription=cessi'
   const state = readState(new URL(url).search, en, allPlaces)
-  assert.equal(state.inscription, 'gelichi')
+  assert.equal(state.inscription, 'lazzarini-pertusi')
   assert.equal(stateURL(state, url).searchParams.has('inscription'), false)
 })
 
