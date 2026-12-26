@@ -163,6 +163,26 @@
       "title": "Corner · Notizie storiche (1758), p. 623",
       "url": "https://archive.org/details/notiziestoriched00corn/page/n706/mode/1up",
       "access": "Read on the page image of the printed text."
+    },
+    "altino-oath": {
+      "title": "Corner · Ecclesiae Venetae XIV, p. 395",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=401",
+      "access": "Read on the page image of the printed edition."
+    },
+    "altino-decree": {
+      "title": "Corner · Ecclesiae Venetae XIV, p. 396",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004165?page=402",
+      "access": "Read on the page image of the printed edition."
+    },
+    "veneto-13": {
+      "url": "https://saame.it/fonte/placiti-veneti-veneto-13/",
+      "title": "SAAME · Placiti Veneti, Veneto 13",
+      "access": "Read in the digital edition."
+    },
+    "veneto-15": {
+      "url": "https://saame.it/fonte/placiti-veneti-veneto-15/",
+      "title": "SAAME · Placiti Veneti, Veneto 15",
+      "access": "Read in the digital edition."
     }
   },
   "anchors": [
@@ -326,6 +346,23 @@
       "secondaryOnly": false
     },
     {
+      "id": "cittanova-boundary",
+      "label": {
+        "en": "Three boundary mounds near the Piave",
+        "it": "Tre cumuli di confine presso il Piave"
+      },
+      "earliest": 995,
+      "latest": 998,
+      "primaryRecord": "Otto III’s diploma of 1 May 995 quoted at Verona on 25 March 996, and the Staffolo hearing of May 998.",
+      "sourceIds": [
+        "veneto-13",
+        "veneto-15"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "A for the written description of the Formiclinus embankment and the three mounds. The line cannot be traced from this text."
+    },
+    {
       "id": "murano-999",
       "label": {
         "en": "Promise of the pievano of Santa Maria di Murano",
@@ -438,6 +475,23 @@
       "grade": "B",
       "secondaryOnly": false,
       "note": "The vineyard the deed records is on Murano, “una vinea quod nos habemus in murianas”, and it is left undivided (Baracchi, p. 319); it was not on the Rialto ground."
+    },
+    {
+      "id": "altino-oath-1052",
+      "label": {
+        "en": "Treviso decree recalling the oath at Altino",
+        "it": "Decreto di Treviso che ricorda il giuramento ad Altino"
+      },
+      "earliest": 1052,
+      "latest": 1052,
+      "primaryRecord": "Bishop Rotero of Treviso’s decree for Abbot Martino of Sant’Ilario, printed by Corner XIV, pp. 394–396.",
+      "sourceIds": [
+        "altino-oath",
+        "altino-decree"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The date is that of the decree issued at Treviso. The meeting at Altino took place on 14 January, with no separate year. Neither a building nor the exact site is specified."
     },
     {
       "id": "san-nicolo-lido",

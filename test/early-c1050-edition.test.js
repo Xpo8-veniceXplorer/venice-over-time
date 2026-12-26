@@ -180,6 +180,27 @@ test('the hall’s survival after 976 is inferred, and the Torcello notes give t
   }
 })
 
+test('the Altino oath is later evidence in c. 1050 and the decree dates the next account', () => {
+  const oath = packet.anchors.find(({ id }) => id === 'altino-oath-1052')
+  assert.deepEqual([oath.earliest, oath.latest, oath.grade, oath.afterWindow], [1052, 1052, 'A', true])
+  assert.ok(oath.earliest > packet.window.latest)
+  for (const locale of ['en', 'it']) {
+    const it = locale === 'it'
+    const before = placeForEra('c1050', 'early-altinum', locale).observations[0]
+    assert.equal(before.year, 1050)
+    assert.match(before.text[locale], it ? /1024.*decreto successivo.*1052.*incerto l’anno/ : /1024.*later decree.*1052.*year uncertain/)
+    for (const id of ['c1100', 'c1120', 'c1160']) {
+      const place = placeForEra(id, 'early-altinum', locale)
+      assert.equal(place.type, 'locator')
+      const [decree] = place.observations
+      assert.equal(decree.year, 1052)
+      assert.match(decree.text[locale], it ? /14 gennaio.*Vitale.*Sant’Ilario.*a Treviso/ : /14 January.*Vitale.*Sant’Ilario.*at Treviso/)
+      assert.equal(decree.url, packet.sources['altino-oath'].url)
+      assert.ok(decree.citations.some(({ url }) => url === packet.sources['altino-decree'].url))
+    }
+  }
+})
+
 test('the island locators follow communities before the papal list and distinguish the witnesses afterwards', () => {
   const privilege = packet.anchors.find(({ id }) => id === 'torcello-pievi-1064')
   assert.deepEqual([privilege.earliest, privilege.grade, privilege.afterWindow], [1064, 'A', true])
