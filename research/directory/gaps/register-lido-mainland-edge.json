@@ -226,8 +226,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Gloria, I, pp. 349–350, places S. Cipriano “in littore Metamaucensi in loco qui dicitur Vinea Contra” in March 1098. The fourth boundary at Pastene belongs to the separately granted Valerium saltworks. Cornium, the separately granted fishery, has its own four bounds. Filiasi, p. 293 n. 1, corroborates the Pastene reading from the Codex Publicorum, with publico where Gloria prints pupilco. The 829 Vinea Contra reference in the register comes from the will of Giustiniano Particiaco, SAAME Venezia 4, after the vineyards on the Litus Bovensis. Direct retrieval of that record returned HTTP 403 on recheck. The 1098 act establishes the Metamauco littoral but the bounds cannot transfer the church to either flank of the modern inlet.",
-      "it": "Gloria, I, pp. 349–350, colloca S. Cipriano «in littore Metamaucensi in loco qui dicitur Vinea Contra» nel marzo 1098. Il quarto confine presso Pastene appartiene alle saline di Valerium, concesse a parte. La peschiera di Cornium, concessa separatamente, ha quattro confini propri. Filiasi, p. 293 nota 1, conferma la lettura di Pastene dal Codex Publicorum, con publico dove Gloria stampa pupilco. Per il riferimento dell’829 a Vinea Contra il registro rinvia al testamento di Giustiniano Particiaco, SAAME Venezia 4, dopo le vigne del Litus Bovensis. L’accesso diretto alla scheda ha dato HTTP 403 alla nuova verifica. L’atto del 1098 stabilisce il litorale di Metamauco, ma quei confini non consentono di collocare la chiesa su un lato della bocca odierna."
+      "en": "The will of 829 names holdings at Vinea Contra after vineyards on the Litus Bovensis. It gives no boundary tying those holdings to the plot granted in January 1093. That deed places a plot at Vinea Contra between San Cipriano and land of San Zaccaria, from Calle San Cipriano to the marsh. The grant of March 1098 places the church on the Metamauco shore. Pastene bounds the Valerium saltworks. Sant’Ilario’s fishery bounds Cornium. Neither locates the church on a particular side of today’s inlet.",
+      "it": "Il testamento dell’829 nomina beni a Vinea Contra dopo le vigne sul Litus Bovensis. Non dà confini che colleghino quei beni al terreno concesso nel gennaio 1093. Quest’atto colloca un terreno a Vinea Contra tra San Cipriano e un fondo di San Zaccaria, da calle San Cipriano alla palude. La donazione del marzo 1098 colloca la chiesa sul lido di Metamauco. Pastene delimita le saline di Valerium. La peschiera di Sant’Ilario confina con quella di Cornium. Nessuno dei due confini localizza la chiesa su un lato preciso della bocca odierna."
     },
     "settle": {
       "en": "A source that places Vinea Contra or the church of S. Cipriano on the Lido or Pellestrina littoral.",
@@ -238,19 +238,23 @@
       "research/notes/registers/gaps-cartography-lido-medieval.md"
     ],
     "work": {
-      "checked": "2026-12-14",
+      "checked": "2026-12-26",
       "result": {
-        "en": "A web search found only secondary accounts, which place San Cipriano at “la Vigna” near old Malamocco and call the spot hard to identify. No deed bounding Vinea Contra was found.",
-        "it": "Una ricerca in rete ha trovato solo resoconti secondari, che collocano San Cipriano alla “Vigna” presso l’antica Malamocco e dicono il luogo difficile da identificare. Non si è trovato alcun atto che confini la Vinea Contra."
+        "en": "The will and two grants were read in editions. The deed of 1093 gives four local boundaries. None can yet be tied to a modern survey.",
+        "it": "Letti in edizione il testamento e le due concessioni. L’atto del 1093 dà quattro confini locali. Nessuno è ancora riconducibile a un rilievo moderno."
       },
       "next": {
-        "en": "Find a deed that bounds Vinea Contra or San Cipriano against an identifiable neighbour on the Lido or Pellestrina littoral.",
-        "it": "Trovare un atto che confini la Vinea Contra o San Cipriano con un vicino identificabile sul litorale del Lido o di Pellestrina."
+        "en": "Locate the land of San Zaccaria or Calle San Cipriano on the Metamauco shore through another deed, survey or archaeological find with an identifiable fixed point.",
+        "it": "Localizzare il terreno di San Zaccaria o calle San Cipriano sul lido di Metamauco mediante un altro atto, un rilievo o un ritrovamento archeologico con un punto di riferimento identificabile."
       },
       "sources": [
         "https://archive.org/details/codicediplomati00glorgoog/page/n495/mode/1up",
         "https://archive.org/details/bub_gb_MrxqMUd_VY0C/page/n296/mode/1up",
-        "https://saame.it/fonte/documenti-veneziani-venezia-4/"
+        "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=195",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=196",
+        "https://www.digitale-sammlungen.de/en/view/bsb10004161?page=197",
+        "https://archive.org/details/codicediplomati00glorgoog/page/n496/mode/1up"
       ]
     }
   }

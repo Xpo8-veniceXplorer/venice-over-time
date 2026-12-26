@@ -76,10 +76,10 @@ test('the c. 1000 made ground and San Giorgio belong to the Rivoalto row', () =>
 test('southern lagoon locators separate the people of 996 and the tithe lists from mapped settlement', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
-    const card = (eraId, id) => {
+    const card = (eraId, id, type = 'locator') => {
       const era = eras.find(item => item.id === eraId)
       const place = placeForEra(era, id, locale)
-      assert.equal(place.type, 'locator')
+      assert.equal(place.type, type)
       const entry = nearestObservation(place, era.year)
       assert.equal(entry.year, era.year)
       return earlyStory(era, place, entry, readState(`?era=${eraId}&place=${id}`, eras, allPlaces), locale, '/')
@@ -94,6 +94,13 @@ test('southern lagoon locators separate the people of 996 and the tithe lists fr
       ? /April 1110.*cathedral as already submerged.*Chioggia.*rest of the town undated/s
       : /aprile 1110.*cattedrale già sommersa.*Chioggia.*resto dell’abitato/s)
     assert.ok(see.includes('bub_gb_jVY1AK4B_sgC'))
+    assert.match(see, /1093.*1098.*Vinea Contra.*Polirone/s)
+    assert.ok(see.includes('codicediplomati00glorgoog/page/n495'))
+    assert.ok(see.includes('bsb10004161?page=195'))
+    assert.ok(see.includes('bsb10004161?page=196'))
+    const fishery = card('c1100', 'early-sant-ilario', 'edge')
+    assert.match(fishery, /1098.*Sant’Ilario.*Cornium.*San Cipriano.*883/s)
+    assert.ok(fishery.includes('codicediplomati00glorgoog/page/n496'))
     const island = card('c1000', 'early-poveglia')
     assert.match(island, /996.*Orso.*Giovanni.*Martino.*29.*San Zaccaria.*de Pupilia/s)
     assert.ok(island.includes('documenti-veneziani-venezia-30/'))
