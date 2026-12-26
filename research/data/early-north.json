@@ -199,6 +199,14 @@
         "it": "Sintesi degli scavi precedenti citata per il battuto di calce e i materiali rinvenuti sulla sua superficie."
       }
     },
+    "ammiana-modrzewska-2016": {
+      "title": "Iwona Modrzewska-Pianetti, Amphores romaines tardives et la stratigraphie de l’île de San Lorenzo (lagune de Venise) (2016), fig. 5, pp. 143, 145, 151–152",
+      "url": "http://etudesettravaux.iksiopan.pl/images/etudtrav/EtudTrav_otwarte/EtudTrav_29/EtudTrav_XXIX_Modrzewska-Pianetti.pdf",
+      "rights": {
+        "en": "Études et Travaux XXIX. Cited for Canal’s revised dating of the sand layer, evidence of flooding and the distinction between burials and habitation.",
+        "it": "Études et Travaux XXIX. Citato per la nuova datazione di Canal dello strato sabbioso, le tracce di allagamento e la distinzione fra uso funerario e abitativo."
+      }
+    },
     "ammiana-reclamation-summary": {
       "title": "Ammiana, Motta di S. Lorenzo",
       "url": "https://en.wikipedia.org/wiki/Ammiana#The_surviving_islands",
@@ -2599,12 +2607,12 @@
         "kind": "block",
         "height": 0,
         "label": {
-          "en": "San Lorenzo di Ammiana · Reclamation evidence",
-          "it": "San Lorenzo di Ammiana · Tracce di bonifica"
+          "en": "San Lorenzo di Ammiana · Flooding and disputed reclamation",
+          "it": "San Lorenzo di Ammiana · Inondazioni e bonifica discussa"
         },
         "note": {
-          "en": "Sixth-century reclamation followed flooding. The sources leave the extent and exposed surface of the fill around 540 uncertain (grade D). The sequence also includes a later building on pillars, possibly a warehouse, and subsequent burials. The marker locates the islet. The water settings show possible terrain classes.",
-          "it": "Una bonifica del VI secolo seguì una fase di allagamento. Restano incerte l’estensione e la superficie in vista delle colmate intorno al 540 (grado D). La sequenza comprende anche un successivo edificio su pilastri, forse un magazzino, e sepolture posteriori. Il simbolo localizza l’isolotto. Gli scenari del livello dell’acqua mostrano possibili condizioni del terreno."
+          "en": "One account places reclamation after flooding in the sixth century. Modrzewska-Pianetti reports that the house remained in use in the fifth and sixth centuries despite flood marks on its floors. Canal later dated the sand over the fourth-century floor to the seventh or eighth century. The extent and surface of any fill around 540 remain uncertain (grade D). The marker locates the islet. The water settings illustrate possible ground conditions.",
+          "it": "Secondo una ricostruzione, alle inondazioni seguì una bonifica nel VI secolo. Modrzewska-Pianetti riferisce che la casa rimase in uso nel V e VI secolo malgrado le tracce di allagamento sui pavimenti. Canal ha poi datato al VII o VIII secolo la sabbia sopra il pavimento del IV secolo. Restano incerte l’estensione e la superficie di eventuali colmate intorno al 540 (grado D). Il simbolo localizza l’isolotto. Gli scenari del livello dell’acqua illustrano le possibili condizioni del terreno."
         },
         "grades": {
           "position": "C",
@@ -2618,6 +2626,7 @@
           "ammiana-excavations",
           "ammiana-castratium-gelichi",
           "ammiana-reclamation-summary",
+          "ammiana-modrzewska-2016",
           "ammiana-wikidata"
         ],
         "site": "san-lorenzo-di-ammiana"
@@ -2653,8 +2662,8 @@
           "it": "San Lorenzo di Ammiana · Sepolture altomedievali"
         },
         "note": {
-          "en": "Burials followed late antique occupation. Gelichi reports a gap in known occupation levels from the seventh century until the tenth century. Individual burial dates around 700 remain unresolved. The marker locates the islet. The excavated church fabric is assigned to after 1000, and walls once attributed to a Byzantine fortification have been reassigned to later phases.",
-          "it": "Le sepolture seguirono la frequentazione tardoantica. Gelichi segnala una lacuna nei livelli di frequentazione noti dal VII al X secolo. La datazione delle singole tombe intorno al 700 resta incerta. Il simbolo localizza l’isolotto. Le strutture ecclesiastiche messe in luce sono attribuite a dopo il Mille e le murature un tempo assegnate a una fortificazione bizantina sono state ricondotte a fasi più tarde."
+          "en": "The excavators found graves over the former house. Modrzewska-Pianetti places burials here in the seventh and eighth centuries. Sixth-century amphorae could be reused for graves in the eighth or ninth century. The vessels alone cannot date the burials. Gelichi reports a gap in habitation until the tenth century. The marker identifies the islet. No individual grave is located or dated precisely to 700.",
+          "it": "Gli scavatori trovarono tombe sopra i resti della casa. Modrzewska-Pianetti colloca qui sepolture nel VII e VIII secolo. Anfore del VI secolo potevano essere riutilizzate per sepolture dell’VIII o IX secolo. Le sole anfore non bastano a datare le tombe. Gelichi segnala una lacuna nelle tracce di abitato fino al X secolo. Il simbolo localizza l’isolotto. Nessuna singola tomba è localizzata sulla carta o datata con precisione al 700."
         },
         "grades": {
           "position": "C",
@@ -2668,6 +2677,7 @@
           "ammiana-excavations-preview",
           "gelichi-2010",
           "ammiana-castratium-gelichi",
+          "ammiana-modrzewska-2016",
           "ammiana-wikidata"
         ],
         "site": "san-lorenzo-di-ammiana"
