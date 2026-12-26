@@ -308,13 +308,13 @@ test('the San Marco campanile base of 888–912 stands on ground at every water 
 // The records of every other edition as they were before c. 1000 was added. A deliberate change to one of them
 // updates its hash here.
 const records = {
-  '421': '87b2d5f474757d88e3f3f4a0fc51745a17a86dfb66ef411ebd8b265ec1eb157f',
-  c540: '3495612cb1bbbba3e8c84f4c811fcf2ed7ccccaadd31da42696c4d2c9ca11cd5',
-  c700: '4a77e8f278bff6717977d4584b22fe9464370cd7891539a5d30e8cad2e645235',
-  c840: '7b6d5f61913587bb8c1ec4330d4610656027dfd981102155a23a1b62d79e22c3',
-  c1200: '91eb9ed8b3abda84123af22f3cc28dadb121a65edfcfe106ae0367026490100e',
-  c1346: '88d8339b19d2b8052ab89734f1869ee78681b7a42fbc6fdfe5350331bdcf485a',
-  '1500': 'fcfc9f307fe0fdc447497eac2419f654e267b10d852fee31493376ea75e64a98',
+  '421': '327c4dabfe9daa604147cf541aa66af233c32a9be3cc94e12535c85a58f40628',
+  c540: '03a04d4340f5641048f97afef9b31693571b12126ef6fe1ebfa5a93eabac00d7',
+  c700: 'd25677d68c3189be006ff3dc1587e8f554dee2662add432b94a4d9dd7abaf363',
+  c840: '9fb3016180f7bbf8f0d3c2205dc518c9945819a8ad037c0944c928d76ae3fbb5',
+  c1200: 'd3f5b3919e6c25cc2d953fe843dc36c723369e277517740b41230d8e5395e965',
+  c1346: '1ef2662cf6e95960c163c77db94a3bae2a5abae9db27fddf57b34d6e7e885b5b',
+  '1500': '8e4e288d31089420afa80c944274920479f6fcd7d997ab2e82db89e4ccffb73a',
 }
 
 test('adding c. 1000 leaves every other edition of the terrain as it was', () => {

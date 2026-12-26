@@ -180,6 +180,7 @@ const landscapeAreas = {
   'san-nicolo-shore': [edge],
   'sant-erasmo': [north],
   'sant-erasmo-inlet': [north],
+  'sant-erasmo-port': [north, edge],
   'sile-inflow': [north],
   'torcello-channel': [north],
   'torcello-delta': [north],

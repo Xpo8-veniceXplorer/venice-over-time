@@ -217,11 +217,19 @@ LAND_FORMS = [
     ("malamocco-inlet", "Conjectural Malamocco opening", "Bocca ipotetica di Malamocco", "basins works", -1.25, [
         (12.318,45.367),(12.332,45.372),(12.352,45.365),(12.355,45.359),(12.335,45.364),(12.322,45.361),
     ]),
+    # Zendrini I, pp. 32–35 and plate II. The Vignole side of the port approaches San Nicolò
+    # at the southwest tip of the barrier. The 1500 comparison has its own later approach.
+    ("sant-erasmo-port", "Sant’Erasmo inlet by the Vignole marshes", "Bocca di Sant’Erasmo presso le paludi delle Vignole",
+     "zendrini-ports works", {"c1346": -1.2}, [
+        (12.3945,45.459),(12.392,45.454),(12.3905,45.449),(12.3905,45.44655),
+        (12.3945,45.44535),(12.394,45.449),(12.3955,45.453),(12.3975,45.458),
+    ]),
     ("san-nicolo-inlet", "San Nicolò tidal opening", "Bocca di marea di San Nicolò", "basins works", -1.3, [
         (12.374,45.441),(12.379,45.450),(12.399,45.444),(12.426,45.442),(12.43,45.434),
         (12.405,45.435),(12.389,45.438),
     ]),
-    ("sant-erasmo-inlet", "Sant’Erasmo tidal opening", "Bocca di marea di Sant’Erasmo", "basins works", -1.2, [
+    # Retain the reviewed cell ID for the conjectural northeastern break. Its identification is open.
+    ("sant-erasmo-inlet", "Conjectural opening at the northeast end of the barrier", "Bocca ipotetica all’estremità nordorientale del cordone", "basins works", -1.2, [
         (12.421,45.482),(12.437,45.484),(12.462,45.478),(12.482,45.468),(12.475,45.461),
         (12.453,45.471),(12.435,45.477),(12.423,45.476),
     ]),

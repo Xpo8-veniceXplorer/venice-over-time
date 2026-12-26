@@ -22,10 +22,18 @@ REFERENCE_LANDFORMS = [
         (12.3585,45.4378),(12.3548,45.4389),(12.3516,45.4379),
     ]),
     ("san-nicolo-southern-bend", "San Nicolò southern approach", "Accesso meridionale a San Nicolò",
-     "sabbadino1556 works", -1.28, [
+     "zendrini-ports sabbadino1556 works", -1.28, [
         (12.374,45.441),(12.384,45.449),(12.399,45.446),(12.416,45.442),(12.419,45.436),
         (12.412,45.426),(12.400,45.416),(12.392,45.417),(12.404,45.428),(12.407,45.436),
         (12.393,45.439),(12.382,45.438),
+    ]),
+    # After the reopening the Garzina separated the currents. Show the turn away from
+    # San Nicolò without assigning a footprint or a length to the works.
+    ("sant-erasmo-port", "Reopened Sant’Erasmo inlet", "Bocca riaperta di Sant’Erasmo",
+     "zendrini-ports sabbadino1556 works", -1.2, [
+        (12.3945,45.459),(12.392,45.454),(12.3915,45.450),(12.3924,45.448),
+        (12.3955,45.4471),(12.398,45.44655),(12.3985,45.44685),(12.3941,45.44805),
+        (12.3937,45.4502),(12.395,45.454),(12.3975,45.458),
     ]),
     ("lio-maggiore-inlet-reference", "Lio Maggiore outlet vicinity", "Area della bocca di Lio Maggiore",
      "sabbadino1556 works", -0.62, [
