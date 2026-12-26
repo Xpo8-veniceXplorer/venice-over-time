@@ -881,9 +881,10 @@
       },
       "grades": {
         "position": "C",
-        "date": "C"
+        "date": "B"
       },
       "sourceIds": [
+        "saame-murano-999",
         "itwiki-murano-duomo"
       ],
       "placeId": "early-murano"
@@ -1086,8 +1087,8 @@
     {
       "id": "murano-santa-maria",
       "name": "Santa Maria di Murano",
-      "c1000": "yes-c",
-      "c1100": "yes-c",
+      "c1000": "yes",
+      "c1100": "yes",
       "evidence": "February 999, Cessi II, no. 87 (SAAME, Venezia 34).",
       "locator": {
         "coordinate": [
@@ -1098,6 +1099,7 @@
         "sourceId": "itwiki-murano-duomo"
       },
       "sourceIds": [
+        "saame-murano-999",
         "itwiki-murano-duomo"
       ]
     },
