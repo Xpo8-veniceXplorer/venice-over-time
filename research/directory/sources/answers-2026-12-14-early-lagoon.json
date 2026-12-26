@@ -77,8 +77,8 @@
     "type": "web",
     "rights": "unverified",
     "note": {
-      "en": "Seminar slides of 9 November 2015. Slide 8 names ITALGEO2005 as the official geoid, consistent with the national levelling datum to under 10 cm. Slide 32 says the Region’s LiDAR sets carry heights on ITALGEO2005.",
-      "it": "Diapositive del seminario del 9 novembre 2015. La diapositiva 8 indica ITALGEO2005 come geoide ufficiale, coerente con il datum della livellazione nazionale entro 10 cm. La diapositiva 32 dice che i rilievi LiDAR regionali hanno quote riferite a ITALGEO2005."
+      "en": "Seminar slides of 9 November 2015. Slide 8 names ITALGEO2005 as the official geoid, consistent with the national levelling datum to under 10 cm. Slide 32 describes ITALGEO2005 as the usual reference across several LiDAR datasets. Individual tiles need confirmation.",
+      "it": "Diapositive del seminario del 9 novembre 2015. La diapositiva 8 indica ITALGEO2005 come geoide ufficiale, coerente con il datum della livellazione nazionale entro 10 cm. La diapositiva 32 indica ITALGEO2005 come riferimento usuale per diversi rilievi LiDAR. Occorre conferma per le singole tessere."
     }
   },
   {
@@ -90,8 +90,8 @@
     "type": "dataset",
     "rights": "unverified",
     "note": {
-      "en": "The national catalogue record of the regional 5 m DTM, published 25 June 2024 under IODL 2.0. It gives the horizontal system, RDN2008 zone 12, and no vertical system.",
-      "it": "La scheda del catalogo nazionale del DTM regionale a 5 m, pubblicata il 25 giugno 2024 con licenza IODL 2.0. Indica il sistema planimetrico RDN2008 fuso 12 e nessun sistema altimetrico."
+      "en": "The national catalogue describes the regional 5 m DTM tile index, a vector dataset published on 25 June 2024 under IODL 2.0. It gives the horizontal system, RDN2008 zone 12, and no vertical system.",
+      "it": "La scheda nazionale descrive il quadro d’unione del DTM regionale a 5 m, un insieme di dati vettoriali pubblicato il 25 giugno 2024 con licenza IODL 2.0. Indica il sistema planimetrico RDN2008 fuso 12 e nessun sistema altimetrico."
     }
   },
   {

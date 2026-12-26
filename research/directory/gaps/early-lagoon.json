@@ -1,5 +1,42 @@
 [
   {
+    "id": "early-lagoon-dtm-tile-datum",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Do the regional 5 m terrain tiles for Venice and Murano use ITALGEO2005 on Genova 1942? The regional description gives a usual practice and the tile index lists only the horizontal system.",
+      "it": "Le tessere del modello del terreno regionale a 5 m di Venezia e Murano usano ITALGEO2005 su Genova 1942? La descrizione regionale indica una prassi generale e il quadro d’unione riporta soltanto il sistema planimetrico."
+    },
+    "settle": {
+      "en": "Check each flight’s vertical reference or compare an identified tile elevation with a levelled benchmark before applying the 0.2356 m offset to ZMPS.",
+      "it": "Verificare il riferimento altimetrico di ciascun volo o confrontare una quota identificata nella tessera con un caposaldo di livellazione prima di applicare lo scarto di 0,2356 m per passare allo ZMPS."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md",
+      "research/notes/early/gaps-lagoon-medieval-water.md"
+    ],
+    "work": {
+      "checked": "2026-12-26",
+      "result": {
+        "en": "Sarretta et al. confirm the IGM42 offset. Trivelloni gives the geoid accuracy as under 0.10 m. This alone does not establish the accuracy of the terrain tiles.",
+        "it": "Sarretta e colleghi confermano lo scarto dell’IGM42. Trivelloni indica un’accuratezza del geoide inferiore a 0,10 m. Questo dato da solo non determina l’accuratezza delle tessere del terreno."
+      },
+      "next": {
+        "en": "Identify the constituent flights and their levelling reports.",
+        "it": "Individuare i voli di origine e le rispettive relazioni di livellazione."
+      },
+      "sources": [
+        "https://repository.regione.veneto.it/public/92224bdc9c9d8b9acb3776d2fc4e58a7.php?dl=true&lang=it",
+        "https://geodati.gov.it/resource/id/r_veneto:c0101071_Lidar5m",
+        "https://doi.org/10.6084/m9.figshare.810481"
+      ]
+    }
+  },
+  {
     "id": "early-lagoon-benchmark-ties",
     "areaEditions": [
       "rivoalto/421",
