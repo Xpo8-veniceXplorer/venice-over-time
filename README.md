@@ -43,7 +43,7 @@ Historic comparisons are appropriate at district scale. The five plan registrati
 
 ## Licences
 
-The code is under the [MIT licence](LICENSE). The research notes, reader text and the project's own data are under CC BY 4.0, with ODbL 1.0 for data derived from OpenStreetMap and a few files under their own licence or published by permission only ([research and data licences](LICENSE-RESEARCH.md)). Each research file's licence is in the research directory.
+The code is under the [MIT licence](LICENSE). The research notes, reader text and the project's own data are under CC BY 4.0, with ODbL 1.0 for data derived from OpenStreetMap and a few files under their own licence. Readings of the Austrian cadastre are published by permission and not licensed for reuse ([research and data licences](LICENSE-RESEARCH.md)). Each research file's licence is in the research directory.
 
 ## Verify and publish
 
