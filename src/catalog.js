@@ -322,6 +322,20 @@ const earlyCityAnchors = {
   },
 }
 
+// Search names for the pins of 421–1160, beside each pin's own name in both languages. Each names the pin's own site, so
+// the bridge of Rialto is left out before one stood, and so is Metamauco, whose old town is unlocated. The name of a
+// later building is given as the name of its site.
+/** @type {Record<string, string[]>} */
+const earlySearchNames = {
+  'ponte-di-rialto': ['Rialto', 'Rivoalto', 'Rivoaltum'],
+  'piazza-san-marco': ['Future site of St Mark’s Square', 'Future site of Saint Mark’s Square'],
+  'palazzo-ducale': ['Palazzo Ducale', 'Doge’s Palace', 'Palazzo Dogale'],
+  'basilica-di-san-marco': ['Basilica di San Marco', 'St Mark’s Basilica', 'Saint Mark’s Basilica'],
+  'campanile-di-san-marco': ['St Mark’s Campanile', 'Saint Mark’s Campanile'],
+  'teatro-malibran': ['Site of the later Teatro Malibran', 'Site of the later Malibran Theatre', 'Sito del futuro Teatro Malibran'],
+  'early-malamocco': ['Malamoco'],
+}
+
 const medievalCityPlaces = ['arsenale', 'piazza-san-marco', 'palazzo-ducale', 'basilica-di-san-marco',
   'campanile-di-san-marco', 'santi-apostoli', 'san-pietro-di-castello', 'san-stae', 'san-giovanni-decollato']
 const gothicCityPlaces = ['basilica-dei-frari', 'santi-giovanni-e-paolo']
@@ -378,7 +392,8 @@ function buildPlaceLists(locale) {
 
       const { name, type, observation, ...placement } = entry
       return [{
-        ...place, ...placement, name: name[locale], type, aliases: [],
+        ...place, ...placement, name: name[locale], type,
+        aliases: medieval ? [] : [name.en, name.it, ...(earlySearchNames[place.id] ?? [])].filter(alias => alias !== name[locale]),
         district: medieval ? place.district : 'Rivoalto',
         observations: [{
           year: era.year, title: name, text: { en: era.depiction, it: era.depictionIt },
@@ -407,8 +422,10 @@ function buildPlaceLists(locale) {
       }
       // The oath of June 1107 names the new settlement. The old town remains unlocated.
       if (place.id === 'early-malamocco') {
-        const name = era.year < 1107 ? place.observations[0].title[locale] : locale === 'it' ? 'Malamocco nuova' : 'New Malamocco'
-        return [{ ...entry, name }]
+        const name = era.year < 1107 ? place.observations[0].title : { en: 'New Malamocco', it: 'Malamocco nuova' }
+        const aliases = medieval ? place.aliases
+          : [...place.aliases, name.en, name.it, ...earlySearchNames[place.id]].filter(alias => alias !== name[locale])
+        return [{ ...entry, name: name[locale], aliases }]
       }
       if (place.id === 'early-murano' && era.year <= 840) return [{ ...entry, type: 'locator' }]
       if (place.id === 'early-san-francesco-del-deserto') {
