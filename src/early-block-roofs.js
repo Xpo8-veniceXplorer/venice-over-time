@@ -5,7 +5,8 @@
 // of c. 700, c. 840 and c. 1000 take a gable at their own pitch with overhanging eaves, in the paler tone of their
 // materials and edged in ink. In the plain 3D view, which stands on the relief, they are drawn here whole, with their
 // ground shadows: each wall rises from the ground under it to one level eave plane, set by the ground under the house's
-// middle and raised where needed to clear the highest ground under the roof, and each landing is a deck laid on the ground. Their boats and ships lie on the water or the ground under them,
+// middle and raised where needed to clear the highest ground under the roof, and each landing is a deck laid on the ground.
+// Their boats and ships keep their built shape and rest, level or tilted, on the water or the ground under them,
 // and their reed fish fences and the fences round their gardens and pens follow the ground along their whole run.
 import maplibregl from 'maplibre-gl'
 import {
@@ -13,7 +14,7 @@ import {
 } from 'three'
 import { conjecturalTone, loadEarlyBlocks, notApplicableColour } from './early-block-groups.js'
 import { earlyCrewBatch } from './early-boat-crews.js'
-import { centroid, fenceTriangles, hullTriangles, rigTriangles } from './early-boats.js'
+import { centroid, fenceTriangles, hullTriangles, rigTriangles, steeringTriangles } from './early-boats.js'
 import { gradeColors } from './grade-colors.js'
 import { shadowFade, shadowMaterial, shadowOpacity } from './ground-relief.js'
 import { shadowStep } from './key-light.js'
@@ -202,32 +203,13 @@ function sheet(rows, height) {
 
 /** Triangles halved across their longest side until no side is longer than `step` metres.
  * @param {number[]} triangles Flat xyz triangles. @param {number} step */
-/** Line segments, as flat xyz pairs, cut into pieces no longer than `step` in plan. @param {number[]} lines @param {number} step */
-function splitLines(lines, step) {
-  /** @type {number[]} */
-  const out = []
-  for (let i = 0; i < lines.length; i += 6) {
-    const [ax, ay, az, bx, by, bz] = lines.slice(i, i + 6)
-    const pieces = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step))
-    for (let k = 0; k < pieces; k++) {
-      const [s, t] = [k / pieces, (k + 1) / pieces]
-      out.push(ax + (bx - ax) * s, ay + (by - ay) * s, az + (bz - az) * s, ax + (bx - ax) * t, ay + (by - ay) * t, az + (bz - az) * t)
-    }
-  }
-  return out
-}
-
-/** @param {number[]} triangles @param {number} step
- * @param {(points: number[][]) => boolean} [settled] Whether a triangle, read at its corners, the middles of its sides and
- *   its middle, needs no more cutting. */
-function split(triangles, step, settled = () => false) {
+function split(triangles, step) {
   /** @type {number[]} */
   const out = []
   const cut = (ax, ay, az, bx, by, bz, cx, cy, cz) => {
     const [ab, bc, ca] = [Math.hypot(bx - ax, by - ay), Math.hypot(cx - bx, cy - by), Math.hypot(ax - cx, ay - cy)]
     const longest = Math.max(ab, bc, ca)
-    if (longest <= step || settled([[ax, ay], [bx, by], [cx, cy], [(ax + bx) / 2, (ay + by) / 2], [(bx + cx) / 2, (by + cy) / 2],
-      [(cx + ax) / 2, (cy + ay) / 2], [(ax + bx + cx) / 3, (ay + by + cy) / 3]])) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
+    if (longest <= step) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
     // Turn the triangle, keeping its winding, so that its longest side runs from a to b.
     else if (longest === bc) cut(bx, by, bz, cx, cy, cz, ax, ay, az)
     else if (longest === ca) cut(cx, cy, cz, ax, ay, az, bx, by, bz)
@@ -252,12 +234,143 @@ const footing = 0.5
 // A house on the sloping bank keeps at least this much wall above the highest ground under its roof.
 const eaveClearance = 0.3
 const fenceStep = 1
-// Hulls, their rim lines and the sides of landings, which run down the steepest part of the bank, sample it closer.
-const hullStep = 0.5
+// The sides of landings, which run down the steepest part of the bank, sample it closer.
+const landingStep = 0.5
+// A hull reads the ground under it on this spacing before it is set down.
+const hullStep = 0.4
 // The ground shadows follow the ground on this spacing.
 const shadowCell = 3
 // The draped shadows lie this far above the ground, which MapLibre draws a little coarser than it is sampled here.
 const shadowRise = 0.15
+
+/** Points over the underside of a hull drawn by `hullTriangles`, no more than `step` metres apart, each with the hull's
+ * height there: level at the waterline, then up the flare of its sides to the gunwale.
+ * @param {number[][]} outline The gunwale. @param {number} freeboard @param {number} step */
+function undersidePoints(outline, freeboard, step) {
+  const [cx, cy] = centroid(outline)
+  // `hullTriangles` draws the waterline 0.15 of the way in from the gunwale.
+  const waterline = 0.85
+  const out = [[cx, cy, 0]]
+  for (const [x, y] of along([...outline, outline[0]], step).slice(1)) {
+    const [dx, dy] = [x - cx, y - cy]
+    const rings = Math.max(1, Math.ceil(Math.hypot(dx, dy) * waterline / step))
+    for (let k = 1; k <= rings; k++) out.push([cx + dx * waterline * k / rings, cy + dy * waterline * k / rings, 0])
+    for (const flare of [0.5, 1]) {
+      const share = waterline + (1 - waterline) * flare
+      out.push([cx + dx * share, cy + dy * share, freeboard * flare])
+    }
+  }
+  return out
+}
+
+/**
+ * The line along the keel that a hull held at one heel comes to rest on: of the lines that pass under no point, the one
+ * lowest at the hull's middle. It is found by exchange: two points, one either side of the middle, carry the line, and
+ * the point standing highest above it takes the place of the one on its own side, until none stands above it.
+ * @param {number[][]} points Metres along the keel and across it from the middle, and height. They lie on both sides of the middle.
+ * @param {number} heel The hull's rise per metre across the keel.
+ * @returns {{base: number, pitch: number, across: number}} The line's height at the middle, its rise per metre along the
+ *   keel, and how far across from the middle the straight line between its two supports passes.
+ */
+function restingLine(points, heel) {
+  let aft = points.reduce((end, point) => point[0] < end[0] ? point : end)
+  let fore = points.reduce((end, point) => point[0] > end[0] ? point : end)
+  for (;;) {
+    const share = -aft[0] / (fore[0] - aft[0])
+    const [low, high] = [aft[2] - heel * aft[1], fore[2] - heel * fore[1]]
+    const base = low + (high - low) * share
+    const pitch = (high - low) / (fore[0] - aft[0])
+    let entering, most = 1e-6
+    for (const point of points) {
+      const above = point[2] - heel * point[1] - base - pitch * point[0]
+      if (above > most) [entering, most] = [point, above]
+    }
+    if (!entering) return { base, pitch, across: aft[1] + (fore[1] - aft[1]) * share }
+    if (entering[0] < 0) aft = entering
+    else fore = entering
+  }
+}
+
+// Supports whose line passes this close to a hull's middle carry it without heeling it, in metres.
+const balance = 0.01
+
+/**
+ * The plane a hull comes to rest on over some points: under none of them, and as low at the hull's middle as it goes. Where
+ * the hull is carried on a line under its keel, as with its bow on a quay and its stern on the water, any heel within
+ * reach leaves its middle as low, so the hull takes the least. Where the line between its supports passes to one side of
+ * its middle, the hull heels away from that side. The offset only falls as the heel grows, so the least heel that brings
+ * it within `balance` is found by halving.
+ * @param {number[][]} points East and north of the hull's middle, and height, in metres. The middle lies among them.
+ * @param {number[]} keel The direction of the bow, as a unit vector east and north.
+ * @returns {number[]} The plane's height at the middle and its rise per metre east and north.
+ */
+function restingPlane(points, [ux, uy]) {
+  const framed = points.map(([x, y, z]) => [x * ux + y * uy, y * ux - x * uy, z])
+  let heel = 0
+  let line = restingLine(framed, heel)
+  if (Math.abs(line.across) > balance) {
+    const side = Math.sign(line.across)
+    const settled = size => side * restingLine(framed, side * size).across <= balance
+    let [less, enough] = [0, 1]
+    while (!settled(enough)) [less, enough] = [enough, enough * 2]
+    for (let halving = 0; halving < 20; halving++) {
+      const middle = (less + enough) / 2
+      if (settled(middle)) enough = middle
+      else less = middle
+    }
+    heel = side * enough
+    line = restingLine(framed, heel)
+  }
+  return [line.base, line.pitch * ux - heel * uy, line.pitch * uy + heel * ux]
+}
+
+/**
+ * How a rigid hull lies on the water and the ground under it: a function that turns and lifts flat xyz points drawn on
+ * level water at 0, in place. Clear of the ground the hull floats level. Where the ground rises under it, the hull rests on
+ * the highest points on either side of its middle, so a boat with its bow on a bank keeps its stern on the water.
+ * @param {number[][]} outline The gunwale, bow first and stern halfway round. @param {number} freeboard
+ * @param {(x: number, y: number) => number} groundAt
+ * @returns {(positions: number[]) => number[]}
+ */
+function restingHull(outline, freeboard, groundAt) {
+  const underside = undersidePoints(outline, freeboard, hullStep)
+  const support = underside.map(([x, y, z]) => groundAt(x, y) - z)
+  if (underside.every(([, , z], i) => support[i] + z === 0)) return positions => positions
+  const [cx, cy] = centroid(outline)
+  const [bow, stern] = [outline[0], outline[Math.floor(outline.length / 2)]]
+  const length = Math.hypot(bow[0] - stern[0], bow[1] - stern[1])
+  const keel = [(bow[0] - stern[0]) / length, (bow[1] - stern[1]) / length]
+  // Turn the hull about the level line through its middle until its floor lies along the plane, without bending it.
+  const placing = (/** @type {number[]} */ [base, east, north]) => {
+    const steep = Math.hypot(1, east, north)
+    const [nx, ny, nz] = [-east / steep, -north / steep, 1 / steep]
+    return (/** @type {number[]} */ [x, y, z]) => {
+      const [dx, dy] = [x - cx, y - cy]
+      const lean = (nx * dx + ny * dy) / (1 + nz)
+      return [x + nx * (z - lean), y + ny * (z - lean), base + nz * z - nx * dx - ny * dy]
+    }
+  }
+  let plane = restingPlane(underside.map(([x, y], i) => [x - cx, y - cy, support[i]]), keel)
+  // Turning moves each point a little in plan, so the ground is read again where the hull now lies, until it settles.
+  for (let round = 0; round < 4; round++) {
+    const [base, east, north] = plane
+    const next = restingPlane(underside.map(placing(plane)).map(([x, y, z]) =>
+      [x - cx, y - cy, groundAt(x, y) - z + base + east * (x - cx) + north * (y - cy)]), keel)
+    const moved = Math.max(...next.map((value, i) => Math.abs(value - plane[i])))
+    plane = next
+    if (moved < 5e-3) break
+  }
+  // Whatever is left over is taken up by lifting or lowering the hull onto the ground.
+  const turned = placing(plane)
+  plane = [plane[0] + Math.max(...underside.map(turned).map(([x, y, z]) => groundAt(x, y) - z)), plane[1], plane[2]]
+  const place = placing(plane)
+  return positions => {
+    for (let i = 0; i < positions.length; i += 3) {
+      [positions[i], positions[i + 1], positions[i + 2]] = place([positions[i], positions[i + 1], positions[i + 2]])
+    }
+    return positions
+  }
+}
 
 function mesh({ positions, owners }, ids, colour, roughness, name) {
   const geometry = new BufferGeometry()
@@ -276,8 +389,8 @@ function mesh({ positions, owners }, ids, colour, roughness, name) {
  * In the plain 3D view the conjectural houses and landings are drawn here whole, with their ground shadows; the evidence
  * views extrude their walls in MapLibre (early-block-groups.js). On the relief each house's walls rise from the ground
  * under them to one level eave plane, set by the ground under its middle and raised only to clear the ground under its roof, and each landing's deck lies on the ground.
- * Every point of a boat or ship lies on the water or the ground under it, and the fences follow the ground along their
- * run. A boat under way is left out where the water level leaves its place dry.
+ * A boat or ship is rigid: it floats level, or rests tilted where the ground rises under it. The fences follow the ground
+ * along their run. A boat under way is left out where the water level leaves its place dry.
  * @param {import('./early-block-groups.js').EarlyBlocks} blocks
  * @param {maplibregl.MercatorCoordinate} origin Scene origin.
  * @param {number} scale Mercator units per metre at the origin.
@@ -402,19 +515,20 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
         continue
       }
       const outline = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].slice(0, -1).map(local)
-      const [cx, cy] = centroid(outline)
       const owner = ids.push(String(properties.id)) - 1
       const shape = hullTriangles(outline, Number(properties.height))
-      // The hull lies on the water or the ground under each of its points, so a boat drawn up on a bank lies along it.
-      // Its triangles and the ink of its rim are cut finer than the ground's spacing first, so no ground rises between two
-      // points and the rim line follows the draped rim. The mast stands on the hull's floor amidships.
-      // A triangle of a hull afloat clear of the banks, with the water's level floor at its corners, the middles of its
-      // sides and its middle, needs no cutting: the bank's relief, blended between pixels, reaches none of those points.
-      const hull = drape(split(shape.hull, hullStep, points => points.every(([x, y]) => groundAt(x, y) === 0)))
-      if (properties.kind === 'ship') hull.push(...lift(rigTriangles(outline, Number(properties.height), Number(properties.mast)), groundAt(cx, cy)))
-      add(craft, key, hull, owner)
-      crews.add(properties, outline, owner, groundAt(cx, cy))
-      if (!graded) ink.push(...drape(splitLines(shape.lines, hullStep)))
+      // The hull, its rig, its crew and the ink of its rim turn and lift together. The mast stands on the hull's floor amidships.
+      const rest = restingHull(outline, Number(properties.height), groundAt)
+      const hull = shape.hull
+      if (properties.kind === 'ship') {
+        hull.push(...steeringTriangles(outline, Number(properties.height)))
+        hull.push(...rigTriangles(outline, Number(properties.height), Number(properties.mast)))
+      }
+      add(craft, key, rest(hull), owner)
+      const aboard = crews.positions.length
+      crews.add(properties, outline, owner)
+      rest(crews.positions.slice(aboard)).forEach((value, i) => { crews.positions[aboard + i] = value })
+      if (!graded) ink.push(...rest(shape.lines))
       continue
     }
     if (properties.conjectural && properties.kind === 'landing' && whole) {
@@ -425,7 +539,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), sheet(grid(ring, groundStep), (x, y) => groundAt(x, y) + height), owner)
       // Where the bank folds more sharply between two samples than the sides reach under it, as at a quay's drop, feet
       // are added between them, down to a few centimetres apart.
-      add(unitWalls, 'conjectural-' + properties.wall, upright(follow(along(ring, hullStep), foot + 0.05, false, 0.02, [1, 2, 3, 4, 5, 6, 7].map(k => k / 8)),
+      add(unitWalls, 'conjectural-' + properties.wall, upright(follow(along(ring, landingStep), foot + 0.05, false, 0.02, [1, 2, 3, 4, 5, 6, 7].map(k => k / 8)),
         base => base - foot, base => base + height), owner)
       cast(ring, height)
       continue

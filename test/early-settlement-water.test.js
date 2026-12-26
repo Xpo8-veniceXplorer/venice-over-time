@@ -330,11 +330,12 @@ test('a boat is an open hull on the water, a ship carries a mast and yard, and f
   assert.ok(Math.abs(Math.max(...x) - 3.2) < 1e-9 && Math.abs(Math.min(...x) + 3.2) < 1e-9)
   assert.equal(hull.length / 9, 6 * 4 + 4)
   assert.equal(lines.length, 6 * 6)
-  const rig = rigTriangles(hullOutline({ centre: [0, 0], u: [0, 1], halfLength: 7.5, halfWidth: 2.2 }), 1.3, 10.5)
-  assert.ok(Math.abs(Math.max(...rig.filter((_, i) => i % 3 === 2)) - 10.5) < 1e-9)
-  // The yard lies across the hull: here along x, 0.6 of the 15 m length.
-  const xs = rig.filter((_, i) => i % 3 === 0)
-  assert.ok(Math.abs(Math.max(...xs) - Math.min(...xs) - (9 + 0.15)) < 0.2)
+  const rig = rigTriangles(hullOutline({ centre: [0, 0], u: [0, 1], halfLength: 7.5, halfWidth: 2.5 }), 1.3, 10.5)
+  const pole = rig.slice(0, rig.length / 2)
+  assert.ok(Math.abs(Math.max(...pole.filter((_, i) => i % 3 === 2)) - 10.5) < 1e-9)
+  // A 15 m lateen yard at 45 degrees projects about 10.6 m along the keel.
+  const ys = rig.slice(pole.length).filter((_, i) => i % 3 === 1)
+  assert.ok(Math.abs(Math.max(...ys) - Math.min(...ys) - 15 * Math.SQRT1_2) < 0.15)
   const fence = fenceTriangles([[0, 0], [10, 0], [10, 5]], [1, 2, 3], 0.9)
   assert.equal(fence.length / 9, 4)
   assert.deepEqual([fence[2], fence[5], fence[8]], [1, 2, 2.9])

@@ -25,6 +25,8 @@ const centroid = feature => {
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
 const rule = packet.builtGround.c1160.parts.find(({ id }) => id === 'church-discs')
 const rows = new Map(packet.parishes.map(row => [row.id, row]))
+// San Daniele’s disc is one of c. 1120’s. Its hamlet is new after the grant of 1138.
+const newHamlets = [...rule.newAtC1160, 'san-daniele']
 
 test('c. 1160 builds on c. 1120 from files of its own', () => {
   assert.equal(JSON.parse(read('research/data/early-settlement-1160.json')).inherits, 'c1120')
@@ -48,10 +50,10 @@ test('every nucleus and hamlet of c. 1120 keeps its households at c. 1160, the h
   }
 })
 
-test('the hamlets of the churches new at c. 1160 take 14 households per ha on the land of their disc that no c. 1120 disc covers', () => {
-  const older = rule.selectedIds.filter(id => !rule.newAtC1160.includes(id)).map(id => toLocal(rows.get(id).locator.coordinate))
+test('the hamlets new at c. 1160 take 14 households per ha on the land of their disc that no other church’s c. 1120 disc covers', () => {
+  const older = rule.selectedIds.filter(id => !rule.newAtC1160.includes(id)).map(id => ({ id, centre: toLocal(rows.get(id).locator.coordinate) }))
   const fresh = groups.filter(({ setting }) => !groupsOf(before).some(old => old.setting === setting))
-  assert.deepEqual(fresh.map(({ setting }) => setting).toSorted(), rule.newAtC1160.filter(id => id !== 'santa-ternita').toSorted())
+  assert.deepEqual(fresh.map(({ setting }) => setting).toSorted(), newHamlets.toSorted())
   for (const hamlet of fresh) {
     assert.ok(Math.abs(hamlet.households_target - hamlet.disc_ground_ha * 14) < 1, hamlet.setting)
     assert.deepEqual(hamlet.households_range, [Math.round(hamlet.disc_ground_ha * 8), Math.round(hamlet.disc_ground_ha * 20)], hamlet.setting)
@@ -59,12 +61,22 @@ test('the hamlets of the churches new at c. 1160 take 14 households per ha on th
     for (const building of buildings.filter(({ properties }) => properties.setting === hamlet.setting)) {
       const middle = centroid(building)
       assert.ok(distance(middle, church) <= 80, building.properties.id)
-      assert.ok(older.every(centre => distance(middle, centre) > 80), `${building.properties.id} on a c. 1120 disc`)
+      assert.ok(older.every(({ id, centre }) => id === hamlet.setting || distance(middle, centre) > 80), `${building.properties.id} on another church’s c. 1120 disc`)
     }
   }
-  // Santa Ternita’s disc lies in the model’s Olivolo channel: no hamlet.
-  assert.equal(group('santa-ternita'), undefined)
+  assert.ok(group('santa-ternita')?.households > 0, 'houses at Santa Ternita')
   assert.ok(output.summary.rivoaltoHouseholds.placed > before.summary.rivoaltoHouseholds.placed)
+})
+
+test('the c. 1160 shortfall is confined to San Daniele and San Salvatore di Murano', () => {
+  const short = groups.filter(group => group.households < group.households_target)
+  assert.deepEqual(short.map(group => [group.setting, group.households, group.households_target]), [
+    ['murano-san-salvatore', 2, 3],
+    ['san-daniele', 1, 5],
+  ])
+  const { households, rivoaltoHouseholds } = output.summary
+  assert.equal(households.target - households.placed, 5)
+  assert.equal(rivoaltoHouseholds.target - rivoaltoHouseholds.placed, 4)
 })
 
 test('the reader distinguishes available ground from the extent of the houses drawn around the new churches', () => {
@@ -72,14 +84,14 @@ test('the reader distinguishes available ground from the extent of the houses dr
   for (const locale of ['en', 'it']) {
     const era = editions(locale).find(({ id }) => id === 'c1160')
     const area = value => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
-    for (const id of rule.newAtC1160.filter(id => id !== 'santa-ternita')) {
+    for (const id of newHamlets) {
       const g = group(id)
       const card = earlyBlockCard(g.id, era, locale)
       const available = locale === 'en' ? 'ha available within 80 m' : 'ha disponibili entro 80 m'
       const occupied = locale === 'en' ? 'ha of firm ground' : 'ha di terreno solido'
       assert.ok(card.includes(`${area(g.disc_ground_ha)} ${available}`), id)
-      assert.ok(card.includes(`${area(g.extent_ha)} ${occupied}`), id)
       assert.ok(card.includes((locale === 'en' ? 'estimate of ' : 'stima di ') + g.households_target), id)
+      assert.ok(card.includes(`${area(g.extent_ha)} ${occupied}`), id)
       assert.doesNotMatch(card, /disc_ground_ha/)
     }
   }

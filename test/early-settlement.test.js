@@ -133,11 +133,18 @@ test('no conjectural house stands in water or marsh at the working water, and hi
           !settled.some(polygon => inPolygon(point, polygon)))
       assert.equal(Boolean(feature.properties.marsh_at_high), marsh, `${edition} ${feature.properties.id} at high water`)
     }
-    // A landing reaches out from the bank, off the firm ground.
+    // A landing reaches out from the bank, off the firm ground. Its ring starts at the outer end: a–b and c–d are the
+    // long sides, d–a is the tip and b–c the end at the bank, on the side of its house.
+    const houses = new Map(buildings(edition).map(feature => [feature.properties.id, feature]))
     for (const feature of landings(edition)) {
       const [a, b, c, d] = feature.geometry.coordinates[0].map(toLocal)
-      const end = [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2], start = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-      assert.ok([end, start].some(point => classAt(working, point)?.cls !== 'land'), `${edition} ${feature.properties.id}`)
+      const tip = [(d[0] + a[0]) / 2, (d[1] + a[1]) / 2], bank = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2]
+      const [p, , q] = houses.get(feature.properties.house).geometry.coordinates[0].map(toLocal)
+      const house = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+      const fromHouse = point => Math.hypot(point[0] - house[0], point[1] - house[1])
+      assert.ok(fromHouse(tip) > fromHouse(bank) + 3, `${edition} ${feature.properties.id} runs out from its house`)
+      const cell = classAt(working, tip)
+      assert.ok(cell && cell.cls !== 'land', `${edition} ${feature.properties.id} ends off the firm ground`)
     }
   }
 })
@@ -358,10 +365,11 @@ test('the reader offers the switch in both languages and each conjectural record
   const eras = timeline('en')
   const era = eras.find(({ id }) => id === 'c840')
   const blocks = prepareEarlyBlocks(outputs.c840)
+  assert.ok(!buildings('c840').some(({ properties }) => properties.building === 'elite'), 'no upper floor before 900')
   for (const locale of ['en', 'it']) {
     const story = earlyStory(era, undefined, undefined, readState('?era=c840&view=3d', eras, []), locale, '#', { gaps: [], citations: [] })
     assert.match(story, /data-early-settlement/)
-    for (const id of ['c840-olivolo-house-001', 'c840-olivolo-landing-001', 'c840-settlement-olivolo', 'c840-olivolo-elite-001']) {
+    for (const id of ['c840-olivolo-house-001', 'c840-olivolo-landing-001', 'c840-settlement-olivolo', 'c840-olivolo-shed-001']) {
       const card = earlyBlockCard(id, era, locale)
       assert.match(card, locale === 'en' ? /Conjectural/ : /congetturale|Approdo/, id)
       assert.match(card, /<dt>[^<]+<\/dt><dd><b>D<\/b>/, id)

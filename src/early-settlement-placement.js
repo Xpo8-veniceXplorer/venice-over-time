@@ -372,14 +372,14 @@ export function settlementOwner(nuclei, axis, reach) {
   }
 }
 
+/** @typedef {{sample: number, row: number, setback: number, tier: number, point: number[], inward: number[], distance: number}} Slot */
+
 /**
  * Place the conjectural houses of one edition. Ground and slots for which `held` is true, the ground of nuclei placed
  * before (heldGround), are left out.
  * @param {{edition: string, land: Polygon[], highLand: Polygon[], water: Polygon[], exclusions: {id: string, polygon: Polygon}[],
  *   nuclei: NucleusTarget[], rules: PlacementRules, canalAxis?: number[][], held?: (point: number[]) => boolean}} input
  */
-/** @typedef {{sample: number, row: number, setback: number, tier: number, point: number[], inward: number[], distance: number}} Slot */
-
 export function placeSettlement({ edition, land: landPolygons, highLand: highPolygons, water: waterPolygons, exclusions, nuclei, rules, canalAxis = [], held }) {
   const land = region(landPolygons)
   const highLand = region(highPolygons)
@@ -483,6 +483,8 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       free(rect) && (!needsLand || solid(land, rect, rules.groundCheckM))
   }
   const occupy = rect => placed.add(rect, bounds(corners(rect)))
+  const landBoxes = landPolygons.map(polygon => ({ polygon, box: bounds(polygon[0]) }))
+  const meetsLand = quad => landBoxes.some(item => boxesMeet(item.box, bounds(quad)) && polygonMeetsQuad(item.polygon, quad))
 
   const report = []
   /** @type {Map<string, number>} */
@@ -532,9 +534,9 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         const misfit = key + '/' + shape.width + '/' + shape.length
         if (misfits.has(misfit)) continue
         const rect = rectAt(slot, shape)
-        // A nucleus measured on a disc keeps each building's middle within the disc and off the ground older nuclei hold.
-        const offDisc = nucleus.discM && (distance(rect.centre, nucleus.anchors) > nucleus.discM || held?.(rect.centre))
-        if (offDisc || !fits(rect)) {
+        // The slot was measured for a 9 m house. A different length moves the centre, sometimes beyond the settlement.
+        const beyondReach = distance(rect.centre, nucleus.anchors) > reach.get(nucleus.id)
+        if (beyondReach || (nucleus.discM && held?.(rect.centre)) || !fits(rect)) {
           misfits.add(misfit)
           continue
         }
@@ -564,6 +566,11 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       // Where an edition checks the ground closely, the landing also crosses no thin strip of land on its way out.
       const across = rules.groundCheckM ? [rect.centre, ...corners(rect).map(([x, y]) => [(x + rect.centre[0]) / 2, (y + rect.centre[1]) / 2])] : []
       if (land.contains(end) || across.some(here => land.contains(here)) || !fits(rect, false)) return
+      // The outer half, across its full width, and the metre beyond its end stay off the land, so a boat can come up to it.
+      const tipLength = reachM / 2 + 1
+      const tipCentre = reachM / 2 + tipLength / 2
+      if (meetsLand(corners({ centre: [point[0] - inward[0] * tipCentre, point[1] - inward[1] * tipCentre], u: inward,
+        halfLength: tipLength / 2, halfWidth: widthM / 2 }))) return
       occupy(rect)
       landings.push({ id: `${prefix}-landing-${String(++counters.landing).padStart(3, '0')}`, nucleus: nucleus.id,
         house: house.id, quad: corners(rect), rect })
