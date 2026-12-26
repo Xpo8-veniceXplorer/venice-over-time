@@ -382,6 +382,26 @@ test('Torcello terrain cards distinguish 421 occupation from the later port', ()
   }
 })
 
+test('Altinum separates the Roman landing from later bank works and finds at Valle Rossa', () => {
+  for (const locale of ['en', 'it']) {
+    const it = locale === 'it'
+    const eras = editions(locale)
+    for (const id of ['421', 'c540']) {
+      const era = eras.find(e => e.id === id)
+      const state = readState(`?era=${id}&place=early-altinum`, eras, allPlaces)
+      const place = placeForEra(era, state.place, locale)
+      const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/')
+      assert.ok(story.includes('href="https://hdl.handle.net/10278/5118007"'))
+      if (id === '421') assert.match(story, it ? /II secolo.*ovest.*V secolo/ : /second century.*Fifth-century.*west/)
+      else assert.match(story, it ? /Valle Rossa.*VI e VII.*III o IV/ : /Valle Rossa.*sixth and seventh.*third or fourth/)
+      const gate = earlyFeatureCard('altinum-harbour-gate', id, undefined, locale)
+      assert.match(gate, it ? /II secolo.*fornace da calce.*magazzino/ : /second century.*lime kiln replaced the warehouse/)
+      const canal = earlyFeatureCard('altinum-canal-alignment', id, undefined, locale)
+      assert.match(canal, it ? /tratti distinti.*incerto.*421.*540/ : /different stretches.*uncertain.*421.*540/)
+    }
+  }
+})
+
 test('the 421 Altinum place card shows the Campo Rialto evidence and excavation report', () => {
   const report = 'https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf'
   const notes = {

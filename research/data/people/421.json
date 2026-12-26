@@ -37,8 +37,8 @@
         "it": "facchino"
       },
       "description": {
-        "en": "A porter carrying a bale or a sack from the boats.",
-        "it": "Un facchino che porta una balla o un sacco dalle barche."
+        "en": "A porter carrying a bale or a sack.",
+        "it": "Un facchino che trasporta una balla o un sacco."
       },
       "years": [
         1,
@@ -93,8 +93,8 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "Altinum was a river port: its harbour gate, the Porta-Approdo, stood on the canal that crossed the city (ArcheoVeneto; Paiano and Delpozzo 2024). Who carried the goods is not recorded. C.",
-            "it": "Altino era un porto fluviale: la sua porta-approdo stava sul canale che attraversava la città (ArcheoVeneto; Paiano e Delpozzo 2024). Chi portasse le merci non è registrato. C."
+            "en": "At Altinum a lime kiln replaced the warehouse in the third or fourth century. Fifth-century bank works west of the Roman gate suggest that people still moved materials in this district. The porters are inferred. C.",
+            "it": "Ad Altino una fornace da calce sostituì il magazzino nel III o IV secolo. Le opere di sponda del V secolo a ovest della porta romana suggeriscono che si trasportassero ancora materiali nel quartiere. La presenza dei facchini è ipotetica. C."
           },
           "sourceIds": [
             "altinum-gate",
@@ -111,8 +111,8 @@
         {
           "id": "altinum-harbour-gate",
           "name": {
-            "en": "The harbour gate of Altinum",
-            "it": "La porta-approdo di Altino"
+            "en": "The site of Altinum’s Roman harbour gate",
+            "it": "Il sito della porta-approdo romana di Altino"
           },
           "coordinate": [
             12.400317,
@@ -133,11 +133,12 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "By Altinum’s harbour gate on its canal, whose place the atlas transfers by eye from the aerial survey plan. The spot and the number are a working sample. C.",
-          "it": "Presso la porta-approdo di Altino sul suo canale, il cui posto l’atlante trasferisce a occhio dalla pianta del rilievo aereo. Il punto e il numero sono un campione indicativo. C."
+          "en": "The Roman gate marks this part of the town. Its channel had been filled early in the second century AD. The people here illustrate the transport of goods. Their positions and number are conjectural. C.",
+          "it": "La porta romana serve a localizzare il quartiere. Il canale adiacente era stato colmato agli inizi del II secolo d.C. Le figure illustrano il trasporto di merci. La loro posizione e il loro numero sono ipotetici. C."
         },
         "sourceIds": [
-          "altinum-gate"
+          "altinum-gate",
+          "altinum-waterways"
         ]
       }
     }
