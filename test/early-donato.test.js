@@ -7,7 +7,7 @@ import { earlyFeatureCard, earlyStory } from '../src/early-reader.js'
 import { donatoPartGrade, earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
-import { donatoId, donatoPlinth } from '../src/murano-donato.js'
+import { donatoEras, donatoId, donatoPlinth } from '../src/murano-donato.js'
 import { earlyRoofForm } from '../src/early-roof-forms.js'
 import { appearanceFieldsFor, appearanceFor, periodAppearanceSources } from '../src/period-materials.js'
 import { reviewCamera } from '../src/review-cameras.js'
@@ -79,10 +79,10 @@ test('ordinary view retains the pickable arcade and leaves the stock extrusion s
         const towardsChurch = new Vector3(0, -1, 0)
         const hit = (x, z) => new Raycaster(new Vector3(x, 16, z), towardsChurch).intersectObject(model)[0]
         const brick = hit(0, 1.4)
-        // The blind bay is recessed. A ray through the open gallery meets the backing wall.
+        // One wall stands behind the blind bay and the open gallery (Rahtgens, figs. 5a-7a).
         assert.equal(brick.object.material.name, 'landmark-donato-brick')
         assert.ok(brick.point.y < donatoPlinth[3][1] - 0.45)
-        assert.ok(hit(0, 6).point.y < brick.point.y - 0.5)
+        for (const z of [1.4, 6]) assert.ok(Math.abs(hit(0, z).point.y - 3.4) < 0.01, `${era}: wall at ${z}`)
         assert.equal(hit(0.97, 1.4).object.material.name, 'landmark-donato-marble')
         assert.equal(hit(14, 2), undefined)
         for (const mesh of model.children) {
@@ -137,13 +137,19 @@ test('c. 1200 distinguishes apse fabric from nearby housing and the schematic gr
   assert.match(earlyFeatureCard(stock, era, undefined, 'it'), /Nessun tipo di facciata assegnato · D · Segnaposto/)
 })
 
-test('each part of the church model takes its review grade from the c. 1200 and c. 1346 records, and none is D', () => {
-  for (const era of medieval) {
+test('each part of the church model takes its review grade from the record of its edition, and none is D', () => {
+  for (const era of donatoEras) {
+    const roofTone = era === 'c1160' ? 'donato-flanged-roof' : 'donato-roof'
     const model = earlySceneLandmarks(era, earlySiteFeatures(era).features).find(({ id }) => id === donatoId).build(false)
     const tones = model.children.map(mesh => mesh.material.name.replace('landmark-', ''))
-    assert.ok(tones.includes('donato-roof') && tones.includes('donato-nave'), era)
+    // c. 1160 carries the marble trim back by inference (C). The later editions keep the recorded grade (B).
+    assert.deepEqual(Object.fromEntries(tones.map(tone => [tone, donatoPartGrade(era, 'material', tone)])), {
+      'donato-brick': 'B', 'donato-red-brick': 'B', 'donato-marble': era === 'c1160' ? 'C' : 'B', 'donato-nave': 'C', [roofTone]: 'C',
+    }, era)
+    assert.equal(donatoPartGrade(era, 'height', roofTone), undefined, era)
+    assert.equal(earlySiteRecord(donatoId, era).properties.grades.roof, 'C', era)
     // The roofs, and the plain nave, aisle, choir and transept walls, are inferred (C).
-    assert.deepEqual(['donato-roof', 'donato-nave'].map(tone => donatoPartGrade(era, 'appearance', tone)), ['C', 'C'], era)
+    assert.deepEqual([roofTone, 'donato-nave'].map(tone => donatoPartGrade(era, 'appearance', tone)), ['C', 'C'], era)
     for (const mode of ['appearance', 'material', 'colour']) {
       for (const tone of tones) assert.match(donatoPartGrade(era, mode, tone) ?? '', /^[ABC]$/, `${era}/${mode}/${tone}`)
     }
@@ -160,7 +166,7 @@ test('each part of the church model takes its review grade from the c. 1200 and 
 
 test('the finishes of all three editions cite Rahtgens, record the early openings and assert none', () => {
   const rahtgens = periodAppearanceSources['murano-donato-rahtgens']
-  assert.match(rahtgens.url, /sdonatozumurano00rahtgoog/)
+  assert.match(rahtgens.url, /sdonatozumuranou00raht/)
   for (const era of ['c1160', ...medieval]) {
     const { wall, trim, colour, roof, facade } = appearanceFor(era, donatoId)
     assert.deepEqual([wall, trim, colour, roof, facade].map(({ grade }) => grade), ['B', era === 'c1160' ? 'C' : 'B', 'C', 'C', 'C'], era)
