@@ -129,7 +129,7 @@ test('the reader and the catalogue open every c. 1120 place, terrain cell and re
     assert.match(card, locale === 'en' ? /Made ground of c\. 1120/ : /Terreni di riporto del 1120 circa/)
     // The name of the new settlement predates the decree concerning the old cathedral.
     const malamocco = placeForEra(era, 'early-malamocco', locale)
-    assert.equal(malamocco.name, locale === 'en' ? 'Present-day Malamocco' : 'Malamocco attuale')
+    assert.equal(malamocco.name, locale === 'en' ? 'New Malamocco' : 'Malamocco nuova')
     const story = earlyStory(era, malamocco, malamocco.observations[0], readState('?era=c1120&place=early-malamocco', eras, allPlaces), locale, '/')
     assert.ok(story.includes(h(locale === 'en' ? 'New Malamocco and the submerged cathedral' : 'Malamocco nuova e la cattedrale sommersa')))
     assert.match(story, /1107.*Stefano Badoer.*Novo Metamauco.*1110.*Chioggia Maggiore/s)

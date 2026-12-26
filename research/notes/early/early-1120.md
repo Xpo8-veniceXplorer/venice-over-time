@@ -74,7 +74,7 @@ The c. 1160 column is for continuity only; the c. 1160 research sets that editio
 | San Servolo | The monastery church | Church granted to the nuns of Santi Basso e Leone in February 1109 or 1110. No houses drawn | Same | Position C, date C |
 | Santa Croce di Luprio | Not drawn | The Badoer church, given to the Cluniacs in 1109 for a monastery beside it. Generic church on its 1808 parcel; no cloister, since its building date is unknown | Cluniac priory; rebuilt and consecrated in 1342 (Corner, p. 381) | Position C, footprint D, date C |
 | Santa Maria della Carità | Absent | Absent: Giuliani’s gift and the papal first stone date from about 1120–1124 | Church built by 1134 (Corner); consecrated 1177 | Date C |
-| Malamocco (Metamauco) | Old town inhabited, position unknown | New Malamocco named in 1107. The pin marks today’s village | New settlement, no surveyed plan | [Oath and decree](#malamocco) A, position C |
+| Malamocco (Metamauco) | Old town inhabited, position unknown | New Malamocco named in 1107. The pin marks today’s village | Santa Maria marker, no surveyed plan | [Oath and decree](#malamocco) A, position C |
 
 ## Parishes and churches
 

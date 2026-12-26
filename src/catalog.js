@@ -384,8 +384,11 @@ function buildPlaceLists(locale) {
           type: era.year === 421 ? 'locator' : 'site',
         }]
       }
-      // The pin keeps the present-day village's name; a later observation tells the old town's history.
-      if (place.id === 'early-malamocco') return [{ ...entry, name: place.observations[0].title[locale] }]
+      // The oath of June 1107 names the new settlement. The old town remains unlocated.
+      if (place.id === 'early-malamocco') {
+        const name = era.year < 1107 ? place.observations[0].title[locale] : locale === 'it' ? 'Malamocco nuova' : 'New Malamocco'
+        return [{ ...entry, name }]
+      }
       if (place.id === 'early-murano' && era.year <= 840) return [{ ...entry, type: 'locator' }]
       if (place.id === 'early-san-francesco-del-deserto') {
         if (era.year <= 540) return [{ ...entry, name: tidalBank[locale] }]
