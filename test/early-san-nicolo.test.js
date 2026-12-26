@@ -6,7 +6,7 @@ import { Box3, Raycaster, Vector3 } from 'three'
 import { earlyFeatureCard } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { sanNicoloGroundId, sanNicoloId } from '../src/early-san-nicolo.js'
-import { earlySiteFeatures } from '../src/early-sites.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 
 const precinctId = 'medieval-lido-san-nicolo-precinct'
@@ -58,6 +58,68 @@ test('the c. 1120 card locates the probable kitchens and distinguishes the later
     const card = earlyFeatureCard(sanNicoloId, 'c1120', undefined, locale)
     assert.match(card, location)
     assert.ok(card.includes('1496') && card.includes('Bernardello'))
+  }
+})
+
+test('the San Nicolò tower and repair evidence stays with its own date', () => {
+  const evidence = {
+    en: {
+      shared: [/For c\. 1200, the only record of a tower.*after December 1100.*editors doubt/, /For c\. 1346, Fra Paolino.*separate tower.*not evidence for c\. 1200/, /repaired in 1316.*parts repaired are unknown/],
+      scope: /Evidence for c\. 1346 only.*does not date a tower at c\. 1200 or earlier/, boats: /boat access then is a hypothesis/, symbol: /Paolino/,
+    },
+    it: {
+      shared: [/Per il 1200 circa, l’unica notizia di una torre.*dopo il dicembre 1100.*curatori ne dubitano/, /Per il 1346 circa, la pianta di fra Paolino.*torre separata.*non vale come prova per il 1200/, /nel 1316.*Non si sa quali parti/],
+      scope: /Vale solo per il 1346 circa.*Non data una torre al 1200 circa o prima/, boats: /accesso in barca a quella data resta un’ipotesi/, symbol: /Paolino/,
+    },
+  }
+  for (const [locale, { shared, scope, boats, symbol }] of Object.entries(evidence)) {
+    for (const era of ['c1200', 'c1346']) {
+      const { note } = earlySiteRecord(sanNicoloId, era).properties
+      for (const statement of shared) assert.match(note[locale], statement, era)
+    }
+    // Earlier cards may list the plan among the sources, but only with its c. 1346 scope, never as their own evidence.
+    for (const era of ['c1100', 'c1120', 'c1160']) {
+      const { properties, sources } = earlySiteRecord(sanNicoloId, era)
+      assert.doesNotMatch(properties.note[locale], symbol, era)
+      assert.match(sources['paolino-san-nicolo'].note[locale], scope, era)
+      assert.match(earlyFeatureCard(sanNicoloId, era, undefined, locale), boats, era)
+    }
+  }
+  for (const era of ['c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
+    const ids = earlySiteFeatures(era).features.map(({ properties }) => properties.id).filter(id => /lido-san-nicolo/.test(id))
+    assert.ok(!ids.some(id => /tower|campanile/.test(id)), era)
+  }
+})
+
+test('each San Nicolò witness keeps its own date in every edition', () => {
+  const witnesses = {
+    en: {
+      relics: /after they arrived in December 1100.*editors doubt/,
+      repairs: /repair decree of 1316.*finished before the relics were inspected on 3 May 1347.*decree itself has not been read/,
+      channel: /infer a western service range.*boathouse channel.*No dated record places the channel at c\. 1100/,
+    },
+    it: {
+      relics: /dopo il loro arrivo nel dicembre 1100.*curatori dubitano/,
+      repairs: /decreto di riparazione del Maggior Consiglio del 1316.*conclusi prima della ricognizione delle reliquie del 3 maggio 1347.*decreto non è stato letto/,
+      channel: /Ipotizzano un corpo occidentale.*cavana.*Nessun documento datato attesta la cavana intorno al 1100/,
+    },
+  }
+  for (const era of ['c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
+    const { properties, sources } = earlySiteRecord(sanNicoloId, era)
+    for (const [locale, { relics, repairs, channel }] of Object.entries(witnesses)) {
+      const card = earlyFeatureCard(sanNicoloId, era, undefined, locale)
+      for (const [id, statement] of [['translatio-nicolai-278', relics], ['corner-1758-san-nicolo', repairs], ['san-nicolo-history', channel]]) {
+        assert.ok(properties.sourceIds.includes(id), `${era} ${id}`)
+        assert.match(sources[id].note[locale], statement, `${era} ${locale} ${id}`)
+        assert.ok(card.includes(sources[id].url), `${era} ${locale} ${id}`)
+        assert.match(card, statement, `${era} ${locale} ${id}`)
+      }
+      // The fleet sailed in 1099 and the relics came on 6 December 1100, so 1099 dates neither the relics nor the tower.
+      assert.doesNotMatch(sources['translatio-nicolai-278'].note[locale], /1099|1316|1347/, era)
+      // The inspection of May 1347 dates no repair, and the works of 1316 belong to no edition before c. 1200's shared note.
+      assert.doesNotMatch(properties.note[locale], /1099|1347/, era)
+      if (['c1100', 'c1120', 'c1160'].includes(era)) assert.doesNotMatch(properties.note[locale], /1316/, era)
+    }
   }
 })
 
