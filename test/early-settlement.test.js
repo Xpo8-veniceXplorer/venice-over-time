@@ -7,7 +7,7 @@ import { buildEditions, editionInputs, editions, outputPath, reportText, seriali
 import { earlyBlockLayers, prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup, gableTriangles } from '../src/early-block-roofs.js'
 import { earlyBlockCard, earlyStory } from '../src/early-reader.js'
-import { placeSettlement, toLocal } from '../src/early-settlement-placement.js'
+import { heldGround, placeSettlement, settlementOwner, toLocal } from '../src/early-settlement-placement.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { editions as timeline } from '../src/catalog.js'
@@ -68,6 +68,40 @@ const cellsOf = (edition, level) => inputs[edition].terrain.editions[edition].fe
   ({ cls: classes[level], zone, polygons: local(geometry).map(polygon => ({ polygon, box: box(polygon[0]) })) }))
 const classAt = (cells, [x, y]) => cells.find(({ polygons }) => polygons.some(({ polygon, box: [w, s, e, n] }) =>
   x >= w && x <= e && y >= s && y <= n && inPolygon([x, y], polygon)))
+
+test('a settlement holds only ground reachable from one of its anchors without crossing the Grand Canal', () => {
+  const canal = [[0, -100], [0, 0], [0, 100]]
+  const west = { id: 'west', anchors: [[-2, 0]] }
+  const east = { id: 'east', anchors: [[20, 3], [8, 0]] }
+  const owner = settlementOwner([west, east], canal, 20)
+  assert.deepEqual(owner([1, 0]), { nucleus: east, distance: 7 })
+  assert.equal(owner([-1, 0]).nucleus, west)
+  assert.equal(settlementOwner([west], canal, 20)([1, 0]).nucleus, undefined)
+  assert.equal(owner([41, 3]).nucleus, undefined)
+  const holds = heldGround({
+    land: [[[[-10, -10], [10, -10], [10, 10], [-10, 10], [-10, -10]]]],
+    canalAxis: canal, nuclei: [west], report: [{ id: west.id, extentRadiusM: 10 }],
+  })
+  assert.equal(holds([-1, 1]), true)
+  assert.equal(holds([1, 1]), false)
+})
+
+test('all seven editions keep houses, sheds, yards and landings on their settlement’s side of the Grand Canal', () => {
+  const axis = JSON.parse(read('research/data/early-lagoon/rivoalto-archipelago.json')).grandCanalAxis.map(toLocal)
+  const segments = axis.slice(1).map((point, i) => [axis[i], point])
+  for (const era of editions) {
+    const groups = new Map(inputs[era].data.nuclei.map(({ id, anchors, editions }) =>
+      [id, (editions[era]?.anchors ?? anchors ?? []).map(({ coordinate }) => toLocal(coordinate))]))
+    assert.deepEqual(groups.get('ca-foscari'), [toLocal([12.32641, 45.43455])])
+    for (const { properties: p, geometry } of outputs[era].features) {
+      if (!['roof-unit', 'landing', 'open-plot'].includes(p.kind) || p.building === 'stall' || p.item?.startsWith('bank-')) continue
+      const [a, , c] = geometry.coordinates[0].map(toLocal)
+      const middle = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]
+      const anchors = groups.get(p.setting)
+      assert.ok(anchors.some(at => !segments.some(([u, v]) => crosses(at, middle, u, v))), p.id)
+    }
+  }
+})
 
 let built
 const build = () => (built ??= buildEditions())

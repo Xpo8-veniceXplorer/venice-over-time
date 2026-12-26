@@ -802,7 +802,7 @@ const settlementWords = {
       `${n(g.roofed_share_pct)}% of it roofed; the rest is open market ground.` :
       !g.households_target ? `${g.buildings} of ${g.buildings_target} work ${g.buildings_target === 1 ? 'hut' : 'huts'} drawn beside ` +
       `the dated reclamation patch, on ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha).` :
-      `${g.households} of ${g.households_target} households drawn (working value ${g.households_target}, range ` +
+      `${g.households} of ${g.households_target} ${g.households_target === 1 ? 'household' : 'households'} drawn (working value ${g.households_target}, range ` +
       `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings} of ${g.buildings_target} buildings` +
       (g.huts ? `, ${g.huts} of them work huts` : '') + `, with ${g.landings} ${g.landings === 1 ? 'landing' : 'landings'}. ` +
       `They hold ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha), ${n(g.density_per_ha)} households per ha, ` +
@@ -877,13 +877,13 @@ const settlementWords = {
     count: (g, n) => g.on_bank ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, affiancate in una sola fila sulla riva del canale, rivolte verso l’acqua.` :
       g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
       `coperto per il ${n(g.roofed_share_pct)}%; il resto è terreno aperto da mercato.` :
-      !g.households_target ? `Disegnate ${g.buildings} capanne da lavoro su ${g.buildings_target} accanto all’area di ` +
+      !g.households_target ? `${g.buildings === 1 ? 'Disegnata una capanna' : `Disegnate ${g.buildings} capanne`} da lavoro su ${g.buildings_target} accanto all’area di ` +
       `bonifica datata, su ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha).` :
-      `Disegnati ${g.households} nuclei familiari su ${g.households_target} (valore di lavoro ${g.households_target}, intervallo ` +
-      `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings} edifici su ${g.buildings_target}` +
+      `${g.households === 1 ? 'Disegnato un nucleo familiare' : `Disegnati ${g.households} nuclei familiari`} su ${g.households_target} (valore di lavoro ${g.households_target}, intervallo ` +
+      `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings === 1 ? 'un edificio' : `${g.buildings} edifici`} su ${g.buildings_target}` +
       (g.huts ? `, di cui ${g.huts} capanne da lavoro` : '') + `, con ${g.landings} ${g.landings === 1 ? 'approdo' : 'approdi'}. ` +
-      `Occupano ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha), con ${n(g.density_per_ha)} nuclei per ha ` +
-      `e il ${n(g.roofed_share_pct)}% della superficie coperto.`,
+      `L’abitato occupa ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha), con ${n(g.density_per_ha)} nuclei per ha ` +
+      `(superficie coperta ${n(g.roofed_share_pct)}%).`,
     shortfall: 'Il terreno solido del modello vicino al nucleo non ne accoglie di più, perciò ne sono disegnati meno. Nessuno sorge in acqua o in barena.',
     narrow: (g, n) => `Le case occupano meno dell’intervallo di ${n(g.extent_range_ha[0])}–${n(g.extent_range_ha[1])} ha, perché il modello del terreno ` +
       'non ha altro terreno solido vicino al nucleo; sorgono quindi più fitte.',
@@ -974,7 +974,7 @@ function settlementCard(f, blocks, era, locale) {
   const fixed = f.fixed ? profile.fixed[f.fixed] : undefined
   const grades = item?.grades ?? fixed?.grades ?? (landing ? profile.landingGrades : profile.grades)
   const reasoning = item?.reasoning ?? (fixed ? { ...profile.reasoning, ...fixed.reasoning } : landing ? profile.landingReasoning : profile.reasoning)
-  const n = value => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)
+  const n = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format
   const material = key => blockMaterials[key][locale]
   // A boat at a landing that faces marsh lies drawn up on the marsh rather than moored.
   const itemKind = f.drawn_up ? 'boat-drawn-up' : f.item

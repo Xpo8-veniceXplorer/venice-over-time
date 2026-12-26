@@ -61,18 +61,19 @@ const probes = feature => {
 const sides = ring => ring.slice(1).map((point, i) => Math.hypot(point[0] - ring[i][0], point[1] - ring[i][1]))
 
 test('c. 700 and c. 840 retain their own household groups, yards and site footprints', () => {
-  // The outputs of c. 700 and c. 840 without their input hashes, after checking the distances across the yards. c. 840
+  // The outputs of c. 700 and c. 840 without their input hashes, with the Ca’ Foscari courtyard anchor. c. 840
   // keeps off the later land since corrections B, which it reads from a file of its own.
   const pinned = {
-    c700: ['25435a90d95d7c2399ef2796f03a9446ea27f563924e4fe310b6b9cc28ab4114', '80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e'],
-    c840: ['318f8a1535d0a198e05e00fab9b4dcc7095c737c291bd771112514c97df493d0', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
+    c700: ['83a301ea3ce9da53bc186b2fc4e9212d95a4304a6b8babf7684c8600ea8452a2', '80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e'],
+    c840: ['f278581817e38e0ed70880442255bbeff52160b7070d49d0a4fb92192687e74e', '3e561f748e8701d14132154e40e8b548d2b8d59689ad65deafa3c22e698bd9b6'],
   }
   for (const [edition, [content, sites]] of Object.entries(pinned)) {
     const { inputs, ...rest } = JSON.parse(read(outputPath(edition)))
     assert.equal(createHash('sha256').update(JSON.stringify(rest)).digest('hex'), content, edition)
     assert.equal(inputs.earlySites, sites, `${edition}: the site footprints`)
     assert.deepEqual(Object.keys(inputs), ['research/data/early-settlement.json',
-      ...(edition === 'c840' ? ['research/data/early-settlement-corrections.json#c840'] : []), 'research/data/early-lagoon/geometry.json', 'earlySites'])
+      ...(edition === 'c840' ? ['research/data/early-settlement-corrections.json#c840'] : []), 'research/data/early-lagoon/geometry.json',
+      'research/data/early-lagoon/rivoalto-archipelago.json', 'earlySites'])
   }
 })
 
@@ -113,11 +114,15 @@ test('the civitas of 897 runs from the castle to Santa Maria Zobenigo in planned
   assert.ok(buildings.some(({ properties }) => properties.setting === 'civitas-strip' && properties.row > setbacksM.length))
 })
 
-test('the church hamlets number 15–25, each of 40–120 households at 12–25 per ha on no more than 5 ha', () => {
+test('the 15–25 hamlets target 40–120 households each, capped at 25 per ha on their own bank', () => {
   assert.ok(hamlets.length >= 15 && hamlets.length <= 25, `${hamlets.length} hamlets`)
   for (const hamlet of hamlets) {
-    assert.ok(hamlet.households >= 40 && hamlet.households <= 120, `${hamlet.setting} ${hamlet.households}`)
-    assert.equal(hamlet.households, hamlet.households_target, hamlet.setting)
+    assert.ok(hamlet.households_target >= 40 && hamlet.households_target <= 120, hamlet.setting)
+    if (hamlet.setting === 'ca-foscari') {
+      // The courtyard bank runs out at 1.35 ha. An extra household would exceed the density ceiling.
+      assert.deepEqual([hamlet.households, hamlet.households_target, hamlet.extent_ha], [33, 45, 1.35])
+      assert.equal(hamlet.households, Math.floor(hamlet.extent_ha * P.c1000.densityPerHa.range[1]))
+    } else assert.equal(hamlet.households, hamlet.households_target, hamlet.setting)
     assert.ok(hamlet.density_per_ha >= 12 && hamlet.density_per_ha <= 25, `${hamlet.setting} ${hamlet.density_per_ha} per ha`)
     // The extent is counted on a 4 m grid out to the farthest building, so it may pass 5 ha by a row of cells.
     assert.ok(hamlet.extent_ha <= 5.1, `${hamlet.setting} ${hamlet.extent_ha} ha`)
@@ -315,6 +320,16 @@ test('the Priuli Manfrin bank holds two gardens and a pen of its own and no hous
   for (const [locale, words] of [['en', /Conjectural animal pen · The Cannaregio canal bank at Palazzo Priuli Manfrin[\s\S]*on a bank without houses[\s\S]*inferred/],
     ['it', /Recinto per animali congetturale · La riva del canale di Cannaregio a Palazzo Priuli Manfrin[\s\S]*su una riva senza case[\s\S]*dedotti/]]) {
     assert.match(earlyBlockCard(pen, editions(locale).find(({ id }) => id === 'c1000'), locale), words, locale)
+  }
+})
+
+test('the Ca’ Foscari card gives the courtyard bank’s capacity and area in both languages', () => {
+  prepareEarlyBlocks(output)
+  for (const locale of ['en', 'it']) {
+    const card = earlyBlockCard(group('ca-foscari').id, editions(locale).find(({ id }) => id === 'c1000'), locale)
+    assert.match(card, locale === 'en' ? /33 of 45 households drawn/ : /33 nuclei familiari su 45/)
+    assert.match(card, locale === 'en' ? /1\.35 ha of firm ground/ : /1,35 ha di terreno solido/)
+    assert.match(card, locale === 'en' ? /own side of the Grand Canal/ : /stessa riva del Canal Grande/)
   }
 })
 

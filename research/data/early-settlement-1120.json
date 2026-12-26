@@ -117,15 +117,15 @@
       },
       "terrain": "research/data/early-lagoon/geometry-c1120.json",
       "archipelagoHouseholds": {
-        "value": 2047,
+        "value": 2040,
         "range": [
-          1124,
-          2999
+          1123,
+          2998
         ],
         "grade": "D",
         "reason": {
-          "en": "The estimate keeps the established groups of c. 1100. Fourteen groups take 14 households per available hectare around church sites, including five reassessed after the fire of 1106. The total and range sum the Rialto groups. There is no contemporary census.",
-          "it": "La stima mantiene i gruppi consolidati del 1100 circa. Quattordici gruppi ricevono 14 nuclei per ettaro disponibile attorno alle chiese, inclusi cinque rivalutati dopo l’incendio del 1106. Totale e intervallo sommano i gruppi di Rialto. Manca un censimento coevo."
+          "en": "The estimate keeps the established groups of c. 1100. Fourteen groups take 14 households per available hectare around church sites, including six reassessed after the fire of 1106. The total and range sum the Rialto groups. There is no contemporary census.",
+          "it": "La stima mantiene i gruppi consolidati del 1100 circa. Quattordici gruppi ricevono 14 nuclei per ettaro disponibile attorno alle chiese, inclusi sei rivalutati dopo l’incendio del 1106. Totale e intervallo sommano i gruppi di Rialto. Manca un censimento coevo."
         },
         "sourceIds": [
           "early-1120",
@@ -637,15 +637,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 11,
+            "value": 17,
             "range": [
-              6,
-              15
+              9,
+              24
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 0.75 ha of available ground within 80 m of the church. This gives 11 households, with a range of 6–15 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,75 ha disponibili entro 80 m dalla chiesa. Ne risultano 11 nuclei, con un intervallo di 6–15 alla densità di 8–20 per ettaro."
+              "en": "The model assigns 14 households per hectare to 1.18 ha of available ground within 80 m of the church. This gives 17 households, with a range of 9–24 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 1,18 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 17 nuclei, con un intervallo di 9–24 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -653,9 +653,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.75,
+            "value": 1.18,
             "range": [
-              0.53,
+              0.83,
               8
             ],
             "grade": "D"
@@ -895,15 +895,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 16,
+            "value": 11,
             "range": [
-              9,
-              23
+              6,
+              16
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 1.17 ha of available ground within 80 m of the church. This gives 16 households, with a range of 9–23 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 1,17 ha disponibili entro 80 m dalla chiesa. Ne risultano 16 nuclei, con un intervallo di 9–23 alla densità di 8–20 per ettaro."
+              "en": "The model assigns 14 households per hectare to 0.81 ha of available ground within 80 m of the church. This gives 11 households, with a range of 6–16 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 0,81 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 11 nuclei, con un intervallo di 6–16 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -911,9 +911,9 @@
             ]
           },
           "extentHa": {
-            "value": 1.17,
+            "value": 0.81,
             "range": [
-              0.82,
+              0.57,
               8
             ],
             "grade": "D"
@@ -1411,15 +1411,15 @@
           },
           "massing": "default-on",
           "households": {
-            "value": 8,
+            "value": 6,
             "range": [
-              4,
-              11
+              3,
+              8
             ],
             "grade": "D",
             "basis": {
-              "en": "The model assigns 14 households per hectare to 0.54 ha of available ground within 80 m of the church. This gives 8 households, with a range of 4–11 at 8–20 per hectare.",
-              "it": "Il modello assegna 14 nuclei familiari per ettaro ai 0,54 ha disponibili entro 80 m dalla chiesa. Ne risultano 8 nuclei, con un intervallo di 4–11 alla densità di 8–20 per ettaro."
+              "en": "The model assigns 14 households per hectare to 0.40 ha of available ground within 80 m of the church. This gives 6 households, with a range of 3–8 at 8–20 per hectare.",
+              "it": "Il modello assegna 14 nuclei familiari per ettaro a 0,40 ha di terreno disponibile entro 80 m dalla chiesa. Ne risultano 6 nuclei, con un intervallo di 3–8 alla densità di 8–20 per ettaro."
             },
             "sourceIds": [
               "early-1120",
@@ -1427,9 +1427,9 @@
             ]
           },
           "extentHa": {
-            "value": 0.54,
+            "value": 0.4,
             "range": [
-              0.38,
+              0.28,
               8
             ],
             "grade": "D"

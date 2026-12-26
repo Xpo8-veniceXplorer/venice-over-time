@@ -326,6 +326,8 @@ def main():
             "lakes": [[name, list(lonlat), hectares] for name, lonlat, hectares in LAKES],
         },
         "grandCanalWidths": drawn["widths"],
+        # Use the same course for settlement on the two banks, including after the canal narrows.
+        "grandCanalAxis": [[round(x, 7), round(y, 7)] for x, y in degrees(drawn["axis"]).coords],
         "islands": multipolygon(drawn["islands"]),
         "firm": multipolygon(drawn["firm"]),
         "channels": multipolygon(drawn["channels"]),

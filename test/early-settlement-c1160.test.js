@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { editionInputs, outputPath } from '../scripts/early-settlement.mjs'
+import { editions } from '../src/catalog.js'
+import { prepareEarlyBlocks } from '../src/early-block-groups.js'
+import { earlyBlockCard } from '../src/early-reader.js'
 import { toLocal } from '../src/early-settlement-placement.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 
@@ -62,6 +65,24 @@ test('the hamlets of the churches new at c. 1160 take 14 households per ha on th
   // Santa Ternita’s disc lies in the model’s Olivolo channel: no hamlet.
   assert.equal(group('santa-ternita'), undefined)
   assert.ok(output.summary.rivoaltoHouseholds.placed > before.summary.rivoaltoHouseholds.placed)
+})
+
+test('the reader distinguishes available ground from the extent of the houses drawn around the new churches', () => {
+  prepareEarlyBlocks(output)
+  for (const locale of ['en', 'it']) {
+    const era = editions(locale).find(({ id }) => id === 'c1160')
+    const area = value => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
+    for (const id of rule.newAtC1160.filter(id => id !== 'santa-ternita')) {
+      const g = group(id)
+      const card = earlyBlockCard(g.id, era, locale)
+      const available = locale === 'en' ? 'ha available within 80 m' : 'ha disponibili entro 80 m'
+      const occupied = locale === 'en' ? 'ha of firm ground' : 'ha di terreno solido'
+      assert.ok(card.includes(`${area(g.disc_ground_ha)} ${available}`), id)
+      assert.ok(card.includes(`${area(g.extent_ha)} ${occupied}`), id)
+      assert.ok(card.includes((locale === 'en' ? 'estimate of ' : 'stima di ') + g.households_target), id)
+      assert.doesNotMatch(card, /disc_ground_ha/)
+    }
+  }
 })
 
 test('7% of the households are masonry by the packet, drawn in the first row on the bank where there is one, and no tile', () => {

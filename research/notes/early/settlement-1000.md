@@ -8,12 +8,12 @@ A separate note keeps the c. 700 and c. 840 outputs as they were: they cite the 
 
 ## What the scene shows
 
-- **About 1,800 households in the Rialto archipelago** (1,200–2,400): 1,805 drawn, 450 in the civitas of 897 and 1,355 in seventeen church hamlets. Each draws its working value; the generator prints none short.
+- **About 1,800 households in the Rialto archipelago** (1,200–2,400): the model draws 1,783 of 1,795 proposed households. It places 450 in the civitas of 897 and 1,333 in seventeen church hamlets. At Ca’ Foscari twelve do not fit.
 - **The civitas of Pietro Tribuno**, a strip along the basin from the ducal castle to Santa Maria Zobenigo, read with Lorenzoni and Dorigo as ending at the castle’s rio. 450 households (300–600) on 13.3 ha (9–15) at 33.8 per ha (25–40), 22% of it roofed (17–45%), in planned rows.
-- **Seventeen church hamlets** (15–25) of 45–120 households on 1.9–5.0 ha at 17–25 per ha: the nine nuclei of c. 840 grown, and the additions the island geography gives at c. 1000.
+- **Seventeen church hamlets** (15–25) of 33–120 households on 1.35–5.04 ha at 17–25 per ha: the nine nuclei of c. 840 grown, and the additions the island geography gives at c. 1000.
 - **Torcello** 160 houses (120–200) on 7.2 ha; **Murano** 105 (60–150) on 8.9 ha; **San Lorenzo di Ammiana** 12 of 25 (10–40), all its firm ground holds.
 - **Labels only**: Burano and Mazzorbo, where the c. 1000 terrain draws no firm ground, so Torcello alone takes its 120–200 and the 200–300 with the two islands is not drawn; Gemine, Canaleclo, Malamocco and Poveglia; Sant’Ilario at the edge.
-- **4,043 buildings**, 1,119 landings, 1,242 boats at the landings, 40 boats under way, 13 ships, 91 reed fish fences, 1,323 gardens and 262 pens, and two gardens and a pen without houses on the Priuli Manfrin bank. The terrain draws four salt-pan complexes; the settlement draws none of its own.
+- **4,006 buildings**, 1,107 landings, 1,218 boats at the landings, 40 boats under way, 13 ships, 92 reed fish fences, 1,329 gardens and 259 pens. The totals include two gardens and a pen without houses on the Priuli Manfrin bank. The terrain draws four salt-pan complexes; the settlement draws none of its own.
 
 ## The civitas strip and its planned rows
 
@@ -23,33 +23,33 @@ The synthesis gives planned rows at 50–100 households per ha inside a row and 
 
 ## Church hamlets
 
-Each hamlet keeps its households within 2–5 ha at 12–25 per ha. A hamlet that grew from a small nucleus of c. 840 (San Zaccaria, San Lorenzo, Ca’ Foscari, Malibran, Ca’ Vendramin) is located within 80 m, as the new hamlets are, not within the 30–60 m of its excavated core. Where the ground nearest a hamlet holds fewer than the middle value of 80, its working value is what the ground holds at 25 per ha, and four hamlets with room take 100–120, so the archipelago lands on 1,800.
+The working range for a hamlet is 2–5 ha at 12–25 households per ha. Only ground on [the same bank of the Grand Canal](settlement-700-840.md) counts. A hamlet that grew from a small nucleus of c. 840 (San Zaccaria, San Lorenzo, Ca’ Foscari, Malibran, Ca’ Vendramin) is located within 80 m, as the new hamlets are, not within the 30–60 m of its excavated core. Where the ground cannot support the middle value of 80, the model limits placement to 25 per ha. Four larger hamlets take 100–120 households each.
 
 | Nucleus | Households (drawn, range) | Extent | Density | Anchors | Position, date |
 | --- | ---: | ---: | ---: | --- | --- |
 | Civitas strip | 450 (300–600) | 13.3 ha (9–15) | 33.8 | Palace, first San Marco, San Geminiano, San Moisè, Santa Maria Zobenigo | C, B (897) |
 | San Zaccaria | 80 | 3.9 ha | 20.7 | San Zaccaria parish core | C, C |
 | San Lorenzo and San Severo | 70 | 2.9 ha | 23.9 | San Lorenzo, San Severo | C, C |
-| Olivolo | 120 | 5.0 ha | 23.9 | San Pietro di Castello | C, A (840) |
-| Ca’ Foscari | 45 | 1.9 ha | 23.4 | Ca’ Foscari excavation | C, A |
+| Olivolo | 120 | 5.01 ha | 24.0 | San Pietro di Castello | C, A (840) |
+| Ca’ Foscari | 33 of 45 | 1.35 ha | 24.4 | Ca’ Foscari excavation | C, A |
 | Malibran | 70 | 2.9 ha | 24.5 | Teatro Malibran excavation | C, A |
-| Ca’ Vendramin | 65 | 2.7 ha | 24.0 | Ca’ Vendramin Calergi excavation | C, C |
-| The Rialto rise | 80 | 4.3 ha | 18.7 | San Bartolomeo, San Salvador | C, C |
-| The bend at San Polo | 100 | 5.0 ha | 19.9 | San Polo, Sant’Agostin | C, C |
+| Ca’ Vendramin | 65 | 2.89 ha | 22.5 | Ca’ Vendramin Calergi excavation | C, C |
+| The Rialto rise | 80 | 4.49 ha | 17.8 | San Bartolomeo, San Salvador | C, C |
+| The bend at San Polo | 100 | 5.04 ha | 19.9 | San Polo, Sant’Agostin | C, C |
 | Santi Apostoli | 80 | 3.2 ha | 25.0 | Santi Apostoli | C, C |
 | San Zulian | 70 | 2.8 ha | 24.9 | San Zulian | C, B (c. 876) |
-| Santa Maria Formosa | 100 | 4.8 ha | 20.8 | Santa Maria Formosa, the reclamation east of it | C, B (864–887) |
+| Santa Maria Formosa | 100 | 4.79 ha | 20.9 | Santa Maria Formosa, the reclamation east of it | C, B (864–887) |
 | Sant’Antonin and San Martino | 80 | 4.7 ha | 16.9 | The two eastern reclamations | C, B (864–887) |
 | Eastern Dorsoduro | 80 | 3.5 ha | 22.9 | San Gregorio, the made ground along the Giudecca canal | C, B (864–881) |
-| Rialto Nova and San Silvestro | 80 | 3.5 ha | 22.9 | San Giovanni Elemosinario’s made ground, San Silvestro | C, C |
-| The upper bend | 100 | 4.9 ha | 20.3 | San Cassiano, Santa Maria Mater Domini | C, C |
-| Luprio round San Giacomo dall’Orio | 80 | 3.7 ha | 21.5 | San Giacomo dall’Orio | C, C |
-| San Zan Degolà | 55 | 2.2 ha | 24.9 | San Zan Degolà | C, C |
+| Rialto Nova and San Silvestro | 75 | 3.00 ha | 25.0 | San Giovanni Elemosinario’s made ground, San Silvestro | C, C |
+| The upper bend | 100 | 4.91 ha | 20.4 | San Cassiano, Santa Maria Mater Domini | C, C |
+| Luprio round San Giacomo dall’Orio | 80 | 3.61 ha | 22.2 | San Giacomo dall’Orio | C, C |
+| San Zan Degolà | 50 | 2.04 ha | 24.5 | San Zan Degolà | C, C |
 | Torcello | 160 (120–200) | 7.2 ha (6–10) | 22.3 | Area 5000 housing, Area 6000 dwelling | C, C |
 | Murano | 105 (60–150) | 8.9 ha (4–9) | 11.8 | Santi Maria e Donato, ex Conterie | C, A |
 | San Lorenzo di Ammiana | 12 of 25 (10–40) | 0.5 ha | 24.2 | Ammiana site | C, A |
 
-Every count, extent and density is D. A date of A or B belongs to the settlement or its works; the conjectural buildings drawn there are C. Ca’ Foscari’s firm ground runs out at 1.9 ha, so its houses stand closer together, and the reader says so. Murano and Torcello stand on ground the model shows as marsh at high water, so all their houses are hidden then; so are most houses on the made ground, which lies 0.45 m above the working water.
+Every count, extent and density is D. A date of A or B belongs to the settlement or its works; the conjectural buildings drawn there are C. On the bank of the Ca’ Foscari courtyard, 1.35 ha holds only 33 households at the maximum density. This falls below the proposed range of 40–120. The model leaves the remaining twelve unplaced. Murano and Torcello stand on ground the model shows as marsh at high water, so all their houses are hidden then; so are most houses on the made ground, which lies 0.45 m above the working water.
 
 ## Houses
 
@@ -59,7 +59,7 @@ Every count, extent and density is D. A date of A or B belongs to the settlement
 
 ## Water and yards
 
-The block of the earlier note applies, counted from the households drawn: one boat for every 1.5 households at the landings, a reed fish fence for every 15, a garden for each and a pen for every 8. The land-and-water theme gives, at c. 1000, 15–40 small boats under way and 5–12 ships moored round Rialto and the basin, and 10–25 under way and 3–8 ships at Torcello ([how many on the water](pre1000/land-and-water-use.md#how-many-on-the-water)). The scene draws 25 and 8 round Rialto and 15 and 5 at Torcello, the ships along deep channels at the civitas, Olivolo, the Rialto rise and the bend. No walled vineyard is drawn: the San Lorenzo vineyards of 853 are a c. 840 record. The salt pans and the mill lake are terrain. In the dense rows of the civitas only 188 of its 450 gardens find room; the generator prints every shortfall. The Priuli Manfrin plot on the Cannaregio canal, which Rossi et al. read as gardens or pens at c. 1000 with no house, has two gardens and a pen of its own on the small bank the c. 1000 terrain draws there (`bankYards` in the packet): the pen where the stake fence of 892–1152 was found, position C and date C, the rest as for any garden or pen.
+The block of the earlier note applies, counted from the households drawn: one boat for every 1.5 households at the landings, a reed fish fence for every 15, a garden for each and a pen for every 8. The land-and-water theme gives, at c. 1000, 15–40 small boats under way and 5–12 ships moored round Rialto and the basin, and 10–25 under way and 3–8 ships at Torcello ([how many on the water](pre1000/land-and-water-use.md#how-many-on-the-water)). The scene draws 25 and 8 round Rialto and 15 and 5 at Torcello, the ships along deep channels at the civitas, Olivolo, the Rialto rise and the bend. No walled vineyard is drawn: the San Lorenzo vineyards of 853 are a c. 840 record. The salt pans and the mill lake are terrain. In the dense rows of the civitas only 199 of its 450 gardens find room; the generator prints every shortfall. The Priuli Manfrin plot on the Cannaregio canal, which Rossi et al. read as gardens or pens at c. 1000 with no house, has two gardens and a pen of its own on the small bank the c. 1000 terrain draws there (`bankYards` in the packet): the pen where the stake fence of 892–1152 was found, position C and date C, the rest as for any garden or pen.
 
 ## Where no house stands
 
@@ -134,6 +134,6 @@ It writes [early-settlement-c1000.geojson](../../data/early-settlement-c1000.geo
 - **The square in front of San Marco** has no surveyed extent for c. 1000. A dated paving or fill level could constrain the model’s western bank.
 - **Mazzorbo and Burano** have no firm ground in the terrain. [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) finds Burano in the lists of 840, 967 and 983 and among the tithe payers under Pietro II Orseolo (n. 166). His concluding discussion dates the Capello family’s public acts from 960 and links them to Mazzorbo. His n. 210 alone cites an act of 1160. The signatures do not locate a house or establish residence on the island in 960. A community here around 1000 is an inference (C). Both points label islands. Calaon’s estimate for Torcello, Mazzorbo and Burano together cannot be distributed among them.
 - **Murano** has no bank near its church, so its houses stand inland without landings or boats, as at c. 840.
-- **Ammiana** holds 12 of its 25 households, and Ca’ Foscari’s ground is narrower than 2 ha.
+- **Ammiana** holds 12 of its 25 households, and Ca’ Foscari holds 33 of 45.
 - **Appearance.** The c. 1000 church records need entries in `research/data/period-appearance.json` like those of the c. 840 churches (wall and roof unspecified, D), and the c. 1000 ducal footprints their own, before the edition is shown.
 - The counts are the synthesis working values, D. No population is known for c. 1000.

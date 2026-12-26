@@ -72,11 +72,11 @@ Today draws 13,000 people in the historic city, the owner's choice of 14 Decembe
 | c. 540 | 0 | D | 0 | 0 | 1 |
 | c. 700 | 750 | D | 205 | 205 | 4.9746 |
 | c. 840 | 3,000 | D | 819 | 819 | 0.7763 |
-| c. 1000 | 12,000 | D | 3,276 | 3,276 | 0.6834 |
-| c. 1050 | 17,100 | D | 4,668 | 4,668 | 1.1114 |
-| c. 1100 | 24,400 | D | 6,660 | 6,660 | 1.5468 |
-| c. 1120 | 28,200 | D | 7,698 | 7,698 | 1.6998 |
-| c. 1160 | 37,500 | D | 10,236 | 10,236 | 2.2732 |
+| c. 1000 | 12,000 | D | 3,276 | 3,276 | 0.6909 |
+| c. 1050 | 17,100 | D | 4,668 | 4,668 | 1.1212 |
+| c. 1100 | 24,400 | D | 6,660 | 6,660 | 1.5449 |
+| c. 1120 | 28,200 | D | 7,698 | 7,698 | 1.7065 |
+| c. 1160 | 37,500 | D | 10,236 | 10,236 | 2.2770 |
 | c. 1200 | 49,800 | D | 13,594 | 13,594 | 2.2505 |
 | c. 1346 | 115,000 | C | 31,391 | 31,391 | 4.8303 |
 | 1500 | 115,000 | B | 31,391 | 31,391 | 3.6023 |
@@ -102,8 +102,10 @@ The totals include the passers-by and the islands. The last column lists the tra
 | c. 700 | 291 | Gardeners and herders of the conjectural settlement |
 | c. 840 | 1341 | Gardeners and herders of the conjectural settlement |
 | c. 1000 | 4025 | Gardeners and herders of the conjectural settlement |
+| c. 1050 | 5415 | Gardeners and herders of the conjectural settlement and carriers at Torcello |
 | c. 1100 | 7463 | Gardeners and herders of the conjectural settlement; porters at the Rialto market |
 | c. 1120 | 8495 | Gardeners, herders and workers at the Rialto market |
+| c. 1160 | 11033 | Gardeners, herders, workers at the Rialto market and carriers at San Nicolò |
 | c. 1200 | 13606 | Porters at the Rialto market |
 | c. 1346 | 31412 | Porters, vegetable sellers and fishmongers at Rialto; masons at the Doge's Palace and the Frari |
 | 1500 | 31426 | Water carriers, Rialto porters, vegetable sellers and fishmongers |

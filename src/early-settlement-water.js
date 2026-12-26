@@ -5,7 +5,7 @@
 // Gardens and pens stand behind the houses on the firm ground of their nucleus. Moored boats lie beside the
 // landings, wholly on water. Ships moor along deep channels, never in the creeks. Fish fences run along marsh
 // and island edges on the tidal flats, never in a channel. Boats under way keep off the banks.
-import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region, solid, spatialIndex } from './early-settlement-placement.js'
+import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region, settlementOwner, solid, spatialIndex } from './early-settlement-placement.js'
 
 /** @typedef {import('./early-settlement-placement.js').Polygon} Polygon */
 /** @typedef {import('./early-settlement-placement.js').Rect} Rect */
@@ -41,10 +41,10 @@ const share = (count, per) => Math.round(count / per)
  * Place the boats, fish fences, gardens, vineyards and pens of one edition.
  * @param {{edition: string, land: Polygon[], highLand: Polygon[], water: Polygon[], shipWater: Polygon[], mudflat: Polygon[],
  *   lowWater: Polygon[], marsh: Polygon[], shore: Polygon[], exclusions: {id: string, polygon: Polygon}[], nuclei: WaterNucleus[], buildings: PlacedBuilding[],
- *   landings: PlacedLanding[], rules: WaterRules}} input
+ *   landings: PlacedLanding[], canalAxis?: number[][], rules: WaterRules}} input
  */
 export function placeWaterAndYards({ edition, land: landPolygons, highLand: highPolygons, water: waterPolygons,
-  shipWater: shipPolygons, mudflat: mudflatPolygons, lowWater: lowWaterPolygons, marsh: marshPolygons, shore: shorePolygons, exclusions, nuclei, buildings, landings, rules }) {
+  shipWater: shipPolygons, mudflat: mudflatPolygons, lowWater: lowWaterPolygons, marsh: marshPolygons, shore: shorePolygons, exclusions, nuclei, buildings, landings, canalAxis = [], rules }) {
   const land = region(landPolygons)
   const highLand = region(highPolygons)
   const water = region(waterPolygons)
@@ -74,14 +74,7 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
   for (const landing of landings) occupy(landing.rect, 'landing')
 
   const distance = (point, anchors) => Math.min(...anchors.map(([x, y]) => Math.hypot(point[0] - x, point[1] - y)))
-  const owner = point => {
-    let best, nearest = Infinity
-    for (const nucleus of nuclei) {
-      const d = distance(point, nucleus.anchors)
-      if (d < nearest) [best, nearest] = [nucleus, d]
-    }
-    return { nucleus: best, distance: nearest }
-  }
+  const owner = settlementOwner(nuclei, canalAxis, Math.max(...nuclei.map(n => n.reachM)) + rules.fences.beyondReachM)
   const pick = (values, key) => values[Math.floor(draw(key) * values.length)]
   const counters = new Map()
   const nextId = (nucleus, kind) => {
