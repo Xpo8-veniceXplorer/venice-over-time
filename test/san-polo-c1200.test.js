@@ -112,6 +112,8 @@ test('ordinary map selection opens both layers of c. 1200 Rialto evidence', asyn
 })
 
 test('c. 1200 San Polo cards name the source readings and distinguish terrain fragments in English and Italian', () => {
+  // The Grand Canal bed is 1.35 m below the working level, the Rialto bank 0.80 m above it.
+  const surfaces = [-0.65 - 1.35, -0.65 + 0.80]
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
     const era = eras.find(e => e.id === 'c1200')
@@ -126,7 +128,7 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
         assert.ok(earlyFeatureCard(siteId, era.id, undefined, locale).includes(`data-early-terrain="${terrainId}"`))
         assert.ok(!earlyFeatureCard(siteId, later.id, undefined, locale).includes('data-early-terrain'))
         assert.ok(card.includes(`data-review-feature="${siteId}"`))
-        assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format([-1.97, 0.18][index]) + ' m ZMPS'))
+        assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format(surfaces[index]) + ' m ZMPS'))
       }
       // The basin took the second southern piece, which lay off the Molo.
       for (const [zone, count] of [['flats', flatsParts], ['north', 2], ['south', 1]]) {

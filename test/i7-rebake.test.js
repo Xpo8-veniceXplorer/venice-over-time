@@ -86,11 +86,12 @@ test('the 1808 church parcels and kept walls of a lowered church stand with it a
   assert.deepEqual(drawn('osm-19270230-2f0e0b6f4ccef09f', 0).map(wall => wall.height), [6.2])
 })
 
-test('San Maurizio is the church of 1105 in 1500 and the church of 1590 in c. 1729, drawn once', () => {
+test('San Maurizio distinguishes the 1106 fire from the uncertain rebuilding date and the church consecrated in 1590', () => {
   const [early] = drawn('osm-4316137040-3c3efe51cfcd3574', 0)
   assert.equal(early.height, 9)
   assert.equal(grades(early), 'CDCCCC')
-  assert.match(note(early).en, /^In 1500 the church rebuilt after the fire of 1105 stood/)
+  assert.match(note(early).en, /^In 1500 an earlier church stood.*5 April 1106.*Dandolo.*1105.*age of the church of 1500 is uncertain/)
+  assert.match(note(early).it, /5 aprile 1106.*Dandolo.*1105.*età della chiesa del 1500 è incerta/)
   const [later] = drawn('osm-4316137040-3c3efe51cfcd3574', 1)
   assert.equal(later.height, 10.96)
   // I8: the present outline follows San Geminiano's plan, so the stand-in's footprint is D too
