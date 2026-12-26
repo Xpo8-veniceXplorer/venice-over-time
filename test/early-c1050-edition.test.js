@@ -223,7 +223,7 @@ test('c. 1050 keeps locators at Burano, Mazzorbo and Poveglia and dated entries 
       // The terrain at the point is tidal flat at the working water, and each point changes class at one other level
       // at least (Burano and Mazzorbo to channel at high water, Poveglia to marsh at low water).
       assert.match(card('c1050', id).observations[0].text[locale], locale === 'en' ? /at the working water level/ : /con l’acqua di riferimento/, id)
-      if (id === 'early-poveglia') assert.equal(card('c1100', id), undefined, id)
+      assert.equal(card('c1100', id).type, 'locator', id)
     }
     const urls = observation => [observation.url, ...(observation.citations ?? []).map(({ url }) => url)]
     // The 996 lease is of San Zaccaria's marshes to men of Poveglia, and the Capello's public acts need not be at Mazzorbo.
