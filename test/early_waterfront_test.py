@@ -100,11 +100,16 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 self.assertEqual("grand-canal-1500" in zones, era == "1500")
 
     def test_early_ducal_ground_faces_a_connected_tidal_basin(self):
-        for era in ("c840", "c1000"):
+        terrain1050 = load("early-lagoon/geometry-c1050.json")["editions"]["c1050"]["features"]
+        for era, terrain in (
+            ("c840", self.terrain["c840"]),
+            ("c1000", self.terrain["c1000"]),
+            ("c1050", [(f, project(shape(f["geometry"]))) for f in terrain1050]),
+        ):
             with self.subTest(era=era):
-                self.check_ducal_ground_faces_a_connected_tidal_basin(self.terrain[era])
+                self.check_ducal_ground_faces_a_connected_tidal_basin(era, terrain)
 
-    def check_ducal_ground_faces_a_connected_tidal_basin(self, terrain):
+    def check_ducal_ground_faces_a_connected_tidal_basin(self, era, terrain):
         ducal_footprints = union_all([
             project(geom) for site, geom in self.ducal.items()
             if site.startswith(("ducal-castrum", "ducal-first-"))
@@ -119,6 +124,18 @@ class MedievalWaterfrontTest(unittest.TestCase):
                     geom for feature, geom in terrain
                     if feature["zone"] == "san-marco-settlement-ground" and feature["classes"][scenario] == "land"
                 ])
+                # From c. 1000 the small square takes over the west end of the earlier
+                # ground beneath three church readings. Both cells must remain dry.
+                square = union_all([
+                    geom for feature, geom in terrain
+                    if feature["zone"] == "san-marco-campanile-ground" and feature["classes"][scenario] == "land"
+                ])
+                if era == "c840":
+                    self.assertTrue(square.is_empty)
+                else:
+                    base = project(site_shapes("early-rivoalto.json")["ducal-campanile-base"])
+                    self.assertTrue(square.covers(base))
+                    settlement = settlement.union(square)
                 water = surfaces(terrain, scenario, "channel")
                 basin = next(part for part in get_parts(water) if part.covers(molo))
                 self.assertTrue(settlement.covers(ducal_footprints))
