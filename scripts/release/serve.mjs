@@ -9,12 +9,16 @@ import { pathToFileURL, URL } from 'node:url'
 import { documents, pageCache, publicPage } from './pages.mjs'
 
 const manifest = '/collection-manifest.json'
+// Files that search engines and link previews fetch at one lasting address. They answer there without a redirect, and
+// expire within the hour because the next release can change them.
+const lasting = ['/robots.txt', '/sitemap.xml', '/social-card.jpg']
 export const lagoon = '/modern/lagoon-context.geojson'
 export const types = {
   '.css': 'text/css; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
   '.geojson': 'application/geo+json',
   '.html': 'text/html; charset=utf-8',
+  '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json',
   '.pbf': 'application/x-protobuf',
@@ -23,8 +27,11 @@ export const types = {
   '.txt': 'text/plain; charset=utf-8',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.xml': 'application/xml',
 }
 export const immutable = 'public, max-age=31536000, immutable'
+/** @param {string} asset the file's path in its release, from the slash */
+export const cacheControl = asset => lasting.includes(asset) ? 'public, max-age=3600' : immutable
 
 function reply(response, status, headers = {}) {
   response.writeHead(status, { 'Cache-Control': 'no-store', ...headers }).end()
@@ -61,23 +68,26 @@ export function createStageServer(directory) {
 
     try {
       const current = documents.get(path) || (path === manifest && manifest)
-      if (current) {
+      if (current || lasting.includes(path)) {
         const target = await readlink(join(stage, 'current')).catch(error => {
           if (error.code !== 'ENOENT') throw error
           return ''
         })
         if (!/^releases\/[a-f0-9]{64}$/.test(target)) return reply(response, 503)
-        const page = documents.has(path) &&
-          publicPage(await readFile(join(stage, target, current, 'index.html'), 'utf8'), target.slice('releases/'.length), current)
-        if (!page) return reply(response, 307, { Location: '/' + target + current + search })
-        // The pages build some links from their own address, so it needs its slash.
-        if (path !== current) return reply(response, 307, { Location: current + search })
-        response.writeHead(200, {
-          'Cache-Control': pageCache,
-          'Content-Length': Buffer.byteLength(page),
-          'Content-Type': types['.html'],
-        })
-        return response.end(request.method === 'HEAD' ? undefined : page)
+        if (current) {
+          const page = documents.has(path) &&
+            publicPage(await readFile(join(stage, target, current, 'index.html'), 'utf8'), target.slice('releases/'.length), current)
+          if (!page) return reply(response, 307, { Location: '/' + target + current + search })
+          // The pages build some links from their own address, so it needs its slash.
+          if (path !== current) return reply(response, 307, { Location: current + search })
+          response.writeHead(200, {
+            'Cache-Control': pageCache,
+            'Content-Length': Buffer.byteLength(page),
+            'Content-Type': types['.html'],
+          })
+          return response.end(request.method === 'HEAD' ? undefined : page)
+        }
+        path = '/' + target + path
       }
 
       const release = path.match(/^\/releases\/([a-f0-9]{64})(\/.*)?$/)
@@ -96,7 +106,7 @@ export function createStageServer(directory) {
       const compressed = varies && acceptsGzip(request.headers['accept-encoding'])
       const explicitGzip = file.endsWith('.json.gz')
       response.writeHead(200, {
-        'Cache-Control': immutable,
+        'Cache-Control': cacheControl(asset),
         'Content-Length': compressed ? sidecar.size : info.size,
         'Content-Type': types[explicitGzip ? '.json' : extname(file)] || 'application/octet-stream',
         ...(compressed || explicitGzip ? { 'Content-Encoding': 'gzip' } : {}),

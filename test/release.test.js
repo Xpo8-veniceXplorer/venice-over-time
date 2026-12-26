@@ -184,6 +184,7 @@ test('the research pages redirect into the current release and keep their query'
     await writeFile(join(build, 'research/index.html'), 'Research')
     await writeFile(join(build, 'it/research/index.html'), 'Ricerca')
     await writeFile(join(build, 'research/sources.csv'), 'url,title\n')
+    await writeFile(join(build, 'robots.txt'), 'User-agent: *\n')
     const version = await writeManifest(build)
     await stageCollection(build, stage)
     server.listen(0, '127.0.0.1')
@@ -202,6 +203,11 @@ test('the research pages redirect into the current release and keep their query'
     const bare = await fetch(origin + prefix + '/research?source=x', { redirect: 'manual' })
     assert.equal(bare.status, 308)
     assert.equal(bare.headers.get('location'), prefix + '/research/?source=x')
+    const robots = await fetch(origin + '/robots.txt', { redirect: 'manual' })
+    assert.equal(robots.status, 200)
+    assert.equal(robots.headers.get('cache-control'), 'public, max-age=3600')
+    assert.equal(await robots.text(), 'User-agent: *\n')
+    assert.equal((await fetch(origin + '/sitemap.xml')).status, 404, 'a release from before the sitemap')
     assert.equal((await fetch(origin + prefix + '/research/sources.csv')).headers.get('content-type'), 'text/csv; charset=utf-8')
   } finally {
     await new Promise(resolve => {

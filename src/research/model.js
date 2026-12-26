@@ -33,6 +33,24 @@ export function routeHref(values) {
   return query ? '?' + query : '?'
 }
 
+/**
+ * The one address for what a query string shows, for search engines: an entry without the list it was opened from or
+ * its secondary view, or a tab without its filters. Null when the directory has no such entry.
+ */
+export function canonicalQuery(index, search) {
+  if (isLanding(search)) return ''
+  const { page, id, tab } = parseRoute(search)
+  if (page === 'browse') return routeHref({ tab })
+  const [list, key] = { note: [index.notes, 'path'], dataset: [index.datasets, 'path'], source: [index.sources, 'url'], place: [index.places, 'id'], ae: [index.areaEditions, 'key'] }[page]
+  return list.some(entry => entry[key] === id) ? routeHref({ [page]: id }) : null
+}
+
+/** The start of a text, up to the length a search result shows, cut between words. */
+export function excerpt(text, length = 160) {
+  if (text.length <= length) return text
+  return text.slice(0, length).replace(/\s+\S*$/, '').replace(/[\s.,;:–—-]+$/, '') + '…'
+}
+
 /** Lower case without accents, so "citta" finds "città". */
 export const normalized = text => String(text ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 

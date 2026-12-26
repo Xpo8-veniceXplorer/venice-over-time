@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { objectHeaders, writePages } from '../scripts/release/publish-aws.mjs'
 import { pageCache, pages as entryPages, publicPage } from '../scripts/release/pages.mjs'
-import { createStageServer, types } from '../scripts/release/serve.mjs'
+import { createStageServer, immutable, types } from '../scripts/release/serve.mjs'
 
 const version = 'a'.repeat(64)
 const site = 'atlas.example'
@@ -76,7 +76,7 @@ async function withStage(files, run) {
 test('the CloudFront function redirects and serves each path as the staging server does', async () => {
   const handler = viewerRequest({ access: 'public', current: version })
   const pages = ['index.html', 'it/index.html', 'research/index.html', 'it/research/index.html', 'about/index.html', 'it/about/index.html']
-  const files = Object.fromEntries([...pages, 'collection-manifest.json', 'assets/app.js'].map(path => [path, path]))
+  const files = Object.fromEntries([...pages, 'collection-manifest.json', 'assets/app.js', 'robots.txt', 'sitemap.xml', 'social-card.jpg'].map(path => [path, path]))
   const release = '/releases/' + version
   const urls = [
     '/', '/index.html', '/it', '/it/', '/it/index.html', '/research', '/research/', '/research/index.html',
@@ -84,6 +84,7 @@ test('the CloudFront function redirects and serves each path as the staging serv
     '/?era=c1729&view=3d&cam=12.32712%2C45.43494%2C18.00%2C60.0%2C349.0', '/it/?place=san-marco&a=1&a=2',
     release, release + '/', release + '/index.html', release + '/it', release + '/it/', release + '/research',
     release + '/it/research/index.html', release + '/about', release + '/it/about/', release + '/?era=1500', release + '/assets/app.js',
+    '/robots.txt', '/sitemap.xml', '/social-card.jpg', release + '/robots.txt',
     '/assets/app.js', '/releases/abc/app.js', '/current/index.html',
   ]
   await withStage(files, async (stage, origin) => {
@@ -189,7 +190,7 @@ test('S3 objects carry the headers the staging server sends', async () => {
   const paths = [
     ...Object.keys(types).map(extension => 'sample' + extension),
     'roofscape/0_0.json.gz', 'assets/blocks-c1200.geojson-x.gz', 'sample.bin',
-    'modern/lagoon-context.geojson', 'modern/lagoon-context.geojson.gz',
+    'modern/lagoon-context.geojson', 'modern/lagoon-context.geojson.gz', 'robots.txt', 'sitemap.xml', 'social-card.jpg',
   ]
   await withStage(Object.fromEntries(paths.map(path => [path, path])), async (stage, origin) => {
     for (const path of paths) {
@@ -198,10 +199,11 @@ test('S3 objects carry the headers the staging server sends', async () => {
       const headers = objectHeaders(path, paths)
       assert.equal(headers.type, response.headers.get('content-type'), path)
       assert.equal(headers.encoding ?? null, response.headers.get('content-encoding'), path)
+      assert.equal(headers.cache, response.headers.get('cache-control'), path)
     }
   })
   // A build from before the sidecar keeps the plain context, as serve.mjs sends it.
-  assert.deepEqual(objectHeaders('modern/lagoon-context.geojson', ['modern/lagoon-context.geojson']), { type: types['.geojson'] })
+  assert.deepEqual(objectHeaders('modern/lagoon-context.geojson', ['modern/lagoon-context.geojson']), { type: types['.geojson'], cache: immutable })
 })
 
 test('only the publishing workflow’s runs on main can use the deploy role, and it cannot delete a release', async () => {

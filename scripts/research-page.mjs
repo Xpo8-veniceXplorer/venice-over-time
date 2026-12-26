@@ -13,6 +13,7 @@ import { citations, readDirectory, repoRoot, researchFiles } from './research-di
 import { inspectorLinks } from './research-inspector-links.mjs'
 import { sampledEavesSummary } from './check-sampled-eaves.mjs'
 import { indexSourceUses } from './research-source-uses.mjs'
+import { sitemap, sitemapFile } from './sitemap.mjs'
 
 export const githubBase = 'https://github.com/Xpo8-veniceXplorer/venice-over-time/blob/main/'
 export const indexFile = 'research/directory.json'
@@ -190,7 +191,7 @@ export function sourcesCsv(index) {
   return [header, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n'
 }
 
-/** Everything the page serves: the index, the CSV and every public Markdown note or data file, rendered. */
+/** Everything the page serves: the index, the CSV and every public Markdown note or data file, rendered. The sitemap lists its entries, so it is written here too. */
 export function researchAssets(root = repoRoot) {
   const index = buildIndex(root)
   const assets = new Map([[indexFile, JSON.stringify(index)], [sourcesFile, sourcesCsv(index)]])
@@ -204,6 +205,7 @@ export function researchAssets(root = repoRoot) {
   for (const [id, history] of Object.entries(JSON.parse(readFileSync(join(root, historiesData), 'utf8'))))
     assets.set(placeHistoryFile(id), JSON.stringify(history))
   assets.set(placeFormsFile, JSON.stringify(Object.fromEntries(index.places.filter(place => place.forms.length).map(place => [place.id, place.forms]))))
+  assets.set(sitemapFile, sitemap(index))
   return assets
 }
 

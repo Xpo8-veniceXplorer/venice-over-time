@@ -19,6 +19,8 @@ export const rows = [
   ['`third-party-notices.txt`', /^third-party-notices\.txt$/],
   ['`modern/font/*.pbf`, `modern/font/OFL.txt`', /^modern\/font\/(?:[^/]+\.pbf|OFL\.txt)$/],
   ['`pocket.svg`', /^pocket\.svg$/],
+  ['`robots.txt`, `sitemap.xml`', /^(robots\.txt|sitemap\.xml)$/],
+  ['`social-card.jpg`', /^social-card\.jpg$/],
   ['`vx-logo.png`, `vx-pin.svg`', /^vx-(logo\.png|pin\.svg)$/],
   ['`engraving/sprite*.json`, `engraving/sprite*.png`', /^engraving\/sprite[^/]*\.(json|png)$/],
   ['`assets/blocks-c1200.geojson-*.gz`, `assets/blocks-c1346.geojson-*.gz`', /^assets\/blocks-c1(200|346)\.geojson-[^/]+\.gz$/],

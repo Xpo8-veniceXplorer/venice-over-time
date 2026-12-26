@@ -10,6 +10,7 @@ import { writeManifest } from './scripts/release/collection.mjs'
 import { defineConfig } from 'vite'
 import { reader, shell } from './src/template.js'
 import { aboutPage } from './src/about/page.js'
+import { seoTags } from './src/seo.js'
 import { validateCatalog } from './scripts/validate.js'
 import { places, editions } from './src/catalog.js'
 
@@ -35,7 +36,9 @@ export default defineConfig({
       transformIndexHtml(html, context) {
         const locale = context.path.startsWith('/it/') ? 'it' : 'en'
         const prefix = locale === 'it' ? '..' : '.'
+        const page = context.path.includes('/research/') ? 'research/' : context.path.includes('/about/') ? 'about/' : ''
         return html
+          .replace('<!--seo-->', () => seoTags(html, page, locale))
           .replace('<!--pocket-->', () => shell(locale, prefix) + reader(locale, prefix))
           .replace('<!--about-->', () => aboutPage(locale, locale === 'it' ? '../..' : '..'))
       },

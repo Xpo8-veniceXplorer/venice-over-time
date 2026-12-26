@@ -8,9 +8,10 @@ import { evidenceAttributes } from '../evidence-editions.js'
 import { contact, contributingGuides, repository } from '../contribute.js'
 import { noticesFile, noticesLabel } from '../map-credits.js'
 import { icon, illustration } from '../markup.js'
+import { addressTags } from '../seo.js'
 import { eraBands, timelinePositions } from '../timeline.js'
 import {
-  areaMapQuery, byHolder, catalogue, coveringFiles, fileCovers, filterSources, httpUrl, isLanding, parseRoute, placeSources, routeHref,
+  areaMapQuery, byHolder, canonicalQuery, catalogue, coveringFiles, excerpt, fileCovers, filterSources, httpUrl, isLanding, parseRoute, placeSources, routeHref,
   placeTrail, readQuery, searchRoute, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
 import { pageRoot } from '../release-path.js'
@@ -563,7 +564,7 @@ function trailPage(id, route) {
 function placePage(id) {
   const place = index.places.find(item => item.id === id)
   if (!place) return missing()
-  document.title = place.name + ' · ' + t.research + ' · ' + t.brand
+  document.title = t.placeTitle(place.name, place.aliases[0]) + ' · ' + t.brand
   const notes = index.notes.filter(entry => entry.places?.includes(id))
   const datasets = index.datasets.filter(entry => entry.places?.includes(id))
   const gaps = index.gaps.filter(gap => gap.places?.includes(id))
@@ -639,6 +640,29 @@ async function loadNote() {
   }
 }
 
+const metaDescription = document.querySelector('meta[name="description"]')
+const frontDescription = metaDescription?.getAttribute('content') ?? ''
+
+/** What a search result says about the entry on the page. The front page and the tabs keep the page's own text. */
+function describe({ page, id }) {
+  if (page === 'place') {
+    const place = index.places.find(item => item.id === id), years = place.observations.map(item => item.year)
+    if (years.length) return t.placeDescription(place.name, place.district, years.length, years[0], years.at(-1), place.aliases.join(', '))
+  }
+  if (page === 'ae') return t.areaDescription(aeLabel(id))
+  if (page === 'source') return local(index.sources[sourceIndex(id)].note)
+  const file = page === 'note' ? index.notes : page === 'dataset' ? index.datasets : []
+  return local(file.find(entry => entry.path === id)?.summary)
+}
+
+/** Give each entry its own address and description in the head. An entry that does not exist stays out of search. */
+function updateHead(route) {
+  document.head.querySelectorAll('link[rel="canonical"], link[hreflang], meta[name="robots"]').forEach(node => node.remove())
+  const query = canonicalQuery(index, location.search)
+  document.head.insertAdjacentHTML('beforeend', query === null ? '<meta name="robots" content="noindex" />' : addressTags('research/', locale, query))
+  metaDescription?.setAttribute('content', excerpt((query === null ? '' : describe(route)) || frontDescription))
+}
+
 function render() {
   const route = parseRoute(location.search)
   copyTexts.clear()
@@ -648,6 +672,7 @@ function render() {
       : route.page === 'source' ? sourcePage(route) : browse(route)
   const search = document.activeElement instanceof HTMLInputElement && document.activeElement.name === 'q' ? document.activeElement.selectionStart : null
   mount.innerHTML = header(route) + page + footer()
+  updateHead(route)
   if (search !== null) {
     const input = mount.querySelector('input[name="q"]')
     if (input instanceof HTMLInputElement) { input.focus(); input.setSelectionRange(search, search) }

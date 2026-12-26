@@ -15,8 +15,9 @@ export const gapStatuses = ['archive', 'rights', 'source', 'contested']
 
 const binary = /\.(gz|png|jpe?g|pbf|woff2?)$/
 const gzippedJson = /\.(geo)?json\.gz$/
-// Checkout links on the About page (src/about/support.js) are payments, not sources.
-const ignoredLinks = /^https?:\/\/(?:www\.w3\.org\/|localhost[:/]|127\.0\.0\.1[:/]|buy\.stripe\.com\/)/
+// Checkout links on the About page (src/about/support.js) are payments, not sources, and src/seo.js names the atlas's
+// own address and the vocabulary of its structured data.
+const ignoredLinks = /^https?:\/\/(?:venicethroughtime\.venicexplorer\.com(?:\/|$)|schema\.org(?:\/|$)|www\.w3\.org\/|localhost[:/]|127\.0\.0\.1[:/]|buy\.stripe\.com\/)/
 
 const walk = (root, dir) => {
   const full = join(root, dir)
