@@ -82,7 +82,7 @@ Each row gives the earliest and latest supported dates. “Primary” means a da
 | Murano, Santa Maria | Church of the promise of February 999 | Same | Same | Position C, date B ([SAAME, Venezia 34](https://saame.it/fonte/documenti-veneziani-venezia-34/)) |
 | Murano, Santo Stefano and San Martino | Neither drawn | Both probable, held | Markers at the later campo and fondamenta | The record of January 1054 falls outside the cutoff |
 | Badoer house at San Stin | Absent: no hamlet at San Stin | One masonry *domus maior* among the conjectural houses | Same | Ordinary building: position C from the parish, form D, the deed’s features in the reader text |
-| Malamocco (Metamauco) | Label | Label | Label | Lost 1107–1116 |
+| Malamocco (Metamauco) | Label | Label | Label | [New settlement named in June 1107, old cathedral submerged by April 1110](early-1120.md#malamocco) |
 | Burano, Mazzorbo, Poveglia | Labels | Labels | Labels | No firm ground in the terrain at Burano and Mazzorbo |
 
 ### Torcello
