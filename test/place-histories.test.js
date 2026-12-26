@@ -130,6 +130,20 @@ test('the Brenta cut predates the compensation and the 1174 evidence of an abbey
   }
 })
 
+test('Sant’Ilario records a conditional bridge right, a deferred port claim and Bona’s separate house', () => {
+  const entries = histories['early-sant-ilario']
+  const [sale, hearing, gift] = [1140, 1143, 1165].map(year => entries.find(row => row.year === year))
+  for (const [item, page] of [[sale, 388], [hearing, 390], [gift, 391]]) {
+    assert.equal(item.grade, 'A')
+    assert.ok(item.url.endsWith('bsb10004159?page=' + page))
+  }
+  for (const locale of ['en', 'it']) {
+    assert.match(sale.text[locale], /Ugerio.*Vitale Cauco.*100.*150.*Canal Vigano.*25.*1258/s)
+    assert.match(hearing.text[locale], /San Marco.*Treviso.*Orlaci/s)
+    assert.match(gift.text[locale], /Bona.*San Gregorio.*Marco Bosio/s)
+  }
+})
+
 test('Sant’Ilario distinguishes the mandate, rebuilding bequest and documented move to San Gregorio', () => {
   const items = histories['early-sant-ilario'].filter(item => item.year >= 1177 && item.year <= 1346)
   assert.deepEqual(items.map(item => item.year), [1177, 1191, 1205, 1216, 1247, 1249, 1305, 1313])

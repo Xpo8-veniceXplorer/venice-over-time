@@ -278,8 +278,8 @@ const terrain1000Notes = {
     it: 'Circa 11 ha di laghi e stagni. I laghi delle fonti scritte raggiungono l’estensione del 1000 circa: il lacus Badovariorum, lago da mulino nel 1038, il lago di Luprio e il lago dei Frari con gli stagni di San Tomà, San Stin e San Pantalon. La piscina Poncianica si trova a nord-ovest di San Giovanni Elemosinario, e la piscina di San Silvestro si restringe attorno alla sua chiesa. Una ventina di stagni minori si apre nelle barene; la città più tarda ne contava una sessantina. Le posizioni dei laghi attestati sono dedotte, quelle degli stagni no, e ogni perimetro, superficie, profondità e data è schematico (D).',
   },
   'san-gregorio-marsh': {
-    en: 'The palude di San Gregorio, south of the church towards the later rio terà dei Catecumeni, still named in 1263–1292. Fill reached it only from 1200, so at c. 1000 it stays marsh, without houses. The place follows the church (C). Outline, area, height and date are schematic (D).',
-    it: 'La palude di San Gregorio, a sud della chiesa verso il futuro rio terà dei Catecumeni, ancora nominata nel 1263–1292. Gli interramenti la raggiunsero solo dal 1200, perciò intorno al 1000 resta palude, senza case. La posizione segue la chiesa (C). Perimetro, superficie, quota e data sono schematici (D).',
+    en: 'The model leaves marsh south of San Gregorio towards the later Rio Terà dei Catecumeni. Records of filling from 1200 and references to the marsh in 1263–1292 suggest that wet ground persisted here. The church helps locate the area. Its earlier extent and level are uncertain.',
+    it: 'Il modello conserva una palude a sud di San Gregorio verso il futuro Rio Terà dei Catecumeni. Gli interramenti documentati dal 1200 e le menzioni della palude tra il 1263 e il 1292 suggeriscono che qui persistessero terreni umidi. La chiesa aiuta a individuare la zona. L’estensione e la quota in epoca anteriore restano incerte.',
   },
   'rivoalto-salt-pans': {
     en: 'One salt-pan complex of about 12 ha: closed water behind dikes. Hocquet documents one complex in Venice in 1000–1050, and salt pans on the margins of the Luprio marsh until about 1107, in west Dorsoduro until 1081 and in Castello from before 1046. None is documented before 958. The Luprio margin is chosen, on the flats west of the marsh between Luprio and Dorsoduro. The outline is an approximate extent of the basins, drawn with a dike round it; the pans and channels inside are not drawn. The zones are documented (B); the choice, place, outline and area are schematic (D).',
@@ -445,6 +445,10 @@ const terrain1120Notes = {
 }
 // What c. 1160 changes in the c. 1120 ground. Its other cells keep their c. 1120, c. 1100 or c. 1000 notes.
 const terrain1160Notes = {
+  'san-gregorio-marsh': {
+    en: 'In November 1140 the abbot of Sant’Ilario sold a plot of mud covered by water in the marsh of San Gregorio. It measured 100 by 150 feet. One end lay on the Canal Vigano, the other on a new channel 25 feet wide. The map leaves open marsh south of the church. The deed gives too little information to place the plot or trace the channels.',
+    it: 'Nel novembre 1140 l’abate di Sant’Ilario vendette un terreno fangoso coperto d’acqua nella palude di San Gregorio. Misurava 100 per 150 piedi. Un capo dava sul Canal Vigano, l’altro su un rio nuovo largo 25 piedi. La carta conserva la palude a sud della chiesa. I dati dell’atto non bastano per localizzare il terreno o tracciare i canali.',
+  },
   'rivoalto-made-ground': {
     en: 'Made ground of c. 1160, about 57 ha: the made ground of c. 1120, and the ground within 80 m of each church first eligible at c. 1160, which the deeds and chronicles of 1120–1160 place there. Their discs fill the marsh and, inside the later town, the tidal flats, as the discs of c. 1120 do, clear of the lakes, the canal, the salt pans of 1106 and the zones without houses. The fill is dated by the churches (C); its outlines, area and height are schematic (D).',
     it: 'Terreni di riporto del 1160 circa, circa 57 ha: i terreni di riporto del 1120 circa, e il terreno entro 80 m da ogni chiesa ammessa per la prima volta intorno al 1160, che gli atti e le cronache del 1120–1160 vi collocano. I loro dischi colmano la barena e, entro la città più tarda, le velme, come i dischi del 1120 circa, lontano dai laghi, dal canale, dalle saline del 1106 e dalle zone senza case. L’interramento è datato dalle chiese (C); perimetri, superficie e quota sono schematici (D).',
@@ -469,7 +473,11 @@ const terrain1160Notes = {
 // What c. 1160 grades and cites of its own: the square round the campanile, from the records its note gives, and the
 // written date of the Brenta's cut.
 const terrain1160Grades = { 'san-marco-campanile-ground': { footprint: 'C', height: 'C', appearance: 'C' } }
-const terrain1160Sources = { 'san-marco-campanile-ground': ['san-marco-phases'], 'brenta-sant-ilario': ['moineBrenta', 'simonettiBrenta', 'pactBrenta'] }
+const terrain1160Sources = {
+  'san-marco-campanile-ground': ['san-marco-phases'],
+  'san-gregorio-marsh': ['gregorioSale'],
+  'brenta-sant-ilario': ['moineBrenta', 'simonettiBrenta', 'pactBrenta'],
+}
 // From c. 1000 the square round the campanile base and the ground of the Torcello cathedral, both on detailed sites, take
 // cited C grades and the sources of their notes.
 const terrain1000Grades = {

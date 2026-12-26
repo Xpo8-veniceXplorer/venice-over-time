@@ -496,6 +496,16 @@
       "title": "Simonetti · Acque e dissesto idrogeologico nel Padovano (2022), pp. 160–162",
       "url": "https://doi.org/10.17464/9788891932396_11",
       "access": "Read in the published text."
+    },
+    "gregorio-sale": {
+      "title": "Corner · Ecclesiae Venetae IX, p. 376",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=388",
+      "access": "Read on the page image of Corner’s edition."
+    },
+    "gregorio-access": {
+      "title": "Corner · Ecclesiae Venetae IX, p. 377",
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb10004159?page=389",
+      "access": "Read on the page image of Corner’s edition."
     }
   },
   "anchors": [
@@ -831,6 +841,23 @@
       ],
       "grade": "B",
       "secondaryOnly": false
+    },
+    {
+      "id": "san-gregorio-marsh-1140",
+      "label": {
+        "en": "A way to San Gregorio through the marsh",
+        "it": "Un passaggio per San Gregorio attraverso la palude"
+      },
+      "earliest": 1140,
+      "latest": 1140,
+      "primaryRecord": "Sale of November 1140 at Rialto, copy of November 1258. Corner IX, pp. 376–377, prints the plot description and the right of access to San Gregorio.",
+      "sourceIds": [
+        "gregorio-sale",
+        "gregorio-access"
+      ],
+      "grade": "A",
+      "secondaryOnly": false,
+      "note": "The date and dimensions apply to one plot. The clause allowing a bridge footing is conditional. The deed supplies no surveyed outline of the marsh."
     },
     {
       "id": "murano-floor-1141",
@@ -2116,9 +2143,11 @@
       "name": "San Gregorio",
       "c1120": "yes",
       "c1160": "yes",
-      "evidence": "As at c. 1120: Burned 5 April 1106 with its houses (Annales Venetici breves, p. 70).",
+      "evidence": "The church and neighbouring houses burned on 5 April 1106. In November 1140 the abbot sold a plot in the marsh and reserved access for neighbours to and from San Gregorio. The date of rebuilding is unknown.",
       "sourceIds": [
-        "early-1120"
+        "early-1120",
+        "gregorio-sale",
+        "gregorio-access"
       ],
       "locator": {
         "coordinate": [
