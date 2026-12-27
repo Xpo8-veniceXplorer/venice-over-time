@@ -1,6 +1,7 @@
 import '@fontsource-variable/roboto'
 import './style.css'
 import { hasStoredSession } from './account-common.js'
+import { mapEvents, onScreen, track } from './analytics.js'
 import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, nearestObservation, normalized, withHistory } from './catalog.js'
@@ -167,7 +168,10 @@ function url() {
 function terrainLink() {
   return stateURL({ ...state, terrainReference: !state.terrainReference }, location.href).href
 }
+let recorded
 function record(push) {
+  for (const [event, properties] of mapEvents(recorded, state)) track(event, properties)
+  recorded = { ...state }
   const link = url()
   const saved = savedChoices(state)
   if (link.href !== location.href)
@@ -1232,6 +1236,9 @@ $('places').addEventListener('focusout', (event) => {
   showPlaces()
 })
 queryControl.oninput = placeList
+queryControl.onchange = () => {
+  if (queryControl.value.trim()) track('atlas_search_performed', { results: Number($('count').textContent) })
+}
 $('peek').onclick = () => {
   if (!small.matches) {
     setDetail(true)
@@ -1309,6 +1316,7 @@ drag.onkeydown = (e) => {
 }
 $('share').onclick = async () => {
   const link = url().href
+  track('atlas_link_shared', onScreen(state))
   try {
     await navigator.clipboard.writeText(link)
     $('notice').textContent = t.copied
