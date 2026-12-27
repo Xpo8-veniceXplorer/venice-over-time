@@ -15,7 +15,7 @@ export const rows = [
   ['`about/index.html`, `it/about/index.html`, `assets/about-*.css`', /^((it\/)?about\/index\.html|assets\/about-[^/]+\.css)$/],
   ['`places/**`, `dates/**`, `it/places/**`, `it/dates/**`, `assets/places-*.css`', /^((it\/)?(places|dates)\/([a-z0-9-]+\/)?index\.html|assets\/places-[^/]+\.css)$/],
   ['Libraries inside `assets/*.js`, and `assets/maplibre-gl-*.css`', /^assets\/maplibre-gl-[^/]+\.css$/],
-  ['`assets/roboto-*.woff2`, `assets/index-*.css`', /^assets\/(roboto-[^/]+\.woff2|index-[^/]+\.css)$/],
+  ['`assets/roboto-*.woff2`, `assets/analytics-*.css`', /^assets\/(roboto-[^/]+\.woff2|analytics-[^/]+\.css)$/],
   ['`assets/plus-jakarta-sans-*.woff2`', /^assets\/plus-jakarta-sans-[^/]+\.woff2$/],
   ['`third-party-notices.txt`', /^third-party-notices\.txt$/],
   ['`modern/font/*.pbf`, `modern/font/OFL.txt`', /^modern\/font\/(?:[^/]+\.pbf|OFL\.txt)$/],

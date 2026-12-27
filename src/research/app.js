@@ -2,6 +2,7 @@
 // research/directory/ by scripts/research-page.mjs, and renders each view from the query string.
 import '@fontsource-variable/roboto'
 import './research.css'
+import '../analytics.js'
 import { copy } from './copy.js'
 import { dateArt, placeArt } from './art.js'
 import { evidenceAttributes } from '../evidence-editions.js'

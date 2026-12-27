@@ -44,12 +44,13 @@ export function licenceText(directory) {
 }
 
 /** The packages that a prebuilt file compiles in, as `node_modules/...` lockfile paths, read from its source map.
+ * pnpm keeps a package in a store under `node_modules/.bin`, which is no package itself.
  * @param {string} file @returns {string[]} */
 export function compiledPackages(file) {
   if (!existsSync(file + '.map')) return []
   const { sources } = JSON.parse(readFileSync(file + '.map', 'utf8'))
   const paths = sources.flatMap(source =>
-    source.match(/(?:^|\/)(node_modules\/(?:(?:@[^/]+\/)?[^/]+\/node_modules\/)*(?:@[^/]+\/)?[^/]+)\//)?.[1] ?? [])
+    source.match(/(?:^|\/)(node_modules\/(?:(?:@[^/]+\/)?[^/]+\/node_modules\/)*(?!\.)(?:@[^/]+\/)?[^/]+)\//)?.[1] ?? [])
   return [...new Set(paths)].sort()
 }
 
