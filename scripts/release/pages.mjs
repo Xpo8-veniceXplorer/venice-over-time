@@ -5,7 +5,7 @@
 // as it answers, and publish-aws.mjs stores them under pages/<version>/.
 import { URL } from 'node:url'
 
-const page = /^\/(?:it\/)?(?:(?:research|about|places|dates)\/)?$|^\/(?:it\/)?(?:places|dates)\/[a-z0-9-]+\/$/
+const page = /^\/(?:it\/)?(?:(?:research|about|places|dates|notes)\/)?$|^\/(?:it\/)?(?:places|dates|notes)\/[a-z0-9-]+\/$/
 
 /** The page a path names, with its slash, or undefined for a path that names none. @param {string} path */
 export function documentPage(path) {

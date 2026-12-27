@@ -136,6 +136,8 @@ test('each entry names its own address for search engines, and a missing entry s
   await expect(page).toHaveTitle(/^Ponte di Rialto \(Rialto Bridge\)/)
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Ponte di Rialto, .+ dated events/)
   await expect(page.locator('link[hreflang="it"]')).toHaveAttribute('href', origin + '/it/places/ponte-di-rialto/')
+  await page.goto('/research/?note=research%2Fnotes%2Fcity%2Fboats-1500.md')
+  await expect(canonical).toHaveAttribute('href', origin + '/notes/city-boats-1500/')
   await page.goto('/research/?place=nowhere')
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
   await expect(canonical).toHaveCount(0)
@@ -154,6 +156,21 @@ test('a place reads without JavaScript at its own address and leads to its dates
     await page.locator('#lang').click()
     await expect(page).toHaveURL(/\/it\/dates\/c1729\/$/)
     await expect(page.getByRole('link', { name: 'Apri sulla mappa' })).toHaveJSProperty('href', new URL('/it/?era=c1729', baseURL).href)
+  } finally {
+    await context.close()
+  }
+})
+
+test('a research note reads without JavaScript at its own address', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    await page.goto('/notes/')
+    await page.locator('a[href$="notes/city-boats-1500/"]').click()
+    await expect(page.locator('article.prose')).toContainText('1500')
+    await page.locator('#lang').click()
+    await expect(page).toHaveURL(/\/it\/notes\/city-boats-1500\/$/)
+    await expect(page.locator('.notice--language')).toBeVisible()
   } finally {
     await context.close()
   }

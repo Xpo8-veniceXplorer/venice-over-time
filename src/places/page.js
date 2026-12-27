@@ -1,4 +1,4 @@
-// One page for each place and each map date, and a list of each, in English and Italian. scripts/place-pages.mjs renders
+// One page for each place, map date and public research note, and a list of each, in English and Italian. scripts/place-pages.mjs renders
 // them at build time from the research index, so search engines and readers without JavaScript get the whole text at an
 // address of its own. The research page's place view adds the sources' timeline, notes and open questions.
 import { header } from '../about/page.js'
@@ -7,7 +7,7 @@ import { contact, repository } from '../contribute.js'
 import { noticesFile, noticesLabel } from '../map-credits.js'
 import { escape as h } from '../markup.js'
 import { copy as researchCopy } from '../research/copy.js'
-import { excerpt } from '../research/model.js'
+import { excerpt, notePage, routeHref } from '../research/model.js'
 import { copy } from './copy.js'
 
 /** @typedef {{ page: string, title: string, description: string, trail: [string, string][], body: string }} Rendered */
@@ -15,8 +15,12 @@ import { copy } from './copy.js'
 const placePath = id => `places/${id}/`
 const datePath = id => `dates/${id}/`
 
-/** Every page of the set in one language. `root` leads from a page's address to the site's root. @returns {Rendered[]} */
-export function placePages(index, locale) {
+/**
+ * Every page of the set in one language. `root` leads from a page's address to the site's root.
+ * @param {Record<string, any>} index @param {string} locale @param {Map<string, string>} bodies each public note as HTML, by its path
+ * @returns {Rendered[]}
+ */
+export function placePages(index, locale, bodies) {
   const t = copy[locale], r = researchCopy[locale]
   const eras = editions(locale)
   const local = value => (value && typeof value === 'object' ? value[locale] ?? value.en : value) ?? ''
@@ -92,13 +96,32 @@ ${main.replaceAll('href="~/', `href="${root}/${home}`).replaceAll('src="~/', `sr
       + `<nav class="places-next" aria-label="${h(t.dates)}">${step(previous, t.earlier)}${step(next, t.later)}</nav>`)
   }
 
+  // A note's own links are written for the research page: a query alone opens another entry there.
+  const noteLinks = html => html.replace(/href="\?note=([^"#]*)/g, (match, path) =>
+    bodies.has(decodeURIComponent(path)) ? 'href="~/' + notePage(decodeURIComponent(path)) : match).replaceAll('href="?', 'href="~/research/?')
+  const noteDocument = note => {
+    const title = local(note.title), summary = local(note.summary)
+    const notePlaces = (note.places ?? []).map(id => index.places.find(place => place.id === id)).filter(Boolean)
+    return render(notePage(note.path), title, title, summary, [[t.notes, 'notes/']],
+      hero(r.note, title, `<p class="lede">${h(summary)}</p>
+        <div class="panel__actions"><a class="btn btn--primary" href="~/research/${h(routeHref({ note: note.path }))}">${h(t.researchNote)}</a><a class="btn" href="${h(index.github + note.path)}">${h(r.github)}</a></div>
+        ${note.licence === 'permission' ? `<p class="notice">${h(r.permission)}</p>` : ''}${r.noteLanguage ? `<p class="notice notice--language">${h(r.noteLanguage)}</p>` : ''}`)
+      + `<article class="section prose" lang="en">${noteLinks(bodies.get(note.path))}</article>`
+      + section(r.sourcesInFile, list(note.sources.map(i => link('~/research/' + routeHref({ source: index.sources[i].url }), index.sources[i].title))))
+      + section(t.places, list(notePlaces.map(placeItem)))
+      + section(t.dates, list(eras.filter(era => note.editions.includes(era.id)).map(era => link('~/' + datePath(era.id), dateName(era))))))
+  }
+
   const groups = [...new Set(districts.values())]
+  const publicNotes = index.notes.filter(note => bodies.has(note.path))
   const placesDescription = t.placesDescription(index.places.length), datesDescription = t.datesDescription(eras[0].year, eras.length)
   return [
     render('places/', t.places, t.placesTitle, placesDescription, [], hero(r.brand, t.placesTitle, `<p class="lede">${h(placesDescription)} ${link('~/dates/', t.datesTitle)}.</p>`)
       + groups.map(district => section(district, list(index.places.filter(place => districts.get(place.id) === district).map(placeItem)))).join('')),
     render('dates/', t.dates, t.datesTitle, datesDescription, [], hero(r.brand, t.datesTitle, `<p class="lede">${h(datesDescription)} ${link('~/places/', t.placesTitle)}.</p>`)
       + section(t.dates, list(eras.map(era => `${link('~/' + datePath(era.id), dateName(era))}<small>${h(era.title)}</small>`)))),
-    ...index.places.map(placePage), ...eras.map(datePage),
+    render('notes/', t.notes, t.notesTitle, t.notesDescription(publicNotes.length), [], hero(r.brand, t.notesTitle, `<p class="lede">${h(t.notesDescription(publicNotes.length))}</p>`)
+      + section(t.notes, list(publicNotes.map(note => `${link('~/' + notePage(note.path), local(note.title))}<small>${h(excerpt(local(note.summary)))}</small>`)))),
+    ...index.places.map(placePage), ...eras.map(datePage), ...publicNotes.map(noteDocument),
   ]
 }

@@ -1,7 +1,7 @@
-// Text of the place and date pages in English and Italian.
+// Text of the place, date and note pages in English and Italian.
 export const copy = {
   en: {
-    places: 'Places', dates: 'Dates',
+    places: 'Places', dates: 'Dates', notes: 'Research notes',
     placesTitle: 'Places in Venice and their dated histories',
     placesDescription: n => `The dated histories of ${n} bridges, churches, palaces and islands of Venice and its lagoon, each event with its source.`,
     datesTitle: 'Venice date by date',
@@ -9,7 +9,9 @@ export const copy = {
     dateName: { 421: 'The Venetian lagoon in 421', c540: 'The Venetian lagoon c. 540', c700: 'The Venetian lagoon c. 700', today: 'Venice today' },
     inYear: year => `Venice in ${year}`, around: label => `Venice ${label}`,
     dateDescription: (name, title, events) => `${name}, ${title}: what the map draws, on what evidence, and ${events} dated events at its bridges, churches and palaces.`,
-    onMap: 'Open on the map', research: 'All research on this place', researchDate: 'Research for this date',
+    onMap: 'Open on the map', research: 'All research on this place', researchDate: 'Research for this date', researchNote: 'Open in the research directory',
+    notesTitle: 'Research notes on the history of Venice',
+    notesDescription: n => `The ${n} research notes behind the map of Venice through time: the sources read, what each one shows, and what is still uncertain.`,
     history: 'Dated history', forms: 'How it looked at each date', formsHere: 'How these places looked',
     since: label => `What happened after ${label}`, upTo: 'What came before', sources: 'Sources', nearby: district => `More places in ${district}`,
     events: n => n === 1 ? '1 dated event' : `${n} dated events`, breadcrumb: 'Breadcrumb',
@@ -17,7 +19,7 @@ export const copy = {
     thumb: title => `The source of this edition: ${title}`,
   },
   it: {
-    places: 'Luoghi', dates: 'Date',
+    places: 'Luoghi', dates: 'Date', notes: 'Note di ricerca',
     placesTitle: 'I luoghi di Venezia e la loro storia datata',
     placesDescription: n => `La storia datata di ${n} ponti, chiese, palazzi e isole di Venezia e della sua laguna, ogni evento con la sua fonte.`,
     datesTitle: 'Venezia data per data',
@@ -25,7 +27,9 @@ export const copy = {
     dateName: { 421: 'La laguna di Venezia nel 421', c540: 'La laguna di Venezia, 540 circa', c700: 'La laguna di Venezia, 700 circa', today: 'Venezia oggi' },
     inYear: year => `Venezia nel ${year}`, around: label => `Venezia, ${label}`,
     dateDescription: (name, title, events) => `${name}, ${title}: che cosa disegna la mappa, su quali prove, e ${events} eventi datati nei suoi ponti, chiese e palazzi.`,
-    onMap: 'Apri sulla mappa', research: 'Tutta la ricerca su questo luogo', researchDate: 'La ricerca su questa data',
+    onMap: 'Apri sulla mappa', research: 'Tutta la ricerca su questo luogo', researchDate: 'La ricerca su questa data', researchNote: 'Apri nel repertorio della ricerca',
+    notesTitle: 'Note di ricerca sulla storia di Venezia',
+    notesDescription: n => `Le ${n} note di ricerca alla base della mappa di Venezia nel tempo: le fonti lette, che cosa mostra ciascuna e che cosa resta incerto.`,
     history: 'Storia datata', forms: 'Com’era a ogni data', formsHere: 'Com’erano questi luoghi',
     since: label => `Che cosa accadde dopo: ${label}`, upTo: 'Che cosa venne prima', sources: 'Fonti', nearby: district => `Altri luoghi: ${district}`,
     events: n => n === 1 ? '1 evento datato' : `${n} eventi datati`, breadcrumb: 'Percorso',

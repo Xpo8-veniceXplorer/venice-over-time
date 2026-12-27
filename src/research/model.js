@@ -45,6 +45,9 @@ export function canonicalQuery(index, search) {
   return list.some(entry => entry[key] === id) ? routeHref({ [page]: id }) : null
 }
 
+/** The page that holds a note as plain HTML (src/places/page.js), below its language's root. @param {string} path */
+export const notePage = path => `notes/${path.replace(/^research\/notes\//, '').replace(/\.md$/, '').replace(/\//g, '-')}/`
+
 /** The start of a text, up to the length a search result shows, cut between words. */
 export function excerpt(text, length = 160) {
   if (text.length <= length) return text

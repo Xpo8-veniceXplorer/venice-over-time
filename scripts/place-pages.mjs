@@ -7,13 +7,18 @@ import { seoTags } from '../src/seo.js'
 import { escape } from '../src/markup.js'
 import { documentPage } from './release/pages.mjs'
 import { repoRoot } from './research-directory.mjs'
-import { buildIndex } from './research-page.mjs'
+import { buildIndex, renderNote } from './research-page.mjs'
 
 const template = 'places/index.html'
 
+/** Each public note as HTML, by its path. */
+const noteBodies = index => new Map(index.notes.filter(note => note.rendered)
+  .map(note => [note.path, renderNote(note.path, readFileSync(join(repoRoot, note.path), 'utf8')).html]))
+
 /** Every page's HTML by file name, with the template's own script tag still in it. */
 export function placeDocuments(index = buildIndex(), document = readFileSync(join(repoRoot, template), 'utf8')) {
-  return new Map(['en', 'it'].flatMap(locale => placePages(index, locale).map(({ page, title, description, trail, body }) => {
+  const bodies = noteBodies(index)
+  return new Map(['en', 'it'].flatMap(locale => placePages(index, locale, bodies).map(({ page, title, description, trail, body }) => {
     const html = document.replace('<html lang="en"', `<html lang="${locale}"`)
       .replace(/<title>[^<]*/, () => '<title>' + escape(title))
       .replace(/(<meta name="description" content=")[^"]*/, (_, start) => start + escape(description))
@@ -50,7 +55,7 @@ export function placePagesPlugin() {
       server.middlewares.use(async (req, res, next) => {
         const url = req.url ?? '', path = url.split('?')[0]
         const page = documentPage(path)
-        if (!page || !/\/(places|dates)\//.test(page)) return next()
+        if (!page || !/\/(places|dates|notes)\//.test(page)) return next()
         const html = placeDocuments().get(page.slice(1) + 'index.html')
         if (!html) return next()
         // The page's links start from its own address, so it needs its slash.

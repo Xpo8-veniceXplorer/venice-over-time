@@ -82,7 +82,7 @@ async function withStage(files, run) {
 test('the CloudFront function redirects and serves each path as the staging server does', async () => {
   const handler = viewerRequest({ access: 'public', current: version })
   const pages = ['index.html', 'it/index.html', 'research/index.html', 'it/research/index.html', 'about/index.html', 'it/about/index.html']
-  const files = Object.fromEntries([...pages, 'collection-manifest.json', 'assets/app.js', 'robots.txt', 'sitemap.xml', 'social-card.jpg', 'favicon.png', 'places/index.html', 'places/arsenale/index.html'].map(path => [path, path]))
+  const files = Object.fromEntries([...pages, 'collection-manifest.json', 'assets/app.js', 'robots.txt', 'sitemap.xml', 'social-card.jpg', 'favicon.png', 'places/index.html', 'places/arsenale/index.html', 'notes/index.html', 'it/notes/city-boats-1500/index.html'].map(path => [path, path]))
   const release = '/releases/' + version
   const urls = [
     '/', '/index.html', '/it', '/it/', '/it/index.html', '/research', '/research/', '/research/index.html',
@@ -90,7 +90,7 @@ test('the CloudFront function redirects and serves each path as the staging serv
     '/?era=c1729&view=3d&cam=12.32712%2C45.43494%2C18.00%2C60.0%2C349.0', '/it/?place=san-marco&a=1&a=2',
     release, release + '/', release + '/index.html', release + '/it', release + '/it/', release + '/research',
     release + '/it/research/index.html', release + '/about', release + '/it/about/', release + '/?era=1500', release + '/assets/app.js',
-    '/robots.txt', '/sitemap.xml', '/social-card.jpg', '/favicon.png', '/places', '/places/arsenale', '/places/arsenale/', release + '/places/arsenale', release + '/places/arsenale/', release + '/robots.txt',
+    '/robots.txt', '/sitemap.xml', '/social-card.jpg', '/favicon.png', '/places', '/places/arsenale', '/places/arsenale/', '/notes', '/it/notes/city-boats-1500', '/it/notes/city-boats-1500/', release + '/places/arsenale', release + '/places/arsenale/', release + '/robots.txt',
     '/assets/app.js', '/releases/abc/app.js', '/current/index.html',
   ]
   await withStage(files, async (stage, origin) => {
@@ -116,7 +116,7 @@ const documentHTML = page => `<html lang="en" data-release=""><link rel="alterna
 
 test('a plain address serves its release pages without a redirect, as the staging server does', async () => {
   const handler = viewerRequest({ access: 'public', current: version, pages: version })
-  const entryPages = ['/', '/it/', '/research/', '/it/research/', '/about/', '/it/about/', '/places/', '/it/dates/', '/places/ponte-di-rialto/', '/it/dates/c1200/']
+  const entryPages = ['/', '/it/', '/research/', '/it/research/', '/about/', '/it/about/', '/places/', '/it/dates/', '/places/ponte-di-rialto/', '/it/dates/c1200/', '/notes/', '/it/notes/city-boats-1500/']
   const files = Object.fromEntries(entryPages.map(page => [page.slice(1) + 'index.html', documentHTML(page)]))
   await withStage({ ...files, 'collection-manifest.json': '{}' }, async (stage, origin) => {
     const stored = join(stage, 'pages', version)
@@ -128,7 +128,7 @@ test('a plain address serves its release pages without a redirect, as the stagin
       assert.deepEqual([expected.status, result.statusCode], [307, 307], url)
       assert.deepEqual([expected.headers.get('location'), result.headers.location.value], [target, target], url)
     }
-    for (const url of ['/', '/?era=1500&place=x', '/it/', '/research/', '/it/research/', '/about/', '/it/about/', '/places/', '/it/dates/', '/places/ponte-di-rialto/', '/it/dates/c1200/']) {
+    for (const url of ['/', '/?era=1500&place=x', '/it/', '/research/', '/it/research/', '/about/', '/it/about/', '/places/', '/it/dates/', '/places/ponte-di-rialto/', '/it/dates/c1200/', '/notes/', '/it/notes/city-boats-1500/']) {
       const expected = await fetch(origin + url, { redirect: 'manual' })
       assert.equal(expected.status, 200, url)
       assert.equal(expected.headers.get('cache-control'), pageCache, url)
@@ -241,7 +241,7 @@ test('a release’s own copy of a page names its plain address, and its files an
   assert.equal(link('/pages/' + version + '/index.html'), undefined)
 })
 
-test('the pages of a release are its entry pages and its place and date pages', () => {
-  const paths = ['index.html', 'it/index.html', 'places/index.html', 'it/places/arsenale/index.html', 'dates/c1200/index.html']
+test('the pages of a release are its entry pages and its place, date and note pages', () => {
+  const paths = ['index.html', 'it/index.html', 'places/index.html', 'it/places/arsenale/index.html', 'dates/c1200/index.html', 'notes/city-boats-1500/index.html']
   assert.deepEqual(pagePaths([...paths, 'assets/app.js', 'reviews/index.html', 'places/arsenale/more/index.html', 'research/note/a.json']), paths)
 })

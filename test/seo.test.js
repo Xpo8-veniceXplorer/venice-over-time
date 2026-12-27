@@ -5,8 +5,8 @@ import { placeDocuments } from '../scripts/place-pages.mjs'
 import { documentPage } from '../scripts/release/pages.mjs'
 import { partLimit, researchAssets } from '../scripts/research-page.mjs'
 import { rowsFor } from '../scripts/rights-check.mjs'
-import { sitemapFile } from '../scripts/sitemap.mjs'
-import { canonicalQuery, excerpt } from '../src/research/model.js'
+import { sitemap, sitemapFile } from '../scripts/sitemap.mjs'
+import { canonicalQuery, excerpt, notePage } from '../src/research/model.js'
 import { escape } from '../src/markup.js'
 import { origin, seoTags } from '../src/seo.js'
 
@@ -55,13 +55,10 @@ test('the sitemap lists each page once at the address the page itself names', ()
   const built = new Set([...pages.map(page => page[3]), ...[...documents.keys()].map(file => documentPage('/' + file))])
   for (const path of built) assert.ok(listed.includes(origin + path), path)
   for (const url of listed) {
-    const { pathname, search } = new URL(url)
-    if (search) assert.equal(canonicalQuery(index, search), search, url)
-    else assert.ok(built.has(pathname), url)
+    assert.ok(built.has(url.slice(origin.length)), url)
   }
-  const notes = index.notes.filter(note => note.rendered)
-  assert.equal(listed.length, built.size + 2 * notes.length)
-  for (const note of index.notes.filter(entry => entry.public === false)) assert.ok(!listed.some(url => url.includes(encodeURIComponent(note.path))), note.path)
+  assert.equal(listed.length, built.size)
+  for (const note of index.notes.filter(entry => entry.public === false)) assert.ok(!listed.includes(origin + '/' + notePage(note.path)), note.path)
 })
 
 test('views of one research entry share an address, and a missing entry has none', () => {
@@ -94,7 +91,7 @@ test('each part of the research index is small enough for Googlebot, and togethe
 test('each place and date has its own page in both languages, with its history, sources and links that resolve', () => {
   const index = JSON.parse(researchAssets().get('research/directory.json'))
   const documents = placeDocuments(index)
-  assert.equal(documents.size, 2 * (2 + index.places.length + index.editions.length))
+  assert.equal(documents.size, 2 * (3 + index.places.length + index.editions.length + index.notes.filter(note => note.rendered).length))
   const heads = new Set()
   for (const [file, html] of documents) {
     const page = documentPage('/' + file)
@@ -123,4 +120,31 @@ test('each place and date has its own page in both languages, with its history, 
   assert.deepEqual(ilario.observations.filter(item => [819, 840].includes(item.year)).map(item => item.year), [819, 840])
   for (const place of index.places) for (const event of place.observations) for (const [locale, prefix] of [['en', ''], ['it', 'it/']])
     assert.ok(documents.get(`${prefix}places/${place.id}/index.html`).includes(escape(event.text[locale] ?? event.text)), place.id)
+})
+
+test('each public research note has its whole text on its own page, and links to the other notes’ pages', () => {
+  const index = JSON.parse(researchAssets().get('research/directory.json'))
+  const documents = placeDocuments(index)
+  const notes = index.notes.filter(note => note.rendered)
+  assert.equal(new Set(notes.map(note => notePage(note.path))).size, notes.length)
+  for (const note of index.notes.filter(entry => !entry.rendered)) assert.ok(!documents.has(notePage(note.path) + 'index.html'), note.path)
+  const path = 'research/notes/city/period-city.md'
+  const english = documents.get(notePage(path) + 'index.html'), italian = documents.get('it/' + notePage(path) + 'index.html')
+  const heading = readFileSync(new URL('../' + path, import.meta.url), 'utf8').match(/^## (\w[\w ]*)$/m)[1]
+  for (const html of [english, italian]) assert.ok(html.includes(`>${heading}</h2>`), heading)
+  assert.doesNotMatch(english, /scritte in inglese/)
+  assert.match(italian, /scritte in inglese/)
+  for (const [file, html] of documents) {
+    if (!/(^|\/)notes\/./.test(file)) continue
+    // A note's own links are written for the research page, where they start with a query.
+    assert.doesNotMatch(html, /href="\?/, file)
+  }
+})
+
+test('the sitemap dates the pages whose last change is known', () => {
+  const index = { places: [{ id: 'arsenale' }], editions: [], notes: [{ path: 'research/notes/a.md', rendered: true }] }
+  const xml = sitemap(index, new Map([['research/notes/a.md', '2026-12-14']]))
+  assert.equal(xml.match(/<lastmod>2026-12-14<\/lastmod>/g).length, 2)
+  assert.match(xml, /<loc>[^<]+\/notes\/a\/<\/loc><lastmod>/)
+  assert.doesNotMatch(xml, /arsenale\/<\/loc><lastmod>/)
 })
