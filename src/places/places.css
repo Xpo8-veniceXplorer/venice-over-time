@@ -1,7 +1,8 @@
-/* The place and date pages (src/places/page.js), on the research page's styles. */
+/* The place, date and note pages (src/places/page.js), on the research page's styles. */
 .places-lede { max-width: 72ch; }
 .places-lede p { margin-top: 12px; color: var(--ink-2); }
 .places-thumb { display: block; width: min(100%, 384px); height: auto; margin-top: 20px; border-radius: var(--radius); }
+.place-doc .notice { margin-top: 14px; }
 .place-doc .section { margin-top: 44px; }
 .place-doc .section > h2 { margin-bottom: 14px; }
 .place-doc .events { margin-top: 0; }

@@ -11,7 +11,7 @@ import { icon, illustration } from '../markup.js'
 import { addressTags } from '../seo.js'
 import { eraBands, timelinePositions } from '../timeline.js'
 import {
-  areaMapQuery, byHolder, canonicalQuery, catalogue, coveringFiles, excerpt, fileCovers, filterSources, httpUrl, isLanding, parseRoute, placeSources, routeHref,
+  areaMapQuery, byHolder, canonicalQuery, catalogue, coveringFiles, excerpt, fileCovers, filterSources, httpUrl, isLanding, notePage, parseRoute, placeSources, routeHref,
   placeTrail, readQuery, searchRoute, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
 import { pageRoot } from '../release-path.js'
@@ -660,9 +660,11 @@ function describe({ page, id }) {
 function updateHead(route) {
   document.head.querySelectorAll('link[rel="canonical"], link[hreflang], meta[name="robots"]').forEach(node => node.remove())
   const query = canonicalQuery(index, location.search)
-  // A place's own page (src/places/page.js) holds its history as plain HTML, so search engines list that one.
+  // A place's or note's own page (src/places/page.js) holds its text as plain HTML, so search engines list that one.
+  const own = route.page === 'place' ? `places/${route.id}/`
+    : route.page === 'note' && index.notes.some(note => note.path === route.id && note.rendered) ? notePage(route.id) : ''
   document.head.insertAdjacentHTML('beforeend', query === null ? '<meta name="robots" content="noindex" />'
-    : route.page === 'place' ? addressTags(`places/${route.id}/`, locale) : addressTags('research/', locale, query))
+    : own ? addressTags(own, locale) : addressTags('research/', locale, query))
   metaDescription?.setAttribute('content', excerpt((query === null ? '' : describe(route)) || frontDescription))
 }
 

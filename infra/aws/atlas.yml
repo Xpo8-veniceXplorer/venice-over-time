@@ -96,7 +96,7 @@ Resources:
         import cf from 'cloudfront'
 
         const store = cf.kvs()
-        const page = /^\/(?:it\/)?(?:(?:research|about|places|dates)\/)?$|^\/(?:it\/)?(?:places|dates)\/[a-z0-9-]+\/$/
+        const page = /^\/(?:it\/)?(?:(?:research|about|places|dates|notes)\/)?$|^\/(?:it\/)?(?:places|dates|notes)\/[a-z0-9-]+\/$/
 
         // As documentPage in scripts/release/pages.mjs.
         function documentPage(path) {
