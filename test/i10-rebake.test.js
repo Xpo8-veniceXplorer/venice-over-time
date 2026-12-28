@@ -211,7 +211,7 @@ test('the heights read from dated photographs stand on their walls with the phot
       const parts = drawn(row.id, edition)
       assert.ok(parts.length, `${row.id} ${era}`)
       for (const { p } of parts) {
-        assert.deepEqual([p.height, p.height_grade, p.height_method], [row.heightM, grade, 'dated-photograph'], `${row.id} ${era}`)
+        assert.deepEqual([p.height, p.height_grade, p.height_method], [row.heightM, grade, row.method ?? 'dated-photograph'], `${row.id} ${era}`)
         const { sources, notes, note } = record(p)
         const photograph = row.sources.find(id => titles[id])
         assert.ok(sources.height.includes(photograph) && sources.height.includes('arpav-ctrn-edifici'), `${row.id} ${era}`)

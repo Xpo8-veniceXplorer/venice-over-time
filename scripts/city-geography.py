@@ -1651,15 +1651,17 @@ HEIGHT_OVERRIDES = ROOT / 'research/data/period-city/height-overrides.json'
 REPLACED_HEIGHT = {
     'en': re.compile(r'Height inferred from [^.]*? at 3\.1 m(?: each)?\. ?|Height carried back from CTRN .*?Storeys estimated from eaves\. ?'
                      r'|The 1808 register names the \w+ floor of this parcel, .*?was lower\. ?'
-                     r'|Its height follows the storey rule of the 1808 parcel pipeline .*?four above\)\. ?'),
+                     r'|Its height follows the storey rule of the 1808 parcel pipeline .*?four above\)\. ?'
+                     r'|The eaves estimate is carried back from the 1808 parcel baseline\. ?'),
     'it': re.compile(r'Altezza desunta da[^.]*?di 3,1 m\. ?|Altezza riportata dalla CTRN .*?Piani stimati dalla gronda\. ?'
                      r'|Il catasto del 1808 nomina .*?era inferiore\. ?'
-                     r'|L’altezza segue la regola dei piani della pipeline particellare del 1808 .*?quattro oltre\)\. ?'),
+                     r'|L’altezza segue la regola dei piani della pipeline particellare del 1808 .*?quattro oltre\)\. ?'
+                     r'|La stima della gronda è ripresa dal modello particellare del 1808\. ?'),
 }
 
 
 def height_overrides(evidence):
-    """The heights read from dated photographs for single walls whose building is unchanged
+    """The heights read from dated photographs, or carried back on a dated print, for single walls whose building is unchanged
     (research/data/period-city/height-overrides.json), as a restyle plan. Each wall keeps its record: the height takes
     the photograph and the survey as its sources, and the reading takes the place of the height sentence it replaces."""
     data = json.loads(HEIGHT_OVERRIDES.read_text())
@@ -1688,7 +1690,7 @@ def height_overrides(evidence):
             notes = {**record.get('notes', {}), 'height': row['note']}
             # The storey rule no longer gives the height, so the card does not take its heading.
             kind = 'photographed' if record['kind'] == 'typology' else record['kind']
-            changes = dict(height_grade=grade, height_method='dated-photograph',
+            changes = dict(height_grade=grade, height_method=row.get('method', 'dated-photograph'),
                            evidence_id=evidence.registered(key.rstrip('0123456789'), kind, note, sources, notes))
             plan[row['id']][SLOT[era]] = (changes, row['heightM'])
     return plan

@@ -1,7 +1,7 @@
 {
  "note": {
-  "en": "Heights that the city bake (scripts/city-geography.py, height_overrides) gives single walls in the editions where the building stands unchanged, read from dated photographs where the carried-back height failed against them (research/data/carried-back-height-checks.json, the rows with result fail). The wall keeps its own record: the height takes the photograph and the survey as its sources and the reading as its note, and grades B in the edition the photograph dates where the reading is sound, C where it is carried to another edition or the view is too distant to show one wall's height. editions gives the height grade in each edition.",
-  "it": "Altezze che l’elaborazione della città (scripts/city-geography.py, height_overrides) assegna a singoli muri nelle edizioni in cui l’edificio è invariato, lette su fotografie datate dove l’altezza riportata all’indietro non vi corrispondeva (research/data/carried-back-height-checks.json, le righe con esito fail). Il muro conserva la propria scheda: l’altezza prende come fonti la fotografia e il rilievo e come nota la lettura, con grado B nell’edizione che la fotografia data quando la lettura è solida e C quando è riportata a un’altra edizione o la veduta è troppo lontana per mostrare l’altezza di un solo muro. editions indica il grado dell’altezza in ciascuna edizione."
+  "en": "Heights that the city bake (scripts/city-geography.py, height_overrides) gives single walls in the editions where the building stands unchanged, read from dated photographs where the carried-back height failed against them (research/data/carried-back-height-checks.json, the rows with result fail). The wall keeps its own record: the height takes the photograph and the survey as its sources and the reading as its note, and grades B in the edition the photograph dates where the reading is sound, C where it is carried to another edition or the view is too distant to show one wall's height. editions gives the height grade in each edition. A row with the method dated-view rests on a dated print that shows the building with its present storeys, and takes its height from the present survey, graded C in every edition.",
+  "it": "Altezze che l’elaborazione della città (scripts/city-geography.py, height_overrides) assegna a singoli muri nelle edizioni in cui l’edificio è invariato, lette su fotografie datate dove l’altezza riportata all’indietro non vi corrispondeva (research/data/carried-back-height-checks.json, le righe con esito fail). Il muro conserva la propria scheda: l’altezza prende come fonti la fotografia e il rilievo e come nota la lettura, con grado B nell’edizione che la fotografia data quando la lettura è solida e C quando è riportata a un’altra edizione o la veduta è troppo lontana per mostrare l’altezza di un solo muro. editions indica il grado dell’altezza in ciascuna edizione. Una riga con metodo dated-view si fonda su una stampa datata che mostra l’edificio con i piani attuali, e prende l’altezza dal rilievo odierno, con grado C in ogni edizione."
  },
  "sources": {
   "hallwyl-panorama-salute-1883": {
@@ -15,6 +15,26 @@
   "rijksmuseum-campanile-salute": {
    "title": "Rijksmuseum, Panoramafoto van de Fondamente Salute en Giudecca in Venetië, genomen vanaf de Campanile (“Venezia – Panorama dal campanile di S. Marco verso la Salute”), RP-F-F01002-I, 1860–1881",
    "url": "https://id.rijksmuseum.nl/200346245"
+  },
+  "carlevarijs-1703-70": {
+   "title": "Luca Carlevarijs, Le fabriche e vedute di Venetia (1703), plate 70, Palazzo Contarini a S. Samuelle",
+   "url": "https://archive.org/details/gri_33125008240109/page/n146/mode/1up"
+  },
+  "carlevarijs-1703-75": {
+   "title": "Luca Carlevarijs, Le fabriche e vedute di Venetia (1703), plate 75, Palazzo Gussoni al Ponte di Noale",
+   "url": "https://archive.org/details/gri_33125008240109/page/n156/mode/1up"
+  },
+  "carlevarijs-1703-76": {
+   "title": "Luca Carlevarijs, Le fabriche e vedute di Venetia (1703), plate 76, Palazzo Grimani sopra Canal Grande",
+   "url": "https://archive.org/details/gri_33125008240109/page/n158/mode/1up"
+  },
+  "carlevarijs-1703-80": {
+   "title": "Luca Carlevarijs, Le fabriche e vedute di Venetia (1703), plate 80, Palazzo Cucina",
+   "url": "https://archive.org/details/gri_33125008240109/page/n166/mode/1up"
+  },
+  "carlevarijs-1703-84": {
+   "title": "Luca Carlevarijs, Le fabriche e vedute di Venetia (1703), plate 84, Palazzo Foscari",
+   "url": "https://archive.org/details/gri_33125008240109/page/n174/mode/1up"
   }
  },
  "walls": [
@@ -76,6 +96,136 @@
    "note": {
     "en": "The eaves are drawn at 8.4 m, in place of the storey rule. A panorama from the San Marco campanile towards the Salute, dated 1860–1881 (Rijksmuseum, RP-F-F01002-I), shows the fondamenta west of the Redentore lined with houses of two and three storeys; none rises to the four storeys of the rule. The view is about a kilometre away, so the houses of this long outline are counted together. The 12 present CTRN records whose centre lies inside the drawn outline have a median eaves of 8.42 m above the foot (3.29–14.15 m); the 14 that touch it give the same median, and the 10 lying at least four-fifths inside it 8.78 m. The wall stands at 8.4 m, within half a metre of each count and within the two and three storeys of the photograph. Graded C, because so distant a view shows no height for one wall, in c. 1863 and in 1846, c. 1886 and 1913, to which it is carried for a row that the present survey still measures low.",
     "it": "La gronda è disegnata a 8,4 m, in luogo della regola dei piani. Un panorama dal campanile di San Marco verso la Salute, datato 1860–1881 (Rijksmuseum, RP-F-F01002-I), mostra la fondamenta a ovest del Redentore fiancheggiata da case di due e tre piani; nessuna arriva ai quattro piani della regola. La veduta è a circa un chilometro, perciò le case di questa lunga sagoma sono contate insieme. I 12 record CTRN attuali con il centro dentro la sagoma disegnata hanno una gronda mediana di 8,42 m sopra il piede (3,29–14,15 m); i 14 che la toccano danno la stessa mediana, e i 10 che vi cadono almeno per quattro quinti 8,78 m. Il muro sta a 8,4 m, entro mezzo metro da ciascun conteggio ed entro i due e tre piani della fotografia. Grado C, perché una veduta così lontana non mostra l’altezza di un solo muro, nel 1863 circa e nel 1846, nel 1886 circa e nel 1913, a cui è riportata per una fila che il rilievo attuale misura ancora bassa."
+   }
+  },
+  {
+   "id": "roof-epfl1808-10856-way-7278-block-11b0dc3d920f4c42",
+   "building": "Palazzo Contarini delle Figure, San Samuele",
+   "heightM": 17.68,
+   "method": "dated-view",
+   "editions": {"c1729": "C"},
+   "sources": ["carlevarijs-1703-70", "arpav-ctrn-edifici"],
+   "survey": ["2839637"],
+   "note": {
+    "en": "The eaves of Palazzo Contarini delle Figure are drawn at 17.68 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 70 of 1703 shows the palace with a ground floor with a mezzanine and two tall upper storeys, as it stands now. The present CTRN record 2839637, on the main block, puts the eaves 17.68 m above the foot. That measurement is carried to this edition for the whole parcel, including any lower rear wing, so the height is graded C.",
+    "it": "La gronda di Palazzo Contarini delle Figure è disegnata a 17,68 m, in luogo della stima particellare del 1808. La tavola 70 di Carlevarijs, del 1703, mostra il palazzo con un piano terreno con mezzanino e due alti piani superiori, come si presenta oggi. Il record CTRN attuale 2839637, sul corpo principale, pone la gronda a 17,68 m sopra il piede. La misura è riportata a questa edizione per l’intera particella, comprese eventuali ali posteriori più basse, perciò l’altezza ha grado C."
+   }
+  },
+  {
+   "id": "epfl1808-10856-way-7278",
+   "building": "Palazzo Contarini delle Figure, San Samuele",
+   "heightM": 17.68,
+   "method": "dated-view",
+   "editions": {"1846": "C", "c1863": "C", "c1886": "C", "1913": "C"},
+   "sources": ["carlevarijs-1703-70", "arpav-ctrn-edifici"],
+   "survey": ["2839637"],
+   "note": {
+    "en": "The eaves of Palazzo Contarini delle Figure are drawn at 17.68 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 70 of 1703 shows the palace with a ground floor with a mezzanine and two tall upper storeys, as it stands now. The present CTRN record 2839637, on the main block, puts the eaves 17.68 m above the foot. That measurement is carried to this edition for the whole parcel, including any lower rear wing, so the height is graded C.",
+    "it": "La gronda di Palazzo Contarini delle Figure è disegnata a 17,68 m, in luogo della stima particellare del 1808. La tavola 70 di Carlevarijs, del 1703, mostra il palazzo con un piano terreno con mezzanino e due alti piani superiori, come si presenta oggi. Il record CTRN attuale 2839637, sul corpo principale, pone la gronda a 17,68 m sopra il piede. La misura è riportata a questa edizione per l’intera particella, comprese eventuali ali posteriori più basse, perciò l’altezza ha grado C."
+   }
+  },
+  {
+   "id": "roof-epfl1808-11396-block-0f3c76960dd27e16",
+   "building": "Palazzo Gussoni Grimani della Vida, Rio di Noale",
+   "heightM": 16.12,
+   "method": "dated-view",
+   "editions": {"c1729": "C"},
+   "sources": ["carlevarijs-1703-75", "arpav-ctrn-edifici"],
+   "survey": ["2827380"],
+   "note": {
+    "en": "The eaves of Palazzo Gussoni Grimani della Vida are drawn at 16.12 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 75 of 1703 shows the palace with a ground floor, a mezzanine and two main storeys with four-light windows, as it stands now. The present CTRN record 2827380, on the main block, puts the eaves 16.12 m above the foot. That measurement is carried to this edition for the whole parcel, including any lower rear wing, so the height is graded C.",
+    "it": "La gronda di Palazzo Gussoni Grimani della Vida è disegnata a 16,12 m, in luogo della stima particellare del 1808. La tavola 75 di Carlevarijs, del 1703, mostra il palazzo con un piano terreno, un mezzanino e due piani principali con quadrifore, come si presenta oggi. Il record CTRN attuale 2827380, sul corpo principale, pone la gronda a 16,12 m sopra il piede. La misura è riportata a questa edizione per l’intera particella, comprese eventuali ali posteriori più basse, perciò l’altezza ha grado C."
+   }
+  },
+  {
+   "id": "epfl1808-11396",
+   "building": "Palazzo Gussoni Grimani della Vida, Rio di Noale",
+   "heightM": 16.12,
+   "method": "dated-view",
+   "editions": {"1846": "C", "c1863": "C", "c1886": "C", "1913": "C"},
+   "sources": ["carlevarijs-1703-75", "arpav-ctrn-edifici"],
+   "survey": ["2827380"],
+   "note": {
+    "en": "The eaves of Palazzo Gussoni Grimani della Vida are drawn at 16.12 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 75 of 1703 shows the palace with a ground floor, a mezzanine and two main storeys with four-light windows, as it stands now. The present CTRN record 2827380, on the main block, puts the eaves 16.12 m above the foot. That measurement is carried to this edition for the whole parcel, including any lower rear wing, so the height is graded C.",
+    "it": "La gronda di Palazzo Gussoni Grimani della Vida è disegnata a 16,12 m, in luogo della stima particellare del 1808. La tavola 75 di Carlevarijs, del 1703, mostra il palazzo con un piano terreno, un mezzanino e due piani principali con quadrifore, come si presenta oggi. Il record CTRN attuale 2827380, sul corpo principale, pone la gronda a 16,12 m sopra il piede. La misura è riportata a questa edizione per l’intera particella, comprese eventuali ali posteriori più basse, perciò l’altezza ha grado C."
+   }
+  },
+  {
+   "id": "roof-epfl1808-11522-way-21660-block-796d2eaef769114a",
+   "building": "Ca’ Vendramin Calergi, San Marcuola, west part of the 1808 parcel with the canal front",
+   "heightM": 19.82,
+   "method": "dated-view",
+   "editions": {"c1729": "C"},
+   "sources": ["carlevarijs-1703-76", "arpav-ctrn-edifici"],
+   "survey": ["2831611"],
+   "note": {
+    "en": "The eaves of Ca’ Vendramin Calergi are drawn at 19.82 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 76 of 1703 shows the palace with three tall storeys of paired round windows under a deep cornice, as it stands now. The present CTRN record 2831611, on the main block, puts the eaves 19.82 m above the foot. That measurement is carried to this edition for the west part of the parcel, which holds the canal front; the east part, with the garden wing that the plate shows lower, keeps its estimate. The height is graded C.",
+    "it": "La gronda di Ca’ Vendramin Calergi è disegnata a 19,82 m, in luogo della stima particellare del 1808. La tavola 76 di Carlevarijs, del 1703, mostra il palazzo con tre alti ordini di bifore a tutto sesto sotto un profondo cornicione, come si presenta oggi. Il record CTRN attuale 2831611, sul corpo principale, pone la gronda a 19,82 m sopra il piede. La misura è riportata a questa edizione per la parte ovest della particella, che contiene la facciata sul canale; la parte est, con l’ala sul giardino che la tavola mostra più bassa, conserva la stima. L’altezza ha grado C."
+   }
+  },
+  {
+   "id": "epfl1808-11522-way-21660",
+   "building": "Ca’ Vendramin Calergi, San Marcuola, west part of the 1808 parcel with the canal front",
+   "heightM": 19.82,
+   "method": "dated-view",
+   "editions": {"1846": "C", "c1863": "C", "c1886": "C", "1913": "C"},
+   "sources": ["carlevarijs-1703-76", "arpav-ctrn-edifici"],
+   "survey": ["2831611"],
+   "note": {
+    "en": "The eaves of Ca’ Vendramin Calergi are drawn at 19.82 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 76 of 1703 shows the palace with three tall storeys of paired round windows under a deep cornice, as it stands now. The present CTRN record 2831611, on the main block, puts the eaves 19.82 m above the foot. That measurement is carried to this edition for the west part of the parcel, which holds the canal front; the east part, with the garden wing that the plate shows lower, keeps its estimate. The height is graded C.",
+    "it": "La gronda di Ca’ Vendramin Calergi è disegnata a 19,82 m, in luogo della stima particellare del 1808. La tavola 76 di Carlevarijs, del 1703, mostra il palazzo con tre alti ordini di bifore a tutto sesto sotto un profondo cornicione, come si presenta oggi. Il record CTRN attuale 2831611, sul corpo principale, pone la gronda a 19,82 m sopra il piede. La misura è riportata a questa edizione per la parte ovest della particella, che contiene la facciata sul canale; la parte est, con l’ala sul giardino che la tavola mostra più bassa, conserva la stima. L’altezza ha grado C."
+   }
+  },
+  {
+   "id": "roof-epfl1808-15303-block-d84a1e8a07155107",
+   "building": "Palazzo Coccina Tiepolo Papadopoli, Sant’Aponal",
+   "heightM": 22.53,
+   "method": "dated-view",
+   "editions": {"c1729": "C"},
+   "sources": ["carlevarijs-1703-80", "arpav-ctrn-edifici"],
+   "survey": ["2841487"],
+   "note": {
+    "en": "The eaves of Palazzo Coccina Tiepolo Papadopoli are drawn at 22.53 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 80 of 1703 shows the palace with a ground floor with a mezzanine and two main storeys under a frieze, as it stands now. The present CTRN record 2841487, on the main block, puts the eaves 22.53 m above the foot. That measurement is carried to this edition for the whole parcel, including any lower rear wing, so the height is graded C.",
+    "it": "La gronda di Palazzo Coccina Tiepolo Papadopoli è disegnata a 22,53 m, in luogo della stima particellare del 1808. La tavola 80 di Carlevarijs, del 1703, mostra il palazzo con un piano terreno con mezzanino e due piani principali sotto un fregio, come si presenta oggi. Il record CTRN attuale 2841487, sul corpo principale, pone la gronda a 22,53 m sopra il piede. La misura è riportata a questa edizione per l’intera particella, comprese eventuali ali posteriori più basse, perciò l’altezza ha grado C."
+   }
+  },
+  {
+   "id": "epfl1808-15303",
+   "building": "Palazzo Coccina Tiepolo Papadopoli, Sant’Aponal",
+   "heightM": 22.53,
+   "method": "dated-view",
+   "editions": {"1846": "C", "c1863": "C", "c1886": "C", "1913": "C"},
+   "sources": ["carlevarijs-1703-80", "arpav-ctrn-edifici"],
+   "survey": ["2841487"],
+   "note": {
+    "en": "The eaves of Palazzo Coccina Tiepolo Papadopoli are drawn at 22.53 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 80 of 1703 shows the palace with a ground floor with a mezzanine and two main storeys under a frieze, as it stands now. The present CTRN record 2841487, on the main block, puts the eaves 22.53 m above the foot. That measurement is carried to this edition for the whole parcel, including any lower rear wing, so the height is graded C.",
+    "it": "La gronda di Palazzo Coccina Tiepolo Papadopoli è disegnata a 22,53 m, in luogo della stima particellare del 1808. La tavola 80 di Carlevarijs, del 1703, mostra il palazzo con un piano terreno con mezzanino e due piani principali sotto un fregio, come si presenta oggi. Il record CTRN attuale 2841487, sul corpo principale, pone la gronda a 22,53 m sopra il piede. La misura è riportata a questa edizione per l’intera particella, comprese eventuali ali posteriori più basse, perciò l’altezza ha grado C."
+   }
+  },
+  {
+   "id": "roof-epfl1808-4413-block-2f9932d70478414d",
+   "building": "Ca’ Foscari, the bend of the Grand Canal",
+   "heightM": 21.94,
+   "method": "dated-view",
+   "editions": {"c1729": "C"},
+   "sources": ["carlevarijs-1703-84", "arpav-ctrn-edifici"],
+   "survey": ["2834352"],
+   "note": {
+    "en": "The eaves of Ca’ Foscari are drawn at 21.94 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 84 of 1703 shows the palace with a ground floor and three upper storeys, the lower two with eight-light Gothic windows, as it stands now. The present CTRN record 2834352, on the main block, puts the eaves 21.94 m above the foot. That measurement is carried to this edition for the whole parcel, including any lower rear wing, so the height is graded C.",
+    "it": "La gronda di Ca’ Foscari è disegnata a 21,94 m, in luogo della stima particellare del 1808. La tavola 84 di Carlevarijs, del 1703, mostra il palazzo con un piano terreno e tre piani superiori, i due inferiori con polifore gotiche a otto luci, come si presenta oggi. Il record CTRN attuale 2834352, sul corpo principale, pone la gronda a 21,94 m sopra il piede. La misura è riportata a questa edizione per l’intera particella, comprese eventuali ali posteriori più basse, perciò l’altezza ha grado C."
+   }
+  },
+  {
+   "id": "epfl1808-4413",
+   "building": "Ca’ Foscari, the bend of the Grand Canal",
+   "heightM": 21.94,
+   "method": "dated-view",
+   "editions": {"1846": "C", "c1863": "C", "c1886": "C", "1913": "C"},
+   "sources": ["carlevarijs-1703-84", "arpav-ctrn-edifici"],
+   "survey": ["2834352"],
+   "note": {
+    "en": "The eaves of Ca’ Foscari are drawn at 21.94 m, in place of the 1808 parcel estimate. Carlevarijs’s plate 84 of 1703 shows the palace with a ground floor and three upper storeys, the lower two with eight-light Gothic windows, as it stands now. The present CTRN record 2834352, on the main block, puts the eaves 21.94 m above the foot. That measurement is carried to this edition for the whole parcel, including any lower rear wing, so the height is graded C.",
+    "it": "La gronda di Ca’ Foscari è disegnata a 21,94 m, in luogo della stima particellare del 1808. La tavola 84 di Carlevarijs, del 1703, mostra il palazzo con un piano terreno e tre piani superiori, i due inferiori con polifore gotiche a otto luci, come si presenta oggi. Il record CTRN attuale 2834352, sul corpo principale, pone la gronda a 21,94 m sopra il piede. La misura è riportata a questa edizione per l’intera particella, comprese eventuali ali posteriori più basse, perciò l’altezza ha grado C."
    }
   }
  ]
