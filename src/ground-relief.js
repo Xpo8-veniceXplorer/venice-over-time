@@ -5,7 +5,7 @@ import {
 import { bridgeDeckZoom } from './city-ground.js'
 import { cityBounds, clipShore, insideBounds, insideModel } from './lagoon-coverage.js'
 import { shadowStep } from './key-light.js'
-import { todayBridgeForm } from './today-bridges.js'
+import { todayBridgeForm, treArchiId } from './today-bridges.js'
 
 // Shadows lie just above the map's ground fills.
 const shadowLift = 0.03
@@ -699,7 +699,7 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms,
         // A stone or iron bridge recorded flat or ramped lies as a smooth deck at that profile, like a timber one.
         bridgeDeck(local, positions, colours, form && ((form.material !== 'stone' && form.material !== 'iron') || form.profile !== 'arched') ? form.profile : undefined,
           { paths: nearby(paths), shores: nearby(shores), ...(form ? { parapets: form.parapets, iron: form.material === 'iron',
-            stone: form.material === 'stone' } : todayBridgeForm(key)) })
+            stone: form.material === 'stone', treArchi: key === treArchiId } : todayBridgeForm(key)) })
       }
     },
   })

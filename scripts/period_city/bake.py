@@ -344,8 +344,12 @@ def tower_record(gid, edition, height, sources, events, volume=False):
     if cap:
         drawing = dict(flat_cap=True, taper_rise=round(cap - height, 2))
         grades_['roof'] = 'C'
-        en.append(f'Levi’s pointed tower is drawn with a pyramidal spire from the eaves to his {cap:g} m; the spire’s form is inferred, so the roof is graded C.')
-        it.append(f'Il campanile a punta di Levi è disegnato con una cuspide piramidale dalla gronda ai suoi {comma(cap)} m; la forma della cuspide è dedotta, perciò la copertura ha grado C.')
+        # A dated view shows the spire where Levi does not call the tower pointed (San Barnaba).
+        spire = state.get('capNote') or {
+            'en': f'Levi’s pointed tower is drawn with a pyramidal spire from the eaves to his {cap:g} m; the spire’s form is inferred, so the roof is graded C.',
+            'it': f'Il campanile a punta di Levi è disegnato con una cuspide piramidale dalla gronda ai suoi {comma(cap)} m; la forma della cuspide è dedotta, perciò la copertura ha grado C.'}
+        en.append(spire['en'])
+        it.append(spire['it'])
     else:
         en.append('The tower’s top is not drawn: the walls end flat at their height, so the roof is graded D.' +
                   (f' {entry["roof"]["en"]}' if 'roof' in entry else ''))
@@ -354,7 +358,7 @@ def tower_record(gid, edition, height, sources, events, volume=False):
     en.append('The walls are plain, and the housing typologies do not describe a bell tower, so the appearance is graded D.')
     it.append('I muri sono semplici, e le tipologie abitative non descrivono un campanile, perciò l’aspetto ha grado D.')
     grades_.update(state.get('grades', {}))
-    sources.update(roof=levi or ['epfl-1808'], appearance=['epfl-1808'])
+    sources.update(roof=[*levi, *(state.get('capCites', []) if cap else [])] or ['epfl-1808'], appearance=['epfl-1808'])
     # A dated source that the card cites without its event dating the tower, such as San Moisè's raising.
     cited = [EVENT_REFERENCE + event_id for event_id in entry.get('cites', [])]
     events.extend(entry.get('cites', []))
@@ -1856,10 +1860,11 @@ class Carryback:
             citations.append(levi_page(row))
         for attribute in ('height', 'roof'):
             sources[attribute] = sorted({*sources[attribute], *(evidence.source(ref) for ref in citations)})
-        # A tower carried back on the woodcut or a dated source cites them for its date: the 1500 woodcut in 1500 and
-        # Levi's page in each edition it lists (bell-towers.json, carried).
+        # A tower carried back on the woodcut or a dated source cites them for its date: the 1500 woodcut in 1500,
+        # Levi's page in each edition it lists and the edition's own `dated` views (bell-towers.json, carried).
         if carried_tower(context.slots, identifier, edition):
-            dated = [*([levi_page(row)] if 'leviUrl' in row else []), *(['de-barbari-1500'] if ERA[edition] == '1500' else [])]
+            dated = [*([levi_page(row)] if 'leviUrl' in row else []), *own.get('dated', []),
+                     *(['de-barbari-1500'] if ERA[edition] == '1500' else [])]
             sources['date'] = sorted({*sources['date'], *(evidence.source(ref) for ref in dated)})
         notes.update(row.get('notes', {}))
         notes.update(own.get('notes', {}))

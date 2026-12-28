@@ -14209,6 +14209,55 @@
       "corroborationPending": "The encyclopaedia follows Tassini, who repeats Corner, so the dates rest on one chain. A building record or a source independent of Corner would settle it."
     },
     {
+      "id": "san-trovaso-campanile-rebuilt",
+      "title": {
+        "en": "San Trovaso bell tower rebuilt",
+        "it": "Ricostruzione del campanile di San Trovaso"
+      },
+      "kind": "construction",
+      "area": [
+        "dorsoduro"
+      ],
+      "earliest": 1690,
+      "latest": 1690,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The inscription on the base of the tower is a record made at the time, but only Levi’s transcription of 1890 was read.",
+      "secondarySources": [
+        {
+          "title": "Cesare Augusto Levi, I campanili di Venezia (1890), §59, p. 39",
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n40/mode/1up",
+          "note": "“Nella base si legge «Ex ruina insigniter extructura 1690»”: the inscription on the base says the tower was rebuilt from ruin in 1690."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            818383975
+          ],
+          "note": "The upper part of the present tower, OSM way 818383975 v1 (fetched 28 December 2026; research/data/period-city/event-ways.json)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Levi transcribes the inscription on the base, dated 1690. Carlevarijs’s plate 27 shows the tower standing in 1703.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "corroborationPending": "A photograph or an independent transcription of the inscription of 1690 on the base of the tower, or a building record of the parish."
+    },
+    {
       "id": "san-vidal-rebuilt",
       "title": {
         "en": "San Vidal rebuilt",

@@ -19,6 +19,22 @@
   "santi-apostoli-tower": {
    "title": "Chiesa dei Santi Apostoli (Venezia), revision 141219490",
    "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_dei_Santi_Apostoli_(Venezia)&oldid=141219490"
+  },
+  "carlevarijs-1703-27": {
+   "title": "Luca Carlevarijs, Le fabriche e vedute di Venetia (1703), plate 27, Chiesa di S. Gervasio e Protasio",
+   "url": "https://archive.org/details/gri_33125008240109/page/n60/mode/1up"
+  },
+  "carlevarijs-1703-66": {
+   "title": "Luca Carlevarijs, Le fabriche e vedute di Venetia (1703), plate 66, Palazzo Giustiniani a S. Vitale",
+   "url": "https://archive.org/details/gri_33125008240109/page/n138/mode/1up"
+  },
+  "carlevarijs-1703-90": {
+   "title": "Luca Carlevarijs, Le fabriche e vedute di Venetia (1703), plate 90, Palazzo Labia",
+   "url": "https://archive.org/details/gri_33125008240109/page/n186/mode/1up"
+  },
+  "van-der-aa-1722-329": {
+   "title": "Pieter van der Aa, Splendor magnificentissimae urbis Venetiarum (1722), vol. 2, the fist fight at San Barnaba",
+   "url": "https://digi.ub.uni-heidelberg.de/diglit/splendor_urbis_venetiarum1722bd2/0329"
   }
  },
  "parcels": {
@@ -168,7 +184,79 @@
     "en": "Levi (1890, p. 20) describes the bell tower as Gothic, raised in 1359, and about 35 m high, its overall height; it still stands.",
     "it": "Levi (1890, p. 20) descrive il campanile come gotico, innalzato nel 1359, e alto circa 35 m, la sua altezza complessiva; è ancora in piedi."
    },
-   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n21/mode/1up"
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n21/mode/1up",
+   "editions": {
+    "c1729": {
+     "cap": 35,
+     "capCites": [
+      "van-der-aa-1722-329"
+     ],
+     "capNote": {
+      "en": "A view published in 1722 shows this tower with a pointed spire, and the standing tower keeps one. The spire is drawn from the eaves to Levi’s overall height of about 35 m. Its form is inferred, so the roof is graded C.",
+      "it": "Una veduta pubblicata nel 1722 mostra questo campanile con una cuspide, e il campanile in piedi la conserva. La cuspide è disegnata dalla gronda all’altezza complessiva di circa 35 m data da Levi. La forma è dedotta, perciò la copertura ha grado C."
+     }
+    },
+    "1846": {
+     "cap": 35,
+     "capCites": [
+      "van-der-aa-1722-329"
+     ],
+     "capNote": {
+      "en": "A view published in 1722 shows this tower with a pointed spire, and the standing tower keeps one. The spire is drawn from the eaves to Levi’s overall height of about 35 m. Its form is inferred, so the roof is graded C.",
+      "it": "Una veduta pubblicata nel 1722 mostra questo campanile con una cuspide, e il campanile in piedi la conserva. La cuspide è disegnata dalla gronda all’altezza complessiva di circa 35 m data da Levi. La forma è dedotta, perciò la copertura ha grado C."
+     }
+    },
+    "c1863": {
+     "cap": 35,
+     "capCites": [
+      "van-der-aa-1722-329"
+     ],
+     "capNote": {
+      "en": "A view published in 1722 shows this tower with a pointed spire, and the standing tower keeps one. The spire is drawn from the eaves to Levi’s overall height of about 35 m. Its form is inferred, so the roof is graded C.",
+      "it": "Una veduta pubblicata nel 1722 mostra questo campanile con una cuspide, e il campanile in piedi la conserva. La cuspide è disegnata dalla gronda all’altezza complessiva di circa 35 m data da Levi. La forma è dedotta, perciò la copertura ha grado C."
+     }
+    },
+    "c1886": {
+     "cap": 35,
+     "capCites": [
+      "van-der-aa-1722-329"
+     ],
+     "capNote": {
+      "en": "A view published in 1722 shows this tower with a pointed spire, and the standing tower keeps one. The spire is drawn from the eaves to Levi’s overall height of about 35 m. Its form is inferred, so the roof is graded C.",
+      "it": "Una veduta pubblicata nel 1722 mostra questo campanile con una cuspide, e il campanile in piedi la conserva. La cuspide è disegnata dalla gronda all’altezza complessiva di circa 35 m data da Levi. La forma è dedotta, perciò la copertura ha grado C."
+     }
+    },
+    "1913": {
+     "cap": 35,
+     "capCites": [
+      "van-der-aa-1722-329"
+     ],
+     "capNote": {
+      "en": "A view published in 1722 shows this tower with a pointed spire, and the standing tower keeps one. The spire is drawn from the eaves to Levi’s overall height of about 35 m. Its form is inferred, so the roof is graded C.",
+      "it": "Una veduta pubblicata nel 1722 mostra questo campanile con una cuspide, e il campanile in piedi la conserva. La cuspide è disegnata dalla gronda all’altezza complessiva di circa 35 m data da Levi. La forma è dedotta, perciò la copertura ha grado C."
+     }
+    },
+    "1997": {
+     "cap": 35,
+     "capCites": [
+      "van-der-aa-1722-329"
+     ],
+     "capNote": {
+      "en": "A view published in 1722 shows this tower with a pointed spire, and the standing tower keeps one. The spire is drawn from the eaves to Levi’s overall height of about 35 m. Its form is inferred, so the roof is graded C.",
+      "it": "Una veduta pubblicata nel 1722 mostra questo campanile con una cuspide, e il campanile in piedi la conserva. La cuspide è disegnata dalla gronda all’altezza complessiva di circa 35 m data da Levi. La forma è dedotta, perciò la copertura ha grado C."
+     }
+    },
+    "today": {
+     "cap": 35,
+     "capCites": [
+      "van-der-aa-1722-329"
+     ],
+     "capNote": {
+      "en": "A view published in 1722 shows this tower with a pointed spire, and the standing tower keeps one. The spire is drawn from the eaves to Levi’s overall height of about 35 m. Its form is inferred, so the roof is graded C.",
+      "it": "Una veduta pubblicata nel 1722 mostra questo campanile con una cuspide, e il campanile in piedi la conserva. La cuspide è disegnata dalla gronda all’altezza complessiva di circa 35 m data da Levi. La forma è dedotta, perciò la copertura ha grado C."
+     }
+    }
+   }
   },
   "15886": {
    "name": {
@@ -236,8 +324,8 @@
    },
    "levi": 106,
    "note": {
-    "en": "Levi (1890, §173, p. 106) identifies the tall square tower in Carlevaris’s print. Its base later carried a Roman-style bell-cote restored in 1809. His 11 m for this bell-cote is its overall height. Its wall height is unknown.",
-    "it": "Levi (1890, §173, p. 106) identifica il campanile alto e quadrato nella stampa del Carlevaris. Sulla sua base sorse poi un campanile alla romana restaurato nel 1809. Gli 11 m che Levi gli attribuisce sono l’altezza complessiva. L’altezza dei muri è ignota."
+    "en": "Levi (1890, §173, p. 106) identifies the tall square tower in Carlevaris’s print. Its base later carried a Roman-style bell-cote restored in 1809. His 11 m for this bell-cote is its overall height. Its wall height is unknown. Carlevarijs’s plate 28 of 1703 cuts the tower off at its top edge, so it shows no height either.",
+    "it": "Levi (1890, §173, p. 106) identifica il campanile alto e quadrato nella stampa del Carlevaris. Sulla sua base sorse poi un campanile alla romana restaurato nel 1809. Gli 11 m che Levi gli attribuisce sono l’altezza complessiva. L’altezza dei muri è ignota. La tavola 28 di Carlevarijs, del 1703, taglia il campanile al margine superiore, perciò non ne mostra l’altezza."
    },
    "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n107/mode/1up"
   },
@@ -299,8 +387,8 @@
    "levi": 78,
    "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n79/mode/1up",
    "note": {
-    "en": "Levi (§117, p. 78) distinguishes the pointed tower ordered demolished in 1775, apparently gone by 1795, from its unfinished replacement begun in 1805. A separate bell-cote went up on the church roof in 1823.",
-    "it": "Levi (§117, p. 78) distingue il campanile a punta, di cui fu ordinata la demolizione nel 1775 e che sembra scomparso entro il 1795, dalla nuova torre incompiuta iniziata nel 1805. Nel 1823 sul tetto della chiesa sorse un campanile alla romana distinto."
+    "en": "Levi (§117, p. 78) distinguishes the pointed tower ordered demolished in 1775, apparently gone by 1795, from its unfinished replacement begun in 1805. A separate bell-cote went up on the church roof in 1823. Carlevarijs’s plate 15 of 1703 shows a tall brick shaft that leaves the top of the picture, so it gives no height.",
+    "it": "Levi (§117, p. 78) distingue il campanile a punta, di cui fu ordinata la demolizione nel 1775 e che sembra scomparso entro il 1795, dalla nuova torre incompiuta iniziata nel 1805. Nel 1823 sul tetto della chiesa sorse un campanile alla romana distinto. La tavola 15 di Carlevarijs, del 1703, mostra un’alta canna in mattoni che esce dal margine superiore, perciò non ne dà l’altezza."
    },
    "editions": {
     "1846": {
@@ -1442,7 +1530,25 @@
     "height": 32.0,
     "roofHeight": 8.0,
     "roofShape": "pyramidal"
-   }
+   },
+   "carried": [
+    "c1729"
+   ],
+   "editions": {
+    "c1729": {
+     "cites": [
+      "carlevarijs-1703-66"
+     ],
+     "dated": [
+      "carlevarijs-1703-66"
+     ],
+     "note": {
+      "en": "Carlevarijs’s plate 66 of 1703 shows a pointed spire above the houses beside Palazzo Giustinian Lolin, where this tower stands, so it is carried back to c. 1729 with its spire. Levi (1890, §176, p. 108) says the present tower dates from at least the sixteenth century and is about 30 m high, close to the 32 m that OpenStreetMap tags.",
+      "it": "La tavola 66 di Carlevarijs, del 1703, mostra una cuspide sopra le case accanto a Palazzo Giustinian Lolin, dove sorge questo campanile, perciò è riportato al 1729 circa con la cuspide. Levi (1890, §176, p. 108) scrive che il campanile attuale risale almeno al Cinquecento ed è alto circa 30 m, vicino ai 32 m indicati da OpenStreetMap."
+     }
+    }
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n109/mode/1up"
   },
   "osm-8148715072-00bd6c47ff5b96f4": {
    "name": {
@@ -1726,7 +1832,24 @@
     "roofShape": "pyramidal",
     "minHeight": 43.0
    },
-   "shaft": "osm-1388432942-13e83a38078f3014"
+   "shaft": "osm-1388432942-13e83a38078f3014",
+   "carried": [
+    "c1729"
+   ],
+   "editions": {
+    "c1729": {
+     "cites": [
+      "carlevarijs-1703-90"
+     ],
+     "dated": [
+      "carlevarijs-1703-90"
+     ],
+     "note": {
+      "en": "Carlevarijs’s plate 90 of 1703 shows the tower behind Palazzo Labia ending in a low eight-sided stage under a shallow pointed roof, so its upper part is carried back to c. 1729. The later form of its roof stands in for the one he drew.",
+      "it": "La tavola 90 di Carlevarijs, del 1703, mostra il campanile dietro Palazzo Labia concluso da un basso ordine ottagonale sotto un tetto a punta poco inclinato, perciò la parte superiore è riportata al 1729 circa. La forma posteriore del tetto rappresenta quella che egli disegnò."
+     }
+    }
+   }
   },
   "osm-8159542892-625d829f779bb33b": {
    "name": {
@@ -1901,6 +2024,7 @@
     "en": "San Trovaso",
     "it": "San Trovaso"
    },
+   "event": "san-trovaso-campanile-rebuilt",
    "osm": {
     "way": 818383975,
     "version": 1,
@@ -1915,6 +2039,22 @@
     "it": "Levi (§59, p. 39, 1890) indica 56 m per la torretta di San Trovaso e scrive che poco prima la cupola era stata rimossa per il telegrafo. I 36 m complessivi cartografati e la copertura di 2 m non documentano l’altezza né la sommità precedenti. La canna è resa fino a 34 m, con altezza e copertura di grado D."
    },
    "editions": {
+    "c1729": {
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     },
+     "cites": [
+      "carlevarijs-1703-27"
+     ],
+     "dated": [
+      "carlevarijs-1703-27"
+     ],
+     "note": {
+      "en": "Carlevarijs’s plate 27 of 1703 shows the tower beside the church with a belfry, a small upper stage and a bulb-shaped cupola, so it is carried back to c. 1729. The cupola is not drawn, because no source gives its size.",
+      "it": "La tavola 27 di Carlevarijs, del 1703, mostra il campanile accanto alla chiesa con la cella, un piccolo ordine superiore e una cupoletta a bulbo, perciò è riportato al 1729 circa. La cupoletta non è disegnata, perché nessuna fonte ne dà le misure."
+     }
+    },
     "1846": {
      "grades": {
       "height": "D",
@@ -1939,7 +2079,10 @@
       "roof": "D"
      }
     }
-   }
+   },
+   "carried": [
+    "c1729"
+   ]
   },
   "osm-8194664252-4d567bdc86541b55": {
    "name": {
