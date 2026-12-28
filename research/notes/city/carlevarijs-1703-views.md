@@ -1,11 +1,12 @@
 # Carlevarijs’s views of 1703 and the prints in *Magia di Venezia*
 
-*Magia di Venezia*, edited by Alvise Zorzi with a presentation by Diego Valeri (Rome: Editalia, 1971), reprints older prints of the city. Three of its pictures were identified from photographs of one copy, and their originals were read for what they show about c. 1729. The book’s own list of illustrations has not been seen. [Bookseller’s description](https://www.abebooks.com/first-edition/magia-Venezia-ZORZI-Alvise-Editalia-Roma/30492259919/bd)
+*Magia di Venezia*, edited by Alvise Zorzi with a presentation by Diego Valeri (Rome: Editalia, 1971), reprints older prints of the city. Booksellers count 145 illustrations and three folding maps in 241 or 242 pages, and name five sections: *La regina del mare*, *Grandezza dei Veneti*, *La gloria del Leone*, *Venezia e il Risorgimento* and *Canti e preghiere veneziani*. No list of the illustrations was found online on 28 December 2026: the search covered booksellers’ descriptions and photographs, and the library catalogues would not open to it. The pictures below were identified from photographs of two copies, and their originals were read for what they show. [AbeBooks](https://www.abebooks.com/first-edition/magia-Venezia-ZORZI-Alvise-Editalia-Roma/30492259919/bd) · [Malavasi](https://www.maremagnum.com/it/libri-antichi/magia-di-venezia---presentazione-di-diego-valeri/152029343/)
 
 | In the book | Original | Use |
 | --- | --- | --- |
 | Palazzo Grimani at San Polo | Pieter van der Aa, *Splendor magnificentissimae urbis Venetiarum*, Leiden, 1722 ([vol. 2, scan 230](https://digi.ub.uni-heidelberg.de/diglit/splendor_urbis_venetiarum1722bd2/0230)) | A copy of Carlevarijs’s plate 81 of 1703 with other boats. Use Carlevarijs. |
 | Cover and one of three folding maps | Julius Milheuser, *Venetia*, before 1680 ([Commons](https://commons.wikimedia.org/wiki/File:Julius_Milheuser_Venetia.jpg)) | A picture only. It dates nothing. |
+| *Facciata della Basilica di S. Marco* | Vincenzo Chilone and Giacomo Aliprandi, *Assortimento delle principali, e più belle vedute di Venezia*, Venice: Viero, 1820s ([plate, Getty copy](https://archive.org/details/assortimentovenezia00chil/page/n12/mode/1up)) | A lead for 1846. The [album](https://archive.org/details/assortimentovenezia00chil) has about twenty views, among them the Ponte della Paglia with its stone balustrade, the Zecca beside the new royal gardens, both sides of the Rialto and the Arsenale gate. |
 | Decorated initials, after the bookseller | The view of Venice in the Nuremberg Chronicle, 1493 | Dealers describe it as a reduction of Reuwich’s view of 1486, which the atlas already uses. It adds no evidence. [Ruderman](https://raremaps.com/gallery/detail/82335/venecie) |
 
 ## Milheuser repeats an older city
@@ -90,4 +91,5 @@ Obelisks stand in pairs on Palazzo Giustinian Lolin (66), the Mocenigo and Conta
 ## Next
 
 - **Palace fronts.** About forty plates give the storeys, window groups, doors and roofline of a named palace. Under the plan’s rule that an individual frontage is modelled only where a dated depiction shows it, each is a candidate for the next bake.
-- **The book.** Photographs of its list of illustrations, its other two maps and its costume plates would show whether it reproduces anything the atlas lacks.
+- **The 1820s album.** Read Chilone and Aliprandi’s plates for the bridges and fronts of 1846, as Carlevarijs’s were read for c. 1729.
+- **The book.** Photographs of its list of illustrations, its other two maps and its costume plates would show whether it reproduces anything else the atlas lacks.
