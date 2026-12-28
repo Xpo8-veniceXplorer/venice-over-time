@@ -9,6 +9,7 @@ import {
   attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, localFrame, planarShadow, prismShadow, quayBands,
   quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround, timberRise,
 } from '../src/ground-relief.js'
+import { periodBridgeEditions } from '../src/bridges-period.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
 
 /** Whether a ground point lies inside any of the flat triangles. */
@@ -656,7 +657,7 @@ test('Today builds the bridges in view as one mesh and skips those outside the c
 })
 
 // Use the shipped outlines, paths and banks. A change to a basemap id should fail these checks.
-async function todayDeck(id, centre, x, y) {
+async function todayDeck(id, centre, x, y, { layer: bridges = 'city-present-bridges', shore = 'today', forms = undefined } = {}) {
   const tile = { z: 14, x, y }
   const features = (directory, source, name) => {
     const url = new URL(`../public/${directory}/14/${x}/${y}.pbf`, import.meta.url)
@@ -665,12 +666,12 @@ async function todayDeck(id, centre, x, y) {
       .filter(f => source === 'shore' || f.id === id || (f.type === 2 && f.properties.brunnel === 'bridge'))
       .map(f => ({ ...f.toGeoJSON(x, y, 14), source, tile }))
   }
-  const map = new FakeMap({ zoom: 16, layers: { 'city-present-bridges': {}, 'city-water-depth': {} }, features: [
-    ...features('modern', 'venice', 'transportation'), ...features('city/shore/today', 'shore', 'shore'),
+  const map = new FakeMap({ zoom: 16, layers: { [bridges]: {}, 'city-water-depth': {} }, features: [
+    ...features('modern', 'venice', 'transportation'), ...features(`city/shore/${shore}`, 'shore', 'shore'),
   ] })
   const scene = new Scene()
   const anchor = maplibregl.MercatorCoordinate.fromLngLat(centre)
-  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, anchor, anchor.meterInMercatorCoordinateUnits(), [])
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, anchor, anchor.meterInMercatorCoordinateUnits(), [], forms, { layer: bridges })
   await settle()
   const [deck] = scene.children
   assert.ok(deck instanceof Mesh, `missing bridge ${id}`)
@@ -710,6 +711,20 @@ test('Today’s Ponte dei Tre Archi has three openings between its banks, two so
   const brickTop = Math.max(...coloured(colours, '#8f6d5b').map(i => positions[i + 2]))
   assert.ok(brickTop > bridgeRise(28) + 0.4, 'brick parapets above the crown')
   assert.ok(coloured(colours, '#ebe5d9').some(i => positions[i + 2] > brickTop), 'stone coping')
+})
+
+test('the Ponte dei Tre Archi of c. 1729 has its three openings and no parapets, as Carlevarijs drew it in 1703', async () => {
+  const deck = await todayDeck(5565517692, [12.320735, 45.445573], 8752, 5864,
+    { layer: 'city-period-bridges', shore: 'c1729', forms: periodBridgeEditions.c1729.forms })
+  const along = new Vector3(1, 1, 0).normalize()
+  const across = new Vector3(1, -1, 0).normalize()
+  const view = metres => new Raycaster(new Vector3(0, 0, -1.7).addScaledVector(along, metres).addScaledVector(across, -8), across)
+    .intersectObject(deck)
+  for (const m of [-11, 0, 11]) assert.equal(view(m).length, 0, `opening at ${m}`)
+  for (const m of [-7, 7]) assert.ok(view(m).length, `pier at ${m}`)
+  const positions = [...deck.geometry.getAttribute('position').array]
+  const crown = Math.max(...coloured([...deck.geometry.getAttribute('color').array], '#bab3a7').map(i => positions[i + 2]))
+  assert.equal(Math.max(...positions.filter((_, i) => i % 3 === 2)), crown, 'no parapet above the crown')
 })
 
 test('Today steps each bridge along the footpath the map draws over it', async () => {

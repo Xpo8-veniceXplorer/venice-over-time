@@ -35,7 +35,7 @@ The bridge layer drew every ordinary bridge of c. 1729 as a type, because no dat
 | A wall on one side only | San Biagio on the Giudecca (101), Manin (74) |
 | Stone or brick on both sides | Mendicanti (35), Santa Giustina (16), Greci (30), Bande (32), Zecca (54), Paglia (55), Widmann and Pasqualigo (99) |
 
-Eight of the 22 have parapets on both sides and two on one, so the open bridge was the commoner kind and not a rule. At Mendicanti, the Bande and the Zecca iron railings came later and replaced stone. Plate 99 shows two bridges flanking Palazzo Widmann, which puts the Ponte Pasqualigo in c. 1729.
+Eight of the 22 have parapets on both sides and two on one, so the open bridge was the commoner kind and not a rule. At Mendicanti, the Bande and the Zecca iron railings came later and replaced stone. The Tre Archi is drawn with its three arches in every edition from c. 1729. Plate 99 shows two bridges flanking Palazzo Widmann, which puts the Ponte Pasqualigo in c. 1729.
 
 Not used: the curve at the right of the Incurabili (34), which is the cover of a boat; the bridge at the right of Palazzo Bembo (77), whose site is not identified; the stepped bridge before San Nicolò di Castello (29), which the atlas does not draw; and the outer crossing of the Arsenale (62), which belongs to the Arsenale model.
 
@@ -66,7 +66,7 @@ The city tiles take a tower's top from a tagged or printed source, and end it fl
 | San Trovaso | 27 | Drawn from c. 1729, where it was missing. An inscription of 1690 on its base says it was rebuilt, so 1500 and c. 1600 leave it out. The bulb-shaped cupola he shows is not drawn, because no source gives its size. |
 | San Vidal | 66 | Drawn from c. 1729 with its spire, where it was missing. c. 1600 shows the site as in 1500, because the church was rebuilt after 1680, so it lacks this tower although Levi dates it to the 16th century at the latest. |
 | San Geremia | 78, 90 | The low eight-sided top is drawn in c. 1729, and so in c. 1600, which is built back from it |
-| San Barnaba | Van der Aa, scan 329 | A spire from the surveyed eaves to Levi's 35 m, from c. 1729 on |
+| San Barnaba | Van der Aa, scan 329 | A spire from the surveyed eaves to Levi's 35 m, in c. 1729 and after, and in c. 1600, which is built back from it |
 
 San Francesco della Vigna (9) and San Moisè (14) already had the spires the plates show. The plates also show tops that the atlas cannot draw yet: Santa Giustina (16), the Carità (22) and San Samuele (68), whose towers have no footprint in the tiles; the Greci (30) and Santi Biagio e Cataldo (101), for the same reason; and the tapering top of Santa Maria Formosa (31) and the eight-sided one of the Frari (24), whose heights no source read here gives. The [open question](../../directory/gaps/carlevarijs-1703.json) lists them.
 
