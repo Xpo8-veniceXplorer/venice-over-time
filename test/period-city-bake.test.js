@@ -432,6 +432,13 @@ test('block roof units stand in 1500 and c. 1729 with the grades, height, type a
         assert.match(note, /^The 1808 register lists this parcel as /, wall.building_id)
         continue
       }
+      // A palace that a dated print shows with its present storeys takes its present eaves (height-overrides.json).
+      const view = heightOverrides.walls.find(row => row.id === wall.building_id && row.editions[era])
+      if (view) {
+        assert.equal(wall.height, view.heightM, wall.building_id)
+        assert.ok(note.includes(view.note.en), wall.building_id)
+        continue
+      }
       assert.ok(note.startsWith(record.note.en), wall.building_id)
       // A group outline is drawn only where the group has no roof units. It takes the height fallback for its type.
       if (record.kind === 'block-group') assert.equal(wall.facade_type, undefined, wall.building_id)

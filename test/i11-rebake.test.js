@@ -260,7 +260,8 @@ test('Palazzo Dolfin Manin stands at the cornice of Palazzo Bembo beside it', ()
 
 test('the applied height fixes give their grades by edition and say that the bake applied them', () => {
   const applied = heightChecks.checks.filter(check => check.fix?.status === 'applied')
-  assert.equal(applied.length, overrides.walls.length)
+  // A height carried back on a dated print answers no row of the photograph checks.
+  assert.equal(applied.length, overrides.walls.filter(({ method }) => !method).length)
   for (const { wallId, fix } of applied) {
     const row = overrides.walls.find(({ id }) => id === wallId)
     assert.deepEqual([fix.heightM, fix.grades, fix.grade], [row.heightM, row.editions, undefined], wallId)

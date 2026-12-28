@@ -70,6 +70,22 @@ The city tiles take a tower's top from a tagged or printed source, and end it fl
 
 San Francesco della Vigna (9) and San Moisè (14) already had the spires the plates show. The plates also show tops that the atlas cannot draw yet: Santa Giustina (16), the Carità (22) and San Samuele (68), whose towers have no footprint in the tiles; the Greci (30) and Santi Biagio e Cataldo (101), for the same reason; and the tapering top of Santa Maria Formosa (31) and the eight-sided one of the Frari (24), whose heights no source read here gives. The [open question](../../directory/gaps/carlevarijs-1703.json) lists them.
 
+### Palace heights
+
+The bake gave most Grand Canal palaces the four storeys at 3.1 m of an ordinary house, 12.4 m, from c. 1729 to 1913. Where a plate shows a palace with its present storeys, and a present survey record lies on its main block, the palace now takes that record's height above the foot ([height overrides](../../data/period-city/height-overrides.json)). It is graded C, because the measurement is modern and is applied to the whole 1808 parcel, lower rear wings included, except at Vendramin Calergi, whose lower garden wing keeps its estimate.
+
+| Palace | Plate | CTRN record | Eaves |
+| --- | --- | --- | ---: |
+| Contarini delle Figure | 70 | 2839637 | 17.68 m |
+| Gussoni Grimani della Vida | 75 | 2827380 | 16.12 m |
+| Vendramin Calergi, the west part with the canal front | 76 | 2831611 | 19.82 m |
+| Coccina Tiepolo Papadopoli | 80 | 2841487 | 22.53 m |
+| Foscari | 84 | 2834352 | 21.94 m |
+
+All five stood before 1600, so c. 1600, which is built back from c. 1729, takes the same heights. 1500 keeps its own estimates, because these plates say nothing about it.
+
+Held: the Gothic Palazzo Bembo at the Riva del Carbon, which plate 74 shows level with Palazzo Dolfin beside it, so both must rise together (plate 77 shows a different Palazzo Bembo); Pisani Moretta (82), which the plate shows a storey lower than today; Corner Spinelli (72) and the Mocenigo palaces (71), where the survey records cover too little or average too much; and the palaces built or rebuilt after 1600, such as Labia (90), Savorgnan (89), Zenobio (93), Moro Lin (69) and Belloni Battagia (78), because c. 1600 would inherit their heights.
+
 ### Roofs
 
 Obelisks stand in pairs on Palazzo Giustinian Lolin (66), the Mocenigo and Contarini palaces (70, 71), Palazzo Belloni Battagia (78), Palazzo Coccina (80) and Palazzo Balbi (83). Flared chimneys rise from nearly every house, and small roof dormers and timber platforms are common. The atlas has the obelisks on Palazzo Balbi only.
