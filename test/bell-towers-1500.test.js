@@ -98,7 +98,7 @@ test('a tower whose construction is dated after 1500 stays out of 1500 even wher
 })
 
 test('c. 1729 carries the same towers back on Levi’s dates, with the Madonna dell’Orto upper volume that 1500 lacks', () => {
-  const in1729 = carried.filter(([, row]) => row.carried.includes('c1729')).map(([id]) => id).sort()
+  const in1729 = carried.filter(([, row]) => row.carried.includes('c1729') && !row.editions.c1729.dated).map(([id]) => id).sort()
   assert.deepEqual(in1729, ['osm-1388025222-2cfa74b0165dd266', 'osm-1625090162-dab9100e2c3cfa51',
     'osm-8159542892-625d829f779bb33b', 'osm-8194664252-4d567bdc86541b55'])
   for (const id of in1729) {
@@ -115,11 +115,11 @@ test('c. 1729 carries the same towers back on Levi’s dates, with the Madonna d
 })
 
 test('a shaft drawn without its upper part stands whole, with its flat top over the centre (review round 1, S1)', () => {
-  // The Madonna dell’Orto shaft in 1500, before its upper part, and San Geremia’s shaft before 1846. The centre is a point
+  // The Madonna dell’Orto shaft in 1500, before its upper part, and San Geremia’s shaft in 1500. The centre is a point
   // of the upper part’s outline, which OpenStreetMap cuts out of the shaft.
   for (const [shaft, centre, open, heights] of [
     ['osm-1625090162-dab9100e2c3cfa51', [12.332475, 45.446678], [0], [45.33]],
-    ['osm-1388432942-13e83a38078f3014', [12.325539, 45.442901], [0, 1], [45.39, 45.39]],
+    ['osm-1388432942-13e83a38078f3014', [12.325539, 45.442901], [0], [45.39]],
   ]) {
     open.forEach((edition, i) => {
       assert.deepEqual(rings(shaft, edition), [1], `${shaft} ${eras[edition]}`)
@@ -149,4 +149,22 @@ test('the readings and the holds agree, and every reading is bilingual', () => {
   const count = key => readings.readings.filter(r => r.in1500 === key).length
   assert.deepEqual([readings.readings.length + readings.outside.length, count('added'), count('held')],
     [readings.counts.traced, readings.counts.added, readings.counts.held])
+})
+
+test('c. 1729 carries San Trovaso, San Vidal and the top of San Geremia back on Carlevarijs’s views of 1703', () => {
+  const viewed = carried.filter(([, row]) => row.editions?.c1729?.dated)
+  assert.deepEqual(viewed.map(([id, row]) => [row.name.en, ...row.carried, ...drawn(id, 1).map(w => [w.height, w.taper_rise, grades(w)])]).sort(), [
+    ['San Geremia', 'c1729', [46, 2, 'CCCCCC']],
+    ['San Trovaso', 'c1729', [34, undefined, 'CCDDCC']],
+    ['San Vidal', 'c1729', [24, 8, 'CCCCCC']],
+  ])
+  for (const [id, row] of viewed) {
+    assert.deepEqual(drawn(id, 0), [], id)
+    // San Trovaso’s tower was rebuilt in 1690, and c. 1600 shows San Vidal’s site in its state of 1500, so only San Geremia
+    // stands there.
+    assert.equal(drawn(id, 0.5).length, row.name.en === 'San Geremia' ? 1 : 0, id)
+    const [wall] = drawn(id, 1)
+    for (const locale of ['en', 'it']) assert.ok(note(wall)[locale].includes(row.editions.c1729.note[locale]), `${id} ${locale}`)
+    assert.ok(row.editions.c1729.dated.every(ref => evidence.records[wall.evidence_id].sources.date.includes(ref)), id)
+  }
 })

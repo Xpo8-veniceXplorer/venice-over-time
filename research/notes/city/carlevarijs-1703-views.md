@@ -56,9 +56,18 @@ Not used: the bridge at the right of Palazzo Bembo (77), whose site is not ident
 | 96 | Palazzo Pisani at Santo Stefano, with a tall central belvedere |
 | 97 | The brick front of the Misericordia without its facing |
 
-### Bell-tower tops
+### Bell towers
 
-The bake draws most bell towers of c. 1729 with a flat top, because no source had given their shape. The plates show a spire at San Francesco della Vigna (9), San Moisè (14), Santa Giustina (16), the Carità (22), San Samuele (68) and San Vidal (66); a small cupola or bulb at San Trovaso (27), the Greci (30) and Santi Biagio e Cataldo (101); an octagonal top at the Frari (24); the tapering baroque top of Santa Maria Formosa (31); a low eight-sided cap with a statue at San Geremia (78, 90); and flat open belfries at San Zaccaria (13). These change an input to the bake, so they wait for the next one. The [open question](../../directory/gaps/carlevarijs-1703.json) records them.
+The city tiles take a tower's top from a tagged or printed source, and end it flat where there is none. The plates changed four towers of c. 1729 ([rule and data](../../data/period-city/bell-towers.json)):
+
+| Tower | Plate | Change |
+| --- | --- | --- |
+| San Trovaso | 27 | Drawn from c. 1729, where it was missing. An inscription of 1690 on its base says it was rebuilt, so 1500 and c. 1600 leave it out. The bulb-shaped cupola he shows is not drawn, because no source gives its size. |
+| San Vidal | 66 | Drawn from c. 1729 with its spire, where it was missing. c. 1600 shows the site as in 1500, because the church was rebuilt after 1680. |
+| San Geremia | 78, 90 | The low eight-sided top is drawn in c. 1729, and so in c. 1600, which is built back from it |
+| San Barnaba | Van der Aa, scan 329 | A spire from the surveyed eaves to Levi's 35 m, from c. 1729 on |
+
+San Francesco della Vigna (9) and San Moisè (14) already had the spires the plates show. The plates also show tops that the atlas cannot draw yet: Santa Giustina (16), the Carità (22) and San Samuele (68), whose towers have no footprint in the tiles; the Greci (30) and Santi Biagio e Cataldo (101), for the same reason; and the tapering top of Santa Maria Formosa (31) and the eight-sided one of the Frari (24), whose heights no source read here gives. The [open question](../../directory/gaps/carlevarijs-1703.json) lists them.
 
 ### Roofs
 

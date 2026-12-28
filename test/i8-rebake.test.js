@@ -105,11 +105,20 @@ test('San Moisè’s roof mesh is flat in 1500 and rises to Levi’s 47 m from c
   for (const edition of [1, 2, 5, 6, 7]) assert.equal(Math.round(top(edition)), 47, eras[edition])
 })
 
+test('San Barnaba’s tower carries its spire to Levi’s 35 m from c. 1729, on the view of 1722, and is flat in 1500', () => {
+  assert.deepEqual(parcelWalls('15992', 0).map(wall => [wall.taper_rise, wall.roof_grade]), [[undefined, 'D']])
+  for (const [edition, [wall]] of [...[1, 2, 5].map(slot => [slot, parcelWalls('15992', slot)]), ...[6, 7].map(slot => [slot, drawn('campanile-epfl1808-15992', slot)])]) {
+    assert.deepEqual([wall.height, wall.taper_rise, wall.roof_grade], [25.42, 9.58, 'C'], eras[edition])
+    assert.match(note(wall).en, /A view published in 1722 shows this tower with a pointed spire/)
+    assert.ok(record(wall).sources.roof.includes('van-der-aa-1722-329'))
+  }
+})
+
 test('the standing towers measured by CTRN stand at their eaves, and Levi’s 81 m for San Polo is not used', () => {
   for (const [gid, eaves] of [['15912', 27.42], ['15839', 28.73], ['15992', 25.42]]) {
     for (let edition = 0; edition <= 5; edition++) {
       for (const wall of parcelWalls(gid, edition)) {
-        assert.deepEqual([wall.height, grades(wall).slice(2, 5)], [eaves, gid === '15912' ? 'DDD' : 'CDD'], `${gid} ${eras[edition]}`)
+        assert.deepEqual([wall.height, grades(wall).slice(2, 5)], [eaves, gid === '15912' ? 'DDD' : gid === '15992' && edition > 0 ? 'CCD' : 'CDD'], `${gid} ${eras[edition]}`)
       }
     }
     for (const edition of [6, 7]) assert.equal(drawn(`campanile-epfl1808-${gid}`, edition)[0].height, eaves, gid)

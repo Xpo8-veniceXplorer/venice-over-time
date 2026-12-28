@@ -31,7 +31,7 @@ class Treatments(unittest.TestCase):
     def test_every_change_between_1500_and_c1729_is_decided(self):
         self.assertEqual(set(self.plan), set(c1600.changing(EVENTS)))
 
-    def test_the_packet_reverts_its_25_later_events_and_keeps_the_ghetto_enclosure(self):
+    def test_the_packet_reverts_its_26_later_events_and_keeps_the_ghetto_enclosure(self):
         reverted = {event_id for event_id, treatment in self.plan.items() if treatment == 'revert'}
         self.assertEqual(reverted, set(PACKET['revertFromC1729EventIds']) - {'ghetto-novissimo'})
         self.assertEqual(self.plan['ghetto-novissimo'], 'after')
