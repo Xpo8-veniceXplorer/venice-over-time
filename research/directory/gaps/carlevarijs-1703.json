@@ -1,0 +1,48 @@
+[
+  {
+    "id": "carlevarijs-1703-bell-tower-tops",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "castello/c1729",
+      "dorsoduro/c1729",
+      "giudecca/c1729",
+      "san-marco/c1729",
+      "san-polo/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Most bell towers of c. 1729 are drawn with a flat top graded D, because no source had given their shape. Carlevarijs’s plates of 1703 show the tops of at least 13, among them spires at Santa Giustina, San Samuele and San Vidal, bulbs at San Trovaso and the Greci, and a low eight-sided cap at San Geremia.",
+      "it": "La maggior parte dei campanili del 1729 circa è disegnata con la cima piana di grado D, perché nessuna fonte ne dava la forma. Le tavole di Carlevarijs del 1703 mostrano le cime di almeno 13, tra cui le cuspidi di Santa Giustina, San Samuele e San Vidal, i bulbi di San Trovaso e dei Greci e la bassa copertura ottagonale di San Geremia."
+    },
+    "settle": {
+      "en": "The shapes read on the plates entered in the bell-tower data at the next bake, with a dated height where one exists.",
+      "it": "Le forme lette sulle tavole inserite nei dati dei campanili alla prossima elaborazione, con un’altezza datata dove esiste."
+    },
+    "notes": [
+      "research/notes/city/carlevarijs-1703-views.md"
+    ]
+  },
+  {
+    "id": "carlevarijs-1703-palace-fronts",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "castello/c1729",
+      "dorsoduro/c1729",
+      "giudecca/c1729",
+      "san-marco/c1729",
+      "san-polo/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "About forty of Carlevarijs’s plates show the storeys, windows, doors and roofline of a named palace. The c. 1729 city uses them for no front except as a comparison at Palazzo Mocenigo and Ca’ Pesaro, and it draws roof obelisks only on Palazzo Balbi.",
+      "it": "Circa quaranta tavole di Carlevarijs mostrano i piani, le finestre, le porte e il profilo del tetto di un palazzo identificato. La città del 1729 circa non le usa per alcuna facciata, salvo come confronto a Palazzo Mocenigo e a Ca’ Pesaro, e disegna gli obelischi solo sul tetto di Palazzo Balbi."
+    },
+    "settle": {
+      "en": "Each front matched to its 1808 parcel and checked against a second dated view, such as Canaletto’s or Visentini’s, before it is modelled.",
+      "it": "Ogni facciata abbinata alla sua particella del 1808 e confrontata con una seconda veduta datata, come quelle di Canaletto o Visentini, prima di modellarla."
+    },
+    "notes": [
+      "research/notes/city/carlevarijs-1703-views.md"
+    ]
+  }
+]

@@ -1,0 +1,84 @@
+# Carlevarijs’s views of 1703 and the prints in *Magia di Venezia*
+
+*Magia di Venezia*, edited by Alvise Zorzi with a presentation by Diego Valeri (Rome: Editalia, 1971), reprints older prints of the city. Three of its pictures were identified from photographs of one copy, and their originals were read for what they show about c. 1729. The book’s own list of illustrations has not been seen. [Bookseller’s description](https://www.abebooks.com/first-edition/magia-Venezia-ZORZI-Alvise-Editalia-Roma/30492259919/bd)
+
+| In the book | Original | Use |
+| --- | --- | --- |
+| Palazzo Grimani at San Polo | Pieter van der Aa, *Splendor magnificentissimae urbis Venetiarum*, Leiden, 1722 ([vol. 2, scan 230](https://digi.ub.uni-heidelberg.de/diglit/splendor_urbis_venetiarum1722bd2/0230)) | A copy of Carlevarijs’s plate 81 of 1703 with other boats. Use Carlevarijs. |
+| Cover and one of three folding maps | Julius Milheuser, *Venetia*, before 1680 ([Commons](https://commons.wikimedia.org/wiki/File:Julius_Milheuser_Venetia.jpg)) | A picture only. It dates nothing. |
+| Decorated initials, after the bookseller | The view of Venice in the Nuremberg Chronicle, 1493 | Dealers describe it as a reduction of Reuwich’s view of 1486, which the atlas already uses. It adds no evidence. [Ruderman](https://raremaps.com/gallery/detail/82335/venecie) |
+
+## Milheuser repeats an older city
+
+Milheuser signs the plate at the lower left. At the mouth of the Grand Canal it still draws and labels *La Trinità* and the old customs house, where the first stone of the Salute was laid in 1631 and the church was consecrated in 1687. The same buildings, labels and roofs stand at the same places in [Merian’s view](https://commons.wikimedia.org/wiki/File:1636_bird%27s_eye_view_of_Venice_by_Matth%C3%A4us_Merian.jpg) of the 1630s. The later print follows the earlier one, so a building in it is no evidence for the years when it was published.
+
+## Van der Aa repeats Carlevarijs
+
+The two volumes hold 115 plates besides a plan and a bird’s-eye view ([vol. 1](https://digi.ub.uni-heidelberg.de/diglit/splendor_urbis_venetiarum1722bd1), [vol. 2](https://digi.ub.uni-heidelberg.de/diglit/splendor_urbis_venetiarum1722bd2), public domain). Apart from the interiors and the festivals, the plates seen repeat Carlevarijs’s compositions with new skies, figures and boats and captions in Italian, Latin and French. A copy is not a second witness, so no grade rises because both books show a building.
+
+The festival plates are not in Carlevarijs. In volume 2 they are the doge’s procession (scan 290), a procession at San Zaccaria (297), carnival in the Piazza (300), the *Forze d’Ercole* (303), the bull chase in a campo (308), the bear baiting in Campo Santo Stefano (311), fireworks (316), the Ascension Day ceremony with the Bucintoro (319), the regatta (324) and [the fist fight at San Barnaba](https://digi.ub.uni-heidelberg.de/diglit/splendor_urbis_venetiarum1722bd2/0329) (329). They show crowds, stands and boats, and may themselves follow earlier prints. The Bucintoro of 1722 is the ship before the one built in the 1720s, so scan 319 is not a model for the c. 1729 one.
+
+## What Carlevarijs shows
+
+*Le fabriche e vedute di Venetia* has a dedication and 103 plates ([Internet Archive, Getty copy](https://archive.org/details/gri_33125008240109)). Plate *p* is page `n(6 + 2p)` of that scan. All were looked at on 28 December 2026.
+
+**How far to trust him.** He drew the plates before 1703, about a generation before the c. 1729 edition. He widens canals and campi and turns buildings to face the viewer, so nothing is measured on the plates. Two checks support what he shows. The Ponte Widmann still has the solid parapets and the portico beside it that plate 99 draws, and Ca’ Pesaro stands at one upper storey in plate 79, as its building history requires for 1703. His architects’ names are often wrong: he gives the Scuola di San Rocco to Serlio and the prisons to Sansovino.
+
+### Bridges
+
+The bridge layer drew every ordinary bridge of c. 1729 as a type, because no dated view had been read. Twenty-two crossings are now read on Carlevarijs’s plates and one on Van der Aa’s. They are in [the bridge data](../../data/period-city/bridges-1729-1997/), described in [the bridge note](bridges-1729-1997.md).
+
+| Parapets in the view | Crossings |
+| --- | --- |
+| None, or a low kerb | Foscarini (26), Socorso (93), San Sebastian (21), Frari (24), Incurabili (34), San Moisè (14), Miracoli and Santa Maria Nova (17), Sant’Isepo (18), Manin (74), Foscari (84), Tre Archi (88), Nicolò Pasqualigo at Noale (75), Pugni (Van der Aa, scan 329) |
+| A wall on the inland side only | San Biagio on the Giudecca (101) |
+| Stone or brick on both sides | Mendicanti (35), Santa Giustina (16), Greci (30), Bande (32), Zecca (54), Paglia (55), Widmann and Pasqualigo (99) |
+
+Eight of the 23 have parapets, so the open bridge was the commoner kind and not a rule. At Mendicanti, the Bande and the Zecca iron railings came later and replaced stone. Plate 99 shows two bridges flanking Palazzo Widmann, which puts the Ponte Pasqualigo in c. 1729.
+
+Not used: the bridge at the right of Palazzo Bembo (77), whose site is not identified; the stepped bridge before San Nicolò di Castello (29), which the atlas does not draw; and the outer crossing of the Arsenale (62), which belongs to the Arsenale model.
+
+### Buildings that changed or went
+
+| Plate | What it records |
+| --- | --- |
+| 12 | San Geminiano closing the west end of the Piazza |
+| 15 | The tall brick bell tower beside Santa Maria del Giglio |
+| 16, 19, 20 | Santa Giustina, the Spirito Santo and the Visitazione (*de Gesuati*) with their first fronts and convents |
+| 22 | Santa Maria della Carità with its bell tower on the canal |
+| 25, 29 | Sant’Antonio and San Nicolò di Castello, on the later site of the public gardens |
+| 37, 38 | San Rocco with its first front, before Scalfarotto |
+| 54 | The granaries of Terranova, battlemented, with the fish market’s awnings in front |
+| 62, 63 | The Arsenale gate with its railings and a timber outer bridge |
+| 78 | The Fondaco dei Turchi with houses against its front, and the battlemented granary beside it |
+| 79 | Ca’ Pesaro with one upper storey |
+| 90 | The older church of San Geremia, before its rebuilding from 1753, and its bell tower with a low cap |
+| 96 | Palazzo Pisani at Santo Stefano, with a tall central belvedere |
+| 97 | The brick front of the Misericordia without its facing |
+
+### Bell-tower tops
+
+The bake draws most bell towers of c. 1729 with a flat top, because no source had given their shape. The plates show a spire at San Francesco della Vigna (9), San Moisè (14), Santa Giustina (16), the Carità (22), San Samuele (68) and San Vidal (66); a small cupola or bulb at San Trovaso (27), the Greci (30) and Santi Biagio e Cataldo (101); an octagonal top at the Frari (24); the tapering baroque top of Santa Maria Formosa (31); a low eight-sided cap with a statue at San Geremia (78, 90); and flat open belfries at San Zaccaria (13). These change an input to the bake, so they wait for the next one. The [open question](../../directory/gaps/carlevarijs-1703.json) records them.
+
+### Roofs
+
+Obelisks stand in pairs on Palazzo Giustinian Lolin (66), the Mocenigo and Contarini palaces (70, 71), Palazzo Belloni Battagia (78), Palazzo Coccina (80) and Palazzo Balbi (83). Flared chimneys rise from nearly every house, and small roof dormers and timber platforms are common. The atlas has the obelisks on Palazzo Balbi only.
+
+## All plates
+
+| Plates | Subjects |
+| --- | --- |
+| 1–11 | San Marco; San Pietro di Castello; Redentore; Salute (two); San Giorgio Maggiore (two) and its first cloister; San Francesco della Vigna; San Salvador; Santa Maria di Nazareth |
+| 12–23 | San Geminiano; San Zaccaria; San Moisè; Santa Maria Zobenigo; Santa Giustina; Miracoli; San Giuseppe; Spirito Santo; Gesuati; San Sebastiano; Carità; Santi Giovanni e Paolo |
+| 24–35 | Frari; Sant’Antonio di Castello; Ponte del Carmine; San Trovaso; San Tomà; San Nicolò di Castello; San Giorgio dei Greci; Santa Maria Formosa (two); Ospedaletto; Incurabili; Mendicanti |
+| 36–47 | Zitelle; Scuola di San Rocco (two); Scuola di San Marco; Scuola di San Teodoro; Scuola di San Fantin; Piazza San Marco (two); Procuratie Vecchie; Procuratie Nuove; Piazzetta (two) |
+| 48–59 | Doge’s Palace; Piazzetta towards the Zecca; Piazza; Loggetta; palace courtyard (two); Zecca; prisons; Rialto Bridge (two); Rialto square; Fabbriche di Rialto |
+| 60–71 | Dogana (two); Arsenale gate (two); palaces Fini, Corner at San Maurizio, Giustinian Lolin, Cavalli, Malipiero, Lin, Contarini at San Samuele, Mocenigo |
+| 72–83 | Palaces Corner at the Albero, Grimani at San Luca, Dolfin, Gussoni, Grimani (Vendramin Calergi), Bembo, Belloni Battagia, Pesaro, Coccina, Grimani at San Polo, Pisani at San Tomà, Balbi |
+| 84–95 | Palaces Foscari, Contarini at San Trovaso, Contarini at San Vio, Valier, Surian, Savorgnan, Labia, Mocenigo at San Stae, Corner at San Polo, Zenobio (two); Campo Santo Stefano |
+| 96–103 | Palaces Pisani, Lezze, Morosini at San Canciano, Widmann, Ruzzini, Vendramin on the Giudecca, Zane; the Zane casino and garden |
+
+## Next
+
+- **Palace fronts.** About forty plates give the storeys, window groups, doors and roofline of a named palace. Under the plan’s rule that an individual frontage is modelled only where a dated depiction shows it, each is a candidate for the next bake.
+- **The book.** Photographs of its list of illustrations, its other two maps and its costume plates would show whether it reproduces anything the atlas lacks.
