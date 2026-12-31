@@ -222,7 +222,8 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     if (now - lastFrame < 80) return
     clock += Math.min(0.2, (now - lastFrame) / 1000)
     lastFrame = now
-    if (walkingDots.size) {
+    lagging = true
+    if (walkingDots.length) {
       for (const item of walkingDots) positionDot(item, true)
       positions.needsUpdate = true
     }
@@ -231,10 +232,8 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       if (!active.length) continue
       for (const i of active) pose(batch, i, true)
       mesh.morphTexture.needsUpdate = true
-      if (batch.carrier) {
-        mesh.instanceMatrix.needsUpdate = true
-        mesh.boundingSphere = null
-      }
+      // The bounds may trail by a walk: they only sort meshes of one material, and each batch has its own.
+      if (batch.carrier) mesh.instanceMatrix.needsUpdate = true
     }
   }
   function idle() {
@@ -255,6 +254,8 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
           if (x >= -40 && x <= clientWidth + 40 && y >= -40 && y <= clientHeight + 40) batch.active.push(i)
         })
       }
+      const inView = viewTest()
+      walkingDots = walkers.filter(item => shownDots.array[item.dot] && inView(item))
       running = batches.some(batch => batch.active.length)
       if (!running) return
       lastFrame = performance.now()
@@ -273,13 +274,16 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   const positions = new BufferAttribute(new Float32Array(dotCount * 3), 3)
   const shownDots = new BufferAttribute(new Float32Array(dotCount), 1)
   const colours = new BufferAttribute(new Float32Array(dotCount * 3), 3)
-  // On frames already drawn for nearby figures, keep walkers beyond 600 m on the same clock.
-  /** @type {Set<(typeof batches)[number]['records'][number]>} */
-  const walkingDots = new Set()
+  const walkers = batches.flatMap(({ records }) => records.filter(item => item.placement.walkM))
+  // On frames already drawn for nearby figures, keep walkers in view beyond 600 m on the same clock.
+  let walkingDots = /** @type {typeof walkers} */ ([])
+  // Whether the animation may have left dots out of view behind the clock.
+  let lagging = false
   const moving = () => Boolean(motionPreference && !motionPreference.matches)
   /** Put a person's dot at their current step, or where they stand. Reading the motion setting is slow, so a loop passes
    * it in. @param {(typeof batches)[number]['records'][number]} item @param {boolean} [motion] */
   function positionDot(item, motion = moving()) {
+    item.posedClock = clock
     if (item.placement.walkM && motion) {
       walkingStep(item)
       positions.setXYZ(item.dot, step.elements[12], step.elements[13], step.elements[14] + 1.2)
@@ -350,6 +354,29 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     item.slot = -1
   }
 
+  /** Whether an anchor is in the part of the map in view. The bounds widen by the longest walk and a figure's reach, since
+   * a walker can be in view while its anchor is not. Without bounds, everyone counts as in view. */
+  function viewTest() {
+    const [[west, south], [east, north]] = map.getBounds?.().toArray() ?? [[-180, -90], [180, 90]]
+    const padLat = viewPadM / 111320, padLng = padLat / Math.cos(map.getCenter().lat * Math.PI / 180)
+    /** @param {(typeof batches)[number]['records'][number]} item */
+    return ({ placement: { coordinate: [lng, lat] } }) =>
+      lng >= west - padLng && lng <= east + padLng && lat >= south - padLat && lat <= north + padLat
+  }
+  /** Put the dots that come into view on the current step. The others wait for the move that brings them in. */
+  function catchUp() {
+    const inView = viewTest()
+    const motion = moving()
+    lagging = false
+    for (const item of walkers) {
+      if (item.posedClock === clock || !shownDots.array[item.dot]) continue
+      if (inView(item)) {
+        positionDot(item, motion)
+        positions.needsUpdate = true
+      } else lagging = true
+    }
+  }
+
   let last = ''
   function refresh(reset = false) {
     pause()
@@ -361,6 +388,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     const near = enabled && zoom >= peopleDetailZoom
     const diameter = 2.25 + 0.75 * MathUtils.smoothstep(zoom, 12, peopleDetailZoom)
     dots.material.uniforms.diameter.value = map.getPixelRatio() * diameter
+    if (lagging) catchUp()
     const key = near ? `${center.lng.toFixed(6)},${center.lat.toFixed(6)}` : enabled ? 'dots' : 'hidden'
     if (!reset && key === last) return
     last = key
@@ -368,12 +396,8 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     const reach = peopleReach * anchor.meterInMercatorCoordinateUnits()
     let dotsChanged = false
     const motion = moving()
-    // The part of the map in view, where a figure the animation left behind catches up; one beyond it waits for the move
-    // that brings it in. The bounds widen by the longest walk and a figure's reach, since a walker can be in view while
-    // its anchor is not. Without bounds, every figure counts as in view.
-    const [[west, south], [east, north]] = map.getBounds?.().toArray() ?? [[-180, -90], [180, 90]]
-    const padLat = viewPadM / 111320, padLng = padLat / Math.cos(center.lat * Math.PI / 180)
-    walkingDots.clear()
+    // A figure the animation left behind catches up in view; one beyond it waits for the move that brings it in.
+    const inView = viewTest()
     for (const batch of batches) {
       const { mesh, records } = batch
       let changed = reset
@@ -390,8 +414,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
           changed = true
         } else if (figure && motionPreference && item.posedClock !== clock) {
           // A figure the animation left out of view since the clock last moved catches up as it comes into view.
-          const [lng, lat] = item.placement.coordinate
-          if (lng >= west - padLng && lng <= east + padLng && lat >= south - padLat && lat <= north + padLat) {
+          if (inView(item)) {
             pose(batch, item.slot, motion)
             changed = true
           }
@@ -407,7 +430,6 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
           shownDots.array[item.dot] = dot
           dotsChanged = true
         }
-        if (dot && near && motion && item.placement.walkM) walkingDots.add(item)
       }
       if (!changed) continue
       if (mesh.morphTexture) mesh.morphTexture.needsUpdate = true
