@@ -623,30 +623,27 @@ const textures = {
       context.globalAlpha = 1
     },
   },
-  // Vineyard: long unbroken rows of leaf, wider apart than the garden beds, with bare soil between.
+  // Long rows over exposed soil at San Lorenzo. The vines vary in width and shade
+  // along each run, with more space between rows than in the kitchen gardens.
   vineyard: {
     size: 256,
     draw(context, size, ratio, near) {
-      const next = random(101)
-      const spacing = near ? 8 : 5.12
+      const bend = noise(size, 4, 101, 2)
+      const growth = noise(size, 18, 102)
+      const spacing = near ? 16 : 8
+      const earth = hex('#b1966c')
+      const shade = hex('#334024')
+      const leaf = hex('#526332')
+      paintField(context, size, 2, (x, y) => {
+        const row = y / spacing + 0.7 * (bend(x, y) - 0.5)
+        const across = row - Math.round(row)
+        const vigour = growth(x, y)
+        const width = 0.08 + vigour * 0.28
+        if (Math.abs(across) < width) return [vigour > 0.54 ? leaf : shade, 0.36 + vigour * 0.4]
+        if (near && across > width && across < width + 0.09) return [shade, 0.3]
+        return [earth, 0.26 + 0.34 * vigour]
+      })
       paintGrain(context, size, ratio, 0.05, 103)
-      for (let row = spacing / 2; row < size; row += spacing) {
-        context.fillStyle = 'rgba(176, 150, 108, 0.42)'
-        context.fillRect(0, row + spacing * 0.22, size, spacing * 0.42)
-        for (let x = 0; x < size; x += near ? 2.4 : 2) {
-          const r = near ? 1.3 + next() * 0.8 : 0.9 + next() * 0.3
-          const oy = row - spacing * 0.1 + (next() - 0.5) * 0.8
-          const alpha = near ? 0.34 + next() * 0.2 : 0.3
-          wrapped(size, x, oy, r + 1, (cx, cy) => {
-            context.globalAlpha = alpha
-            context.fillStyle = '#44522c'
-            context.beginPath()
-            context.arc(cx, cy, r, 0, Math.PI * 2)
-            context.fill()
-          })
-        }
-        context.globalAlpha = 1
-      }
     },
   },
   // Stock pen: trampled, dunged earth, pale where it is worn and dark where it is wet, pocked by hooves. Nothing grows.

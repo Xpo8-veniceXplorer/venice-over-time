@@ -3,7 +3,7 @@ import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 
 const size = 256
-const names = ['garden', 'garden-far']
+const names = ['garden', 'garden-far', 'vineyard', 'vineyard-far']
 
 /** A canvas that keeps every drawing call. */
 class RecordingCanvas {
@@ -12,7 +12,7 @@ class RecordingCanvas {
     return new Proxy({}, {
       get: (_, name) => (...args) => {
         this.calls.push([name, args])
-        if (name === 'createImageData') return { data: new Uint8ClampedArray(args[0] * args[1] * 4) }
+        if (name === 'createImageData') return { width: args[0], data: new Uint8ClampedArray(args[0] * args[1] * 4) }
       },
       set: () => true,
     })
@@ -36,14 +36,41 @@ async function gardenTiles(copy) {
   }
 }
 
-const tiles = await gardenTiles(1)
+const drawnTiles = await gardenTiles(1)
+const tiles = drawnTiles.slice(0, 2)
 const dots = calls => calls.filter(([call]) => call === 'arc').map(([, args]) => args)
 
 test('the garden is drawn alike each time, in a few fills', async () => {
   const plain = drawn => drawn.map(calls => calls.map(([call, args]) => [call, args.filter(arg => typeof arg === 'number')]))
-  assert.deepEqual(plain(await gardenTiles(2)), plain(tiles))
+  assert.deepEqual(plain(await gardenTiles(2)), plain(drawnTiles))
   for (const calls of tiles) {
     assert.ok(calls.filter(([call]) => call === 'fill' || call === 'stroke').length <= 6)
+  }
+})
+
+test('the vineyard has continuous but uneven runs of vines and earth that wrap across the tile', () => {
+  for (const calls of drawnTiles.slice(2)) {
+    const field = calls.find(([call]) => call === 'drawImage')[1][0]
+    const { width, data } = field.calls.find(([call]) => call === 'putImageData')[1][0]
+    const pixel = (x, y) => data.slice(4 * (y * width + x), 4 * (y * width + x + 1))
+    const runs = []
+    for (let x = 1; x < width - 1; x++) {
+      // The border samples wrap from the opposite side before the canvas smooths the tile.
+      assert.deepEqual(pixel(x, 0), pixel(x, width - 2))
+      assert.deepEqual(pixel(0, x), pixel(width - 2, x))
+      let changes = 0
+      let green = 0
+      let last
+      for (let y = 1; y < width - 1; y++) {
+        const [r, g] = pixel(x, y)
+        if (g > r) green++
+        if (last !== undefined && last !== (g > r)) changes++
+        last = g > r
+      }
+      assert.ok(changes > 20 && changes < 80)
+      runs.push(green)
+    }
+    assert.ok(Math.max(...runs) - Math.min(...runs) > 4)
   }
 })
 
