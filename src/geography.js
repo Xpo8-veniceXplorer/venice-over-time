@@ -26,6 +26,7 @@ import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { marketRoof1997 } from './san-polo-market-1997.js'
 import { santaLucia1913LocatorLayer } from './santa-lucia-frontage-evidence.js'
+import { shareTerrainDepth } from './terrain-depth.js'
 
 const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
@@ -204,6 +205,7 @@ export function mountMap(
     style: style(),
     canvasContextAttributes: { antialias: city },
   })
+  shareTerrainDepth(primary)
   function removePeriodScene() {
     periodLayer = undefined
     if (city && !primaryContextLost && primary.getLayer('period-scene'))
