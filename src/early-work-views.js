@@ -15,6 +15,8 @@ const views = {
   'c1100/early-san-nicolo-al-lido': view('parcel', [12.3802262, 45.4277734], 0, 'See the carriers on the Lido', 'Vedi i portatori al Lido'),
   'c1120/ponte-di-rialto': view('collect', [12.33471135, 45.43857685], 84, 'See the two carriers', 'Vedi i due facchini'),
   'c1160/ponte-di-rialto': view('queue', [12.3350819, 45.4389006], 42, 'See the short queue', 'Vedi la breve fila'),
+  'c1200/ponte-di-rialto': view('rest', [12.33462, 45.43755], 270, 'See the porters on the bank', 'Vedi i facchini sulla riva', { pitch: 27 }),
+  'c1346/ponte-di-rialto': view('fish', [12.335733, 45.4388423], 47, 'See the basket of fish', 'Vedi il canestro di pesci'),
 }
 
 export function earlyWorkView(eraId, placeId) {

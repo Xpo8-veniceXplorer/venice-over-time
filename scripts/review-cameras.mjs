@@ -42,6 +42,7 @@ const lagoonAnchors = {
 }
 const workAnchors = {
   rivoalto: ['early-olivolo', 'palazzo-ducale', 'ponte-di-rialto'],
+  'san-polo': ['ponte-di-rialto'],
   'northern-lagoon': ['early-torcello', 'early-murano'],
   'lido-mainland-edge': ['early-san-nicolo-al-lido'],
 }

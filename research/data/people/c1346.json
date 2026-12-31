@@ -6,7 +6,7 @@
         "en": "Agazzi, The Medieval Rialto, 2023",
         "it": "Agazzi, Il Rialto medievale, 2023"
       },
-      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf"
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf"
     },
     "doges-palace": {
       "title": {
@@ -501,8 +501,8 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Two places at Rialto. On the bank towards San Silvestro, the Gradenigo strips of 1051 faced the canal and shops stood under the patriarch’s palace by 1182. In the square of San Giacomo, a church first documented in 1152, an undated inscription asks merchants for just weights (Agazzi, pp. 6–9). The exact spots and the number are a working sample. C.",
-          "it": "Due luoghi a Rialto. Sulla riva verso San Silvestro, le strisce dei Gradenigo del 1051 davano sul canale e nel 1182 c’erano botteghe sotto il palazzo del patriarca. Nel campo di San Giacomo, chiesa documentata per la prima volta nel 1152, un’iscrizione non datata chiede ai mercanti pesi giusti (Agazzi, pp. 6–9). I punti esatti e il numero sono un campione indicativo. C."
+          "en": "Two places at Rialto. On the bank towards San Silvestro, the Gradenigo strips of 1051 faced the canal and shops stood under the patriarch’s palace by 1182. In the square of San Giacomo, a church first documented in 1152, an inscription asks merchants for just weights (Agazzi, pp. 4–9). The exact spots and the number are a working sample. C.",
+          "it": "Due luoghi a Rialto. Sulla riva verso San Silvestro, le strisce dei Gradenigo del 1051 davano sul canale e nel 1182 c’erano botteghe sotto il palazzo del patriarca. Nel campo di San Giacomo, chiesa documentata per la prima volta nel 1152, un’iscrizione chiede ai mercanti pesi giusti (Agazzi, pp. 4–9). I punti esatti e il numero sono un campione indicativo. C."
         },
         "sourceIds": [
           "agazzi-2023"
@@ -809,6 +809,42 @@
     }
   },
   "figures": [],
+  "encounters": [
+    {
+      "action": "fish",
+      "actors": [
+        {
+          "id": "c1346-pescaria-hk686r",
+          "bearing": 317,
+          "walkM": 0
+        },
+        {
+          "id": "c1346-marketgoers-8inm7u",
+          "coordinate": [
+            12.3357283,
+            45.4388458
+          ],
+          "bearing": 137,
+          "walkM": 0
+        }
+      ],
+      "description": {
+        "en": "A fishmonger and a shopper pass a basket of fish back and forth at Rialto. The order of 1322 describes benches along the bank near the loggia. A fisherman received permission to keep a basket in the fish market in 1345. The two people, the exchange and its exact position are imagined.",
+        "it": "Un pescivendolo e un cliente si passano un canestro di pesci a Rialto. L’ordine del 1322 descrive i banchi lungo la riva presso la loggia. Nel 1345 un pescatore ottenne il permesso di tenere un canestro nella Pescheria. Le due persone, lo scambio e il punto preciso sono immaginati."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "Cecchetti reports the grant of 17 August 1345 for a basket in the middle of the fish market. It gives no dimensions. The handles, the number and appearance of the fish and the way the two people hold the basket are illustrative.",
+          "it": "Cecchetti riferisce la concessione del 17 agosto 1345 per un canestro in mezzo alla Pescheria. Non ne precisa le dimensioni. I manici, il numero e l’aspetto dei pesci e il modo in cui le due persone reggono il canestro sono ipotetici."
+        },
+        "sourceIds": [
+          "cecchetti-48",
+          "monticolo-209"
+        ]
+      }
+    }
+  ],
   "exclusions": [
     {
       "reason": {
@@ -824,8 +860,8 @@
     },
     {
       "reason": {
-        "en": "No survey of the city of this date exists, and no view of its streets survives, so every person here is placed by rule.",
-        "it": "Non esiste alcun rilievo della città a questa data e nessuna veduta delle sue strade sopravvive, perciò ogni persona qui è collocata per regola."
+        "en": "No survey or street view of this date places these people. The model samples open ground and adjusts the participants in the Rialto scene within their market site.",
+        "it": "Nessun rilievo o veduta stradale di questa data localizza queste persone. Il modello le distribuisce negli spazi liberi e adatta i movimenti dei partecipanti alla scena di Rialto entro l’area del mercato."
       }
     },
     {

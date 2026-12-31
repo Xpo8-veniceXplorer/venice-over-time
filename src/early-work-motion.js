@@ -2,6 +2,7 @@
 // walks checked at bake time. Time is in seconds, or null for the still view and evidence colours.
 import { MathUtils } from 'three'
 import { queueStep } from './early-market-queue.js'
+import { sharesLoad } from './people-evidence.js'
 
 const { clamp, smoothstep } = MathUtils
 
@@ -11,7 +12,7 @@ const { clamp, smoothstep } = MathUtils
 export function workLoad({ action, index }) {
   if (index || action === 'queue') return
   if (action === 'gather' || action === 'fodder') return 'fodder'
-  return action === 'basket' ? 'basket' : 'bale'
+  return action === 'basket' || action === 'fish' ? action : 'bale'
 }
 
 /** @param {{action: string, index: number}} work
@@ -22,7 +23,7 @@ export function workStep({ action, index }, { bearing, walkM }, time) {
   const frame = { distance: 0, turn: 0, stride: 0, stroke: 0, release: 0, transfer: 0 }
   if (action === 'queue') return { ...frame, ...queueStep(index, bearing, walkM, time) }
 
-  if (action === 'basket' || action === 'parcel') {
+  if (sharesLoad(action)) {
     // The partners face each other 1.08 m apart. Each holds the near side of a handle, 4 cm
     // from the centre. The empty hands drop away only once the other person has taken the weight.
     const t = (time ?? 0) % 12

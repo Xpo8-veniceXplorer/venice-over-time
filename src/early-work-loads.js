@@ -1,5 +1,6 @@
-// The loads people carry and set down in the early daily-life scenes: a woven basket, a tied bundle of fodder and a
-// roped bale. Each is generic. The basket is empty and names no crop, and the bale's contents stay unknown.
+// The loads people carry and set down in the early daily-life scenes: a woven basket, a tied bundle of fodder, a roped
+// bale and, for the Rialto of c. 1346, the same basket filled with fish. Each is generic. The basket is empty and names
+// no crop, the bale's contents stay unknown, and the fish are illustrative and claim no species.
 //
 // Model space is metres: x across the carrier, y ahead, z up. The origin is midway between the two hands, so a load
 // placed at the midpoint of a figure's hands is held by its sides. To rest one on a surface, raise it by its bottom
@@ -9,11 +10,12 @@
 //   basket  0.55     0.39     -0.23     0.01    ±0.26, on the bars of the handles
 //   fodder  0.54     0.30     -0.11     0.12    ±0.16, either side of the tie
 //   bale    0.50     0.34     -0.15     0.16    ±0.25, at mid-height on the ends
+//   fish    0.55     0.39     -0.23     0.04    as the basket, with the fish within 0.17 of the middle
 //
 // Every part is closed and faces outwards, so a front-sided material with vertex colours draws them, like the figures.
 import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
 
-/** @typedef {'basket' | 'fodder' | 'bale'} WorkLoadKind */
+/** @typedef {'basket' | 'fodder' | 'bale' | 'fish'} WorkLoadKind */
 /** @typedef {number[]} Point */
 /** @typedef {(band: number, side: number) => string} Tone The colour of one face of a loft. */
 
@@ -172,7 +174,44 @@ function bale({ loft, cord }) {
   cord([[-0.026, 0, 0.145], [0.026, 0, 0.145]], [0, 1, 0], 0.036, rope)
 }
 
-const builders = { basket, fodder, bale }
+/**
+ * The basket heaped with fish. A closed mound stands for the fish out of sight below, and seven whole ones lie on it in
+ * three layers, each resting on the layer beneath.
+ * @param {ReturnType<typeof createMesh>} mesh
+ */
+function fish(mesh) {
+  basket(mesh)
+  const { loft } = mesh
+  // Just inside the wall, from the floor to the height of the rim.
+  const ring = (/** @type {number} */ rx, /** @type {number} */ ry, /** @type {number} */ z) =>
+    Array.from({ length: 8 }, (_, i) => {
+      const angle = i / 8 * Math.PI * 2
+      return [Math.cos(angle) * rx, Math.sin(angle) * ry, z]
+    })
+  loft([ring(0.15, 0.11, -0.21), ring(0.225, 0.173, -0.055)], (_, side) => side % 2 ? '#46545c' : '#3f4c54')
+
+  // Along the fish from nose to tail: the distance from its middle, half its height from back to belly, and how far the
+  // flank rises above the side it lies on.
+  const stations = [[-0.145, 0.006, 0.01], [-0.09, 0.026, 0.03], [-0.02, 0.033, 0.036], [0.1, 0.009, 0.014], [0.145, 0.032, 0.006]]
+  const backs = ['#6b8290', '#788e9a', '#5f7685']
+  const bellies = ['#c3cccf', '#b5c0c5', '#cdd3d3']
+  /** The middle of each fish, the height it lies at and the way its tail points. @type {[number, number, number, number][]} */
+  const heap = [
+    [0.01, -0.09, -0.057, 0.08], [-0.01, 0, -0.057, 3.1], [0.01, 0.09, -0.057, -0.06],
+    [0.01, -0.062, -0.031, 3.57], [0, 0.002, -0.031, 0.4], [0.01, 0.086, -0.031, 3.45],
+    [0, -0.001, -0.001, -0.2],
+  ]
+  heap.forEach(([x, y, z, heading], i) => {
+    const [cos, sin] = [Math.cos(heading), Math.sin(heading)]
+    // A fish on its side is a three-sided skin: back, flank and belly. The flank stops short at the tail, which forks it.
+    loft(stations.map(([along, half, rise], station) =>
+      [[along, half, 0], [along - (station === 4 ? 0.022 : 0), 0, rise], [along, -half, 0]].map(([u, v, w]) =>
+        [x + u * cos - v * sin, y + u * sin + v * cos, z + w])),
+    (band, side) => band >= 3 ? '#8496a0' : side === 1 ? bellies[i % 3] : backs[i % 3])
+  })
+}
+
+const builders = { basket, fodder, bale, fish }
 
 /**
  * A load as flat-shaded triangles with a normal and a colour at each vertex, its origin at the grip and its bounding box

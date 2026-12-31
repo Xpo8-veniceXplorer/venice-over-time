@@ -1,16 +1,16 @@
-// The shared scenes of the early editions, c. 700 to c. 1160, fit their ground: every body, tool and load, at every quarter
+// The shared scenes of the early editions, c. 700 to c. 1346, fit their ground: every body, tool and load, at every quarter
 // metre of every walk, keeps clear of working water, walls, marsh, fences and everyone else.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { toLocal } from '../../scripts/boats.mjs'
-import { clearanceM, segmentDistance } from '../../scripts/people.mjs'
+import { clearanceM, segmentDistance, settlementEditions } from '../../scripts/people.mjs'
 import { workLoadGeometry } from '../../src/early-work-loads.js'
 import { workLoad } from '../../src/early-work-motion.js'
 import { figureReach, walkingPoseTypes, workHands } from '../../src/figure-forms.js'
 import { personEvidence } from '../../src/people-evidence.js'
 
 // Partners in these share one load, so their hands meet.
-const handoffs = ['basket', 'parcel']
+const handoffs = ['basket', 'parcel', 'fish']
 // Coordinates ship rounded to about a centimetre.
 const roundingM = 0.01
 
@@ -61,8 +61,9 @@ export function checkWorkGround(record, placed, ground, reaches) {
   const people = new Map(placed.map(row => [row.id, sweep(record, row, actorsInScene.has(row.id), reaches)]))
   const radii = new Map()
   // Every plot outline and drawn fence, as edges.
-  const settlement = JSON.parse(readFileSync(new URL(`../../research/data/early-settlement-${id}.geojson`, import.meta.url), 'utf8'))
-  const lines = [...ground.plots.flatMap(({ rings }) => rings), ...settlement.features.filter(({ properties }) => properties.kind === 'fence')
+  const features = settlementEditions.includes(id)
+    ? JSON.parse(readFileSync(new URL(`../../research/data/early-settlement-${id}.geojson`, import.meta.url), 'utf8')).features : []
+  const lines = [...ground.plots.flatMap(({ rings }) => rings), ...features.filter(({ properties }) => properties.kind === 'fence')
     .flatMap(({ geometry }) => geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates).map(line => line.map(toLocal))]
   const fences = lines.flatMap(line => line.slice(1).map((b, i) => [line[i], b]))
 

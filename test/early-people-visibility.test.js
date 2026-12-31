@@ -149,13 +149,13 @@ function hands(mesh) {
   }
 }
 
-for (const [id, action, kind] of [['c840', 'basket', 'basket'], ['c1050', 'parcel', 'bale'], ['c1100', 'parcel', 'bale']]) {
+for (const [id, action, kind] of [['c840', 'basket', 'basket'], ['c1050', 'parcel', 'bale'], ['c1100', 'parcel', 'bale'], ['c1346', 'fish', 'fish']]) {
   test(`${id} hands on the rendered ${kind} change from one pair to both, then to the other pair`, t => {
     const baked = participants(id, action)
     let now = 0
     t.mock.method(performance, 'now', () => now)
     const { scene, checkMotion } = mount(t, baked, personPlacement(baked.people[0]).coordinate, true, {
-      ground: point => reliefHeight(id, 'working', point),
+      ground: settlementEditions.includes(id) ? point => reliefHeight(id, 'working', point) : undefined,
     })
     const load = scene.getObjectByName('people/load/' + kind)
     const vertices = load.geometry.getAttribute('position')

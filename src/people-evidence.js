@@ -27,6 +27,9 @@ export function personPlacement([id, activity, lng, lat, bearing, rule, anchor, 
   return { id, activity, coordinate: [lng, lat], bearing, rule, anchor, nudgedM, walkM }
 }
 
+/** Both participants reach for the handles of one load. */
+export const sharesLoad = action => action === 'basket' || action === 'parcel' || action === 'fish'
+
 /**
  * The graded record of one person, with the sources its grades cite.
  * @param {any} record The edition's people record. @param {PersonPlacement} placement
@@ -40,9 +43,8 @@ export function personEvidence(record, placement) {
   const encounter = record.encounters?.find(group => group.actors.some(actor => actor.id === placement.id))
   const index = encounter?.actors.findIndex(actor => actor.id === placement.id)
   const action = encounter?.action
-  const handoff = action === 'basket' || action === 'parcel'
   let pose
-  if (handoff) pose = 'offer'
+  if (sharesLoad(action)) pose = 'offer'
   else if (action === 'collect' && index === 1) pose = 'walk'
   else if (index === 0 && ['gather', 'fodder'].includes(action)) pose = 'gather'
   else if (index === 0 && ['rest', 'pass', 'collect'].includes(action)) pose = 'lower'

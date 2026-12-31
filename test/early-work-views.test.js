@@ -18,9 +18,11 @@ const targets = [
   ['c1100', 'early-san-nicolo-al-lido', [12.3802262, 45.4277734]],
   ['c1120', 'ponte-di-rialto', [12.33471135, 45.43857685]],
   ['c1160', 'ponte-di-rialto', [12.3350819, 45.4389006]],
+  ['c1200', 'ponte-di-rialto', [12.33462, 45.43755]],
+  ['c1346', 'ponte-di-rialto', [12.335733, 45.4388423]],
 ]
 
-test('only the ten dated place cards have a work view', () => {
+test('only the twelve dated place cards have a work view', () => {
   for (const { id: era } of editions('en')) {
     for (const place of allPlaces) {
       if (targets.some(([date, id]) => date === era && id === place.id)) continue

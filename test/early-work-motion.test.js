@@ -10,14 +10,14 @@ import { workLoad, workStep } from '../src/early-work-motion.js'
 import { poses, workHands } from '../src/figure-forms.js'
 import { personEvidence, personPlacement } from '../src/people-evidence.js'
 
-const handoffs = ['basket', 'parcel']
-const cycleS = { gather: 8, fodder: 8, basket: 12, parcel: 12, rest: 11, pass: 22, collect: 22 }
+const handoffs = ['basket', 'parcel', 'fish']
+const cycleS = { gather: 8, fodder: 8, basket: 12, parcel: 12, fish: 12, rest: 11, pass: 22, collect: 22 }
 const stepS = 0.02
 // A load this close to the ground rests on it.
 const contactM = 0.001
 const baked = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
 
-const loads = Object.fromEntries(['basket', 'fodder', 'bale'].map(kind => {
+const loads = Object.fromEntries(['basket', 'fodder', 'bale', 'fish'].map(kind => {
   const geometry = workLoadGeometry(kind)
   const position = geometry.getAttribute('position')
   const corner = i => new Vector3().fromBufferAttribute(position, i)
@@ -77,6 +77,7 @@ const scenes = [
   ['c700', 'gather', 'fodder'], ['c700', 'fodder', 'fodder'], ['c840', 'basket', 'basket'], ['c840', 'fodder', 'fodder'],
   ['c1000', 'rest', 'bale'], ['c1050', 'parcel', 'bale'], ['c1100', 'pass', 'bale'],
   ['c1100', 'parcel', 'bale'], ['c1120', 'collect', 'bale'],
+  ['c1200', 'rest', 'bale'], ['c1346', 'fish', 'fish'],
 ]
 
 test('nobody works with a shared load before c. 700', () => {
@@ -90,7 +91,7 @@ test('nobody works with a shared load before c. 700', () => {
 test('each scene draws exactly one load, and the queue none', () => {
   const expected = new Map(scenes.map(([id, action, load]) => [`${id} ${action}`, [load]])).set('c1160 queue', [])
   const seen = []
-  for (const id of ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160']) {
+  for (const id of ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
     for (const { action } of baked(id).record.encounters) {
       const { actors } = scene(id, action)
       const label = `${id} ${action}`
