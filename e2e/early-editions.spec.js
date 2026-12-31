@@ -109,8 +109,8 @@ for (const [locale, t] of Object.entries(locales)) {
       await expectCamera(page, camera)
     })
 
-    test('offers comparison at every historical date and keeps late city assets out of the nine early scenes', async ({ page }) => {
-      test.setTimeout(120_000)
+    test('offers comparison at every historical date and keeps late city assets out of all early scenes', async ({ page }, testInfo) => {
+      test.setTimeout(Math.max(testInfo.timeout, 120_000))
       const lateAssets = []
       const errors = []
       page.on('request', (request) => {

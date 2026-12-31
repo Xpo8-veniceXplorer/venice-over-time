@@ -4,8 +4,11 @@ test('zooming out over the early lagoon lowers the tilt before the view reaches 
   await page.goto('/?era=c840&view=3d&cam=12.38000,45.44500,14.50,60,20')
   const angles = page.locator('#angles')
   await expect(angles).toHaveText('60° / 20°')
+  // The initial readout can appear while the map controls are still mounting.
+  await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
   // Each press zooms out by half a level, to 12.5.
   for (let press = 0; press < 4; press++) await page.locator('[data-camera="out"]').click()
+  await expect.poll(() => new URL(page.url()).searchParams.get('cam')?.split(',')[2]).toBe('12.50')
   await expect(angles).not.toHaveText(/^60°/)
   const pitch = Number((await angles.textContent()).split('°')[0])
   expect(pitch).toBeGreaterThan(0)
