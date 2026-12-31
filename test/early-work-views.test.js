@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
+import { earlyStory } from '../src/early-reader.js'
+import { earlyWorkView } from '../src/early-work-views.js'
+import { isComparisonCamera, reviewCamera } from '../src/review-cameras.js'
+import { readState, stateURL } from '../src/state.js'
+
+const targets = [
+  ['c700', 'early-torcello', [12.4177287, 45.4971123]],
+  ['c700', 'early-olivolo', [12.3598942, 45.433729]],
+  ['c840', 'early-murano', [12.3571072, 45.4575567]],
+  ['c840', 'palazzo-ducale', [12.3422852, 45.435231]],
+  ['c1000', 'early-torcello', [12.4172763, 45.4976726]],
+  ['c1050', 'ponte-di-rialto', [12.3351812, 45.4392061]],
+  ['c1100', 'ponte-di-rialto', [12.3352721, 45.4386295]],
+  ['c1100', 'early-san-nicolo-al-lido', [12.3802262, 45.4277734]],
+  ['c1120', 'ponte-di-rialto', [12.33471135, 45.43857685]],
+  ['c1160', 'ponte-di-rialto', [12.3350819, 45.4389006]],
+]
+
+test('only the ten dated place cards have a work view', () => {
+  for (const { id: era } of editions('en')) {
+    for (const place of allPlaces) {
+      if (targets.some(([date, id]) => date === era && id === place.id)) continue
+      assert.equal(earlyWorkView(era, place.id), undefined)
+      assert.deepEqual(reviewCamera(place, 'early-work', era), reviewCamera(place, '', era))
+    }
+  }
+  assert.equal(earlyWorkView('c840', 'palazzo-ducale').label.en, 'See the garden at San Zaccaria')
+})
+
+for (const [era, place, center] of targets) {
+  test(`${era} ${place} opens on the workers after shared link rounding in both languages`, () => {
+    const { label, camera } = earlyWorkView(era, place)
+    assert.deepEqual(camera.center, center)
+    assert.equal(camera.zoom, 18)
+    assert.ok(camera.pitch > 0 && camera.pitch <= 60)
+    for (const [locale, path] of [['en', '/'], ['it', '/it/']]) {
+      const card = placeForEra(era, place, locale)
+      assert.ok(card)
+      assert.ok(label[locale].trim())
+      assert.deepEqual(reviewCamera(card, 'early-work', era), camera)
+      const link = stateURL({ era, place, view: '3d', camera }, 'https://example.org' + path)
+      const reopened = readState(link.search, editions(locale), allPlaces)
+      const edition = editions(locale).find(item => item.id === era)
+      const story = earlyStory(edition, card, nearestObservation(card, edition.year), reopened, locale, path)
+      assert.equal(story.match(/data-approach="early-work"/g)?.length, 1)
+      assert.ok(story.split('</section>')[0].includes(`data-approach="early-work">${label[locale]}</button>`))
+      assert.equal(link.pathname, path)
+      assert.equal(reopened.era, era)
+      assert.equal(reopened.place, place)
+      assert.equal(reopened.view, '3d')
+      assert.deepEqual(reopened.camera.center, center.map(value => Number(value.toFixed(5))))
+      assert.ok(isComparisonCamera(reopened.camera, camera))
+    }
+  })
+}

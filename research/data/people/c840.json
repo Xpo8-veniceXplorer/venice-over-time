@@ -372,7 +372,134 @@
       }
     }
   },
-  "figures": [],
+  "figures": [
+    {
+      "id": "c840-zaccaria-giver",
+      "activity": "resident",
+      "name": {
+        "en": "Resident passing a basket",
+        "it": "Abitante che porge una cesta"
+      },
+      "coordinate": [12.3422892, 45.4352349],
+      "bearing": 215,
+      "radiusM": 0,
+      "conjectural": true,
+      "anchor": "c840-san-zaccaria-garden-001",
+      "where": {
+        "en": "Beside a garden bed in the conjectural settlement at San Zaccaria.",
+        "it": "Accanto a un’aiuola dell’orto nell’insediamento congetturale di San Zaccaria."
+      },
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Dorigo describes gardens in the lagoon parishes of the eighth to tenth centuries. The garden at San Zaccaria and the spot where the neighbours meet are conjectural.",
+          "it": "Dorigo descrive orti nelle pievi lagunari tra l’VIII e il X secolo. L’orto a San Zaccaria e il punto in cui si incontrano i vicini sono congetturali."
+        },
+        "sourceIds": [
+          "dorigo-buildings"
+        ]
+      }
+    },
+    {
+      "id": "c840-zaccaria-receiver",
+      "activity": "resident",
+      "name": {
+        "en": "Resident taking a basket",
+        "it": "Abitante che riceve una cesta"
+      },
+      "coordinate": [12.3422812, 45.435227],
+      "bearing": 35,
+      "radiusM": 0,
+      "conjectural": true,
+      "anchor": "c840-san-zaccaria-garden-001",
+      "where": {
+        "en": "Beside a garden bed in the conjectural settlement at San Zaccaria.",
+        "it": "Accanto a un’aiuola dell’orto nell’insediamento congetturale di San Zaccaria."
+      },
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Dorigo describes gardens in the lagoon parishes of the eighth to tenth centuries. The garden at San Zaccaria and the spot where the neighbours meet are conjectural.",
+          "it": "Dorigo descrive orti nelle pievi lagunari tra l’VIII e il X secolo. L’orto a San Zaccaria e il punto in cui si incontrano i vicini sono congetturali."
+        },
+        "sourceIds": [
+          "dorigo-buildings"
+        ]
+      }
+    },
+    {
+      "id": "c840-murano-fodder",
+      "activity": "resident",
+      "name": {
+        "en": "Resident bringing fodder",
+        "it": "Abitante che porta il foraggio"
+      },
+      "coordinate": [12.3571109, 45.4575629],
+      "bearing": 203,
+      "radiusM": 0,
+      "conjectural": true,
+      "anchor": "c840-murano-pen-005",
+      "where": {
+        "en": "Inside a conjectural stock pen on Murano.",
+        "it": "Dentro un recinto congetturale per il bestiame a Murano."
+      },
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "The pact of 840 names Murano’s community. The pen and the helper’s position beside the herder are conjectural. Fecchio suggests that people kept animals near their homes at Ca’ Vendramin on the Grand Canal.",
+          "it": "Il patto dell’840 nomina la comunità di Murano. Il recinto e la posizione di chi porta il foraggio accanto al pastore sono congetturali. Fecchio ipotizza che a Ca’ Vendramin, sul Canal Grande, si allevassero animali vicino alle case."
+        },
+        "sourceIds": [
+          "pactum-840",
+          "fecchio-2023"
+        ]
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "action": "basket",
+      "actors": [
+        { "id": "c840-zaccaria-giver" },
+        { "id": "c840-zaccaria-receiver" }
+      ],
+      "description": {
+        "en": "Two neighbours pass a basket along a garden bed at San Zaccaria. Gardens were part of parish life in the lagoon. The basket and the exchange are imagined.",
+        "it": "Due vicini si passano una cesta lungo un’aiuola dell’orto a San Zaccaria. Gli orti facevano parte della vita delle pievi lagunari. La cesta e il passaggio di mano sono di fantasia."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "Dorigo describes parish gardens. No source consulted shows a basket here around 840. Its size and shape and the reach of the two neighbours are illustrative.",
+          "it": "Dorigo descrive gli orti delle pievi. Nessuna fonte consultata mostra una cesta qui intorno all’840. Le dimensioni e la forma della cesta e il gesto dei due vicini sono indicativi."
+        },
+        "sourceIds": [
+          "dorigo-buildings"
+        ]
+      }
+    },
+    {
+      "action": "fodder",
+      "actors": [
+        { "id": "c840-murano-fodder" },
+        { "id": "c840-pens-4ko970" }
+      ],
+      "description": {
+        "en": "A resident brings fodder to a herder at a pen on Murano. The pact of 840 names Murano’s community. The animal bones come from Ca’ Vendramin on the Grand Canal. The scene is imagined and gives no count of livestock on Murano.",
+        "it": "Un abitante porta il foraggio a un pastore presso un recinto a Murano. Il patto dell’840 nomina la comunità di Murano. Le ossa di animali provengono da Ca’ Vendramin sul Canal Grande. La scena è immaginaria e non indica quanti capi di bestiame ci fossero a Murano."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "The bones Fecchio studied at Ca’ Vendramin come from layers of the seventh to eighth and tenth to eleventh centuries. They suggest local herding. The size of the load and the space the helper needs to bring it to the herder are illustrative.",
+          "it": "Le ossa studiate da Fecchio a Ca’ Vendramin provengono da strati dei secoli VII–VIII e X–XI. Suggeriscono che si allevassero animali sul posto. Le dimensioni del carico e lo spazio necessario per portarlo al pastore sono indicativi."
+        },
+        "sourceIds": [
+          "fecchio-2023"
+        ]
+      }
+    }
+  ],
   "exclusions": [
     {
       "reason": {

@@ -14,7 +14,8 @@ Each edition's record is `research/data/people/<edition>.json`. It names:
 
 - **Activities.** Each kind of work with its name and description, the years it is recorded in Venice, its form (pose, height, dress and colours) and a grade with its reason and sources for footprint, height, appearance and date. A person has no roof, so the roof is graded N.
 - **Rules.** Where people stand: at the wellheads the edition draws, at the sites it lists, such as the market banks or a building site of its event register, near crossings and public squares, along the public ways of the modern map from 1500, or in the gardens and pens of the conjectural settlement. Each rule gives the number of people at each anchor as a low, working and high value, the mix of activities, and the grade of the position it gives, with the reason.
-- **Figures.** People placed one by one where a dated view shows them, each with a graded reason.
+- **Figures.** People placed one by one, each with a graded reason. Five helpers in the gardens and pens of c. 700 and c. 840 have individual positions inside conjectural plots.
+- **Encounters.** A short list of people who share an action. Their entries give the participants by ID and, where needed, a checked position, heading or walk. The participant’s card describes the illustration in both languages. Other workers keep their usual cards.
 - **Exclusions.** What the layer leaves out, with the reason.
 
 ## Grades
@@ -52,11 +53,11 @@ The grades follow the [accuracy standard](../../../docs/citywide-3d-delivery-pla
 - **Streets.** From 1500 the `ways` rule adds passers-by along the pedestrian streets and footways of the pinned modern map ([OpenStreetMap](https://www.openstreetmap.org/copyright)) in the seven city areas. It takes a point every 10 m, leaves out bridges and covered passages, and keeps a point only where it lies on the edition's own open ground. Where a modern way crosses the edition's water, buildings or closed gardens, its points there drop out. Before the [crowd scale](#crowd-size), each point takes 0.45 people on average. The number rises towards Rialto and San Marco, up to three times the base within 700 m of either, and never exceeds three. From c. 1200 the rule also walks the streets of the medieval city, between its block groups. A passer-by stands within 5 m of the point, on either side of the way and within 1.75 m of its line, and walks a stretch of up to 20 m there and back. Every quarter metre of the walk stays within 1.75 m of the line that supplied the point and inside the city areas, so a walk ends at a bend or at the end of the way. No passer-by of this rule stands or walks with any part of the figure inside the Arsenale precinct of the 1808 register ([district record](../../data/district-work/castello-arsenale-precinct.json)), a closed state yard at every city date. Where a stretch is already full, a passer-by is left out. Each edition places at least 98% of its target.
 - **Each other.** Walkers try both directions along a bearing and turn at the ends of a clear path, two to six metres long at a site and up to 20 m on a street. The bake checks the path every quarter metre against the ground and reserves its full length against other paths. Two people keep their reaches and 0.15 m apart. Where there is no clear walk they pause or work in place.
 
-[`test/people.test.js`](../../../test/people.test.js) re-checks every shipped person against the edition's open ground, every count against the record, every date against the edition's year and every grade against its sources. Re-run the script whenever an edition's ground, walls or wellheads change.
+[`test/people.test.js`](../../../test/people.test.js) checks counts, dates, grades and sources. [The ground tests](../../../test/people-ground.test.js) check the shipped positions against the terrain. After ordinary placement, the bake applies the short walks and positions in each encounter. The tests check their full reach, including the turn with a bale, every quarter metre against other people, walls, water, marsh, plot edges and fences. Two people passing one load can touch its handles together while their bodies stay apart. Re-run the bake and these tests whenever an edition’s ground, walls or wellheads change.
 
 ## Drawing
 
-[`src/figure-forms.js`](../../../src/figure-forms.js) builds a low figure in metres for each pose. [`src/people.js`](../../../src/people.js) draws one instanced mesh per kind of work or pedestrian outfit, with four illustrative shirt colours per period, on the city's street level from 1500, on the flat ground of c. 1200 and c. 1346, and on the relief before 1200. Before 1500 the people stand at the working water only, as the boats do, and the people of the settlement's gardens and pens go with its houses when they are switched off. In the inspection modes each person takes the colour of its grade for the inspected attribute. Selecting a person opens its record.
+[`src/figure-forms.js`](../../../src/figure-forms.js) builds a low figure in metres for each pose. [`src/people.js`](../../../src/people.js) draws one instanced mesh per kind of work or pedestrian outfit, with four illustrative shirt colours per period, on the city's street level from 1500, on the flat ground of c. 1200 and c. 1346, and on the relief before 1200. The participants in an encounter have separate poses on a shared clock. Each load is drawn once. With reduced motion the workers hold a still pose. Before 1500 the people stand at the working water only, as the boats do, and the people of the settlement's gardens and pens go with its houses when they are switched off. In the inspection modes each person takes the colour of its grade for the inspected attribute. Selecting a person opens its record.
 
 ## Crowd size
 
@@ -128,7 +129,7 @@ The totals include the passers-by and the islands. The last column lists the tra
 | c. 700 | See the baked file | Gardeners and herders of the conjectural settlement and carriers at Torcello |
 | c. 840 | See the baked file | Gardeners and herders of the conjectural settlement and carriers at Torcello |
 | c. 1000 | See the baked file | Gardeners and herders of the conjectural settlement and carriers at Torcello |
-| c. 1050 | See the baked file | Gardeners and herders of the conjectural settlement and carriers at Torcello |
+| c. 1050 | See the baked file | Gardeners, herders, carriers at Torcello and a carrier and shopkeeper at the Gradenigo shops |
 | c. 1100 | See the baked file | Gardeners, herders, porters at Rialto and carriers at Torcello and San Nicolò |
 | c. 1120 | See the baked file | Gardeners, herders, porters at Rialto and carriers at Torcello and San Nicolò |
 | c. 1160 | See the baked file | Gardeners, herders, workers at the Rialto market and carriers at San Nicolò |
@@ -153,9 +154,23 @@ The c. 540 map draws no workers either. Evidence that people lived in a place do
 
 The empty layer does not mean that either place was empty. The [Torcello and Lio Piccolo evidence](../early/early-421-540.md#torcello) gives the full sequence.
 
-### c. 700 to c. 1100
+### c. 700 to c. 1160
 
 The conjectural settlement draws gardens and stock pens beside its houses ([land and water use](../early/pre1000/land-and-water-use.md)). The model aims for a gardener with a hoe in seven gardens out of ten and a herder with a staff in four pens out of five. Gardens and vineyards lay beside the houses of the parishes ([Bortolami](https://www.treccani.it/enciclopedia/l-agricoltura_(Storia-di-Venezia)/)), and sheep and goats were kept by the house for milk and wool ([Fecchio 2023](https://hdl.handle.net/11577/3499594)). These people go with the settlement when it is switched off. By c. 1100 a market of shops stood on the Rialto bank, recorded in 1051 and 1097 ([Agazzi](https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf)), and porters work there.
+
+The place cards open ten close views with 21 participants. Each view turns on People and uses the working water level. Visits that depend on the settlement also show its houses and plots. The movements, loads and group sizes illustrate possible work. No source locates any of these exchanges.
+
+| Edition | Where to look | What the illustration adds |
+| --- | --- | --- |
+| c. 700 | Torcello and Olivolo | A helper gathers cuttings after the gardener hoes. At a separate pen a helper puts down fodder beside a herder. Neither the crop nor the size of a flock is known. |
+| c. 840 | Doge’s Palace card for San Zaccaria, and Murano | Two neighbours pass a basket inside a garden. On Murano a helper brings fodder to a pen. The animal bones cited come from Ca’ Vendramin. |
+| c. 1000 | Torcello | A single carrier rests a bale on dry ground. The exact landing is unknown. |
+| c. 1050 | Rialto | The July 1051 deed records the Gradenigo shops. A carrier and shopkeeper exchange a parcel on their landward side. The contents and the doorway are unknown. |
+| c. 1100 | Rialto and San Nicolò al Lido | At the market named in 1097 a porter lowers a bale as a shopper passes. West of the basilica on the Lido two workers pass a bale on dry ground. No path from a boat to the monastery has been established. |
+| c. 1120 | Rialto | Two carriers walk separate short lanes. One lifts a bale in front and the other returns empty-handed. |
+| c. 1160 | Rialto | Four shoppers form a queue and disperse along separate paths within the existing market. No bridge or extension of the rows is implied. |
+
+The [early settlement sources](../early/settlement-700-840.md) and the [island record](../../data/island-people.json) give the limits on these placements. The 996 fishing rent at Poveglia gives no landing, repairs at the Murano salt works give no secure bank for workers and the date and position of the shared well at Torcello remain uncertain. These three scenes are held.
 
 ### c. 1200 and c. 1346
 

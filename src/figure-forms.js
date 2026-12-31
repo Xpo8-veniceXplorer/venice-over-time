@@ -5,7 +5,7 @@
 // figure's right, y ahead of it, z up from the ground.
 import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
 
-/** @typedef {'stand' | 'walk' | 'yoke' | 'sack' | 'kneel' | 'hoe' | 'staff' | 'basket' | 'cart' | 'broom'} Pose */
+/** @typedef {'stand' | 'walk' | 'yoke' | 'sack' | 'kneel' | 'hoe' | 'staff' | 'basket' | 'cart' | 'broom' | 'offer' | 'lower' | 'gather'} Pose */
 /**
  * @typedef {object} FigureForm
  * @property {Pose} pose
@@ -29,6 +29,10 @@ export const poses = {
   basket: { lean: 6, bend: 23 },
   cart: { lean: 16 },
   broom: { lean: 22 },
+  // Half the grip in metres, so neighbours of different heights can take the same load.
+  offer: { lean: 10, bend: 7, grip: 0.26 },
+  lower: { lean: 45, bend: 31, grip: 0.25 },
+  gather: { lean: 58, bend: -20, grip: 0.16 },
 }
 
 export const walkingPoseTypes = ['walk', 'sack', 'yoke', 'cart']
@@ -36,12 +40,37 @@ export const walkingPoseTypes = ['walk', 'sack', 'yoke', 'cart']
 const radians = Math.PI / 180
 
 /**
+ * Midpoint between the palms in local metres, before the figure's bearing and placement.
+ * From -1 to 1, offer reaches out level, lower sets a bale down and gather draws cuttings up and in.
+ * @param {FigureForm} form @param {number} [motion] @returns {[number, number, number]}
+ */
+export function workHands(form, motion = 0) {
+  switch (form.pose) {
+    case 'offer': return [0, 0.54 + 0.15 * motion, 1]
+    // At ground contact the grips clear the bale's bottom rope and the bundle's lowest stems.
+    case 'lower': return [0, 0.49 + 0.07 * motion, 0.523 - 0.377 * motion]
+    case 'gather': return [0, 0.5 - 0.11 * motion, 0.34 + 0.23 * motion]
+    default: throw new Error(`No shared load for ${form.pose}`)
+  }
+}
+
+/**
  * A figure's triangles in metres, with a colour for each vertex.
  * @param {FigureForm} form
- * @param {number} [motion] One stride to either side of rest, or a work stroke from rest to 1.
+ * @param {number} [motion] One stride or shared-load stroke either side of rest, or a tool stroke from rest to 1.
+ * @param {boolean} [alternate] A second morph for releasing the handles or walking with the bale.
  * @returns {{positions: number[], colours: number[]}}
  */
-export function figureTriangles(form, motion = 0) {
+export function figureTriangles(form, motion = 0, alternate = false) {
+  const pose = poses[form.pose]
+  const working = 'grip' in pose
+  // The base of a signed morph lies halfway between the two postures.
+  if (working && Math.abs(motion) < 1) {
+    const start = figureTriangles(form, -1, alternate)
+    const end = figureTriangles(form, 1, alternate)
+    const positions = start.positions.map((value, i) => value + (end.positions[i] - value) * (motion + 1) / 2)
+    return { positions, colours: start.colours }
+  }
   const H = form.heightM
   const positions = []
   const colours = []
@@ -49,14 +78,16 @@ export function figureTriangles(form, motion = 0) {
   const { skin, hair, top, bottom } = form.colours
   const prop = form.colours.prop ?? '#6b5233'
   const load = form.colours.load ?? '#b9a27c'
-  const pose = poses[form.pose]
   const lean = (pose.lean + ('bend' in pose ? pose.bend * motion : 0)) * radians
   const kneeling = form.pose === 'kneel'
   // Joint heights as shares of the standing height. A kneeling figure's hips drop to its knees.
-  const hipZ = kneeling ? 0.3 * H : 0.52 * H
+  const squat = form.pose === 'lower' ? 0.08 + 0.08 * motion : form.pose === 'gather' ? 0.15 - 0.07 * motion : 0
+  const hipZ = (kneeling ? 0.3 : 0.52 - squat) * H
   /** Tip a point forward about the hips by the pose's lean. @param {number[]} p */
   const tip = ([x, y, z]) => {
     const dz = z - hipZ
+    // Keep the chest and head thick even when the back is nearly horizontal.
+    if (working) return [x, y * Math.cos(lean) + dz * Math.sin(lean), hipZ + dz * Math.cos(lean) - y * Math.sin(lean)]
     return [x, y + dz * Math.sin(lean), hipZ + dz * Math.cos(lean)]
   }
   const push = (/** @type {number[][]} */ points, /** @type {number[]} */ colour) => {
@@ -86,7 +117,8 @@ export function figureTriangles(form, motion = 0) {
     const a = axis.map(value => value / length)
     const cross = (/** @type {number[]} */ u, /** @type {number[]} */ v) =>
       [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
-    const side = cross(a, Math.abs(a[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])
+    // Keep the same ring corners through a bend from horizontal to vertical.
+    const side = cross(a, !working && Math.abs(a[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])
     const p = side.map(value => value / Math.hypot(...side))
     const q = cross(a, p)
     const corner = ([s, t]) => p.map((value, i) => (value * s + q[i] * t) * size / 2)
@@ -115,6 +147,15 @@ export function figureTriangles(form, motion = 0) {
     const hem = form.pose === 'yoke' ? motion * 0.08 : 0
     frustum(0, 0, 0, hipZ + 0.04 * H, 0.3 * H, 0.22 * H, 0.2 * H, 0.13 * H, bottom,
       ([x, y, z]) => [z ? x : x + hem, y, z])
+  } else if (working) {
+    // A step moves the knees half as far as the feet. During the lift both soles stay planted.
+    const ahead = Math.sqrt((0.52 * H) ** 2 - hipZ ** 2) / 2
+    for (const side of [-1, 1]) {
+      const x = side * legGap
+      const step = alternate && form.pose === 'lower' ? side * 0.24 : 0
+      limb([x, 0, hipZ], [x, 0, hipZ / 2], legSize, bottom, ahead + step / 2)
+      limb([x, step, 0], [x, step, hipZ / 2], legSize, bottom, ahead - step / 2)
+    }
   } else {
     const stride = walkingPoseTypes.includes(form.pose) ? motion * 0.24 : 0
     for (const side of [-1, 1]) limb([side * legGap, 0, hipZ], [side * legGap * 1.15, 0, 0], legSize, bottom, side * stride)
@@ -122,7 +163,7 @@ export function figureTriangles(form, motion = 0) {
   // The tunic or coat over the legs, and the torso, tipped forward with the head and arms.
   const coat = form.dress === 'hose' ? (form.coatShare ?? 0.25) * hipZ : 0
   const shoulderZ = hipZ + 0.3 * H
-  if (coat) frustum(0, 0, hipZ - coat, hipZ + 0.02 * H, 0.27 * H, 0.17 * H, 0.23 * H, 0.14 * H, top, tip)
+  if (coat) frustum(0, 0, hipZ - coat, hipZ + 0.02 * H, 0.27 * H, 0.17 * H, 0.23 * H, 0.14 * H, top, working ? undefined : tip)
   frustum(0, 0, hipZ, shoulderZ, 0.21 * H, 0.13 * H, 0.25 * H, 0.14 * H, top, tip)
   // The head rises 0.14 of the height above the neck, so it reaches the full height standing and drops with the body.
   const headZ = shoulderZ + 0.04 * H
@@ -139,6 +180,25 @@ export function figureTriangles(form, motion = 0) {
     limb(shoulder(1), upright ? tip(right) : right, armSize, top)
   }
   switch (form.pose) {
+    case 'offer':
+    case 'lower':
+    case 'gather': {
+      const [, y, z] = alternate && form.pose === 'offer' ? [0, 0.08, hipZ] : workHands(form, motion)
+      for (const side of [-1, 1]) {
+        const x = side * poses[form.pose].grip
+        const start = shoulder(side)
+        const dy = y - start[1]
+        const dz = z - start[2]
+        // Bend the elbow back and down, straightening as the load moves out of reach.
+        const span = Math.hypot(dy, dz)
+        const bend = Math.sqrt(Math.max(0, (0.18 * H) ** 2 - (span / 2) ** 2)) / span
+        const elbow = [start[0], y - dy / 2 + dz * bend, z - dz / 2 - dy * bend]
+        limb(start, elbow, armSize, top)
+        limb(elbow, [x, y, z], armSize, top)
+        box(x, y, z - 0.04, z + 0.04, 0.08, 0.08, skin)
+      }
+      break
+    }
     case 'walk': {
       // Swing each arm against the stride of the leg below it.
       const swing = motion * 0.17
@@ -225,9 +285,12 @@ export function figureTriangles(form, motion = 0) {
 /** How far the figure and its load reach from its centre across the ground, in metres: what keeps it clear of walls,
  * water and other people. @param {FigureForm} form */
 export function figureReach(form) {
-  const { positions } = figureTriangles(form, form.pose === 'walk' ? 1 : 0)
+  const motions = 'grip' in poses[form.pose] ? [-1, 1] : [form.pose === 'walk' ? 1 : 0]
   let reach = 0
-  for (let i = 0; i < positions.length; i += 3) reach = Math.max(reach, Math.hypot(positions[i], positions[i + 1]))
+  for (const motion of motions) {
+    const { positions } = figureTriangles(form, motion)
+    for (let i = 0; i < positions.length; i += 3) reach = Math.max(reach, Math.hypot(positions[i], positions[i + 1]))
+  }
   return Math.ceil(reach * 100) / 100
 }
 
@@ -239,6 +302,9 @@ export function figureGeometry(form, animate = false) {
   geometry.setAttribute('color', new Float32BufferAttribute(colours, 3))
   if (animate) {
     geometry.morphAttributes.position = [new Float32BufferAttribute(figureTriangles(form, 1).positions, 3)]
+    if (form.pose === 'offer' || form.pose === 'lower') {
+      geometry.morphAttributes.position.push(new Float32BufferAttribute(figureTriangles(form, 0, true).positions, 3))
+    }
   }
   geometry.computeVertexNormals()
   return geometry

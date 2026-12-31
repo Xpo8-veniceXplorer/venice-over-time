@@ -1,0 +1,22 @@
+function view(center, bearing, en, it, { pitch = 55, settlement = false } = {}) {
+  return { label: { en, it }, settlement, camera: { center, zoom: 18, pitch, bearing } }
+}
+
+// Look across each exchange so the workers stand side by side in the view.
+const views = {
+  'c700/early-torcello': view([12.4177287, 45.4971123], 32, 'See the gardeners', 'Vedi gli ortolani', { settlement: true }),
+  'c700/early-olivolo': view([12.3598942, 45.433729], 0, 'See the fodder delivery', 'Vedi la consegna del foraggio', { settlement: true }),
+  'c840/early-murano': view([12.3571072, 45.4575567], 293, 'See the fodder delivery', 'Vedi la consegna del foraggio', { settlement: true }),
+  'c840/palazzo-ducale': view([12.3422852, 45.435231], 125, 'See the garden at San Zaccaria', 'Vedi l’orto di San Zaccaria', { settlement: true }),
+  // Look along the gap between the houses beside the landing.
+  'c1000/early-torcello': view([12.4172763, 45.4976726], 291, 'See the bale carrier', 'Vedi il portatore con la balla', { pitch: 49, settlement: true }),
+  'c1050/ponte-di-rialto': view([12.3351812, 45.4392061], 7, 'See the shop delivery', 'Vedi la consegna in bottega', { settlement: true }),
+  'c1100/ponte-di-rialto': view([12.3352721, 45.4386295], 46, 'See the porter', 'Vedi il facchino'),
+  'c1100/early-san-nicolo-al-lido': view([12.3802262, 45.4277734], 0, 'See the carriers on the Lido', 'Vedi i portatori al Lido'),
+  'c1120/ponte-di-rialto': view([12.33471135, 45.43857685], 84, 'See the two carriers', 'Vedi i due facchini'),
+  'c1160/ponte-di-rialto': view([12.3350819, 45.4389006], 42, 'See the short queue', 'Vedi la breve fila'),
+}
+
+export function earlyWorkView(eraId, placeId) {
+  return views[`${eraId}/${placeId}`]
+}

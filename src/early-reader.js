@@ -5,6 +5,7 @@ import { places } from './catalog.js'
 import { copy } from './copy.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlyReviewRows } from './early-review.js'
+import { earlyWorkView } from './early-work-views.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
@@ -667,6 +668,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
   // The inscription readings date the first church, so they apply only to the editions they cover.
   const inscription = id === torcello.featureId && record && torcello.eras.includes(era.id) ? inscriptionControls(state, locale, record.sources) : ''
+  const work = earlyWorkView(era.id, place.id)
   const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
     ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
   const donatoCard = donatoView && era.id === 'c1200'
@@ -675,7 +677,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const note = `<h3>${h(observation.title[locale])}</h3>${brief([observation.text[locale]], locale)}
     ${storyCitation(observation.url, locale === 'it' ? observation.sourceIt ?? observation.source : observation.source)}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
-    ${donatoCard}${donatoView}`
+    ${donatoCard}${donatoView}
+    ${work ? `<button class="notes" data-approach="early-work">${h(work.label[locale])}</button>` : ''}`
   const sources = `${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
     ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'

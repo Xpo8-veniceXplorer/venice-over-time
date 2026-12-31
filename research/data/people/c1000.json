@@ -382,6 +382,26 @@
     }
   },
   "figures": [],
+  "encounters": [
+    {
+      "action": "rest",
+      "actors": [
+        { "id": "c1000-island-torcello-port-0h2okv" }
+      ],
+      "description": {
+        "en": "A carrier sets down a bale at Torcello. Excavations found ninth-century timber banks. The exact landing around 1000, the pause and the contents of the bale are unknown.",
+        "it": "Un addetto posa una balla a Torcello. Gli scavi hanno rivelato rive di legno del IX secolo. Non conosciamo il punto esatto di approdo intorno al Mille, la sosta o il contenuto della balla."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "The model leaves room to bend and set down a load on dry ground. The excavations date the banks. The size and wrapping of the bale are illustrative.",
+          "it": "Il modello lascia spazio per chinarsi e posare il carico all’asciutto. Gli scavi datano le rive. Le dimensioni e l’involucro della balla sono indicativi."
+        },
+        "sourceIds": ["torcello-quays", "torcello-banks"]
+      }
+    }
+  ],
   "exclusions": [
     {
       "reason": {

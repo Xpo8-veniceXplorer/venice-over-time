@@ -7,6 +7,7 @@ import { clearanceM, groundContext, inEditionCity, peopleEditions, peopleOutputP
 import { toLocal } from '../scripts/boats.mjs'
 import { figureReach, walkingPoseTypes } from '../src/figure-forms.js'
 import { personPlacement } from '../src/people-evidence.js'
+import { checkWorkGround } from './support/early-work-ground.js'
 
 const recorded = readdirSync(new URL('../research/data/people/', import.meta.url)).map(name => name.replace(/\.json$/, ''))
 const editions = peopleEditions.filter(id => recorded.includes(id))
@@ -20,10 +21,11 @@ for (const id of editions) {
     const placed = people.map(personPlacement)
     const ids = new Set()
     const reaches = Object.fromEntries(Object.entries(data.activities).map(([key, { form }]) => [key, figureReach(form)]))
+    const workRadii = data.encounters ? checkWorkGround(data, placed, context, reaches) : undefined
     for (const person of placed) {
       assert.ok(!ids.has(person.id), person.id + ' is listed twice')
       ids.add(person.id)
-      const reach = reaches[person.activity]
+      const reach = workRadii?.get(person.id) ?? reaches[person.activity]
       const [x, y] = toLocal(person.coordinate)
       const angle = person.bearing * Math.PI / 180
       person.path = []

@@ -4,7 +4,7 @@
 
 The first release should let a reader discover that change just by switching dates. Then give each neighbourhood a reason to stop and watch. At a well, the queue moves when the buckets clear the step. At the Lido landing, friends part ways for the tram and the walk to the baths. A boatyard needs room to turn a plank. Leave a quieter lane or stretch of water between busy places so the next gathering stands out.
 
-This is a **proposal** for the [20 editions](../src/people-switch.js). The [People layer](../research/notes/city/people-at-work.md) already draws workers and passers-by from c. 700, with short walks and individual gestures. The 421 and c. 540 maps draw nobody and have no People switch. Build on those placements. The new work is in the encounters, the goods changing hands and the differences between dates. A source may establish a trade, a building or a landing. The people, their movements, the crowd size and the imagined moment in the day are illustrative unless separately documented.
+This plan covers the [20 editions](../src/people-switch.js). Ten early scenes from c. 700 to c. 1160 are now on the map. The [people record](../research/notes/city/people-at-work.md#c-700-to-c-1160) lists the place cards that open them and the evidence limits. The remaining encounters are proposals. The [People layer](../research/notes/city/people-at-work.md) already draws workers and passers-by from c. 700, with short walks and individual gestures. The 421 and c. 540 maps draw nobody and have no People switch. Build on those placements. The new work is in the encounters, the goods changing hands and the differences between dates. A source may establish a trade, a building or a landing. The people, their movements, the crowd size and the imagined moment in the day are illustrative unless separately documented.
 
 [Eight Rialto setups](#a-morning-at-rialto-in-1500) · [All 20 dates](#follow-the-market-through-time) · [Forty other setups](#forty-more-setups-across-venice-and-the-lagoon) · [Delivery and acceptance](#delivery-and-acceptance)
 
@@ -37,10 +37,10 @@ Use the [edition records](../research/data/people/) for each return visit. For d
 | --- | --- | --- |
 | 421 | Leave the future market and Altinum’s old harbour approach empty. | The harbour gate channel had silted up. Rialto is a tidal area. |
 | c. 540 | Leave Torcello’s quay and Lio Piccolo without workers. | People lived at Torcello in the sixth century, but no source securely places porters, salt workers or fishers at either site around 540. The [c. 540 record](../research/data/people/c540.json) gives the reasons. |
-| c. 700 | Look for gardens, pens and small landings on the settled islands. | No commercial crowd at the future crossing. |
+| c. 700 | Visit the gardeners at Torcello and the herder and helper at Olivolo. | No commercial crowd at the future crossing. |
 | c. 840 | At San Zaccaria, pass a basket along a garden bed. On Murano bring fodder to a pen. | Keep the later market and bridge out. |
-| c. 1000 | Orient the reader to the [forum between San Bartolomeo and Santi Apostoli](../research/notes/early/settlement-1000.md). Show the busier port at Torcello. | The forum’s extent is conjectural. The 976 meat market across the canal does not locate a stall. Keep both out of the exchange animation. |
-| c. 1050 | A shopkeeper takes a parcel on the landward side of the [Gradenigo canal shops](../research/notes/early/settlement-1050.md). | The July 1051 deed supports the shops. Add a dated role and rule before showing this exchange. Leave the narrow water side clear and omit the later public rows. |
+| c. 1000 | Orient the reader to the [forum between San Bartolomeo and Santi Apostoli](../research/notes/early/settlement-1000.md). At Torcello one carrier rests a bale on dry ground. | The forum’s extent is conjectural. The 976 meat market across the canal does not locate a stall. Keep both out of the exchange animation. |
+| c. 1050 | A shopkeeper takes a parcel on the landward side of the [Gradenigo canal shops](../research/notes/early/settlement-1050.md). | The July 1051 deed supports the shops. The two roles and the handover are illustrative. Leave the narrow water side clear and omit the later public rows. |
 | c. 1100 | A porter sets down a bale at the [market block](../research/notes/early/settlement-1100.md) while a shopper passes. | The 1097 gift records existing stalls. Avoid a claim about the number of traders or the later specialist markets. |
 | c. 1120 | Behind the [canal front](../research/notes/early/settlement-1120.md), a carrier collects a load as another returns empty. | Keep to open ground. The mint locator gives no place for a money-changing counter. |
 | c. 1160 | A short queue forms and disperses at the edge of the [existing rows](../research/notes/early/settlement-1160.md). | Expansion by 1156 gives no new street plan. Keep the same block, with no bridge or invented extension to San Matteo. |
@@ -58,7 +58,7 @@ Use the [edition records](../research/data/people/) for each return visit. For d
 
 ## Forty more setups across Venice and the lagoon
 
-**Extend** marks 20 setups where the atlas already places workers or pedestrians for the main activity. Start with those people and check the new action and props. **Research** marks 16 setups where a role, site, route or period detail still needs evidence before placing the group. The other four stay out of the build: one at Altinum in 421, and three for c. 540 marked **Withdrawn**. The atlas once drew workers for those three and has removed them. Each remaining row is a proposal. A group may occupy only part of a square, leaving space for the neighbourhood’s ordinary traffic.
+**On the map** marks four early scenes, with the limits of the illustration recorded below. **Extend** marks 16 setups where the atlas already places workers or pedestrians for the main activity. Start with those people and check the new action and props. **Research** marks 16 setups where a role, site, route or period detail still needs evidence before placing the group. The other four stay out of the build: one at Altinum in 421, and three for c. 540 marked **Withdrawn**. The atlas once drew workers for those three and has removed them. The Extend and Research rows are proposals. A group may occupy only part of a square, leaving space for the neighbourhood’s ordinary traffic.
 
 ### Bringing food and water home
 
@@ -70,9 +70,9 @@ Follow the [early settlement](../research/notes/early/settlement-700-840.md), [l
 | 2 · Torcello, c. 540 | One worker sets goods down by the quay. Another sorts them into loads for the warehouse. | Withdrawn · The quay’s date is disputed and the warehouse wall is late sixth or early seventh century. Sixth-century houses show residents, not porters. |
 | 3 · Lio Piccolo, c. 540 | A salt worker rakes a low ridge. A partner draws the heap together as the first moves along it. | Withdrawn · Cassiodorus describes a regional trade and names no site. The salt works on the map are conjectural. |
 | 4 · Lio Piccolo, c. 540 | Fishers empty a basket, sort the catch and set the basket aside to drain. | Withdrawn · The villa’s net weights show fishing but are assigned to no phase. The fish pond on the map is conjectural. |
-| 5 · Torcello, c. 700 | A gardener loosens earth along a row. A second gathers cuttings after the hoe passes. | Extend · Fit both people inside a modelled garden or retain the solo gardener. |
-| 6 · Olivolo, c. 700 | A herder checks the edge of a pen while a helper puts down fodder. | Extend · Use a settlement pen. Its size gives no count of animals. |
-| 7 · San Zaccaria, c. 840 | Neighbours pass a basket along a garden bed and carry it back towards the house. | Extend · Keep the path within the plot. Leave the crop unnamed. |
+| 5 · Torcello, c. 700 | A gardener loosens earth along a row. A second gathers cuttings after the hoe passes. | On the map · Both people fit inside the same conjectural garden. The crop is unknown. |
+| 6 · Olivolo, c. 700 | A herder checks the edge of a pen while a helper puts down fodder. | On the map · The pen is conjectural. Its size gives no count of animals. |
+| 7 · San Zaccaria, c. 840 | Neighbours pass a basket along a garden bed. | On the map · Both stay inside the plot. The crop and any route to the house are unknown. |
 | 8 · Murano, c. 1000 | One worker shovels mud and another tamps the bank of a salt pan. | Research · Locate a defensible dry bank for the repairs described at De Arcones in 958. Check continuity to this date. |
 | 9 · Poveglia, c. 1000 | Fishers separate mullet and eels into baskets at the water’s edge. | Research · The 996 lease names both. Locate a landing first. Annual rent cannot size one catch. |
 | 10 · Torcello, c. 1100 | A resident brings an empty vessel to a well court. Another makes room before carrying water home. | Research · Resolve the [cistern’s phase and court position](../research/notes/early/pre1000/northern-lagoon.md). Omit later professional carriers’ yokes. |
@@ -117,7 +117,7 @@ Read the [nineteenth-century boats](../research/notes/city/boats-1846-1886.md), 
 
 | Place and edition | Encounter | Starting point |
 | --- | --- | --- |
-| 31 · San Nicolò al Lido, c. 1100 | A carrier rests supplies by the channel. Another takes them towards the monastic precinct. | Extend · Use the lagoon side of the [island delivery site](../research/data/island-people.json). Stop outside the enclosure. |
+| 31 · San Nicolò al Lido, c. 1100 | Two workers pass a bale on dry ground west of the basilica. | On the map · The [island delivery site](../research/data/island-people.json) gives no secure landing or route to the precinct. |
 | 32 · Fondaco dei Turchi, c. 1729 | A merchant indicates a bale. A porter separates it from the other goods for collection. | Research · The [warehouse history](../research/data/place-histories.json) dates the lease to 1621 and the last Turkish merchant’s departure to 1838. Verify public access and handling. |
 | 33 · Santa Lucia railway approach, c. 1863 | A traveller puts down a bag and hails a gondolier. A porter turns to collect the bag. | Research · Check the stand, porters and approach at this date. Naya’s photograph is later. |
 | 34 · Molo, c. 1886 and 1913 | A group waits by the gondola stand. A boatman readies the cover as passengers gather their luggage. | Research · Baedeker places the stand. Keep the boatman with the boat. In c. 1886 also try a group turning towards the steam omnibus on the Grand Canal, with no boarding until the pontoon is located. |

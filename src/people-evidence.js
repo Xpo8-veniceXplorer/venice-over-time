@@ -34,11 +34,22 @@ export function personPlacement([id, activity, lng, lat, bearing, rule, anchor, 
 export function personEvidence(record, placement) {
   const activity = record.activities[placement.activity]
   const rule = placement.rule === 'figure' ? undefined : record.rules[placement.rule]
-  const position = rule ? rule.position : record.figures.find((/** @type {{id: string}} */ { id }) => id === placement.id).position
+  const figure = rule ? undefined : record.figures.find((/** @type {{id: string}} */ { id }) => id === placement.id)
+  const position = rule?.position ?? figure.position
+  // The regulars at a market or garden keep their usual record. Only the people sharing the action get its account.
+  const encounter = record.encounters?.find(group => group.actors.some(actor => actor.id === placement.id))
+  const index = encounter?.actors.findIndex(actor => actor.id === placement.id)
+  const action = encounter?.action
+  const handoff = action === 'basket' || action === 'parcel'
+  let pose
+  if (handoff) pose = 'offer'
+  else if (action === 'collect' && index === 1) pose = 'walk'
+  else if (index === 0 && ['gather', 'fodder'].includes(action)) pose = 'gather'
+  else if (index === 0 && ['rest', 'pass', 'collect'].includes(action)) pose = 'lower'
   /** @type {Record<string, {grade: string, reason: {en: string, it: string}, sourceIds: string[]}>} */
   const attributes = {
     position,
-    footprint: activity.grades.footprint,
+    footprint: pose && encounter.footprint ? encounter.footprint : activity.grades.footprint,
     height: activity.grades.height,
     roof: { grade: 'N', reason: noRoof, sourceIds: [] },
     appearance: activity.grades.appearance,
@@ -50,9 +61,11 @@ export function personEvidence(record, placement) {
   const sources = sourceIds.map(id => record.sources[id])
   const site = rule?.sites?.find((/** @type {{id: string}} */ { id }) => id === placement.anchor)
   return {
-    ...placement, name: activity.name, description: activity.description, form: activity.form, attributes, sources,
-    where: site?.name ?? rule?.where ?? record.figures?.find((/** @type {{id: string}} */ { id }) => id === placement.id)?.where,
-    conjectural: Boolean(record.conjectural || rule?.conjectural),
+    ...placement, name: figure?.name ?? activity.name, description: encounter?.description ?? activity.description,
+    form: pose ? { ...activity.form, pose } : activity.form, attributes, sources,
+    where: site?.name ?? rule?.where ?? figure?.where,
+    conjectural: Boolean(record.conjectural || rule?.conjectural || figure?.conjectural),
+    work: encounter ? { action, index } : undefined,
   }
 }
 

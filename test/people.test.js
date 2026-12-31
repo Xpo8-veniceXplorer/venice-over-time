@@ -161,8 +161,15 @@ for (const id of editions) {
     }
     for (const figure of data.figures) {
       assert.ok(data.activities[figure.activity], figure.id)
+      if (figure.name) assert.ok(bilingual(figure.name), figure.id)
       assert.ok(['A', 'B', 'C'].includes(figure.position.grade) && bilingual(figure.position.reason), figure.id)
       for (const source of figure.position.sourceIds) cited.add(source)
+    }
+    for (const { action, description, footprint } of data.encounters ?? []) {
+      if (description) assert.ok(bilingual(description), action)
+      if (!footprint) continue
+      assert.ok(footprint.grade === 'C' && bilingual(footprint.reason) && footprint.sourceIds.length, action)
+      for (const source of footprint.sourceIds) cited.add(source)
     }
     for (const source of cited) {
       assert.ok(data.sources[source], `${id}: source ${source} is not listed`)
@@ -185,7 +192,8 @@ for (const id of editions) {
         assert.equal(card.match(/<dt>/g).length, 6)
         assert.equal(card.match(/<li><a href=/g).length, new Set(evidence.sources.map(({ url }) => url)).size)
         assert.ok(card.includes(locale === 'it' ? 'campione' : 'sample'))
-        assert.equal(card.includes(locale === 'it' ? 'Congetturale' : 'Conjectural'), Boolean(data.rules[rule]?.conjectural), `${id} ${rule}`)
+        const source = rule === 'figure' ? data.figures.find(figure => figure.id === row[0]) : data.rules[rule]
+        assert.equal(card.includes(locale === 'it' ? 'Congetturale' : 'Conjectural'), Boolean(source?.conjectural), `${id} ${rule}`)
       }
     }
   })
@@ -532,7 +540,10 @@ for (const id of settlementEditions) {
       remove()
       return figures + shown
     }
-    const dated = baked.people.filter(row => baked.record.rules[row[5]]?.anchors === 'sites').length
+    const dated = baked.people.filter(row => {
+      const rule = baked.record.rules[row[5]]
+      return rule?.anchors === 'sites' && !rule.conjectural
+    }).length
     for (const zoom of [11, 18]) {
       assert.equal(drawn(zoom, true), baked.people.length, `zoom ${zoom}`)
       assert.equal(drawn(zoom, false), dated, `zoom ${zoom}, settlement hidden`)

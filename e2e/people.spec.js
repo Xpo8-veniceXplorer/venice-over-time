@@ -1,5 +1,41 @@
 import { test, expect } from '@playwright/test'
 
+for (const [path, era, place, label, camera, settlement] of [
+  ['/', 'c700', 'early-torcello', 'See the gardeners', '12.41773,45.49711,18.00,55.0,32.0', null],
+  ['/it/', 'c1160', 'ponte-di-rialto', 'Vedi la breve fila', '12.33508,45.43890,18.00,55.0,42.0', 'hidden'],
+]) {
+  test(`${era} work button shows people at ${place} and restores settlement only where needed`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(`${path}?era=${era}&place=${place}&view=3d&people=hidden&settlement=hidden&water=high`)
+    const story = page.locator('#story')
+    const button = story.getByRole('button', { name: label, exact: true })
+    const toggle = page.locator('#people-toggle')
+    await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
+    await expect(toggle).toBeVisible()
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await expect(story.locator('#early-settlement')).toHaveValue('hidden')
+    await expect(story.locator('#early-water')).toHaveValue('high')
+
+    await button.press('Enter')
+    await expect(button).toBeFocused()
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
+    const params = new URL(page.url()).searchParams
+    expect(params.get('cam')).toBe(camera)
+    expect(params.get('water')).toBe('working')
+    expect(params.get('settlement')).toBe(settlement)
+    expect(params.has('people')).toBe(false)
+  })
+}
+
+test('421 and c. 540 have no people switch in 3D', async ({ page }) => {
+  await page.goto('/?era=421&view=3d')
+  await expect(page.locator('#date')).toHaveValue('421')
+  await expect(page.locator('#people-toggle')).toBeHidden()
+  await page.locator('#date').selectOption('c540')
+  await expect(page.locator('#people-toggle')).toBeHidden()
+})
+
 test('a person at work opens their record, and the switch hides the people and keeps it in the link', async ({ page }) => {
   const card = page.locator('#info[open] [data-person-record]')
   const toggle = page.locator('#people-toggle')

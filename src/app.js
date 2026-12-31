@@ -8,6 +8,7 @@ import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, n
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
 import { alternativeReading, arrivalPlace, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, chooseHarbour, chooseTorcello, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, restoreChoices, savedChoices, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { hasPeople, showPeople } from './people-switch.js'
+import { earlyWorkView } from './early-work-views.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
@@ -1080,10 +1081,16 @@ document.addEventListener('click', (event) => {
     if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
     const approach = button.dataset.approach
     const rialto = rialtoComparisonView(state.era, state.place)
-    if (approach === rialto?.approach || approach === 'murano-donato' ||
+    const work = approach === 'early-work' && earlyWorkView(state.era, state.place)
+    if (approach === rialto?.approach || approach === 'murano-donato' || work ||
         (approach === 'grand-canal-arcades' && state.era === 'c1200' && state.place === 'ponte-di-rialto')) {
       state.view = '3d'
       state.inspection = ''
+      if (work) {
+        state.people = true
+        state.water = 'working'
+        if (work.settlement) state.settlement = ''
+      }
       showApproach(findPlace(), approach)
       const nextControl = small.matches ? $('peek') : $('story').querySelector(`[data-approach="${approach}"]`)
       if (nextControl instanceof HTMLElement) nextControl.focus({ preventScroll: true })

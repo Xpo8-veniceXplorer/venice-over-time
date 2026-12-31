@@ -365,7 +365,115 @@
       }
     }
   },
-  "figures": [],
+  "figures": [
+    {
+      "id": "c700-torcello-cuttings",
+      "name": { "en": "garden helper", "it": "aiutante nell’orto" },
+      "activity": "resident",
+      "coordinate": [
+        12.4177423,
+        45.4971063
+      ],
+      "bearing": 302,
+      "radiusM": 0,
+      "anchor": "c700-torcello-garden-020",
+      "conjectural": true,
+      "where": {
+        "en": "In a garden of the conjectural settlement at Torcello.",
+        "it": "In un orto dell’insediamento congetturale a Torcello."
+      },
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Inside a garden the conjectural settlement draws at Torcello, about 2.5 m behind the gardener. Dorigo includes gardens in the parishes founded in the archipelago from the eighth to the tenth century. No excavated garden bed of this date fixes the spot, and the second person is an illustrative choice. The person goes with the settlement when it is switched off. C.",
+          "it": "Dentro un orto che l’insediamento congetturale disegna a Torcello, circa 2,5 m dietro l’ortolano. Dorigo comprende orti nelle pievi sorte nell’arcipelago tra VIII e X secolo. Nessuna aiuola scavata di questa data fissa il punto, e la seconda persona è una scelta indicativa. La persona scompare con l’insediamento quando è spento. C."
+        },
+        "sourceIds": [
+          "dorigo-buildings"
+        ]
+      }
+    },
+    {
+      "id": "c700-olivolo-fodder",
+      "name": { "en": "helper with fodder", "it": "aiutante con il foraggio" },
+      "activity": "resident",
+      "coordinate": [
+        12.3598814,
+        45.433729
+      ],
+      "bearing": 90,
+      "radiusM": 0,
+      "anchor": "c700-olivolo-pen-003",
+      "conjectural": true,
+      "where": {
+        "en": "In a stock pen of the conjectural settlement at Olivolo.",
+        "it": "In un recinto per animali dell’insediamento congetturale a Olivolo."
+      },
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "Inside a stock pen the conjectural settlement draws at Olivolo, about 2 m from the herder. The evidence for keeping animals comes from bones at Ca’ Vendramin on the Grand Canal, and is extended to Olivolo by inference. The stake fence at Palazzo Priuli Manfrin, read as a pen, is later: 892–1152 by radiocarbon. The spot and the second person are illustrative choices. The person goes with the settlement when it is switched off. C.",
+          "it": "Dentro un recinto che l’insediamento congetturale disegna a Olivolo, a circa 2 m dal pastore. Gli indizi dell’allevamento vengono dalle ossa di Ca’ Vendramin, sul Canal Grande, e si estendono a Olivolo per deduzione. La palizzata di Palazzo Priuli Manfrin, letta come recinto, è più tarda: 892–1152 al radiocarbonio. Il punto e la seconda persona sono scelte indicative. La persona scompare con l’insediamento quando è spento. C."
+        },
+        "sourceIds": [
+          "fecchio-2023",
+          "manfrin-2023"
+        ]
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "action": "gather",
+      "actors": [
+        {
+          "id": "c700-torcello-cuttings"
+        },
+        {
+          "id": "c700-gardens-v94bdi"
+        }
+      ],
+      "description": {
+        "en": "One person loosens the earth with a hoe. Another follows and gathers cuttings from the ground. The garden is conjectural. The cuttings and the order of the work are illustrative, and no source read names the plants grown here.",
+        "it": "Una persona smuove la terra con la zappa. Un’altra la segue e raccoglie da terra gli steli tagliati. L’orto è congetturale. Gli steli e l’ordine del lavoro sono indicativi, e nessuna fonte letta nomina le piante coltivate qui."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "Bent low, with both hands drawing cuttings in from the ground. Bortolami describes small Venetian plots worked by hand with spade and hoe in the eleventh and twelfth centuries. No source read shows someone gathering cuttings in the lagoon at this date, so the pose, the reach and the size of the cuttings are illustrative. C.",
+          "it": "Molto chino, con le due mani che raccolgono da terra gli steli tagliati. Bortolami descrive piccoli appezzamenti veneziani lavorati a mano con vanga e zappa nell’XI e XII secolo. Nessuna fonte letta mostra qualcuno che raccoglie steli in laguna a questa data, perciò la posa, l’ampiezza del gesto e la misura degli steli sono indicative. C."
+        },
+        "sourceIds": [
+          "bortolami-agriculture"
+        ]
+      }
+    },
+    {
+      "action": "fodder",
+      "actors": [
+        {
+          "id": "c700-olivolo-fodder"
+        },
+        {
+          "id": "c700-pens-k2a3rg"
+        }
+      ],
+      "description": {
+        "en": "A helper puts down fodder while a herder checks the edge of the pen. Bones from Ca’ Vendramin on the Grand Canal suggest that sheep and goats were raised near the houses. This pen at Olivolo and the feeding are illustrative. The size of the pen does not show how many animals were kept.",
+        "it": "Un aiutante posa il foraggio mentre un pastore controlla il bordo del recinto. Le ossa di Ca’ Vendramin, sul Canal Grande, suggeriscono che pecore e capre si allevassero vicino alle case. Questo recinto a Olivolo e la distribuzione del foraggio sono indicativi. La misura del recinto non dice quanti animali si tenessero."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "Bending to set down a tied bundle of fodder. Fecchio thinks stock was probably raised close to Ca’ Vendramin. No source read shows how animals were fed in the lagoon at this date, so the pose, the bundle and its size are illustrative. C.",
+          "it": "Chino a posare un fascio di foraggio legato. Fecchio ritiene probabile che il bestiame si allevasse vicino a Ca’ Vendramin. Nessuna fonte letta mostra come si nutrissero gli animali in laguna a questa data, perciò la posa, il fascio e la sua misura sono indicativi. C."
+        },
+        "sourceIds": [
+          "fecchio-2023"
+        ]
+      }
+    }
+  ],
   "exclusions": [
     {
       "reason": {

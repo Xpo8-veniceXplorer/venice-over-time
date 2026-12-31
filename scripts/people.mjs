@@ -548,7 +548,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
       }
     }
     if (!spot) throw new Error(`${figure.id}: no open ground within ${figure.radiusM ?? 10} m of its recorded place`)
-    add({ id: figure.id, activity: figure.activity, x: spot[0], y: spot[1], bearing: figure.bearing, rule: 'figure', anchor: '',
+    add({ id: figure.id, activity: figure.activity, x: spot[0], y: spot[1], bearing: figure.bearing, rule: 'figure', anchor: figure.anchor ?? '',
       nudgedM: spot[2], reach })
   }
 
@@ -584,7 +584,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
   // keep their own samples.
   const target = cityTarget(record.edition)
   const counts = (/** @type {string} */ anchor, /** @type {number} */ x, /** @type {number} */ y) => inEditionCity(record.edition, anchor, x, y)
-  let fixed = (record.figures ?? []).filter(({ coordinate }) => inCity(...toLocal(coordinate))).length, crowding = 0
+  let fixed = (record.figures ?? []).filter(({ anchor, coordinate }) => counts(anchor, ...toLocal(coordinate))).length, crowding = 0
   for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
     for (const anchor of anchorsOf[ruleId].filter(({ id, x, y }) => counts(id, x, y))) {
       const [low, working, high] = anchor.count ?? rule.count
@@ -719,6 +719,17 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     }
     const forward = length(1), back = length(-1)
     if (Math.max(forward, back) >= 2) person.walkM = forward >= back ? forward : -back
+  }
+  // Give the selected market workers their checked lanes after sampling, so a queue doesn't move the rest of the crowd.
+  // The full paths, working poses and shared loads are checked together in people-ground.test.js.
+  for (const { actors } of record.encounters ?? []) {
+    for (const { id, coordinate, bearing, walkM } of actors) {
+      const person = placed.find(p => p.id === id)
+      if (!person) throw new Error(`${id}: missing participant in ${record.edition}`)
+      if (coordinate) [person.x, person.y] = toLocal(coordinate)
+      if (bearing !== undefined) person.bearing = bearing
+      if (walkM !== undefined) person.walkM = walkM
+    }
   }
   return { people: placed, stats, city: { target, scale: +scale.toFixed(4), placed: placed.filter(({ x, y, anchor }) => counts(anchor, x, y)).length,
     leftOut: surplus.size } }

@@ -198,6 +198,143 @@
         }
       }
     },
+    "shopkeeper": {
+      "name": {
+        "en": "shopkeeper",
+        "it": "bottegaio"
+      },
+      "description": {
+        "en": "A shopkeeper takes a parcel behind the Gradenigo shops at Rialto. The shops are documented. The exchange is imagined.",
+        "it": "Un bottegaio riceve un involto dietro le botteghe dei Gradenigo a Rialto. Le botteghe sono documentate. La consegna è immaginata."
+      },
+      "years": [
+        1050,
+        1050
+      ],
+      "form": {
+        "pose": "walk",
+        "heightM": 1.67,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#3b2a1e",
+          "top": "#6e6155",
+          "bottom": "#6b5a45"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The shopkeeper stands facing the person making the delivery. The deed gives no pose or dimensions for either worker.",
+            "it": "Il bottegaio è in piedi di fronte a chi porta l’involto. L’atto non indica la posa o le misure dei due lavoratori."
+          },
+          "sourceIds": [
+            "gradenigo-1051"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.67 m for a man. Medieval men of central Italy measure 166.9 cm on average (Giannecchini and Moggi-Cecchi 2008). No skeletons from the lagoon of this date have been measured for stature here. C.",
+            "it": "Circa 1,67 m per un uomo. Gli uomini medievali dell’Italia centrale misurano in media 166,9 cm (Giannecchini e Moggi-Cecchi 2008). Nessuno scheletro della laguna di questa data è stato misurato qui per la statura. C."
+          },
+          "sourceIds": [
+            "stature-medieval"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Fecchio links the age of sheep and goats slaughtered at Ca’ Vendramin to wool production. The model uses plain wool in earth tones as for the Rialto carriers around 1100. The cut and colours are illustrative.",
+            "it": "Fecchio collega l’età di pecore e capre macellate a Ca’ Vendramin alla produzione di lana. Il modello usa lana semplice nei toni della terra come per i trasportatori di Rialto intorno al 1100. Taglio e colori sono indicativi."
+          },
+          "sourceIds": [
+            "fecchio-2023"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "The Gradenigo division of July 1051 records inherited shops with upper floors on the Rialto canal. They were already standing, so the atlas shows them around 1050. Someone tending a shop is an inference. The deed names no shopkeeper.",
+            "it": "La divisione Gradenigo del luglio 1051 registra botteghe con piani superiori sul canale di Rialto ricevute in eredità. Erano già costruite, perciò l’atlante le mostra intorno al 1050. La presenza di chi teneva bottega è un’ipotesi. L’atto non nomina alcun bottegaio."
+          },
+          "sourceIds": [
+            "gradenigo-1051"
+          ]
+        }
+      }
+    },
+    "carrier": {
+      "name": {
+        "en": "worker delivering a parcel",
+        "it": "addetto alla consegna di un involto"
+      },
+      "description": {
+        "en": "A worker brings a parcel to a shopkeeper at Rialto. The delivery and the wrapping are illustrative. The contents are unknown.",
+        "it": "Un lavoratore porta un involto a un bottegaio di Rialto. La consegna e l’involucro sono ipotetici. Il contenuto è ignoto."
+      },
+      "years": [
+        1050,
+        1050
+      ],
+      "form": {
+        "pose": "walk",
+        "heightM": 1.67,
+        "dress": "hose",
+        "colours": {
+          "skin": "#b98463",
+          "hair": "#3b2a1e",
+          "top": "#8a7356",
+          "bottom": "#6b5a45",
+          "load": "#c2ab84"
+        },
+        "coatShare": 0.25
+      },
+      "grades": {
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The worker holds out a parcel with both hands. Its size and the way it is carried are illustrative. The deed describes no parcel.",
+            "it": "Il lavoratore porge un involto con entrambe le mani. Le dimensioni e il modo di trasportarlo sono indicativi. L’atto non descrive alcun involto."
+          },
+          "sourceIds": [
+            "gradenigo-1051"
+          ]
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "About 1.67 m for a man. Medieval men of central Italy measure 166.9 cm on average (Giannecchini and Moggi-Cecchi 2008). No skeletons from the lagoon of this date have been measured for stature here. C.",
+            "it": "Circa 1,67 m per un uomo. Gli uomini medievali dell’Italia centrale misurano in media 166,9 cm (Giannecchini e Moggi-Cecchi 2008). Nessuno scheletro della laguna di questa data è stato misurato qui per la statura. C."
+          },
+          "sourceIds": [
+            "stature-medieval"
+          ]
+        },
+        "appearance": {
+          "grade": "C",
+          "reason": {
+            "en": "Fecchio links the age of sheep and goats slaughtered at Ca’ Vendramin to wool production. The model uses plain wool in earth tones as for the Rialto carriers around 1100. The cut and colours are illustrative.",
+            "it": "Fecchio collega l’età di pecore e capre macellate a Ca’ Vendramin alla produzione di lana. Il modello usa lana semplice nei toni della terra come per i trasportatori di Rialto intorno al 1100. Taglio e colori sono indicativi."
+          },
+          "sourceIds": [
+            "fecchio-2023"
+          ]
+        },
+        "date": {
+          "grade": "C",
+          "reason": {
+            "en": "The Gradenigo division of July 1051 records shops already standing on the Rialto canal. Supplying them around 1050 is plausible. The deed records neither this delivery nor a professional porter.",
+            "it": "La divisione Gradenigo del luglio 1051 registra botteghe già esistenti sul canale di Rialto. È plausibile che ricevessero merci intorno al 1050. L’atto non documenta né questa consegna né un facchino di mestiere."
+          },
+          "sourceIds": [
+            "gradenigo-1051"
+          ]
+        }
+      }
+    },
     "resident": {
       "name": {
         "en": "resident",
@@ -335,6 +472,44 @@
         ]
       }
     },
+    "gradenigo": {
+      "anchors": "sites",
+      "sites": [
+        {
+          "id": "gradenigo-shops",
+          "name": {
+            "en": "Behind the Gradenigo shops on the Grand Canal at Rialto",
+            "it": "Dietro le botteghe dei Gradenigo sul Canal Grande a Rialto"
+          },
+          "coordinate": [
+            12.3351812,
+            45.4392061
+          ],
+          "radiusM": 1.4
+        }
+      ],
+      "count": [
+        2,
+        2,
+        2
+      ],
+      "mix": {
+        "shopkeeper": 0.5,
+        "carrier": 0.5
+      },
+      "facing": "anchor",
+      "conjectural": true,
+      "position": {
+        "grade": "C",
+        "reason": {
+          "en": "The July 1051 division describes land behind the shops. The pair stands on open ground about 2.5 m behind the fifth modelled shop, leaving the narrow canal side clear. The spot and the number of workers are conjectural. No doorway or delivery route is known.",
+          "it": "La divisione del luglio 1051 descrive il terreno dietro le botteghe. Le due persone stanno su terreno libero circa 2,5 m dietro la quinta bottega del modello, lasciando libera la stretta fascia lungo il canale. Il punto e il numero dei lavoratori sono congetturali. Non si conoscono né l’ingresso né il percorso della consegna."
+        },
+        "sourceIds": [
+          "gradenigo-1051"
+        ]
+      }
+    },
     "houses": {
       "anchors": "houses",
       "radiusM": 8,
@@ -366,6 +541,15 @@
     }
   },
   "figures": [],
+  "encounters": [
+    {
+      "action": "parcel",
+      "actors": [
+        { "id": "c1050-gradenigo-n4pos6", "coordinate": [12.3351743, 45.4392061], "bearing": 90, "walkM": 0 },
+        { "id": "c1050-gradenigo-ao8f0f", "coordinate": [12.3351881, 45.4392061], "bearing": 270, "walkM": 0 }
+      ]
+    }
+  ],
   "exclusions": [
     {
       "reason": {
@@ -381,8 +565,8 @@
     },
     {
       "reason": {
-        "en": "No market worker is placed at Rialto. The Gradenigo division of July 1051 records shops, butchers’ stalls and landings on the canal, so selling, butchery and carrying are likely here. It names nobody at work. The row given to the doge in 1097 is later than this scene.",
-        "it": "Nessuna persona è collocata al lavoro nel mercato di Rialto. La divisione Gradenigo del luglio 1051 registra botteghe, banchi di beccai e approdi sul canale, perciò vendita, macellazione e trasporto sono probabili. Non nomina nessuno al lavoro. La fila donata al doge nel 1097 è posteriore a questa scena."
+        "en": "Only the shopkeeper and the person delivering a parcel are shown at the Gradenigo shops. The July 1051 deed gives no count of workers. The canal side stays clear. The public rows following the gift of 1097 are later.",
+        "it": "Presso le botteghe dei Gradenigo compaiono solo il bottegaio e chi gli consegna un involto. L’atto del luglio 1051 non indica il numero dei lavoratori. Il lato sul canale rimane libero. Le file di botteghe pubbliche successive alla donazione del 1097 sono più tarde."
       }
     },
     {
