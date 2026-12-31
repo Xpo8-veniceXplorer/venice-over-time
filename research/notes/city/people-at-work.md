@@ -6,7 +6,9 @@ The crowd follows the city’s residents at each date, except from c. 700 to c. 
 
 ## Scale
 
-At the map's closest zoom, 18, the map draws about 0.21 m per screen pixel at Venice's latitude, so a person of 1.65 m is about eight pixels tall. Faces and the cut of the clothes cannot be read. The pose and the load carry the work, as the small figures of a view do: a yoke and two buckets, a bale on the back, a block of stone, a basket of goods, a hand cart, a long-handled tool. Black dots mark people across the 3D view at every distance. From zoom 16.5, figures replace the dots within 600 m of the map’s centre. A walking figure and its dot share the same point on the route when the zoom changes. Inspection colours both by the selected grade.
+At Venice’s latitude a metre spans about 4.8 screen pixels at zoom 18. The 3D editions from c. 700 to c. 1346 let readers move in to zoom 21, about 38 pixels per metre at the centre of the map. The [work views](../../../src/early-work-views.js) use that scale for short exchanges and pull back to zoom 20.5–20.75 where people walk farther. The tilt of the camera affects how tall a person looks. The figures show posture, tools and loads. Faces and tailoring are schematic.
+
+Black dots mark people across the 3D view at every distance. From zoom 16.5, figures replace the dots within 600 m of the map’s centre. A walking figure and its dot share the same point on the route when the zoom changes. Inspection colours both by the selected grade.
 
 ## Records
 
