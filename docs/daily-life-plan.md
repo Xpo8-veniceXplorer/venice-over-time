@@ -58,7 +58,7 @@ Use the [edition records](../research/data/people/) for each return visit. For d
 
 ## Forty more setups across Venice and the lagoon
 
-**On the map** marks four early scenes, with the limits of the illustration recorded below. **Extend** marks 16 setups where the atlas already places workers or pedestrians for the main activity. Start with those people and check the new action and props. **Research** marks 16 setups where a role, site, route or period detail still needs evidence before placing the group. The other four stay out of the build: one at Altinum in 421, and three for c. 540 marked **Withdrawn**. The atlas once drew workers for those three and has removed them. The Extend and Research rows are proposals. A group may occupy only part of a square, leaving space for the neighbourhood’s ordinary traffic.
+**On the map** marks six early scenes, with the limits of the illustration recorded below. **Extend** marks 14 setups where the atlas already places workers or pedestrians for the main activity. Start with those people and check the new action and props. **Research** marks 16 setups where a role, site, route or period detail still needs evidence before placing the group. The other four stay out of the build, one at Altinum in 421 and three for c. 540 marked **Withdrawn**. The atlas once drew workers for those three and has removed them. The Extend and Research rows are proposals. A group may occupy only part of a square, leaving space for the neighbourhood’s ordinary traffic.
 
 ### Bringing food and water home
 

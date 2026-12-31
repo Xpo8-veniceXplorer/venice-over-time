@@ -211,17 +211,18 @@ function setDetail(open) {
 }
 function placeList() {
   const term = normalized(queryControl.value.trim())
-  const matches = activePlaces().filter((p) =>
-    normalized([p.name, p.district, ...p.aliases].join(' ')).includes(term),
-  )
+  // A place card can lead to work nearby, such as the garden at San Zaccaria on the c. 840 castle card.
+  const matches = activePlaces().map(place => ({ place, work: earlyWorkView(state.era, place.id) }))
+    .filter(({ place, work }) => {
+      const words = [place.name, place.district, ...place.aliases]
+      if (work) words.push(t.people, work.label.en, work.label.it)
+      return normalized(words.join(' ')).includes(term)
+    })
   $('count').textContent = String(matches.length)
-  $('place-list').innerHTML =
-    matches
-      .map(
-        (p) =>
-          `<button data-place="${h(p.id)}" aria-pressed="${p.id === state.place}"><span class="place-icon">${icon(placeIcon(p))}</span><span><b>${h(p.name)}</b><small>${h(p.district)}</small></span></button>`,
-      )
-      .join('') || '<p>' + t.empty + '</p>'
+  $('place-list').innerHTML = matches.map(({ place: p, work }) => {
+    const scene = work ? `<small class="place-work">${icon('people')}${h(work.label[locale])}</small>` : ''
+    return `<button data-place="${h(p.id)}" aria-pressed="${p.id === state.place}"><span class="place-icon">${icon(placeIcon(p))}</span><span><b>${h(p.name)}</b><small>${h(p.district)}</small>${scene}</span></button>`
+  }).join('') || '<p>' + t.empty + '</p>'
 }
 function citations(observation) {
   const sources = [{ url: observation.url, title: locale === 'it' ? observation.sourceIt ?? observation.source : observation.source },

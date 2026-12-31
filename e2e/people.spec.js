@@ -1,5 +1,26 @@
 import { test, expect } from '@playwright/test'
 
+test('place search finds the work described on each dated card in either language', async ({ page }) => {
+  await page.goto('/it/?era=c840&view=3d&place=early-murano')
+  const field = page.locator('#query')
+  const results = page.locator('#place-list button')
+  await field.fill('San Zaccaria')
+  await expect(results).toHaveCount(1)
+  await expect(results).toContainText('Vedi l’orto di San Zaccaria')
+  await results.click()
+  await expect(page.locator('#story [data-approach="early-work"]')).toHaveText('Vedi l’orto di San Zaccaria')
+
+  await page.goto('/?era=c1346&view=3d&place=ponte-di-rialto')
+  await field.fill('People')
+  await expect(results).toHaveCount(3)
+  await field.fill('tagliapietra')
+  await expect(results).toHaveCount(1)
+  await expect(results).toContainText('See the stonecutters')
+  await page.locator('#date').selectOption('c1200')
+  await field.fill('tagliapietra')
+  await expect(results).toHaveCount(0)
+})
+
 for (const [path, era, place, label, camera, settlement, text] of [
   ['/', 'c700', 'early-torcello', 'See the gardeners', '12.41773,45.49711,21.00,55.0,32.0', null, 'gathers cuttings'],
   ['/it/', 'c1160', 'ponte-di-rialto', 'Vedi la breve fila', '12.33505,45.43888,20.75,55.0,42.0', 'hidden', 'fila'],

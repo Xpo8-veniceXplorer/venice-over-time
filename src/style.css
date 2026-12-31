@@ -758,6 +758,17 @@ body:has(#reader:target) #app {
   color: var(--muted);
   margin-top: 4px;
 }
+#place-list .place-work {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brick);
+}
+.place-work .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
 .place-icon {
   width: 33px;
   height: 33px;
