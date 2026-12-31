@@ -203,9 +203,8 @@ SALT_PANS = {
     # banks until about 1107, in west Dorsoduro until 1081 and in Castello from before 1046. The Luprio margin is
     # chosen, on the flats west of the marsh between Luprio and Dorsoduro, beside the Luprio nucleus.
     "rivoalto": [("luprio-margin", (12.3215, 45.4364), 380, 320, 0)],
-    # Three of the five complexes Hocquet counts at Murano in 1000–1050, against the edge of the Murano islands. One is
-    # De Arcones of 958, between the Murano marsh and the public channel to Torcello; the places of the others are
-    # chosen.
+    # Three of the five complexes Hocquet counts at Murano in 1000–1050. All positions are schematic.
+    # The key de-arcones survives from the first drawing. The site of the 958 grant and its later use are unknown.
     "murano": [
         ("de-arcones", (12.3631, 45.4626), 350, 300, 60),
         ("murano-north", (12.3500, 45.4653), 350, 300, 90),
