@@ -4,6 +4,8 @@ import { timelinePositions } from '../timeline.js'
 
 const pages = ['note', 'dataset', 'source', 'place', 'ae']
 export const tabs = ['sources', 'notes', 'places', 'questions', 'areas']
+export const featuredSource = 'https://www.clevelandart.org/art/1949.565'
+export const featuredPlaces = ['ponte-di-rialto', 'campanile-di-san-marco', 'ghetto-novo', 'early-torcello', 'santa-maria-della-salute', 'arsenale']
 
 /** The page and filters named by a query string. */
 export function parseRoute(search) {
@@ -23,6 +25,19 @@ export function parseRoute(search) {
 export function isLanding(search) {
   const params = new URLSearchParams(search)
   return ![...pages, 'tab', 'q', 'era', 'district', 'type', 'status'].some(name => params.get(name))
+}
+
+/**
+ * The name of the small file that holds what the front page shows, or an entry's page, which is one of `count`
+ * (scripts/research-entries.mjs). Null for a list or an area, which needs the whole index.
+ */
+export function entryFile(search, count) {
+  if (isLanding(search)) return 'front'
+  const { page, id } = parseRoute(search)
+  if (page === 'browse' || page === 'ae') return null
+  let hash = 0
+  for (const letter of id) hash = (hash * 31 + (letter.codePointAt(0) ?? 0)) % 1_000_003
+  return String(hash % count)
 }
 
 /** A query string for the given values, leaving out empty ones. */
@@ -151,6 +166,16 @@ export function catalogue(index, typed) {
     places: filterPlaces(index, searchRoute(index, { q: typed.q, exact: typed.exact })),
     areas: index.areaEditions,
     counts,
+  }
+}
+
+/** What the front page shows of each list: its length, the most cited sources and notes, and the sources of each date. */
+export function frontLists(index) {
+  const { counts, sources, notes, places, questions, areas } = catalogue(index, parseRoute(''))
+  const top = notes.filter(item => item.kind === 'note').sort((a, b) => b.entry.sources.length - a.entry.sources.length)
+  return {
+    counts, sources: { length: sources.length, top: sources.slice(0, 3) }, notes: { length: notes.length, top: top.slice(0, 3) },
+    places: { length: places.length }, questions: { length: questions.length }, areas: { length: areas.length },
   }
 }
 

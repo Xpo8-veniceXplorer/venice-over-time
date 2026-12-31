@@ -1,5 +1,6 @@
 // Builds the data behind the public research page (/research/ and /it/research/) from the hand-written
-// directory: one JSON index, whole and in parts, a CSV of the sources and the HTML of each public research note.
+// directory: one JSON index, whole, in parts and in a small file for every few entries, a CSV of the sources and the HTML
+// of each public research note.
 import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
@@ -11,6 +12,7 @@ import { reviewStatus } from '../src/review-status.js'
 import { lagoonBounds } from '../src/lagoon-coverage.js'
 import { islandAreas } from '../src/island-evidence.js'
 import { citations, readDirectory, repoRoot, researchFiles } from './research-directory.mjs'
+import { entryFiles } from './research-entries.mjs'
 import { inspectorLinks } from './research-inspector-links.mjs'
 import { sampledEavesSummary } from './check-sampled-eaves.mjs'
 import { indexSourceUses } from './research-source-uses.mjs'
@@ -22,6 +24,7 @@ export const indexFile = 'research/directory.json'
 // index stays at directory.json for readers to download.
 export const partFile = n => `research/directory/${n}.json`
 export const partLimit = 1_500_000
+export const entriesFile = name => `research/entries/${name}.json`
 export const sourcesFile = 'research/sources.csv'
 // The map's place panel reads this small file rather than the whole index or the evidence code behind it.
 export const placeFormsFile = 'research/place-forms.json'
@@ -223,6 +226,7 @@ export function researchAssets(root = repoRoot) {
   }
   assets.set(indexFile, JSON.stringify(index))
   indexParts(index).forEach((part, n) => assets.set(partFile(n), JSON.stringify(part)))
+  for (const [name, entries] of entryFiles(index)) assets.set(entriesFile(name), JSON.stringify(entries))
   for (const [id, history] of Object.entries(JSON.parse(readFileSync(join(root, historiesData), 'utf8'))))
     assets.set(placeHistoryFile(id), JSON.stringify(history))
   assets.set(placeFormsFile, JSON.stringify(Object.fromEntries(index.places.filter(place => place.forms.length).map(place => [place.id, place.forms]))))
@@ -238,7 +242,9 @@ export function researchPagePlugin() {
     transformIndexHtml(html) {
       if (!html.includes('data-parts=""')) return
       assets ??= researchAssets()
-      return html.replace('data-parts=""', `data-parts="${[...assets.keys()].filter(path => path.startsWith('research/directory/')).length}"`)
+      const count = directory => [...assets.keys()].filter(path => path.startsWith(directory)).length
+      return html.replace('data-parts=""', `data-parts="${count('research/directory/')}"`)
+        .replace('data-entries=""', `data-entries="${count('research/entries/') - 1}"`)
     },
     generateBundle() {
       for (const [fileName, source] of assets ?? researchAssets()) this.emitFile({ type: 'asset', fileName, source })
@@ -251,7 +257,7 @@ export function researchPagePlugin() {
       })
       server.middlewares.use((req, res, next) => {
         const path = decodeURIComponent(req.url?.slice(1).split('?')[0] ?? '')
-        if (path !== indexFile && path !== sourcesFile && path !== placeFormsFile && !path.startsWith('research/directory/') && !path.startsWith('research/place-histories/') && !path.startsWith('research/note/')) return next()
+        if (path !== indexFile && path !== sourcesFile && path !== placeFormsFile && !path.startsWith('research/directory/') && !path.startsWith('research/entries/') && !path.startsWith('research/place-histories/') && !path.startsWith('research/note/')) return next()
         assets ??= researchAssets()
         if (!assets.has(path)) return next()
         res.setHeader('Content-Type', path.endsWith('.json') ? 'application/json' : 'text/csv; charset=utf-8')

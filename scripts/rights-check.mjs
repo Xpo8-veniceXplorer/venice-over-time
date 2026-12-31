@@ -10,8 +10,8 @@ import { pathToFileURL } from 'node:url'
 export const rows = [
   ['`index.html`, `it/index.html`', /^(it\/)?index\.html$/],
   ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`, `assets/timeline-*.css`, `assets/research-*.css`', /^assets\/([^/]+\.js|(app|print|timeline|research)-[^/]+\.css)$/],
-  ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/place-forms.json`, `research/place-histories/*.json`, `research/sources.csv`, `research/directory/*.json`, `research/note/*.json`',
-    /^((it\/)?research\/index\.html|research\/(directory|place-forms)\.json|research\/place-histories\/[^/]+\.json|research\/sources\.csv|research\/directory\/\d+\.json|research\/note\/[^/]+\.json)$/],
+  ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/place-forms.json`, `research/place-histories/*.json`, `research/sources.csv`, `research/directory/*.json`, `research/entries/*.json`, `research/note/*.json`',
+    /^((it\/)?research\/index\.html|research\/(directory|place-forms)\.json|research\/place-histories\/[^/]+\.json|research\/sources\.csv|research\/directory\/\d+\.json|research\/entries\/(\d+|front)\.json|research\/note\/[^/]+\.json)$/],
   ['`about/index.html`, `it/about/index.html`, `assets/about-*.css`', /^((it\/)?about\/index\.html|assets\/about-[^/]+\.css)$/],
   ['`places/**`, `dates/**`, `it/places/**`, `it/dates/**`, `assets/places-*.css`', /^((it\/)?(places|dates)\/([a-z0-9-]+\/)?index\.html|assets\/places-[^/]+\.css)$/],
   ['Libraries inside `assets/*.js`, and `assets/maplibre-gl-*.css`', /^assets\/maplibre-gl-[^/]+\.css$/],
