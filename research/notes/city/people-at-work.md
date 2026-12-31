@@ -182,7 +182,7 @@ From c. 700 to c. 1160 the place cards open ten close views with 21 participants
 | c. 1120 | Rialto | Two carriers walk separate short lanes. One lifts a bale in front and the other returns empty-handed. |
 | c. 1160 | Rialto | Four shoppers form a queue and disperse along separate paths within the existing market. No bridge or extension of the rows is implied. |
 
-The [early settlement sources](../early/settlement-700-840.md) and the [island record](../../data/island-people.json) give the limits on these placements. The 996 fishing rent at Poveglia gives no landing, repairs at the Murano salt works give no secure bank for workers and the date and position of the shared well at Torcello remain uncertain. These three scenes are held.
+The [early settlement sources](../early/settlement-700-840.md) and the [island record](../../data/island-people.json) give the limits on these placements. The [lease of 996](../early/pre1000/land-and-water-use.md) names three brothers from Poveglia and requires payment at San Zaccaria. It identifies no landing. Repairs at the Murano salt works give no secure bank for workers, and the date and position of the shared well at Torcello remain uncertain. These three scenes are held.
 
 ### c. 1200 and c. 1346
 
