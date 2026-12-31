@@ -146,8 +146,11 @@ function cameraReadout() {
     ? grandCanalMouthView : rialtoComparisonView(state.era, state.place)
   $('app').classList.toggle('appearance-comparison', state.view === '3d' && !state.inspection &&
     Boolean(comparison && isComparisonCamera(state.camera, comparison.camera)))
-  $('angles').textContent =
-    Math.round(state.camera.pitch) + '° / ' + heading() + '°'
+  const angles = Math.round(state.camera.pitch) + '° / ' + heading() + '°'
+  const text = $('angles').firstChild
+  // Replacing the text node on every move would restyle the whole page through body:has(#reader:target).
+  if (text?.nodeType === 3) text.nodeValue = angles
+  else $('angles').textContent = angles
   $('angles').setAttribute(
     'aria-label',
     t.tilt +

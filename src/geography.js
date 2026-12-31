@@ -542,12 +542,14 @@ export function mountMap(
     // The dated site markers are the locators in the overview. Place pins can cover them.
     pins.hidden = terrainReference || fittingNorthern
     if (pins.hidden) return
+    // Read the size once: a read after a pin has moved lays the page out again.
+    const { clientWidth, clientHeight } = host
     let courtyardVisible = false
     if (city && current.id === bovolo.edition && primary.getZoom() >= 17 &&
         !['cadastre', 'tracings'].includes(inspection)) {
       const { x, y } = primary.project(bovolo.courtyard)
-      const todaySide = showsToday() && !overlay.hidden && x > host.clientWidth * split / 100
-      if (x >= 0 && y >= 0 && x <= host.clientWidth && y <= host.clientHeight && !todaySide) {
+      const todaySide = showsToday() && !overlay.hidden && x > clientWidth * split / 100
+      if (x >= 0 && y >= 0 && x <= clientWidth && y <= clientHeight && !todaySide) {
         courtyardVisible = true
         courtyard.style.left = x + 'px'
         courtyard.style.top = y + 'px'
@@ -580,8 +582,8 @@ export function mountMap(
       pin.hidden =
         x < 0 ||
         y < 0 ||
-        x > host.clientWidth ||
-        y > host.clientHeight ||
+        x > clientWidth ||
+        y > clientHeight ||
         seen.some((point) => Math.hypot(x - point.x, y - point.y) < 41)
       if (!pin.hidden) {
         seen.push({ x, y })
