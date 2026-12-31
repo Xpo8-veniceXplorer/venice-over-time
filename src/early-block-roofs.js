@@ -10,7 +10,8 @@
 // and their reed fish fences and the fences round their gardens and pens follow the ground along their whole run.
 import maplibregl from 'maplibre-gl'
 import {
-  BufferGeometry, DoubleSide, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, ShapeUtils, Vector2,
+  BufferAttribute, BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Group, LinearFilter, LinearMipmapLinearFilter,
+  LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, RepeatWrapping, ShapeUtils, Vector2,
 } from 'three'
 import { conjecturalTone, loadEarlyBlocks, notApplicableColour } from './early-block-groups.js'
 import { earlyCrewBatch } from './early-boat-crews.js'
@@ -383,6 +384,52 @@ function restingHull(outline, freeboard, groundAt) {
   }
 }
 
+// Two metres of wattle or upright stakes. Shade the existing strips so every pick still finds the plot,
+// and let mipmaps merge the fine detail back into the conjectural material tone at a distance.
+function plotFence(surface, { positions, owners }, woven) {
+  const width = 128, height = 64
+  const data = new Uint8Array(width * height * 4)
+  const turn = 2 * Math.PI
+  let sum = 0
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const u = (x + 0.5) / width, v = (y + 0.5) / height
+      // The rods pass alternately in front of and behind each upright. A stock pen has no crossbars.
+      const post = (woven ? 6 : 16) * u + 0.09 * Math.sin(turn * (3 * u + v * 0.4))
+      const rod = 11 * v + 0.14 * Math.sin(turn * (2 * u + v))
+      const upright = !woven || (Math.abs(post - Math.round(post)) < 0.12 && (Math.round(post) + Math.floor(rod)) % 2 === 0)
+      const strand = upright ? (woven ? 4 * post + 0.5 : post) : rod
+      const light = Math.sin(Math.PI * (strand - Math.floor(strand)))
+      const tone = Math.round(116 + 113 * light + 16 * Math.sin(turn * (5 * u + (woven ? 3 : 0.1) * v)))
+      data.set([tone, tone, tone, 255], (y * width + x) * 4)
+      sum += tone
+    }
+  }
+  const map = new DataTexture(data, width, height)
+  map.wrapS = RepeatWrapping
+  map.magFilter = LinearFilter
+  map.minFilter = LinearMipmapLinearFilter
+  map.generateMipmaps = true
+  map.needsUpdate = true
+  surface.material.map = map
+  surface.material.color.multiplyScalar(255 * width * height / sum)
+
+  // Each pair of triangles runs from one foot to the next (fenceTriangles). Measure along the
+  // run in plan, and from foot to top at either end, so the weave follows the bank round corners.
+  const uv = new Uint16Array(positions.length / 3 * 2)
+  const units = 1024 // one complete repeat, in units of about 2 mm
+  map.repeat.x = 1 / units
+  let start = 0
+  for (let i = 0; i < positions.length; i += 18) {
+    if (owners[i / 9] !== owners[i / 9 - 1]) start = 0
+    const length = Math.hypot(positions[i + 3] - positions[i], positions[i + 4] - positions[i + 1])
+    const end = start + Math.round(length * units / 2)
+    uv.set([start, 0, end, 0, end, 1, start, 0, end, 1, start, 1], i / 18 * 12)
+    start = end % units
+  }
+  surface.geometry.setAttribute('uv', new BufferAttribute(uv, 2))
+}
+
 function mesh({ positions, owners }, ids, colour, roughness, name) {
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
@@ -606,7 +653,11 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     for (const [key, batch] of [...meshes].sort(([a], [b]) => a.localeCompare(b))) {
       if (!batch.positions.length) continue
       const { colour, roughness } = finish(key)
-      group.add(mesh(batch, ids, colour, roughness, `early-${part}-${key}`))
+      const surface = mesh(batch, ids, colour, roughness, `early-${part}-${key}`)
+      if (meshes === fences && (key === 'conjectural-woven-branches' || key === 'conjectural-timber')) {
+        plotFence(surface, batch, key === 'conjectural-woven-branches')
+      }
+      group.add(surface)
     }
   }
   if (crews.positions.length) group.add(crews.mesh(ids))
@@ -667,6 +718,7 @@ export function earlyBlockRoofs({ eraId, grade = '', water = 'working', ground, 
       group.traverse(part => {
         if (part instanceof Mesh || part instanceof LineSegments) {
           part.geometry.dispose()
+          part.material.map?.dispose()
           part.material.dispose()
         }
       })

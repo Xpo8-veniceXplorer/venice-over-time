@@ -940,9 +940,9 @@ const settlementWords = {
       `eaves at ${eaves} m, ${roof} roof at ${pitch}°, walls of ${wall}.`,
     landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it. The number and width of the planks are illustrative.',
     plotPattern: {
-      garden: 'The beds illustrate cultivation. Their spacing and direction are unknown.',
+      garden: 'The beds illustrate cultivation. Their spacing and direction are unknown. The weave of the fence is illustrative.',
       vineyard: 'The rows illustrate a vineyard. Their spacing and direction are unknown.',
-      pen: 'The worn ground suggests how the pen was used. It gives no count of animals.',
+      pen: 'The worn ground suggests how the pen was used. It gives no count of animals. The spacing of the stakes is illustrative.',
     },
     high: 'Hidden in the high-water scenario, where the terrain model shows marsh under it.',
     count: (g, n) => g.on_bank ? `${g.stalls} of ${g.stalls_target} timber stalls drawn side by side in one row on the canal bank, facing the water.` :
@@ -1023,9 +1023,9 @@ const settlementWords = {
       `gronda a ${eaves} m, tetto in ${roof} a ${pitch}°, pareti di ${wall}.`,
     landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto. Il numero e la larghezza delle tavole sono indicativi.',
     plotPattern: {
-      garden: 'Le aiuole illustrano la coltivazione dell’orto. La distanza e l’orientamento sono ignoti.',
+      garden: 'Le aiuole illustrano la coltivazione dell’orto. La distanza e l’orientamento sono ignoti. L’intreccio del graticcio è indicativo.',
       vineyard: 'I filari illustrano la vigna. La distanza e l’orientamento sono ignoti.',
-      pen: 'Il terreno calpestato suggerisce l’uso del recinto. Non indica il numero di animali.',
+      pen: 'Il terreno calpestato suggerisce l’uso del recinto. Non indica il numero di animali. La distanza fra i pali è indicativa.',
     },
     high: 'Nascosto nello scenario di acqua alta, in cui il modello del terreno vi mostra una barena.',
     count: (g, n) => g.on_bank ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, affiancate in una sola fila sulla riva del canale, rivolte verso l’acqua.` :
