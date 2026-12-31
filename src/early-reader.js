@@ -926,7 +926,12 @@ const settlementWords = {
     stall: 'Conjectural market stall',
     describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'storey' : 'levels'}, ` +
       `eaves at ${eaves} m, ${roof} roof at ${pitch}°, walls of ${wall}.`,
-    landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it.',
+    landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it. The number and width of the planks are illustrative.',
+    plotPattern: {
+      garden: 'The beds illustrate cultivation. Their spacing and direction are unknown.',
+      vineyard: 'The rows illustrate a vineyard. Their spacing and direction are unknown.',
+      pen: 'The worn ground suggests how the pen was used. It gives no count of animals.',
+    },
     high: 'Hidden in the high-water scenario, where the terrain model shows marsh under it.',
     count: (g, n) => g.on_bank ? `${g.stalls} of ${g.stalls_target} timber stalls drawn side by side in one row on the canal bank, facing the water.` :
       g.stalls_target ? `${g.stalls} of ${g.stalls_target} timber stalls drawn in rows in the market block of ${n(g.extent_ha)} ha, ` +
@@ -1004,7 +1009,12 @@ const settlementWords = {
     stall: 'Bancarella del mercato congetturale',
     describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'piano' : 'livelli'}, ` +
       `gronda a ${eaves} m, tetto in ${roof} a ${pitch}°, pareti di ${wall}.`,
-    landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto.',
+    landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto. Il numero e la larghezza delle tavole sono indicativi.',
+    plotPattern: {
+      garden: 'Le aiuole illustrano la coltivazione dell’orto. La distanza e l’orientamento sono ignoti.',
+      vineyard: 'I filari illustrano la vigna. La distanza e l’orientamento sono ignoti.',
+      pen: 'Il terreno calpestato suggerisce l’uso del recinto. Non indica il numero di animali.',
+    },
     high: 'Nascosto nello scenario di acqua alta, in cui il modello del terreno vi mostra una barena.',
     count: (g, n) => g.on_bank ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, affiancate in una sola fila sulla riva del canale, rivolte verso l’acqua.` :
       g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
@@ -1092,8 +1102,8 @@ function itemCount(f, g, blocks, t) {
     ${short ? `<p>${h(t.itemShortfall[item])}</p>` : ''}`
 }
 
-/** The record of a conjectural house, shed, landing, boat, ship, fish fence, garden, vineyard, pen or settlement of c. 700 or
- * c. 840, with its nucleus's count and grades. */
+/** The record of a conjectural house, shed, landing, boat, ship, fish fence, garden, vineyard, pen or settlement from
+ * c. 700 to c. 1160, with its nucleus's count and grades. */
 function settlementCard(f, blocks, era, locale) {
   const t = settlementWords[locale]
   const rt = reviewWords(locale)
@@ -1120,6 +1130,7 @@ function settlementCard(f, blocks, era, locale) {
     ${f.kind === 'roof-unit' ? `<p>${h(t.describe(n(f.width), n(f.length), f.storeys, n(f.height), material(f.roof), f.pitch, material(f.wall)))}</p>` : ''}
     ${item ? `<p>${h(t.describeItem({ ...f, item: itemKind }, n, t.craft[f.boat]))}</p>` : ''}
     ${landing ? `<p>${h(t.landingNote)}</p>` : ''}
+    ${f.kind === 'open-plot' && t.plotPattern[f.use] ? `<p>${h(t.plotPattern[f.use])}</p>` : ''}
     ${f.marsh_at_high && !isGroup ? `<p>${h(item && f.kind !== 'open-plot' ? t.highItem : t.high)}</p>` : ''}
     <p>${h((item?.note ?? profile.note)[locale])}</p>
     ${g && item ? itemCount(f, g, blocks, t) : g ? `<h4>${h(t.countHeading)}</h4><p>${h(t.count(g, n))}</p>

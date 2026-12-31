@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { createExpression, createPropertyExpression, featureFilter, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
+import { editions } from '../src/catalog.js'
+import { prepareEarlyBlocks } from '../src/early-block-groups.js'
+import { earlyBlockCard } from '../src/early-reader.js'
 import { earlyStyle } from '../src/early-style.js'
 import { earlyTextureSprite } from '../src/early-textures.js'
 import { hiddenSettlement, settlementEditions } from '../src/state.js'
@@ -62,6 +65,23 @@ test('each garden, vineyard and pen of c. 700 to c. 1160 carries the surface of 
     assert.deepEqual(surfacesOver(style, { kind: 'roof-unit', use: 'pen' }, 16), [], era)
   }
   assert.deepEqual([...drawn].sort(), [...uses].sort())
+})
+
+test('the records explain what can be inferred from the rows, worn ground and planks in both languages', () => {
+  const data = JSON.parse(readFileSync(new URL('../research/data/early-settlement-c840.geojson', import.meta.url), 'utf8'))
+  prepareEarlyBlocks(data)
+  for (const locale of ['en', 'it']) {
+    const era = editions(locale).find(era => era.id === 'c840')
+    for (const [kind, en, it] of [
+      ['garden', /beds.*spacing and direction are unknown/, /aiuole.*orientamento sono ignoti/],
+      ['vineyard', /rows.*spacing and direction are unknown/, /filari.*orientamento sono ignoti/],
+      ['pen', /worn ground.*no count of animals/, /terreno calpestato.*Non indica il numero di animali/],
+      ['landing', /number and width of the planks are illustrative/, /numero e la larghezza delle tavole sono indicativi/],
+    ]) {
+      const feature = data.features.find(({ properties: f }) => f.kind === kind || (f.kind === 'open-plot' && f.use === kind))
+      assert.match(earlyBlockCard(feature.properties.id, era, locale), locale === 'en' ? en : it)
+    }
+  }
 })
 
 test('the surfaces lie over the plot tints, under the conjectural edges and houses', () => {
