@@ -1,0 +1,104 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1100",
+  "key": "lido-mainland-edge/c1100",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2026-12-31",
+  "note": {
+    "en": "The pin marks San Nicolò’s recorded basilica, founded in 1053–1063. West of it, two workers pass a bale on dry ground. The handover is imagined, and no landing or route is securely located around 1100.",
+    "it": "Il segnaposto indica la basilica documentata di San Nicolò, fondata nel 1053–1063. A ovest, due addetti si passano una balla all’asciutto. La scena è immaginaria e per il 1100 circa non si conosce con certezza un approdo o un percorso."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent.json",
+    "status": "passed",
+    "date": "2026-12-11"
+  },
+  "method": {
+    "en": "Compared the two commits, read Bernardello and Merlo pp. 67–74, tested the pin and workers against the shore at three water levels, and viewed all seven captures.",
+    "it": "Confrontate le due versioni, lette le pp. 67–74 di Bernardello e Merlo, verificati segnaposto e addetti sulla riva a tre livelli d’acqua ed esaminate le sette immagini."
+  },
+  "images": [
+    "lido-mainland-edge-c1100-boundary.jpg",
+    "lido-mainland-edge-c1100-overview.jpg",
+    "lido-mainland-edge-c1100-place.jpg",
+    "lido-mainland-edge-c1100-work-early-san-nicolo-al-lido-mobile.png",
+    "lido-mainland-edge-c1100-work-early-san-nicolo-al-lido-reader.png",
+    "lido-mainland-edge-c1100-work-early-san-nicolo-al-lido-record.png",
+    "lido-mainland-edge-c1100-work-early-san-nicolo-al-lido.jpg"
+  ],
+  "features": [
+    {
+      "id": "early-san-nicolo-al-lido",
+      "sources": [
+        "san-nicolo-history",
+        "san-nicolo-survey",
+        "src/early-editions.js"
+      ],
+      "checked": "Date, position C, EN/IT text, links, limits, editions shown",
+      "decision": "Pass. The text calls the c. 1100 boat channel a hypothesis and locates no landing."
+    },
+    {
+      "id": "c1100-island-nicolo-xowtx3 + c1100-island-nicolo-i4gtj5",
+      "sources": [
+        "san-nicolo",
+        "research/data/people/c1100.json"
+      ],
+      "checked": "Placement, spacing, load, motion code, grades, EN/IT description",
+      "decision": "Pass for c. 1100. The scene is labelled imagined and makes no cargo claim beyond a generic bale."
+    },
+    {
+      "id": "island-nicolo position reason (shared, c. 1100–c. 1729)",
+      "sources": [
+        "san-nicolo",
+        "research/data/island-people.json"
+      ],
+      "checked": "Wording against the source and the eight editions from c. 1100 to c. 1729.",
+      "decision": "Both languages distinguish the proposed service wing from later changes to the channel. The carriers’ route remains conjectural."
+    }
+  ],
+  "checksRun": [
+    "The pin falls inside the basilica footprint. Pin and workers are on San Nicolò shore land at low, working and high water.",
+    "The workers face each other 1.08 m apart, matching the motion code, about 107 m west of the pin and outside every mapped site polygon.",
+    "Only these two Lido figures changed in the c. 1100 people file. The basilica and shore data did not.",
+    "The place appears from c. 1100 to c. 1346 and in no earlier edition.",
+    "The San Nicolò test file passed, 7 of 7, on the current checkout, which is later than the reviewed commit.",
+    "Captures show the basilica on dry ground, the exchange, the English card and record, and the Italian mobile view."
+  ],
+  "limits": [
+    "The 2025 survey and Gallo’s 1559 view were not opened. The 1053–1063 range rests on the accepted record. Bernardello and Merlo give 1053 on p. 67.",
+    "Motion was checked in code only. The Italian card was read as generated text because the mobile capture shows it collapsed.",
+    "The place capture shows the basilica but no visible pin."
+  ],
+  "corrections": [
+    {
+      "issue": "The shared note on deliveries qualified the position and routes only for c. 1100.",
+      "result": "The revised note identifies the medieval channel course and carrier routes as unknown, and dates the enlargement separately.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2026-12-31",
+      "commit": "a5f265fc219307112dea31b539f98afabff36c50",
+      "status": "passed",
+      "checksRun": [
+        "Read the corrected island-nicolo source record at a5f265fc2. Both languages identify the western monastery wing as hypothetical and the medieval channel course as unknown.",
+        "Confirmed both languages describe the 16th–17th-century enlargement to the south cloister entrance and distinguish inferred deliveries from unknown carrier routes.",
+        "Compared the English and Italian shipped position reasons against the source for c1100, c1120, c1160, c1200, c1346, 1500, c1600 and c1729. All 16 values matched exactly.",
+        "Confirmed the c1100 scene retains two island carriers at San Nicolò with grade-C positioning and no assertion of a precisely located medieval landing."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2026-12-31",
+    "note": {
+      "en": "The pin marks San Nicolò’s recorded basilica, founded in 1053–1063. West of it, two workers pass a bale on dry ground. The handover is imagined, and no landing or route is securely located around 1100.",
+      "it": "Il segnaposto indica la basilica documentata di San Nicolò, fondata nel 1053–1063. A ovest, due addetti si passano una balla all’asciutto. La scena è immaginaria e per il 1100 circa non si conosce con certezza un approdo o un percorso."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent-early-lagoon.json"
+  }
+}

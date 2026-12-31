@@ -22,7 +22,7 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 | c. 1200 | — | — | — | 128 | 20 / 49 / 8 / 51 | 85 / 195.95 km² |
 | c. 1346 | — | — | — | 145 | 25 / 46 / 8 / 66 | 96 / 195.52 km² |
 
-The figures include the c. 540 Torcello occupation point added after the 26 December 2026 rebuild. The [northern lagoon editorial changes](../../../public/reviews/district-audits/northern-lagoon-early-editor-changes.json) record the differences from the archived grade and cell lists. The earlier decisions stand for the versions reviewed. This update carries no new archaeological or independent decision.
+The figures include the c. 540 Torcello occupation point added after the 26 December 2026 rebuild. The [northern lagoon editorial changes](../../../public/reviews/district-audits/northern-lagoon-early-editor-changes.json) record the differences from the archived grade and cell lists. The new archaeological and independent reviews cover the inferred [Altinum foundations in 421](../../../public/reviews/district-audits/northern-lagoon-421-independent-early-lagoon.json) and the [Torcello occupation point around 540](../../../public/reviews/district-audits/northern-lagoon-c540-independent-early-lagoon.json). Each review links to the earlier decision for the unchanged features.
 
 The 11 December report placed the Area 5000 quay and warehouse together at c. 540 and the timber house beside the quay at c. 700. The new chronology separates the two readings.
 

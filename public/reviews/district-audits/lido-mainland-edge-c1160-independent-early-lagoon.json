@@ -1,0 +1,112 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1160",
+  "key": "lido-mainland-edge/c1160",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2026-12-31",
+  "note": {
+    "en": "Beam seats at San Nicolò support a higher nave roof. The survey gives the difference in elevation but no reference level. The carriers on the lagoon side illustrate a possible delivery. Their route is unknown.",
+    "it": "Gli appoggi delle travi a San Nicolò indicano una copertura centrale più alta. Il rilievo consente di calcolare il dislivello ma non indica la quota di riferimento. I portatori sul lato lagunare illustrano una possibile consegna. Il percorso è ignoto."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1160-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/lido-mainland-edge-c1160-independent.json",
+    "status": "passed",
+    "date": "2026-12-13"
+  },
+  "method": {
+    "en": "Compared both revisions, read the 2025 survey (pp. 2991–2993, figs. 3–6) and the 2021 study (pp. 71–74), calculated the pin and carrier positions, and viewed the three supplied captures.",
+    "it": "Confrontate le due revisioni, letti il rilievo del 2025 (pp. 2991–2993, figg. 3–6) e lo studio del 2021 (pp. 71–74), calcolate le posizioni del segnaposto e dei portatori ed esaminate le tre immagini fornite."
+  },
+  "images": [
+    "lido-mainland-edge-c1160-boundary.jpg",
+    "lido-mainland-edge-c1160-overview.jpg",
+    "lido-mainland-edge-c1160-place.jpg"
+  ],
+  "features": [
+    {
+      "id": "early-san-nicolo-al-lido",
+      "sources": [
+        "san-nicolo-survey",
+        "src/early-editions.js"
+      ],
+      "checked": "Position, names, date, EN/IT text, record link",
+      "decision": "The pin and link pass. Beam seats are reported at elevations of about 9 m and 6.77 m with no stated reference level."
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "sources": [
+        "san-nicolo-survey",
+        "san-nicolo-history",
+        "src/early-san-nicolo.js"
+      ],
+      "checked": "Form, date, grades, roof limits",
+      "decision": "Pass, unchanged. All six grades are C. Roof covering, pitch and north apse are stated as inferred."
+    },
+    {
+      "id": "island-nicolo",
+      "sources": [
+        "san-nicolo",
+        "research/data/island-people.json",
+        "public/city/people/c1160.json"
+      ],
+      "checked": "Placement, count, overlap, evidence text",
+      "decision": "The carriers remain on dry ground. The note now describes the limits of the evidence for any medieval route."
+    }
+  ],
+  "checksRun": [
+    "The pin lies inside the footprint, 3.1 m from the centre of the west front.",
+    "The place is absent before c. 1100. At c. 1160 it shows one observation in each language.",
+    "Basilica geometry, terrain, tiles and roofs have no changes between the revisions.",
+    "Both carriers keep their identity, position and bearing, about 96 and 98 m from the church. No figure was added here. The edition’s only new encounter is at Rialto.",
+    "The survey reports beam supports at about 9 m and 6.77 m, a higher nave and an 11 m nave height.",
+    "The close view shows the stepped roof and east apses on dry ground, with no overlap."
+  ],
+  "limits": [
+    "No capture shows the new pin. In the overview its calculated position falls behind the 3D/Flat control.",
+    "The carriers are not visible in the close view. Their placement was checked from data only.",
+    "Captures show working water only. High water and motion were not viewed.",
+    "The boundary view covers the mainland edge, not San Nicolò."
+  ],
+  "corrections": [
+    {
+      "issue": "The original description took the floor as the zero level for the two elevations.",
+      "result": "The card states that the reference level is unknown.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2026-12-31",
+      "commit": "3711f3715cebb9d2e0ba7e3160b34dab08fe6cae",
+      "status": "passed",
+      "checksRun": [
+        "Both texts agree with the reported elevations of about 9 m in the nave and 6.77 m in the aisles. The recheck used the survey summary and the research note."
+      ]
+    },
+    {
+      "issue": "The shared note on deliveries qualified the position and routes only for c. 1100.",
+      "result": "The revised note identifies the medieval channel course and carrier routes as unknown, and dates the enlargement separately.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2026-12-31",
+      "commit": "a5f265fc219307112dea31b539f98afabff36c50",
+      "status": "passed",
+      "checksRun": [
+        "The c. 1160 place observation and source note distinguish the survey’s elevations from measured interior heights in both languages.",
+        "The c. 1160 people file agrees with the island rule in both languages. The channel enlargement and the inferred deliveries are distinguished.",
+        "All seven San Nicolò tests passed."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2026-12-31",
+    "note": {
+      "en": "Beam seats at San Nicolò support a higher nave roof. The survey gives the difference in elevation but no reference level. The carriers on the lagoon side illustrate a possible delivery. Their route is unknown.",
+      "it": "Gli appoggi delle travi a San Nicolò indicano una copertura centrale più alta. Il rilievo consente di calcolare il dislivello ma non indica la quota di riferimento. I portatori sul lato lagunare illustrano una possibile consegna. Il percorso è ignoto."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1160-independent-early-lagoon.json"
+  }
+}
