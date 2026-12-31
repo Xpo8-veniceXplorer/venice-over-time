@@ -502,9 +502,11 @@ export function earlyStyle(eraId, {
     },
     // Evidence markers: a pale halo lifts each outline off textured ground. Inside the built
     // city a glow reads as a fault in the ground, so there the outline is a faint dashed line,
-    // as for an approximate location.
+    // as for an approximate location. At Altinum the 10 m halo folds back across the
+    // narrow foundation band and leaves spikes at its corners. Keep just the two edges.
     {
-      id: 'early-site-marker-halo', type: 'line', source: 'early-sites', filter: ['all', siteMarker, ['!', cityMarker]],
+      id: 'early-site-marker-halo', type: 'line', source: 'early-sites',
+      filter: ['all', siteMarker, ['!', cityMarker], ['!=', ['get', 'id'], 'altinum-episcopal-church-site']],
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': '#f6eedb', 'line-width': metres(10, 3), 'line-offset': metres(5, 1.5),

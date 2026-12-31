@@ -158,6 +158,15 @@ test('evidence markers glow on the open lagoon but stay faint dashed outlines in
   assert.ok(Color.parse(outline(review.layers.find(item => item.id === 'early-site'), city)).a > 0)
 })
 
+test('the 421 Altinum foundation keeps its outline without a halo across the open interior', () => {
+  const style = withTextures(() => earlyStyle('421'))
+  const hall = style.sources['early-sites'].data.features.find(f => f.properties.id === 'altinum-episcopal-church-site')
+  const drawn = id => featureFilter(style.layers.find(layer => layer.id === id).filter)
+    .filter({ zoom: 18 }, { type: 3, properties: hall.properties })
+  assert.ok(drawn('early-site-marker-edge'))
+  assert.ok(!drawn('early-site-marker-halo'))
+})
+
 test('zoomed out over the whole lagoon, shores stay soft and ground keeps its texture; close up they stay in metres', () => {
   const style = withTextures(() => earlyStyle('c1200'))
   const paint = (id, key) => createExpression(style.layers.find(layer => layer.id === id).paint[key]).value
