@@ -553,12 +553,15 @@ const textures = {
   },
   // The plots of the conjectural settlement, c. 700 to c. 1160, a few metres wide and drawn over their own tints.
   // Each surface fills its tile evenly, so the smallest plot still shows it. Illustrative: no crop or row is recorded.
-  // Garden: raised beds in short rows, patch by patch, with soil between them.
+  // Garden: short uneven rows of leaf on dug soil. The rows break at differing points, some stand wider apart to walk between,
+  // and the soil is left bare in patches.
   garden: {
     size: 256,
     draw(context, size, ratio, near) {
       const next = random(91)
       const mottle = noise(size, 10, 92, 3)
+      const bend = noise(size, 4, 94, 2)
+      const growth = noise(size, 9, 95, 2)
       const green = hex('#5f6d3b')
       const earth = hex('#7a6447')
       paintField(context, size, 2, (x, y) => {
@@ -566,35 +569,58 @@ const textures = {
         return v < 0.48 ? [green, Math.min(0.2, (0.48 - v) * 0.9)] : v > 0.54 ? [earth, Math.min(0.24, (v - 0.54) * 1.1)] : null
       })
       paintGrain(context, size, ratio, 0.05, 93)
-      context.lineCap = 'round'
-      const patch = 32
       const spacing = near ? 5.2 : 4
-      // At close range draw the strip of soil beside each bed first.
-      const strokes = near
-        ? [{ style: 'rgba(92, 72, 48, 0.4)', width: 1.4, shift: 2 }, { style: 'rgba(70, 90, 44, 0.5)', width: 2.2, shift: 0 }]
-        : [{ style: 'rgba(70, 90, 44, 0.32)', width: 1.5, shift: 0 }]
-      for (let x = 0; x < size; x += patch) {
-        for (let y = 0; y < size; y += patch) {
-          const upright = next() > 0.5
-          for (let row = spacing / 2; row < patch - 1; row += spacing) {
-            const from = 2 + next() * 2
-            const to = patch - 2 - next() * 3
-            for (const { style, width, shift } of strokes) {
-              context.strokeStyle = style
-              context.lineWidth = width
-              context.beginPath()
-              if (upright) {
-                context.moveTo(x + row + shift, y + from)
-                context.lineTo(x + row + shift, y + to)
-              } else {
-                context.moveTo(x + from, y + row + shift)
-                context.lineTo(x + to, y + row + shift)
-              }
-              context.stroke()
-            }
+      const rows = []
+      let depth = 0
+      while (depth < size) {
+        rows.push(depth)
+        depth += spacing * (next() < 0.2 ? 1.35 + next() * 0.35 : 0.85 + next() * 0.3)
+      }
+      // Gather the plants first, so each tone is filled once however many there are.
+      const soil = []
+      const shade = []
+      const leaves = [[], [], []]
+      const step = near ? 2.4 : 2.8
+      for (const row of rows) {
+        const level = row * size / depth
+        const start = next() * size
+        // Lengths of planted row and of the gap after it, in turn.
+        let planted = false
+        let left = 0
+        for (let along = 0; along < size - step / 2;) {
+          const stride = step * (0.8 + next() * 0.4)
+          const x = (start + along) % size
+          const y = (level + (bend(x, level) - 0.5) * 10 + (next() - 0.5) * 1.1 + size) % size
+          along += stride
+          left -= stride
+          if (left <= 0) {
+            planted = !planted
+            left = planted ? 12 + next() * 44 : 3 + next() * 8
           }
+          soil.push([x, y, spacing * (0.3 + next() * 0.24)])
+          const vigour = growth(x, y)
+          if (!planted || vigour < 0.26 + next() * 0.12 || next() < 0.1) continue
+          const r = (near ? 1.3 : 1) * (0.45 + vigour) * (0.7 + next() * 0.6)
+          if (near) shade.push([x + r * 0.5, y - r * 0.5, r])
+          leaves[Math.floor(next() * 3)].push([x, y, r])
         }
       }
+      const fill = (dots, colour, alpha) => {
+        context.globalAlpha = alpha
+        context.fillStyle = colour
+        context.beginPath()
+        for (const [x, y, r] of dots) {
+          wrapped(size, x, y, r + 1, (cx, cy) => {
+            context.moveTo(cx + r, cy)
+            context.arc(cx, cy, r, 0, Math.PI * 2)
+          })
+        }
+        context.fill()
+      }
+      fill(soil, '#5c4830', near ? 0.24 : 0.16)
+      fill(shade, '#25301b', 0.28)
+      for (const [i, tone] of ['#465a2c', '#5f6d3b', '#7d8450'].entries()) fill(leaves[i], tone, near ? 0.7 : 0.5)
+      context.globalAlpha = 1
     },
   },
   // Vineyard: long unbroken rows of leaf, wider apart than the garden beds, with bare soil between.
