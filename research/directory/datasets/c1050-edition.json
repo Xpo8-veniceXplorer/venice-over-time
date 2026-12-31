@@ -124,14 +124,19 @@
       "it": "Persone al lavoro, 1050 circa"
     },
     "summary": {
-      "en": "The people at work of c. 1050, as at c. 1000: gardeners and herders at the gardens and pens of the conjectural settlement, with the activities, figures and rules of the c. 1000 record. scripts/people.mjs bakes them to public/city/people/c1050.json.",
-      "it": "Le persone al lavoro del 1050 circa, come intorno al 1000: ortolani e pastori presso gli orti e i recinti dell’insediamento congetturale, con le attività, le figure e le regole della scheda del 1000 circa. scripts/people.mjs le converte in public/city/people/c1050.json."
+      "en": "The July 1051 division records the Gradenigo shops at Rialto. A carrier and a shopkeeper pass a parcel behind the shops in an imagined delivery. The record grades these figures and the residents, gardeners and herders.",
+      "it": "La divisione del luglio 1051 documenta le botteghe dei Gradenigo a Rialto. Dietro le botteghe un portatore e un bottegaio si passano un involto in una consegna ipotetica. La scheda indica i gradi di attendibilità di queste figure, degli abitanti, degli ortolani e dei pastori."
     },
     "editions": [
       "c1050"
     ],
-    "areas": [],
-    "places": [],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "ponte-di-rialto"
+    ],
     "licence": "CC-BY-4.0"
   }
 ]
