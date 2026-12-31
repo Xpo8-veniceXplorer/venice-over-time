@@ -7,6 +7,7 @@ import { chromium } from '@playwright/test'
 import { editions, legacyEditions, places, placesForEra } from '../src/catalog.js'
 import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyReviewRows } from '../src/early-review.js'
+import { earlyWorkView } from '../src/early-work-views.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera, islandOrbit, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
@@ -38,6 +39,11 @@ const lagoonAnchors = {
   rivoalto: {overview:'ponte-di-rialto', boundary:'ponte-di-rialto'},
   'northern-lagoon': {overview:'early-torcello', boundary:'early-ammiana'},
   'lido-mainland-edge': {overview:'early-malamocco', boundary:'early-fusina'},
+}
+const workAnchors = {
+  rivoalto: ['early-olivolo', 'palazzo-ducale', 'ponte-di-rialto'],
+  'northern-lagoon': ['early-torcello', 'early-murano'],
+  'lido-mainland-edge': ['early-san-nicolo-al-lido'],
 }
 const piazzaNorthCamera = {center:[12.33803,45.43428], zoom:17.4, pitch:52, bearing:328}
 const piazzaNorthCaptions = {
@@ -123,9 +129,10 @@ function earlyRecord(row, era) {
   const area = areaId === lidoMainlandArea && lidoMainlandAreaEditions.includes(eraId) ? areaId : ''
   const photos = []
   function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true, arcades = undefined, frame = '' } = {}) {
-    const anchor = area ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
+    const selectedArea = district && area
+    const anchor = selectedArea ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
     photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
-      place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption,
+      place:anchor?.id || '', ...(selectedArea && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption,
       ...(arcades !== undefined && {arcades}), ...(frame && {frame})})
   }
   for (const approach of ['overview','boundary']) {
@@ -141,6 +148,11 @@ function earlyRecord(row, era) {
     }
     add(approach, camera, caption, {place:lagoonAnchors[areaId]?.[approach], frame})
   }
+  for (const place of workAnchors[areaId] ?? []) {
+    const work = earlyWorkView(eraId, place)
+    if (work) add('work-' + place, work.camera,
+      `${work.label.en}. The people, movements and loads are illustrative.`, { place, district:false })
+  }
   if (areaId === 'rivoalto' && eraId === '421') {
     for (const water of ['low','high']) {
       add(water + '-water', lagoonCameras.rivoalto.overview,
@@ -150,9 +162,12 @@ function earlyRecord(row, era) {
   if (areaId === 'northern-lagoon') {
     if (era.year <= 540) {
       const church = eraId === '421'
-        ? 'A separate marker locates the possible episcopal church near Via Sant’Eliodoro.'
+        ? 'An outline locates the possible episcopal church near Via Sant’Eliodoro.'
         : 'The episcopal hall uses excavated dimensions at an approximate location. A shaded area marks the Ghiacciaia survey locality, east of Campo Rialto.'
       add('altinum', comparisonCameras.altinum, `${altinumMarkers} ${church}`, { place:'early-altinum' })
+      if (eraId === '421') add('hall-foundations', {center:[12.39982,45.54632], zoom:18, pitch:25, bearing:0},
+        'The outline marks the possible episcopal church. Its position and the width of the band are approximate. The interior is left open.',
+        { place:'early-altinum', district:false })
     }
     if (eraId === 'c700' || eraId === 'c840') {
       add('altinum', comparisonCameras.altinum, eraId === 'c700'
@@ -170,7 +185,7 @@ function earlyRecord(row, era) {
     }
     add('torcello', comparisonCameras.torcello, {
       421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
-      c540: 'The stone quay appears only under the earlier dating. The warehouse belongs to a later phase.',
+      c540: 'A marker west of the later basilica locates inhabited ground. The stone quay appears only under the earlier dating. The warehouse belongs to a later phase.',
       c700: 'The quay and the warehouse mark the harbour in the default reading. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
       c840: 'The early church floor and baptistery site mark the episcopal phase. The later church floor attributed to 864–867 follows this view.',
       c1000: 'The fixed view shows Torcello before the cathedral rebuilding begun in 1008.',

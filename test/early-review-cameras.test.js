@@ -4,6 +4,7 @@ import { plannedReviewRecords } from '../scripts/review-cameras.mjs'
 import { allPlaces, editions, legacyEditions, placesForEra } from '../src/catalog.js'
 import { coverageRows } from '../src/city-evidence.js'
 import { earlyReviewRows } from '../src/early-review.js'
+import { earlyWorkView } from '../src/early-work-views.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera } from '../src/review-cameras.js'
 import { churchReadings, defaultChurchReading, readState, stateURL } from '../src/state.js'
@@ -12,7 +13,7 @@ const records = plannedReviewRecords()
 const early = records.filter(row => row.eraId)
 const photos = early.flatMap(row => row.photos)
 
-test('gallery adds the 45 early coverage rows and retains the 307 legacy photos and adds two Piazza views', () => {
+test('gallery covers the 45 early area–editions and keeps all 573 later views', () => {
   assert.equal(early.length, 45)
   assert.deepEqual(early.map(row => [row.area,row.eraId]), earlyReviewRows.map(row => [row.areaId,row.eraId]))
   const legacyRows = records.filter(row => !row.eraId)
@@ -24,10 +25,27 @@ test('gallery adds the 45 early coverage rows and retains the 307 legacy photos 
   // 64: three approaches to each of the 8 detailed sites, two views of each of its 7 city areas, five of each of its 5
   // island areas and its Piazza north frontage.
   assert.equal(legacy.length, 573)
-  assert.equal(legacy.length + photos.length, 698)
+  assert.equal(legacy.length + photos.length, 709)
   assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
   assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
   assert.deepEqual(early.map(row => row.state), earlyReviewRows.map(row => row.review.independent.status))
+})
+
+test('each early work scene uses the reader’s camera and place, including San Nicolò on the Lido', () => {
+  const scenes = photos.filter(photo => photo.approach.startsWith('work '))
+  assert.equal(scenes.length, 10)
+  assert.equal(new Set(scenes.map(photo => photo.eraId + '/' + photo.place)).size, 10)
+  for (const photo of scenes) {
+    const work = earlyWorkView(photo.eraId, photo.place)
+    assert.deepEqual(photo.camera, work.camera, photo.file)
+    assert.equal(photo.water, 'working')
+    assert.equal(photo.district, false)
+    assert.equal(photo.area, undefined)
+    assert.ok(photo.caption.includes(work.label.en))
+  }
+  const hall = photos.find(photo => photo.approach === 'hall foundations')
+  assert.deepEqual([hall.eraId, hall.place, hall.camera.zoom], ['421', 'early-altinum', 18])
+  assert.match(hall.caption, /interior is left open/)
 })
 
 test('early overview and boundary cameras repeat by area', () => {
