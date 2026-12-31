@@ -8,7 +8,7 @@ const grips = { offer: 0.26, lower: 0.25, gather: 0.16 }
 const forms = [{ heightM: 1.55, dress: 'skirt' }, { heightM: 1.67, dress: 'hose', hat: true }]
 
 test('the hoe narrows at the shaft and both palms stay on it through the stroke', () => {
-  const form = { ...forms[1], pose: 'hoe', colours }
+  const form = { ...forms[1], pose: 'hoe', hoeWidthM: 0.12, colours }
   const geometry = figureGeometry(form, true)
   const { position, color } = geometry.attributes
   const [target] = geometry.morphAttributes.position

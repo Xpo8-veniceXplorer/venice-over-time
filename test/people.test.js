@@ -26,6 +26,15 @@ const settlementFeatures = id => JSON.parse(readFileSync(new URL(`../research/da
   .features.map(({ properties }) => properties)
 const rialtoGroups = features => features.filter(({ kind, area }) => kind === 'block-group' && area === 'rivoalto')
 
+test('only early settlement gardeners carry the narrow hoe', () => {
+  for (const id of editions) {
+    const { activities } = shipped(id).record
+    if (activities.gardener) assert.equal(activities.gardener.form.hoeWidthM, 0.12, id)
+    if (activities['island-carrier']) assert.equal(activities['island-carrier'].form.hoeWidthM, undefined, id)
+    if (activities['island-grower']) assert.equal(activities['island-grower'].form.hoeWidthM, undefined, id)
+  }
+})
+
 test('the dress comparisons belong only to the dated garden and bale scenes', () => {
   for (const [era, action, grade, source] of [['c840', 'basket', 'D', 'Clm 210'], ['c1000', 'rest', 'C', 'Vat.gr.1613']]) {
     const { people, record } = shipped(era)

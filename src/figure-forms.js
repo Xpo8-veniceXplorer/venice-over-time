@@ -13,6 +13,7 @@ import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
  * @property {number} heightM The standing height, from the soles to the top of the head.
  * @property {'skirt' | 'hose'} dress A skirt to the ankles, or hose or trousers.
  * @property {number} [coatShare] How far a tunic or coat reaches down the legs, as a share of their length.
+ * @property {number} [hoeWidthM] Cutting width of the early garden hoe, in metres.
  * @property {boolean} [hat]
  * @property {string[]} [dressTones] Alternate colours for the top of a pedestrian’s outfit.
  * @property {{skin: string, hair: string, top: string, bottom: string, prop?: string, load?: string}} colours
@@ -265,6 +266,15 @@ export function figureTriangles(form, motion = 0, alternate = false) {
       break
     }
     case 'hoe': {
+      if (!form.hoeWidthM) {
+        // Later island growers keep their broad, long-handled tool.
+        const hands = [tip([-0.05 * H, 0.22 * H, hipZ + 0.06 * H]), tip([0.05 * H, 0.18 * H, hipZ + 0.18 * H])]
+        arms(hands[0], hands[1], false)
+        const blade = [0, 0.95 * H * 0.75, 0.03 + motion * 0.2]
+        limb(hands[1], blade, 0.035, prop)
+        box(blade[0], blade[1], blade[2] - 0.03, blade[2] + 0.03, 0.32, 0.08, prop)
+        break
+      }
       // A blade about as wide as the Belmonte hoe, thinning towards the cutting edge.
       // Keep both palms on the shaft as the gardener lifts it clear of the bed.
       const edge = motion * 0.2
@@ -274,7 +284,7 @@ export function figureTriangles(form, motion = 0, alternate = false) {
       reachTo(1, grip)
       reachTo(-1, along(0.22))
       limb(along(-0.12), socket, 0.035, prop)
-      frustum(0, socket[1], edge, socket[2], 0.12, 0.008, 0.05, 0.028, '#554e44',
+      frustum(0, socket[1], edge, socket[2], form.hoeWidthM, 0.008, 0.05, 0.028, '#554e44',
         ([x, y, z]) => [x, y - (socket[2] - z) * 0.5, z])
       break
     }
