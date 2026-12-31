@@ -158,7 +158,7 @@ The empty layer does not mean that either place was empty. The [Torcello and Lio
 
 The conjectural settlement draws gardens and stock pens beside its houses ([land and water use](../early/pre1000/land-and-water-use.md)). The model aims for a gardener with a hoe in seven gardens out of ten and a herder with a staff in four pens out of five. Gardens and vineyards lay beside the houses of the parishes ([Bortolami](https://www.treccani.it/enciclopedia/l-agricoltura_(Storia-di-Venezia)/)), and sheep and goats were kept by the house for milk and wool ([Fecchio 2023](https://hdl.handle.net/11577/3499594)). These people go with the settlement when it is switched off. By c. 1100 a market of shops stood on the Rialto bank, recorded in 1051 and 1097 ([Agazzi](https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf)), and porters work there.
 
-The place cards open ten close views with 21 participants. Each view turns on People and uses the working water level. Visits that depend on the settlement also show its houses and plots. The movements, loads and group sizes illustrate possible work. No source locates any of these exchanges.
+The place cards open ten close views with 21 participants. **Work scene record** opens the lead participant’s card directly, including the sources and grades. With the keyboard, press Tab after the view button and then Enter. Each view turns on People and uses the working water level. Visits that depend on the settlement also show its houses and plots. The movements, loads and group sizes illustrate possible work. No source locates any of these exchanges.
 
 | Edition | Where to look | What the illustration adds |
 | --- | --- | --- |

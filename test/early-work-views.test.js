@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
-import { earlyStory } from '../src/early-reader.js'
+import { earlyStory, earlyWorkPerson } from '../src/early-reader.js'
 import { earlyWorkView } from '../src/early-work-views.js'
 import { isComparisonCamera, reviewCamera } from '../src/review-cameras.js'
 import { readState, stateURL } from '../src/state.js'
@@ -32,7 +33,12 @@ test('only the ten dated place cards have a work view', () => {
 
 for (const [era, place, center] of targets) {
   test(`${era} ${place} opens on the workers after shared link rounding in both languages`, () => {
-    const { label, camera } = earlyWorkView(era, place)
+    const { label, camera, action } = earlyWorkView(era, place)
+    const baked = JSON.parse(readFileSync(new URL(`../public/city/people/${era}.json`, import.meta.url), 'utf8'))
+    const person = earlyWorkPerson(baked, action)
+    assert.deepEqual(person.work, { action, index: 0 })
+    const [lng, lat] = person.coordinate
+    assert.ok(Math.hypot((lng - center[0]) * 78000, (lat - center[1]) * 111000) < 5, person.id)
     assert.deepEqual(camera.center, center)
     assert.equal(camera.zoom, 18)
     assert.ok(camera.pitch > 0 && camera.pitch <= 60)
@@ -47,6 +53,7 @@ for (const [era, place, center] of targets) {
       const story = earlyStory(edition, card, nearestObservation(card, edition.year), reopened, locale, path)
       assert.equal(story.match(/data-approach="early-work"/g)?.length, 1)
       assert.ok(story.split('</section>')[0].includes(`data-approach="early-work">${label[locale]}</button>`))
+      assert.ok(story.includes(`data-work-record="${action}">${locale === 'it' ? 'Scheda della scena' : 'Work scene record'}</button>`))
       assert.equal(link.pathname, path)
       assert.equal(reopened.era, era)
       assert.equal(reopened.place, place)

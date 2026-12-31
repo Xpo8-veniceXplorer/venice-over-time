@@ -840,6 +840,20 @@ function openBovolo() {
   })
 }
 
+async function openWorkRecord(action) {
+  const token = revision
+  const request = ++earlyReaderAction
+  try {
+    const response = await fetch(releasePath(`/city/people/${state.era}.json`))
+    if (!response.ok) throw new Error(response.statusText)
+    const data = await response.json()
+    if (token === revision && request === earlyReaderAction && !infoControl.open)
+      openFeatureRecord('person', { person: earlyReader.earlyWorkPerson(data, action) })
+  } catch {
+    if (token === revision && request === earlyReaderAction) $('notice').textContent = rt.inspectorUnavailable
+  }
+}
+
 function openEarlyReview(featureId = '', focus = false) {
   if (state.terrainReference) return
   return showEarlyReader(reader => reader.earlyReview(findEra(), state, locale, featureId),
@@ -987,6 +1001,7 @@ document.addEventListener('click', (event) => {
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
   })
   if (button.dataset.earlyTerrain) return openEarlyTerrain(button.dataset.earlyTerrain, true)
+  if (button.dataset.workRecord) return openWorkRecord(button.dataset.workRecord)
   if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature, Boolean(button.closest('#info')))
   if (button.dataset.earlyBlock) return showEarlyReader(reader => reader.earlyBlockCard(button.dataset.earlyBlock, findEra(), locale), '.review-panel h3')
   if (button.hasAttribute('data-review')) {

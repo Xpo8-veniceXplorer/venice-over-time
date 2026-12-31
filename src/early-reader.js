@@ -6,6 +6,7 @@ import { copy } from './copy.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlyReviewRows } from './early-review.js'
 import { earlyWorkView } from './early-work-views.js'
+import { personEvidence, personPlacement } from './people-evidence.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
@@ -621,6 +622,13 @@ export function earlyEditionNotes(era, locale) {
     <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`
 }
 
+// The lead participant’s card describes the shared action. The place card also opens it by keyboard.
+export function earlyWorkPerson({ record, people }, action) {
+  const { actors } = record.encounters.find(scene => scene.action === action)
+  const row = people.find(([id]) => id === actors[0].id)
+  return personEvidence(record, personPlacement(row))
+}
+
 export function earlyStory(era, place, observation, state, locale, terrainHref, area = undefined) {
   const t = copy[locale]
   const terrainLink = `<a class="notes" data-early-reference href="${h(terrainHref)}">${icon('swap')}${
@@ -678,7 +686,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${storyCitation(observation.url, locale === 'it' ? observation.sourceIt ?? observation.source : observation.source)}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
     ${donatoCard}${donatoView}
-    ${work ? `<button class="notes" data-approach="early-work">${h(work.label[locale])}</button>` : ''}`
+    ${work ? `<button class="notes" data-approach="early-work">${h(work.label[locale])}</button>
+      <button class="notes" data-work-record="${h(work.action)}">${locale === 'it' ? 'Scheda della scena' : 'Work scene record'}</button>` : ''}`
   const sources = `${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
     ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'

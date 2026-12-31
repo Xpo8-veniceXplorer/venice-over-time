@@ -25,6 +25,16 @@ for (const [path, era, place, label, camera, settlement] of [
     expect(params.get('water')).toBe('working')
     expect(params.get('settlement')).toBe(settlement)
     expect(params.has('people')).toBe(false)
+
+    await button.press('Tab')
+    const record = story.getByRole('button', { name: path === '/' ? 'Work scene record' : 'Scheda della scena' })
+    await expect(record).toBeFocused()
+    await record.press('Enter')
+    const person = page.locator('#info[open] [data-person-record]')
+    await expect(person).toContainText(path === '/' ? 'gathers cuttings' : 'fila')
+    await expect(person).toContainText(era + ' / ' + era)
+    await page.keyboard.press('Escape')
+    await expect(record).toBeFocused()
   })
 }
 
