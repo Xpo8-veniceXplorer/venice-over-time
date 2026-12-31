@@ -14,10 +14,10 @@ const targets = [
   ['c840', 'palazzo-ducale', [12.3422852, 45.435231]],
   ['c1000', 'early-torcello', [12.4172763, 45.4976726]],
   ['c1050', 'ponte-di-rialto', [12.3351812, 45.4392061]],
-  ['c1100', 'ponte-di-rialto', [12.3352721, 45.4386295]],
+  ['c1100', 'ponte-di-rialto', [12.33524, 45.43863]],
   ['c1100', 'early-san-nicolo-al-lido', [12.3802262, 45.4277734]],
   ['c1120', 'ponte-di-rialto', [12.33471135, 45.43857685]],
-  ['c1160', 'ponte-di-rialto', [12.3350819, 45.4389006]],
+  ['c1160', 'ponte-di-rialto', [12.33505, 45.43888]],
   ['c1200', 'ponte-di-rialto', [12.33462, 45.43755]],
   ['c1346', 'ponte-di-rialto', [12.335733, 45.4388423]],
 ]
@@ -42,7 +42,7 @@ for (const [era, place, center] of targets) {
     const [lng, lat] = person.coordinate
     assert.ok(Math.hypot((lng - center[0]) * 78000, (lat - center[1]) * 111000) < 5, person.id)
     assert.deepEqual(camera.center, center)
-    assert.equal(camera.zoom, 18)
+    assert.ok(camera.zoom >= 20.5 && camera.zoom <= 21)
     assert.ok(camera.pitch > 0 && camera.pitch <= 60)
     for (const [locale, path] of [['en', '/'], ['it', '/it/']]) {
       const card = placeForEra(era, place, locale)

@@ -6,7 +6,7 @@ import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, nearestObservation, normalized, withHistory } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, arrivalPlace, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, chooseHarbour, chooseTorcello, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, restoreChoices, savedChoices, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, arrivalPlace, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, chooseHarbour, chooseTorcello, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, restoreChoices, savedChoices, stateURL, torcelloHouseReading, waterLevels, zoomLimit } from './state.js'
 import { hasPeople, showPeople } from './people-switch.js'
 import { earlyWorkView } from './early-work-views.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
@@ -742,6 +742,9 @@ function clearFrame() {
 }
 function setView(view) {
   state.view = view
+  // The URL is recorded before the map switches editions and applies its new zoom limit.
+  const limit = zoomLimit(state.era, view)
+  if (state.camera.zoom > limit) state.camera = { ...state.camera, zoom: limit }
   if (view !== '3d') state.todaySplit = false
   if (view === 'split') state.split = surveySplit
 }
@@ -787,7 +790,7 @@ function selectPlace(id) {
     const [west, south, east, north] = earlyBounds
     center = [Math.min(east, Math.max(west, center[0])), Math.min(north, Math.max(south, center[1]))]
   }
-  state.camera = { ...state.camera, ...(state.view === '3d' && p.camera), center }
+  state.camera = { ...state.camera, zoom: Math.min(18, state.camera.zoom), ...(state.view === '3d' && p.camera), center }
   record(true)
   ignoreMove = true
   map?.move(state.camera, state.frame)

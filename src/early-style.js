@@ -1,6 +1,7 @@
 import medievalWaterwayBanks from '../research/data/early-lagoon/waterway-banks.json' with { type: 'json' }
 import { drawsEarlyBlocks, earlyBlockLayers } from './early-block-groups.js'
 import { earlyLandscape } from './early-landscape.js'
+import { earlyDetailZoom } from './early-work-views.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
 import { arsenaleMeshIds } from './early-arsenale-ids.js'
@@ -58,6 +59,8 @@ function metres(value, minimum = 0, maximum = Infinity) {
   const width = cap > 9 && cap < 18
     ? ['interpolate', ['exponential', 2], ['zoom'], 9, at(9), cap, at(cap), 18, at(18)]
     : ['interpolate', ['exponential', 2], ['zoom'], 9, at(9), 18, at(18)]
+  // Preserve the original blend up to 18, then keep the same width in metres near the workers.
+  if (cap > 18) width.push(earlyDetailZoom, at(earlyDetailZoom))
   return width
 }
 
@@ -65,7 +68,7 @@ function metres(value, minimum = 0, maximum = Infinity) {
  * pixels. `metres` instead blends its minimum into every width up to zoom 18. */
 function metresAtLeast(value, minimum, maximum = Infinity) {
   const zoom = (/** @type {number} */ pixels) => Math.log2(pixels * 54900 / value)
-  const top = Math.min(18, zoom(maximum))
+  const top = Math.min(earlyDetailZoom, zoom(maximum))
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const width = ['interpolate', ['exponential', 2], ['zoom'], zoom(minimum), minimum, top, value * 2 ** top / 54900]
   return width
@@ -77,7 +80,7 @@ function metresAtLeast(value, minimum, maximum = Infinity) {
 function groundOffset(metres, [east, north]) {
   const length = Math.hypot(east, north)
   const at = (/** @type {number} */ zoom) => [east, -north].map(value => metres * value / length * 2 ** zoom / 54900)
-  return ['interpolate', ['exponential', 2], ['zoom'], 12, ['literal', at(12)], 18, ['literal', at(18)]]
+  return ['interpolate', ['exponential', 2], ['zoom'], 12, ['literal', at(12)], earlyDetailZoom, ['literal', at(earlyDetailZoom)]]
 }
 // Wide shore strokes stay within the GeoJSON tiles' 128-pixel buffer, so they do
 // not end at tile edges: half of a 240-pixel line reaches 120 pixels.

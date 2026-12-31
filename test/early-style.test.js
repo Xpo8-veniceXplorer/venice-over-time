@@ -184,6 +184,10 @@ test('zoomed out over the whole lagoon, shores stay soft and ground keeps its te
     assert.ok(Math.abs(at('early-shallows-0', 'line-width', zoom) - pixels(120, zoom)) < 0.01, `${zoom}`)
     assert.ok(Math.abs(at('early-ground-fade', 'line-width', zoom) - pixels(26, zoom)) < 0.01, `${zoom}`)
   }
+  for (const zoom of [18, 20.5, 21]) {
+    assert.ok(Math.abs(at('early-ground-fade', 'line-width', zoom) - pixels(26, zoom)) < 0.01)
+    assert.ok(Math.abs(at('early-site-shadow', 'line-offset', zoom) - pixels(4, zoom)) < 0.01)
+  }
   assert.equal(at('early-landscape-ink', 'line-opacity', 16, { kind: 'marsh' }), 0.22)
 })
 

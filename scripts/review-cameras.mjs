@@ -244,7 +244,7 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     ])
     if (!response?.ok()) throw new Error(`Saved view unavailable: ${link.href}`)
     const geography = page.locator('#geography[aria-busy="false"]')
-    await geography.waitFor({timeout:30000})
+    await geography.waitFor()
     await geography.locator('canvas.maplibregl-canvas').waitFor()
     if (await page.locator('#map-status').isVisible()) throw new Error(await page.locator('#map-status').innerText())
     const shown = new URL(page.url()).searchParams
@@ -319,6 +319,8 @@ export async function generateReviewGallery(address, directory, plan = plannedRe
   const records = []
   try {
     const page = await browser.newPage({viewport})
+    // On a shared software renderer the dense market and its people can take over 30 seconds to draw.
+    page.setDefaultTimeout(120000)
     for (const {photos, ...record} of plan) {
       const captures = []
       for (const photo of photos) captures.push(await capture(page, base, root, record.era, photo))

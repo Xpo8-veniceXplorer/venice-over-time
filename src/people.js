@@ -280,12 +280,15 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       dirty = false
       if (motionPreference.matches || document.hidden) return
       const { clientWidth, clientHeight } = map.getCanvas()
+      const zoom = map.getZoom()
+      const closeScale = zoom > 18 ? 512 * 2 ** zoom * scale : 0
       for (const batch of batches) {
         batch.active.length = 0
         batch.visible.forEach(({ placement }, i) => {
           const { x, y } = map.project(placement.coordinate)
-          // Include a walk just inside the edge of the canvas.
-          if (x >= -40 && x <= clientWidth + 40 && y >= -40 && y <= clientHeight + 40) batch.active.push(i)
+          // A walk may start off-screen. At the closest zoom even a single metre spans 38 px.
+          const pad = Math.max(40, (Math.abs(placement.walkM) + 2) * closeScale)
+          if (x >= -pad && x <= clientWidth + pad && y >= -pad && y <= clientHeight + pad) batch.active.push(i)
         })
       }
       running = batches.some(batch => batch.active.length)

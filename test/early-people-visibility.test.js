@@ -72,7 +72,7 @@ function mount(t, baked, coordinate, settlement, options = {}) {
       if (child.isMesh && child.count !== 0) assert.fail(`still visible: ${child.name}`)
     })
   }
-  return { scene, dots, figures, move, east, media, checkMotion, onlyDots }
+  return { map, scene, dots, figures, move, east, media, checkMotion, onlyDots }
 }
 
 function participants(id, action) {
@@ -82,6 +82,19 @@ function participants(id, action) {
 }
 
 const position = mesh => new Vector3().setFromMatrixPosition(mesh.getMatrixAt(0, new Matrix4()))
+
+test('at close range a carrier keeps moving when the start of the walk is off the screen', t => {
+  const baked = participants('c1120', 'collect')
+  const porter = personPlacement(baked.people[0])
+  const { map, move, checkMotion } = mount(t, baked, porter.coordinate, true)
+  // At zoom 21 the 6 m walks cross the edge even if they start 150 px outside it.
+  map.project = () => ({ x: -150, y: 100 })
+  move(21)
+  checkMotion(true)
+  map.project = () => ({ x: -500, y: 100 })
+  move(21)
+  checkMotion(false)
+})
 
 test('the bale rests on the relief, moves with the porter, and opens the same record from either position', t => {
   const id = 'c1120'

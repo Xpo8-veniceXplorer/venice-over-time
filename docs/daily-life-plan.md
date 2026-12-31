@@ -25,7 +25,7 @@ Use the [1500 people record](../research/data/people/1500.json) to pick particip
 
 **Give the market a rhythm.** At the quay, loads arrive in bursts. At a stall, customers linger. On the approaches most people keep moving. Let a quiet stall reopen while its neighbour is busy. Use a stable offset per group and coordinate only people sharing an action. In a short visit the reader should see a delivery, a choice and a departure without seeing the whole market reset. These beats can overlap without adding a time-of-day control.
 
-**Make the work visible.** At zoom 18 a standing person is about eight pixels tall. Put the shape of the load, the turn of the body and the space between people ahead of finger gestures. Try the baskets, tubs and stacks first. Add counters, awnings, scales or permanent fixtures only where the edition supports their form and position. Keep the bank, bridge and shop fronts visible from the existing map angles.
+**Make the work visible.** At zoom 18 a standing person is about eight pixels tall. The early work buttons move in to zoom 21, or 20.5–20.75 to fit the longer walks on a small screen. The 3D views from c. 700 to c. 1346 can be shared at this scale. Put the shape of the load, the turn of the body and the space between people ahead of finger gestures. Try the baskets, tubs and stacks first. Add counters, awnings, scales or permanent fixtures only where the edition supports their form and position. Keep the bank, bridge and shop fronts visible from the existing map angles.
 
 ## Follow the market through time
 

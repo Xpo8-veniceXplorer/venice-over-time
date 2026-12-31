@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test'
 
-for (const [path, era, place, label, camera, settlement] of [
-  ['/', 'c700', 'early-torcello', 'See the gardeners', '12.41773,45.49711,18.00,55.0,32.0', null],
-  ['/it/', 'c1160', 'ponte-di-rialto', 'Vedi la breve fila', '12.33508,45.43890,18.00,55.0,42.0', 'hidden'],
+for (const [path, era, place, label, camera, settlement, text] of [
+  ['/', 'c700', 'early-torcello', 'See the gardeners', '12.41773,45.49711,21.00,55.0,32.0', null, 'gathers cuttings'],
+  ['/it/', 'c1160', 'ponte-di-rialto', 'Vedi la breve fila', '12.33505,45.43888,20.75,55.0,42.0', 'hidden', 'fila'],
+  ['/', 'c1346', 'ponte-di-rialto', 'See the basket of fish', '12.33573,45.43884,21.00,55.0,47.0', null, 'basket of fish'],
 ]) {
   test(`${era} work button shows people at ${place} and restores settlement only where needed`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -13,7 +14,8 @@ for (const [path, era, place, label, camera, settlement] of [
     await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
     await expect(toggle).toBeVisible()
     await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-    await expect(story.locator('#early-settlement')).toHaveValue('hidden')
+    if (era === 'c1346') await expect(story.locator('#early-settlement')).toHaveCount(0)
+    else await expect(story.locator('#early-settlement')).toHaveValue('hidden')
     await expect(story.locator('#early-water')).toHaveValue('high')
 
     await button.press('Enter')
@@ -31,12 +33,29 @@ for (const [path, era, place, label, camera, settlement] of [
     await expect(record).toBeFocused()
     await record.press('Enter')
     const person = page.locator('#info[open] [data-person-record]')
-    await expect(person).toContainText(path === '/' ? 'gathers cuttings' : 'fila')
+    await expect(person).toContainText(text)
     await expect(person).toContainText(era + ' / ' + era)
     await page.keyboard.press('Escape')
     await expect(record).toBeFocused()
   })
 }
+
+test('leaving a close work view respects the other edition’s scale and Back restores the scene', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const camera = '12.41773,45.49711,21.00,55.0,32.0'
+  const saved = () => new URL(page.url()).searchParams.get('cam')
+  const ready = () => expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
+  await page.goto('/?era=c700&place=early-torcello&view=3d&cam=' + camera)
+  await ready()
+  expect(saved()).toBe(camera)
+  await page.locator('#date').selectOption('c540')
+  await ready()
+  expect(saved()).toBe(camera.replace('21.00', '18.00'))
+  await page.goBack()
+  await expect(page.locator('#date')).toHaveValue('c700')
+  await ready()
+  expect(saved()).toBe(camera)
+})
 
 test('421 and c. 540 have no people switch in 3D', async ({ page }) => {
   await page.goto('/?era=421&view=3d')
