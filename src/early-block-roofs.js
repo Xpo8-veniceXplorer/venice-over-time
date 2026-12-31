@@ -439,19 +439,12 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     for (let z = 2; height && z < positions.length; z += 3) positions[z] += height
     return positions
   }
-  /** @type {Map<number, number>} */
-  const heights = new Map()
-  /** The ground under a point in local metres, read once a build for each millimetre. @param {number} x @param {number} y */
+  /** The ground under a point in local metres. @param {number} x @param {number} y */
   const groundAt = (x, y) => {
     if (!ground) return 0
-    const key = Math.round(x * 1000) * 2 ** 26 + Math.round(y * 1000)
-    let height = heights.get(key)
-    if (height === undefined) {
-      const { lng, lat } = new maplibregl.MercatorCoordinate(origin.x + x * scale, origin.y - y * scale, 0).toLngLat()
-      height = ground([lng, lat])
-      heights.set(key, height)
-    }
-    return height
+    if (ground.mercator) return ground.mercator(origin.x + x * scale, origin.y - y * scale)
+    const { lng, lat } = new maplibregl.MercatorCoordinate(origin.x + x * scale, origin.y - y * scale, 0).toLngLat()
+    return ground([lng, lat])
   }
   /** Lift each point by the ground under it. @param {number[]} positions @param {number} [above] */
   const drape = (positions, above = 0) => {
