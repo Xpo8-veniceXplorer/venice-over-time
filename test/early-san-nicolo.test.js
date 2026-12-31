@@ -25,8 +25,8 @@ function inRing([x, y], ring) {
 test('the San Nicolò place opens the basilica record in each dated edition in both languages', () => {
   const evidence = {
     c1100: ['san-nicolo-history', /1053–1063.*service wing.*ashore.*boat channel.*hypothesis.*No source securely locates a landing/, /1053–1063.*ala di servizio.*a terra.*cavana.*ipotesi.*con certezza un approdo/],
-    c1120: ['san-nicolo-history', /kitchens and refectory/, /cucine e il refettorio/],
-    c1160: ['san-nicolo-survey', /beam seats/, /appoggi delle travi/],
+    c1120: ['san-nicolo-history', /kitchens and refectory.*1496.*east wing.*extended southwards/, /cucine e il refettorio.*1496.*prolungare l’ala orientale verso sud/],
+    c1160: ['san-nicolo-survey', /beam seats.*9 m.*6\.77 m.*no reference level/, /appoggi delle travi.*9 m.*6,77 m.*Non indica il livello di riferimento/],
     c1200: ['san-nicolo-survey', /north apse is a reconstruction/, /abside nord è ipotetica/],
     c1346: ['corner-1758-san-nicolo', /Great Council.*1316/, /1316.*Maggior Consiglio/],
   }
@@ -107,8 +107,8 @@ test('San Nicolò is a selectable basilica on its own ground in both medieval sc
 
 test('the c. 1120 card locates the probable kitchens and distinguishes the later extension', () => {
   for (const [locale, location] of [
-    ['en', /South of the basilica.*east wing probably stood.*may have housed the kitchens.*garden from the north/],
-    ['it', /A sud delle absidi è probabile.*ala orientale.*Forse ospitava le cucine.*orto da nord/],
+    ['en', /South of the basilica.*east wing probably stood.*may have housed the kitchens.*1496.*east wing.*extended southwards.*garden from the north/],
+    ['it', /A sud delle absidi è probabile.*ala orientale.*Forse ospitava le cucine.*1496.*prolungare l’ala orientale verso sud.*orto da nord/],
   ]) {
     const card = earlyFeatureCard(sanNicoloId, 'c1120', undefined, locale)
     assert.match(card, location)
