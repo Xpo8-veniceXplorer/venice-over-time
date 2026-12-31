@@ -558,6 +558,14 @@ export function earlyStyle(eraId, {
       // Open plots, yards and gardens carry the garden texture over their tint.
       blockLayers.splice(blockLayers.findIndex(layer => layer.id === 'early-block-plots') + 1, 0,
         ...textureLayer('plot', ['==', ['get', 'kind'], 'open-plot'], 0.85, 'early-blocks'))
+    } else {
+      // Each plot carries the surface of its own use over its tint, so no pen reads as cultivated ground. The plots'
+      // own filter leaves out at high water those the model shows as marsh. A plot without a use keeps its plain tint.
+      const plots = blockLayers.findIndex(layer => layer.id === 'early-block-plots')
+      const { filter } = /** @type {import('maplibre-gl').FillLayerSpecification} */ (blockLayers[plots])
+      blockLayers.splice(plots + 1, 0, ...['garden', 'vineyard', 'pen'].flatMap(use =>
+        textureLayer(use, /** @type {import('maplibre-gl').ExpressionSpecification} */ (
+          ['all', filter, ['==', ['get', 'use'], use]]), 0.85, 'early-blocks')))
     }
     style.layers.push(...blockLayers)
   }

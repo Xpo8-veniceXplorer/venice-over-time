@@ -551,6 +551,105 @@ const textures = {
       context.globalAlpha = 1
     },
   },
+  // The plots of the conjectural settlement, c. 700 to c. 1160, a few metres wide and drawn over their own tints.
+  // Each surface fills its tile evenly, so the smallest plot still shows it. Illustrative: no crop or row is recorded.
+  // Garden: raised beds in short rows, patch by patch, with soil between them.
+  garden: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const next = random(91)
+      const mottle = noise(size, 10, 92, 3)
+      const green = hex('#5f6d3b')
+      const earth = hex('#7a6447')
+      paintField(context, size, 2, (x, y) => {
+        const v = mottle(x, y)
+        return v < 0.48 ? [green, Math.min(0.2, (0.48 - v) * 0.9)] : v > 0.54 ? [earth, Math.min(0.24, (v - 0.54) * 1.1)] : null
+      })
+      paintGrain(context, size, ratio, 0.05, 93)
+      context.lineCap = 'round'
+      const patch = 32
+      const spacing = near ? 5.2 : 4
+      for (let x = 0; x < size; x += patch) {
+        for (let y = 0; y < size; y += patch) {
+          const upright = next() > 0.5
+          for (let row = spacing / 2; row < patch - 1; row += spacing) {
+            const from = 2 + next() * 2
+            const to = patch - 2 - next() * 3
+            // The soil beside each bed, then the bed.
+            for (const [style, width, shift] of near
+              ? [['rgba(92, 72, 48, 0.4)', 1.4, 2], ['rgba(70, 90, 44, 0.5)', 2.2, 0]]
+              : [['rgba(70, 90, 44, 0.32)', 1.5, 0]]) {
+              context.strokeStyle = style
+              context.lineWidth = width
+              context.beginPath()
+              if (upright) {
+                context.moveTo(x + row + shift, y + from)
+                context.lineTo(x + row + shift, y + to)
+              } else {
+                context.moveTo(x + from, y + row + shift)
+                context.lineTo(x + to, y + row + shift)
+              }
+              context.stroke()
+            }
+          }
+        }
+      }
+    },
+  },
+  // Vineyard: long unbroken rows of leaf, wider apart than the garden beds, with bare soil between.
+  vineyard: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const next = random(101)
+      const spacing = near ? 8 : 5.12
+      paintGrain(context, size, ratio, 0.05, 103)
+      for (let row = spacing / 2; row < size; row += spacing) {
+        context.fillStyle = 'rgba(176, 150, 108, 0.42)'
+        context.fillRect(0, row + spacing * 0.22, size, spacing * 0.42)
+        for (let x = 0; x < size; x += near ? 2.4 : 2) {
+          const r = near ? 1.3 + next() * 0.8 : 0.9 + next() * 0.3
+          const oy = row - spacing * 0.1 + (next() - 0.5) * 0.8
+          const alpha = near ? 0.34 + next() * 0.2 : 0.3
+          wrapped(size, x, oy, r + 1, (cx, cy) => {
+            context.globalAlpha = alpha
+            context.fillStyle = '#44522c'
+            context.beginPath()
+            context.arc(cx, cy, r, 0, Math.PI * 2)
+            context.fill()
+          })
+        }
+        context.globalAlpha = 1
+      }
+    },
+  },
+  // Stock pen: trampled, dunged earth, pale where it is worn and dark where it is wet, pocked by hooves. Nothing grows.
+  pen: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const next = random(111)
+      const mottle = noise(size, 12, 112, 3)
+      const dung = hex('#54402c')
+      const worn = hex('#d9c6a2')
+      paintField(context, size, 2, (x, y) => {
+        const v = mottle(x, y)
+        return v < 0.49 ? [dung, Math.min(0.36, (0.49 - v) * 1.8)] : v > 0.55 ? [worn, Math.min(0.26, (v - 0.55) * 1.3)] : null
+      })
+      paintGrain(context, size, ratio, 0.07, 113)
+      for (let i = 0; i < (near ? 2200 : 700); i++) {
+        const x = next() * size
+        const y = next() * size
+        const r = 0.45 + next() * (near ? 0.6 : 0.25)
+        context.globalAlpha = 0.16 + next() * 0.26
+        context.fillStyle = '#48351f'
+        wrapped(size, x, y, r + 1, (cx, cy) => {
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      context.globalAlpha = 1
+    },
+  },
 }
 
 /** @type {Map<number, {index: object, sheet: OffscreenCanvas}>} */
