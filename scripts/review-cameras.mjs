@@ -233,8 +233,14 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     if (/\/(modern\/|city\/(tiles\/|revisions\.geojson$)|roofscape\/)/.test(path)) modernRequests.push(path)
   }
   if (water) page.on('request', watchRequests)
+  const work = approach.startsWith('work ')
   try {
-    const response = await page.goto(link.href, {waitUntil:'domcontentloaded'})
+    // The static pose makes two captures comparable. People load separately from the terrain.
+    if (work) await page.emulateMedia({reducedMotion:'reduce'})
+    const [people, response] = await Promise.all([
+      work && page.waitForResponse(r => new URL(r.url()).pathname.endsWith(`/city/people/${eraId}.json`)),
+      page.goto(link.href, {waitUntil:'domcontentloaded'}),
+    ])
     if (!response?.ok()) throw new Error(`Saved view unavailable: ${link.href}`)
     const geography = page.locator('#geography[aria-busy="false"]')
     await geography.waitFor({timeout:30000})
@@ -245,6 +251,11 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
         await page.locator('[data-mode="3d"]').getAttribute('aria-pressed') !== 'true' ||
         ['place', 'area', 'cam', 'frame', 'trace', 'arcades'].some(key => shown.get(key) !== link.searchParams.get(key))) {
       throw new Error(`Saved view changed on reopening: ${link.href}\nOpened ${page.url()}`)
+    }
+    if (work) {
+      if (!people.ok() || await people.finished() || await page.locator('#people-toggle').getAttribute('aria-pressed') !== 'true')
+        throw new Error('Missing workers in ' + link.href)
+      await page.evaluate(() => new Promise(resolve => globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(resolve))))
     }
     if (trace) await page.locator('#review-key [data-open-trace]').filter({hasText:trace}).waitFor()
     const area = await geography.boundingBox()
@@ -287,6 +298,7 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     return {approach, file, ...(frame ? {frame} : {camera}), url:link.href, ...(source && {source}), ...(caption && {caption}), ...early}
   } finally {
     if (water) page.off('request', watchRequests)
+    if (work) await page.emulateMedia({reducedMotion:null})
   }
 }
 
