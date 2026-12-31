@@ -265,12 +265,17 @@ export function figureTriangles(form, motion = 0, alternate = false) {
       break
     }
     case 'hoe': {
-      // A long-handled hoe or rake reaching the ground ahead.
-      const hands = [tip([-0.05 * H, 0.22 * H, hipZ + 0.06 * H]), tip([0.05 * H, 0.18 * H, hipZ + 0.18 * H])]
-      arms(hands[0], hands[1], false)
-      const blade = [0, 0.95 * H * 0.75, 0.03 + motion * 0.2]
-      limb(hands[1], blade, 0.035, prop)
-      box(blade[0], blade[1], blade[2] - 0.03, blade[2] + 0.03, 0.32, 0.08, prop)
+      // A blade about as wide as the Belmonte hoe, thinning towards the cutting edge.
+      // Keep both palms on the shaft as the gardener lifts it clear of the bed.
+      const edge = motion * 0.2
+      const socket = [0, 0.735 * H, edge + 0.13]
+      const grip = tip([0, 0.25 * H, hipZ + 0.135 * H])
+      const along = share => grip.map((v, i) => v + (socket[i] - v) * share)
+      reachTo(1, grip)
+      reachTo(-1, along(0.22))
+      limb(along(-0.12), socket, 0.035, prop)
+      frustum(0, socket[1], edge, socket[2], 0.12, 0.008, 0.05, 0.028, '#554e44',
+        ([x, y, z]) => [x, y - (socket[2] - z) * 0.5, z])
       break
     }
     case 'staff': {

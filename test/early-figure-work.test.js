@@ -7,6 +7,32 @@ const colours = { skin: '#b98463', hair: '#3a2b20', top: '#7d4b33', bottom: '#4c
 const grips = { offer: 0.26, lower: 0.25, gather: 0.16 }
 const forms = [{ heightM: 1.55, dress: 'skirt' }, { heightM: 1.67, dress: 'hose', hat: true }]
 
+test('the hoe narrows at the shaft and both palms stay on it through the stroke', () => {
+  const form = { ...forms[1], pose: 'hoe', colours }
+  const geometry = figureGeometry(form, true)
+  const { position, color } = geometry.attributes
+  const [target] = geometry.morphAttributes.position
+  assert.equal(figureReach(form), 1.25)
+  for (const stroke of [0, 0.5, 1]) {
+    const palms = [new Box3(), new Box3()]
+    const edge = new Box3(), socket = new Box3(), shaft = new Box3()
+    for (let i = 0; i < position.count; i++) {
+      const p = new Vector3().fromBufferAttribute(position, i).lerp(new Vector3().fromBufferAttribute(target, i), stroke)
+      const hex = new Color().fromBufferAttribute(color, i).getHexString()
+      if (hex === '554e44') (p.z < stroke * 0.2 + 0.01 ? edge : socket).expandByPoint(p)
+      if (hex === 'ffffff') shaft.expandByPoint(p)
+      if (hex === 'b98463' && p.z < 1.16) palms[Number(p.z > 1)].expandByPoint(p)
+    }
+    const cutting = edge.getSize(new Vector3())
+    assert.ok(Math.abs(edge.min.z - stroke * 0.2) < 1e-6 && Math.abs(cutting.x - 0.12) < 1e-6)
+    assert.ok(cutting.y < socket.getSize(new Vector3()).y && cutting.x > socket.getSize(new Vector3()).x)
+    assert.ok(shaft.intersectsBox(socket))
+    const grip = palms[1].getCenter(new Vector3())
+    assert.ok(shaft.containsPoint(grip))
+    assert.ok(grip.lerp(socket.getCenter(new Vector3()), 0.22).distanceTo(palms[0].getCenter(new Vector3())) < 1e-6)
+  }
+})
+
 test('the shared loads move between the palms at the intended pickup and release heights', () => {
   for (const [pose, start, end] of [
     ['offer', [0, 0.39, 1], [0, 0.69, 1]],

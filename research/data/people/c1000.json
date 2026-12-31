@@ -70,6 +70,34 @@
         "it": "Giovanni Diacono, l’incendio del 976, in Monticolo, Cronache veneziane antichissime, 1890, p. 139"
       },
       "url": "https://archive.org/details/cronachevenezian00mont/page/139/mode/1up"
+    },
+    "basil-ii-bearers": {
+      "title": {
+        "en": "Menologion of Basil II, late tenth century, Vat.gr.1613, p. 306",
+        "it": "Menologio di Basilio II, fine del X secolo, Vat.gr.1613, p. 306"
+      },
+      "url": "https://digi.vatlib.it/view/MSS_Vat.gr.1613/0328"
+    },
+    "otto-iii-bearers": {
+      "title": {
+        "en": "Gospels of Otto III, Reichenau, c. 1000, Munich Clm 4453, image 66",
+        "it": "Evangeliario di Ottone III, Reichenau, 1000 circa, Monaco Clm 4453, immagine 66"
+      },
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb00096593?page=66"
+    },
+    "bari-bees": {
+      "title": {
+        "en": "Praise of the bees, Bari Exultet 1, early eleventh century",
+        "it": "Elogio delle api, Exultet 1 di Bari, inizio dell’XI secolo"
+      },
+      "url": "https://www.wga.hu/html_m/zgothic/miniatur/0951-000/3italia1.html"
+    },
+    "cavallo-exultet": {
+      "title": {
+        "en": "G. Cavallo, Exultet, 1995, on dating the Bari roll",
+        "it": "G. Cavallo, Exultet, 1995, sulla data del rotolo di Bari"
+      },
+      "url": "https://www.treccani.it/enciclopedia/exultet_(Enciclopedia-dell'-Arte-Medievale)/"
     }
   },
   "activities": {
@@ -399,6 +427,19 @@
           "it": "Il modello lascia spazio per chinarsi e posare il carico all’asciutto. Gli scavi datano le rive. Le dimensioni e l’involucro della balla sono indicativi."
         },
         "sourceIds": ["torcello-quays", "torcello-banks"]
+      },
+      "appearance": {
+        "grade": "C",
+        "reason": {
+          "en": "The short tunic and close leg coverings follow bearers in two manuscripts from around 1000 and a basket carrier on a slightly later roll from Bari. The manuscripts depict funeral processions and the roll shows beekeeping. The cut, cloth and colours at Torcello are unknown.",
+          "it": "La tunica corta e le gambe coperte da indumenti aderenti si ispirano ai portatori in due manoscritti del 1000 circa e a un uomo con un cesto in un rotolo barese poco più tardo. I manoscritti raffigurano cortei funebri e il rotolo mostra l’apicoltura. Taglio, stoffa e colori a Torcello sono ignoti."
+        },
+        "sourceIds": [
+          "basil-ii-bearers",
+          "otto-iii-bearers",
+          "bari-bees",
+          "cavallo-exultet"
+        ]
       }
     }
   ],

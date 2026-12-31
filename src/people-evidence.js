@@ -56,7 +56,7 @@ export function personEvidence(record, placement) {
     footprint: pose && encounter.footprint ? encounter.footprint : activity.grades.footprint,
     height: activity.grades.height,
     roof: { grade: 'N', reason: noRoof, sourceIds: [] },
-    appearance: activity.grades.appearance,
+    appearance: encounter?.appearance ?? activity.grades.appearance,
     // Island activities share a model across sites, but each delivery or harvest is dated locally.
     date: placement.rule.startsWith('island-') ? { ...activity.grades.date, sourceIds: position.sourceIds } : activity.grades.date,
   }

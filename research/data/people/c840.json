@@ -63,6 +63,27 @@
         "it": "Il testamento del vescovo Orso, 853, SAAME"
       },
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/"
+    },
+    "salzburg-months": {
+      "title": {
+        "en": "Labours of the months, Salzburg region, 818, Munich Clm 210, image 186",
+        "it": "Lavori dei mesi, area di Salisburgo, 818, Monaco Clm 210, immagine 186"
+      },
+      "url": "https://www.digitale-sammlungen.de/en/view/bsb00047183?page=186"
+    },
+    "grado-clothing": {
+      "title": {
+        "en": "Fortunatus of Grado, list of gifts, c. 825, SAAME Venezia 3",
+        "it": "Fortunato di Grado, elenco dei doni, 825 circa, SAAME Venezia 3"
+      },
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-3/"
+    },
+    "belmonte-hoe": {
+      "title": {
+        "en": "La Salvia, the Belmonte hoe, 2011, pp. 232–236, fig. 5",
+        "it": "La Salvia, la zappa di Belmonte, 2011, pp. 232–236, fig. 5"
+      },
+      "url": "https://web.archive.org/web/20231206200427id_/http://www.rmoa.unina.it/3138/1/lasalvia2011.pdf"
     }
   },
   "activities": {
@@ -96,11 +117,12 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Bent over a long-handled hoe reaching about 1.2 m ahead. Bortolami describes small Venetian plots worked with spade and hoe in the eleventh and twelfth centuries. No garden tool of this date has been read, so the hoe is carried back from that later evidence, and its size and the pose are illustrative. C.",
-            "it": "Chino su una zappa dal manico lungo che arriva circa 1,2 m davanti. Bortolami descrive piccoli appezzamenti veneziani lavorati a vanga e zappa nell’XI e XII secolo. Nessun attrezzo da orto di questa data è stato letto, perciò la zappa è ricavata da quella testimonianza più tarda, e la sua misura e la posa sono indicative. C."
+            "en": "Bortolami describes spades and hoes on Venetian plots in the eleventh and twelfth centuries. For the blade, about 12 cm wide and thinner at the edge, the model follows a Lombard-period hoe from Belmonte in Piedmont. The tool in the lagoon, the 1.2 m reach and the stroke are inferred.",
+            "it": "Bortolami descrive vanghe e zappe negli appezzamenti veneziani dell’XI e XII secolo. Per la lama, larga circa 12 cm e più sottile verso il taglio, il modello si ispira a una zappa di età longobarda da Belmonte in Piemonte. L’uso dell’attrezzo in laguna, la portata di 1,2 m e il gesto sono ipotetici."
           },
           "sourceIds": [
-            "bortolami-agriculture"
+            "bortolami-agriculture",
+            "belmonte-hoe"
           ]
         },
         "height": {
@@ -475,6 +497,17 @@
         },
         "sourceIds": [
           "dorigo-buildings"
+        ]
+      },
+      "appearance": {
+        "grade": "D",
+        "reason": {
+          "en": "The clothes are a placeholder. An image from the Salzburg region in 818 shows a reaper in a short tunic with covered legs. At Grado around 825 linen served for shirts and breeches for clerics. Neither source tells us how these neighbours dressed to work in a lagoon garden.",
+          "it": "Gli abiti sono provvisori. Un’immagine dell’818 dell’area di Salisburgo mostra un mietitore in tunica corta con le gambe coperte. A Grado verso l’825 si usò lino per camicie e brache destinate ai chierici. Le due fonti non dicono come si vestissero questi vicini per lavorare in un orto lagunare."
+        },
+        "sourceIds": [
+          "salzburg-months",
+          "grado-clothing"
         ]
       }
     },

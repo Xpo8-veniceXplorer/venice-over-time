@@ -56,6 +56,13 @@
         "it": "Rossi e altri, Palazzo Priuli Manfrin, 2023"
       },
       "url": "https://doi.org/10.5281/zenodo.10643179"
+    },
+    "belmonte-hoe": {
+      "title": {
+        "en": "La Salvia, the Belmonte hoe, 2011, pp. 232–236, fig. 5",
+        "it": "La Salvia, la zappa di Belmonte, 2011, pp. 232–236, fig. 5"
+      },
+      "url": "https://web.archive.org/web/20231206200427id_/http://www.rmoa.unina.it/3138/1/lasalvia2011.pdf"
     }
   },
   "activities": {
@@ -89,11 +96,12 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Bent over a long-handled hoe reaching about 1.2 m ahead. Bortolami describes small Venetian plots worked with spade and hoe in the eleventh and twelfth centuries. No garden tool of this date has been read, so the hoe is carried back from that later evidence, and its size and the pose are illustrative. C.",
-            "it": "Chino su una zappa dal manico lungo che arriva circa 1,2 m davanti. Bortolami descrive piccoli appezzamenti veneziani lavorati a vanga e zappa nell’XI e XII secolo. Nessun attrezzo da orto di questa data è stato letto, perciò la zappa è ricavata da quella testimonianza più tarda, e la sua misura e la posa sono indicative. C."
+            "en": "Bortolami describes spades and hoes on Venetian plots in the eleventh and twelfth centuries. For the blade, about 12 cm wide and thinner at the edge, the model follows a Lombard-period hoe from Belmonte in Piedmont. The tool in the lagoon, the 1.2 m reach and the stroke are inferred.",
+            "it": "Bortolami descrive vanghe e zappe negli appezzamenti veneziani dell’XI e XII secolo. Per la lama, larga circa 12 cm e più sottile verso il taglio, il modello si ispira a una zappa di età longobarda da Belmonte in Piemonte. L’uso dell’attrezzo in laguna, la portata di 1,2 m e il gesto sono ipotetici."
           },
           "sourceIds": [
-            "bortolami-agriculture"
+            "bortolami-agriculture",
+            "belmonte-hoe"
           ]
         },
         "height": {

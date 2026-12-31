@@ -25,6 +25,23 @@ const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
 const settlementFeatures = id => JSON.parse(readFileSync(new URL(`../research/data/early-settlement-${id}.geojson`, import.meta.url), 'utf8'))
   .features.map(({ properties }) => properties)
 const rialtoGroups = features => features.filter(({ kind, area }) => kind === 'block-group' && area === 'rivoalto')
+
+test('the dress comparisons belong only to the dated garden and bale scenes', () => {
+  for (const [era, action, grade, source] of [['c840', 'basket', 'D', 'Clm 210'], ['c1000', 'rest', 'C', 'Vat.gr.1613']]) {
+    const { people, record } = shipped(era)
+    const scene = record.encounters.find(group => group.action === action)
+    const ids = new Set(scene.actors.map(actor => actor.id))
+    for (const id of ids) {
+      const actor = personEvidence(record, personPlacement(people.find(row => row[0] === id)))
+      assert.equal(personGrade(actor, 'appearance'), grade)
+      for (const locale of ['en', 'it']) assert.ok(personCard(era, { person: actor }, locale).includes(source))
+      const other = people.find(row => row[1] === actor.activity && !ids.has(row[0]))
+      const neighbour = personEvidence(record, personPlacement(other))
+      assert.equal(personGrade(neighbour, 'appearance'), 'D')
+      assert.ok(!neighbour.sources.some(s => s.title.en.includes(source)))
+    }
+  }
+})
 // The working number of Rialto households, from the settlement's research inputs and not from the crowd's own reading: the
 // archipelago's recorded value, or the sum of its nuclei where the edition says so.
 const workingHouseholds = id => {
@@ -165,11 +182,14 @@ for (const id of editions) {
       assert.ok(['A', 'B', 'C'].includes(figure.position.grade) && bilingual(figure.position.reason), figure.id)
       for (const source of figure.position.sourceIds) cited.add(source)
     }
-    for (const { action, description, footprint } of data.encounters ?? []) {
+    for (const { action, description, footprint, appearance } of data.encounters ?? []) {
       if (description) assert.ok(bilingual(description), action)
-      if (!footprint) continue
-      assert.ok(footprint.grade === 'C' && bilingual(footprint.reason) && footprint.sourceIds.length, action)
-      for (const source of footprint.sourceIds) cited.add(source)
+      if (footprint) assert.equal(footprint.grade, 'C', action)
+      if (appearance) assert.ok(['C', 'D'].includes(appearance.grade), action)
+      for (const detail of [footprint, appearance].filter(Boolean)) {
+        assert.ok(bilingual(detail.reason) && detail.sourceIds.length, action)
+        for (const source of detail.sourceIds) cited.add(source)
+      }
     }
     for (const source of cited) {
       assert.ok(data.sources[source], `${id}: source ${source} is not listed`)
