@@ -569,16 +569,17 @@ const textures = {
       context.lineCap = 'round'
       const patch = 32
       const spacing = near ? 5.2 : 4
+      // At close range draw the strip of soil beside each bed first.
+      const strokes = near
+        ? [{ style: 'rgba(92, 72, 48, 0.4)', width: 1.4, shift: 2 }, { style: 'rgba(70, 90, 44, 0.5)', width: 2.2, shift: 0 }]
+        : [{ style: 'rgba(70, 90, 44, 0.32)', width: 1.5, shift: 0 }]
       for (let x = 0; x < size; x += patch) {
         for (let y = 0; y < size; y += patch) {
           const upright = next() > 0.5
           for (let row = spacing / 2; row < patch - 1; row += spacing) {
             const from = 2 + next() * 2
             const to = patch - 2 - next() * 3
-            // The soil beside each bed, then the bed.
-            for (const [style, width, shift] of near
-              ? [['rgba(92, 72, 48, 0.4)', 1.4, 2], ['rgba(70, 90, 44, 0.5)', 2.2, 0]]
-              : [['rgba(70, 90, 44, 0.32)', 1.5, 0]]) {
+            for (const { style, width, shift } of strokes) {
               context.strokeStyle = style
               context.lineWidth = width
               context.beginPath()
