@@ -362,6 +362,9 @@ const sparesera = citation('Cottica et al. · Excavations at Sparesera (2026), p
 const desertBank = citation('Gelichi et al. · San Francesco del Deserto (2017), pp. 27, 33–34', 'Gelichi et al. · San Francesco del Deserto (2017), pp. 27, 33–34', sources.jesolo.url)
 const desertPalisades = citation('Housley, Ammerman and McClennen · That Sinking Feeling', 'Housley, Ammerman e McClennen · That Sinking Feeling', 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf')
 const desertChapel = citation('Friars Minor · History of San Francesco del Deserto', 'Frati Minori · Storia di San Francesco del Deserto', 'https://www.sanfrancescodeldeserto.it/storia.html')
+const sanNicoloHistory = citation('Bernardello and Merlo · San Nicolò del Lido (2021), pp. 69–75', 'Bernardello e Merlo · San Nicolò del Lido (2021), pp. 69–75', 'https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf')
+const sanNicoloSurvey = citation('Lazzaretto et al. · San Nicolò del Lido (2025), figs. 3–6', 'Lazzaretto et al. · San Nicolò del Lido (2025), figg. 3–6', 'https://doi.org/10.3280/oa-1430-c910')
+const sanNicoloRepairs = citation('Corner · Repairs at San Nicolò (1758), p. 57', 'Corner · I restauri di San Nicolò (1758), p. 57', 'https://archive.org/details/notiziestoriched00corn/page/n102/mode/1up')
 
 // The existing ponte-di-rialto place anchors the city centre. Edge labels carry
 // their geographic locations, which may fall outside the shared scene extent.
@@ -621,6 +624,28 @@ export const earlyPlaces = [
       bi('A ruling of 1291 ordered glass furnaces to move out of Venice. Archaeologists found medieval glass near Santi Maria e Donato. The workshop marker refers to Murano as a whole. The positions of individual furnaces in 1346 remain unknown. The church on the canal retains its Romanesque apse.',
         'Un provvedimento del 1291 ordinò di allontanare da Venezia le fornaci da vetro. Presso i Santi Maria e Donato gli archeologi hanno trovato vetri medievali. Il simbolo delle vetrerie si riferisce a tutta Murano. L’ubicazione delle singole fornaci nel 1346 resta ignota. La chiesa sul canale conserva l’abside romanica.'), sources.muranoGlass),
     citations: [sources.dorigo] }),
+  {
+    // About three metres inside the west front on the surveyed nave axis (early-san-nicolo.js).
+    ...annotateFirst(place('san-nicolo-al-lido', 'San Nicolò al Lido', ['San Nicolò del Lido', 'St Nicholas on the Lido', 'Basilica di San Nicolò'], edge,
+      [12.38157, 45.427922], sanNicoloSurvey.url, 'site', 1100,
+      bi('Supplies for the Benedictine monastery', 'I rifornimenti del monastero benedettino'),
+      bi('The Benedictine monastery of San Nicolò dates to 1053–1063. Its probable service wing suggests that supplies came ashore for the monks. A boat channel serving it around 1100 is only a hypothesis. No source securely locates a landing.',
+        'Il monastero benedettino di San Nicolò risale al 1053–1063. La probabile presenza di un’ala di servizio suggerisce che si portassero a terra rifornimenti per i monaci. Una cavana al suo servizio intorno al 1100 è solo un’ipotesi. Nessuna fonte permette di localizzare con certezza un approdo.'), sanNicoloHistory, 'C',
+      atYear1120(observation(1120, bi('South of the apses', 'A sud delle absidi'),
+        bi('An east wing probably stood south of the basilica’s apses. It may have housed the kitchens and refectory. The work recorded in 1496 was an extension of the refectory.',
+          'A sud delle absidi della basilica sorgeva probabilmente un’ala orientale. Forse ospitava le cucine e il refettorio. I lavori documentati nel 1496 riguardavano un ampliamento del refettorio.'), sanNicoloHistory)),
+      atYear1160(observation(1160, bi('The higher nave', 'La navata centrale più alta'),
+        bi('The beam seats in the surviving wall stand about nine metres above the floor in the nave and just under seven in the side aisle. That difference explains the step between the roofs. Their pitch is uncertain.',
+          'Nella parete superstite gli appoggi delle travi si trovano a circa nove metri dal pavimento nella navata centrale e a poco meno di sette in quella laterale. Il dislivello spiega il salto di quota tra i tetti. La loro pendenza resta incerta.'), sanNicoloSurvey)),
+      observation(1200, bi('Three apses at the east end', 'Tre absidi a oriente'),
+        bi('Excavations in 1982 uncovered parts of the foundations of the central and south apses. The north apse is a reconstruction. The surviving south arcade now forms part of the later monastery’s north wall.',
+          'Gli scavi del 1982 hanno messo in luce parte delle fondazioni dell’abside centrale e di quella meridionale. L’abside nord è ipotetica. L’arcata meridionale superstite è oggi inglobata nel muro nord del monastero successivo.'), sanNicoloSurvey),
+      observation(1346, bi('The repairs ordered in 1316', 'I restauri ordinati nel 1316'),
+        bi('Corner reports that the Great Council ordered repairs to the church and monastery in 1316. He says the work was complete by May 1347 but gives no details of which parts changed. The map keeps the earlier basilica’s outline.',
+          'Secondo Corner, nel 1316 il Maggior Consiglio ordinò di riparare la chiesa e il monastero. Corner dice che nel maggio 1347 i lavori erano già conclusi, senza precisare quali parti fossero cambiate. La carta conserva il perimetro della basilica precedente.'), sanNicoloRepairs)),
+    { citations: [sanNicoloSurvey] }),
+    recordId: 'medieval-lido-san-nicolo-church',
+  },
   place('malamocco', 'Malamocco attuale', ['Malamocco'], edge, [12.3383, 45.3717], 'https://en.wikipedia.org/wiki/Malamocco', 'locator', 840,
     bi('Present-day Malamocco', 'Malamocco attuale'),
     bi('The pin marks the present-day village on the Lido. Excavations there reached twelfth-century deposits. The older settlement, Metamauco, appears as Madamauci in the 840 pact. Its location remains unknown, and the pact register lists it as unlocated.',
