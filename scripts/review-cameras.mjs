@@ -30,9 +30,9 @@ const lagoonCameras = {
     boundary: {center:[12.46167,45.50336], zoom:13.2, pitch:22, bearing:0},
   },
   'lido-mainland-edge': {
-    // Both modeled inlets fit the release viewport within its camera bounds.
-    overview: {center:[12.380,45.394], zoom:11.66, pitch:25, bearing:0},
-    boundary: {center:[12.293,45.418], zoom:13.1, pitch:22, bearing:0},
+    // Keep both inlets in view without tilting the far corners beyond the lagoon frame.
+    overview: {center:[12.380,45.394], zoom:11.66, pitch:0, bearing:0},
+    boundary: {center:[12.293,45.418], zoom:13.3, pitch:22, bearing:0},
   },
 }
 const lagoonAnchors = {

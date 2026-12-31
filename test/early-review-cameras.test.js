@@ -6,6 +6,7 @@ import { coverageRows } from '../src/city-evidence.js'
 import { earlyReviewRows } from '../src/early-review.js'
 import { earlyWorkView } from '../src/early-work-views.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
+import { frameCamera, lagoonBounds } from '../src/lagoon-coverage.js'
 import { districtCamera } from '../src/review-cameras.js'
 import { churchReadings, defaultChurchReading, readState, stateURL } from '../src/state.js'
 
@@ -59,6 +60,15 @@ test('early overview and boundary cameras repeat by area', () => {
       else cameras.set(key, photo.camera)
       if (['cannaregio','castello','dorsoduro','san-marco','san-polo','santa-croce','giudecca'].includes(row.area))
         assert.deepEqual(photo.camera, districtCamera(row.area, approach))
+    }
+  }
+})
+
+test('the Lido views fit the map panel of the 1280 × 800 release gallery without a camera correction', () => {
+  for (const row of early.filter(row => row.area === 'lido-mainland-edge')) {
+    for (const { camera, file } of row.photos) {
+      const fitted = frameCamera({ ...camera, width:1280, height:576 }, lagoonBounds)
+      assert.deepEqual({ ...camera, ...fitted }, camera, file)
     }
   }
 })
