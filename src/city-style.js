@@ -21,7 +21,7 @@ import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { hasPalette, roofToneExpression, wallToneExpression } from './city-tones.js'
-import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
+import { cityTextureSprite, texture, texturesSupported } from './early-textures.js'
 import { editionSlot, evidenceEditionIds } from './evidence-editions.js'
 
 // The normal render's palette, with the trachyte paving of the campi and calli.
@@ -679,7 +679,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (plain && texturesSupported()) {
     // Ripples and swell over each water fill, drawn by the early editions' texture
     // sprite. As there, each zoom range packs one version of the texture per tile.
-    style.sprite = earlyTextureSprite
+    style.sprite = cityTextureSprite
     // The faint grain of worn stone and brick dust on the bare ground the paving leaves to the island builds.
     style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-paper') + 1, 0, {
       id: 'city-ground-texture',

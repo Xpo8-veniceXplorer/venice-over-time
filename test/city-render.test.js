@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
-import { earlyTextureSprite } from '../src/early-textures.js'
+import maplibregl from 'maplibre-gl'
+import { earlyStyle } from '../src/early-style.js'
+import { cityTextureSprite } from '../src/early-textures.js'
 import { readFileSync } from 'node:fs'
 import { cityBounds, cityModelBounds, contextLand, contextWater } from '../src/lagoon-coverage.js'
 import { insideFootprint } from '../src/state.js'
@@ -107,13 +109,36 @@ function withTextures(run) {
   }
 }
 
+test('each sprite holds the textures its editions draw, and the city paints no others', async () => {
+  const held = async (/** @type {any} */ style, /** @type {string} */ suffix) => {
+    // As MapLibre builds the request (load_sprite.ts): it turns `early-texture://city` into `early-texture://city/.json`.
+    const url = new URL(style.sprite[0].url)
+    url.pathname += suffix
+    const { data } = await maplibregl.config.REGISTERED_PROTOCOLS['early-texture'](/** @type {any} */ ({ url: url.toString() }), new AbortController())
+    return Object.keys(/** @type {object} */ (data)).sort()
+  }
+  const drawn = (/** @type {any} */ style) =>
+    [...new Set([...JSON.stringify(style.layers).matchAll(/"lagoon:([a-z-]+)"/g)].map(([, name]) => name))].sort()
+  for (const suffix of ['.json', '@2x.json']) {
+    for (const era of [...editions, 'c1600']) {
+      const style = withTextures(() => cityStyle(era))
+      assert.deepEqual(await held(style, suffix), drawn(style), era)
+    }
+    for (const era of ['421', 'c1160', 'c1346']) {
+      const style = withTextures(() => earlyStyle(era))
+      const names = await held(style, suffix)
+      assert.ok(drawn(style).length && drawn(style).every(name => names.includes(name)), era)
+    }
+  }
+})
+
 test('the water carries the lagoon textures in the normal render only', () => {
   const textured = (/** @type {any} */ layer) => JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('lagoon:water')
   const ground = (/** @type {any} */ layer) => String(layer.paint?.['background-pattern'] ?? '').startsWith('lagoon:')
   for (const era of editions) {
     const style = withTextures(() => cityStyle(era))
     assert.deepEqual(validateStyleMin(style), [], era)
-    assert.deepEqual(style.sprite, earlyTextureSprite)
+    assert.deepEqual(style.sprite, cityTextureSprite)
     const ids = style.layers.map(layer => layer.id)
     for (const water of ['city-water', 'city-historic-ground', 'city-giudecca-water', 'city-giudecca-c1863-ground']) {
       if (!ids.includes(water)) continue
