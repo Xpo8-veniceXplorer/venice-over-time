@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 for (const [path, era, place, label, camera, settlement, text] of [
   ['/', 'c700', 'early-torcello', 'See the gardeners', '12.41773,45.49711,21.00,55.0,32.0', null, 'gathers cuttings'],
   ['/it/', 'c1160', 'ponte-di-rialto', 'Vedi la breve fila', '12.33505,45.43888,20.75,55.0,42.0', 'hidden', 'fila'],
-  ['/', 'c1346', 'ponte-di-rialto', 'See the basket of fish', '12.33573,45.43884,21.00,55.0,47.0', null, 'basket of fish'],
+  ['/', 'c1346', 'ponte-di-rialto', 'See the basket of fish', '12.33573,45.43884,21.00,55.0,227.0', null, 'basket of fish'],
 ]) {
   test(`${era} work button shows people at ${place} and restores settlement only where needed`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })

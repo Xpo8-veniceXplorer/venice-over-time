@@ -19,7 +19,8 @@ const views = {
   'c1120/ponte-di-rialto': view('collect', [12.33471135, 45.43857685], 84, 'See the two carriers', 'Vedi i due facchini', { zoom: 20.5 }),
   'c1160/ponte-di-rialto': view('queue', [12.33505, 45.43888], 42, 'See the short queue', 'Vedi la breve fila', { zoom: 20.75 }),
   'c1200/ponte-di-rialto': view('rest', [12.33462, 45.43755], 270, 'See the porters on the bank', 'Vedi i facchini sulla riva', { pitch: 27 }),
-  'c1346/ponte-di-rialto': view('fish', [12.335733, 45.4388423], 47, 'See the basket of fish', 'Vedi il canestro di pesci'),
+  // Look southwest from the open bank. The reverse view passes through the houses.
+  'c1346/ponte-di-rialto': view('fish', [12.335733, 45.4388423], 227, 'See the basket of fish', 'Vedi il canestro di pesci'),
 }
 
 export function earlyWorkView(eraId, placeId) {
