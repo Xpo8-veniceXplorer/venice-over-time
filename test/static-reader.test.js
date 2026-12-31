@@ -3,6 +3,7 @@ import test from 'node:test'
 import { reader } from '../src/template.js'
 
 const prePortSource = 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf'
+const occupationSource = 'https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-114-0/978-88-6969-114-0-ch-02_R3x33qM.pdf'
 const excavationSource = 'https://iris.unive.it/handle/10278/43962'
 const cathedralSource = 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/'
 const editions = [
@@ -19,9 +20,9 @@ test('Sant’Ilario keeps its 819 grant before the first map edition at c. 840',
   }
 })
 
-for (const [locale, prePort, port, transition, episcopal, valerio, raised, neighbours, dates, fishing, cathedral, altar] of [
-  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'Bishop Valerio’s cathedral', 'The Orseolo cathedral raised', 'The cathedral and its neighbours', 'Dating Santa Fosca', 'Santa Fosca and its fishing grounds', 'The cathedral complex after 1008', 'The cathedral and the altar at Santa Fosca'],
-  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del vescovo Valerio', 'La cattedrale orseoliana sopraelevata', 'La cattedrale e gli edifici vicini', 'La datazione di Santa Fosca', 'Santa Fosca e le acque di pesca', 'Il complesso della cattedrale dopo il 1008', 'La cattedrale e l’altare di Santa Fosca'],
+for (const [locale, prePort, occupation, transition, episcopal, valerio, raised, neighbours, dates, fishing, cathedral, altar] of [
+  ['en', 'Late Roman activity at Torcello', 'Settlement before the baptistery', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'Bishop Valerio’s cathedral', 'The Orseolo cathedral raised', 'The cathedral and its neighbours', 'Dating Santa Fosca', 'Santa Fosca and its fishing grounds', 'The cathedral complex after 1008', 'The cathedral and the altar at Santa Fosca'],
+  ['it', 'Frequentazione tardoromana a Torcello', 'L’abitato prima del battistero', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'La cattedrale del vescovo Valerio', 'La cattedrale orseoliana sopraelevata', 'La cattedrale e gli edifici vicini', 'La datazione di Santa Fosca', 'Santa Fosca e le acque di pesca', 'Il complesso della cattedrale dopo il 1008', 'La cattedrale e l’altare di Santa Fosca'],
 ]) {
   test(`the static ${locale} reader includes the dated Torcello phases and citations`, () => {
     const html = reader(locale)
@@ -32,7 +33,7 @@ for (const [locale, prePort, port, transition, episcopal, valerio, raised, neigh
     const around = year => locale === 'it' ? `${year} circa` : `c. ${year}`
     assert.deepEqual(observations.map(([, heading, source]) => [heading, source]), [
       [`421 · ${prePort}`, prePortSource],
-      [`${around(540)} · ${port}`, excavationSource],
+      [`${around(540)} · ${occupation}`, occupationSource],
       [`${around(700)} · ${transition}`, excavationSource],
       [`${around(840)} · ${episcopal}`, excavationSource],
       [`${around(1000)} · ${valerio}`, 'https://saame.it/fonte/documenti-veneziani-venezia-34/'],

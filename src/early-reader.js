@@ -69,7 +69,7 @@ const earlyPlaceRecords = {
   },
   'early-torcello': {
     '421': 'torcello-late-roman-occupation',
-    // By default c. 540 draws no site at Torcello. Its reading controls link the records they add.
+    c540: 'torcello-west-occupation',
     c700: torcello.featureId,
     c840: torcello.featureId,
     c1000: torcello.featureId,
