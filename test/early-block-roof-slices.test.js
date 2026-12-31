@@ -22,12 +22,18 @@ function attach(options = {}) {
   const remove = earlyBlockRoofs({ eraId: 'c840', ground, onBusy: state => busy.push(state), ...options })(map, scene, origin, scale)
   return { scene, busy, remove }
 }
+/** A clock that gains a millisecond at each reading, so the slices do not depend on this machine's speed. */
+const steadyClock = t => {
+  let now = 0
+  t.mock.method(performance, 'now', () => ++now)
+}
 async function settled({ busy }) {
   while (busy.at(-1)) await setTimeout(5)
 }
 const positions = group => group.children.map(part => [part.name, part.material.name, part.geometry.getAttribute('position').array])
 
-test('the page takes turns while the roofs build, and they come out as in one go', async () => {
+test('the page takes turns while the roofs build, and they come out as in one go', async t => {
+  steadyClock(t)
   const roofs = attach()
   let turns = 0
   while (roofs.busy.at(-1)) {
@@ -42,7 +48,8 @@ test('the page takes turns while the roofs build, and they come out as in one go
   assert.deepEqual(positions(roofs.scene.children[0]), positions(earlyBlockRoofGroup(blocks, origin, scale, '', { ground })))
 })
 
-test('a scene removed while its roofs build stops the work and leaves the busy state to the next scene', async () => {
+test('a scene removed while its roofs build stops the work and leaves the busy state to the next scene', async t => {
+  steadyClock(t)
   let reads = 0
   const roofs = attach({ ground: point => { reads++; return ground(point) } })
   while (!reads) await setImmediate()

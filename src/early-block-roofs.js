@@ -242,8 +242,9 @@ const hullStep = 0.4
 const shadowCell = 3
 // The draped shadows lie this far above the ground, which MapLibre draws a little coarser than it is sampled here.
 const shadowRise = 0.15
-// How long the roofs build before the page takes a turn, in milliseconds.
-const slice = 30
+// How long the roofs build before the page takes a turn, in milliseconds. The map may draw a frame in each turn, so
+// shorter slices keep a slow device waiting longer for its houses.
+const slice = 100
 
 /** Points over the underside of a hull drawn by `hullTriangles`, no more than `step` metres apart, each with the hull's
  * height there: level at the waterline, then up the flare of its sides to the gunwale.
