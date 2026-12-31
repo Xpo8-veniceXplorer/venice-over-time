@@ -26,6 +26,7 @@ import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { marketRoof1997 } from './san-polo-market-1997.js'
 import { santaLucia1913LocatorLayer } from './santa-lucia-frontage-evidence.js'
+import { replaceStyle } from './replace-style.js'
 
 const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
@@ -821,7 +822,7 @@ export function mountMap(
             // unloaded style, so the early relief comes off first. A style still loading, as after
             // a lost context, cannot drop it yet.
             if (primary.getTerrain() && primary.getStyle()) primary.setTerrain(null)
-            primary.setStyle(style(), { diff: false })
+            replaceStyle(primary, style())
           }
         }
         configureComparison()
