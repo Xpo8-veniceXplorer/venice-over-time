@@ -546,9 +546,13 @@ test('dated canals feather into the flats beside them, and the medieval rii carr
       // A solid core on the bank line, so the canal has no hard edge. MapLibre adds a pixel to the blur and
       // multiplies it by the perspective foreshortening, up to about 3 at the 60° maximum pitch, but not the width.
       const at = (key, zoom) => createExpression(fade.paint[key]).value.evaluate({ zoom })
-      for (const zoom of [15, 16, 17.75, 18]) {
+      for (const zoom of [15, 16, 17.75, 18, 19, 20, 21]) {
         assert.ok(at('line-width', zoom) / 2 >= 3 * (at('line-blur', zoom) + 1), `${era} ${zoom}`)
       }
+      // Keep the lagoon overview, but stop the wash within two metres of the bank at the porters' scale.
+      assert.ok(Math.abs(at('line-width', 18) / 2 * 54900 / 2 ** 18 - 14) < 0.01)
+      assert.ok(at('line-width', 21) / 2 * 54900 / 2 ** 21 < 2)
+      assert.equal(at('line-blur', 18), at('line-blur', 21))
       const canal = sites.find(({ properties }) => properties.id === 'medieval-grand-canal').properties
       assert.ok(passes(fade, canal))
       const overlays = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height === 0)

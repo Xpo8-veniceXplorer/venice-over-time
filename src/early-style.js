@@ -468,14 +468,16 @@ export function earlyStyle(eraId, {
   const siteKind = ['all', ['!', hasVolume], ['!', siteMarker], ['!', ['boolean', ['get', 'terrainOverlay'], false]],
     ['!', ['in', ['get', 'id'], ['literal', giudeccaTerrainOverlays]]]]
   // The dated canals' banks are schematic, so the water feathers into the ground beside
-  // them rather than ending on a hard line across the tidal flats.
+  // them. At built banks keep the zoom 18 stroke width in close views. Otherwise it
+  // colours 14 m of dry land at Rialto, including the people walking across the market.
+  const fadeLimit = builtCity ? 2 ** 18 / 54900 : Infinity
   if (painterly) style.layers.splice(style.layers.findIndex(layer => layer.id === 'early-site'), 0, {
     id: 'early-site-water-fade', type: 'line', source: 'early-sites', filter: ['all', siteKind, ['==', ['get', 'kind'], 'water']],
     layout: { 'line-join': 'round' },
-    // Solid on the bank line, then clear 14 m out. MapLibre adds a pixel to the blur and
+    // Solid on the bank line, then clear within 14 m. MapLibre adds a pixel to the blur and
     // scales it by the foreshortening, up to about 3 at the 60° maximum pitch, but leaves the
     // width alone, so the blur stays under a third of the half-width less that pixel.
-    paint: { 'line-color': channelColor, 'line-width': metres(28, 2), 'line-blur': metres(2.5, 0.5) },
+    paint: { 'line-color': channelColor, 'line-width': metres(28, 2, 28 * fadeLimit), 'line-blur': metres(2.5, 0.5, 2.5 * fadeLimit) },
   })
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const openSite = ['all', siteKind, ['==', ['get', 'kind'], 'land']]
