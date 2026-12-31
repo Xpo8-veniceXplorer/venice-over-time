@@ -34,4 +34,10 @@ test('the startup script leaves the inspector, Three.js and MapLibre to later ch
   // The opening 421 view loads the map, the early style and the early reader, but not Three.js.
   const opening = modulesLoadedWith(...['/src/geography.js', '/src/early-style.js', '/src/early-reader.js'].map(module => chunkOf(module).fileName))
   assert.ok(!opening.some(id => /\/node_modules\/three\//.test(id)), 'Three.js loads only with a 3D scene')
+
+  // Only the inspector and the 3D scenes from 1500 on read the evidence records, so the other views leave them unloaded.
+  const scene = modulesLoadedWith(...['/src/early-relief.js', '/src/early-reconstruction.js'].map(module => chunkOf(module).fileName))
+  for (const [view, loaded] of /** @type {const} */ ([['flat, historic and Today', opening], ['early 3D', scene]]))
+    for (const excluded of ['/src/city-evidence.js', '/src/domestic-facades.js'])
+      assert.ok(!loaded.some(id => id.endsWith(excluded)), `the ${view} maps load ${excluded}`)
 })

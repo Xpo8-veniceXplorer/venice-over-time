@@ -1,7 +1,7 @@
 // What the reader says about one boat: its type, why it lies where it does, its size, a grade for each attribute
 // with the reason, and the sources, all from the edition's boat record (research/data/boats/<edition>.json).
 import { speedUp } from './boat-motion.js'
-import { escape as h } from './template.js'
+import { escape as h } from './markup.js'
 
 export const islandBoatAreas = ['murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands']
 const bi = (en, it) => ({ en, it })
