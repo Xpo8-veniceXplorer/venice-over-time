@@ -35,6 +35,15 @@ test('only the fourteen dated place cards have a work view', () => {
   assert.equal(earlyWorkView('c840', 'palazzo-ducale').label.en, 'See the garden at San Zaccaria')
 })
 
+test('the 1345 basket grant does not locate the fish market at Rialto', () => {
+  const baked = JSON.parse(readFileSync(new URL('../public/city/people/c1346.json', import.meta.url), 'utf8'))
+  const seller = earlyWorkPerson(baked, 'fish')
+  assert.match(seller.description.en, /1345.*does not name Rialto/)
+  assert.match(seller.description.it, /1345.*non nomina Rialto/)
+  assert.match(seller.attributes.date.reason.en, /1227.*Rialto.*1322.*1345.*does not specify Rialto/)
+  assert.match(seller.attributes.date.reason.it, /1227.*Rialto.*1322.*1345.*senza precisare/)
+})
+
 test('the c. 1346 sites keep their familiar names and give the limits of the building dates', () => {
   for (const locale of ['en', 'it']) {
     for (const id of ['basilica-dei-frari', 'palazzo-ducale']) {

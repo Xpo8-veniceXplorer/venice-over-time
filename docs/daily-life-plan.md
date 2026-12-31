@@ -10,7 +10,7 @@ This plan covers the [20 editions](../src/people-switch.js). Fourteen early scen
 
 ## A morning at Rialto in 1500
 
-Use the [1500 people record](../research/data/people/1500.json) to pick participants from the existing groups. The porters’ guilds date to 1413 and 1414. The Erbaria received produce from the thirteenth century and the Pescaria is recorded from 1332. [Carpaccio and de’ Barbari](../research/notes/city/boats-1500.md) show the busy waterfront. These are **eight setups** for one morning, each small enough to work on its own.
+Use the [1500 people record](../research/data/people/1500.json) to pick participants from the existing groups. The porters’ guilds date to 1413 and 1414. The Erbaria received produce from the thirteenth century. The [fishmongers’ oath of 1227](../research/notes/early/early-1200-1346.md#rialto-fish-and-meat-markets) names Rialto as a place of sale. [Carpaccio and de’ Barbari](../research/notes/city/boats-1500.md) show the busy waterfront. These are **eight setups** for one morning, each small enough to work on its own.
 
 | Place | What happens | What to look for from above |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Use the [edition records](../research/data/people/) for each return visit. For d
 | c. 1120 | Behind the [canal front](../research/notes/early/settlement-1120.md), a carrier collects a load as another returns empty. | Keep to open ground. The mint locator gives no place for a money-changing counter. |
 | c. 1160 | A short queue forms and disperses at the edge of the [existing rows](../research/notes/early/settlement-1160.md). | Expansion by 1156 gives no new street plan. Keep the same block, with no bridge or invented extension to San Matteo. |
 | c. 1200 | On the market bank a porter sets down a bale as a second porter walks nearby. The group by San Giacomo is separate. | The local walk works with either [crossing](../research/notes/early/boats-1200-1346.md) reading. It identifies no landing or route. |
-| c. 1346 | At the earlier fish market a shopper takes a basket from a seller and passes it back. | The benches are recorded in 1322 and a basket in 1345. The exact spot, the gesture and the fish are illustrative. Keep the later northern fish site empty of fish sellers. |
+| c. 1346 | At the earlier fish market a shopper takes a basket from a seller and passes it back. | The 1322 order describes benches at Rialto. The 1345 passage mentions a basket in the fish market without naming Rialto. The location of the exchange, the gesture and the fish are illustrative. Keep the later northern fish site empty of fish sellers. |
 | 1500 | Play the eight setups above against the shop-lined timber bridge. | Use the northern Pescaria and the earlier site for vegetables. No later market halls. |
 | c. 1600 | Customers spread along the rebuilt market frontage. Porters turn towards the approaches of the stone bridge. | Check the [Fabbriche and bridge](../research/notes/city/period-city-1600.md) after the 1514 fire and 1591 completion. The [fish-market plan](../research/notes/registers/san-polo-santa-croce.md) has no exact year. |
 | c. 1729 | Buyers cross the [open market ground](../research/data/san-polo-market-c1729.json) as porters pause near the water. Look for hay barges along the canal. | [Canaletto](../research/notes/city/boats-c1729.md) shows the barges. A berth on the 1787 plan cannot by itself place a delivery in 1729. |
