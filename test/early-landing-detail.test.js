@@ -29,6 +29,9 @@ test('timber boards and recessed joints share one pickable deck where water meet
   const deck = group.children.find(child => child.material.name === 'early-block-roof-conjectural-timber')
   const { ids, faces } = deck.geometry.userData.faceRecords
   const positions = deck.geometry.getAttribute('position')
+  const shades = deck.geometry.getAttribute('color')
+  assert.equal(deck.material.vertexColors, true)
+  assert.equal(shades.count, positions.count)
   assert.equal(faces.length, positions.count / 3)
   assert.equal(faces.length, 64) // one span on water and one up the bank
   let area = 0
@@ -51,6 +54,17 @@ test('timber boards and recessed joints share one pickable deck where water meet
       assert.equal(ids[faces[hit.faceIndex]], landing.properties.id)
       const depth = rise(x, y) + 0.4 - hit.point.z
       assert.ok(i % 2 ? Math.abs(depth) < 1e-5 : depth > 0.02)
+      // Both sides of every joint stay darker than the boards on either slope.
+      for (const edge of [-0.01, 0.01]) {
+        const [a, b] = point(s, 2.2 * i / 12 + edge)
+        const [pick] = new Raycaster(new Vector3(a, b, 3), new Vector3(0, 0, -1)).intersectObject(deck)
+        for (const vertex of [pick.face.a, pick.face.b, pick.face.c]) {
+          const light = shades.getX(vertex)
+          assert.ok(i % 2 ? light === 1 : light > 0 && light < 1)
+          assert.equal(shades.getY(vertex), light)
+          assert.equal(shades.getZ(vertex), light)
+        }
+      }
     }
   }
 })

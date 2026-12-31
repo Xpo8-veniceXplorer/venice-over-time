@@ -181,8 +181,9 @@ function along(points, step) {
 
 /** A plank landing from the water end (a–d) to the bank (b–c). The six boards and shallow V joints
  * illustrate the timber deck in settlement-700-840.md. No household landing has measured planks.
- * @param {number[][]} ring @param {(x: number, y: number) => number} height */
-function landingDeck([a, b, c, d], height) {
+ * @param {number[][]} ring @param {(x: number, y: number) => number} height
+ * @param {number[]} shades One light level per strip of the timber deck. */
+function landingDeck([a, b, c, d], height, shades) {
   const between = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
   const steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / groundStep)
   const rows = Array.from({ length: steps + 1 }, (_, i) => {
@@ -208,6 +209,9 @@ function landingDeck([a, b, c, d], height) {
     for (let j = 0; j < before.length - 1; j++) {
       const [p, q, r, t] = [before[j], after[j], after[j + 1], before[j + 1]]
       out.push(...p, ...q, ...r, ...p, ...r, ...t)
+      // A board, then the two faces of a groove. Less light reaches the recess
+      // even when sunlight falls along it and both faces have the same tone.
+      shades.push(j % 3 === 0 ? 255 : 170)
     }
   }
   return out
@@ -476,6 +480,8 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
   // The rowers and paddlers of the boats under way (early-boat-crews.js).
   const crews = earlyCrewBatch(blocks.edition, grade)
   /** @type {number[]} */
+  const deckShades = []
+  /** @type {number[]} */
   const ink = []
   /** @type {number[]} */
   const shadows = []
@@ -594,7 +600,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       const owner = ids.push(String(properties.id)) - 1
       const ring = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].map(local)
       const height = Number(properties.height)
-      add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), landingDeck(ring, (x, y) => groundAt(x, y) + height), owner)
+      add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), landingDeck(ring, (x, y) => groundAt(x, y) + height, deckShades), owner)
       // Where the bank folds more sharply between two samples than the sides reach under it, as at a quay's drop, feet
       // are added between them, down to a few centimetres apart.
       add(unitWalls, 'conjectural-' + properties.wall, upright(follow(along(ring, landingStep), foot + 0.05, false, 0.02, [1, 2, 3, 4, 5, 6, 7].map(k => k / 8)),
@@ -654,6 +660,13 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       if (!batch.positions.length) continue
       const { colour, roughness } = finish(key)
       const surface = mesh(batch, ids, colour, roughness, `early-${part}-${key}`)
+      if (meshes === roofs && key === 'conjectural-timber') {
+        // The landing decks share a single mesh. Each strip is two triangles, with RGB at each corner.
+        const rgb = new Uint8Array(deckShades.length * 18)
+        deckShades.forEach((shade, i) => rgb.fill(shade, i * 18, (i + 1) * 18))
+        surface.geometry.setAttribute('color', new BufferAttribute(rgb, 3, true))
+        surface.material.vertexColors = true
+      }
       if (meshes === fences && (key === 'conjectural-woven-branches' || key === 'conjectural-timber')) {
         plotFence(surface, batch, key === 'conjectural-woven-branches')
       }
