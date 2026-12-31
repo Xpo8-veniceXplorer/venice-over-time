@@ -178,23 +178,34 @@ function along(points, step) {
   return out
 }
 
-/** Rows of points over a rectangle whose corners run a, b, c, d, at most `step` metres apart along each side.
- * @param {number[][]} corners @param {number} step */
-function grid([a, b, , d], step) {
-  const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - a[0], d[1] - a[1]]
-  const [m, n] = [u, v].map(side => Math.max(1, Math.ceil(Math.hypot(side[0], side[1]) / step)))
-  return Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) =>
-    [a[0] + u[0] * i / m + v[0] * j / n, a[1] + u[1] * i / m + v[1] * j / n]))
-}
-
-/** Triangles over rows of grid points, each point at its own height. @param {number[][][]} rows
- * @param {(x: number, y: number) => number} height */
-function sheet(rows, height) {
+/** A plank landing from the water end (a–d) to the bank (b–c). The six boards and shallow V joints
+ * illustrate the timber deck in settlement-700-840.md. No household landing has measured planks.
+ * @param {number[][]} ring @param {(x: number, y: number) => number} height */
+function landingDeck([a, b, c, d], height) {
+  const between = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
+  const steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / groundStep)
+  const rows = Array.from({ length: steps + 1 }, (_, i) => {
+    const left = between(a, b, i / steps), right = between(d, c, i / steps)
+    const at = (t, depth = 0) => {
+      const [x, y] = between(left, right, t)
+      return [x, y, height(x, y) - depth]
+    }
+    const row = [at(0)]
+    for (let j = 1; j < 6; j++) {
+      const t = j / 6
+      row.push(at(t - 0.01), at(t, 0.03), at(t + 0.01))
+    }
+    row.push(at(1))
+    return row
+  })
+  // Omit a cross section where every board follows the slope to within a centimetre.
+  const sections = rows.filter((row, i) => !i || i === steps || row.some(([, , z], j) =>
+    Math.abs(z - (rows[i - 1][j][2] + rows[i + 1][j][2]) / 2) > 0.01))
   const out = []
-  const at = ([x, y]) => [x, y, height(x, y)]
-  for (let i = 0; i < rows.length - 1; i++) {
-    for (let j = 0; j < rows[i].length - 1; j++) {
-      const [p, q, r, t] = [rows[i][j], rows[i + 1][j], rows[i + 1][j + 1], rows[i][j + 1]].map(at)
+  for (let i = 1; i < sections.length; i++) {
+    const before = sections[i - 1], after = sections[i]
+    for (let j = 0; j < before.length - 1; j++) {
+      const [p, q, r, t] = [before[j], after[j], after[j + 1], before[j + 1]]
       out.push(...p, ...q, ...r, ...p, ...r, ...t)
     }
   }
@@ -536,7 +547,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       const owner = ids.push(String(properties.id)) - 1
       const ring = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].map(local)
       const height = Number(properties.height)
-      add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), sheet(grid(ring, groundStep), (x, y) => groundAt(x, y) + height), owner)
+      add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), landingDeck(ring, (x, y) => groundAt(x, y) + height), owner)
       // Where the bank folds more sharply between two samples than the sides reach under it, as at a quay's drop, feet
       // are added between them, down to a few centimetres apart.
       add(unitWalls, 'conjectural-' + properties.wall, upright(follow(along(ring, landingStep), foot + 0.05, false, 0.02, [1, 2, 3, 4, 5, 6, 7].map(k => k / 8)),
