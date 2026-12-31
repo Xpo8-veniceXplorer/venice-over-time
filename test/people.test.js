@@ -222,7 +222,8 @@ for (const id of editions) {
         assert.equal(card.match(/<li><a href=/g).length, new Set(evidence.sources.map(({ url }) => url)).size)
         assert.ok(card.includes(locale === 'it' ? 'campione' : 'sample'))
         const source = rule === 'figure' ? data.figures.find(figure => figure.id === row[0]) : data.rules[rule]
-        assert.equal(card.includes(locale === 'it' ? 'Congetturale' : 'Conjectural'), Boolean(source?.conjectural), `${id} ${rule}`)
+        const placement = locale === 'it' ? 'Posizione congetturale' : 'Conjectural placement'
+        assert.equal(card.includes(`<strong>${placement}</strong>`), Boolean(source?.conjectural), `${id} ${rule}`)
       }
     }
   })

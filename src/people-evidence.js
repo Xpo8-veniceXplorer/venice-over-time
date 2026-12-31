@@ -99,9 +99,8 @@ export function personCard(eraId, properties, locale) {
   const nudge = person.nudgedM ? (locale === 'it'
     ? ` Spostata di ${person.nudgedM.toLocaleString('it')} m dal punto registrato, per stare su suolo libero.`
     : ` Moved ${person.nudgedM} m from its recorded place to stand on open ground.`) : ''
-  const conjectural = person.conjectural ? (locale === 'it'
-    ? 'Congetturale: questo lavoro sta in un luogo che l’atlante disegna per congettura, e ne condivide l’incertezza.'
-    : 'Conjectural: this work stands in a place the atlas draws by conjecture, and shares its uncertainty.') : ''
+  const placement = locale === 'it' ? 'Posizione congetturale' : 'Conjectural placement'
+  const label = person.conjectural ? `<strong>${placement}</strong> · ` : ''
   const sample = locale === 'it'
     ? 'La mappa mostra un campione di persone. Le dimensioni dei gruppi sono indicative.'
     : 'The map shows a sample of people. Group sizes are illustrative.'
@@ -116,8 +115,7 @@ export function personCard(eraId, properties, locale) {
     <h3>${h(title)}</h3>
     <p class="record-id">${h([eraId, person.id].join(' / '))}</p>
     <p>${h(person.description[locale])} ${h(height)}</p>
-    ${where || nudge ? `<p>${h(where)}${h(nudge)}</p>` : ''}
-    ${conjectural ? `<p>${h(conjectural)}</p>` : ''}
+    ${where || nudge ? `<p>${label}${h(where)}${h(nudge)}</p>` : ''}
     <p>${h(sample)}</p>
     <dl class="attribute-grades">${rows}</dl>
     <h3>${h(t.sources)}</h3><ul>${links}</ul></section>`
