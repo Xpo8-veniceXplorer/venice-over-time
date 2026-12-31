@@ -50,6 +50,20 @@
       },
       "url": "https://doi.org/10.5281/zenodo.10643179"
     },
+    "sisinnius-rome": {
+      "title": {
+        "en": "San Clemente, Rome, servants dragging a column in the story of Sisinnius, 11th century",
+        "it": "San Clemente, Roma, i servi trascinano una colonna nella storia di Sisinnio, XI secolo"
+      },
+      "url": "https://www.basilicasanclemente.com/eng/the-frescos-of-the-lower-basilica/"
+    },
+    "hobelleitner-2020": {
+      "title": {
+        "en": "Hobelleitner, Santo subito?, 2020, notes 64–67 on the date of the murals",
+        "it": "Hobelleitner, Santo subito?, 2020, note 64–67 sulla data degli affreschi"
+      },
+      "url": "https://doi.org/10.13138/2039-2362/2238"
+    },
     "gradenigo-1051": {
       "title": {
         "en": "The Gradenigo division, July 1051, in Archivio Veneto VI, 1873, pp. 317–319",
@@ -247,11 +261,12 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Fecchio links the age of sheep and goats slaughtered at Ca’ Vendramin to wool production. The model uses plain wool in earth tones as for the Rialto carriers around 1100. The cut and colours are illustrative.",
-            "it": "Fecchio collega l’età di pecore e capre macellate a Ca’ Vendramin alla produzione di lana. Il modello usa lana semplice nei toni della terra come per i trasportatori di Rialto intorno al 1100. Taglio e colori sono indicativi."
+            "en": "In a fresco at San Clemente in Rome, servants hauling a column wear short tunics. Two have close-fitting leg coverings. The painting dates to the last quarter of the 11th century. It gives a later Roman comparison for these figures at Rialto. The cut, cloth and colours are conjectural.",
+            "it": "In un affresco a San Clemente a Roma, i servi che trascinano una colonna indossano tuniche corte. Due hanno le gambe coperte da indumenti aderenti. Il dipinto risale all’ultimo quarto dell’XI secolo. Offre un confronto romano più tardo per queste figure a Rialto. Taglio, tessuto e colori sono ipotetici."
           },
           "sourceIds": [
-            "fecchio-2023"
+            "sisinnius-rome",
+            "hobelleitner-2020"
           ]
         },
         "date": {
@@ -316,11 +331,12 @@
         "appearance": {
           "grade": "C",
           "reason": {
-            "en": "Fecchio links the age of sheep and goats slaughtered at Ca’ Vendramin to wool production. The model uses plain wool in earth tones as for the Rialto carriers around 1100. The cut and colours are illustrative.",
-            "it": "Fecchio collega l’età di pecore e capre macellate a Ca’ Vendramin alla produzione di lana. Il modello usa lana semplice nei toni della terra come per i trasportatori di Rialto intorno al 1100. Taglio e colori sono indicativi."
+            "en": "In a fresco at San Clemente in Rome, servants hauling a column wear short tunics. Two have close-fitting leg coverings. The painting dates to the last quarter of the 11th century. It gives a later Roman comparison for these figures at Rialto. The cut, cloth and colours are conjectural.",
+            "it": "In un affresco a San Clemente a Roma, i servi che trascinano una colonna indossano tuniche corte. Due hanno le gambe coperte da indumenti aderenti. Il dipinto risale all’ultimo quarto dell’XI secolo. Offre un confronto romano più tardo per queste figure a Rialto. Taglio, tessuto e colori sono ipotetici."
           },
           "sourceIds": [
-            "fecchio-2023"
+            "sisinnius-rome",
+            "hobelleitner-2020"
           ]
         },
         "date": {
