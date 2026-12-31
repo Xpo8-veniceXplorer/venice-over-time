@@ -1,11 +1,12 @@
 // Low meshes for the people at work: a body in one of a few working poses, dressed in a long skirt or in hose, with the
-// thing the work needs, such as a yoke and two buckets, a sack, a hand cart or a long-handled tool. At the map's closest
-// zoom a person is about eight pixels tall, so the pose and the load carry the work, not the face or the cut of the
-// clothes. Sizes come from the activity's form in research/data/people/<edition>.json. Model space is metres: x to the
-// figure's right, y ahead of it, z up from the ground.
+// thing the work needs, such as a yoke and two buckets, a sack, a hand cart or a long-handled tool. A person is about
+// eight pixels tall at zoom 18 and about 64 at zoom 21, the closest the early maps go, so the pose, the hands and the
+// load carry the work, not the face or the cut of the clothes. Sizes come from the activity's form in
+// research/data/people/<edition>.json. Model space is metres: x to the figure's right, y ahead of it, z up from the
+// ground.
 import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
 
-/** @typedef {'stand' | 'walk' | 'yoke' | 'sack' | 'kneel' | 'hoe' | 'staff' | 'basket' | 'cart' | 'broom' | 'offer' | 'lower' | 'gather'} Pose */
+/** @typedef {'stand' | 'walk' | 'yoke' | 'sack' | 'kneel' | 'hoe' | 'staff' | 'basket' | 'cart' | 'broom' | 'offer' | 'lower' | 'gather' | 'chisel' | 'brush'} Pose */
 /**
  * @typedef {object} FigureForm
  * @property {Pose} pose
@@ -33,6 +34,9 @@ export const poses = {
   offer: { lean: 10, bend: 7, grip: 0.26 },
   lower: { lean: 45, bend: 31, grip: 0.25 },
   gather: { lean: 58, bend: -20, grip: 0.16 },
+  // One knee down at a block: a mallet raised at 0 and on the chisel at 1, or a brush drawn across the top.
+  chisel: { lean: 26, bend: 4 },
+  brush: { lean: 30, bend: 4 },
 }
 
 export const walkingPoseTypes = ['walk', 'sack', 'yoke', 'cart']
@@ -79,7 +83,7 @@ export function figureTriangles(form, motion = 0, alternate = false) {
   const prop = form.colours.prop ?? '#6b5233'
   const load = form.colours.load ?? '#b9a27c'
   const lean = (pose.lean + ('bend' in pose ? pose.bend * motion : 0)) * radians
-  const kneeling = form.pose === 'kneel'
+  const kneeling = ['kneel', 'chisel', 'brush'].includes(form.pose)
   // Joint heights as shares of the standing height. A kneeling figure's hips drop to its knees.
   const squat = form.pose === 'lower' ? 0.08 + 0.08 * motion : form.pose === 'gather' ? 0.15 - 0.07 * motion : 0
   const hipZ = (kneeling ? 0.3 : 0.52 - squat) * H
@@ -141,7 +145,9 @@ export function figureTriangles(form, motion = 0, alternate = false) {
     for (const [side, ahead] of [[-1, 0], [1, 0.24 * H]]) {
       const knee = [side * legGap, ahead + 0.04 * H, ahead ? 0.26 * H : 0.04 * H]
       limb([side * legGap, 0, hipZ], knee, legSize, bottom)
-      limb(knee, [side * legGap, ahead ? ahead : -0.24 * H, 0.03 * H], legSize * 0.9, bottom)
+      // Close up, the sole and the shin rest on the ground.
+      const ankle = form.pose === 'kneel' ? 0.03 : ahead ? 0.006 : 0.034
+      limb(knee, [side * legGap, ahead ? ahead : -0.24 * H, ankle * H], legSize * 0.9, bottom)
     }
   } else if (form.dress === 'skirt') {
     const hem = form.pose === 'yoke' ? motion * 0.08 : 0
@@ -179,24 +185,28 @@ export function figureTriangles(form, motion = 0, alternate = false) {
     limb(shoulder(-1), upright ? tip(left) : left, armSize, top)
     limb(shoulder(1), upright ? tip(right) : right, armSize, top)
   }
+  /** An arm to a palm in its final place. @param {number} side @param {number[]} palm */
+  const reachTo = (side, [x, y, z]) => {
+    const start = shoulder(side)
+    const dy = y - start[1]
+    const dz = z - start[2]
+    // Bend the elbow back and down, straightening as the load moves out of reach.
+    const span = Math.hypot(dy, dz)
+    const bend = Math.sqrt(Math.max(0, (0.18 * H) ** 2 - (span / 2) ** 2)) / span
+    const elbow = [start[0], y - dy / 2 + dz * bend, z - dz / 2 - dy * bend]
+    limb(start, elbow, armSize, top)
+    limb(elbow, [x, y, z], armSize, top)
+    box(x, y, z - 0.04, z + 0.04, 0.08, 0.08, skin)
+  }
+  // A block just beyond the planted knee, for the two masons at their own stones.
+  const stoneTop = 0.42
+  const stone = () => box(0, 0.715, 0, stoneTop, 0.6, 0.34, load)
   switch (form.pose) {
     case 'offer':
     case 'lower':
     case 'gather': {
       const [, y, z] = alternate && form.pose === 'offer' ? [0, 0.08, hipZ] : workHands(form, motion)
-      for (const side of [-1, 1]) {
-        const x = side * poses[form.pose].grip
-        const start = shoulder(side)
-        const dy = y - start[1]
-        const dz = z - start[2]
-        // Bend the elbow back and down, straightening as the load moves out of reach.
-        const span = Math.hypot(dy, dz)
-        const bend = Math.sqrt(Math.max(0, (0.18 * H) ** 2 - (span / 2) ** 2)) / span
-        const elbow = [start[0], y - dy / 2 + dz * bend, z - dz / 2 - dy * bend]
-        limb(start, elbow, armSize, top)
-        limb(elbow, [x, y, z], armSize, top)
-        box(x, y, z - 0.04, z + 0.04, 0.08, 0.08, skin)
-      }
+      for (const side of [-1, 1]) reachTo(side, [side * poses[form.pose].grip, y, z])
       break
     }
     case 'walk': {
@@ -229,6 +239,29 @@ export function figureTriangles(form, motion = 0, alternate = false) {
       const hand = hipZ + (0.18 - 0.09 * motion) * H
       arms([-0.06 * H, 0.33 * H, hipZ + 0.1 * H], [0.06 * H, 0.3 * H, hand])
       limb(tip([0.06 * H, 0.3 * H, hand]), tip([0.06 * H, 0.3 * H, hand + 0.12 * H]), 0.06, prop)
+      break
+    }
+    case 'chisel': {
+      // The left hand holds the chisel upright on the stone. The right brings the mallet down onto its head.
+      stone()
+      const [x, y, head] = [-0.06, 0.6, stoneTop + 0.22]
+      frustum(x, y, stoneTop, head, 0.012, 0.03, 0.028, 0.028, prop)
+      reachTo(-1, [x, y, stoneTop + 0.13])
+      const face = head + 0.22 * (1 - motion)
+      const palm = [0.14, 0.52 + 0.06 * motion, head + 0.05 + 0.18 * (1 - motion)]
+      box(x, y, face, face + 0.1, 0.12, 0.1, prop)
+      limb([x, y, face + 0.05], palm, 0.03, prop)
+      reachTo(1, palm)
+      break
+    }
+    case 'brush': {
+      // The left hand steadies the stone while the right draws the bristles across its top.
+      stone()
+      const x = 0.22 * (1 - motion)
+      frustum(x, 0.7, stoneTop, stoneTop + 0.05, 0.1, 0.06, 0.08, 0.04, hair)
+      limb([x, 0.7, stoneTop + 0.05], [x, 0.6, stoneTop + 0.13], 0.03, prop)
+      reachTo(1, [x, 0.6, stoneTop + 0.13])
+      reachTo(-1, [-0.22, 0.6, stoneTop + 0.04])
       break
     }
     case 'hoe': {
@@ -285,7 +318,7 @@ export function figureTriangles(form, motion = 0, alternate = false) {
 /** How far the figure and its load reach from its centre across the ground, in metres: what keeps it clear of walls,
  * water and other people. @param {FigureForm} form */
 export function figureReach(form) {
-  const motions = 'grip' in poses[form.pose] ? [-1, 1] : [form.pose === 'walk' ? 1 : 0]
+  const motions = 'grip' in poses[form.pose] ? [-1, 1] : ['chisel', 'brush'].includes(form.pose) ? [0, 1] : [form.pose === 'walk' ? 1 : 0]
   let reach = 0
   for (const motion of motions) {
     const { positions } = figureTriangles(form, motion)
