@@ -4,7 +4,7 @@
 
 The first release should let a reader discover that change just by switching dates. Then give each neighbourhood a reason to stop and watch. At a well, the queue moves when the buckets clear the step. At the Lido landing, friends part ways for the tram and the walk to the baths. A boatyard needs room to turn a plank. Leave a quieter lane or stretch of water between busy places so the next gathering stands out.
 
-This plan covers the [20 editions](../src/people-switch.js). Twelve early scenes from c. 700 to c. 1346 are now on the map. The [people record](../research/notes/city/people-at-work.md#c-700-to-c-1160) lists the place cards that open them and the evidence limits. The remaining encounters are proposals. The [People layer](../research/notes/city/people-at-work.md) already draws workers and passers-by from c. 700, with short walks and individual gestures. The 421 and c. 540 maps draw nobody and have no People switch. Build on those placements. The new work is in the encounters, the goods changing hands and the differences between dates. A source may establish a trade, a building or a landing. The people, their movements, the crowd size and the imagined moment in the day are illustrative unless separately documented.
+This plan covers the [20 editions](../src/people-switch.js). Fourteen early scenes from c. 700 to c. 1346 are now on the map. The [people record](../research/notes/city/people-at-work.md#c-700-to-c-1160) lists the place cards that open them and the evidence limits. The remaining encounters are proposals. The [People layer](../research/notes/city/people-at-work.md) already draws workers and passers-by from c. 700, with short walks and individual gestures. The 421 and c. 540 maps draw nobody and have no People switch. Build on those placements. The new work is in the encounters, the goods changing hands and the differences between dates. A source may establish a trade, a building or a landing. The people, their movements, the crowd size and the imagined moment in the day are illustrative unless separately documented.
 
 [Eight Rialto setups](#a-morning-at-rialto-in-1500) · [All 20 dates](#follow-the-market-through-time) · [Forty other setups](#forty-more-setups-across-venice-and-the-lagoon) · [Delivery and acceptance](#delivery-and-acceptance)
 
@@ -100,8 +100,8 @@ Start with the [dated building sites](../research/data/people/c1346.json), [c. 1
 
 | Place and edition | Encounter | Starting point |
 | --- | --- | --- |
-| 21 · Frari, c. 1346 | A mason kneels to dress stone, stops and brushes the block clean. A helper clears chips. | Extend · Use the Gothic works site. Reserve the reach of the tool. |
-| 22 · Doge’s Palace, c. 1346 | A worker brings a block to a kneeling mason, waits for a signal and sets it down. | Extend · Keep to the basin wing under construction from 1340. |
+| 21 · Frari, c. 1346 | One mason strikes a chisel three times. A second brushes the adjacent block in the pause. | On the map · A possible working day. The friars record a halt for lack of funds and do not say when it began. |
+| 22 · Doge’s Palace, c. 1346 | A worker brings a small stone to a kneeling mason and sets it down when the mallet stops. | On the map · The basin wing was under construction from around 1340. The delivery and the two-metre path are illustrative. |
 | 23 · Prigioni Nuove, c. 1600 | A pair turns a stone together before the mason resumes cutting. | Extend · Keep the action within the 1589–1614 works. |
 | 24 · Procuratie Nuove, c. 1600 | One mason measures a block while a second brushes dust from the next. | Extend · Use the unfinished range of the 1583–1660 works. Retire both crews before c. 1729. |
 | 25 · Punta Vela, Sant’Erasmo, c. 1600 | A grower tends vines. A second gathers the cuttings into a bundle. | Extend · A 1552 map records the vineyard and farmhouse. Verify the season and avoid specifying exact rows. |

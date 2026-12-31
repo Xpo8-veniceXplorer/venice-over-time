@@ -11,13 +11,13 @@ import { poses, workHands } from '../src/figure-forms.js'
 import { personEvidence, personPlacement } from '../src/people-evidence.js'
 
 const handoffs = ['basket', 'parcel', 'fish']
-const cycleS = { gather: 8, fodder: 8, basket: 12, parcel: 12, fish: 12, rest: 11, pass: 22, collect: 22 }
+const cycleS = { gather: 8, fodder: 8, basket: 12, parcel: 12, fish: 12, rest: 11, pass: 22, collect: 22, 'dress-stone': 8, 'carry-stone': 18 }
 const stepS = 0.02
 // A load this close to the ground rests on it.
 const contactM = 0.001
 const baked = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
 
-const loads = Object.fromEntries(['basket', 'fodder', 'bale', 'fish'].map(kind => {
+const loads = Object.fromEntries(['basket', 'fodder', 'bale', 'fish', 'stone'].map(kind => {
   const geometry = workLoadGeometry(kind)
   const position = geometry.getAttribute('position')
   const corner = i => new Vector3().fromBufferAttribute(position, i)
@@ -77,7 +77,7 @@ const scenes = [
   ['c700', 'gather', 'fodder'], ['c700', 'fodder', 'fodder'], ['c840', 'basket', 'basket'], ['c840', 'fodder', 'fodder'],
   ['c1000', 'rest', 'bale'], ['c1050', 'parcel', 'bale'], ['c1100', 'pass', 'bale'],
   ['c1100', 'parcel', 'bale'], ['c1120', 'collect', 'bale'],
-  ['c1200', 'rest', 'bale'], ['c1346', 'fish', 'fish'],
+  ['c1200', 'rest', 'bale'], ['c1346', 'fish', 'fish'], ['c1346', 'carry-stone', 'stone'],
 ]
 
 test('nobody works with a shared load before c. 700', () => {
@@ -88,8 +88,9 @@ test('nobody works with a shared load before c. 700', () => {
   }
 })
 
-test('each scene draws exactly one load, and the queue none', () => {
-  const expected = new Map(scenes.map(([id, action, load]) => [`${id} ${action}`, [load]])).set('c1160 queue', [])
+test('only the queue and the masons at their own blocks have no separate load', () => {
+  const expected = new Map(scenes.map(([id, action, load]) => [`${id} ${action}`, [load]]))
+    .set('c1160 queue', []).set('c1346 dress-stone', [])
   const seen = []
   for (const id of ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
     for (const { action } of baked(id).record.encounters) {
@@ -128,11 +129,14 @@ for (const [id, action] of scenes) {
   test(`${label}: with reduced motion everyone stands still and the load is held or set down`, () => {
     const group = scene(id, action)
     const now = moment(group, null)
-    for (const { distance, turn, stride, release } of now.steps) assert.deepEqual([distance, turn, stride, release], [0, 0, 0, 0])
+    for (const [i, { distance, turn, stride, release }] of now.steps.entries()) {
+      const stop = action === 'carry-stone' && !i ? group.actors[i].walkM : 0
+      assert.deepEqual([distance, turn, stride, release], [stop, 0, 0, 0])
+    }
     for (const index of handoffs.includes(action) ? [0, 1] : [0]) {
       assert.deepEqual(palmsOnLoad(group, now, index), [true, true], `hands of ${index}`)
     }
-    if (['fodder', 'rest', 'pass', 'collect'].includes(action)) near(now.clearance, 0, 'on the ground', contactM)
+    if (['fodder', 'rest', 'pass', 'collect', 'carry-stone'].includes(action)) near(now.clearance, 0, 'on the ground', contactM)
     else assert.ok(now.clearance > 0.2, 'held up')
   })
 }
@@ -267,5 +271,41 @@ test('c1120 collect: the porter lifts before walking, brings the bale back to it
       return empty[i].at.clone().sub(carrying[i].at).dot(carrying[i].faces)
     })
     assert.ok(along[0] > 1 && along[1] < -1, `ahead by ${along}`)
+  }
+})
+
+test('c1346 Frari: the second mason brushes the next block in the pause after three blows', () => {
+  const { actors } = scene('c1346', 'dress-stone')
+  assert.deepEqual(actors.map(person => person.form.pose), ['chisel', 'brush'])
+  const strokes = t => actors.map(actor => workStep(actor.work, actor, t).stroke)
+  assert.deepEqual(strokes(null), [1, 0])
+  const rhythm = clock('dress-stone').map(time => {
+    const [mallet, brush] = strokes(time)
+    assert.ok(mallet >= 0 && mallet <= 1 && brush >= 0 && brush <= 1)
+    if (brush > 0) assert.equal(mallet, 1, 'mallet rests while the brush moves')
+    return mallet < 1 ? 'strike' : brush > 0 ? 'brush' : 'pause'
+  })
+  const run = ['strike', 'pause', 'strike', 'pause', 'strike', 'pause', 'brush', 'pause']
+  assert.deepEqual(sequence(rhythm), ['pause', ...run, ...run])
+})
+
+test('c1346 palace: the carrier waits for the mallet to stop, sets down the stone and raises it before turning back', () => {
+  const group = scene('c1346', 'carry-stone')
+  const [carrier, mason] = group.actors
+  assert.deepEqual([carrier.form.pose, carrier.walkM, mason.form.pose, mason.walkM], ['lower', 2, 'chisel', 0])
+  const stop = moment(group, null).load
+  const steps = checkWalk(carrier)
+  for (const { time, turn, distance } of steps) {
+    const { steps: [, worker], load, clearance } = moment(group, time)
+    if (clearance < 0.754 - contactM) {
+      assert.deepEqual([turn, distance, worker.stroke], [0, carrier.walkM, 1])
+      if (clearance < contactM) near(load.distanceTo(stop), 0, 'delivered at the still position', contactM)
+    }
+  }
+  for (const start of [0, 18]) {
+    near(moment(group, start + 2).steps[1].stroke, 0, 'cutting during the approach')
+    near(moment(group, start + 4).clearance, 0.754, 'waits with the load raised', contactM)
+    near(moment(group, start + 8).clearance, 0, 'set down', contactM)
+    near(moment(group, start + 14).steps[1].stroke, 0, 'cutting resumes')
   }
 })

@@ -10,9 +10,18 @@ const { clamp, smoothstep } = MathUtils
  * @param {{action: string, index: number}} work
  * @returns {import('./early-work-loads.js').WorkLoadKind | undefined} */
 export function workLoad({ action, index }) {
-  if (index || action === 'queue') return
+  if (index || action === 'queue' || action === 'dress-stone') return
+  if (action === 'carry-stone') return 'stone'
   if (action === 'gather' || action === 'fodder') return 'fodder'
   return action === 'basket' || action === 'fish' ? action : 'bale'
+}
+
+/** Three blows, with a slower lift and a short fall. Rest the mallet on the chisel between runs.
+ * @param {number} t */
+function chisel(t) {
+  if (t >= 3.6) return 1
+  const phase = t % 1.2
+  return 1 - smoothstep(phase, 0.1, 0.75) + smoothstep(phase, 0.8, 1.05)
 }
 
 /** @param {{action: string, index: number}} work
@@ -38,6 +47,21 @@ export function workStep({ action, index }, { bearing, walkM }, time) {
     const lift = smoothstep(t, 2, 3.8) - smoothstep(t, 5, 7)
     frame.stroke = index ? (still ? 0 : (1 - Math.cos(t * Math.PI * (garden ? 1 : 0.5))) / 2)
       : still ? (garden ? 0.5 : -1) : (garden ? 1 : -1) * (2 * lift - 1)
+  } else if (action === 'dress-stone') {
+    // At the Frari the second mason brushes the neighbouring block in the pause between runs.
+    const t = (time ?? 0) % 8
+    frame.stroke = index ? smoothstep(t, 3.7, 5) - smoothstep(t, 5.6, 7) : chisel(t)
+  } else if (action === 'carry-stone') {
+    // The palace mason stops cutting as the carrier arrives. Set the stone down before lifting it for the return.
+    const t = (time ?? 7) % 18
+    if (index) frame.stroke = chisel(t >= 12 ? t - 12 : t)
+    else {
+      const out = clamp(t - 1, 0, walkM), back = clamp(t - 12.5, 0, walkM)
+      frame.distance = out - back
+      if (!still) frame.stride = Math.sin(2 * Math.PI * (out + back))
+      frame.stroke = 2 * (smoothstep(t, 5, 7) - smoothstep(t, 9, 11)) - 1
+      frame.turn = Math.PI * (smoothstep(t, 11, 12.5) + smoothstep(t, 16, 17.5))
+    }
   } else if (action === 'rest') {
     const t = (time ?? 0) % 11
     frame.stroke = still ? 1 : 2 * (smoothstep(t, 1, 3) - smoothstep(t, 6, 8)) - 1

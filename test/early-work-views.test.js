@@ -20,9 +20,11 @@ const targets = [
   ['c1160', 'ponte-di-rialto', [12.33505, 45.43888]],
   ['c1200', 'ponte-di-rialto', [12.33462, 45.43755]],
   ['c1346', 'ponte-di-rialto', [12.335733, 45.4388423]],
+  ['c1346', 'basilica-dei-frari', [12.3257736, 45.4366094]],
+  ['c1346', 'palazzo-ducale', [12.3403015, 45.433534]],
 ]
 
-test('only the twelve dated place cards have a work view', () => {
+test('only the fourteen dated place cards have a work view', () => {
   for (const { id: era } of editions('en')) {
     for (const place of allPlaces) {
       if (targets.some(([date, id]) => date === era && id === place.id)) continue
@@ -31,6 +33,25 @@ test('only the twelve dated place cards have a work view', () => {
     }
   }
   assert.equal(earlyWorkView('c840', 'palazzo-ducale').label.en, 'See the garden at San Zaccaria')
+})
+
+test('the c. 1346 sites keep their familiar names and give the limits of the building dates', () => {
+  for (const locale of ['en', 'it']) {
+    for (const id of ['basilica-dei-frari', 'palazzo-ducale']) {
+      const card = placeForEra('c1346', id, locale)
+      const original = allPlaces.find(place => place.id === id)
+      assert.equal(card.name, original.name)
+      assert.deepEqual(card.aliases, original.aliases)
+      assert.deepEqual(card.coordinate, original.coordinate)
+      const [note] = card.observations
+      assert.equal(note.year, 1346)
+      assert.ok(note.citations.length)
+      if (id === 'basilica-dei-frari') {
+        assert.match(note.text[locale], /1330.*1340.*1407/)
+        assert.match(note.text[locale], locale === 'en' ? /no date.*pause/ : /Non precisano.*pausa/)
+      } else assert.match(note.text[locale], /1340.*Piazzetta.*1424/)
+    }
+  }
 })
 
 for (const [era, place, center] of targets) {

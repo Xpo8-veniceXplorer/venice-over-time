@@ -91,6 +91,20 @@
         "it": "Cecchetti, Archivio Veneto XXX, p. 48, i posti nella Pescheria"
       },
       "url": "https://archive.org/details/ArchivioVeneto30/page/48/mode/1up"
+    },
+    "frari-friars": {
+      "title": {
+        "en": "Franciscan friars, building the Gothic Frari",
+        "it": "Frati Minori Conventuali, costruzione dei Frari gotici"
+      },
+      "url": "https://www.basilicadeifrari.it/frati-minori-conventuali/"
+    },
+    "dorigo-stone": {
+      "title": {
+        "en": "Dorigo, The buildings, notes 110–113 on the stonecutters’ statute",
+        "it": "Dorigo, Gli edifici, note 110–113 sul capitolare dei tagliapietra"
+      },
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
     }
   },
   "activities": {
@@ -342,13 +356,11 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Kneeling at a block of stone about 0.7 × 0.5 m. The sources date the two building sites and list masons among the carved trades. They do not describe the blocks, tools or pose, which are illustrative. C.",
-            "it": "In ginocchio davanti a un blocco di pietra di circa 0,7 × 0,5 m. Le fonti datano i due cantieri ed elencano i muratori tra i mestieri scolpiti. Non descrivono i blocchi, gli attrezzi o la posa, che sono indicativi. C."
+            "en": "A mason kneels at a block about 0.7 × 0.5 m. Venice had a stonecutters’ statute in 1307. The blocks, tools and poses at these sites are illustrative. C.",
+            "it": "Un tagliapietra si inginocchia davanti a un blocco di circa 0,7 × 0,5 m. A Venezia i tagliapietra avevano un capitolare nel 1307. I blocchi, gli attrezzi e le pose in questi cantieri sono indicativi. C."
           },
           "sourceIds": [
-            "doges-palace",
-            "frari-corvinus",
-            "san-marco-trades"
+            "dorigo-stone"
           ]
         },
         "height": {
@@ -375,11 +387,12 @@
         "date": {
           "grade": "C",
           "reason": {
-            "en": "The Doge’s Palace’s basin wing was rebuilt from 1340 (Palazzo Ducale), and the Gothic Frari was begun around 1340 (Corvinus). Stonecutters at both sites are inferred from the building work. C.",
-            "it": "L’ala del Palazzo Ducale sul bacino fu ricostruita dal 1340 (Palazzo Ducale), e i Frari gotici furono iniziati intorno al 1340 (Corvinus). La presenza di tagliapietra nei due cantieri è dedotta dai lavori. C."
+            "en": "Rebuilding began on the basin wing of the palace around 1340. The friars date the start of the Gothic Frari to about 1330, Corvinus to about 1340. The friars mention a pause for lack of funds without saying when it began. Work there in 1346 is uncertain. C.",
+            "it": "La ricostruzione dell’ala del palazzo sul bacino iniziò intorno al 1340. I frati datano l’inizio dei Frari gotici al 1330 circa, Corvinus al 1340 circa. I frati ricordano una sospensione per mancanza di fondi senza precisarne l’inizio. Non si sa se nel 1346 vi si lavorasse. C."
           },
           "sourceIds": [
             "doges-palace",
+            "frari-friars",
             "frari-corvinus"
           ]
         }
@@ -589,8 +602,8 @@
         {
           "id": "doges-palace-basin-wing",
           "name": {
-            "en": "The Doge’s Palace’s basin wing, rebuilt from 1340",
-            "it": "L’ala del Palazzo Ducale sul bacino, ricostruita dal 1340"
+            "en": "The basin wing of the Doge’s Palace",
+            "it": "L’ala del Palazzo Ducale sul bacino"
           },
           "coordinate": [
             12.3403,
@@ -601,8 +614,8 @@
         {
           "id": "frari-gothic-works",
           "name": {
-            "en": "The Gothic Frari under construction",
-            "it": "I Frari gotici in costruzione"
+            "en": "A possible working day at the Gothic Frari",
+            "it": "Una possibile giornata di lavoro ai Frari gotici"
           },
           "coordinate": [
             12.32597,
@@ -623,11 +636,12 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "At a building site under way in c. 1346: the Doge’s Palace’s basin wing, rebuilt from 1340, and the Gothic Frari, begun around 1340. The spot on the site and the number of masons are a working sample. C.",
-          "it": "In un cantiere in corso intorno al 1346: l’ala del Palazzo Ducale sul bacino, ricostruita dal 1340, e i Frari gotici, iniziati intorno al 1340. Il punto nel cantiere e il numero dei tagliapietra sono un campione indicativo. C."
+          "en": "The workers stand on open ground beside the basin wing of the palace or near the Frari. The building histories do not locate a work area or count the stonecutters. C.",
+          "it": "Gli operai sono su terreno libero accanto all’ala del palazzo sul bacino o presso i Frari. Le storie dei due edifici non localizzano le aree di lavoro né indicano il numero dei tagliapietra. C."
         },
         "sourceIds": [
           "doges-palace",
+          "frari-friars",
           "frari-corvinus"
         ]
       }
@@ -841,6 +855,68 @@
         "sourceIds": [
           "cecchetti-48",
           "monticolo-209"
+        ]
+      }
+    },
+    {
+      "action": "dress-stone",
+      "actors": [
+        {
+          "id": "c1346-works-vpb0z2",
+          "bearing": 241,
+          "walkM": 0
+        },
+        {
+          "id": "c1346-works-uup57j",
+          "bearing": 61,
+          "walkM": 0
+        }
+      ],
+      "description": {
+        "en": "One mason strikes a chisel three times. During the pause a second brushes the next block clean. This imagines a working day at the Frari. The friars record a halt for lack of funds, and work may have stood still in 1346.",
+        "it": "Un tagliapietra dà tre colpi sullo scalpello. Durante la pausa un secondo pulisce con una spazzola il blocco accanto. È una giornata di lavoro immaginata ai Frari. I frati ricordano una sospensione per mancanza di fondi e nel 1346 il cantiere poteva essere fermo."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "The stonecutters’ statute of 1307 concerns the trade in Venice. The two blocks, each 0.6 × 0.34 m, the tools, spacing and rhythm of the work are illustrative. C.",
+          "it": "Il capitolare del 1307 riguarda il mestiere dei tagliapietra a Venezia. I due blocchi di 0,6 × 0,34 m ciascuno, gli attrezzi, le distanze e il ritmo del lavoro sono indicativi. C."
+        },
+        "sourceIds": [
+          "dorigo-stone",
+          "frari-friars",
+          "frari-corvinus"
+        ]
+      }
+    },
+    {
+      "action": "carry-stone",
+      "actors": [
+        {
+          "id": "c1346-works-5oso4n",
+          "bearing": 120,
+          "walkM": 2
+        },
+        {
+          "id": "c1346-works-doz1tc",
+          "bearing": 207,
+          "walkM": 0
+        }
+      ],
+      "description": {
+        "en": "A worker carries a small stone along the basin wing of the Doge’s Palace. When the kneeling mason pauses, the carrier lowers the stone, then lifts it for the return. The museum dates capitals of this wing to the rebuilding begun around 1340. The delivery is imagined.",
+        "it": "Un operaio porta una piccola pietra lungo l’ala del Palazzo Ducale sul bacino. Quando il tagliapietra in ginocchio si ferma, il compagno posa la pietra e poi la solleva per tornare indietro. Il museo attribuisce i capitelli di quest’ala alla ricostruzione iniziata intorno al 1340. La consegna è immaginata."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "Surviving capitals attest to stonework on this wing. The two-metre walk, the piece carried in both hands (50 × 11 × 17 cm), the larger block on the ground and the tools are illustrative. C.",
+          "it": "I capitelli conservati testimoniano la lavorazione della pietra in quest’ala. Il percorso di due metri, il pezzo portato a due mani (50 × 11 × 17 cm), il blocco più grande a terra e gli attrezzi sono indicativi. C."
+        },
+        "sourceIds": [
+          "doges-palace",
+          "palazzo-muve",
+          "dorigo-stone"
         ]
       }
     }

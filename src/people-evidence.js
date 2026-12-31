@@ -45,6 +45,8 @@ export function personEvidence(record, placement) {
   const action = encounter?.action
   let pose
   if (sharesLoad(action)) pose = 'offer'
+  else if (action === 'dress-stone') pose = index ? 'brush' : 'chisel'
+  else if (action === 'carry-stone') pose = index ? 'chisel' : 'lower'
   else if (action === 'collect' && index === 1) pose = 'walk'
   else if (index === 0 && ['gather', 'fodder'].includes(action)) pose = 'gather'
   else if (index === 0 && ['rest', 'pass', 'collect'].includes(action)) pose = 'lower'

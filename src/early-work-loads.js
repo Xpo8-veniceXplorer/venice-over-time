@@ -1,6 +1,5 @@
-// The loads people carry and set down in the early daily-life scenes: a woven basket, a tied bundle of fodder, a roped
-// bale and, for the Rialto of c. 1346, the same basket filled with fish. Each is generic. The basket is empty and names
-// no crop, the bale's contents stay unknown, and the fish are illustrative and claim no species.
+// The loads people carry and set down in the early daily-life scenes. The basket names no crop, the bale's contents
+// stay unknown, the fish claim no species and the small stone at the palace has no known quarry.
 //
 // Model space is metres: x across the carrier, y ahead, z up. The origin is midway between the two hands, so a load
 // placed at the midpoint of a figure's hands is held by its sides. To rest one on a surface, raise it by its bottom
@@ -11,11 +10,12 @@
 //   fodder  0.54     0.30     -0.11     0.12    ±0.16, either side of the tie
 //   bale    0.50     0.34     -0.15     0.16    ±0.25, at mid-height on the ends
 //   fish    0.55     0.39     -0.23     0.04    as the basket, with the fish within 0.17 of the middle
+//   stone   0.50     0.11     -0.146    0.025   ±0.25, near the tops of the ends
 //
 // Every part is closed and faces outwards, so a front-sided material with vertex colours draws them, like the figures.
 import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
 
-/** @typedef {'basket' | 'fodder' | 'bale' | 'fish'} WorkLoadKind */
+/** @typedef {'basket' | 'fodder' | 'bale' | 'fish' | 'stone'} WorkLoadKind */
 /** @typedef {number[]} Point */
 /** @typedef {(band: number, side: number) => string} Tone The colour of one face of a loft. */
 
@@ -211,7 +211,18 @@ function fish(mesh) {
   })
 }
 
-const builders = { basket, fodder, bale, fish }
+/** A piece small enough for one worker to lift. The large dressing block stays under the mason's chisel.
+ * @param {ReturnType<typeof createMesh>} mesh */
+function stone({ loft }) {
+  const ring = (/** @type {number} */ z, inset = 0) => {
+    const x = 0.25 - inset, y = 0.055 - inset
+    return [[-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]]
+  }
+  loft([ring(-0.146, 0.01), ring(-0.136), ring(0.015), ring(0.025, 0.01)],
+    (band, side) => band === 3 ? '#e7e1d4' : band === 1 && side % 2 ? '#c0b6a4' : '#d6cdbd')
+}
+
+const builders = { basket, fodder, bale, fish, stone }
 
 /**
  * A load as flat-shaded triangles with a normal and a colour at each vertex, its origin at the grip and its bounding box

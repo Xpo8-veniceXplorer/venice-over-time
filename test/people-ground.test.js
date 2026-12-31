@@ -48,7 +48,8 @@ for (const id of editions) {
     const keyOf = (i, j) => (i + 50000) * 100000 + j + 50000
     let n = 0
     for (const [index, person] of placed.entries()) {
-      assert.ok(person.path.length && (!person.walkM || carries(person)), person.id)
+      // checkWorkGround checks the walking pose separately for each participant, including the carrier at the palace.
+      assert.ok(person.path.length && (!person.walkM || carries(person) || workRadii?.has(person.id)), person.id)
       for (const [x, y, reach] of person.path) {
         xs[n] = x; ys[n] = y; rs[n] = reach; owner[n] = index
         const key = keyOf(Math.floor(x / cell), Math.floor(y / cell))

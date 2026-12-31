@@ -80,8 +80,9 @@ export function checkWorkGround(record, placed, ground, reaches) {
       const label = `${action}: ${person.id}`
       const body = person.form.pose === 'offer' ? figureReach({ ...person.form, pose: 'stand' }) : person.space[0].radius
       radii.set(person.id, body)
-      // Only the carrier of a collection walks in a working pose.
-      assert.ok(!person.walkM || walkingPoseTypes.includes(person.form.pose) || (action === 'collect' && index === 0), `${label} works in place`)
+      // A carrier may walk holding a raised load and lower it at a stop.
+      const carrier = ['collect', 'carry-stone'].includes(action) && index === 0 && person.form.pose === 'lower'
+      assert.ok(!person.walkM || walkingPoseTypes.includes(person.form.pose) || carrier, `${label} works in place`)
       const plot = ground.plots.find(({ id: plotId }) => plotId === person.anchor)
       const house = ground.houses.find(({ id: houseId }) => houseId === person.anchor)
       const rule = record.rules[person.rule]

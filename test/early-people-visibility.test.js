@@ -142,6 +142,26 @@ test('the bale rests on the relief, moves with the porter, and opens the same re
   t.after(() => assert.equal(disposed, 1))
 })
 
+test('at the palace, the still carrier and the dot both stay at the delivery end of the walk', t => {
+  const baked = participants('c1346', 'carry-stone')
+  const worker = personPlacement(baked.people[0])
+  const { scene, dots, media, move, onlyDots, checkMotion } = mount(t, baked, worker.coordinate, true)
+  const load = scene.getObjectByName('people/load/stone')
+  media.matches = true
+  media.dispatchEvent(new Event('change'))
+  checkMotion(false)
+  const stop = position(load.parent)
+  assert.ok(Math.abs(stop.length() - worker.walkM) < 0.001)
+  assert.ok(Math.abs(position(load).z + load.geometry.boundingBox.min.z) < 0.001)
+  assert.equal(load.userData.people[0].id, worker.id)
+  move(16)
+  onlyDots()
+  const dot = new Vector3().fromBufferAttribute(dots.geometry.getAttribute('position'), 0)
+  assert.ok(dot.setZ(0).distanceTo(stop) < 0.001)
+  move(21)
+  assert.ok(position(load.parent).distanceTo(stop) < 0.001)
+})
+
 // Read the actual GPU pose weights, including the second morph that lets go of the load.
 // The only exposed skin on either side of a worker's face is the pair of hands.
 function hands(mesh) {

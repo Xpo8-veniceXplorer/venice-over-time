@@ -9,6 +9,7 @@ const sizes = /** @type {const} */ ({
   fodder: { width: 0.54, depth: 0.3, bottom: -0.11, budget: 340 },
   bale: { width: 0.5, depth: 0.34, bottom: -0.15, budget: 340 },
   fish: { width: 0.55, depth: 0.39, bottom: -0.23, budget: 520 },
+  stone: { width: 0.5, depth: 0.11, bottom: -0.146, budget: 32 },
 })
 const kinds = /** @type {(keyof typeof sizes)[]} */ (Object.keys(sizes))
 

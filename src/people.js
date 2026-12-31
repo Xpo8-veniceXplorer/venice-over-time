@@ -316,9 +316,9 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   /** Put a person's dot at their current step, or where they stand. Reading the motion setting is slow, so a loop passes
    * it in. @param {(typeof batches)[number]['records'][number]} item @param {boolean} [motion] */
   function positionDot(item, motion = moving()) {
-    if (item.placement.walkM && motion) {
+    if (item.placement.walkM && (motion || item.evidence.work)) {
       if (item.evidence.work) {
-        const { distance, turn } = workStep(item.evidence.work, item.placement, clock)
+        const { distance, turn } = workStep(item.evidence.work, item.placement, motion ? clock : null)
         stepAt(item, distance, turn)
       } else walkingStep(item)
       positions.setXYZ(item.dot, step.elements[12], step.elements[13], step.elements[14] + 1.2)
