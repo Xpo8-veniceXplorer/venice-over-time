@@ -13,6 +13,7 @@ import { writeManifest } from './scripts/release/collection.mjs'
 import { defineConfig } from 'vite'
 import { reader, shell } from './src/template.js'
 import { aboutPage } from './src/about/page.js'
+import { packPeople } from './src/people-packing.js'
 import { seoTags } from './src/seo.js'
 import { validateCatalog } from './scripts/validate.js'
 import { places, editions } from './src/catalog.js'
@@ -35,6 +36,11 @@ export default defineConfig({
         validateCatalog(editions('en'), places)
       },
       async writeBundle(options) {
+        const people = resolve(options.dir, 'city/people')
+        for (const name of await readdir(people)) {
+          const baked = JSON.parse(await readFile(resolve(people, name), 'utf8'))
+          await writeFile(resolve(people, name), JSON.stringify(packPeople(baked)))
+        }
         const directory = resolve(options.dir)
         const roofs = resolve(directory, 'roofscape')
         for (const name of (await readdir(roofs)).filter(name => name.endsWith('.json.gz'))) {

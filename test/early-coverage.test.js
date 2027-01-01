@@ -16,6 +16,7 @@ import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyReviewRows } from '../src/early-review.js'
 import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
+import { packPeople } from '../src/people-packing.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { evidenceAttributes } from '../src/evidence-editions.js'
 import { packRoofs } from '../src/roof-packing.js'
@@ -546,6 +547,8 @@ test('the built atlas stages coverage and report links under its release in both
   await cp(join('public', roofs), join(publicDir, roofs))
   await cp('public/reviews/district-audits', join(publicDir, 'reviews/district-audits'), { recursive: true })
   await cp('public/reviews/building-draws.json', join(publicDir, 'reviews/building-draws.json'))
+  const people = 'city/people/c840.json'
+  await cp(join('public', people), join(publicDir, people))
   await build({ publicDir, logLevel: 'silent', build: { outDir: out } })
   const readAsset = path => readFile(join(out, path))
   const packed = JSON.parse(gunzipSync(await readAsset(roofs)).toString())
@@ -554,6 +557,9 @@ test('the built atlas stages coverage and report links under its release in both
   const inventory = JSON.parse(combined)
   const manifest = JSON.parse(await readAsset('collection-manifest.json'))
   const version = await verifyCollection(out)
+  const packedPeople = await readAsset(people)
+  assert.deepEqual(JSON.parse(packedPeople), packPeople(JSON.parse(await readFile(join('public', people), 'utf8'))))
+  assert.equal(new Map(manifest.files).get(people), createHash('sha256').update(packedPeople).digest('hex'))
   for (const [path, asset] of [[earlyPath, early], [latePath, late], [combinedPath, combined]]) {
     assert.equal(new Map(manifest.files).get(path.slice(1)), createHash('sha256').update(asset).digest('hex'))
   }

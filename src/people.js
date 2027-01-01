@@ -10,6 +10,7 @@ import { workLoadGeometry } from './early-work-loads.js'
 import { workLoad, workStep } from './early-work-motion.js'
 import { gradeColors } from './grade-colors.js'
 import { personEvidence, personGrade, personPlacement } from './people-evidence.js'
+import { unpackPeople } from './people-packing.js'
 import { hasPeople, onPeopleShown, peopleShown } from './people-switch.js'
 import { releasePath } from './release-path.js'
 import { fetchAgain } from './fetch-again.js'
@@ -58,6 +59,7 @@ export function attachPeople(map, scene, eraId, origin, scale, { grade, ground, 
   let remove = () => {}
   fetchAgain(releasePath(`/city/people/${eraId}.json`), { signal: loading.signal })
     .then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText)))
+    .then(unpackPeople)
     .then(baked => {
       if (!loading.signal.aborted) remove = mountPeople(map, scene, baked, origin, scale, { grade, ground, settlement })
     })
