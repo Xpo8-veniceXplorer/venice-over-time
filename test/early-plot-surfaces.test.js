@@ -8,7 +8,7 @@ import { prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockCard } from '../src/early-reader.js'
 import { earlyStyle } from '../src/early-style.js'
 import { earlyTextureSprite } from '../src/early-textures.js'
-import { hiddenSettlement, settlementEditions } from '../src/state.js'
+import { hiddenSettlement, settlementEditions, zoomLimit } from '../src/state.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
 
@@ -52,11 +52,14 @@ test('each garden, vineyard and pen of c. 700 to c. 1160 carries the surface of 
   for (const era of settlementEditions) {
     const style = styled(era)
     assert.deepEqual(validateStyleMin(style).filter(({ message }) => /early-block/.test(message)), [], era)
+    const close = zoomLimit(era, '3d')
+    assert.equal(style.sources['early-blocks'].maxzoom, close, era)
     const plots = new Map(plotsOf(era).map(plot => [plot.item + plot.use, plot]))
     assert.ok(plots.size, era)
     for (const plot of plots.values()) {
       drawn.add(plot.use)
       const properties = { ...plot, marsh_at_high: false }
+      assert.deepEqual(surfacesOver(style, properties, close), ['lagoon:' + plot.use], `${era} ${plot.item}`)
       assert.deepEqual(surfacesOver(style, properties, 16), ['lagoon:' + plot.use], `${era} ${plot.item}`)
       assert.deepEqual(surfacesOver(style, properties, 14), [`lagoon:${plot.use}-far`], `${era} ${plot.item}`)
     }

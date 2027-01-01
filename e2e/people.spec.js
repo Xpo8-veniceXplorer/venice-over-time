@@ -21,6 +21,38 @@ test('place search finds the work described on each dated card in either languag
   await expect(results).toHaveCount(0)
 })
 
+test('the San Zaccaria work view restores the planted ground on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/it/?era=c840&view=3d&place=early-murano&people=hidden&water=high&settlement=hidden')
+  const map = page.locator('#geography')
+  await expect(map).toHaveAttribute('aria-busy', 'false')
+  await page.locator('#places-toggle').click()
+  await page.locator('#query').fill('Persone')
+  await page.locator('#place-list button').filter({ hasText: 'San Zaccaria' }).click()
+  await page.locator('#peek').click()
+  await page.getByRole('button', { name: 'Vedi l’orto di San Zaccaria', exact: true }).click()
+  await expect(page.locator('#peek')).toHaveAttribute('aria-expanded', 'false')
+  await expect(map).toHaveAttribute('aria-busy', 'false')
+
+  // A stale terrain tile can still return the garden record while drawing bare soil.
+  // Sample the bed just below the two neighbours, clear of the fence and the controls.
+  const { x, y, width, height } = await map.boundingBox()
+  const clip = { x: x + width / 2 - 48, y: y + height / 2 + 22, width: 96, height: 48 }
+  const image = await page.screenshot({ clip })
+  const planted = await page.evaluate(async encoded => {
+    const bitmap = await createImageBitmap(await (await fetch('data:image/png;base64,' + encoded)).blob())
+    const context = document.createElement('canvas').getContext('2d')
+    context.drawImage(bitmap, 0, 0, 96, 48)
+    bitmap.close()
+    const { data } = context.getImageData(0, 0, 96, 48)
+    let green = 0
+    for (let i = 0; i < data.length; i += 4) if (data[i + 1] > data[i] && data[i + 1] > data[i + 2]) green++
+    return green / (data.length / 4)
+  }, image.toString('base64'))
+  expect(planted).toBeGreaterThan(0.5)
+})
+
 for (const [path, era, place, label, camera, settlement, text] of [
   ['/', 'c700', 'early-torcello', 'See the gardeners', '12.41773,45.49711,21.00,55.0,32.0', null, 'gathers cuttings'],
   ['/it/', 'c1160', 'ponte-di-rialto', 'Vedi la breve fila', '12.33505,45.43888,20.75,55.0,42.0', 'hidden', 'fila'],

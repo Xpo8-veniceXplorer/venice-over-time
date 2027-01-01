@@ -555,9 +555,13 @@ export function earlyStyle(eraId, {
     filter: ['==', ['get', 'kind'], 'water'], paint: { 'line-color': bankColor, 'line-width': 1 },
   })
   if (drawsEarlyBlocks(eraId, settlement)) {
-    // The block groups and the conjectural houses arrive after the style loads. See attachEarlyBlocks.
-    style.sources['early-blocks'] = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
     const conjectural = settlementEditions.includes(eraId)
+    // The plots arrive after the style loads. At zoom 21 MapLibre can keep the empty terrain
+    // texture when an overscaled zoom-18 tile fills in. Give the relief native tiles up to the work views.
+    style.sources['early-blocks'] = {
+      type: 'geojson', data: { type: 'FeatureCollection', features: [] },
+      ...(conjectural && !flat && !grade && { maxzoom: earlyDetailZoom }),
+    }
     const blockLayers = earlyBlockLayers({ flat, grade, water: channelColor, settlement: conjectural, highWater: water === 'high' })
     if (!conjectural) {
       // The canals carry the same ripples as the lagoon.
