@@ -8,6 +8,7 @@ import { editionAtSlot, editionSlot } from './evidence-editions.js'
 import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import { releasePath } from './release-path.js'
 import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
+import { unpackRoofs } from './roof-packing.js'
 import { roofTones } from './city-tones.js'
 import { insideRing, roofMasks } from './san-marco-models.js'
 
@@ -18,7 +19,7 @@ const { MercatorCoordinate } = maplibregl
 /** @typedef {{ surface_colour: string, height_source: string, height_grade: string, roof_grade: string }} RoofSurface */
 /** @typedef {Record<string, string>} RoofTags */
 /** @typedef {[string, number, number, number, number, string | null, number, (RoofSurface | null)?, RoofTags?]} RoofReference */
-/** @typedef {[number, number, number, number[], number[], (string | RoofReference[])?, RoofReference[]?]} RoofBatch */
+/** @typedef {[number, number, number, number[] | Int32Array, number[] | Int32Array, (string | RoofReference[])?, RoofReference[]?]} RoofBatch */
 /** @typedef {{origin:[number,number], quantization:number, chunks:Chunk[]}} RoofIndex */
 /** @type {Map<string, Promise<RoofIndex | RoofBatch[]>>} */
 const requests = new Map()
@@ -35,6 +36,9 @@ function roofAsset(id) {
       // decoded it. Static hosts may serve the identical file as raw bytes.
       if (isIndex || response.headers.get('content-encoding') === 'gzip') return response.json()
       return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json()
+    }).then(data => {
+      // The build packs the chunks (vite.config.js). In development they are plain batches.
+      return isIndex || Array.isArray(data) ? data : unpackRoofs(data)
     })
     request.catch(() => { if (requests.get(id) === request) requests.delete(id) })
   }
@@ -129,7 +133,7 @@ export function roofscapeBuffers(batches, edition, quantization, masks = []) {
   const ridgeColors = []
   const maskColours = masks.map(({ colour }) => new Color(colour))
   /** The fate of a face or segment under the masks: left out, a mask's colour, or unmasked.
-   * @param {number[]} values @param {number} start @param {number} count @returns {'drop' | Color | undefined} */
+   * @param {number[] | Int32Array} values @param {number} start @param {number} count @returns {'drop' | Color | undefined} */
   const masked = (values, start, count) => {
     if (!masks.length) return undefined
     let x = 0, y = 0, z = 0
