@@ -5,6 +5,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { cityStyle } from '../src/city-style.js'
+import { cityTileSet } from '../src/city-tile-sets.js'
 import { editionTable } from '../src/evidence-editions.js'
 
 const slots = editionTable.map(({ slot }) => slot)
@@ -23,7 +24,8 @@ test('city building tiles cover the style bounds and retain dated extrusion data
     for (let x = Math.floor(nw.x * world); x < Math.ceil(se.x * world); x++) {
       for (let y = Math.floor(nw.y * world); y < Math.ceil(se.y * world); y++) {
         const url = source.tiles[0].replace('{z}', z).replace('{x}', x).replace('{y}', y)
-        const tilePath = new URL(`../public${new URL(url).pathname}`, import.meta.url)
+        // The build cuts each tile set from the baked tiles (scripts/city-tile-sets.mjs).
+        const tilePath = new URL(`../public${new URL(url).pathname.replace('/' + cityTileSet('today') + '/', '/')}`, import.meta.url)
         // Pbf 4 reads doubles using a view starting at byte zero.
         const bytes = Uint8Array.from(readFileSync(tilePath))
         const tile = new VectorTile(new Pbf(bytes))

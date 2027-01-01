@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib'
 import { districtTracingPlugin } from './scripts/district-tracings.mjs'
 import { earlyPolygonAuditPlugin } from './scripts/audit-early-polygons.mjs'
 import { earlyCoveragePlugin } from './scripts/early-coverage.mjs'
+import { cityTileSetsPlugin, writeCityTileSets } from './scripts/city-tile-sets.mjs'
 import { placePagesPlugin } from './scripts/place-pages.mjs'
 import { researchPagePlugin } from './scripts/research-page.mjs'
 import { thirdPartyNoticesPlugin } from './scripts/third-party-notices.mjs'
@@ -24,6 +25,7 @@ export default defineConfig({
     thirdPartyNoticesPlugin(),
     researchPagePlugin(),
     placePagesPlugin(),
+    cityTileSetsPlugin(),
     {
       name: 'pocket-static-pages',
       buildStart() {
@@ -33,6 +35,7 @@ export default defineConfig({
         const directory = resolve(options.dir)
         const lagoon = resolve(directory, 'modern/lagoon-context.geojson')
         await writeFile(lagoon + '.gz', gzipSync(await readFile(lagoon), { level: 9 }))
+        writeCityTileSets(resolve(directory, 'city/tiles'))
         await writeManifest(directory)
       },
       transformIndexHtml(html, context) {

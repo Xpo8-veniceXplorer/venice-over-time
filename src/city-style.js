@@ -15,6 +15,7 @@ import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
+import { cityTileSet } from './city-tile-sets.js'
 import { cityBounds, cityModelBounds, contextFadeSource, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 import cityGroundIslands from './city-ground-islands.json' with { type: 'json' }
 import { railwayOpeningIds } from './railway-1846-evidence.js'
@@ -234,7 +235,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       'lagoon-context': lagoonContextSource(),
       buildings: {
         type: 'vector',
-        tiles: [location.origin + releasePath('/city/tiles/{z}/{x}/{y}.pbf')],
+        tiles: [location.origin + releasePath(`/city/tiles/${cityTileSet(id)}/{z}/{x}/{y}.pbf`)],
         minzoom: 12,
         maxzoom: 16,
         bounds: cityModelBounds,
