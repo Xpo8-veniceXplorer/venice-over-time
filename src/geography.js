@@ -12,6 +12,7 @@ import { editionSlot } from './evidence-editions.js'
 import { sceneLocation } from './scene-location.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
+import { replaceStyle } from './replace-style.js'
 import { giudeccaWaterURL } from './giudecca-water.js'
 import { carminiDrawId, carminiEdition, carminiTowerCoordinate, carminiTowerId } from './carmini-1846-evidence.js'
 import { bovolo } from './bovolo.js'
@@ -26,7 +27,6 @@ import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { marketRoof1997 } from './san-polo-market-1997.js'
 import { santaLucia1913LocatorLayer } from './santa-lucia-frontage-evidence.js'
-import { replaceStyle } from './replace-style.js'
 
 const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
