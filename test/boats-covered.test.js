@@ -46,4 +46,15 @@ test('boats stop asking for frames while the map is covered', async t => {
   remove()
   map.fire('uncover')
   assert.equal(frames.size, 0, 'gone')
+
+  // Boats that arrive once another view has covered the map wait for it too.
+  Object.assign(map, { covered: true })
+  const late = new Scene()
+  const removeLate = attachBoats(/** @type {any} */ (map), late, '1500', origin, origin.meterInMercatorCoordinateUnits())
+  for (let i = 0; i < 200 && !late.children.length; i++) await new Promise(resolve => setImmediate(resolve))
+  assert.equal(late.children.length > 0, true)
+  assert.equal(frames.size, 0, 'late boats at rest')
+  map.fire('uncover')
+  assert.equal(frames.size, 1, 'late boats sail')
+  removeLate()
 })

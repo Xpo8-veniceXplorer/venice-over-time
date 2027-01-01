@@ -922,7 +922,7 @@ export function mountMap(
       covered = onContextLost
       const still = () => primary
       // MapLibre would size the hidden map to its default 400 × 300 px and draw it.
-      Object.assign(primary, { triggerRepaint: still, redraw: still, resize: still })
+      Object.assign(primary, { triggerRepaint: still, redraw: still, resize: still, covered: true })
       primary.fire('cover')
       // The drawing buffer is half of the map's graphics memory on a phone. uncover() sizes it afresh.
       const canvas = primary.getCanvas()
@@ -933,7 +933,7 @@ export function mountMap(
     // Show the covered city again at the size and camera of now. An update follows with the rest of the state.
     uncover(next) {
       covered = undefined
-      for (const name of ['triggerRepaint', 'redraw', 'resize']) delete primary[name]
+      for (const name of ['triggerRepaint', 'redraw', 'resize', 'covered']) delete primary[name]
       primary.resize()
       move(next.camera, next.frame)
       primary.fire('uncover')

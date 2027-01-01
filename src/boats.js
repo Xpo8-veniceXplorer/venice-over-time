@@ -373,8 +373,8 @@ ${rockChunks[2]}`)
   // MapLibre draws only on demand, so the boats ask for each frame while they animate. While it loads or the camera
   // moves it draws anyway and the boats move with its frames, asking for none of their own so as never to slow a load.
   let settled = false
-  // The woodcut covers the map (geography.js).
-  let covered = false
+  // The woodcut covers the map (geography.js), perhaps since before these boats arrived.
+  let covered = Boolean(/** @type {{ covered?: boolean }} */ (map).covered)
   /** @type {number[]} */
   const frames = []
   const settle = () => {
