@@ -13,9 +13,9 @@ let pages = 0
  * @param {{ search: string, locale?: string, parts: number, entries: number, read: (path: string) => string | Promise<string> }} options
  */
 export async function openResearch({ search, locale = 'en', parts, entries, read }) {
-  const listeners = {}, head = []
+  const listeners = {}, head = [], elements = new Map()
   const listen = (type, listener) => { (listeners[type] ??= []).push(listener) }
-  const mount = { dataset: { locale, root: '..', parts, entries }, innerHTML: '<p class="loading">Loading</p>', querySelector: () => null, addEventListener: listen }
+  const mount = { dataset: { locale, root: '..', parts, entries }, innerHTML: '<p class="loading">Loading</p>', querySelector: selector => elements.get(selector) ?? null, addEventListener: listen }
   const description = { content: '', getAttribute: () => 'front', setAttribute: (_, text) => { description.content = text } }
   const location = { pathname: '/research/', hash: '', hostname: 'localhost', search: '', href: '' }
   const visit = address => Object.assign(location, { search: address === '?' ? '' : address, href: 'https://atlas.test/research/' + address })
@@ -25,10 +25,11 @@ export async function openResearch({ search, locale = 'en', parts, entries, read
     getElementById: id => id === 'research' ? mount : null, querySelector: () => description,
     head: { querySelectorAll: () => [{ remove: () => { head.length = 0 } }], insertAdjacentHTML: (_, html) => head.push(html) },
   }
+  class HTMLElement {}
   Object.assign(globalThis, {
     document, location, window: { addEventListener: listen, scrollTo: () => {} }, matchMedia: () => ({ matches: false }),
     history: { pushState: (_state, _title, href) => visit(href) },
-    HTMLElement: class {}, HTMLInputElement: class {}, HTMLSelectElement: class {}, HTMLAnchorElement: class {}, HTMLDetailsElement: class {},
+    HTMLElement, HTMLInputElement: class extends HTMLElement {}, HTMLSelectElement: class extends HTMLElement {}, HTMLAnchorElement: class {}, HTMLDetailsElement: class {},
     Image: class { set src(_) { queueMicrotask(() => this.onload()) } },
     fetch: async path => { const text = await read(path.replace('../', '')); return { ok: true, json: async () => JSON.parse(text) } },
   })
@@ -45,6 +46,18 @@ export async function openResearch({ search, locale = 'en', parts, entries, read
       const target = { closest: selector => selector === 'a' ? link : null }
       for (const listener of listeners.click) void listener({ target, preventDefault: () => {} })
       await settled()
+    },
+    /** Choose a value in a filter, then do `during` while the page waits. Returns what has the focus afterwards. */
+    async filter(key, value, during) {
+      const element = (type, name) => Object.assign(new type(), { name, focus() { document.activeElement = this }, setSelectionRange: () => {} })
+      const select = Object.assign(element(globalThis.HTMLSelectElement, key), { dataset: { filter: key }, value })
+      const input = Object.assign(element(globalThis.HTMLInputElement, 'q'), { value: '', selectionStart: 0 })
+      elements.set(`select[data-filter="${key}"]`, select).set('input[name="q"]', input)
+      for (const listener of listeners.change) void listener({ target: select })
+      await during(input)
+      await settled()
+      await settled()
+      return document.activeElement?.name
     },
     async back(address) {
       visit(address)
