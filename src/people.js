@@ -52,16 +52,19 @@ export function walkingPose(walkM, time, cart) {
  */
 export function attachPeople(map, scene, eraId, origin, scale, { grade, ground, settlement = true } = {}) {
   if (!hasPeople(eraId)) return () => {}
-  let detached = false
+  // A scene replaced while it loads, as when the slider passes its date, leaves the connection to the next one.
+  const loading = new AbortController()
   let remove = () => {}
-  fetch(releasePath(`/city/people/${eraId}.json`))
+  fetch(releasePath(`/city/people/${eraId}.json`), { signal: loading.signal })
     .then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText)))
     .then(baked => {
-      if (!detached) remove = mountPeople(map, scene, baked, origin, scale, { grade, ground, settlement })
+      if (!loading.signal.aborted) remove = mountPeople(map, scene, baked, origin, scale, { grade, ground, settlement })
     })
-    .catch(error => console.error('People for ' + eraId + ' did not load', error))
+    .catch(error => {
+      if (!loading.signal.aborted) console.error('People for ' + eraId + ' did not load', error)
+    })
   return () => {
-    detached = true
+    loading.abort()
     remove()
   }
 }
