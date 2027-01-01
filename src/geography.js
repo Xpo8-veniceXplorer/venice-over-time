@@ -12,6 +12,7 @@ import { editionSlot, evidenceAttributes } from './evidence-editions.js'
 import { sceneLocation } from './scene-location.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
+import { replaceStyle } from './replace-style.js'
 import { giudeccaWaterURL } from './giudecca-water.js'
 import { carminiDrawId, carminiEdition, carminiTowerCoordinate, carminiTowerId } from './carmini-1846-evidence.js'
 import { bovolo } from './bovolo.js'
@@ -827,7 +828,7 @@ export function mountMap(
             // unloaded style, so the early relief comes off first. A style still loading, as after
             // a lost context, cannot drop it yet.
             if (primary.getTerrain() && primary.getStyle()) primary.setTerrain(null)
-            primary.setStyle(style(), { diff: false })
+            replaceStyle(primary, style())
           }
         }
         configureComparison()
