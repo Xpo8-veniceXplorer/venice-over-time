@@ -373,6 +373,8 @@ ${rockChunks[2]}`)
   // MapLibre draws only on demand, so the boats ask for each frame while they animate. While it loads or the camera
   // moves it draws anyway and the boats move with its frames, asking for none of their own so as never to slow a load.
   let settled = false
+  // The woodcut covers the map (geography.js).
+  let covered = false
   /** @type {number[]} */
   const frames = []
   const settle = () => {
@@ -385,7 +387,7 @@ ${rockChunks[2]}`)
   }
   function gate() {
     const animate = !slowDevice && boatsAnimate({
-      grade: Boolean(grade), reducedMotion: Boolean(reducedMotion?.matches), hidden: document.hidden, zoom: map.getZoom(),
+      grade: Boolean(grade), reducedMotion: Boolean(reducedMotion?.matches), hidden: document.hidden || covered, zoom: map.getZoom(),
     })
     if (animate === running) return
     running = animate
@@ -400,6 +402,14 @@ ${rockChunks[2]}`)
       placeMovers()
       map.triggerRepaint()
     }
+  }
+  const cover = () => {
+    covered = true
+    gate()
+  }
+  const uncover = () => {
+    covered = false
+    gate()
   }
   /** @param {number} now */
   function tick(now) {
@@ -429,6 +439,8 @@ ${rockChunks[2]}`)
     map.on('idle', settle)
     map.on('movestart', unsettle)
     map.on('dataloading', unsettle)
+    map.on('cover', cover)
+    map.on('uncover', uncover)
     document.addEventListener('visibilitychange', gate)
     reducedMotion?.addEventListener('change', gate)
   }
@@ -439,6 +451,8 @@ ${rockChunks[2]}`)
     map.off('idle', settle)
     map.off('movestart', unsettle)
     map.off('dataloading', unsettle)
+    map.off('cover', cover)
+    map.off('uncover', uncover)
     cancelAnimationFrame(frame)
     running = false
     document.removeEventListener('visibilitychange', gate)

@@ -4,6 +4,7 @@ import { hasStoredSession } from './account-common.js'
 import { mapEvents, onScreen, track } from './analytics.js'
 import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
+import { coveredMap } from './covered-map.js'
 import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, nearestObservation, normalized, withHistory } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
 import { alternativeReading, arrivalPlace, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, chooseHarbour, chooseTorcello, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, restoreChoices, savedChoices, stateURL, torcelloHouseReading, waterLevels, zoomLimit } from './state.js'
@@ -110,6 +111,7 @@ let map,
   mapIsCity = false,
   revision = 0,
   ignoreMove = false
+const covered = coveredMap()
 let geography, earlyRenderer, earlyReconstruction, reconstruction
 let earlyReaderAction = 0
 let traceAction = 0
@@ -474,7 +476,7 @@ async function renderMap() {
   mapStatus('')
   try {
     if (pictorial) {
-      map?.destroy()
+      if (map) covered.cover(map, era)
       map = undefined
       if (print) {
         print.update(findPlace())
@@ -490,6 +492,13 @@ async function renderMap() {
     } else {
       print?.destroy()
       print = undefined
+      const kept = covered.take(era, city)
+      if (kept) {
+        map = kept
+        ignoreMove = true
+        map.uncover(state)
+        ignoreMove = false
+      }
       if (map && mapIsCity !== city) {
         map.destroy()
         map = undefined
