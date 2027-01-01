@@ -258,6 +258,9 @@ const hullStep = 0.4
 const shadowCell = 3
 // The draped shadows lie this far above the ground, which MapLibre draws a little coarser than it is sampled here.
 const shadowRise = 0.15
+// How long the roofs build before the page takes a turn, in milliseconds. The map may draw a frame in each turn, so
+// shorter slices keep a slow device waiting longer for its houses.
+const slice = 100
 
 /** Points over the underside of a hull drawn by `hullTriangles`, no more than `step` metres apart, each with the hull's
  * height there: level at the waterline, then up the flare of its sides to the gunwale.
@@ -445,6 +448,9 @@ function mesh({ positions, owners }, ids, colour, roughness, name) {
   return new Mesh(geometry, material)
 }
 
+/** The height of the relief at a point, and where the relief reads them directly, at a point in Mercator units.
+ * @typedef {((lngLat: number[]) => number) & {mercator?: (x: number, y: number) => number}} Ground */
+
 /**
  * Build the edition's roofs. From c. 1200 every house is drawn at every water level. A conjectural house whose
  * ground the model shows as marsh at high water is left out at high water, with its landing, boats and plots.
@@ -457,10 +463,23 @@ function mesh({ positions, owners }, ids, colour, roughness, name) {
  * @param {maplibregl.MercatorCoordinate} origin Scene origin.
  * @param {number} scale Mercator units per metre at the origin.
  * @param {string} [grade] Evidence attribute shown, if any.
- * @param {{water?: string, ground?: (lngLat: number[]) => number}} [options] `ground` gives the height of the relief at a
+ * @param {{water?: string, ground?: Ground}} [options] `ground` gives the height of the relief at a
  *   point, where the edition stands on it.
  */
-export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water = 'working', ground } = {}) {
+export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', options = {}) {
+  const steps = earlyBlockRoofSteps(blocks, origin, scale, grade, options)
+  let step = steps.next()
+  while (!step.done) step = steps.next()
+  return step.value
+}
+
+/**
+ * `earlyBlockRoofGroup`, pausing before each part and each mesh so that its caller can share the thread.
+ * @param {import('./early-block-groups.js').EarlyBlocks} blocks @param {maplibregl.MercatorCoordinate} origin @param {number} scale
+ * @param {string} grade @param {Parameters<typeof earlyBlockRoofGroup>[4]} options
+ * @returns {Generator<undefined, Group, undefined>}
+ */
+function* earlyBlockRoofSteps(blocks, origin, scale, grade, { water = 'working', ground } = {}) {
   // One mesh per material, or per grade when an evidence attribute is shown.
   /** @typedef {{positions: number[], owners: number[]}} Batch */
   /** @type {Map<string, Batch>} */
@@ -503,19 +522,13 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     for (let z = 2; height && z < positions.length; z += 3) positions[z] += height
     return positions
   }
-  /** @type {Map<number, number>} */
-  const heights = new Map()
-  /** The ground under a point in local metres, read once a build for each millimetre. @param {number} x @param {number} y */
+  /** The ground under a point in local metres. @param {number} x @param {number} y */
   const groundAt = (x, y) => {
     if (!ground) return 0
-    const key = Math.round(x * 1000) * 2 ** 26 + Math.round(y * 1000)
-    let height = heights.get(key)
-    if (height === undefined) {
-      const { lng, lat } = new maplibregl.MercatorCoordinate(origin.x + x * scale, origin.y - y * scale, 0).toLngLat()
-      height = ground([lng, lat])
-      heights.set(key, height)
-    }
-    return height
+    const [mx, my] = [origin.x + x * scale, origin.y - y * scale]
+    if (ground.mercator) return ground.mercator(mx, my)
+    const { lng, lat } = new maplibregl.MercatorCoordinate(mx, my, 0).toLngLat()
+    return ground([lng, lat])
   }
   /** Lift each point by the ground under it. @param {number[]} positions @param {number} [above] */
   const drape = (positions, above = 0) => {
@@ -566,6 +579,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     for (const value of drape(split(out, shadowCell), shadowRise)) shadows.push(value)
   }
   for (const { geometry, properties } of blocks.parts) {
+    yield
     if (properties.conjectural && water === 'high' && properties.marsh_at_high) continue
     if (properties.conjectural && ['boat', 'ship', 'fence', 'open-plot'].includes(properties.kind)) {
       const graded = grade && String(properties[grade + '_grade'] ?? 'D')
@@ -658,6 +672,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     ['block-fence', fences]])) {
     for (const [key, batch] of [...meshes].sort(([a], [b]) => a.localeCompare(b))) {
       if (!batch.positions.length) continue
+      yield
       const { colour, roughness } = finish(key)
       const surface = mesh(batch, ids, colour, roughness, `early-${part}-${key}`)
       if (meshes === roofs && key === 'conjectural-timber') {
@@ -697,7 +712,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
 
 /**
  * Attach the roofs to a period scene once the block groups load.
- * @param {{eraId: string, grade?: string, water?: string, ground?: (lngLat: number[]) => number, onBusy?: (busy: boolean) => void}} options
+ * @param {{eraId: string, grade?: string, water?: string, ground?: Ground, onBusy?: (busy: boolean) => void}} options
  * @returns {(map: import('maplibre-gl').Map, scene: import('three').Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void}
  */
 export function earlyBlockRoofs({ eraId, grade = '', water = 'working', ground, onBusy }) {
@@ -707,9 +722,22 @@ export function earlyBlockRoofs({ eraId, grade = '', water = 'working', ground, 
     /** @type {(() => void) | undefined} */
     let fade
     onBusy?.(true)
-    loadEarlyBlocks(eraId).then(blocks => {
+    loadEarlyBlocks(eraId).then(async blocks => {
       if (disposed || !blocks) return
-      group = earlyBlockRoofGroup(blocks, origin, scale, grade, { water, ground })
+      // Built in slices, so the page answers while the houses go up and a change of edition stops the work.
+      const steps = earlyBlockRoofSteps(blocks, origin, scale, grade, { water, ground })
+      let from = performance.now()
+      let step = steps.next()
+      while (!step.done) {
+        // A hidden page keeps going: its timers run once a second at most.
+        if (performance.now() - from >= slice && !globalThis.document?.hidden) {
+          await new Promise(resolve => setTimeout(resolve))
+          if (disposed) return
+          from = performance.now()
+        }
+        step = steps.next()
+      }
+      group = step.value
       const shadow = group.getObjectByName('early-block-shadow')
       if (shadow instanceof Mesh) {
         // The shadows fade in with the zoom, as the map's own do.

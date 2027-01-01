@@ -5,7 +5,7 @@ import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyStyle } from '../src/early-style.js'
 import {
   bankDown, bankSlope, encodeTerrarium, footprintGround, onRelief, reliefCells, reliefEditions, reliefExaggeration,
-  reliefHeight, reliefTile, withRelief,
+  reliefHeight, reliefSampler, reliefTile, withRelief,
 } from '../src/early-relief.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
@@ -205,6 +205,21 @@ function drawnHeight(eraId, water, [lng, lat]) {
   const bottom = pixel(x, y + 1) * (1 - tx) + pixel(x + 1, y + 1) * tx
   return top * (1 - ty) + bottom * ty
 }
+
+test('a scene\'s sampler reads the drawn heights in degrees and in Mercator units, across the tiles\' edges', () => {
+  const ground = reliefSampler('c1160', 'high')
+  const [column, row] = tileOf(rialto, 14)
+  let raised = 0
+  for (const [x, y] of [[0.5, 0.5], [0.99999, 0.5], [1.4, 0.3], [0.7, 0.99999], [-0.3, 0.4], [0.5, 0.5]]) {
+    const [mx, my] = [(column + x) / 2 ** 14, (row + y) / 2 ** 14]
+    const lngLat = [mx * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * my))) * 180 / Math.PI]
+    const drawn = drawnHeight('c1160', 'high', lngLat)
+    raised += Number(drawn > 0)
+    assert.ok(Math.abs(ground(lngLat) - drawn) < 1e-6, `${x}, ${y}`)
+    assert.ok(Math.abs(ground.mercator(mx, my) - drawn) < 1e-6, `${x}, ${y} in Mercator units`)
+  }
+  assert.ok(raised > 1, 'the points reach raised ground')
+})
 
 test('an extrusion\'s shadow and a landmark stand on the heights MapLibre draws', async () => {
   const { earlySiteFeatures } = await import('../src/early-sites.js')
