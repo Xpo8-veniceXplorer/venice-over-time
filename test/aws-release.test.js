@@ -2,12 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { writeManifest } from '../scripts/release/collection.mjs'
 import { pagePaths, publish, writePages } from '../scripts/release/publish-aws.mjs'
 import { pageCache, pageFolders, publicPage } from '../scripts/release/pages.mjs'
+import { origin } from '../src/seo.js'
 import { createStageServer, immutable, objectHeaders, stableFolders, types } from '../scripts/release/serve.mjs'
 
 const version = 'a'.repeat(64)
@@ -228,6 +230,7 @@ test('only the publishing workflow’s runs on main can use the deploy role, and
   const publish = workflow.slice(workflow.indexOf('\n  publish:'), workflow.indexOf('\n  smoke:'))
   assert.match(publish, /id-token: write/)
   assert.doesNotMatch(publish, /npm (ci|install)/)
+  assert.equal(origin, 'https://' + template.match(/DomainName:\n\s+Type: String\n\s+Default: (\S+)/)[1])
   assert.match(workflow, new RegExp('SITE: https://' + template.match(/DomainName:\n\s+Type: String\n\s+Default: (\S+)/)[1] + '\n'))
 })
 
@@ -277,9 +280,17 @@ test('publishing stores each unchanged folder once, switches only when all is st
   }
   const publishBuild = async () => {
     await writeManifest(build)
-    return publish(build)
+    return publish(build, live)
   }
   const values = async () => JSON.parse(await readFile(join(root, 'kvs.json'), 'utf8'))
+  // The live site: the CloudFront function in front of the bucket.
+  let live
+  let refused = ''
+  const server = createServer(async (request, response) => {
+    const { uri, statusCode } = await viewerRequest(await values())(viewerEvent(request.url))
+    const found = uri && !(refused && uri.includes(refused)) && await stat(join(bucket, uri)).catch(() => undefined)
+    response.writeHead(statusCode ?? (found ? 200 : 404)).end()
+  })
   const held = async directory => (await readdir(join(bucket, directory)).catch(() => [])).sort()
   // What a visitor gets: the page through the CloudFront function, and a file where the page's code looks for it.
   const visit = async () => {
@@ -298,6 +309,9 @@ test('publishing stores each unchanged folder once, switches only when all is st
     await writeFile(join(root, 'bin/aws'), `#!/bin/sh\nexec "${process.execPath}" "${fileURLToPath(new URL('support/aws-stand-in.mjs', import.meta.url))}" "$@"\n`, { mode: 0o755 })
     await writeFile(join(root, 'kvs.json'), '{"access":"public"}')
     Object.assign(process.env, { PATH: join(root, 'bin') + ':' + saved.PATH, AWS_STAND_IN: root })
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    live = 'http://127.0.0.1:' + server.address().port
     for (const page of ['index.html', 'it/index.html']) await write(page, '<html data-release="">first')
     for (const [path, text] of [['assets/app.js', 'app'], ['city/a.json', 'city'], ['modern/b.json', 'modern'], ['roofscape/c.json', 'roofs'], ['roofscape/d.json', 'roofs']]) await write(path, text)
     const first = await publishBuild()
@@ -320,12 +334,18 @@ test('publishing stores each unchanged folder once, switches only when all is st
     const { files } = JSON.parse(await readFile(join(build, 'collection-manifest.json'), 'utf8'))
     const roofs = stableFolders(files).roofscape
     await writeFile(join(root, 'fail.txt'), `releases/${roofs}/`)
-    await assert.rejects(publish(build))
+    await assert.rejects(publish(build, live))
     assert.deepEqual(await held(`releases/${roofs}/roofscape`), ['c.json'])
     assert.deepEqual(await values(), { access: 'public', current: second, pages: second })
     assert.equal((await held('pages')).length, 2)
     await rm(join(root, 'fail.txt'))
-    const third = await publish(build)
+    // Nor does it switch while the live site does not answer for a stored folder.
+    refused = roofs
+    await assert.rejects(publish(build, live), new RegExp(`/releases/${roofs}/roofscape/.* answers 404`))
+    assert.deepEqual(await values(), { access: 'public', current: second, pages: second })
+    assert.equal((await held('pages')).length, 2)
+    refused = ''
+    const third = await publish(build, live)
     const changed = await visit()
     assert.deepEqual(changed.folders, { ...before.folders, roofscape: roofs })
     assert.equal(await changed.load('roofscape/c.json'), 'new roofs')
@@ -344,7 +364,16 @@ test('publishing stores each unchanged folder once, switches only when all is st
     await rm(join(bucket, 'releases', roofs), { recursive: true })
     await assert.rejects(publish(third), /lacks 2 files, such as roofscape\/c\.json/)
     assert.equal((await values()).current, second)
+    // Behind the preview password the site answers 401, which does not stop a publish.
+    await writeFile(join(root, 'kvs.json'), JSON.stringify({ ...await values(), access: 'dXNlcjpwYXNz' }))
+    await write('modern/b.json', 'new modern')
+    const gated = await publishBuild()
+    assert.equal((await values()).current, gated)
   } finally {
+    await new Promise(resolve => {
+      server.close(resolve)
+      server.closeAllConnections()
+    })
     Object.assign(process.env, saved)
     if (saved.AWS_STAND_IN === undefined) delete process.env.AWS_STAND_IN
     await rm(root, { recursive: true, force: true })

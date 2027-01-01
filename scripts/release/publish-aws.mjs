@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
+import { origin } from '../../src/seo.js'
 import { verifyCollection } from './collection.mjs'
 import { documentPage, pageCache, pageFolders, publicPage } from './pages.mjs'
 import { lagoon, objectHeaders, stableFolders, types } from './serve.mjs'
@@ -67,7 +68,7 @@ function list(bucket, prefix) {
     '--prefix', prefix, '--query', 'Contents[].Key', '--output', 'json')) || [])
 }
 
-export async function publish(input) {
+export async function publish(input, site = origin) {
   const outputs = JSON.parse(aws('cloudformation', 'describe-stacks', '--stack-name', stack,
     '--query', 'Stacks[0].Outputs', '--output', 'json'))
   const output = name => outputs.find(entry => entry.OutputKey === name).OutputValue
@@ -105,6 +106,13 @@ export async function publish(input) {
       if (!restoring && lacking().length) await upload(copy, join(scratch, id), held, `s3://${bucket}/releases/${id}/`)
       const absent = lacking()
       if (absent.length) throw new Error(`releases/${id}/ lacks ${absent.length} files, such as ${absent[0]}`)
+      if (restoring) continue
+      // The live site has to answer for one file of each kind before a page sends visitors there. 401 is the preview password.
+      const kinds = new Map(held.map(path => [JSON.stringify(objectHeaders(path, held)), path]))
+      for (const path of kinds.values()) {
+        const { status } = await globalThis.fetch(`${site}/releases/${id}/${path}`, { method: 'HEAD' })
+        if (![200, 401].includes(status)) throw new Error(`${site}/releases/${id}/${path} answers ${status}`)
+      }
     }
     if (!restoring) {
       const plain = join(scratch, 'pages')
