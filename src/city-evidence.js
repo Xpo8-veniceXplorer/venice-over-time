@@ -45,6 +45,7 @@ import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 import { editionSlot, editionTable, evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { c1600Surface, c1600Surfaces } from './c1600-cards.js'
 import { uniqueLinks } from './event-citations.js'
+import { botera1500Bay } from './wall-ids.js'
 
 export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
 // The island areas' dated surfaces join the city's here rather than in evidence-revisions.js, which the startup
@@ -69,9 +70,7 @@ const campanile1852Height = addReference('campanile-selvatico-lazari-1852',
 
 // Reviewed in PR #204 against Squassina 2011, pp. 267–269, fig. 24a: evidence only, no assigned finish.
 export const botera1500Appearance = {
-  wallId: 'osm-19269990-8886bd4e0fbc6eb1',
-  facadeId: 'botera-1500-west-edge',
-  endpoints: [[12.342281341552734,45.43860145306789],[12.342243790626526,45.43849511803856]],
+  ...botera1500Bay,
   grade: 'D',
   sourceIds: ['botera-squassina', 'botera-gallery'],
   note: bi(

@@ -1,5 +1,4 @@
 import maplibregl from 'maplibre-gl'
-import { botera1500Appearance } from './city-evidence.js'
 import * as THREE from 'three'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
@@ -7,7 +6,7 @@ import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { gradeColors } from './grade-colors.js'
 import { planarShadow, shadowFade, shadowMaterial, shadowOpacity } from './ground-relief.js'
 import { keyLight } from './key-light.js'
-import { formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
+import { botera1500Bay, formentiSouthWallId, parcel2091WallId } from './wall-ids.js'
 import { fraternaFrontage } from './fraterna-1913-frontage.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
 import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
@@ -174,10 +173,10 @@ function extrusionBeforeMesh(feature, hit, localToMercator, ground = undefined) 
 export function pickBoteraSurface(eraId, ray, features, localToMercator, roof) {
   const [wall] = features
   if (eraId !== '1500' || !ray || wall?.layer.id !== 'city-buildings' ||
-      wall.properties.tier !== 'wall' || wall.properties.building_id !== botera1500Appearance.wallId) return
+      wall.properties.tier !== 'wall' || wall.properties.building_id !== botera1500Bay.wallId) return
   const top = wall.layer.paint['fill-extrusion-height']
   const base = wall.layer.paint['fill-extrusion-base'] ?? 0
-  const [a, b] = botera1500Appearance.endpoints.map(point => extrusionPoint(point, top, localToMercator.elements))
+  const [a, b] = botera1500Bay.endpoints.map(point => extrusionPoint(point, top, localToMercator.elements))
   const lowA = new THREE.Vector3(a.x, a.y, top ? a.z * base / top : 0)
   const lowB = new THREE.Vector3(b.x, b.y, top ? b.z * base / top : 0)
   const intersection = new THREE.Vector3()
@@ -186,7 +185,7 @@ export function pickBoteraSurface(eraId, ray, features, localToMercator, roof) {
   const distance = ray.origin.distanceTo(intersection)
   if ((roof && roof.distance < distance) || features.some(feature =>
     extrusionBeforeMesh(feature, { ray, distance: distance - 0.001 }, localToMercator))) return
-  return { ...wall.properties, facade_id: botera1500Appearance.facadeId }
+  return { ...wall.properties, facade_id: botera1500Bay.facadeId }
 }
 
 /**
