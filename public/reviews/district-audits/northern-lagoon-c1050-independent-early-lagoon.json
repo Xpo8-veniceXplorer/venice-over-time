@@ -1,0 +1,167 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1050",
+  "key": "northern-lagoon/c1050",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2027-01-01",
+  "note": {
+    "en": "Around 1050 the gardens, stock pens and timber landings illustrate ordinary settlement. The positions of the Murano salt works and the paths to Torcello’s shared well remain uncertain.",
+    "it": "Intorno al 1050 gli orti, i recinti e gli approdi in legno illustrano l’abitato. Restano incerti i siti delle saline di Murano e i percorsi verso il pozzo comune di Torcello."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1050-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c1050-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared the two revisions, the previous review, dated evidence and bilingual text. Inspected all five captures and checked the shipped figures against plot boundaries, tool geometry and water filters.",
+    "it": "Ho confrontato le due revisioni, la verifica precedente, le fonti datate e i testi bilingui. Ho esaminato le cinque immagini e confrontato le figure pubblicate con i confini degli orti, la geometria degli attrezzi e i filtri dell’acqua."
+  },
+  "images": [
+    "northern-lagoon-c1050-boundary.jpg",
+    "northern-lagoon-c1050-landings.jpg",
+    "northern-lagoon-c1050-overview.jpg",
+    "northern-lagoon-c1050-planks.jpg",
+    "northern-lagoon-c1050-plots.jpg"
+  ],
+  "detailViews": {
+    "northern-lagoon-c1050-plots.jpg": "?era=c1050&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41854%2C45.49797%2C20.50%2C38.0%2C41.0",
+    "northern-lagoon-c1050-landings.jpg": "?era=c1050&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41619%2C45.49640%2C18.00%2C25.0%2C0.0",
+    "northern-lagoon-c1050-planks.jpg": "?era=c1050&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41619%2C45.49640%2C21.00%2C38.0%2C107.0"
+  },
+  "features": [
+    {
+      "id": "c1050-settlement-torcello",
+      "sources": [
+        "research/notes/early/settlement-700-840.md",
+        "src/early-block-roofs.js",
+        "src/early-textures.js"
+      ],
+      "checked": "131 gardens, 20 pens and 105 landings. Uneven beds, woven strips, upright stakes and six boards follow the recorded footprints and relief.",
+      "decision": "Accept illustrative detail at D. No measured layout implied."
+    },
+    {
+      "id": "c1050-settlement-murano",
+      "sources": [
+        "research/data/early-settlement-c1050.geojson",
+        "src/early-style.js"
+      ],
+      "checked": "54 gardens, 13 pens, no landings or vineyards.",
+      "decision": "Accept surfaces and water omissions."
+    },
+    {
+      "id": "gardener",
+      "sources": [
+        "bortolami-agriculture",
+        "research/notes/city/people-at-work.md",
+        "src/figure-forms.js",
+        "public/city/people/c1050.json"
+      ],
+      "checked": "The 131 gardeners carry a 12 cm blade based on the 11.7 cm Belmonte comparison. The stroke is illustrative. The recheck includes Torcello gardens 034, 110 and 127.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1050-murano-salt-pans-1",
+      "sources": [
+        "saame-venezia-17",
+        "hocquet-saline",
+        "pre1000-land-and-water-use-early-water-works"
+      ],
+      "checked": "March 958 gives relative bounds. Three schematic groups represent five counted in 1000–1050.",
+      "decision": "Accept. No identification with De Arcones or repair workers."
+    },
+    {
+      "id": "early-torcello",
+      "sources": [
+        "pre1000-northern-lagoon-torcello-well-court-extent",
+        "src/early-editions.js"
+      ],
+      "checked": "The chronology of Area 1000 remains disputed. The open question covers c. 1000 and c. 1100. The account for c. 1100 discusses shared use.",
+      "decision": "Accept omission of precise well, paths and workers."
+    }
+  ],
+  "checksRun": [
+    "High water masks all 323 plots and landings. People appear only at working water.",
+    "The 426 northern figures include no new encounter. The corrected ordinary placements are recorded below.",
+    "The reviewer inspected five views and found no overlaps among plot and landing footprints."
+  ],
+  "limits": [
+    "Close-ups show Torcello only. Motion and alternate water levels checked in source and data."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 17 gardeners and 1 herder within their original plots. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "Checked 158 workers, including the three reported crossings at Torcello. At both stroke endpoints and the midpoint, no vertex crosses a fence.",
+        "The four detail views show the hoes within the gardens. The moved workers also clear neighbouring plots, roof outlines and other people."
+      ],
+      "plotWorkers": 158,
+      "changed": {
+        "gardener": 17,
+        "herder": 1
+      },
+      "nearbyResidents": [],
+      "priorIntersections": [
+        "c1050-gardens-k21vad",
+        "c1050-gardens-lqef9j",
+        "c1050-gardens-9ile60"
+      ],
+      "minimumMarginM": 0.162,
+      "minimumVertexClearanceM": 0.215,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "northern-lagoon-c1050-clearance-k21vad.jpg": "?era=c1050&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41843%2C45.49776%2C21.00%2C42.0%2C37.0",
+        "northern-lagoon-c1050-clearance-lqef9j.jpg": "?era=c1050&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41811%2C45.49616%2C21.00%2C42.0%2C52.0",
+        "northern-lagoon-c1050-clearance-9ile60.jpg": "?era=c1050&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41778%2C45.49580%2C21.00%2C42.0%2C204.0",
+        "northern-lagoon-c1050-clearance-jem5ob.jpg": "?era=c1050&place=early-murano&view=3d&water=working&reading=dorigo&cam=12.35708%2C45.45723%2C21.00%2C42.0%2C287.0"
+      }
+    },
+    {
+      "issue": "4 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 4 walks. Where there is no clear two-metre walk, 2 residents now pause.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 265 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "All four affected routes crossed a fence. Two were shortened and two residents now pause. The 158 workers on the plots and the three carriers at Torcello kept their positions.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 265,
+      "priorBelowMargin": 4,
+      "walkChanges": 4,
+      "startChanges": 0,
+      "walkers": 242,
+      "minimumMarginM": 0.295,
+      "closest": "c1050-houses-ofua4k",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "northern-lagoon-c1050-path-ofua4k.jpg": "?era=c1050&place=early-murano&view=3d&water=working&reading=dorigo&cam=12.35710%2C45.45811%2C21.00%2C32.0%2C178.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2027-01-01",
+    "note": {
+      "en": "Around 1050 the gardens, stock pens and timber landings illustrate ordinary settlement. The positions of the Murano salt works and the paths to Torcello’s shared well remain uncertain.",
+      "it": "Intorno al 1050 gli orti, i recinti e gli approdi in legno illustrano l’abitato. Restano incerti i siti delle saline di Murano e i percorsi verso il pozzo comune di Torcello."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1050-independent-early-lagoon.json"
+  }
+}

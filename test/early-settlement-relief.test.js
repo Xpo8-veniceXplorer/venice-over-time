@@ -89,6 +89,9 @@ for (const edition of editions) {
         const records = mesh.geometry.userData.faceRecords
         const positions = mesh.geometry.getAttribute('position').array
         if (mesh.name === 'early-block-shadow') continue
+        if (mesh.material.name === 'early-block-roof-conjectural-timber') {
+          assert.equal(mesh.geometry.getAttribute('color').count, positions.length / 3, edition + ' landing joint shading')
+        }
         // The walls of the houses and the sides of the landings reach under the ground; every other point stands on or above it.
         const wall = mesh.material.name.startsWith('early-block-wall-')
         const fence = mesh.material.name.startsWith('early-block-fence-')

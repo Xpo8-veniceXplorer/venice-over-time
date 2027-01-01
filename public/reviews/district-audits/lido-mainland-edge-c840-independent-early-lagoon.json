@@ -1,0 +1,91 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c840",
+  "key": "lido-mainland-edge/c840",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2026-12-31",
+  "note": {
+    "en": "An arrow points south-southwest to modern Brondolo, beyond the map. The pact of 840 names the place. A twelfth-century copy preserves the abbey's inventory of November 800. No building, land or water is drawn there.",
+    "it": "Una freccia indica a sud-sudovest l'odierna Brondolo, oltre la carta. Il patto dell'840 nomina il luogo. Una copia del XII secolo conserva l'inventario dell'abbazia del novembre 800. Non vi sono disegnati edifici, terre o acque."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c840-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/lido-mainland-edge-c840-independent-relief-recheck-2026-12-10.json",
+    "status": "passed",
+    "date": "2026-12-10"
+  },
+  "method": {
+    "en": "Compared the two revisions, the published records of the inventory and pact, the locality point, the bilingual text and four fixed captures. Ran the edge-label and early-edition tests.",
+    "it": "Confrontate le due revisioni, le edizioni in rete dell'inventario e del patto, il punto della località, i testi nelle due lingue e quattro immagini fisse. Eseguiti i test sulle etichette al margine e sulle edizioni antiche."
+  },
+  "images": [
+    "c840-early-brondolo-en.png",
+    "c840-early-brondolo-it.png",
+    "lido-mainland-edge-c840-boundary.jpg",
+    "lido-mainland-edge-c840-overview.jpg"
+  ],
+  "features": [
+    {
+      "id": "early-brondolo",
+      "sources": [
+        "src/early-editions.js",
+        "research/data/early-pact.json",
+        "pactum-lotharii-840",
+        "osm-locality-anchors",
+        "research/directory/sources/register-lido-mainland-edge.json"
+      ],
+      "checked": "Date, name forms, copy tradition, position grade C, direction, aliases, both languages, limits and edition range",
+      "decision": "The arrow gives the direction of the modern locality. The abbey site remains unknown."
+    },
+    {
+      "id": "lido-mainland-edge/c840 fixed views",
+      "sources": [
+        "scripts/review-cameras.mjs"
+      ],
+      "checked": "Overview at zoom 11.66 and pitch 0, boundary at zoom 13.75 and pitch 22.",
+      "decision": "No gap at the frame and no later works seen."
+    }
+  ],
+  "archaeology": {
+    "affected": false,
+    "status": "passed",
+    "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology-recheck-port.json",
+    "reason": {
+      "en": "The change adds a label and text for a place outside the model. It changes no dated site, land or water polygon in this area. The accepted archaeology decision stands and no new check is required.",
+      "it": "La modifica aggiunge un'etichetta e un testo per un luogo esterno al modello. Non cambia siti datati né poligoni di terra o acqua in quest'area. La decisione archeologica già accettata resta valida e non serve una nuova verifica."
+    }
+  },
+  "checksRun": [
+    "In November 800 Abbot Dominicus listed lands near Senigallia that Duke Sergius had given the abbey. SAAME Venezia 1 records “locis Brunduli” in an authenticated twelfth-century copy.",
+    "The edited pact of 840 reads “Brunduli”. One manuscript has “Brundulo”.",
+    "OSM node 497227451 is the neighbourhood of Brondolo at 45.19485, 12.28422. The anchor is this point rounded.",
+    "The label appears only in c. 840, in both languages. From the overview centre it points down and left, as in both captures.",
+    "English and Italian text agree, including the approximate arrow and unknown abbey site.",
+    "The c. 840 terrain data has no Brondolo entry. No terrain geometry, relief code or map tile changed between the revisions.",
+    "The new c. 840 people scenes are at San Zaccaria and Murano, outside this area.",
+    "Edge-label tests 3 of 3 and early-edition tests 4 of 4 passed. The place, label and catalogue code is identical at the current head."
+  ],
+  "limits": [
+    "The captures show the card collapsed. The copy date, arrow and unknown-site sentences were checked in the source text, not in an image.",
+    "The inventory's third indiction does not fit 800. Its editor suggests a copying error for the eighth. The card follows the edition's date.",
+    "'Site unknown' is cautious. The project notes give an approximate position from the later church, where the 1997 trenches recovered no plan of an early abbey.",
+    "The pact survives only in later copies. The card does not say so.",
+    "The review caption mentions dashed outlines, but none are discernible in the two district captures. The water-sensitive areas were not rechecked from these images.",
+    "Still images only. Pin selection was checked through the state test, not by hand."
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2026-12-31",
+    "note": {
+      "en": "An arrow points south-southwest to modern Brondolo, beyond the map. The pact of 840 names the place. A twelfth-century copy preserves the abbey's inventory of November 800. No building, land or water is drawn there.",
+      "it": "Una freccia indica a sud-sudovest l'odierna Brondolo, oltre la carta. Il patto dell'840 nomina il luogo. Una copia del XII secolo conserva l'inventario dell'abbazia del novembre 800. Non vi sono disegnati edifici, terre o acque."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c840-independent-early-lagoon.json"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "area": "rivoalto",
+  "edition": "c700",
+  "key": "rivoalto/c700",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2027-01-01",
+  "note": {
+    "en": "At Olivolo a helper sets down fodder beside a herder. The pen and the feeding are illustrative. Bones from Ca’ Vendramin on the Grand Canal provide evidence for sheep and goats. The model shows 35 households and 23 conjectural landings across San Geminiano and Olivolo.",
+    "it": "A Olivolo un aiutante posa il foraggio accanto a un pastore. Il recinto e la scena sono ipotetici. Le ossa rinvenute a Ca’ Vendramin sul Canal Grande attestano la presenza di pecore e capre. Tra San Geminiano e Olivolo il modello mostra 35 nuclei familiari e 23 approdi congetturali."
+  },
+  "record": "/reviews/district-audits/rivoalto-c700-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c700-independent-pre1000-fill.json",
+    "status": "passed",
+    "date": "2026-12-11"
+  },
+  "method": {
+    "en": "Compared the two versions’ people, settlement, drawing code and bilingual records, viewed all nine captures, measured positions in the pen and ran selected tests. Source claims were checked against the atlas’s research notes, because the publications could not be read.",
+    "it": "Confronto tra le due versioni di persone, insediamento, codice grafico e schede bilingui, esame delle nove immagini, misura delle posizioni nel recinto e test mirati. Le affermazioni sono state verificate sulle note di ricerca dell’atlante, perché non è stato possibile leggere le pubblicazioni."
+  },
+  "images": [
+    "rivoalto-c700-boundary.jpg",
+    "rivoalto-c700-landings.jpg",
+    "rivoalto-c700-overview.jpg",
+    "rivoalto-c700-planks.jpg",
+    "rivoalto-c700-plots.jpg",
+    "rivoalto-c700-work-early-olivolo-mobile.png",
+    "rivoalto-c700-work-early-olivolo-reader.png",
+    "rivoalto-c700-work-early-olivolo-record.png",
+    "rivoalto-c700-work-early-olivolo.jpg"
+  ],
+  "detailViews": {
+    "rivoalto-c700-plots.jpg": "?era=c700&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.35993%2C45.43370%2C20.50%2C38.0%2C48.0",
+    "rivoalto-c700-landings.jpg": "?era=c700&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.36042%2C45.43540%2C18.00%2C25.0%2C0.0",
+    "rivoalto-c700-planks.jpg": "?era=c700&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.36042%2C45.43540%2C21.00%2C38.0%2C228.0"
+  },
+  "features": [
+    {
+      "id": "c700-olivolo-fodder",
+      "sources": [
+        "fecchio-2023",
+        "manfrin-2023",
+        "research/data/people/c700.json"
+      ],
+      "checked": "Position, pose, load, grades, both languages",
+      "decision": "Pass. Position, footprint, height and date C, dress D. Feeding is stated as illustrative."
+    },
+    {
+      "id": "c700-pens-k2a3rg",
+      "sources": [
+        "fecchio-2023",
+        "manfrin-2023"
+      ],
+      "checked": "Herder’s shared record and spacing",
+      "decision": "Pass. No animals are drawn and the text denies any livestock count."
+    },
+    {
+      "id": "c700-olivolo-pen-003",
+      "sources": [
+        "research/data/early-settlement-c700.geojson",
+        "research/notes/early/settlement-700-840.md"
+      ],
+      "checked": "Stakes, worn ground, later comparison",
+      "decision": "Pass. The Manfrin fence is dated 892–1152 and described as later."
+    },
+    {
+      "id": "c700-olivolo-garden-011 and the other Rivoalto gardens",
+      "sources": [
+        "bortolami-agriculture",
+        "belmonte-hoe",
+        "src/early-textures.js"
+      ],
+      "checked": "Beds, wattle, 12 cm hoe",
+      "decision": "Pass. Crop and layout are unknown. The tool’s use in the lagoon is inferred (C)."
+    },
+    {
+      "id": "c700-olivolo-landing-003 and the other Rivoalto landings",
+      "sources": [
+        "research/notes/early/settlement-700-840.md",
+        "src/early-block-roofs.js"
+      ],
+      "checked": "Six boards, slope, record text",
+      "decision": "Pass. Number and width of planks are marked illustrative."
+    }
+  ],
+  "archaeology": {
+    "affected": false,
+    "status": "passed",
+    "record": "/reviews/district-audits/rivoalto-c700-archaeology-pre1000-fill.json",
+    "reason": {
+      "en": "No dated site or land or water polygon for c. 700 changes. The updates add illustrative people and surface detail to existing conjectural plots and landings. No new archaeology check is required.",
+      "it": "Non cambiano né i siti datati né i poligoni di terra e acqua intorno al 700. Gli aggiornamenti aggiungono persone indicative e dettagli grafici a lotti e approdi congetturali già presenti. Non serve una nuova verifica archeologica."
+    }
+  },
+  "checksRun": [
+    "The settlement polygons are unchanged.",
+    "The helper and herder stand 2.0 m apart inside the pen. Their centres are 2.7 m and 1.7 m from the fence. They reach 0.81 m and 0.39 m respectively.",
+    "Rivoalto has 34 gardens, 4 pens and 23 landings. The crowd meets its target of 48.",
+    "The plot, fence, landing, figure and work motion tests passed.",
+    "The fodder rests on the ground at its lowest point. Both workers stay in place.",
+    "The corrected count in the registry follows the household and landing data at the revision cited in the correction."
+  ],
+  "limits": [
+    "The first review used the research notes for the bones, hoe and stake fence because the publications were unavailable.",
+    "The reviewer checked motion in code and tests. The images show a still pose.",
+    "The desktop view has a pale blue strip below the place card. The same strip appears in the earlier atlas."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 4 gardeners within their original plots. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "All 30 plot workers stayed inside their fences at both ends of the stroke. At Olivolo, the hoe of c700-gardens-a8e4vy now clears the fence by 1.65 m. Both views show the whole tool.",
+        "The four changes affect only gardeners’ coordinates. The two people in the fodder scene stayed in place."
+      ],
+      "plotWorkers": 30,
+      "changed": {
+        "gardener": 4
+      },
+      "nearbyResidents": [],
+      "priorIntersections": [
+        "c700-gardens-a8e4vy"
+      ],
+      "minimumMarginM": 0.1563,
+      "minimumVertexClearanceM": 0.7032,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "rivoalto-c700-clearance-a8e4vy.jpg": "?era=c700&place=early-olivolo&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.36000%2C45.43517%2C21.00%2C42.0%2C39.0",
+        "rivoalto-c700-clearance-f01rwr.jpg": "?era=c700&place=early-olivolo&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.33817%2C45.43392%2C21.00%2C42.0%2C168.0"
+      }
+    },
+    {
+      "issue": "The archived La Salvia paper ended partway through the file.",
+      "result": "The people records, research note and source directory now link to the complete copy of 17 February 2024. Page 236 gives the width of the Belmonte hoe as 11.7 cm.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "The c. 700 research data, public record, note and source directory all use the 20240217103922id_ capture."
+      ]
+    },
+    {
+      "issue": "The previous review counted 25 household landings.",
+      "result": "The revised bilingual note counts 10 landings at San Geminiano and 13 at Olivolo, serving 35 households in the model.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "In the settlement file, San Geminiano has 10 households and 10 landings. Olivolo has 25 households and 13 landings."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2027-01-01",
+    "note": {
+      "en": "At Olivolo a helper sets down fodder beside a herder. The pen and the feeding are illustrative. Bones from Ca’ Vendramin on the Grand Canal provide evidence for sheep and goats. The model shows 35 households and 23 conjectural landings across San Geminiano and Olivolo.",
+      "it": "A Olivolo un aiutante posa il foraggio accanto a un pastore. Il recinto e la scena sono ipotetici. Le ossa rinvenute a Ca’ Vendramin sul Canal Grande attestano la presenza di pecore e capre. Tra San Geminiano e Olivolo il modello mostra 35 nuclei familiari e 23 approdi congetturali."
+    },
+    "record": "/reviews/district-audits/rivoalto-c700-independent-early-lagoon.json"
+  }
+}

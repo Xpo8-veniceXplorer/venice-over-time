@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { clearanceM, groundContext, peopleOutputPath, placePeople, readPeopleRecord, settlementEditions } from '../scripts/people.mjs'
+import { clearanceM, groundContext, peopleOutputPath, placePeople, readPeopleRecord, segmentDistance, settlementEditions } from '../scripts/people.mjs'
 import { toLngLat, toLocal } from '../scripts/boats.mjs'
 import { figureReach } from '../src/figure-forms.js'
 import { personPlacement } from '../src/people-evidence.js'
@@ -28,11 +28,29 @@ const inRing = ([x, y], ring) => ring.reduce((inside, [ax, ay], i) => {
   return (ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax ? !inside : inside
 }, false)
 
+// Check the continuous route independently of the bake's quarter-metre steps. Two segments
+// either cross or reach their closest point at an end of at least one of them.
+const side = ([x, y], [u, v], [px, py]) => (u - x) * (py - y) - (v - y) * (px - x)
+function clearsFence([a, b], ring, pad) {
+  if (inRing(a, ring)) return false
+  for (let i = 1; i < ring.length; i++) {
+    const c = ring[i - 1], d = ring[i]
+    if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) return false
+    if (Math.min(segmentDistance(a, c, d), segmentDistance(b, c, d), segmentDistance(c, a, b), segmentDistance(d, a, b)) < pad) return false
+  }
+  return true
+}
+
 for (const id of settlementEditions) {
   test(`${id}: every person keeps to a house, plot or site the edition draws`, () => {
     const record = readPeopleRecord(id)
     const drawn = new Map(JSON.parse(readFileSync(new URL(`../research/data/early-settlement-${id}.geojson`, import.meta.url), 'utf8'))
       .features.map(feature => [feature.properties.id, feature]))
+    const plots = [...drawn.values()].filter(f => f.properties.kind === 'open-plot').map(({ geometry, properties }) => {
+      const ring = geometry.coordinates[0].map(toLocal)
+      const xs = ring.map(([x]) => x), ys = ring.map(([, y]) => y)
+      return { ring, id: properties.id, west: Math.min(...xs), east: Math.max(...xs), south: Math.min(...ys), north: Math.max(...ys) }
+    })
     for (const person of JSON.parse(readFileSync(peopleOutputPath(id), 'utf8')).people.map(personPlacement)) {
       if (person.rule === 'figure') continue
       const rule = record.rules[person.rule]
@@ -49,6 +67,12 @@ for (const id of settlementEditions) {
         if (rule.anchors === 'houses') {
           assert.ok(feature.properties.household > 0 && feature.properties.building !== 'shed', stale)
           assert.ok(within([0, 1].map(axis => ring.reduce((sum, point) => sum + point[axis], 0) / ring.length), rule.radiusM), stale)
+          const pad = figureReach(record.activities[person.activity].form) + clearanceM
+          const radius = Math.abs(person.walkM) + pad
+          for (const plot of plots) {
+            if (x + radius < plot.west || x - radius > plot.east || y + radius < plot.south || y - radius > plot.north) continue
+            assert.ok(clearsFence(path, plot.ring, pad), `${person.id} reaches ${plot.id}: ${stale}`)
+          }
         } else {
           assert.ok(rule.uses.includes(feature.properties.use ?? feature.properties.item), stale)
           const reach = figureReach(record.activities[person.activity].form)

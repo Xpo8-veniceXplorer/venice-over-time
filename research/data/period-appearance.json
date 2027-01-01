@@ -1995,6 +1995,18 @@
         "wall": { "value": "timber", "grade": "C", "sourceIds": ["early-lagoon-housing"] }
       }
     ],
+    "altinum-episcopal-church-site": [
+      {
+        "eraIds": ["421"],
+        "surface": {
+          "value": "reused-trachyte-paving", "grade": "C", "sourceIds": ["altinum-late-church"],
+          "note": {
+            "en": "The excavators report foundations of Roman trachyte paving blocks laid upside down, seen at the southwest corner in 2025. They date from the late fourth or first half of the fifth century, so their presence in 421 is inferred, as is the same stone along the other walls (C). The tint is illustrative and shows no paved floor or exposed stone.",
+            "it": "Gli scavatori segnalano fondazioni in basoli romani di trachite posati capovolti, visti all’angolo sud-occidentale nel 2025. Risalgono alla fine del IV o alla prima metà del V secolo, perciò la loro presenza nel 421 è dedotta, come l’uso della stessa pietra lungo gli altri muri (C). La tinta è indicativa e non rappresenta un pavimento lastricato né pietra a vista."
+          }
+        }
+      }
+    ],
     "altinum-episcopal-church": [
       {
         "eraIds": ["c540"],

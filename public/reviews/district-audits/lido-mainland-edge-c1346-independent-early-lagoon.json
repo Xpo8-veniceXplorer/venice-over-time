@@ -1,0 +1,106 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1346",
+  "key": "lido-mainland-edge/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2026-12-31",
+  "note": {
+    "en": "The San Nicolò pin opens the Romanesque basilica and the account of repairs ordered in 1316. The two carriers illustrate a possible delivery. The medieval channel course and their route remain unknown.",
+    "it": "Il segnaposto di San Nicolò apre la scheda della basilica romanica con il resoconto dei restauri ordinati nel 1316. I due portatori illustrano una possibile consegna. Il tracciato medievale della cavana e il percorso dei portatori restano ignoti."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1346-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/lido-mainland-edge-c1346-independent-final-recheck.json",
+    "status": "passed",
+    "date": "2026-11-28"
+  },
+  "method": {
+    "en": "I compared the two commits, read Corner p. 57 and Bernardello and Merlo pp. 71–73, checked the pin and card text in both languages, measured the carriers’ positions and viewed the three captures.",
+    "it": "Ho confrontato i due commit, letto Corner p. 57 e Bernardello e Merlo pp. 71–73, controllato simbolo e schede nelle due lingue, misurato le posizioni dei portatori e osservato le tre immagini."
+  },
+  "images": [
+    "lido-mainland-edge-c1346-boundary.jpg",
+    "lido-mainland-edge-c1346-overview.jpg",
+    "lido-mainland-edge-c1346-place.jpg"
+  ],
+  "features": [
+    {
+      "id": "early-san-nicolo-al-lido",
+      "sources": [
+        "corner-1758-san-nicolo",
+        "san-nicolo-survey",
+        "src/early-editions.js"
+      ],
+      "checked": "Corner reports the 1316 decree for church and monastery, then the relic inspection of 3 May 1347 after the works ended. He names no altered part. Pin, C grade, EN/IT text and links agree.",
+      "decision": "passed"
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "sources": [
+        "src/early-san-nicolo.js",
+        "src/lido-evidence.js"
+      ],
+      "checked": "Record unchanged, all grades C. No tower is drawn. Fra Paolino’s symbol is limited to c. 1346, and the later tower first appears in c. 1600.",
+      "decision": "passed"
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church-ground, medieval-lido-san-nicolo-precinct",
+      "sources": [
+        "src/early-san-nicolo.js",
+        "research/data/early-medieval.json"
+      ],
+      "checked": "Geometry and grades unchanged from the accepted audit.",
+      "decision": "passed"
+    },
+    {
+      "id": "island-nicolo",
+      "sources": [
+        "research/data/island-people.json",
+        "public/city/people/c1346.json",
+        "san-nicolo-history"
+      ],
+      "checked": "Two inferred carriers, unmoved, inside the precinct about 95 m west of the pin and clear of the basilica. Their position note changed.",
+      "decision": "The two positions remain inferred. The updated text gives the limits of the evidence for this date."
+    }
+  ],
+  "checksRun": [
+    "Pin present in c. 1100, c. 1120, c. 1160, c. 1200 and c. 1346, absent from all earlier editions and from 1500 to Today, in both languages.",
+    "All seven San Nicolò tests passed, including the pin inside the basilica on land at low, working and high water.",
+    "Six placement rows changed in c. 1346, all at Rialto, the Frari or Palazzo Ducale. San Nicolò and Malamocco rows are identical. No timed work scene is set at San Nicolò.",
+    "The close view shows a three-aisled basilica with a stepped roof on dry ground, no tower, no visible overlap. The overview and boundary show no visible displacement."
+  ],
+  "limits": [
+    "The place capture shows neither pin nor people, so I checked those in code and data.",
+    "I did not see the dashed outlines mentioned in the overview and boundary captions.",
+    "I did not reopen the 2025 survey, Fra Paolino’s plan or the 1316 decree. The survey and plan rest on existing records, and the decree on Corner’s report."
+  ],
+  "corrections": [
+    {
+      "issue": "The shared note on deliveries qualified the position and routes only for c. 1100.",
+      "result": "The revised note identifies the medieval channel course and carrier routes as unknown, and dates the enlargement separately.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2026-12-31",
+      "commit": "a5f265fc219307112dea31b539f98afabff36c50",
+      "status": "passed",
+      "checksRun": [
+        "Both rendered carrier cards in English and Italian give a grade C position, an unknown medieval channel course and no precise landing.",
+        "The positions, six-metre walks and bearings of 277° and 147° match the preceding revision."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2026-12-31",
+    "note": {
+      "en": "The San Nicolò pin opens the Romanesque basilica and the account of repairs ordered in 1316. The two carriers illustrate a possible delivery. The medieval channel course and their route remain unknown.",
+      "it": "Il segnaposto di San Nicolò apre la scheda della basilica romanica con il resoconto dei restauri ordinati nel 1316. I due portatori illustrano una possibile consegna. Il tracciato medievale della cavana e il percorso dei portatori restano ignoti."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1346-independent-early-lagoon.json"
+  }
+}

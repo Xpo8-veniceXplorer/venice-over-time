@@ -1,0 +1,85 @@
+{
+  "area": "northern-lagoon",
+  "edition": "421",
+  "key": "northern-lagoon/421",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2026-12-31",
+  "note": {
+    "en": "At Altinum, a grey band now marks the inferred foundations of the possible episcopal church. The interior is left open because the ground there in 421 is unknown. The 30 × 20 m outline and its position are approximate.",
+    "it": "Ad Altino una fascia grigia indica ora le fondazioni ipotetiche della possibile chiesa episcopale. L’interno resta vuoto perché l’aspetto del suolo nel 421 è ignoto. Il contorno di 30 × 20 m e la posizione sono approssimativi."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-421-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-421-independent-relief-recheck-2026-12-10.json",
+    "status": "passed",
+    "date": "2026-12-10"
+  },
+  "method": {
+    "en": "Compared all 421 site records across the two commits, measured the band, read the signed excavation report, ran three test files (one in part) and inspected five captures.",
+    "it": "Confronto di tutte le schede dei siti del 421 tra le due revisioni, misura della fascia, lettura del resoconto di scavo firmato, esecuzione di tre file di test (uno in parte) ed esame di cinque immagini."
+  },
+  "images": [
+    "421-early-altinum-it.png",
+    "northern-lagoon-421-altinum.jpg",
+    "northern-lagoon-421-boundary.jpg",
+    "northern-lagoon-421-hall-foundations.jpg",
+    "northern-lagoon-421-overview.jpg"
+  ],
+  "features": [
+    {
+      "id": "altinum-episcopal-church-site",
+      "sources": [
+        "altinum-late-church",
+        "altinum-hall-interview",
+        "osm-altino",
+        "research/data/early-north.json",
+        "research/data/period-appearance.json",
+        "src/early-style.js"
+      ],
+      "checked": "Geometry, date, material, grades, EN/IT text, halo, neighbouring editions",
+      "decision": "The excavation report describes an unapsed hall about 30 × 20 m, founded between the late 4th and the first half of the 5th century. The southwest corner on reused paving was found in 2025. The map distinguishes that corner from the inferred perimeter and gives the 2 m band a graphic width. Position, footprint, appearance and date are C. Height and roof remain D."
+    }
+  ],
+  "archaeology": {
+    "affected": true,
+    "status": "passed",
+    "record": "/reviews/district-audits/northern-lagoon-421-archaeology-early-lagoon.json"
+  },
+  "checksRun": [
+    "12 site records in 421. Only the hall changed, none was added or removed.",
+    "Outer ring 29.9 × 20.0 m, inner 25.9 × 16.0 m, centre unchanged.",
+    "The halo filter excludes only this hall. Its two edges remain, with no corner spikes in the close-up.",
+    "The trachyte entry applies to 421 only.",
+    "The 421 people file has no figures, so there is no motion to check.",
+    "early-style 21/21, early-polygon-audit 4/4, and the 4 matching early-north-gate tests passed.",
+    "The Italian capture shows the legendary-date label. The legend text in both languages presents 421 as tradition."
+  ],
+  "limits": [
+    "The Giornale dell’Arte interview timed out. The 32 × 20 m figure rests on the repository’s record of it.",
+    "The report mentions inverted trachyte blocks after describing the bishop’s palace, and does not say the southwest corner blocks were inverted. Joining the two is a reasonable C inference.",
+    "No measured plan with coordinates is published.",
+    "Captures come from a software renderer. The four map views show working water only."
+  ],
+  "followUp": {
+    "commit": "51ef6a76d45f571c973b910ecff66991ce25f8c3",
+    "detail": {
+      "en": "The northern lagoon has 24 of the 38 terrain cells for 421. The updated research note follows the polygon audit. No geometry or grade changed.",
+      "it": "Nel 421 la laguna settentrionale comprende 24 delle 38 celle del terreno. La nota aggiornata segue il controllo dei poligoni. Geometrie e gradi restano invariati."
+    }
+  },
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2026-12-31",
+    "note": {
+      "en": "At Altinum, a grey band now marks the inferred foundations of the possible episcopal church. The interior is left open because the ground there in 421 is unknown. The 30 × 20 m outline and its position are approximate.",
+      "it": "Ad Altino una fascia grigia indica ora le fondazioni ipotetiche della possibile chiesa episcopale. L’interno resta vuoto perché l’aspetto del suolo nel 421 è ignoto. Il contorno di 30 × 20 m e la posizione sono approssimativi."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-421-independent-early-lagoon.json"
+  }
+}

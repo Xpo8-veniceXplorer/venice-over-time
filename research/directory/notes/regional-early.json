@@ -260,14 +260,19 @@
       "it": "Geometria archeologica della laguna nord"
     },
     "summary": {
-      "en": "Describes the northern lagoon packet (research/data/early-north.json): 32 graded features for the six editions from 421 to c. 1346 at Altinum, Torcello, Lio Piccolo, San Lorenzo di Ammiana and San Francesco del Deserto. It reports the registration of two published Altinum plans with held-out residuals, the placement of the other sites, and the evidence still to acquire.",
-      "it": "Descrive il pacchetto della laguna nord (research/data/early-north.json): 32 elementi classificati per le sei edizioni dal 421 al 1346 circa ad Altino, Torcello, Lio Piccolo, San Lorenzo di Ammiana e San Francesco del Deserto. Riporta la georeferenziazione di due piante pubblicate di Altino con i residui sui punti di controllo esclusi, il posizionamento degli altri siti e le prove ancora da acquisire."
+      "en": "The northern lagoon record grades 34 features across eleven editions, from 421 to c. 1346. The note explains the registration of two Altinum plans, the inferred outline of its possible episcopal hall and the evidence for habitation at Torcello independent of the disputed quay and houses.",
+      "it": "Il registro della laguna nord valuta 34 elementi in undici edizioni, dal 421 al 1346 circa. La nota spiega la georeferenziazione di due piante di Altino, il perimetro ipotetico della possibile aula episcopale e le prove di un abitato a Torcello indipendenti dalle interpretazioni discusse della banchina e delle case."
     },
     "editions": [
       "421",
       "c540",
       "c700",
       "c840",
+      "c1000",
+      "c1050",
+      "c1100",
+      "c1120",
+      "c1160",
       "c1200",
       "c1346"
     ],
@@ -277,6 +282,7 @@
     "places": [
       "early-altinum",
       "early-torcello",
+      "early-murano",
       "early-lio-piccolo",
       "early-ammiana",
       "early-san-francesco-del-deserto"
@@ -309,18 +315,27 @@
       "it": "Verifica tecnica dei poligoni delle edizioni antiche"
     },
     "summary": {
-      "en": "Explains the audit command, scripts/audit-early-polygons.mjs, which checks the site and terrain polygons of the six early editions, and gives its results: site and terrain counts per edition, the 558.65 km² scene extent and the area that changes class between water scenarios. It records the deliberate absences and alternatives, such as no sites at Rivoalto in 421 and c. 540 and the five c. 840 church features, and the limits on grade D in detailed sites.",
-      "it": "Spiega il comando di verifica scripts/audit-early-polygons.mjs, che controlla i poligoni di siti e terreno delle sei edizioni antiche, e ne riporta i risultati: numero di siti e di poligoni di terreno per edizione, l’estensione della scena di 558,65 km² e la superficie che cambia classe tra gli scenari di livello dell’acqua. Registra le assenze e le alternative volute, come l’assenza di siti a Rivoalto nel 421 e nel 540 circa e i cinque elementi di chiesa dell’840 circa, e i limiti al grado D nei siti di dettaglio."
+      "en": "The audit checks terrain in eleven editions from 421 to c. 1346 and individual sites through c. 840. It counts point markers separately from polygon parts, compares three water levels and records alternative readings and limits on grade D.",
+      "it": "La verifica riguarda il terreno delle undici edizioni dal 421 al 1346 circa e i singoli siti fino all’840 circa. Distingue i punti dalle parti dei poligoni, confronta tre livelli dell’acqua e riporta le letture alternative e i limiti al grado D."
     },
     "editions": [
       "421",
       "c540",
       "c700",
       "c840",
+      "c1000",
+      "c1050",
+      "c1100",
+      "c1120",
+      "c1160",
       "c1200",
       "c1346"
     ],
-    "areas": [],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
     "places": [],
     "licence": "CC-BY-4.0"
   },

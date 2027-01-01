@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-31",
   "area": "northern-lagoon",
   "scope": {
     "en": "Editorial changes since the recorded reviews. Earlier decisions apply to the versions reviewed. These changes have no new independent or archaeological decision.",
@@ -36,6 +36,17 @@
       "reason": {
         "en": "The search circles clip the crop marks. Their positions come from the aerial plan, but the outlines are estimates.",
         "it": "I cerchi di ricerca tagliano le tracce nella vegetazione. Le posizioni provengono dalla pianta aerea, i contorni sono stimati."
+      }
+    },
+    {
+      "eras": ["c540"],
+      "ids": ["torcello-west-occupation"],
+      "add": true,
+      "after": { "position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C" },
+      "sources": ["site/torcello/torcello-gelichi-2017", "site/torcello/osm-torcello-baptistery", "site/torcello/torcello-house-reinterpretation-2014"],
+      "reason": {
+        "en": "Gelichi et al. (2017, § 1.1, pp. 27–28) report occupation from the later fifth to the late seventh century in De Min’s trenches west and north of the later basilica. The later baptistery locates the western area approximately. Calaon disputes the domestic use of the northern reused-brick footings. The point shows no structure.",
+        "it": "Gelichi e colleghi (2017, § 1.1, pp. 27–28) riferiscono di livelli di abitato dalla seconda metà del V alla fine del VII secolo nei saggi di De Min a ovest e a nord della futura basilica. Il successivo battistero localizza approssimativamente il settore occidentale. Calaon contesta l’uso abitativo delle fondazioni in laterizi di reimpiego a nord. Il punto non rappresenta alcuna struttura."
       }
     },
     {

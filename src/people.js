@@ -5,7 +5,9 @@ import {
   BufferAttribute, BufferGeometry, Color, InstancedMesh, MathUtils, Matrix4, Mesh, MeshStandardMaterial, Object3D,
   Points, ShaderMaterial,
 } from 'three'
-import { figureGeometry, walkingPoseTypes } from './figure-forms.js'
+import { figureGeometry, walkingPoseTypes, workHands } from './figure-forms.js'
+import { workLoadGeometry } from './early-work-loads.js'
+import { workLoad, workStep } from './early-work-motion.js'
 import { gradeColors } from './grade-colors.js'
 import { personEvidence, personGrade, personPlacement } from './people-evidence.js'
 import { hasPeople, onPeopleShown, peopleShown } from './people-switch.js'
@@ -76,26 +78,27 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   const transform = new Object3D()
   const motionPreference = !grade && typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined
   const step = new Matrix4()
+  const grip = new Matrix4()
   const byActivity = new Map()
   for (const placement of people.map(personPlacement)) {
-    // The people of the conjectural settlement's plots, landings and houses go with it.
-    if (!settlement && ['plots', 'landings', 'houses'].includes(record.rules[placement.rule]?.anchors)) continue
+    const evidence = personEvidence(record, placement)
+    if (!settlement && evidence.conjectural) continue
     // Vary the crowd's clothing without a draw call per person. Keep early cloth in undyed tones.
-    const form = record.activities[placement.activity].form
+    const { form, work } = evidence
     const variant = !grade && form.dressTones ? placement.bearing % (form.dressTones.length + 1) : 0
-    const key = variant ? placement.activity + '-' + variant : placement.activity
+    // A handful of participants have their own gestures and shared load. Everyone else stays instanced by outfit.
+    const key = work ? placement.id : variant ? placement.activity + '-' + variant : placement.activity
     if (!byActivity.has(key)) {
       const outfit = variant ? { ...form, colours: { ...form.colours, top: form.dressTones[variant - 1] } } : form
-      byActivity.set(key, { form: outfit, placements: [] })
+      byActivity.set(key, { form: outfit, work, placements: [] })
     }
-    byActivity.get(key).placements.push(placement)
+    byActivity.get(key).placements.push({ placement, evidence })
   }
   const batches = []
   let dotCount = 0
-  for (const [activity, { form, placements }] of byActivity) {
-    const records = placements.map(placement => {
+  for (const [activity, { form, work, placements }] of byActivity) {
+    const records = placements.map(({ placement, evidence }) => {
       const anchor = MercatorCoordinate.fromLngLat(placement.coordinate)
-      const evidence = personEvidence(record, placement)
       return { x: anchor.x, y: anchor.y, z: ground?.(placement.coordinate) ?? 0, anchor, placement,
         matrix: /** @type {import('three').Matrix4 | undefined} */ (undefined),
         heights: /** @type {number[]} */ ([]), phase: placement.bearing / 360, evidence,
@@ -103,9 +106,9 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
         colour: grade ? new Color(gradeColors[personGrade(evidence, grade)] ?? '#8a8a8a') : undefined }
     })
     const material = new MeshStandardMaterial({ vertexColors: !grade, roughness: 1, flatShading: true })
-    const mesh = new InstancedMesh(figureGeometry(form, Boolean(motionPreference)), material, records.length)
+    const mesh = new InstancedMesh(figureGeometry(form, Boolean(motionPreference || work)), material, records.length)
     const stroke = new Mesh(mesh.geometry, material)
-    if (motionPreference) {
+    if (motionPreference || work) {
       // Size the pose texture before reducing the count to just the people nearby.
       mesh.setMorphAt(0, stroke)
       // Three's instanced raycast applies the matrix but omits the pose. Pick the moving limbs too.
@@ -130,8 +133,18 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     mesh.visible = false
     mesh.userData.people = []
     scene.add(mesh)
-    const carrier = walkingPoseTypes.includes(form.pose)
-    batches.push({ mesh, stroke, records, carrier, active: /** @type {number[]} */ ([]), visible: /** @type {typeof records} */ ([]) })
+    // As a child of its owner's batch a load follows the same visibility, picking and disposal rules.
+    const kind = work && workLoad(work)
+    const load = kind ? new InstancedMesh(workLoadGeometry(kind), material, 1) : undefined
+    if (load) {
+      load.name = `people/load/${kind}`
+      load.frustumCulled = false
+      load.userData.people = mesh.userData.people
+      if (records[0].colour) load.setColorAt(0, records[0].colour)
+      mesh.add(load)
+    }
+    const carrier = Boolean(work) || walkingPoseTypes.includes(form.pose)
+    batches.push({ mesh, stroke, records, carrier, load, active: /** @type {number[]} */ ([]), visible: /** @type {typeof records} */ ([]) })
   }
 
   /** Cache the placement and elevation samples for both representations on first use.
@@ -162,19 +175,24 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   // The clock pauses during a zoom. Use the very same step for the last frame of a dot and the first of a mesh.
   const timeOf = phase => clock * (0.8 + 0.3 * phase) + phase * 8
   /** @param {(typeof batches)[number]['records'][number]} item */
+  function stepAt(item, distance, turn) {
+    step.makeRotationZ(turn).setPosition(0, distance, 0).premultiply(matrixOf(item))
+    const { heights } = item
+    if (heights.length) {
+      const d = Math.abs(distance), j = Math.floor(d)
+      step.elements[14] = MathUtils.lerp(heights[j], heights[Math.ceil(d)], d - j)
+    }
+  }
+  /** @param {(typeof batches)[number]['records'][number]} item */
   function walkingStep(item) {
     // The clock stands still while the map moves, so every move until the next frame reuses the step already worked out.
     if (item.stepClock === clock) {
       step.fromArray(item.stepElements)
       return item.stride
     }
-    const { heights, placement: { walkM }, evidence: { form: { pose } } } = item
+    const { placement: { walkM }, evidence: { form: { pose } } } = item
     const { distance, turn, stride } = walkingPose(walkM, timeOf(item.phase), pose === 'cart')
-    step.makeRotationZ(turn + (pose === 'yoke' ? 0.12 * stride : 0)).setPosition(0, distance, 0).premultiply(matrixOf(item))
-    if (heights.length) {
-      const d = Math.abs(distance), j = Math.floor(d)
-      step.elements[14] = MathUtils.lerp(heights[j], heights[Math.ceil(d)], d - j)
-    }
+    stepAt(item, distance, turn + (pose === 'yoke' ? 0.12 * stride : 0))
     item.stepClock = clock
     item.stepElements.set(step.elements)
     item.stride = stride
@@ -183,12 +201,27 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
 
   /** Reading the motion setting is slow, so a loop passes it in.
    * @param {(typeof batches)[number]} batch @param {number} i @param {boolean} [motion] */
-  function pose({ mesh, stroke, visible, carrier }, i, motion = moving()) {
+  function pose({ mesh, stroke, visible, carrier, load }, i, motion = moving()) {
     const item = visible[i]
     item.posedClock = clock
     const { placement: { walkM }, phase, evidence } = item
     const kind = evidence.form.pose
-    if (!motion) {
+    if (evidence.work) {
+      const frame = workStep(evidence.work, item.placement, motion ? clock : null)
+      stepAt(item, frame.distance, frame.turn)
+      mesh.setMatrixAt(i, step)
+      const weights = stroke.morphTargetInfluences
+      weights[0] = kind === 'walk' ? frame.stride : frame.stroke * (1 - frame.release)
+      if (kind === 'offer') weights[1] = frame.release
+      if (kind === 'lower') weights[1] = frame.stride
+      if (load) {
+        const [, y, z] = workHands(evidence.form, frame.stroke)
+        grip.makeTranslation(0, kind === 'offer' ? 0.54 + frame.transfer : y, z)
+        load.setMatrixAt(0, grip.premultiply(step))
+        load.instanceMatrix.needsUpdate = true
+        load.boundingSphere = null
+      }
+    } else if (!motion) {
       if (carrier) mesh.setMatrixAt(i, matrixOf(item))
       stroke.morphTargetInfluences[0] = 0
     } else if (walkM) {
@@ -247,12 +280,15 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
       dirty = false
       if (motionPreference.matches || document.hidden) return
       const { clientWidth, clientHeight } = map.getCanvas()
+      const zoom = map.getZoom()
+      const closeScale = zoom > 18 ? 512 * 2 ** zoom * scale : 0
       for (const batch of batches) {
         batch.active.length = 0
         batch.visible.forEach(({ placement }, i) => {
           const { x, y } = map.project(placement.coordinate)
-          // Include a walk just inside the edge of the canvas.
-          if (x >= -40 && x <= clientWidth + 40 && y >= -40 && y <= clientHeight + 40) batch.active.push(i)
+          // A walk may start off-screen. At the closest zoom even a single metre spans 38 px.
+          const pad = Math.max(40, (Math.abs(placement.walkM) + 2) * closeScale)
+          if (x >= -pad && x <= clientWidth + pad && y >= -pad && y <= clientHeight + pad) batch.active.push(i)
         })
       }
       running = batches.some(batch => batch.active.length)
@@ -280,8 +316,11 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   /** Put a person's dot at their current step, or where they stand. Reading the motion setting is slow, so a loop passes
    * it in. @param {(typeof batches)[number]['records'][number]} item @param {boolean} [motion] */
   function positionDot(item, motion = moving()) {
-    if (item.placement.walkM && motion) {
-      walkingStep(item)
+    if (item.placement.walkM && (motion || item.evidence.work)) {
+      if (item.evidence.work) {
+        const { distance, turn } = workStep(item.evidence.work, item.placement, motion ? clock : null)
+        stepAt(item, distance, turn)
+      } else walkingStep(item)
       positions.setXYZ(item.dot, step.elements[12], step.elements[13], step.elements[14] + 1.2)
     } else {
       positions.setXYZ(item.dot, (item.x - origin.x) / scale, (origin.y - item.y) / scale, item.z + 1.2)
@@ -329,7 +368,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     const item = batch.visible[i]
     if (!motionPreference || !batch.carrier) batch.mesh.setMatrixAt(i, matrixOf(item))
     if (item.colour) batch.mesh.setColorAt(i, item.colour)
-    if (motionPreference) pose(batch, i, motion)
+    if (motionPreference || item.evidence.work) pose(batch, i, motion)
     batch.mesh.userData.people[i] = item.evidence
   }
   /** @param {(typeof batches)[number]} batch @param {(typeof batches)[number]['records'][number]} item @param {boolean} motion */
@@ -449,8 +488,10 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     scene.remove(dots)
     geometry.dispose()
     dots.material.dispose()
-    for (const { mesh } of batches) {
+    for (const { mesh, load } of batches) {
       scene.remove(mesh)
+      load?.dispose()
+      load?.geometry.dispose()
       mesh.dispose()
       mesh.geometry.dispose()
       const material = /** @type {import('three').Material} */ (mesh.material)

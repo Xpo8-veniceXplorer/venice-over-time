@@ -27,6 +27,9 @@ export function personPlacement([id, activity, lng, lat, bearing, rule, anchor, 
   return { id, activity, coordinate: [lng, lat], bearing, rule, anchor, nudgedM, walkM }
 }
 
+/** Both participants reach for the handles of one load. */
+export const sharesLoad = action => action === 'basket' || action === 'parcel' || action === 'fish'
+
 /**
  * The graded record of one person, with the sources its grades cite.
  * @param {any} record The edition's people record. @param {PersonPlacement} placement
@@ -34,14 +37,26 @@ export function personPlacement([id, activity, lng, lat, bearing, rule, anchor, 
 export function personEvidence(record, placement) {
   const activity = record.activities[placement.activity]
   const rule = placement.rule === 'figure' ? undefined : record.rules[placement.rule]
-  const position = rule ? rule.position : record.figures.find((/** @type {{id: string}} */ { id }) => id === placement.id).position
+  const figure = rule ? undefined : record.figures.find((/** @type {{id: string}} */ { id }) => id === placement.id)
+  const position = rule?.position ?? figure.position
+  // The regulars at a market or garden keep their usual record. Only the people sharing the action get its account.
+  const encounter = record.encounters?.find(group => group.actors.some(actor => actor.id === placement.id))
+  const index = encounter?.actors.findIndex(actor => actor.id === placement.id)
+  const action = encounter?.action
+  let pose
+  if (sharesLoad(action)) pose = 'offer'
+  else if (action === 'dress-stone') pose = index ? 'brush' : 'chisel'
+  else if (action === 'carry-stone') pose = index ? 'chisel' : 'lower'
+  else if (action === 'collect' && index === 1) pose = 'walk'
+  else if (index === 0 && ['gather', 'fodder'].includes(action)) pose = 'gather'
+  else if (index === 0 && ['rest', 'pass', 'collect'].includes(action)) pose = 'lower'
   /** @type {Record<string, {grade: string, reason: {en: string, it: string}, sourceIds: string[]}>} */
   const attributes = {
     position,
-    footprint: activity.grades.footprint,
+    footprint: pose && encounter.footprint ? encounter.footprint : activity.grades.footprint,
     height: activity.grades.height,
     roof: { grade: 'N', reason: noRoof, sourceIds: [] },
-    appearance: activity.grades.appearance,
+    appearance: encounter?.appearance ?? activity.grades.appearance,
     // Island activities share a model across sites, but each delivery or harvest is dated locally.
     date: placement.rule.startsWith('island-') ? { ...activity.grades.date, sourceIds: position.sourceIds } : activity.grades.date,
   }
@@ -50,9 +65,11 @@ export function personEvidence(record, placement) {
   const sources = sourceIds.map(id => record.sources[id])
   const site = rule?.sites?.find((/** @type {{id: string}} */ { id }) => id === placement.anchor)
   return {
-    ...placement, name: activity.name, description: activity.description, form: activity.form, attributes, sources,
-    where: site?.name ?? rule?.where ?? record.figures?.find((/** @type {{id: string}} */ { id }) => id === placement.id)?.where,
-    conjectural: Boolean(record.conjectural || rule?.conjectural),
+    ...placement, name: figure?.name ?? activity.name, description: encounter?.description ?? activity.description,
+    form: pose ? { ...activity.form, pose } : activity.form, attributes, sources,
+    where: site?.name ?? rule?.where ?? figure?.where,
+    conjectural: Boolean(record.conjectural || rule?.conjectural || figure?.conjectural),
+    work: encounter ? { action, index } : undefined,
   }
 }
 
@@ -82,9 +99,8 @@ export function personCard(eraId, properties, locale) {
   const nudge = person.nudgedM ? (locale === 'it'
     ? ` Spostata di ${person.nudgedM.toLocaleString('it')} m dal punto registrato, per stare su suolo libero.`
     : ` Moved ${person.nudgedM} m from its recorded place to stand on open ground.`) : ''
-  const conjectural = person.conjectural ? (locale === 'it'
-    ? 'Congetturale: questo lavoro sta in un luogo che l’atlante disegna per congettura, e ne condivide l’incertezza.'
-    : 'Conjectural: this work stands in a place the atlas draws by conjecture, and shares its uncertainty.') : ''
+  const placement = locale === 'it' ? 'Posizione congetturale' : 'Conjectural placement'
+  const label = person.conjectural ? `<strong>${placement}</strong> · ` : ''
   const sample = locale === 'it'
     ? 'La mappa mostra un campione di persone. Le dimensioni dei gruppi sono indicative.'
     : 'The map shows a sample of people. Group sizes are illustrative.'
@@ -99,8 +115,7 @@ export function personCard(eraId, properties, locale) {
     <h3>${h(title)}</h3>
     <p class="record-id">${h([eraId, person.id].join(' / '))}</p>
     <p>${h(person.description[locale])} ${h(height)}</p>
-    ${where || nudge ? `<p>${h(where)}${h(nudge)}</p>` : ''}
-    ${conjectural ? `<p>${h(conjectural)}</p>` : ''}
+    ${where || nudge ? `<p>${label}${h(where)}${h(nudge)}</p>` : ''}
     <p>${h(sample)}</p>
     <dl class="attribute-grades">${rows}</dl>
     <h3>${h(t.sources)}</h3><ul>${links}</ul></section>`

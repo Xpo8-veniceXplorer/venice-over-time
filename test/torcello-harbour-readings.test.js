@@ -6,6 +6,7 @@ import { earlySiteFeatures, earlySiteRecord, torcelloHouses, torcelloWarehouse }
 import { alternativeReading, harbourReadings, readState, stateURL, torcelloHouseReading } from '../src/state.js'
 
 const en = editions('en')
+const occupation = 'torcello-west-occupation'
 const quay = 'torcello-port-bank'
 const house = 'torcello-canal-housing-evidence'
 const read = query => readState(query, en, allPlaces)
@@ -23,7 +24,7 @@ test('each harbour reading matches the alternative its evidence record names', (
 
 test('c. 540 leaves out the quay by default and adds it independently of the timber houses', () => {
   const base = sceneIds('c540', '')
-  for (const id of [quay, torcelloHouses, torcelloWarehouse]) assert.ok(!base.includes(id), id)
+  assert.deepEqual(base.filter(id => id.startsWith('torcello-')), [occupation])
   for (const [houses, harbour, added] of [
     ['', 'early-quay', [quay]],
     [torcelloHouseReading, '', [torcelloHouses]],
@@ -87,8 +88,10 @@ test('the Torcello cards offer both readings and link only records the scene dra
       const drawn = sceneIds(eraId, alternative)
       const linked = [...card.matchAll(/data-review-feature="([^"]+)"/g)].map(([, id]) => id)
       for (const id of linked) assert.ok(drawn.includes(id), `${eraId}/${alternative}: ${id}`)
-      if (eraId === 'c540') assert.deepEqual([linked.includes(quay), linked.includes(torcelloHouses)], [Boolean(harbour), Boolean(houses)])
-      else {
+      if (eraId === 'c540') {
+        assert.ok(linked.includes(occupation))
+        assert.deepEqual([linked.includes(quay), linked.includes(torcelloHouses)], [Boolean(harbour), Boolean(houses)])
+      } else {
         assert.deepEqual([linked.includes(torcelloWarehouse), linked.includes(house)], [!harbour, Boolean(harbour)])
         // The church's own inscription readings stay on the card.
         assert.match(card, /data-early-inscription/)

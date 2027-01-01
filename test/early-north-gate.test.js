@@ -5,6 +5,8 @@ import { finishLandmarkMesh } from '../src/engraving.js'
 import north from '../research/data/early-north.json' with { type: 'json' }
 import { earlyAltinumLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyStyle } from '../src/early-style.js'
+import { appearanceFieldsFor, appearanceFor } from '../src/period-materials.js'
 import { anchorCoordinate, readControls, traceGeometry } from '../scripts/altinum-registration.mjs'
 
 function visibleFeature(id, era) {
@@ -88,11 +90,11 @@ test('the episcopal hall is a volume only in c. 540', () => {
   assert.equal(hall.properties.height, 7)
   assert.equal(hall.properties.grades.footprint, 'C')
   assert.deepEqual(hall.properties.eras, ['c540'])
-  assert.deepEqual(first.geometry, hall.geometry)
+  assert.deepEqual(first.geometry.coordinates[0], hall.geometry.coordinates[0])
   const [west, , east] = hall.geometry.coordinates[0].slice(1)
   assert.ok(Math.abs((west[0] + east[0]) / 2 - centre[0]) < 1e-6 && Math.abs((west[1] + east[1]) / 2 - centre[1]) < 1e-6)
   const former = visibleFeature('altinum-episcopal-spoliation', 'c700')
-  assert.deepEqual(former.geometry, first.geometry)
+  assert.deepEqual(former.geometry, hall.geometry)
   assert.deepEqual(former.properties.eras, ['c700'])
   for (const { properties: p } of [first, hall, former]) {
     assert.ok(p.sourceIds.includes('altinum-late-church'))
@@ -107,6 +109,31 @@ test('the episcopal hall is a volume only in c. 540', () => {
   }
   assert.match(former.properties.note.en, /foundations at the end.*separate events/)
   assert.match(former.properties.note.it, /fondazioni alla fine.*interventi distinti/)
+})
+
+test('the 421 episcopal foundation is a schematic trachyte band around unfilled ground', () => {
+  const id = 'altinum-episcopal-church-site'
+  const { geometry, properties } = visibleFeature(id, '421')
+  assert.equal(geometry.coordinates.length, 2)
+  const [outer, inner] = geometry.coordinates
+  assert.deepEqual(inner.at(-1), inner[0])
+  const extent = (ring, axis) => [Math.min(...ring.map(point => point[axis])), Math.max(...ring.map(point => point[axis]))]
+  for (const [axis, metres] of [[0, 111319.5 * Math.cos(45.54632 * Math.PI / 180)], [1, 111132]]) {
+    const [low, high] = extent(outer, axis)
+    const [innerLow, innerHigh] = extent(inner, axis)
+    for (const width of [(innerLow - low) * metres, (high - innerHigh) * metres]) assert.ok(Math.abs(width - 2) < 0.1)
+  }
+  assert.match(properties.note.en, /exposed them at the southwest corner.*inferred.*2 m width is graphic, not the thickness/)
+  assert.match(properties.note.it, /all’angolo sud-occidentale.*dedotto.*larghezza di 2 m è grafica e non lo spessore/)
+
+  assert.deepEqual(appearanceFieldsFor('421', id), ['surface'])
+  const { surface } = appearanceFor('421', id)
+  assert.equal(surface.value, 'reused-trachyte-paving')
+  assert.equal(surface.grade, 'C')
+  assert.deepEqual(surface.sourceIds, ['altinum-late-church'])
+  const drawn = earlyStyle('421').sources['early-sites'].data.features.find(feature => feature.properties.id === id)
+  assert.equal(drawn.properties.surfaceColour, 'rgba(100, 95, 89, 0.16)')
+  for (const era of ['c540', 'c700']) assert.deepEqual(appearanceFieldsFor(era, id), [], era)
 })
 
 test('the inferred episcopal gable fits the c. 540 hall and appears only in that edition', () => {
