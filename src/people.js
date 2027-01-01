@@ -255,7 +255,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     if (now - lastFrame < 80) return
     clock += Math.min(0.2, (now - lastFrame) / 1000)
     lastFrame = now
-    lagging = true
+    lagging = everyone
     if (walkingDots.length) {
       for (const item of walkingDots) positionDot(item, true)
       positions.needsUpdate = true
@@ -292,7 +292,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
         })
       }
       const inView = viewTest()
-      walkingDots = walkers.filter(item => shownDots.array[item.dot] && inView(item))
+      walkingDots = walkers.filter((item, i) => inView(anchors[2 * i], anchors[2 * i + 1]) && shownDots.array[item.dot])
       running = batches.some(batch => batch.active.length)
       if (!running) return
       lastFrame = performance.now()
@@ -312,10 +312,13 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   const shownDots = new BufferAttribute(new Float32Array(dotCount), 1)
   const colours = new BufferAttribute(new Float32Array(dotCount * 3), 3)
   const walkers = batches.flatMap(({ records }) => records.filter(item => item.placement.walkM))
+  // Their anchors side by side, so that a move can pass over the thousands out of view without reading each record.
+  const anchors = new Float64Array(walkers.flatMap(({ x, y }) => [x, y]))
   // On frames already drawn for nearby figures, keep walkers in view beyond 600 m on the same clock.
   let walkingDots = /** @type {typeof walkers} */ ([])
-  // Whether the animation may have left dots out of view behind the clock.
-  let lagging = false
+  const everyone = walkers.map((_, i) => i)
+  // The walkers whose dots the animation may have left behind the clock, by their place among the walkers.
+  let lagging = /** @type {number[]} */ ([])
   const moving = () => Boolean(motionPreference && !motionPreference.matches)
   /** Put a person's dot at their current step, or where they stand. Reading the motion setting is slow, so a loop passes
    * it in. @param {(typeof batches)[number]['records'][number]} item @param {boolean} [motion] */
@@ -397,24 +400,26 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   /** Whether an anchor is in the part of the map in view. The bounds widen by the longest walk and a figure's reach, since
    * a walker can be in view while its anchor is not. Without bounds, everyone counts as in view. */
   function viewTest() {
-    const [[west, south], [east, north]] = map.getBounds?.().toArray() ?? [[-180, -90], [180, 90]]
-    const padLat = viewPadM / 111320, padLng = padLat / Math.cos(map.getCenter().lat * Math.PI / 180)
-    /** @param {(typeof batches)[number]['records'][number]} item */
-    return ({ placement: { coordinate: [lng, lat] } }) =>
-      lng >= west - padLng && lng <= east + padLng && lat >= south - padLat && lat <= north + padLat
+    const [southWest, northEast] = map.getBounds?.().toArray() ?? [[-180, -90], [180, 90]]
+    const pad = viewPadM * MercatorCoordinate.fromLngLat(map.getCenter()).meterInMercatorCoordinateUnits()
+    const { x: west, y: south } = MercatorCoordinate.fromLngLat(southWest)
+    const { x: east, y: north } = MercatorCoordinate.fromLngLat(northEast)
+    /** @param {number} x @param {number} y */
+    return (x, y) => x >= west - pad && x <= east + pad && y >= north - pad && y <= south + pad
   }
   /** Put the dots that come into view on the current step. The others wait for the move that brings them in. */
   function catchUp() {
     const inView = viewTest()
     const motion = moving()
-    lagging = false
-    for (const item of walkers) {
-      if (item.posedClock === clock || !shownDots.array[item.dot]) continue
-      if (inView(item)) {
+    lagging = lagging.filter(i => {
+      if (!inView(anchors[2 * i], anchors[2 * i + 1])) return true
+      const item = walkers[i]
+      if (item.posedClock !== clock && shownDots.array[item.dot]) {
         positionDot(item, motion)
         positions.needsUpdate = true
-      } else lagging = true
-    }
+      }
+      return false
+    })
   }
 
   let last = ''
@@ -428,7 +433,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
     const near = enabled && zoom >= peopleDetailZoom
     const diameter = 2.25 + 0.75 * MathUtils.smoothstep(zoom, 12, peopleDetailZoom)
     dots.material.uniforms.diameter.value = map.getPixelRatio() * diameter
-    if (lagging) catchUp()
+    if (lagging.length) catchUp()
     const key = near ? `${center.lng.toFixed(6)},${center.lat.toFixed(6)}` : enabled ? 'dots' : 'hidden'
     if (!reset && key === last) return
     last = key
@@ -454,7 +459,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
           changed = true
         } else if (figure && motionPreference && item.posedClock !== clock) {
           // A figure the animation left out of view since the clock last moved catches up as it comes into view.
-          if (inView(item)) {
+          if (inView(item.x, item.y)) {
             pose(batch, item.slot, motion)
             changed = true
           }
