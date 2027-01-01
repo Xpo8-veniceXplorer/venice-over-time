@@ -113,6 +113,9 @@ for (const [locale, t] of Object.entries(locales)) {
         expect(bottom).toBeLessThan(credit.y)
       }
       await aboveCredit()
+      await page.locator('#camera-toggle').click()
+      await aboveCredit()
+      for (const label of await directions.all()) await label.click({ trial: true })
       // From Altinum, a turn can put all four directions on the same side.
       const turn = locale === 'en' ? 55 : 235
       await page.goto(`${t.path}?era=c840&view=3d&place=early-altinum&cam=12.39890,45.54640,12.90,0,${turn}`)
