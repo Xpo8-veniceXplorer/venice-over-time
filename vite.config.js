@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { districtTracingPlugin } from './scripts/district-tracings.mjs'
+import { modernTileSetsPlugin } from './scripts/modern-tile-sets.mjs'
 import { earlyPolygonAuditPlugin } from './scripts/audit-early-polygons.mjs'
 import { earlyCoveragePlugin } from './scripts/early-coverage.mjs'
 import { cityTileSetsPlugin, writeCityTileSets } from './scripts/city-tile-sets.mjs'
@@ -21,6 +22,7 @@ export default defineConfig({
   base: './',
   plugins: [
     districtTracingPlugin(),
+    modernTileSetsPlugin(),
     earlyCoveragePlugin(),
     earlyPolygonAuditPlugin(),
     thirdPartyNoticesPlugin(),
