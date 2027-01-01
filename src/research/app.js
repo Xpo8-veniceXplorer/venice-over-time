@@ -707,7 +707,7 @@ function render() {
     target?.scrollIntoView()
     if (target?.classList.contains('result')) target.focus({ preventScroll: true })
   }
-  return loadNote()
+  loadNote()
 }
 
 async function getJson(path) {
@@ -733,11 +733,10 @@ const loadEntry = async file => {
   return entries.get(file)
 }
 
+/** How long the whole index waits for a small file, in milliseconds. */
+const patience = 4000
 let opening = 0
-/**
- * Show the current address: at once from an index that is here, or else when the first that holds it arrives. The whole index
- * follows behind a small file, for the lists and searches that need it. False when another address was opened meanwhile.
- */
+/** Show the current address, at once if an index that holds it is here. False when another address was opened during the wait. */
 async function open() {
   const turn = ++opening
   const file = entryFile(location.search, Number(mount.dataset.entries))
@@ -745,17 +744,19 @@ async function open() {
   let typed
   if (!found) {
     showLoading(loadingText)
-    found = await Promise.any([file ? loadEntry(file) : loadWhole(), ...loading ? [loading] : []]).catch(loadWhole).catch(() => null)
+    const small = file ? loadEntry(file) : Promise.reject(new Error('No small file holds this view'))
+    // The whole index follows the small file, or takes its place when that fails or stalls.
+    const rest = Promise.race([Promise.all([small, picture]), new Promise(resolve => setTimeout(resolve, patience))]).catch(() => {}).then(loadWhole)
+    found = await Promise.any([small, rest]).catch(() => null)
     if (turn !== opening) return false
     if (!found) { showLoading(`<p class="loading">${h(t.loadFailed)}</p>`); return true }
     typed = searchInput()?.value
   }
   index = found
-  const note = render()
+  render()
   // Letters typed during the wait have yet to run as a search.
   const input = searchInput()
   if (input && typed !== undefined) input.value = typed
-  if (!whole) Promise.all([picture, note]).then(loadWhole).catch(() => {})
   return true
 }
 

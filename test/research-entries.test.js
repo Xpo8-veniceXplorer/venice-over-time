@@ -99,6 +99,15 @@ test('a reader who moves on during a wait gets the page asked for last', async (
   assert.match(page.shown().html, /<h1 class="title">Ponte di Rialto/)
 })
 
+test('a small file that never answers gives way to the whole index', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const page = await openResearch({ ...site, search: place, read: path => path.startsWith('research/entries/') ? new Promise(() => {}) : read(path) })
+  assert.ok(page.shown().html.includes(loading))
+  t.mock.timers.tick(4000)
+  await page.settled()
+  assert.match(page.shown().html, /<h1 class="title">Ponte di Rialto/)
+})
+
 test('a failed request falls back to the whole index, or leaves the entry readable and is tried again', async () => {
   let online = false
   const page = await openResearch({ ...site, search: place, read: path => online ? read(path) : without('research/directory/')(path) })
