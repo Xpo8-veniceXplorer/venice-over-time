@@ -364,6 +364,13 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
       right * ratio + dx >= minX && left * ratio + dx <= maxX &&
       top * ratio + dy >= minY && bottom * ratio + dy <= maxY,
     )
+    // Ask for the roofs nearest the middle of the view first, as a slow connection brings them one after another.
+    const centre = MercatorCoordinate.fromLngLat(map.getCenter())
+    const centreX = (centre.x - indexOrigin.x) / indexScale
+    const centreY = (indexOrigin.y - centre.y) / indexScale
+    const distance = (/** @type {Chunk} */ [, , , left, bottom, right, top]) =>
+      Math.hypot((left + right) / 2 - centreX, (bottom + top) / 2 - centreY)
+    candidates.sort((a, b) => distance(a) - distance(b))
     const visible = new Set(candidates.map(([id]) => id))
     for (const [id, group] of mounted) if (!visible.has(id)) detachChunk(id, group)
     await Promise.all(candidates.map(async ([id, x, y]) => {

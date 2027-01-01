@@ -59,6 +59,7 @@ test('roofscape loads near the viewport and disposes its groups on removal', asy
   const rendered = new Promise(resolve => { ready = resolve })
   const map = {
     getZoom: () => zoom,
+    getCenter: () => ({ lng: 12.33605, lat: 45.43805 }),
     getBounds: () => new LngLatBounds([12.3357, 45.4378], [12.3364, 45.4383]),
     on: (event, cb) => { assert.equal(event, 'moveend'); moving = cb },
     off: (event, cb) => { assert.equal(event, 'moveend'); assert.equal(moving, cb); moving = undefined },
@@ -87,4 +88,32 @@ test('roofscape loads near the viewport and disposes its groups on removal', asy
   assert.equal(scene.children.length, 0)
   assert.equal(moving, undefined)
   assert.ok(discarded && released)
+})
+
+test('a view asks for its roofs from the middle outwards', async context => {
+  const asked = []
+  context.mock.method(globalThis, 'fetch', async path => {
+    asked.push(path.replace('/roofscape/', '').replace('.json.gz', ''))
+    return new Response(await readFile(new URL(path.replace('/roofscape/', ''), assets)))
+  })
+  // A camera at the Arsenale sees farther north than south, so its centre is not the centre of its bounds.
+  const centre = { lng: 12.35306, lat: 45.43459 }
+  const origin = MercatorCoordinate.fromLngLat(index.origin)
+  const scale = origin.meterInMercatorCoordinateUnits()
+  await new Promise(resolve => {
+    const map = {
+      getZoom: () => 16,
+      getCenter: () => centre,
+      getBounds: () => new LngLatBounds([12.345, 45.433], [12.361, 45.441]),
+      on: () => {}, off: () => {}, triggerRepaint: () => {},
+    }
+    attachRoofscape(map, new Scene(), 'c1729', origin, scale, undefined, busy => { if (!busy) resolve() })
+  })
+  const { x, y } = MercatorCoordinate.fromLngLat(centre)
+  const distances = asked.filter(id => id !== 'index.json').map(id => {
+    const [, , , left, bottom, right, top] = index.chunks.find(chunk => chunk[0] === id)
+    return Math.hypot((left + right) / 2 - (x - origin.x) / scale, (bottom + top) / 2 - (origin.y - y) / scale)
+  })
+  assert.ok(distances.length > 3)
+  assert.deepEqual(distances, distances.toSorted((a, b) => a - b))
 })
