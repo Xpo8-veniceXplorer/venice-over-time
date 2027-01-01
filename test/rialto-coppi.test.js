@@ -57,6 +57,7 @@ test('roof texture zoom switches within a batch and is recreated and disposed wi
   const listeners = new Map()
   const map = {
     getZoom: () => zoom,
+    getCenter: () => ({ lng: 12.33605, lat: 45.43805 }),
     getBounds: () => new LngLatBounds([12.3357, 45.4378], [12.3364, 45.4383]),
     on: (event, callback) => { assert.equal(listeners.has(event), false); listeners.set(event, callback) },
     off: (event, callback) => { assert.equal(listeners.get(event), callback); listeners.delete(event) },

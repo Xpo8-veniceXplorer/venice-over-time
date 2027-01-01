@@ -10,6 +10,7 @@ import { appearanceFieldsFor } from './period-materials.js'
 import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
 import { modernStockSources, surveySource } from './stock-sources.js'
 import { editionAtSlot, editionBit, editionSlot, editionTable, isEditionSlot } from './evidence-editions.js'
+import { parcel2091WallId } from './wall-ids.js'
 
 /** @typedef {import('./period-materials.js').Appearance} Appearance */
 /** @typedef {Appearance['facade']} Facade */
@@ -23,8 +24,6 @@ import { editionAtSlot, editionBit, editionSlot, editionTable, isEditionSlot } f
  *   frontageEdge?: import('./early-domestic-facades.js').FrontageEdge,
  *   laneFrontage?: import('./early-domestic-facades.js').LaneFrontage, openingDetail?: import('./early-domestic-facades.js').OpeningDetail}} DomesticFacade */
 
-export const formentiSouthWallId = 'osm-20804300-22dc23d32e279751'
-export const calleOrbiWallId = 'osm-19269730-cd36371d1833614f'
 // The editions with domestic façade records, each at its slot. c. 1600 has none: no dated depiction or register of 1600
 // shows an ordinary house front, so its walls take type façades only (src/facade-types.js).
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -34,7 +33,6 @@ const domesticPeriodEdges = /** @type {Record<string, ParcelEdge[]>} */ (/** @ty
 // Parcel edges that no longer face open ground in an edition's tiles (scripts/listed-facade-exposure.mjs).
 const retiredEdges = new Set(retirements.retired.flatMap(({ wall, edge, editions }) =>
   editions.map(eraId => [eraId, wall, ...edge].join('/'))))
-export const parcel2091WallId = 'osm-4492680980-d07a8da04fae4d6d'
 const reservedFrontages = new Set([paradisoHouse.wallId, cannaregioHouse.id, 'osm-19269730-85198f5bbbd31cdc'])
 
 const heldWalls = new Set([

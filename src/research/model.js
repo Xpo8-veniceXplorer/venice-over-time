@@ -4,6 +4,11 @@ import { timelinePositions } from '../timeline.js'
 
 const pages = ['note', 'dataset', 'source', 'place', 'ae']
 export const tabs = ['sources', 'notes', 'places', 'questions', 'areas']
+/** The tabs with dates and filters, which show `pageSize` items at a time. */
+export const paged = tab => ['sources', 'notes', 'questions'].includes(tab)
+export const pageSize = 50
+export const featuredSource = 'https://www.clevelandart.org/art/1949.565'
+export const featuredPlaces = ['ponte-di-rialto', 'campanile-di-san-marco', 'ghetto-novo', 'early-torcello', 'santa-maria-della-salute', 'arsenale']
 
 /** The page and filters named by a query string. */
 export function parseRoute(search) {
@@ -23,6 +28,20 @@ export function parseRoute(search) {
 export function isLanding(search) {
   const params = new URLSearchParams(search)
   return ![...pages, 'tab', 'q', 'era', 'district', 'type', 'status'].some(name => params.get(name))
+}
+
+/**
+ * The name of the small file that holds what a view shows (scripts/research-entries.mjs): the front page, a list without
+ * filters, or an entry, whose file is one of `count`. Null for a search, a filtered list or an area, which need the whole index.
+ */
+export function entryFile(search, count) {
+  if (isLanding(search)) return 'front'
+  const { page, id, tab, q, era, district, type, status, show } = parseRoute(search)
+  if (page === 'browse') return q || era || district || type || status || show ? null : tab
+  if (page === 'ae') return null
+  let hash = 0
+  for (const letter of id) hash = (hash * 31 + (letter.codePointAt(0) ?? 0)) % 1_000_003
+  return String(hash % count)
 }
 
 /** A query string for the given values, leaving out empty ones. */
@@ -51,15 +70,26 @@ export function excerpt(text, length = 160) {
   return text.slice(0, length).replace(/\s+\S*$/, '').replace(/[\s.,;:–—-]+$/, '') + '…'
 }
 
-/** Lower case without accents, so "citta" finds "città". */
-export const normalized = text => String(text ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+/** Lower case without accents, so "citta" finds "città". Only the characters outside plain ASCII can hold accents, and testing every character is slow. */
+export const normalized = text => String(text ?? '').replace(/[^ -~]+/g, run => run.normalize('NFD').replace(/\p{M}/gu, '')).toLowerCase()
+
+const wordsOf = query => normalized(query).split(/\s+/).filter(Boolean)
+const joined = fields => normalized(fields.filter(Boolean).join(' \n '))
 
 /** True when every word of the query occurs in one of the fields. */
 export function matchesQuery(fields, query) {
-  const words = normalized(query).split(/\s+/).filter(Boolean)
+  const words = wordsOf(query)
   if (!words.length) return true
-  const text = normalized(fields.filter(Boolean).join(' \n '))
+  const text = joined(fields)
   return words.every(word => text.includes(word))
+}
+
+// Every keystroke searches every entry, so each entry's text is normalized once, at the first search that reads it.
+const texts = new WeakMap()
+function textOf(entry, fields) {
+  let text = texts.get(entry)
+  if (text === undefined) texts.set(entry, text = joined(fields(entry)))
+  return text
 }
 
 const sourceFields = source => [source.title, source.creator, source.date, source.holder, source.url, source.note.en, source.note.it]
@@ -89,13 +119,14 @@ const useFields = use => [use.feature, ...textFields(use.title), ...textFields(u
 /** Collect dates from matching citations only. A source can have several records in different districts. */
 export function filterSources(index, route) {
   const results = []
+  const words = wordsOf(route.q)
   index.sources.forEach((source, i) => {
     if (route.type && source.type !== route.type) return
-    const fields = sourceFields(source)
-    const direct = matchesQuery(fields, route.q)
+    const inSource = word => textOf(source, sourceFields).includes(word)
+    const direct = words.every(inSource)
     const scopes = direct ? citedFiles(index, source).filter(file => inScope(file, route)) : []
     for (const use of source.uses ?? []) {
-      if (inScope(useScope(use), route) && (direct || matchesQuery([...fields, ...useFields(use)], route.q))) scopes.push(use)
+      if (inScope(useScope(use), route) && (direct || words.every(word => inSource(word) || textOf(use, useFields).includes(word)))) scopes.push(use)
     }
     if (scopes.length || (direct && !route.era && !route.district))
       results.push({ source, i, editions: new Set(scopes.flatMap(scope => scope.editions)) })
@@ -105,24 +136,31 @@ export function filterSources(index, route) {
 
 /** Notes, then data files, that match the filters. `type` picks one kind. */
 export function filterFiles(index, route) {
+  const words = wordsOf(route.q)
   const pick = (kind, list) => list.map((entry, i) => ({ kind, entry, i }))
-    .filter(({ entry }) => inScope(entry, route) && matchesQuery(fileFields(entry), route.q))
+    .filter(({ entry }) => inScope(entry, route) && words.every(word => textOf(entry, fileFields).includes(word)))
   return [...(route.type !== 'dataset' ? pick('note', index.notes) : []), ...(route.type !== 'note' ? pick('dataset', index.datasets) : [])]
 }
 
+const gapFields = gap => [gap.id, gap.text.en, gap.text.it, gap.settle.en, gap.settle.it, gap.holder, ...gap.areaEditions,
+  gap.work?.result.en, gap.work?.result.it, gap.work?.next.en, gap.work?.next.it]
+
 /** Open questions that match the filters. */
 export function filterGaps(index, route) {
+  const words = wordsOf(route.q)
   const [district, era] = [route.district, route.era]
   return index.gaps.filter(gap => (!route.status || gap.status === route.status)
     && (!district && !era || gap.areaEditions.some(key => (!district || key.startsWith(district + '/')) && (!era || key.endsWith('/' + era))))
-    && matchesQuery([gap.id, gap.text.en, gap.text.it, gap.settle.en, gap.settle.it, gap.holder, ...gap.areaEditions,
-      gap.work?.result.en, gap.work?.result.it, gap.work?.next.en, gap.work?.next.it], route.q))
+    && words.every(word => textOf(gap, gapFields).includes(word)))
 }
+
+const placeFields = place => [place.name, ...place.aliases, place.district,
+  ...place.observations.flatMap(item => [item.title.en, item.title.it, item.text.en, item.text.it])]
 
 /** Places whose name, aliases or observations match the search. */
 export function filterPlaces(index, route) {
-  return index.places.filter(place => matchesQuery([place.name, ...place.aliases, place.district,
-    ...place.observations.flatMap(item => [item.title.en, item.title.it, item.text.en, item.text.it])], route.q))
+  const words = wordsOf(route.q)
+  return index.places.filter(place => words.every(word => textOf(place, placeFields).includes(word)))
 }
 
 /** The timeline compares all dates under the current search. Each record counts once per date,
@@ -152,6 +190,19 @@ export function catalogue(index, typed) {
     areas: index.areaEditions,
     counts,
   }
+}
+
+/**
+ * What a page of the lists shows: each list's length, the items of the open tab that are on the page, and its records of each date. The
+ * front page shows the most cited sources and notes.
+ * @returns {Record<string, any>}
+ */
+export function listsShown(index, search) {
+  const route = parseRoute(search), home = isLanding(search)
+  const { counts, ...lists } = catalogue(index, route)
+  const first = { [route.tab]: paged(route.tab) ? lists[route.tab].slice(0, home ? 3 : (route.show || 1) * pageSize) : lists[route.tab] }
+  if (home) first.notes = lists.notes.filter(item => item.kind === 'note').sort((a, b) => b.entry.sources.length - a.entry.sources.length).slice(0, 3)
+  return { counts: [...counts], ...Object.fromEntries(Object.entries(lists).map(([name, list]) => [name, { length: list.length, items: first[name] ?? [] }])) }
 }
 
 export { reviewStatus } from '../review-status.js'

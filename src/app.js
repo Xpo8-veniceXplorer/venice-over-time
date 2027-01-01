@@ -4,6 +4,7 @@ import { hasStoredSession } from './account-common.js'
 import { mapEvents, onScreen, track } from './analytics.js'
 import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
+import { coveredMap } from './covered-map.js'
 import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, nearestObservation, normalized, withHistory } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
 import { alternativeReading, arrivalPlace, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, chooseHarbour, chooseTorcello, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, restoreChoices, savedChoices, stateURL, torcelloHouseReading, waterLevels, zoomLimit } from './state.js'
@@ -110,6 +111,7 @@ let map,
   mapIsCity = false,
   revision = 0,
   ignoreMove = false
+const covered = coveredMap()
 let geography, earlyRenderer, earlyReconstruction, reconstruction
 let earlyReaderAction = 0
 let traceAction = 0
@@ -147,8 +149,11 @@ function cameraReadout() {
     ? grandCanalMouthView : rialtoComparisonView(state.era, state.place)
   $('app').classList.toggle('appearance-comparison', state.view === '3d' && !state.inspection &&
     Boolean(comparison && isComparisonCamera(state.camera, comparison.camera)))
-  $('angles').textContent =
-    Math.round(state.camera.pitch) + '° / ' + heading() + '°'
+  const angles = Math.round(state.camera.pitch) + '° / ' + heading() + '°'
+  const text = $('angles').firstChild
+  // Replacing the text node on every move would restyle the whole page through body:has(#reader:target).
+  if (text?.nodeType === 3) text.nodeValue = angles
+  else $('angles').textContent = angles
   $('angles').setAttribute(
     'aria-label',
     t.tilt +
@@ -473,8 +478,9 @@ async function renderMap() {
   $('scene-loading').hidden = !city || (era.id !== 'today' && !state.todaySplit)
   mapStatus('')
   try {
+    const kept = covered.take(era, city)
     if (pictorial) {
-      map?.destroy()
+      if (map) covered.cover(map, era, state.view)
       map = undefined
       if (print) {
         print.update(findPlace())
@@ -490,8 +496,16 @@ async function renderMap() {
     } else {
       print?.destroy()
       print = undefined
+      if (kept) {
+        map?.destroy()
+        map = kept
+        mapIsCity = true
+        ignoreMove = true
+        map.uncover(state)
+        ignoreMove = false
+      }
       if (map && mapIsCity !== city) {
-        map.destroy()
+        covered.cover(map, era, state.view)
         map = undefined
       }
       const early = era.mode === 'early' || state.terrainReference
@@ -586,6 +600,15 @@ async function renderMap() {
     }
   }
 }
+function retryMap() {
+  if (map?.retrySurvey()) return
+  map?.destroy()
+  map = undefined
+  renderMap()
+}
+window.addEventListener('online', () => {
+  if (!$('map-status').hidden && $('map-status').querySelector('[data-retry]')) retryMap()
+})
 function openFeatureRecord(featureId, properties = {}) {
   const era = state.era
   withInspector(module => showFeatureRecord(module, era, featureId, properties))
@@ -1133,10 +1156,7 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.hasAttribute('data-retry')) {
-    if (map?.retrySurvey()) return
-    map?.destroy()
-    map = undefined
-    renderMap()
+    retryMap()
     return
   }
   if (button.classList.contains('dismiss')) return infoControl.close()

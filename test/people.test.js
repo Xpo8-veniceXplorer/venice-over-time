@@ -486,6 +486,107 @@ for (const edge of [undefined, 5]) test(`a walker who pans into view after the c
   remove()
 })
 
+test('a walking dot out of view rests while the map is still, and is on its step by the time it can be seen', t => {
+  const media = Object.assign(new EventTarget(), { matches: false })
+  const page = Object.assign(new EventTarget(), { hidden: false })
+  globalThis.matchMedia = () => media
+  globalThis.document = page
+  t.after(() => {
+    delete globalThis.matchMedia
+    delete globalThis.document
+  })
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let now = 0
+  t.mock.method(performance, 'now', () => now)
+  const baked = walkingPorters()
+  // A crowd of walkers from west to east, 10 m apart in no order, so that figures, dots in view and dots out of view all occur.
+  const row = baked.people[0]
+  const [lng, lat] = row.slice(2, 4)
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
+  const metre = origin.meterInMercatorCoordinateUnits()
+  const east = metres => new maplibregl.MercatorCoordinate(origin.x + metres * metre, origin.y).toLngLat()
+  const place = i => (i * 53) % 200 * 10
+  const people = Array.from({ length: 200 }, (_, i) => [`walker-${i}`, row[1], east(place(i)).lng, lat, (i * 37) % 360, ...row.slice(5)])
+  // The first 50 share one batch and the walking cycle. Each of the others is alone in a work scene, which moves them by its
+  // own steps. So everyone's dot slot is their place in the list.
+  const action = i => i < 50 ? 'walk' : ['queue', 'collect', 'carry-stone'][i % 3]
+  const record = { ...baked.record, encounters: people.slice(50).map(([id], i) => ({ action: action(i + 50), actors: [{ id }] })) }
+  // The view: its centre, zoom and reach to each side of the centre, in metres east of the first walker.
+  let centre = 0, zoom = 18, reach = 700
+  /** @param {boolean} bounded Without bounds every walker counts as in view, and so keeps step all the time. */
+  const mount = bounded => {
+    const events = new Map(), scene = new Scene()
+    const map = {
+      getCenter: () => east(centre), getZoom: () => zoom, getPixelRatio: () => 1, project: () => ({ x: 100, y: 100 }),
+      ...bounded ? { getBounds: () => ({ toArray: () => [[east(centre - reach).lng, lat - 0.01], [east(centre + reach).lng, lat + 0.01]] }) } : {},
+      getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
+      on: (event, handler) => events.set(event, handler), off: event => events.delete(event), triggerRepaint: () => {},
+    }
+    const remove = mountPeople(/** @type {any} */ (map), scene, { record, people }, origin, metre, { settlement: true })
+    const { position, shown } = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots')).geometry.attributes
+    return { events, scene, remove, dot: i => shown.array[i] ? [...position.array.slice(3 * i, 3 * i + 3)] : undefined }
+  }
+  const crowd = mount(true), reference = mount(false)
+  const both = [crowd, reference]
+  const move = () => both.forEach(({ events }) => events.get('move')())
+  const walk = () => {
+    for (const { events } of both) events.get('idle')()
+    for (let i = 0; i < 12; i++) {
+      now += 130
+      for (const { scene } of both) scene.onBeforeRender()
+    }
+  }
+  const inView = i => Math.abs(place(i) - centre) <= reach
+  const inStep = change => {
+    let dots = 0
+    for (let i = 0; i < people.length; i++) {
+      if (!inView(i)) continue
+      assert.deepEqual(crowd.dot(i), reference.dot(i), `walker ${i} after ${change}`)
+      if (crowd.dot(i)) dots++
+    }
+    assert.ok(dots > 0, `dots in view after ${change}`)
+  }
+  // A passer-by, a customer in a queue and a stone carrier, as dots in view and then out of view.
+  const find = (kind, from, to) => people.findIndex((_, i) => action(i) === kind && place(i) > from && place(i) < to)
+  const seen = ['walk', 'queue', 'carry-stone'].map(kind => find(kind, 600, 700))
+  const unseen = ['walk', 'queue', 'carry-stone'].map(kind => find(kind, 1000, 2000))
+  const before = [...seen, ...unseen].map(crowd.dot)
+  walk()
+  inStep('walking in place')
+  seen.forEach((i, n) => assert.notDeepEqual(crowd.dot(i), before[n], `dot ${i} in view walks on`))
+  unseen.forEach((i, n) => {
+    assert.deepEqual(crowd.dot(i), before[n + 3], `dot ${i} out of view rests`)
+    assert.notDeepEqual(reference.dot(i), before[n + 3])
+  })
+
+  /** @type {[string, () => void][]} */
+  const changes = [
+    ['a pan', () => { centre = 900; move() }],
+    ['a turn or a resize about the same centre', () => { reach = 1000; move() }],
+    ['a zoom out to dots alone', () => { zoom = 16; reach = 800; move() }],
+    ['a pan among dots alone', () => { centre = 300; move() }],
+    ['a zoom back in', () => { zoom = 18; reach = 700; move() }],
+    ['people off and on', () => { showPeople(false); showPeople(true) }],
+    ['a pan while people are off', () => { showPeople(false); centre = 1200; move(); showPeople(true) }],
+    ['the tab coming back', () => {
+      page.hidden = true
+      page.dispatchEvent(new Event('visibilitychange'))
+      page.hidden = false
+      page.dispatchEvent(new Event('visibilitychange'))
+    }],
+    ['reduced motion', () => { media.matches = true; media.dispatchEvent(new Event('change')) }],
+    ['motion again', () => { media.matches = false; media.dispatchEvent(new Event('change')) }],
+    ['a pan after motion again', () => { centre = 0; move() }],
+  ]
+  for (const [name, change] of changes) {
+    change()
+    inStep(name)
+    walk()
+    inStep('walking after ' + name)
+  }
+  for (const { remove } of both) remove()
+})
+
 test('every graded attribute but the roof names the sources its reasoning rests on', () => {
   for (const id of editions) {
     const data = record(id)

@@ -2,7 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
-import { earlyTextureSprite } from '../src/early-textures.js'
+import maplibregl from 'maplibre-gl'
+import { earlyEditionIds } from '../src/early-editions.js'
+import { earlyStyle } from '../src/early-style.js'
+import { cityTextureSprite } from '../src/early-textures.js'
 import { readFileSync } from 'node:fs'
 import { cityBounds, cityModelBounds, contextLand, contextWater } from '../src/lagoon-coverage.js'
 import { insideFootprint } from '../src/state.js'
@@ -107,13 +110,51 @@ function withTextures(run) {
   }
 }
 
+test('each sprite holds the textures its editions draw, and the city paints no others', async () => {
+  const held = async (/** @type {any} */ style, /** @type {string} */ suffix) => {
+    // As MapLibre builds the request (load_sprite.ts): it turns `early-texture://city` into `early-texture://city/.json`.
+    const url = new URL(style.sprite[0].url)
+    url.pathname += suffix
+    const { data } = await maplibregl.config.REGISTERED_PROTOCOLS['early-texture'](/** @type {any} */ ({ url: url.toString() }), new AbortController())
+    return /** @type {Record<string, {x: number, y: number, width: number, height: number}>} */ (data)
+  }
+  const drawn = (/** @type {any} */ style) =>
+    [...new Set([...JSON.stringify(style.layers).matchAll(/"lagoon:([a-z-]+)"/g)].map(([, name]) => name))].sort()
+  for (const suffix of ['.json', '@2x.json']) {
+    const shared = await held(withTextures(() => earlyStyle('421')), suffix)
+    for (const era of [...editions, 'c1600']) {
+      const style = withTextures(() => cityStyle(era))
+      const index = await held(style, suffix)
+      assert.deepEqual(Object.keys(index).sort(), drawn(style), era)
+      // The city's sprite is cut from the top of the shared sheet, so each texture lies in the same place in both.
+      for (const [name, place] of Object.entries(index)) assert.deepEqual(place, shared[name], `${era} ${name}`)
+    }
+    const early = new Set()
+    for (const era of earlyEditionIds) {
+      const style = withTextures(() => earlyStyle(era))
+      const names = drawn(style)
+      assert.ok(names.length, era)
+      for (const name of names) {
+        assert.ok(shared[name], `${era} ${name}`)
+        early.add(name)
+      }
+    }
+    // Every texture on the sheet is drawn by an early edition, and none lies over another.
+    assert.deepEqual(Object.keys(shared).sort(), [...early].sort())
+    const places = Object.entries(shared)
+    for (const [i, [name, a]] of places.entries()) for (const [other, b] of places.slice(i + 1)) {
+      assert.ok(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y, `${name} ${other}`)
+    }
+  }
+})
+
 test('the water carries the lagoon textures in the normal render only', () => {
   const textured = (/** @type {any} */ layer) => JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('lagoon:water')
   const ground = (/** @type {any} */ layer) => String(layer.paint?.['background-pattern'] ?? '').startsWith('lagoon:')
   for (const era of editions) {
     const style = withTextures(() => cityStyle(era))
     assert.deepEqual(validateStyleMin(style), [], era)
-    assert.deepEqual(style.sprite, earlyTextureSprite)
+    assert.deepEqual(style.sprite, cityTextureSprite)
     const ids = style.layers.map(layer => layer.id)
     for (const water of ['city-water', 'city-historic-ground', 'city-giudecca-water', 'city-giudecca-c1863-ground']) {
       if (!ids.includes(water)) continue

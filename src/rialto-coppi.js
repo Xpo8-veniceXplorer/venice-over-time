@@ -29,7 +29,7 @@ function planeBasis(key) {
   return { x, y, z, east, north, cosine: nz / length, sine: horizontal / length }
 }
 
-/** @param {number[] | Float32Array} values @param {number} offset @param {number} scale */
+/** @param {number[] | Int32Array | Float32Array} values @param {number} offset @param {number} scale */
 function faceKey(values, offset, scale) {
   return values.slice(offset, offset + 9).map(value => value * scale).join(',')
 }
@@ -40,7 +40,7 @@ function faceKey(values, offset, scale) {
  * so the 1/16 m source quantization cannot give each triangle its own phase.
  *
  * @param {number[] | Float32Array} positions
- * @param {[number, number, number, number[], number[], string?][]} batches
+ * @param {[number, number, number, number[] | Int32Array, number[] | Int32Array, string?][]} batches
  * @param {string} eraId
  * @param {number} edition
  * @param {number} quantization

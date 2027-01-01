@@ -15,13 +15,14 @@ import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
+import { cityTileSet } from './city-tile-sets.js'
 import { cityBounds, cityModelBounds, contextFadeSource, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 import cityGroundIslands from './city-ground-islands.json' with { type: 'json' }
 import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { hasPalette, roofToneExpression, wallToneExpression } from './city-tones.js'
-import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
+import { cityTextureSprite, texture, texturesSupported } from './early-textures.js'
 import { editionSlot, evidenceEditionIds } from './evidence-editions.js'
 
 // The normal render's palette, with the trachyte paving of the campi and calli.
@@ -83,6 +84,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const edition = Math.max(0, editionSlot(id))
   const { sources } = modernStyle()
   const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
+  // The city's own cut of the base tiles, without the layers only the flat map draws (scripts/modern-tile-sets.mjs).
+  modern.tiles = [location.origin + releasePath('/modern/city/{z}/{x}/{y}.pbf')]
   const giudecca = id === '1997' && !cadastre && !tracings
   // The San Giorgio campanile model of the 1970 survey stands from 1846 to Today, and the bell towers whose pyramidal cap
   // the citywide tower rule draws stand in every edition (scripts/city-geography.py, tower_spires).
@@ -234,7 +237,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       'lagoon-context': lagoonContextSource(),
       buildings: {
         type: 'vector',
-        tiles: [location.origin + releasePath('/city/tiles/{z}/{x}/{y}.pbf')],
+        tiles: [location.origin + releasePath(`/city/tiles/${cityTileSet(id)}/{z}/{x}/{y}.pbf`)],
         minzoom: 12,
         maxzoom: 16,
         bounds: cityModelBounds,
@@ -679,7 +682,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (plain && texturesSupported()) {
     // Ripples and swell over each water fill, drawn by the early editions' texture
     // sprite. As there, each zoom range packs one version of the texture per tile.
-    style.sprite = earlyTextureSprite
+    style.sprite = cityTextureSprite
     // The faint grain of worn stone and brick dust on the bare ground the paving leaves to the island builds.
     style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-paper') + 1, 0, {
       id: 'city-ground-texture',

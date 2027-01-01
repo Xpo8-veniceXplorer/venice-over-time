@@ -7,6 +7,7 @@ import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlyReviewRows } from './early-review.js'
 import { earlyWorkView } from './early-work-views.js'
 import { personCard, personEvidence, personPlacement } from './people-evidence.js'
+import { unpackPeople } from './people-packing.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
@@ -634,7 +635,7 @@ export function earlyWorkPeople({ record, people }, action) {
 const workRecordLabel = locale => locale === 'it' ? 'Scheda della scena' : 'Work scene record'
 
 export function earlyWorkRecord(data, action, locale) {
-  const people = earlyWorkPeople(data, action)
+  const people = earlyWorkPeople(unpackPeople(data), action)
   const choose = locale === 'it' ? 'Persona nella scena' : 'Person in this scene'
   const picker = people.length > 1 ? `<label>${choose}<select data-work-person autofocus>
     ${people.map((person, i) => option(person.id, `${i + 1} · ${person.name[locale]}`, people[0].id)).join('')}</select></label>` : ''

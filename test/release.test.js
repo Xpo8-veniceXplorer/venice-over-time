@@ -132,7 +132,7 @@ test('negotiate manifested lagoon gzip on GET and HEAD while older releases stil
     const encoded = await transfer(url, 'GET', 'gzip, deflate, br, zstd')
     assert.equal(encoded.status, 200)
     assert.equal(encoded.headers['cache-control'], 'public, max-age=31536000, immutable')
-    assert.equal(encoded.headers['content-type'], 'application/geo+json')
+    assert.equal(encoded.headers['content-type'], 'application/json')
     assert.equal(encoded.headers['content-encoding'], 'gzip')
     assert.equal(encoded.headers['content-length'], String(gzip.length))
     assert.equal(encoded.headers.vary, 'Accept-Encoding')
@@ -150,7 +150,7 @@ test('negotiate manifested lagoon gzip on GET and HEAD while older releases stil
     for (const acceptEncoding of [undefined, '', 'identity', 'br', 'gzip;q=0, *;q=1', '*;q=0.0']) {
       const identity = await transfer(url, 'GET', acceptEncoding)
       assert.equal(identity.status, 200)
-      assert.equal(identity.headers['content-type'], 'application/geo+json')
+      assert.equal(identity.headers['content-type'], 'application/json')
       assert.equal(identity.headers['content-encoding'], undefined)
       assert.equal(identity.headers['content-length'], String(source.length))
       assert.equal(identity.headers.vary, 'Accept-Encoding')
