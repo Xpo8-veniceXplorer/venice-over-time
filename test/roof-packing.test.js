@@ -73,6 +73,7 @@ test('the scene draws packed chunks and asks again for one that arrived damaged'
   const errors = []
   const map = {
     getZoom: () => 17,
+    getCenter: () => ({ lng: 12.33575, lat: 45.43785 }),
     getBounds: () => new LngLatBounds([12.3357, 45.4378], [12.3358, 45.4379]),
     on: () => {}, off: () => {}, triggerRepaint: () => {},
     fire: (_, { error }) => errors.push(error),
