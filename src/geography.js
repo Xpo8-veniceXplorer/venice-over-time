@@ -31,7 +31,8 @@ const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
-  if (!response.ok) throw new Error('City water tile request failed: ' + response.status)
+  // MapLibre stays silent about an error whose status is 404, so a refusal goes under its own name.
+  if (!response.ok) throw Object.assign(new Error('City water tile request failed: ' + response.status), { refused: true })
   return {
     data: await response.arrayBuffer(),
     cacheControl: response.headers.get('Cache-Control'),
@@ -150,6 +151,12 @@ export function mountMap(
   let todayRoofsBusy = false
   let failed = false
   let baseFailed = false
+  // How to ask again for each piece the scene lacks, or undefined for one that asking again cannot mend.
+  /** @type {Map<string, (() => void) | undefined>} */
+  const missing = new Map()
+  let retries = 0
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let retryTimer
   let primaryContextLost = false
   let pendingStyle = false
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
@@ -235,9 +242,7 @@ export function mountMap(
       if (request !== blocksRequest) return
       console.error(error)
       blocksBusy = false
-      baseFailed = true
-      host.setAttribute('aria-busy', 'false')
-      status()
+      sceneFailed('blocks')
     })
   })
   if (city) {
@@ -263,9 +268,7 @@ export function mountMap(
           periodLayer = layer
         } catch (error) {
           console.error(error)
-          baseFailed = true
-          host.setAttribute('aria-busy', 'false')
-          status()
+          sceneFailed('layer')
         }
       }
     })
@@ -380,7 +383,16 @@ export function mountMap(
     }
   })
   primary.on('idle', () => {
-    if (sceneLoading || roofsBusy || blocksBusy || todayBusy || primaryContextLost || !(city || current.mode === 'early')) return
+    if (sceneLoading || roofsBusy || blocksBusy || todayBusy || primaryContextLost) return
+    if (retryTimer && !baseFailed) return
+    if (!missing.size) {
+      retries = 0
+      if (baseFailed) {
+        baseFailed = false
+        status()
+      }
+    }
+    if (!city && current.mode !== 'early') return
     host.removeAttribute('data-scene-loading')
     if (host.getAttribute('aria-busy') !== 'false') host.setAttribute('aria-busy', 'false')
     if (styleStarted !== undefined && !baseFailed) {
@@ -439,6 +451,40 @@ export function mountMap(
     }
     onStatus('')
   }
+  // A request that got no answer is asked for again after 0.25, 1 and 4 seconds and whenever the browser is back online.
+  // The message shows once the first of these fails, and goes when the map draws with nothing missing.
+  /** @param {string} piece @param {() => void} [retry] */
+  function sceneFailed(piece, retry) {
+    missing.set(piece, retry)
+    if (retry && !retryTimer && retries < 3) retryTimer = setTimeout(retryMissing, 250 * 4 ** retries)
+    if (retry && !retries) return
+    baseFailed = true
+    if (!sceneLoading && (city || current.mode === 'early')) host.setAttribute('aria-busy', 'false')
+    status()
+  }
+  function retryMissing() {
+    clearTimeout(retryTimer)
+    retryTimer = undefined
+    retries++
+    if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
+    for (const [piece, retry] of [...missing]) {
+      if (!retry) continue
+      missing.delete(piece)
+      retry()
+    }
+    // The idle that follows ends the busy state, even when the missing pieces have left the view.
+    primary.triggerRepaint()
+  }
+  function stopRetries() {
+    clearTimeout(retryTimer)
+    retryTimer = undefined
+    retries = 0
+    missing.clear()
+  }
+  window.addEventListener('online', () => {
+    retries = 0
+    if (missing.size) retryMissing()
+  }, { signal: lifetime.signal })
   function surveyFailure() {
     if (failed || view === 'today' || current.mode === 'early') return
     failed = true
@@ -454,9 +500,18 @@ export function mountMap(
       } else if (e.sourceId === 'survey') {
         surveyFailure()
       } else if (city || current.mode === 'early' || ['venice', 'lagoon-context'].includes(e.sourceId)) {
-        baseFailed = true
-        if (!sceneLoading && (city || current.mode === 'early')) host.setAttribute('aria-busy', 'false')
-        status()
+        const { sourceId, source, error } = e
+        const tile = e.tile?.tileID.canonical
+        const retry = e.retry ?? (tile || typeof source?.data === 'string' ? () => {
+          const asked = /** @type {import('maplibre-gl').GeoJSONSource | undefined} */ (primary.getSource(sourceId))
+          if (!tile) return asked?.setData(source.data)
+          // MapLibre takes a source for loaded after an error, so without this idle would not wait for the tile.
+          asked?.fire('dataloading', { dataType: 'source' })
+          if (asked) primary.refreshTiles(sourceId, [tile])
+        } : undefined)
+        // An enlarged tile fails once for each of its copies, which share their canonical tile.
+        // Only a request that got no answer is asked for again. MapLibre gives it the status 0.
+        sceneFailed([e.retry ? 'roofs' : sourceId, tile?.key].join(' '), error?.refused || error?.status ? undefined : retry)
       }
     })
     map.on('webglcontextlost', () => {
@@ -466,6 +521,7 @@ export function mountMap(
         else surveyFailure()
       } else {
         primaryContextLost = true
+        stopRetries()
         status()
       }
     })
@@ -813,6 +869,7 @@ export function mountMap(
           styleStarted = performance.now()
           if (city) host.setAttribute('data-scene-loading', '')
           baseFailed = false
+          stopRetries()
           if (city || early) host.setAttribute('aria-busy', 'true')
           else host.removeAttribute('aria-busy')
           if (primaryContextLost) pendingStyle = true
@@ -912,6 +969,7 @@ export function mountMap(
     },
     destroy() {
       lifetime.abort()
+      stopRetries()
       observer.disconnect()
       removeComparison()
       removePeriodScene()

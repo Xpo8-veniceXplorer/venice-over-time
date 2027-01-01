@@ -30,7 +30,7 @@ function roofAsset(id) {
   else {
     const isIndex = id === 'index'
     request = fetch(releasePath('/roofscape/' + id + (isIndex ? '.json' : '.json.gz'))).then(response => {
-      if (!response.ok) throw new Error('Roofscape asset unavailable')
+      if (!response.ok) throw Object.assign(new Error('Roofscape asset unavailable'), { refused: true })
       // Vite serves .json.gz with Content-Encoding so fetch has already
       // decoded it. Static hosts may serve the identical file as raw bytes.
       if (isIndex || response.headers.get('content-encoding') === 'gzip') return response.json()
@@ -341,7 +341,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
     } catch (error) {
       if (current === sequence) {
         onBusy?.(false)
-        map.fire('error', { error })
+        map.fire('error', { error, retry: update })
       }
       return
     }
@@ -371,7 +371,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
       try {
         data = await /** @type {Promise<RoofBatch[]>} */ (roofAsset(id))
       } catch (error) {
-        if (current === sequence) map.fire('error', { error })
+        if (current === sequence) map.fire('error', { error, retry: update })
         return
       }
       if (current !== sequence) return
