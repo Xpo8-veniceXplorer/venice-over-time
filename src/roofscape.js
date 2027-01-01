@@ -7,6 +7,7 @@ import { appearanceFor, periodMaterials } from './period-materials.js'
 import { editionAtSlot, editionSlot } from './evidence-editions.js'
 import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import { releasePath } from './release-path.js'
+import { fetchAgain } from './fetch-again.js'
 import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
 import { unpackRoofs } from './roof-packing.js'
 import { roofTones } from './city-tones.js'
@@ -30,7 +31,7 @@ function roofAsset(id) {
   if (request) requests.delete(id)
   else {
     const isIndex = id === 'index'
-    request = fetch(releasePath('/roofscape/' + id + (isIndex ? '.json' : '.json.gz'))).then(response => {
+    request = fetchAgain(releasePath('/roofscape/' + id + (isIndex ? '.json' : '.json.gz'))).then(response => {
       if (!response.ok) throw new Error('Roofscape asset unavailable')
       // Vite serves .json.gz with Content-Encoding so fetch has already
       // decoded it. Static hosts may serve the identical file as raw bytes.

@@ -19,6 +19,7 @@ import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
 import { quayDepth } from './ground-relief.js'
 import { releasePath } from './release-path.js'
+import { fetchAgain } from './fetch-again.js'
 
 const { MercatorCoordinate } = maplibregl
 
@@ -84,7 +85,7 @@ export function attachBoats(map, scene, eraId, origin, scale, { grade, waterZ = 
   if (!hasBoats(eraId)) return () => {}
   let detached = false
   let remove = () => {}
-  const placements = fetch(releasePath(`/city/boats/${eraId}.json`))
+  const placements = fetchAgain(releasePath(`/city/boats/${eraId}.json`))
     .then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText)))
   Promise.all([loadBoatRecord(eraId), placements]).then(([record, { boats, routes = {} }]) => {
     if (!detached) remove = mountBoats(map, scene, record, origin, scale, boats, routes, grade, waterZ)

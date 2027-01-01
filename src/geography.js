@@ -10,6 +10,7 @@ import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, la
 import { addDistrictTraces } from './district-tracings.js'
 import { editionSlot, evidenceAttributes } from './evidence-editions.js'
 import { sceneLocation } from './scene-location.js'
+import { fetchAgain } from './fetch-again.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
 import { replaceStyle } from './replace-style.js'
@@ -32,7 +33,7 @@ import { shareTerrainDepth } from './terrain-depth.js'
 const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
-  const response = await fetch(giudeccaWaterURL(url), { signal })
+  const response = await fetchAgain(giudeccaWaterURL(url), { signal })
   if (!response.ok) throw new Error('City water tile request failed: ' + response.status)
   return {
     data: await response.arrayBuffer(),
@@ -44,7 +45,7 @@ maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
 // Every tile within a survey's declared bounds is published, including transparent
 // edge tiles. A 404 here is a missing release asset, so report it like other failures.
 maplibregl.addProtocol('survey', async ({ url }, { signal }) => {
-  const response = await fetch(url.slice('survey://'.length), { signal })
+  const response = await fetchAgain(url.slice('survey://'.length), { signal })
   if (!response.ok)
     throw new Error('Survey tile request failed: ' + response.status)
   return {
