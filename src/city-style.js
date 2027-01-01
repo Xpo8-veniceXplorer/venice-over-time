@@ -83,6 +83,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const edition = Math.max(0, editionSlot(id))
   const { sources } = modernStyle()
   const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
+  // The city's own cut of the base tiles, without the layers only the flat map draws (scripts/modern-tile-sets.mjs).
+  modern.tiles = [location.origin + releasePath('/modern/city/{z}/{x}/{y}.pbf')]
   const giudecca = id === '1997' && !cadastre && !tracings
   // The San Giorgio campanile model of the 1970 survey stands from 1846 to Today, and the bell towers whose pyramidal cap
   // the citywide tower rule draws stand in every edition (scripts/city-geography.py, tower_spires).

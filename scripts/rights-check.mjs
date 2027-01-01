@@ -42,7 +42,7 @@ export const rows = [
   ['`city/giudecca-1997.geojson`', /^city\/giudecca-1997\.geojson$/],
   ['`district-tracings/**`', /^district-tracings\//],
   ...['c1729', '1846', 'c1863', 'c1886', '1913', '1997'].map(edition => [`\`maps/v1/${edition}/**\``, new RegExp(`^maps/v1/${edition}/`)]),
-  ['`modern/{9–14}/**`, `modern/CREDITS.txt`', /^modern\/((9|1[0-4])\/|CREDITS\.txt$)/],
+  ['`modern/{9–14}/**`, `modern/city/{9–14}/**`, `modern/CREDITS.txt`', /^modern\/((city\/)?(9|1[0-4])\/|CREDITS\.txt$)/],
   ['`modern/lagoon-context.geojson`, `.geojson.gz`', /^modern\/lagoon-context\.geojson(\.gz)?$/],
   ['`modern/lagoon-context-fade.geojson`', /^modern\/lagoon-context-fade\.geojson$/],
   ['`place-histories/*.webp`', /^place-histories\/[^/]+\.webp$/],
