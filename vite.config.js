@@ -32,13 +32,13 @@ export default defineConfig({
       },
       async writeBundle(options) {
         const directory = resolve(options.dir)
-        const lagoon = resolve(directory, 'modern/lagoon-context.geojson')
-        await writeFile(lagoon + '.gz', gzipSync(await readFile(lagoon), { level: 9 }))
         const roofs = resolve(directory, 'roofscape')
         for (const name of (await readdir(roofs)).filter(name => name.endsWith('.json.gz'))) {
           const batches = JSON.parse(gunzipSync(await readFile(resolve(roofs, name))).toString())
           await writeFile(resolve(roofs, name), gzipSync(JSON.stringify(packRoofs(batches)), { level: 9 }))
         }
+        const lagoon = resolve(directory, 'modern/lagoon-context.geojson')
+        await writeFile(lagoon + '.gz', gzipSync(await readFile(lagoon), { level: 9 }))
         await writeManifest(directory)
       },
       transformIndexHtml(html, context) {
