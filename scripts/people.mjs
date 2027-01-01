@@ -97,6 +97,19 @@ export class PolygonIndex {
     }
     return undefined
   }
+  /** Whether a disc meets a polygon, including an edge in the next cell. */
+  touches(x, y, radius) {
+    for (let i = Math.floor((x - radius) / 25); i <= Math.floor((x + radius) / 25); i++) {
+      for (let j = Math.floor((y - radius) / 25); j <= Math.floor((y + radius) / 25); j++) {
+        for (const index of this.cells.get(i + ',' + j) ?? []) {
+          const { rings, box } = this.items[index]
+          if (x + radius < box[0] || x - radius > box[2] || y + radius < box[1] || y - radius > box[3]) continue
+          if (inPolygon([x, y], rings) || rings.some(ring => lineDistance([x, y], ring) < radius)) return true
+        }
+      }
+    }
+    return false
+  }
 }
 
 const polygonsOf = geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
@@ -556,10 +569,15 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
   const stats = {}
   // A passer-by keeps to the way that supplied their point: near its line, inside the rule's areas and with their whole
   // reach outside its closed precincts and off the marsh, both where they stand and at every step of their walk.
-  // A resident outside their house has no work on the marsh, so their whole reach keeps off it in the same way.
+  // Residents stay outside the fenced plots. At most half a step separates the nearest sample
+  // from the point of closest approach to a fence, so allow for that along the walk as well.
+  const walkStepM = 0.25
+  const fenced = new PolygonIndex()
+  for (const plot of plots) fenced.add(plot.rings)
   const keepsTo = Object.fromEntries(Object.entries(record.rules ?? {}).filter(([, rule]) => ['ways', 'houses'].includes(rule.anchors))
     .map(([ruleId, rule]) => {
-      if (rule.anchors === 'houses') return [ruleId, (anchor, x, y, reach) => !reachSamples(reach).some(([dx, dy]) => marsh(x + dx, y + dy))]
+      if (rule.anchors === 'houses') return [ruleId, (anchor, x, y, reach) =>
+        !fenced.touches(x, y, Math.hypot(reach + clearanceM, walkStepM / 2)) && !reachSamples(reach).some(([dx, dy]) => marsh(x + dx, y + dy))]
       const { lines, areas, closed } = wayGround(rule)
       const tolerance = wayTolerance(rule)
       return [ruleId, (anchor, x, y, reach) => lineDistance([x, y], lines[anchor.line]) <= tolerance && Boolean(areas.at(x, y)) &&
@@ -709,7 +727,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     const city = Boolean(record.rules[person.rule]?.crowd) && (counts(anchor.id, anchor.x, anchor.y) || inCity(person.x, person.y))
     const length = direction => {
       let distance = 0
-      for (let d = 0.25; d <= maxWalk; d += 0.25) {
+      for (let d = walkStepM; d <= maxWalk; d += walkStepM) {
         const [x, y] = point(person, direction * d)
         if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y)) ||
           (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach)) || (city && !counts(anchor.id, x, y))) break
