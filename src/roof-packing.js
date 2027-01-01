@@ -39,7 +39,7 @@ export function packRoofs(batches) {
   /** Where each plan last stood in `out`. @type {Map<string, number>} */
   const plans = new Map()
   let next = 0
-  const pack = (/** @type {number[]} */ values, /** @type {number} */ size) => {
+  const pack = (/** @type {number[] | Int32Array} */ values, /** @type {number} */ size) => {
     /** @type {Map<string, number>} */
     const seen = new Map()
     let count = 0
