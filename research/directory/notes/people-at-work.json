@@ -6,8 +6,8 @@
       "it": "Persone al lavoro"
     },
     "summary": {
-      "en": "How each edition places outdoor workers and infers foot traffic from dated sites, including the kinds of work by edition and their sources, how stature, dress and props are set and graded, the rules that place people at wellheads, market banks, building sites, campi, along the streets and quays from 1500 and in the gardens and pens of the conjectural settlement, the bake, how many passers-by each edition draws in proportion to the city’s residents, the drawing, the switch and what the layer leaves out.",
-      "it": "Come ogni edizione colloca i lavoratori all’aperto e deduce il passaggio pedonale dai luoghi documentati, con i lavori per edizione e le loro fonti, come statura, abiti e attrezzi sono fissati e graduati, le regole che collocano le persone a pozzi, rive del mercato, cantieri, campi, lungo calli e fondamente dal 1500 e negli orti e recinti dell’insediamento congetturale, la cottura, quanti passanti ogni edizione disegna in proporzione agli abitanti della città, il disegno, l’interruttore e ciò che lo strato lascia fuori."
+      "en": "How dated evidence guides the placement, clothing, tools and movements of outdoor workers and pedestrians. Fourteen scenes from c. 700 to c. 1346 show work in gardens and pens, deliveries, the Rialto market and two building sites. The note distinguishes the documents from the illustrative crowd sizes and gestures.",
+      "it": "Come le fonti datate guidano la scelta di posizioni, abiti, attrezzi e movimenti di chi lavora all’aperto e dei passanti. Quattordici scene dal 700 al 1346 circa mostrano il lavoro negli orti e nei recinti, le consegne, il mercato di Rialto e due cantieri. La nota distingue i dati documentati dai gesti e dalle dimensioni ipotetiche della folla."
     },
     "editions": [
       "421",
@@ -32,6 +32,9 @@
       "today"
     ],
     "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge",
       "cannaregio",
       "castello",
       "dorsoduro",
@@ -40,7 +43,15 @@
       "santa-croce",
       "giudecca"
     ],
-    "places": [],
+    "places": [
+      "early-torcello",
+      "early-olivolo",
+      "palazzo-ducale",
+      "early-murano",
+      "ponte-di-rialto",
+      "early-san-nicolo-al-lido",
+      "basilica-dei-frari"
+    ],
     "licence": "CC-BY-4.0"
   }
 ]

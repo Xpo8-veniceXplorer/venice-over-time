@@ -1,0 +1,112 @@
+{
+  "area": "san-polo",
+  "edition": "c1346",
+  "key": "san-polo/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2026-12-31",
+  "note": {
+    "en": "An order of 1322 describes benches at the Rialto fish market. A grant of 1345 mentions a basket without naming Rialto. The Gothic Frari was begun around 1330 or 1340. Work may have paused by 1346. Both work scenes are imagined.",
+    "it": "Un ordine del 1322 descrive i banchi della Pescheria di Rialto. Una concessione del 1345 menziona un canestro senza nominare Rialto. La costruzione dei Frari gotici iniziò intorno al 1330 o al 1340. Nel 1346 i lavori potevano essere sospesi. Entrambe le scene di lavoro sono immaginate."
+  },
+  "record": "/reviews/district-audits/san-polo-c1346-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/san-polo-c1346-independent-i9.json",
+    "status": "passed",
+    "date": "2026-12-09"
+  },
+  "method": {
+    "en": "Compared the people records before and after the change, read the cited passages, measured distances to buildings and canals, read the motion code and viewed all ten captures.",
+    "it": "Confrontati i dati sulle persone prima e dopo la modifica, letti i passi citati, misurate le distanze da edifici e canali, letto il codice dei movimenti ed esaminate tutte le dieci immagini."
+  },
+  "images": [
+    "san-polo-c1346-boundary.jpg",
+    "san-polo-c1346-overview.jpg",
+    "san-polo-c1346-work-basilica-dei-frari-mobile.png",
+    "san-polo-c1346-work-basilica-dei-frari-reader.png",
+    "san-polo-c1346-work-basilica-dei-frari-record.png",
+    "san-polo-c1346-work-basilica-dei-frari.jpg",
+    "san-polo-c1346-work-ponte-di-rialto-mobile.png",
+    "san-polo-c1346-work-ponte-di-rialto-reader.png",
+    "san-polo-c1346-work-ponte-di-rialto-record.png",
+    "san-polo-c1346-work-ponte-di-rialto.jpg"
+  ],
+  "features": [
+    {
+      "id": "c1346-pescaria-hk686r + c1346-marketgoers-8inm7u",
+      "sources": [
+        "monticolo-209",
+        "cecchetti-48",
+        "monticolo-60",
+        "agazzi-2023",
+        "research/data/people/c1346.json",
+        "research/notes/early/early-1200-1346.md"
+      ],
+      "checked": "1322 benches, 1332 act, 1345 basket, later market move, position, shared load, bilingual text, grades",
+      "decision": "Accept. The 1322 and 1345 evidence stays separate, and the exchange is labelled as imagined."
+    },
+    {
+      "id": "c1346-works-vpb0z2 + c1346-works-uup57j",
+      "sources": [
+        "frari-friars",
+        "frari-corvinus",
+        "dorigo-stone",
+        "research/data/people/c1346.json",
+        "src/catalog.js"
+      ],
+      "checked": "Start dates, funding pause, tools, timing, clearance, wall visibility, bilingual text, grades",
+      "decision": "Accept as a possible working day, graded C. No proof of work in 1346 is claimed."
+    }
+  ],
+  "checksRun": [
+    "Of the six changed placements, four belong to these two scenes and two to the Palazzo Ducale.",
+    "Monticolo, p. 209, documents benches beside the bank on 13 December 1322. Selling beyond the plank bridge towards the loggia was forbidden.",
+    "Cecchetti, p. 48 n. 4, records the grant of a basket place to a poor fisherman on 17 August 1345.",
+    "Cecchetti, p. 49 n. 6, records a rule on what sellers could keep underfoot on 24 May 1332. The market already existed.",
+    "The research note dates the market's move north to 1459–1460. The scene stays near the loggia.",
+    "The friars give about 1330 and resumption around 1407. Corvinus gives about 1340. Neither the card nor the record dates the start of the pause.",
+    "The fish partners stand 1.08 m apart, face each other and are at least 9.4 m from the nearest block. The masons are 2.15 m apart and at least 2.5 m from the nearest block. All four are outside buildings and canals.",
+    "In the code, three mallet blows end by 3.6 s and brushing runs from 3.7 to 7 s of an 8 s cycle. One basket is drawn for the two fish partners.",
+    "Both close views show the workers unobstructed on desktop and mobile. The Frari walls and roofs do not hide them.",
+    "No scaffolding is drawn in the Frari views or claimed in the people record, place card or work note."
+  ],
+  "limits": [
+    "Cecchetti’s passage on the 1345 grant says only “Pescheria”. Placing the basket at Rialto is an inference.",
+    "The friars say the apses and crossing were covered three years after the start, so work in 1346 is a possibility only.",
+    "Monticolo and Cecchetti were checked in digitised editions. The archive acts and Bortoletto’s account of the move in 1459–1460 were not reopened.",
+    "The close views are still, reduced-motion captures from a software renderer. I checked motion in the code, not on screen.",
+    "I measured neighbours at their starting points. For their full walks I relied on the repository's ground check, which passed.",
+    "The captured record cards are in English and cut off within the source list. I checked the Italian record text in the data."
+  ],
+  "corrections": [
+    {
+      "issue": "The note distinguished the unnamed fish market in the grant from Rialto more clearly than the card did.",
+      "result": "The card and directory now give the same limit in both languages.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2026-12-31",
+      "commit": "80d96971d69f151779bac53184a900f8b3088e5a",
+      "status": "passed",
+      "checksRun": [
+        "Compared commit 80d96971d with its parent using read-only Git operations.",
+        "Checked the dated extracts in both research notes.",
+        "Verified the bilingual fishmonger date reason, shared encounter description and research directory summary, plus the English-language plan.",
+        "Confirmed both participants resolve to the shared description and the shipped evidence matches the research record.",
+        "Compared the complete source and shipped JSON in memory. Only the four intended bilingual text values changed in each record."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2026-12-31",
+    "note": {
+      "en": "An order of 1322 describes benches at the Rialto fish market. A grant of 1345 mentions a basket without naming Rialto. The Gothic Frari was begun around 1330 or 1340. Work may have paused by 1346. Both work scenes are imagined.",
+      "it": "Un ordine del 1322 descrive i banchi della Pescheria di Rialto. Una concessione del 1345 menziona un canestro senza nominare Rialto. La costruzione dei Frari gotici iniziò intorno al 1330 o al 1340. Nel 1346 i lavori potevano essere sospesi. Entrambe le scene di lavoro sono immaginate."
+    },
+    "record": "/reviews/district-audits/san-polo-c1346-independent-early-lagoon.json"
+  }
+}

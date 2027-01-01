@@ -1,0 +1,147 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c700",
+  "key": "northern-lagoon/c700",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2027-01-01",
+  "note": {
+    "en": "At Torcello around 700 a gardener hoes while a helper gathers cuttings. The garden, crop, gestures and clothes are conjectural. A Lombard-period hoe from Belmonte in Piedmont provides a comparison for the blade. The planting rows, woven fences, worn pens and landing boards illustrate ordinary settlement.",
+    "it": "A Torcello intorno al 700 un ortolano zappa e un aiutante raccoglie gli steli tagliati. L’orto, le colture, i gesti e gli abiti sono ipotetici. Una zappa di età longobarda da Belmonte in Piemonte offre un confronto per la lama. Le file di piante, i graticci, i recinti calpestati e le tavole degli approdi illustrano l’insediamento ordinario."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c700-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c700-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared both revisions, the published figures, bilingual records and cited evidence. Inspected all nine captures and checked geometry, motion and water filters against the source.",
+    "it": "Ho confrontato le due revisioni, le figure pubblicate, le schede bilingui e le fonti citate. Ho esaminato le nove immagini e verificato nel codice geometrie, movimenti e filtri dei livelli d’acqua."
+  },
+  "images": [
+    "northern-lagoon-c700-boundary.jpg",
+    "northern-lagoon-c700-landings.jpg",
+    "northern-lagoon-c700-overview.jpg",
+    "northern-lagoon-c700-planks.jpg",
+    "northern-lagoon-c700-plots.jpg",
+    "northern-lagoon-c700-work-early-torcello-mobile.png",
+    "northern-lagoon-c700-work-early-torcello-reader.png",
+    "northern-lagoon-c700-work-early-torcello-record.png",
+    "northern-lagoon-c700-work-early-torcello.jpg"
+  ],
+  "detailViews": {
+    "northern-lagoon-c700-plots.jpg": "?era=c700&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41992%2C45.49837%2C20.50%2C38.0%2C48.0",
+    "northern-lagoon-c700-landings.jpg": "?era=c700&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41687%2C45.49735%2C18.00%2C25.0%2C0.0",
+    "northern-lagoon-c700-planks.jpg": "?era=c700&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41687%2C45.49735%2C21.00%2C38.0%2C120.0"
+  },
+  "features": [
+    {
+      "id": "c700-torcello-cuttings",
+      "sources": [
+        "dorigo-buildings",
+        "bortolami-agriculture",
+        "fecchio-2023",
+        "research/data/people/c700.json",
+        "src/early-work-motion.js",
+        "src/early-work-loads.js"
+      ],
+      "checked": "Helper 2.50 m behind the gardener in garden-020. Both face 302°. One generic bundle follows both hands from ground level. The sequence and crop remain illustrative. Dress D, position, footprint, height and date C, roof N.",
+      "decision": "passed"
+    },
+    {
+      "id": "c700-gardens-v94bdi",
+      "sources": [
+        "belmonte-hoe",
+        "bortolami-agriculture",
+        "src/figure-forms.js",
+        "public/city/people/c700.json"
+      ],
+      "checked": "La Salvia p. 236, fig. 5 gives 11.7 cm and a thinning edge. The inferred 12 cm blade omits the hooked tang. Both palms stay on the shaft. Bortolami’s Venetian comparison is later. No source image reused.",
+      "decision": "passed"
+    },
+    {
+      "id": "c700-settlement-torcello",
+      "sources": [
+        "research/data/early-settlement-c700.geojson",
+        "research/notes/early/settlement-700-840.md",
+        "manfrin-2023",
+        "src/early-reader.js",
+        "src/early-block-roofs.js",
+        "src/early-textures.js"
+      ],
+      "checked": "29 gardens, 5 pens and 26 landings. Uneven rows, wattle, stakes, wear and six boards are illustrative D details. The Priuli Manfrin fence dates to 892–1152. Both languages qualify the details. No Murano settings.",
+      "decision": "passed"
+    }
+  ],
+  "archaeology": {
+    "affected": false,
+    "status": "passed",
+    "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-pre1000-fill.json",
+    "reason": {
+      "en": "All seven c. 700 northern site records and the land and water polygons are unchanged. Checked separation and high-water masks. The existing archaeological decision stands.",
+      "it": "Le sette schede dei siti settentrionali del 700 circa e i poligoni di terra e acqua sono invariati. Verificate le distanze e le maschere di acqua alta. Resta valida la precedente valutazione archeologica."
+    }
+  },
+  "checksRun": [
+    "All 60 polygons valid with no material overlap. Nearest dated site about 2 m away. All 15 gardeners’ tool reaches stay inside their plots.",
+    "All 60 carry the high-water marsh mask. People draw only at working water and disappear with settlement.",
+    "Nine captures inspected, including Ammiana boundary, garden-023, pen-005, landing-022, desktop record and Italian mobile view."
+  ],
+  "limits": [
+    "Still captures cannot demonstrate motion. Checked the eight-second cycle in source. Exact crops, clothing and plot layouts remain unknown."
+  ],
+  "corrections": [
+    {
+      "issue": "The archived La Salvia paper ended partway through the file.",
+      "result": "The people records, research note and source directory now link to the complete copy of 17 February 2024. Page 236 gives the width of the Belmonte hoe as 11.7 cm.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "The research and published records for c. 700 and c. 840, the note and the directory all cite the 20240217103922id_ capture. The gardener’s footprint cites belmonte-hoe. The directory identifies p. 236 and fig. 5.",
+        "The source change left all 19 workers on the Torcello plots in place, including the pair at garden 020."
+      ]
+    },
+    {
+      "issue": "A resident’s walk crossed a plot fence.",
+      "result": "The resident now stands outside the garden.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 45 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "At Torcello garden 011, c700-houses-nj2iru now pauses outside the fence. The earlier three-metre walk crossed it. All 45 residents kept their original positions and bearings.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 45,
+      "priorBelowMargin": 1,
+      "walkChanges": 1,
+      "startChanges": 0,
+      "walkers": 40,
+      "minimumMarginM": 1.377,
+      "closest": "c700-houses-nj2iru",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "northern-lagoon-c700-path-nj2iru.jpg": "?era=c700&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41710%2C45.49733%2C21.00%2C32.0%2C99.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2027-01-01",
+    "note": {
+      "en": "At Torcello around 700 a gardener hoes while a helper gathers cuttings. The garden, crop, gestures and clothes are conjectural. A Lombard-period hoe from Belmonte in Piedmont provides a comparison for the blade. The planting rows, woven fences, worn pens and landing boards illustrate ordinary settlement.",
+      "it": "A Torcello intorno al 700 un ortolano zappa e un aiutante raccoglie gli steli tagliati. L’orto, le colture, i gesti e gli abiti sono ipotetici. Una zappa di età longobarda da Belmonte in Piemonte offre un confronto per la lama. Le file di piante, i graticci, i recinti calpestati e le tavole degli approdi illustrano l’insediamento ordinario."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c700-independent-early-lagoon.json"
+  }
+}

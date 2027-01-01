@@ -164,6 +164,12 @@ test('the reader and the catalogue open every c. 1100 place, terrain cell and re
       const observation = nearestObservation(place, era.year)
       const card = earlyStory(era, place, observation, state, locale, '/')
       assert.ok(card.includes(h(observation.title[locale])), `${locale} ${place.id}`)
+      if (place.id === 'early-torcello') {
+        assert.match(card, locale === 'en' ? /Area 1000.*three houses.*cistern.*disputed.*paths to the well/s
+          : /Area 1000.*tre case.*cisterna.*discussa.*percorsi verso il pozzo/s)
+        assert.match(card, /Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo\.pdf/)
+        assert.match(card, /Tesi_Forti_pdfA\.pdf/)
+      }
     }
     const state = readState('?era=c1100&view=3d', eras, allPlaces)
     assert.ok(earlyEditionNotes(era, locale).includes(locale === 'en' ? 'Relief' : 'Rilievo'))

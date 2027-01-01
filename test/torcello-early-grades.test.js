@@ -8,6 +8,19 @@ import { torcelloInscription } from '../src/state.js'
 
 const church = 'torcello-cathedral-first'
 
+test('c. 540 locates occupation west of the later basilica without assigning a building plan', () => {
+  const id = 'torcello-west-occupation'
+  const { geometry, properties } = earlySiteFeatures('c540', undefined, '').features.find(f => f.properties.id === id)
+  assert.deepEqual(properties.eras, ['c540'])
+  assert.deepEqual(geometry, { type: 'Point', coordinates: [12.418953, 45.498454] })
+  assert.equal(properties.kind, 'locator')
+  assert.equal(properties.height, 0)
+  assert.deepEqual(properties.grades, { position: 'C', footprint: 'N', height: 'N', roof: 'N', appearance: 'N', date: 'C' })
+  assert.deepEqual(properties.sourceIds, ['torcello-gelichi-2017', 'osm-torcello-baptistery', 'torcello-house-reinterpretation-2014'])
+  assert.match(properties.note.en, /De Min.*west and north.*later fifth to the late seventh.*approximate location.*Calaon.*reused-brick/)
+  assert.match(properties.note.it, /De Min.*ovest e a nord.*seconda metà del V alla fine del VII.*approssimativamente.*Calaon.*laterizi di reimpiego/)
+})
+
 test('the first church at Torcello has an inferred footprint and placeholder elevation only', () => {
   for (const era of ['c700', 'c840']) {
     const { grades } = earlySiteRecord(church, era).properties

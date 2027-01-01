@@ -1,0 +1,162 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1000",
+  "key": "northern-lagoon/c1000",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2027-01-01",
+  "note": {
+    "en": "Excavations document timber banks at Torcello in the ninth century. The carrier illustrates a possible delivery around 1000. The landing, the pause and the bale’s contents are unknown. The garden beds, pens and landing boards are illustrative.",
+    "it": "Gli scavi documentano rive lignee a Torcello nel IX secolo. Il portatore illustra una possibile consegna intorno al Mille. Non conosciamo l’approdo, la sosta o il contenuto della balla. Le aiuole, i recinti e le tavole degli approdi sono indicativi."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1000-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c1000-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared both revisions, the previous decision, research records, bilingual text, shipped figures and nine captures. Checked motion, terrain, plot boundaries and water filters in memory.",
+    "it": "Ho confrontato le due revisioni, la decisione precedente, le fonti registrate, i testi bilingui, le figure pubblicate e nove immagini. Ho verificato in memoria movimenti, terreno, confini degli orti e filtri dell’acqua."
+  },
+  "images": [
+    "northern-lagoon-c1000-boundary.jpg",
+    "northern-lagoon-c1000-landings.jpg",
+    "northern-lagoon-c1000-overview.jpg",
+    "northern-lagoon-c1000-planks.jpg",
+    "northern-lagoon-c1000-plots.jpg",
+    "northern-lagoon-c1000-work-early-torcello-mobile.png",
+    "northern-lagoon-c1000-work-early-torcello-reader.png",
+    "northern-lagoon-c1000-work-early-torcello-record.png",
+    "northern-lagoon-c1000-work-early-torcello.jpg"
+  ],
+  "detailViews": {
+    "northern-lagoon-c1000-plots.jpg": "?era=c1000&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41787%2C45.49624%2C20.50%2C38.0%2C128.0",
+    "northern-lagoon-c1000-landings.jpg": "?era=c1000&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41857%2C45.49896%2C18.00%2C25.0%2C0.0",
+    "northern-lagoon-c1000-planks.jpg": "?era=c1000&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41857%2C45.49896%2C21.00%2C38.0%2C143.0"
+  },
+  "features": [
+    {
+      "id": "c1000-island-torcello-port-0h2okv",
+      "sources": [
+        "torcello-quays",
+        "torcello-banks",
+        "basil-ii-bearers",
+        "otto-iii-bearers",
+        "bari-bees",
+        "cavallo-exultet",
+        "stature-medieval"
+      ],
+      "checked": "One stationary carrier. Five C grades and roof N. The funerary bearers and later Bari beekeeper support clothing by comparison only. The later stone bank is distinguished.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1000-settlement-torcello",
+      "sources": [
+        "research/notes/early/settlement-700-840.md",
+        "research/data/early-settlement-c1000.geojson",
+        "src/early-block-roofs.js"
+      ],
+      "checked": "105 timber landings with six relief-fitted boards. Board dimensions and fence details remain illustrative. No landing overlaps a house or plot.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1000-torcello-garden-127",
+      "sources": [
+        "research/notes/city/people-at-work.md",
+        "src/figure-forms.js",
+        "scripts/people.mjs"
+      ],
+      "checked": "The 189 gardens and 33 pens at Torcello and Murano have distinct surfaces and fences. The geometry check covered all 139 gardeners, including garden-127 at Torcello.",
+      "decision": "passed"
+    },
+    {
+      "id": "murano-salt-pans",
+      "sources": [
+        "research/notes/early/pre1000/northern-lagoon.md",
+        "src/early-landscape.js",
+        "research/data/people/c1000.json"
+      ],
+      "checked": "No salt worker or shared-well scene. The 958 grant does not identify a drawn salt pan. The cistern chronology remains disputed.",
+      "decision": "passed"
+    }
+  ],
+  "checksRun": [
+    "All nine captures inspected, including English record and Italian mobile view.",
+    "The bale reaches ground at seconds 3–6 of its 11-second cycle. Carrier and load clear walls, marsh, plots and neighbours.",
+    "All 327 landings and plots carry high-water exclusion. People appear only at working water."
+  ],
+  "limits": [
+    "Captures show working water and reduced motion. Manuscript comparisons were checked against repository descriptions, not original scans. No Murano close-up was supplied."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 19 gardeners and 2 herders within their original plots. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "Measured all 165 workers against the 222 northern plots. No triangle crossed a fence at either end of the stroke. The rings are convex and the intermediate positions are linear blends.",
+        "At Torcello garden 127 the earlier check found 15 triangles crossing at each endpoint. Both new views show clear tools. The carrier at the landing stayed in place."
+      ],
+      "plotWorkers": 165,
+      "changed": {
+        "gardener": 19,
+        "herder": 2
+      },
+      "nearbyResidents": [],
+      "priorIntersections": [
+        "c1000-gardens-f3mkn0"
+      ],
+      "minimumMarginM": 0.1557,
+      "minimumVertexClearanceM": 0.2783,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "northern-lagoon-c1000-clearance-f3mkn0.jpg": "?era=c1000&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41784%2C45.49586%2C21.00%2C42.0%2C216.0",
+        "northern-lagoon-c1000-clearance-795ifq.jpg": "?era=c1000&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41841%2C45.49681%2C21.00%2C42.0%2C63.0"
+      }
+    },
+    {
+      "issue": "4 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 5 walks. Where there is no clear two-metre walk, 2 residents now pause.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 265 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "All five corrected walks retain their starting positions. The closest resident, c1000-houses-o7vvo4, stands outside Murano pen 010.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 265,
+      "priorBelowMargin": 5,
+      "walkChanges": 5,
+      "startChanges": 0,
+      "walkers": 240,
+      "minimumMarginM": 0.258,
+      "closest": "c1000-houses-o7vvo4",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "northern-lagoon-c1000-path-o7vvo4.jpg": "?era=c1000&place=early-murano&view=3d&water=working&reading=dorigo&cam=12.35696%2C45.45762%2C21.00%2C32.0%2C211.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2027-01-01",
+    "note": {
+      "en": "Excavations document timber banks at Torcello in the ninth century. The carrier illustrates a possible delivery around 1000. The landing, the pause and the bale’s contents are unknown. The garden beds, pens and landing boards are illustrative.",
+      "it": "Gli scavi documentano rive lignee a Torcello nel IX secolo. Il portatore illustra una possibile consegna intorno al Mille. Non conosciamo l’approdo, la sosta o il contenuto della balla. Le aiuole, i recinti e le tavole degli approdi sono indicativi."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1000-independent-early-lagoon.json"
+  }
+}

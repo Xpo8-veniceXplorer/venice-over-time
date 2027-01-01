@@ -158,6 +158,15 @@ test('evidence markers glow on the open lagoon but stay faint dashed outlines in
   assert.ok(Color.parse(outline(review.layers.find(item => item.id === 'early-site'), city)).a > 0)
 })
 
+test('the 421 Altinum foundation keeps its outline without a halo across the open interior', () => {
+  const style = withTextures(() => earlyStyle('421'))
+  const hall = style.sources['early-sites'].data.features.find(f => f.properties.id === 'altinum-episcopal-church-site')
+  const drawn = id => featureFilter(style.layers.find(layer => layer.id === id).filter)
+    .filter({ zoom: 18 }, { type: 3, properties: hall.properties })
+  assert.ok(drawn('early-site-marker-edge'))
+  assert.ok(!drawn('early-site-marker-halo'))
+})
+
 test('zoomed out over the whole lagoon, shores stay soft and ground keeps its texture; close up they stay in metres', () => {
   const style = withTextures(() => earlyStyle('c1200'))
   const paint = (id, key) => createExpression(style.layers.find(layer => layer.id === id).paint[key]).value
@@ -174,6 +183,10 @@ test('zoomed out over the whole lagoon, shores stay soft and ground keeps its te
   for (const zoom of [15, 16]) {
     assert.ok(Math.abs(at('early-shallows-0', 'line-width', zoom) - pixels(120, zoom)) < 0.01, `${zoom}`)
     assert.ok(Math.abs(at('early-ground-fade', 'line-width', zoom) - pixels(26, zoom)) < 0.01, `${zoom}`)
+  }
+  for (const zoom of [18, 20.5, 21]) {
+    assert.ok(Math.abs(at('early-ground-fade', 'line-width', zoom) - pixels(26, zoom)) < 0.01)
+    assert.ok(Math.abs(at('early-site-shadow', 'line-offset', zoom) - pixels(4, zoom)) < 0.01)
   }
   assert.equal(at('early-landscape-ink', 'line-opacity', 16, { kind: 'marsh' }), 0.22)
 })
@@ -533,9 +546,13 @@ test('dated canals feather into the flats beside them, and the medieval rii carr
       // A solid core on the bank line, so the canal has no hard edge. MapLibre adds a pixel to the blur and
       // multiplies it by the perspective foreshortening, up to about 3 at the 60° maximum pitch, but not the width.
       const at = (key, zoom) => createExpression(fade.paint[key]).value.evaluate({ zoom })
-      for (const zoom of [15, 16, 17.75, 18]) {
+      for (const zoom of [15, 16, 17.75, 18, 19, 20, 21]) {
         assert.ok(at('line-width', zoom) / 2 >= 3 * (at('line-blur', zoom) + 1), `${era} ${zoom}`)
       }
+      // Keep the lagoon overview, but stop the wash within two metres of the bank at the porters' scale.
+      assert.ok(Math.abs(at('line-width', 18) / 2 * 54900 / 2 ** 18 - 14) < 0.01)
+      assert.ok(at('line-width', 21) / 2 * 54900 / 2 ** 21 < 2)
+      assert.equal(at('line-blur', 18), at('line-blur', 21))
       const canal = sites.find(({ properties }) => properties.id === 'medieval-grand-canal').properties
       assert.ok(passes(fade, canal))
       const overlays = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height === 0)

@@ -551,6 +551,129 @@ const textures = {
       context.globalAlpha = 1
     },
   },
+  // The plots of the conjectural settlement, c. 700 to c. 1160, a few metres wide and drawn over their own tints.
+  // Each surface fills its tile evenly, so the smallest plot still shows it. Illustrative: no crop or row is recorded.
+  // Garden: short uneven rows of leaf on dug soil. The rows break at differing points, some stand wider apart to walk between,
+  // and the soil is left bare in patches.
+  garden: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const next = random(91)
+      const mottle = noise(size, 10, 92, 3)
+      const bend = noise(size, 4, 94, 2)
+      const growth = noise(size, 9, 95, 2)
+      const green = hex('#5f6d3b')
+      const earth = hex('#7a6447')
+      paintField(context, size, 2, (x, y) => {
+        const v = mottle(x, y)
+        return v < 0.48 ? [green, Math.min(0.2, (0.48 - v) * 0.9)] : v > 0.54 ? [earth, Math.min(0.24, (v - 0.54) * 1.1)] : null
+      })
+      paintGrain(context, size, ratio, 0.05, 93)
+      const spacing = near ? 5.2 : 4
+      const rows = []
+      let depth = 0
+      while (depth < size) {
+        rows.push(depth)
+        depth += spacing * (next() < 0.2 ? 1.35 + next() * 0.35 : 0.85 + next() * 0.3)
+      }
+      // Gather the plants first, so each tone is filled once however many there are.
+      const soil = []
+      const shade = []
+      const leaves = [[], [], []]
+      const step = near ? 2.4 : 2.8
+      for (const row of rows) {
+        const level = row * size / depth
+        const start = next() * size
+        // Lengths of planted row and of the gap after it, in turn.
+        let planted = false
+        let left = 0
+        for (let along = 0; along < size - step / 2;) {
+          const stride = step * (0.8 + next() * 0.4)
+          const x = (start + along) % size
+          const y = (level + (bend(x, level) - 0.5) * 10 + (next() - 0.5) * 1.1 + size) % size
+          along += stride
+          left -= stride
+          if (left <= 0) {
+            planted = !planted
+            left = planted ? 12 + next() * 44 : 3 + next() * 8
+          }
+          soil.push([x, y, spacing * (0.3 + next() * 0.24)])
+          const vigour = growth(x, y)
+          if (!planted || vigour < 0.26 + next() * 0.12 || next() < 0.1) continue
+          const r = (near ? 1.3 : 1) * (0.45 + vigour) * (0.7 + next() * 0.6)
+          if (near) shade.push([x + r * 0.5, y - r * 0.5, r])
+          leaves[Math.floor(next() * 3)].push([x, y, r])
+        }
+      }
+      const fill = (dots, colour, alpha) => {
+        context.globalAlpha = alpha
+        context.fillStyle = colour
+        context.beginPath()
+        for (const [x, y, r] of dots) {
+          wrapped(size, x, y, r + 1, (cx, cy) => {
+            context.moveTo(cx + r, cy)
+            context.arc(cx, cy, r, 0, Math.PI * 2)
+          })
+        }
+        context.fill()
+      }
+      fill(soil, '#5c4830', near ? 0.24 : 0.16)
+      fill(shade, '#25301b', 0.28)
+      for (const [i, tone] of ['#465a2c', '#5f6d3b', '#7d8450'].entries()) fill(leaves[i], tone, near ? 0.7 : 0.5)
+      context.globalAlpha = 1
+    },
+  },
+  // Long rows over exposed soil at San Lorenzo. The vines vary in width and shade
+  // along each run, with more space between rows than in the kitchen gardens.
+  vineyard: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const bend = noise(size, 4, 101, 2)
+      const growth = noise(size, 18, 102)
+      const spacing = near ? 16 : 8
+      const earth = hex('#b1966c')
+      const shade = hex('#334024')
+      const leaf = hex('#526332')
+      paintField(context, size, 2, (x, y) => {
+        const row = y / spacing + 0.7 * (bend(x, y) - 0.5)
+        const across = row - Math.round(row)
+        const vigour = growth(x, y)
+        const width = 0.08 + vigour * 0.28
+        if (Math.abs(across) < width) return [vigour > 0.54 ? leaf : shade, 0.36 + vigour * 0.4]
+        if (near && across > width && across < width + 0.09) return [shade, 0.3]
+        return [earth, 0.26 + 0.34 * vigour]
+      })
+      paintGrain(context, size, ratio, 0.05, 103)
+    },
+  },
+  // Stock pen: trampled, dunged earth, pale where it is worn and dark where it is wet, pocked by hooves. Nothing grows.
+  pen: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const next = random(111)
+      const mottle = noise(size, 12, 112, 3)
+      const dung = hex('#54402c')
+      const worn = hex('#d9c6a2')
+      paintField(context, size, 2, (x, y) => {
+        const v = mottle(x, y)
+        return v < 0.49 ? [dung, Math.min(0.36, (0.49 - v) * 1.8)] : v > 0.55 ? [worn, Math.min(0.26, (v - 0.55) * 1.3)] : null
+      })
+      paintGrain(context, size, ratio, 0.07, 113)
+      for (let i = 0; i < (near ? 2200 : 700); i++) {
+        const x = next() * size
+        const y = next() * size
+        const r = 0.45 + next() * (near ? 0.6 : 0.25)
+        context.globalAlpha = 0.16 + next() * 0.26
+        context.fillStyle = '#48351f'
+        wrapped(size, x, y, r + 1, (cx, cy) => {
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      context.globalAlpha = 1
+    },
+  },
 }
 
 /** @type {Map<number, {index: object, sheet: OffscreenCanvas}>} */

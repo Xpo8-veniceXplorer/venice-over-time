@@ -68,8 +68,8 @@ async function inspectMap(client) {
 }
 
 for (const locale of ['en', 'it']) {
-  test(`the northern 421 gallery link fits all sites in ${locale} at seven viewport sizes`, async ({ page, baseURL, context }) => {
-    test.setTimeout(90_000)
+  test(`the northern 421 gallery link fits all sites in ${locale} at seven viewport sizes`, async ({ page, baseURL, context }, testInfo) => {
+    test.setTimeout(Math.max(testInfo.timeout, 90_000))
     const client = await context.newCDPSession(page)
     const url = overviewURL(baseURL, locale)
     expect(ids).toHaveLength(12)

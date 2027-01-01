@@ -1,0 +1,92 @@
+{
+  "area": "san-marco",
+  "edition": "c1346",
+  "key": "san-marco/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2026-12-31",
+  "note": {
+    "en": "Rebuilding began around 1340 on the palace wing facing the basin. Capitals from that campaign survive in the museum. Work on the Piazzetta wing followed in 1424. The delivery, the workers’ positions and their movements are imagined.",
+    "it": "La ricostruzione iniziò intorno al 1340 sull’ala del palazzo affacciata sul bacino. Il museo conserva capitelli di questa fase. I lavori sull’ala verso la Piazzetta seguirono nel 1424. La consegna, le posizioni degli operai e i loro movimenti sono immaginati."
+  },
+  "record": "/reviews/district-audits/san-marco-c1346-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/san-marco-c1346-independent-i9.json",
+    "status": "passed",
+    "date": "2026-12-09"
+  },
+  "method": {
+    "en": "I compared the two editions of the people data, checked the museum’s chronology and guide against both languages, inspected all six captures and measured the workers’ clearance and contact through the movement cycle.",
+    "it": "Ho confrontato le due versioni dei dati sulle persone, verificato la cronologia e la guida del museo nei testi delle due lingue, esaminato le sei immagini e misurato le distanze e i punti di contatto durante il ciclo dei movimenti."
+  },
+  "images": [
+    "san-marco-c1346-boundary.jpg",
+    "san-marco-c1346-overview.jpg",
+    "san-marco-c1346-work-palazzo-ducale-mobile.png",
+    "san-marco-c1346-work-palazzo-ducale-reader.png",
+    "san-marco-c1346-work-palazzo-ducale-record.png",
+    "san-marco-c1346-work-palazzo-ducale.jpg"
+  ],
+  "features": [
+    {
+      "id": "doges-palace-basin-wing",
+      "sources": [
+        "doges-palace",
+        "palazzo-muve",
+        "research/notes/early/gaps-lagoon-medieval-monuments.md",
+        "src/catalog.js"
+      ],
+      "checked": "MUVE dates the lagoon-front campaign to around 1340 and the Piazzetta campaign to 1424. Its Room I guide identifies surviving capitals from the lagoon-front arcade. Both languages distinguish the imagined delivery from the building history.",
+      "decision": "Passed. No precise work front or later Gothic Piazzetta campaign is asserted for 1346."
+    },
+    {
+      "id": "c1346-works-5oso4n",
+      "sources": [
+        "research/data/people/c1346.json",
+        "public/city/people/c1346.json",
+        "src/early-work-loads.js",
+        "src/early-work-motion.js"
+      ],
+      "checked": "Existing mason reused as carrier, bearing 120°, two-metre walk, two-handed grip and approximately 50 × 11 × 17 cm stone.",
+      "decision": "Passed. The load reaches the ground during the pause and rises before the return."
+    },
+    {
+      "id": "c1346-works-doz1tc",
+      "sources": [
+        "dorigo-stone",
+        "san-marco-trades",
+        "procuratoria-facades",
+        "src/figure-forms.js",
+        "src/early-work-motion.js"
+      ],
+      "checked": "Existing stationary mason, bearing 207°. Dorigo confirms the 1307 statute. The earlier portal carvings provide a clothing comparison. The mallet rests on the chisel during delivery.",
+      "decision": "Passed. Both workers have C grades throughout, with N for roof. Tools, clothing and positions remain illustrative."
+    }
+  ],
+  "checksRun": [
+    "Compared cc1e6767 with 2459ed62. Both actors retain their coordinates and the ten palace workers retain their identities.",
+    "Inspected overview, boundary, work close-up, mobile, reader and record captures.",
+    "18,480 ground samples found no water, wall or marsh conflicts. Minimum swept clearance was 0.50 m between partners and 0.31 m to another pedestrian.",
+    "Sampled the 18-second cycle at 0.01-second intervals. Both grips stayed aligned, the stone rested from 7 to 9 seconds and the mason paused throughout lowering and lifting.",
+    "Confirmed working-water-only visibility and citation-only use of the museum and Dorigo sources."
+  ],
+  "limits": [
+    "The exact 1346 work front and delivery are undocumented.",
+    "Captures show reduced motion. Movement was checked against shipped placements and geometry, without live playback.",
+    "The boundary capture shows the wider canal crossing rather than the palace frontage."
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2026-12-31",
+    "note": {
+      "en": "Rebuilding began around 1340 on the palace wing facing the basin. Capitals from that campaign survive in the museum. Work on the Piazzetta wing followed in 1424. The delivery, the workers’ positions and their movements are imagined.",
+      "it": "La ricostruzione iniziò intorno al 1340 sull’ala del palazzo affacciata sul bacino. Il museo conserva capitelli di questa fase. I lavori sull’ala verso la Piazzetta seguirono nel 1424. La consegna, le posizioni degli operai e i loro movimenti sono immaginati."
+    },
+    "record": "/reviews/district-audits/san-marco-c1346-independent-early-lagoon.json"
+  }
+}

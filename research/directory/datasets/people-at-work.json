@@ -123,14 +123,19 @@
       "it": "Persone al lavoro nel 1000 circa"
     },
     "summary": {
-      "en": "The kinds of work the c. 1000 edition draws (gardener, herder), each with its form, its dates and graded footprint, height, appearance and date; the 2 rules that place them at wellheads, sites or plots, with the grade of the position each gives; any figure placed one by one from a dated view; and what the layer leaves out.",
-      "it": "I lavori che l’edizione del 1000 circa disegna (ortolano, pastore), ciascuno con la forma, le date e i gradi di impronta, altezza, aspetto e data; le 2 regole che li collocano a pozzi, luoghi o appezzamenti, con il grado della posizione che ciascuna dà; le eventuali figure collocate una per una da una veduta datata; e ciò che lo strato lascia fuori."
+      "en": "The settlement rules place residents, gardeners and herders. At Torcello one of the island carriers rests a bale on dry ground beside a reconstructed landing. The precise spot is unknown.",
+      "it": "Le regole dell’insediamento collocano abitanti, ortolani e pastori. A Torcello uno dei portatori dell’isola posa una balla sul terreno asciutto accanto a un approdo ricostruito. Il punto esatto è ignoto."
     },
     "editions": [
       "c1000"
     ],
-    "areas": [],
-    "places": [],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-torcello"
+    ],
     "licence": "CC-BY-4.0"
   },
   {
@@ -140,14 +145,21 @@
       "it": "Persone al lavoro nel 1100 circa"
     },
     "summary": {
-      "en": "Outdoor trades and pedestrians in this edition, with their dated sites, illustrative crowd sizes, forms, evidence grades and placement rules.",
-      "it": "Mestieri all’aperto e pedoni di questa edizione, con luoghi datati, dimensioni indicative della folla, forme, gradi delle prove e regole di collocazione."
+      "en": "The graded records cover work and foot traffic in the settlement and at Rialto. A porter lowers a bale as a shopper passes. At San Nicolò al Lido two carriers exchange a bale west of the basilica. Both scenes are illustrative.",
+      "it": "Le schede valutano le prove per il lavoro e il passaggio pedonale nell’insediamento e a Rialto. Un facchino posa una balla al passaggio di un cliente. A San Nicolò al Lido due portatori si scambiano una balla a ovest della basilica. Entrambe le scene sono ipotetiche."
     },
     "editions": [
       "c1100"
     ],
-    "areas": [],
-    "places": [],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "ponte-di-rialto",
+      "early-san-nicolo-al-lido"
+    ],
     "licence": "CC-BY-4.0"
   },
   {
@@ -157,8 +169,8 @@
       "it": "Persone al lavoro nel 1200 circa"
     },
     "summary": {
-      "en": "Outdoor trades and pedestrians in this edition, with their dated sites, illustrative crowd sizes, forms, evidence grades and placement rules.",
-      "it": "Mestieri all’aperto e pedoni di questa edizione, con luoghi datati, dimensioni indicative della folla, forme, gradi delle prove e regole di collocazione."
+      "en": "Porters and pedestrians at Rialto, by San Giacomo and in the medieval streets. On the market bank one porter sets down a bale. The position and task are inferred independently of the disputed crossing.",
+      "it": "Facchini e passanti a Rialto, presso San Giacomo e nelle calli medievali. Sulla riva del mercato un facchino posa una balla. La posizione e il gesto sono ipotetici e indipendenti dalle diverse letture dell’attraversamento."
     },
     "editions": [
       "c1200"
@@ -172,7 +184,9 @@
       "santa-croce",
       "giudecca"
     ],
-    "places": [],
+    "places": [
+      "ponte-di-rialto"
+    ],
     "licence": "CC-BY-4.0"
   },
   {
@@ -182,8 +196,8 @@
       "it": "Persone al lavoro nel 1346 circa"
     },
     "summary": {
-      "en": "Outdoor trades and pedestrians in this edition, with their dated sites, illustrative crowd sizes, forms, evidence grades and placement rules.",
-      "it": "Mestieri all’aperto e pedoni di questa edizione, con luoghi datati, dimensioni indicative della folla, forme, gradi delle prove e regole di collocazione."
+      "en": "At Rialto a seller and a shopper share a basket of fish. An order of 1322 describes the benches there. The 1345 passage about a basket leaves the market’s location unstated. Stonecutters work beside the basin wing of the palace and at the Frari, where work may have stopped. All three encounters are imagined.",
+      "it": "A Rialto un venditore e un cliente reggono un canestro di pesci. Un ordine del 1322 descrive i banchi di Rialto. Il passo del 1345 sul canestro non precisa dove fosse la Pescheria. I tagliapietra lavorano presso l’ala del palazzo sul bacino e ai Frari, dove il cantiere poteva essere fermo. Tutti e tre gli incontri sono immaginati."
     },
     "editions": [
       "c1346"
@@ -197,7 +211,11 @@
       "santa-croce",
       "giudecca"
     ],
-    "places": [],
+    "places": [
+      "ponte-di-rialto",
+      "basilica-dei-frari",
+      "palazzo-ducale"
+    ],
     "licence": "CC-BY-4.0"
   },
   {
@@ -324,31 +342,43 @@
       "it": "Persone al lavoro nel 700 circa"
     },
     "summary": {
-      "en": "The kinds of work the c. 700 edition draws (gardener, herder), each with its form, its dates and graded footprint, height, appearance and date; the 2 rules that place them at wellheads, sites or plots, with the grade of the position each gives; any figure placed one by one from a dated view; and what the layer leaves out.",
-      "it": "I lavori che l’edizione del 700 circa disegna (ortolano, pastore), ciascuno con la forma, le date e i gradi di impronta, altezza, aspetto e data; le 2 regole che li collocano a pozzi, luoghi o appezzamenti, con il grado della posizione che ciascuna dà; le eventuali figure collocate una per una da una veduta datata; e ciò che lo strato lascia fuori."
+      "en": "The settlement rules place residents, gardeners and herders. In two illustrative scenes a helper gathers cuttings at Torcello and another brings fodder to a pen at Olivolo.",
+      "it": "Le regole dell’insediamento collocano abitanti, ortolani e pastori. In due scene ipotetiche un aiutante raccoglie gli scarti vegetali a Torcello e un altro porta foraggio a un recinto a Olivolo."
     },
     "editions": [
       "c700"
     ],
-    "areas": [],
-    "places": [],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-torcello",
+      "early-olivolo"
+    ],
     "licence": "CC-BY-4.0"
   },
   {
     "path": "research/data/people/c840.json",
     "title": {
       "en": "People at work in c. 840",
-      "it": "Persone al lavoro nel 840 circa"
+      "it": "Persone al lavoro intorno all’840"
     },
     "summary": {
-      "en": "The kinds of work the c. 840 edition draws (gardener, herder), each with its form, its dates and graded footprint, height, appearance and date; the 2 rules that place them at wellheads, sites or plots, with the grade of the position each gives; any figure placed one by one from a dated view; and what the layer leaves out.",
-      "it": "I lavori che l’edizione del 840 circa disegna (ortolano, pastore), ciascuno con la forma, le date e i gradi di impronta, altezza, aspetto e data; le 2 regole che li collocano a pozzi, luoghi o appezzamenti, con il grado della posizione che ciascuna dà; le eventuali figure collocate una per una da una veduta datata; e ciò che lo strato lascia fuori."
+      "en": "The record places residents, gardeners and herders and gives their evidence grades. Two people pass a basket in a garden at San Zaccaria and a helper takes fodder to a pen on Murano. The actions are conjectural.",
+      "it": "La scheda colloca abitanti, ortolani e pastori e ne indica i gradi di attendibilità. Due persone si passano una cesta in un orto a San Zaccaria e un aiutante porta foraggio a un recinto a Murano. I gesti sono ipotetici."
     },
     "editions": [
       "c840"
     ],
-    "areas": [],
-    "places": [],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "palazzo-ducale",
+      "early-murano"
+    ],
     "licence": "CC-BY-4.0"
   },
   {

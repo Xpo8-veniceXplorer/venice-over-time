@@ -81,6 +81,7 @@
       ],
       "form": {
         "pose": "hoe",
+        "hoeWidthM": 0.12,
         "heightM": 1.67,
         "dress": "hose",
         "colours": {
@@ -591,6 +592,38 @@
     }
   },
   "figures": [],
+  "encounters": [
+    {
+      "action": "collect",
+      "actors": [
+        {
+          "id": "c1120-rialto-market-3miu5q",
+          "bearing": 205,
+          "walkM": 6
+        },
+        {
+          "id": "c1120-rialto-market-l9nzni",
+          "bearing": 25,
+          "walkM": 6
+        }
+      ],
+      "description": {
+        "en": "One porter picks up a bale while another returns empty-handed. A deed of May 1097 names the Rialto market. The two porters and their routes are conjectural.",
+        "it": "Un facchino solleva una balla mentre un altro torna a mani vuote. Un atto del maggio 1097 nomina il mercato di Rialto. I due facchini e i loro percorsi sono ipotetici."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "The shops recorded here in 1051 would have needed deliveries. The model allows room for one porter to lift and carry a bale and for the other’s arms to swing. The dimensions are illustrative.",
+          "it": "Le botteghe attestate qui nel 1051 dovevano ricevere merci. Il modello lascia spazio a un facchino per sollevare e trasportare una balla e all’altro per muovere le braccia. Le misure sono indicative."
+        },
+        "sourceIds": [
+          "agazzi-2023",
+          "romanin-1853"
+        ]
+      }
+    }
+  ],
   "exclusions": [
     {
       "reason": {
