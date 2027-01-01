@@ -927,7 +927,7 @@ export function mountMap(
       observer.disconnect()
       const still = () => primary
       // MapLibre would size the detached map to its default 400 × 300 px and draw it.
-      Object.assign(primary, { triggerRepaint: still, redraw: still, resize: still })
+      Object.assign(primary, { triggerRepaint: still, redraw: still, resize: still, covered: true })
       primary.fire('cover')
       // The drawing buffer is half of the map's graphics memory on a phone. uncover() sizes it afresh.
       const canvas = primary.getCanvas()
@@ -940,7 +940,7 @@ export function mountMap(
     uncover(next) {
       covered = undefined
       host.replaceChildren(base, overlay, pins)
-      for (const name of ['triggerRepaint', 'redraw', 'resize']) delete primary[name]
+      for (const name of ['triggerRepaint', 'redraw', 'resize', 'covered']) delete primary[name]
       primary.resize()
       move(next.camera, next.frame)
       observer.observe(host)
