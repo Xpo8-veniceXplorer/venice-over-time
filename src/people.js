@@ -313,7 +313,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   const colours = new BufferAttribute(new Float32Array(dotCount * 3), 3)
   const walkers = batches.flatMap(({ records }) => records.filter(item => item.placement.walkM))
   // Their anchors side by side, so that a move can pass over the thousands out of view without reading each record.
-  const anchors = new Float64Array(walkers.flatMap(({ x, y }) => [x, y]))
+  const anchors = new Float64Array(walkers.flatMap(({ placement }) => placement.coordinate))
   // On frames already drawn for nearby figures, keep walkers in view beyond 600 m on the same clock.
   let walkingDots = /** @type {typeof walkers} */ ([])
   const everyone = walkers.map((_, i) => i)
@@ -400,12 +400,10 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
   /** Whether an anchor is in the part of the map in view. The bounds widen by the longest walk and a figure's reach, since
    * a walker can be in view while its anchor is not. Without bounds, everyone counts as in view. */
   function viewTest() {
-    const [southWest, northEast] = map.getBounds?.().toArray() ?? [[-180, -90], [180, 90]]
-    const pad = viewPadM * MercatorCoordinate.fromLngLat(map.getCenter()).meterInMercatorCoordinateUnits()
-    const { x: west, y: south } = MercatorCoordinate.fromLngLat(southWest)
-    const { x: east, y: north } = MercatorCoordinate.fromLngLat(northEast)
-    /** @param {number} x @param {number} y */
-    return (x, y) => x >= west - pad && x <= east + pad && y >= north - pad && y <= south + pad
+    const [[west, south], [east, north]] = map.getBounds?.().toArray() ?? [[-180, -90], [180, 90]]
+    const padLat = viewPadM / 111320, padLng = padLat / Math.cos(map.getCenter().lat * Math.PI / 180)
+    /** @param {number} lng @param {number} lat */
+    return (lng, lat) => lng >= west - padLng && lng <= east + padLng && lat >= south - padLat && lat <= north + padLat
   }
   /** Put the dots that come into view on the current step. The others wait for the move that brings them in. */
   function catchUp() {
@@ -459,7 +457,7 @@ export function mountPeople(map, scene, { record, people }, origin, scale, { gra
           changed = true
         } else if (figure && motionPreference && item.posedClock !== clock) {
           // A figure the animation left out of view since the clock last moved catches up as it comes into view.
-          if (inView(item.x, item.y)) {
+          if (inView(item.placement.coordinate[0], item.placement.coordinate[1])) {
             pose(batch, item.slot, motion)
             changed = true
           }
