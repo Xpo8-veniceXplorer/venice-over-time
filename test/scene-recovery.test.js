@@ -29,11 +29,13 @@ test('the 3D scene recovers from roofs that failed', async t => {
 
   // MapLibre reports idle after each drawing once nothing is loading, so report it until the scene gets there.
   async function until(predicate, message) {
-    for (let i = 0; i < 50_000 && !predicate(); i++) {
+    // Real files are read and unpacked on other threads, so no number of turns is enough on a busy computer.
+    const start = performance.now()
+    while (!predicate()) {
+      assert.ok(performance.now() - start < 30_000, message)
       await setImmediate()
       app.maps.at(-1).fire('idle')
     }
-    assert.ok(predicate(), message)
   }
   // Long enough for a request that should not happen to show.
   async function settle() {

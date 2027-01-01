@@ -5,10 +5,10 @@ import maplibregl from 'maplibre-gl'
 // passed on at once. MapLibre's workers run a copy of this function, so it may use nothing from this module.
 /** @param {typeof fetch} fetch @returns {typeof fetch} */
 function askAgain(fetch) {
-  return async (...request) => {
+  return async (request, options) => {
     for (let wait = 250; ; wait *= 4) {
       try {
-        const response = await fetch(...request)
+        const response = await fetch(request, options)
         return new Response(await response.arrayBuffer(), response)
       } catch (error) {
         if (error.name === 'AbortError' || wait > 4000) throw error
@@ -18,7 +18,7 @@ function askAgain(fetch) {
   }
 }
 
-export const fetchAgain = askAgain((...request) => fetch(...request))
+export const fetchAgain = askAgain((request, options) => fetch(request, options))
 
 // MapLibre fetches map tiles and GeoJSON files in its workers. Without this they are asked for once.
 if (typeof Worker !== 'undefined') {
