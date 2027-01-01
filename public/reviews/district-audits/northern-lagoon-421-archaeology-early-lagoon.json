@@ -1,0 +1,618 @@
+{
+  "area": "northern-lagoon",
+  "edition": "421",
+  "key": "northern-lagoon/421",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Archaeology review · Claude Opus 5.6",
+  "date": "2026-12-31",
+  "note": {
+    "en": "The band shows reported foundations and their inferred course without implying standing walls or a floor. Construction may still have been under way in 421. The surrounding land and water are unchanged.",
+    "it": "La fascia indica le fondazioni segnalate e il loro andamento ipotetico, senza suggerire muri in piedi o un pavimento. Nel 421 la costruzione poteva essere ancora in corso. Terra e acqua circostanti restano invariate."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-421-archaeology-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-421-archaeology-navigation-recheck.json",
+    "status": "passed",
+    "date": "2026-12-09"
+  },
+  "method": {
+    "en": "Compared all 421 site records across the two commits, measured the band, read the signed excavation report, ran three test files (one in part) and inspected five captures.",
+    "it": "Confronto di tutte le schede dei siti del 421 tra le due revisioni, misura della fascia, lettura del resoconto di scavo firmato, esecuzione di tre file di test (uno in parte) ed esame di cinque immagini."
+  },
+  "images": [
+    "421-early-altinum-it.png",
+    "northern-lagoon-421-altinum.jpg",
+    "northern-lagoon-421-boundary.jpg",
+    "northern-lagoon-421-hall-foundations.jpg",
+    "northern-lagoon-421-overview.jpg"
+  ],
+  "checks": [
+    {
+      "id": "terrain-records",
+      "result": "unchanged",
+      "source": "/reviews/district-audits/northern-lagoon-421-archaeology-navigation-recheck.json",
+      "detail": {
+        "en": "Terrain at the earlier review. The northern editorial log records subsequent changes to these cells.",
+        "it": "Terreno al momento della revisione precedente. Il registro delle modifiche della laguna settentrionale documenta gli aggiornamenti successivi di queste celle."
+      },
+      "records": [
+        {
+          "id": "421-altinum-1",
+          "zone": "altinum",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sourceIds": [
+            "altinum",
+            "north2017"
+          ],
+          "surfaceM": 1.5,
+          "classesLowWorkingHigh": "land/land/land",
+          "sensitive": false,
+          "parts": 1,
+          "areaKm2": 0.831795,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-ammiana-1",
+          "zone": "ammiana",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "ammiana",
+            "north2017"
+          ],
+          "surfaceM": -1.2,
+          "classesLowWorkingHigh": "mudflat/mudflat/mudflat",
+          "sensitive": false,
+          "parts": 1,
+          "areaKm2": 2.176703,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-ammiana-motta-1",
+          "zone": "ammiana-motta",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sourceIds": [
+            "ammiana",
+            "north1983"
+          ],
+          "surfaceM": -0.3,
+          "classesLowWorkingHigh": "land/land/land",
+          "sensitive": false,
+          "parts": 1,
+          "areaKm2": 0.00496,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-costanziaco-1",
+          "zone": "costanziaco",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "costanziaco",
+            "north1983"
+          ],
+          "surfaceM": -0.62,
+          "classesLowWorkingHigh": "land/land/marsh",
+          "sensitive": true,
+          "parts": 1,
+          "areaKm2": 0.04508,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-costanziaco-la-cura-1",
+          "zone": "costanziaco-la-cura",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "costanziaco",
+            "north1983"
+          ],
+          "surfaceM": -0.67,
+          "classesLowWorkingHigh": "land/marsh/marsh",
+          "sensitive": true,
+          "parts": 1,
+          "areaKm2": 0.092903,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-east-barrier-1",
+          "zone": "east-barrier",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "north2017"
+          ],
+          "surfaceM": 0.3,
+          "classesLowWorkingHigh": "land/land/land",
+          "sensitive": false,
+          "parts": 3,
+          "areaKm2": 4.80551,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-lagoon-1",
+          "zone": "lagoon",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "bathymetry2002"
+          ],
+          "surfaceM": -1.2,
+          "classesLowWorkingHigh": "mudflat/mudflat/mudflat",
+          "sensitive": false,
+          "parts": 56,
+          "areaKm2": 64.716235,
+          "areaChangeM2": 1165937,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-lagoon-channels-1",
+          "zone": "lagoon-channels",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "bathymetry2002",
+            "basins"
+          ],
+          "surfaceM": -2.55,
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "parts": 27,
+          "areaKm2": 15.82968,
+          "areaChangeM2": -1922324,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-lagoon-marshes-1",
+          "zone": "lagoon-marshes",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "bathymetry2002",
+            "north2017"
+          ],
+          "surfaceM": -0.83,
+          "classesLowWorkingHigh": "land/marsh/mudflat",
+          "sensitive": true,
+          "parts": 31,
+          "areaKm2": 1.714554,
+          "areaChangeM2": 7,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-landward-marsh-1",
+          "zone": "landward-marsh",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "north2017",
+            "north1983",
+            "rivers"
+          ],
+          "surfaceM": -0.53,
+          "classesLowWorkingHigh": "land/land/marsh",
+          "sensitive": true,
+          "parts": 7,
+          "areaKm2": 44.882904,
+          "areaChangeM2": 88,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-mainland-1",
+          "zone": "mainland",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "rivers",
+            "altinum"
+          ],
+          "surfaceM": 0.85,
+          "classesLowWorkingHigh": "land/land/land",
+          "sensitive": false,
+          "parts": 3,
+          "areaKm2": 132.475362,
+          "areaChangeM2": -98,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-murano-flats-1",
+          "zone": "murano-flats",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "central2017",
+            "basins"
+          ],
+          "surfaceM": -1.24,
+          "classesLowWorkingHigh": "mudflat/mudflat/mudflat",
+          "sensitive": false,
+          "parts": 9,
+          "areaKm2": 1.552062,
+          "areaChangeM2": 39,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-northern-margin-1",
+          "zone": "northern-margin",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "north2025",
+            "north2017",
+            "north1983"
+          ],
+          "surfaceM": -0.58,
+          "classesLowWorkingHigh": "land/land/marsh",
+          "sensitive": true,
+          "parts": 1,
+          "areaKm2": 12.518699,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-san-francesco-bank-1",
+          "zone": "san-francesco-bank",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sourceIds": [
+            "sfd-banks",
+            "north2025"
+          ],
+          "surfaceM": -0.63,
+          "classesLowWorkingHigh": "land/land/marsh",
+          "sensitive": true,
+          "parts": 1,
+          "areaKm2": 0.001101,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-san-francesco-marsh-1",
+          "zone": "san-francesco-marsh",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "north2025",
+            "sfd-banks"
+          ],
+          "surfaceM": -0.79,
+          "classesLowWorkingHigh": "land/marsh/mudflat",
+          "sensitive": true,
+          "parts": 1,
+          "areaKm2": 0.007885,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-sant-erasmo-1",
+          "zone": "sant-erasmo",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "north2025",
+            "works"
+          ],
+          "surfaceM": -0.28,
+          "classesLowWorkingHigh": "land/land/land",
+          "sensitive": false,
+          "parts": 2,
+          "areaKm2": 4.476679,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-sant-erasmo-inlet-1",
+          "zone": "sant-erasmo-inlet",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "works"
+          ],
+          "surfaceM": -2.15,
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "parts": 2,
+          "areaKm2": 4.701356,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-sile-inflow-1",
+          "zone": "sile-inflow",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "rivers",
+            "north2017"
+          ],
+          "surfaceM": -2.3,
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "parts": 1,
+          "areaKm2": 1.925844,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-torcello-channel-1",
+          "zone": "torcello-channel",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "north2017",
+            "north1983"
+          ],
+          "surfaceM": -2.3,
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "parts": 1,
+          "areaKm2": 0.650161,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-torcello-delta-1",
+          "zone": "torcello-delta",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "north2017",
+            "north1983",
+            "rivers"
+          ],
+          "surfaceM": -1.14,
+          "classesLowWorkingHigh": "marsh/mudflat/mudflat",
+          "sensitive": true,
+          "parts": 34,
+          "areaKm2": 8.290653,
+          "areaChangeM2": -17,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-torcello-occupation-1",
+          "zone": "torcello-occupation",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "C"
+          },
+          "sourceIds": [
+            "torcello-occupation",
+            "torcello-excavations",
+            "north1983"
+          ],
+          "surfaceM": -0.62,
+          "classesLowWorkingHigh": "land/land/marsh",
+          "sensitive": true,
+          "parts": 1,
+          "areaKm2": 0.002065,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-torcello-shore-1",
+          "zone": "torcello-shore",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "north1983",
+            "torcello-excavations"
+          ],
+          "surfaceM": -0.92,
+          "classesLowWorkingHigh": "marsh/marsh/mudflat",
+          "sensitive": true,
+          "parts": 1,
+          "areaKm2": 0.080864,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        },
+        {
+          "id": "421-treporti-flats-1",
+          "zone": "treporti-flats",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "north2025",
+            "north2017"
+          ],
+          "surfaceM": -1.25,
+          "classesLowWorkingHigh": "mudflat/mudflat/mudflat",
+          "sensitive": false,
+          "parts": 12,
+          "areaKm2": 5.138786,
+          "areaChangeM2": 0,
+          "outcome": "holds"
+        }
+      ]
+    },
+    {
+      "id": "site-change",
+      "result": "passed",
+      "detail": {
+        "en": "The band shows reported foundations and their inferred course without implying standing walls or a floor. Construction may still have been under way in 421. The surrounding land and water are unchanged.",
+        "it": "La fascia indica le fondazioni segnalate e il loro andamento ipotetico, senza suggerire muri in piedi o un pavimento. Nel 421 la costruzione poteva essere ancora in corso. Terra e acqua circostanti restano invariate."
+      }
+    }
+  ],
+  "editorialChanges": "/reviews/district-audits/northern-lagoon-early-editor-changes.json",
+  "checksRun": [
+    "The report supports the date range, the missing apse, the southwest corner and the use of robber trenches to recover lost plans.",
+    "The site’s southwest corner lies on the Altinum land cell (surface 1.46 m).",
+    "The 421 terrain sources and landscape code do not differ between the commits.",
+    "The c. 540 hall and c. 700 former-site records are unchanged. The volume remains limited to c. 540."
+  ],
+  "limits": [
+    "The Giornale dell’Arte interview timed out. The 32 × 20 m figure rests on the repository’s record of it.",
+    "The report mentions inverted trachyte blocks after describing the bishop’s palace, and does not say the southwest corner blocks were inverted. Joining the two is a reasonable C inference.",
+    "No measured plan with coordinates is published.",
+    "Captures come from a software renderer. The four map views show working water only."
+  ],
+  "followUp": {
+    "commit": "51ef6a76d45f571c973b910ecff66991ce25f8c3",
+    "detail": {
+      "en": "The northern lagoon has 24 of the 38 terrain cells for 421. The updated research note follows the polygon audit. No geometry or grade changed.",
+      "it": "Nel 421 la laguna settentrionale comprende 24 delle 38 celle del terreno. La nota aggiornata segue il controllo dei poligoni. Geometrie e gradi restano invariati."
+    }
+  },
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Archaeology review · Claude Opus 5.6",
+    "date": "2026-12-31",
+    "note": {
+      "en": "The band shows reported foundations and their inferred course without implying standing walls or a floor. Construction may still have been under way in 421. The surrounding land and water are unchanged.",
+      "it": "La fascia indica le fondazioni segnalate e il loro andamento ipotetico, senza suggerire muri in piedi o un pavimento. Nel 421 la costruzione poteva essere ancora in corso. Terra e acqua circostanti restano invariate."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-421-archaeology-early-lagoon.json"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "area": "rivoalto",
+  "edition": "c1000",
+  "key": "rivoalto/c1000",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2027-01-01",
+  "note": {
+    "en": "Around 1000, Rivoalto's conjectural gardens now show beds and woven fences, its pens worn earth and upright stakes, and its landings six planks. Only the Priuli Manfrin pen stands where a stake fence of 892–1152 was found. The excavators suggest, with caution, that it held animals. Its size and layout are schematic.",
+    "it": "Intorno al 1000 gli orti congetturali di Rivoalto mostrano aiuole e graticci, i recinti terra calpestata e pali verticali, gli approdi sei tavole. Solo il recinto di Priuli Manfrin sorge dove è stata trovata una palizzata dell’892–1152. Gli scavatori ipotizzano, con cautela, che ospitasse animali. Dimensioni e disposizione sono schematiche."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1000-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c1000-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared the two commits, viewed the five captures, built the landings and plots in Node at three water levels, checked positions and bilingual cards, and read the excavation report's passage on the fence.",
+    "it": "Confronto dei due commit, esame delle cinque immagini, costruzione in Node di approdi e lotti a tre livelli d’acqua, controllo di posizioni e schede bilingui, lettura del passo della relazione di scavo sulla palizzata."
+  },
+  "images": [
+    "rivoalto-c1000-boundary.jpg",
+    "rivoalto-c1000-landings.jpg",
+    "rivoalto-c1000-overview.jpg",
+    "rivoalto-c1000-planks.jpg",
+    "rivoalto-c1000-plots.jpg"
+  ],
+  "detailViews": {
+    "rivoalto-c1000-plots.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33659%2C45.44032%2C20.50%2C38.0%2C76.0",
+    "rivoalto-c1000-landings.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32569%2C45.43992%2C18.00%2C25.0%2C0.0",
+    "rivoalto-c1000-planks.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32569%2C45.43992%2C21.00%2C38.0%2C19.0"
+  },
+  "features": [
+    {
+      "id": "c1000-household-landings",
+      "sources": [
+        "research/data/early-settlement-c1000.geojson",
+        "research/notes/early/settlement-700-840.md",
+        "src/early-block-roofs.js"
+      ],
+      "checked": "988 decks, 4 × 2.2 m. Boards run from bank to water. Cards call plank number and width illustrative.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1000-gardens",
+      "sources": [
+        "research/data/early-settlement-c1000.geojson",
+        "src/early-textures.js",
+        "src/early-style.js"
+      ],
+      "checked": "1,123 gardens with beds and woven fences. Cards say spacing and direction are unknown.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1000-stock-pens",
+      "sources": [
+        "research/data/early-settlement-c1000.geojson",
+        "src/early-block-roofs.js",
+        "src/early-reader.js"
+      ],
+      "checked": "223 pens with worn ground and stakes without crossbars. Cards give no animal count.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1000-priuli-manfrin-pen-001",
+      "sources": [
+        "manfrin-2023",
+        "research/notes/early/pre1000/land-and-water-use.md",
+        "research/notes/early/settlement-1000.md"
+      ],
+      "checked": "The report dates the fence to 892–1152, with 72.7% probability in 940–1050. It describes an east–west line of vertical stakes without horizontal ties. Position and date are C, size and height D.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1000-gardener-hoe",
+      "sources": [
+        "research/data/people/c1000.json",
+        "research/notes/city/people-at-work.md",
+        "src/figure-forms.js"
+      ],
+      "checked": "12 cm blade. The edge meets the ground at rest and lifts 0.2 m. Cards call tool size and pose illustrative.",
+      "decision": "passed"
+    }
+  ],
+  "checksRun": [
+    "The first comparison found unchanged settlement polygons and 2,890 people. The subsequent placement corrections are recorded below.",
+    "No landing or plot overlaps another, or a building, by more than 0.1 m.",
+    "All 781 gardeners and 167 herders stand inside their plots.",
+    "High water omits the Manfrin pen and its two gardens, leaving 222 pens and 1,121 gardens. The workers appear only at working water.",
+    "The position inspection omits the textures and landing decks. Three plots carry grade C and 1,343 carry D.",
+    "All 988 landings have their bank end nearer the house.",
+    "The close views show planks, beds, weave, stakes, worn earth, a gardener and a herder."
+  ],
+  "limits": [
+    "The initial review used data, code and generated cards for Manfrin, high water and reader text. Motion was checked geometrically.",
+    "The reviewer used the repository note for the Belmonte width because the archive was unavailable."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 89 gardeners and 21 herders within their original plots. One nearby resident also changed walking distance. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "corrections-required",
+      "checksRun": [
+        "All 948 workers passed the segment distance check. The six previous crossings are absent at both ends of the stroke. The nearest vertex clears its fence by 0.196 m.",
+        "The eight views show the corrected workers, a further gardener and the starting point of a resident who still needed a route correction."
+      ],
+      "outstanding": "The reviewer cleared the plot workers and identified a fence crossing on the route of c1000-houses-k982v8. The following check covers that route.",
+      "plotWorkers": 948,
+      "changed": {
+        "gardener": 89,
+        "herder": 21
+      },
+      "nearbyResidents": [
+        "c1000-houses-k982v8"
+      ],
+      "priorIntersections": [
+        "c1000-gardens-354eq8",
+        "c1000-gardens-6i4gtg",
+        "c1000-gardens-t65mxa",
+        "c1000-gardens-q8846w",
+        "c1000-gardens-zvonbt",
+        "c1000-pens-xfaz40"
+      ],
+      "minimumMarginM": 0.1512,
+      "minimumVertexClearanceM": 0.1963,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "rivoalto-c1000-clearance-354eq8.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34422%2C45.43471%2C21.00%2C42.0%2C196.0",
+        "rivoalto-c1000-clearance-6i4gtg.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33831%2C45.43831%2C21.00%2C42.0%2C213.0",
+        "rivoalto-c1000-clearance-t65mxa.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33596%2C45.43678%2C21.00%2C42.0%2C241.0",
+        "rivoalto-c1000-clearance-q8846w.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34113%2C45.43719%2C21.00%2C42.0%2C252.0",
+        "rivoalto-c1000-clearance-zvonbt.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32810%2C45.43961%2C21.00%2C42.0%2C39.0",
+        "rivoalto-c1000-clearance-xfaz40.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33626%2C45.44011%2C21.00%2C42.0%2C96.0",
+        "rivoalto-c1000-clearance-6kh51l.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34340%2C45.43507%2C21.00%2C42.0%2C106.0",
+        "rivoalto-c1000-clearance-k982v8.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33732%2C45.44073%2C20.00%2C38.0%2C314.0"
+      }
+    },
+    {
+      "issue": "42 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 52 walks. Where there is no clear two-metre walk, 20 residents now pause.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 1509 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "At Santi Apostoli pen 003, c1000-houses-k982v8 now pauses in the same place, 0.937 m clear beyond reach. Its previous three-metre walk entered the pen. The corrected walks remain within eight metres of the houses.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 1509,
+      "priorBelowMargin": 51,
+      "walkChanges": 52,
+      "startChanges": 4,
+      "walkers": 1161,
+      "minimumMarginM": 0.1673,
+      "closest": "c1000-houses-7u1vgm",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "rivoalto-c1000-path-7u1vgm.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32828%2C45.43918%2C21.00%2C32.0%2C147.0",
+        "rivoalto-c1000-path-k982v8.jpg": "?era=c1000&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33732%2C45.44073%2C21.00%2C32.0%2C314.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2027-01-01",
+    "note": {
+      "en": "Around 1000, Rivoalto's conjectural gardens now show beds and woven fences, its pens worn earth and upright stakes, and its landings six planks. Only the Priuli Manfrin pen stands where a stake fence of 892–1152 was found. The excavators suggest, with caution, that it held animals. Its size and layout are schematic.",
+      "it": "Intorno al 1000 gli orti congetturali di Rivoalto mostrano aiuole e graticci, i recinti terra calpestata e pali verticali, gli approdi sei tavole. Solo il recinto di Priuli Manfrin sorge dove è stata trovata una palizzata dell’892–1152. Gli scavatori ipotizzano, con cautela, che ospitasse animali. Dimensioni e disposizione sono schematiche."
+    },
+    "record": "/reviews/district-audits/rivoalto-c1000-independent-early-lagoon.json"
+  }
+}

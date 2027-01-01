@@ -1,4 +1,5 @@
 import { sceneLocation } from './scene-location.js'
+import { earlyWorkView } from './early-work-views.js'
 import { arcadeView } from './grand-canal-arcades.js'
 import { grandCanalMouthView } from './grand-canal-mouth.js'
 import { rialtoComparisonView } from './rialto-comparison-views.js'
@@ -13,6 +14,10 @@ export const reviewRoute = [
 ]
 
 export function reviewCamera(place, approach, eraId = '') {
+  if (approach === 'early-work') {
+    const work = earlyWorkView(eraId, place.id)
+    if (work) return work.camera
+  }
   if (place.id === 'santa-lucia' && approach === 'first' && eraId === 'c1886') {
     return { center: [12.32166, 45.44081], zoom: 17.35, pitch: 56, bearing: 315 }
   }

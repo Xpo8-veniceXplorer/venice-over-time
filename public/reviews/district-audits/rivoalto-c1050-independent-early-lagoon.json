@@ -1,0 +1,199 @@
+{
+  "area": "rivoalto",
+  "edition": "c1050",
+  "key": "rivoalto/c1050",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2027-01-01",
+  "note": {
+    "en": "At Rialto c. 1050 a worker hands a parcel to a shopkeeper on the landward side of the Gradenigo shops. The July 1051 division records the shops and the land behind them. The people, parcel, exact spot and movements are illustrative. Garden beds, worn pens, fences and landing boards are also drawing conventions.",
+    "it": "A Rialto, intorno al 1050, un lavoratore consegna un involto a un bottegaio sul lato interno delle botteghe dei Gradenigo. La divisione del luglio 1051 documenta le botteghe e il terreno retrostante. Persone, involto, punto esatto e movimenti sono illustrativi. Anche aiuole, recinti calpestati, graticci e tavole degli approdi sono convenzioni grafiche."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1050-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c1050-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared the two revisions, read the printed deed and the dating study online, viewed all nine captures, and checked the pair's position, ground and motion in memory.",
+    "it": "Confronto delle due revisioni, lettura online dell'atto a stampa e dello studio sulla datazione, esame delle nove immagini e controllo in memoria di posizione, suolo e movimento della coppia."
+  },
+  "images": [
+    "rivoalto-c1050-boundary.jpg",
+    "rivoalto-c1050-landings.jpg",
+    "rivoalto-c1050-overview.jpg",
+    "rivoalto-c1050-planks.jpg",
+    "rivoalto-c1050-plots.jpg",
+    "rivoalto-c1050-work-ponte-di-rialto-mobile.png",
+    "rivoalto-c1050-work-ponte-di-rialto-reader.png",
+    "rivoalto-c1050-work-ponte-di-rialto-record.png",
+    "rivoalto-c1050-work-ponte-di-rialto.jpg"
+  ],
+  "detailViews": {
+    "rivoalto-c1050-plots.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33057%2C45.42915%2C20.50%2C38.0%2C182.0",
+    "rivoalto-c1050-landings.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32903%2C45.44148%2C18.00%2C25.0%2C0.0",
+    "rivoalto-c1050-planks.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32903%2C45.44148%2C21.00%2C38.0%2C262.0"
+  },
+  "features": [
+    {
+      "id": "c1050-gradenigo-n4pos6 + c1050-gradenigo-ao8f0f",
+      "sources": [
+        "gradenigo-1051",
+        "sisinnius-rome",
+        "hobelleitner-2020",
+        "stature-medieval",
+        "research/data/people/c1050.json",
+        "research/notes/early/early-1050.md"
+      ],
+      "checked": "Deed, place, C grades, EN/IT text, clearances, shared load, motion. The dress comparison is stated as Roman and later. No later public row, bridge or named market appears in the scene.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1050 gardens and pens (Rivoalto)",
+      "sources": [
+        "research/data/early-settlement-c1050.geojson",
+        "research/notes/early/settlement-700-840.md",
+        "src/early-textures.js",
+        "src/early-block-roofs.js"
+      ],
+      "checked": "1,139 gardens and 222 pens keep their placements. Surfaces follow recorded use. Reader text says spacing, direction and weave are illustrative and gives no animal count.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1050 household landings (Rivoalto)",
+      "sources": [
+        "research/data/early-settlement-c1050.geojson",
+        "src/early-block-roofs.js",
+        "src/early-reader.js"
+      ],
+      "checked": "995 landings keep their footprints. Six boards are drawn, and their number and width are disclosed as illustrative.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1050 gardener's hoe",
+      "sources": [
+        "bortolami-agriculture",
+        "research/notes/city/people-at-work.md"
+      ],
+      "checked": "The blade is now 12 cm wide. The note gives the Belmonte comparison and its limits. Size and pose are labelled illustrative.",
+      "decision": "passed"
+    }
+  ],
+  "checksRun": [
+    "The printed deed (pp. 317–319) confirms July 1051, upper floors with shops on the Rialto canal, land behind them, butchers' stalls, Pietro's garden and the Murano vineyard.",
+    "The pair's centre is 2.51 m from shop 005. Each person stands 0.54 m from it, on open ground that is not marsh. The terrain there is land at low, working and high water.",
+    "The next nearest recorded person starts 10.0 m away.",
+    "Over the 12 s cycle a holding hand stays within 5.6 cm of the parcel's centre line. The still view has no walk or turn.",
+    "The settlement data is unchanged between revisions. The people layer still has 2,868 figures: the pair and one resident were added and three residents removed.",
+    "Hobelleitner places the San Clemente murals in the last quarter of the eleventh century and cites a dating debate.",
+    "Captures show the pair clear of walls and water, distinct garden and pen surfaces, a six-board landing, the English reader and record, and the Italian phone view."
+  ],
+  "limits": [
+    "The reviewer used the project note to describe the garments in the fresco. The hoe study was unavailable.",
+    "Motion was checked in code. The views use a software renderer.",
+    "The reviewer checked the Italian record card in source.",
+    "The deed gives neither the depth of the Gradenigo land nor the number of Aurio shops behind it. The open ground around the pair is conjectural."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 83 gardeners and 17 herders within their original plots. One nearby resident also changed walking distance. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "corrections-required",
+      "checksRun": [
+        "Checked 960 workers against the plot edges. Six crossings were resolved. The nearest vertex at the stroke endpoints is 0.1648 m from a fence. Both participants in the Rialto delivery retained their positions.",
+        "The ten views include Priuli Manfrin at high and working water. The high-water view has no gardener or enclosure. The people layer is attached only at working water."
+      ],
+      "outstanding": "The reviewer cleared the plot workers and identified a fence crossing on the route of c1050-houses-9eykhi. The following check covers that route.",
+      "plotWorkers": 960,
+      "changed": {
+        "gardener": 83,
+        "herder": 17
+      },
+      "nearbyResidents": [
+        "c1050-houses-9eykhi"
+      ],
+      "priorIntersections": [
+        "c1050-gardens-sutxgs",
+        "c1050-gardens-7ab9lj",
+        "c1050-gardens-9mceo0",
+        "c1050-gardens-t88ef1",
+        "c1050-gardens-793i1u",
+        "c1050-gardens-hy2ri7"
+      ],
+      "minimumMarginM": 0.1508,
+      "minimumVertexClearanceM": 0.1648,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "rivoalto-c1050-clearance-sutxgs.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33576%2C45.43320%2C21.00%2C42.0%2C89.0",
+        "rivoalto-c1050-clearance-7ab9lj.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34555%2C45.43801%2C21.00%2C42.0%2C317.0",
+        "rivoalto-c1050-clearance-9mceo0.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.36021%2C45.43470%2C21.00%2C42.0%2C34.0",
+        "rivoalto-c1050-clearance-t88ef1.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32843%2C45.43898%2C21.00%2C42.0%2C123.0",
+        "rivoalto-c1050-clearance-793i1u.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33630%2C45.44025%2C21.00%2C42.0%2C204.0",
+        "rivoalto-c1050-clearance-hy2ri7.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33060%2C45.43991%2C21.00%2C42.0%2C113.0",
+        "rivoalto-c1050-clearance-6td0mp.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32697%2C45.43952%2C21.00%2C42.0%2C200.0",
+        "rivoalto-c1050-clearance-9eykhi.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32625%2C45.44000%2C20.00%2C38.0%2C234.0",
+        "rivoalto-c1050-manfrin-high.png": "/?era=c1050&place=ponte-di-rialto&view=3d&water=high&cam=12.32460,45.44378,20.25,45,330",
+        "rivoalto-c1050-manfrin-working.png": "/?era=c1050&place=ponte-di-rialto&view=3d&water=working&cam=12.32460,45.44378,20.25,45,330"
+      }
+    },
+    {
+      "issue": "44 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 51 walks. Where there is no clear two-metre walk, 19 residents now pause.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 1480 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "At San Giacomo dall’Orio garden 047, c1050-houses-9eykhi walks three metres in reverse instead of five and keeps 0.172 m beyond reach. At Olivolo, c1050-houses-yzysna now stands outside pen 013.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 1480,
+      "priorBelowMargin": 51,
+      "walkChanges": 51,
+      "startChanges": 1,
+      "walkers": 1148,
+      "minimumMarginM": 0.1711,
+      "closest": "c1050-houses-k9zhju",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "rivoalto-c1050-path-k9zhju.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33525%2C45.43413%2C21.00%2C32.0%2C99.0",
+        "rivoalto-c1050-path-yzysna.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.35939%2C45.43490%2C21.00%2C32.0%2C106.0",
+        "rivoalto-c1050-path-9eykhi.jpg": "?era=c1050&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32626%2C45.43999%2C21.00%2C32.0%2C234.0"
+      }
+    },
+    {
+      "issue": "The Italian name of the worker with a parcel was clipped in the selector at 320 pixels.",
+      "result": "The shorter label fits. The description still explains the delivery and its conjectural nature.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "ec50cfbda859f7c38608ac648f7165e87cba0855",
+      "status": "passed",
+      "checksRun": [
+        "Compared both 320×568 screenshots. The formerly clipped label now fits.",
+        "Checked option-widths.json. The label uses 165 of 214 px. All 52 measured options fit.",
+        "Verified ec50cfbda changes only the Italian carrier name in source and baked data. Carrier records match. Both actors retain their IDs, roles, coordinates, bearings and walking distances."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2027-01-01",
+    "note": {
+      "en": "At Rialto c. 1050 a worker hands a parcel to a shopkeeper on the landward side of the Gradenigo shops. The July 1051 division records the shops and the land behind them. The people, parcel, exact spot and movements are illustrative. Garden beds, worn pens, fences and landing boards are also drawing conventions.",
+      "it": "A Rialto, intorno al 1050, un lavoratore consegna un involto a un bottegaio sul lato interno delle botteghe dei Gradenigo. La divisione del luglio 1051 documenta le botteghe e il terreno retrostante. Persone, involto, punto esatto e movimenti sono illustrativi. Anche aiuole, recinti calpestati, graticci e tavole degli approdi sono convenzioni grafiche."
+    },
+    "record": "/reviews/district-audits/rivoalto-c1050-independent-early-lagoon.json"
+  }
+}

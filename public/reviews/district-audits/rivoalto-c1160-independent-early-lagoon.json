@@ -1,0 +1,172 @@
+{
+  "area": "rivoalto",
+  "edition": "c1160",
+  "key": "rivoalto/c1160",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2027-01-01",
+  "note": {
+    "en": "Shops at Rialto are documented in 1051 and the market is named in 1097. The four shoppers, their movements, the landing boards and the patterns of cultivation are illustrative.",
+    "it": "A Rialto sono documentate botteghe nel 1051 e il mercato è nominato nel 1097. I quattro clienti, i loro movimenti, le tavole degli approdi e la disposizione delle colture sono indicativi."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1160-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c1160-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "I compared both revisions, the previous review, dated extracts, bilingual records and nine captures. I checked the shipped paths against stalls, people and terrain, and the hoe geometry against every occupied garden.",
+    "it": "Ho confrontato le due revisioni, la verifica precedente, gli estratti datati, le schede bilingui e nove immagini. Ho verificato i percorsi rispetto a botteghe, persone e terreno e la geometria delle zappe rispetto a ogni orto con un ortolano."
+  },
+  "images": [
+    "rivoalto-c1160-boundary.jpg",
+    "rivoalto-c1160-landings.jpg",
+    "rivoalto-c1160-overview.jpg",
+    "rivoalto-c1160-planks.jpg",
+    "rivoalto-c1160-plots.jpg",
+    "rivoalto-c1160-work-ponte-di-rialto-mobile.png",
+    "rivoalto-c1160-work-ponte-di-rialto-reader.png",
+    "rivoalto-c1160-work-ponte-di-rialto-record.png",
+    "rivoalto-c1160-work-ponte-di-rialto.jpg"
+  ],
+  "detailViews": {
+    "rivoalto-c1160-plots.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33689%2C45.43628%2C20.50%2C38.0%2C175.0",
+    "rivoalto-c1160-landings.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33476%2C45.43922%2C18.00%2C25.0%2C0.0",
+    "rivoalto-c1160-planks.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33476%2C45.43922%2C21.00%2C38.0%2C95.0"
+  },
+  "features": [
+    {
+      "id": "c1160-marketgoers-dy9lli",
+      "sources": [
+        "agazzi-2023",
+        "romanin-1853",
+        "corner-san-matteo",
+        "research/notes/early/early-1160.md",
+        "src/early-market-queue.js"
+      ],
+      "checked": "Four existing pedestrians, separate approaches, staggered arrivals and departures, still pose, bilingual limits and C grades. The 1156 gift concerns a church plot. No new stalls, goods or bridge.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1160-rialto-nova-landing-031",
+      "sources": [
+        "research/notes/early/settlement-700-840.md",
+        "src/early-block-roofs.js"
+      ],
+      "checked": "1,247 timber landings. Six boards and joints are D conventions on unchanged footprints. Boats remain clear.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1160-rialto-rise-pen-009",
+      "sources": [
+        "research/data/early-settlement-c1160.geojson",
+        "research/notes/early/settlement-1160.md",
+        "src/early-style.js"
+      ],
+      "checked": "1,372 gardens and 258 pens. Wattle, stakes, beds and wear remain conjectural. High water excludes the two Priuli Manfrin gardens and pen.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1160-gardens-i9yf71",
+      "sources": [
+        "bortolami-agriculture",
+        "research/notes/city/people-at-work.md",
+        "src/figure-forms.js"
+      ],
+      "checked": "The 12 cm blade follows a comparison from Piedmont. The first check of 962 gardeners identified eight crossing hoes. The recheck includes the garden in eastern Dorsoduro.",
+      "decision": "passed"
+    }
+  ],
+  "checksRun": [
+    "The reviewer inspected all nine views. The four shoppers’ lanes stay on land at all three water levels, at least 0.98 m apart and 1.25 m from stall walls.",
+    "No overlaps above 0.001 m² were found between changed decks or plots and surrounding footprints."
+  ],
+  "limits": [
+    "Still captures at working water. Motion assessed from source and baked actors. Dated extracts checked in the repository."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 128 gardeners and 27 herders within their original plots. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "Measured all 1,162 workers at both ends of the stroke. All eight earlier crossings are resolved. The nearest vertex is 0.187 m inside.",
+        "The nine views show the eight gardeners and a herder inside their fences. The queue retains all four participants and their walks."
+      ],
+      "plotWorkers": 1162,
+      "changed": {
+        "gardener": 128,
+        "herder": 27
+      },
+      "nearbyResidents": [],
+      "priorIntersections": [
+        "c1160-gardens-kqpfat",
+        "c1160-gardens-9qun54",
+        "c1160-gardens-ripx2z",
+        "c1160-gardens-l1gaq5",
+        "c1160-gardens-8ormkn",
+        "c1160-gardens-urbaty",
+        "c1160-gardens-i9yf71",
+        "c1160-gardens-v4xhh3"
+      ],
+      "minimumMarginM": 0.1505,
+      "minimumVertexClearanceM": 0.1863,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "rivoalto-c1160-clearance-kqpfat.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33798%2C45.43859%2C21.00%2C42.0%2C328.0",
+        "rivoalto-c1160-clearance-9qun54.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33578%2C45.43644%2C21.00%2C42.0%2C150.0",
+        "rivoalto-c1160-clearance-ripx2z.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32904%2C45.43836%2C21.00%2C42.0%2C119.0",
+        "rivoalto-c1160-clearance-l1gaq5.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33661%2C45.44127%2C21.00%2C42.0%2C37.0",
+        "rivoalto-c1160-clearance-8ormkn.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34900%2C45.43488%2C21.00%2C42.0%2C218.0",
+        "rivoalto-c1160-clearance-urbaty.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34938%2C45.43487%2C21.00%2C42.0%2C188.0",
+        "rivoalto-c1160-clearance-i9yf71.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33150%2C45.42871%2C21.00%2C42.0%2C150.0",
+        "rivoalto-c1160-clearance-v4xhh3.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32799%2C45.43917%2C21.00%2C42.0%2C351.0",
+        "rivoalto-c1160-clearance-jrxziu.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33258%2C45.43987%2C21.00%2C42.0%2C147.0"
+      }
+    },
+    {
+      "issue": "31 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 40 walks. Where there is no clear two-metre walk, 15 residents now pause.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 1588 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "Of the 40 changed routes, 23 were shortened, 15 residents now pause and two walk the same distance in the other direction. The four people in the queue retained their paths.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 1588,
+      "priorBelowMargin": 40,
+      "walkChanges": 40,
+      "startChanges": 0,
+      "walkers": 1301,
+      "minimumMarginM": 0.1696,
+      "closest": "c1160-houses-dmh7y8",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "rivoalto-c1160-path-epxe4o.jpg": "?era=c1160&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32876%2C45.43806%2C21.00%2C32.0%2C200.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2027-01-01",
+    "note": {
+      "en": "Shops at Rialto are documented in 1051 and the market is named in 1097. The four shoppers, their movements, the landing boards and the patterns of cultivation are illustrative.",
+      "it": "A Rialto sono documentate botteghe nel 1051 e il mercato è nominato nel 1097. I quattro clienti, i loro movimenti, le tavole degli approdi e la disposizione delle colture sono indicativi."
+    },
+    "record": "/reviews/district-audits/rivoalto-c1160-independent-early-lagoon.json"
+  }
+}

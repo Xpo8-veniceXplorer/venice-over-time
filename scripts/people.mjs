@@ -97,6 +97,19 @@ export class PolygonIndex {
     }
     return undefined
   }
+  /** Whether a disc meets a polygon, including an edge in the next cell. */
+  touches(x, y, radius) {
+    for (let i = Math.floor((x - radius) / 25); i <= Math.floor((x + radius) / 25); i++) {
+      for (let j = Math.floor((y - radius) / 25); j <= Math.floor((y + radius) / 25); j++) {
+        for (const index of this.cells.get(i + ',' + j) ?? []) {
+          const { rings, box } = this.items[index]
+          if (x + radius < box[0] || x - radius > box[2] || y + radius < box[1] || y - radius > box[3]) continue
+          if (inPolygon([x, y], rings) || rings.some(ring => lineDistance([x, y], ring) < radius)) return true
+        }
+      }
+    }
+    return false
+  }
 }
 
 const polygonsOf = geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
@@ -548,7 +561,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
       }
     }
     if (!spot) throw new Error(`${figure.id}: no open ground within ${figure.radiusM ?? 10} m of its recorded place`)
-    add({ id: figure.id, activity: figure.activity, x: spot[0], y: spot[1], bearing: figure.bearing, rule: 'figure', anchor: '',
+    add({ id: figure.id, activity: figure.activity, x: spot[0], y: spot[1], bearing: figure.bearing, rule: 'figure', anchor: figure.anchor ?? '',
       nudgedM: spot[2], reach })
   }
 
@@ -556,10 +569,15 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
   const stats = {}
   // A passer-by keeps to the way that supplied their point: near its line, inside the rule's areas and with their whole
   // reach outside its closed precincts and off the marsh, both where they stand and at every step of their walk.
-  // A resident outside their house has no work on the marsh, so their whole reach keeps off it in the same way.
+  // Residents stay outside the fenced plots. At most half a step separates the nearest sample
+  // from the point of closest approach to a fence, so allow for that along the walk as well.
+  const walkStepM = 0.25
+  const fenced = new PolygonIndex()
+  for (const plot of plots) fenced.add(plot.rings)
   const keepsTo = Object.fromEntries(Object.entries(record.rules ?? {}).filter(([, rule]) => ['ways', 'houses'].includes(rule.anchors))
     .map(([ruleId, rule]) => {
-      if (rule.anchors === 'houses') return [ruleId, (anchor, x, y, reach) => !reachSamples(reach).some(([dx, dy]) => marsh(x + dx, y + dy))]
+      if (rule.anchors === 'houses') return [ruleId, (anchor, x, y, reach) =>
+        !fenced.touches(x, y, Math.hypot(reach + clearanceM, walkStepM / 2)) && !reachSamples(reach).some(([dx, dy]) => marsh(x + dx, y + dy))]
       const { lines, areas, closed } = wayGround(rule)
       const tolerance = wayTolerance(rule)
       return [ruleId, (anchor, x, y, reach) => lineDistance([x, y], lines[anchor.line]) <= tolerance && Boolean(areas.at(x, y)) &&
@@ -584,7 +602,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
   // keep their own samples.
   const target = cityTarget(record.edition)
   const counts = (/** @type {string} */ anchor, /** @type {number} */ x, /** @type {number} */ y) => inEditionCity(record.edition, anchor, x, y)
-  let fixed = (record.figures ?? []).filter(({ coordinate }) => inCity(...toLocal(coordinate))).length, crowding = 0
+  let fixed = (record.figures ?? []).filter(({ anchor, coordinate }) => counts(anchor, ...toLocal(coordinate))).length, crowding = 0
   for (const [ruleId, rule] of Object.entries(record.rules ?? {})) {
     for (const anchor of anchorsOf[ruleId].filter(({ id, x, y }) => counts(id, x, y))) {
       const [low, working, high] = anchor.count ?? rule.count
@@ -638,7 +656,9 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
           for (let tries = 0; tries < 40 && !spot; tries++) {
             const [x, y] = rounded(Math.min(...xs) + unitHash(key + 'x' + tries) * (Math.max(...xs) - Math.min(...xs)),
               Math.min(...ys) + unitHash(key + 'y' + tries) * (Math.max(...ys) - Math.min(...ys)))
-            const inside = [[0, 0], [reach, 0], [-reach, 0], [0, reach], [0, -reach]].every(([dx, dy]) => inPolygon([x + dx, y + dy], anchor.plot.rings))
+            // Measure to the actual edges. Four compass points miss a hoe crossing a diagonal fence.
+            const inside = inPolygon([x, y], anchor.plot.rings) &&
+              anchor.plot.rings.every(ring => lineDistance([x, y], ring) >= reach + clearanceM)
             if (inside && clear(x, y, reach)) spot = [x, y]
           }
         } else {
@@ -707,7 +727,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     const city = Boolean(record.rules[person.rule]?.crowd) && (counts(anchor.id, anchor.x, anchor.y) || inCity(person.x, person.y))
     const length = direction => {
       let distance = 0
-      for (let d = 0.25; d <= maxWalk; d += 0.25) {
+      for (let d = walkStepM; d <= maxWalk; d += walkStepM) {
         const [x, y] = point(person, direction * d)
         if (Math.hypot(x - anchor.x, y - anchor.y) > anchor.radius || !open(x, y, person.reach) || (dry && marsh(x, y)) ||
           (keepsTo[person.rule] && !keepsTo[person.rule](anchor, x, y, person.reach)) || (city && !counts(anchor.id, x, y))) break
@@ -719,6 +739,17 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
     }
     const forward = length(1), back = length(-1)
     if (Math.max(forward, back) >= 2) person.walkM = forward >= back ? forward : -back
+  }
+  // Give the selected market workers their checked lanes after sampling, so a queue doesn't move the rest of the crowd.
+  // The full paths, working poses and shared loads are checked together in people-ground.test.js.
+  for (const { actors } of record.encounters ?? []) {
+    for (const { id, coordinate, bearing, walkM } of actors) {
+      const person = placed.find(p => p.id === id)
+      if (!person) throw new Error(`${id}: missing participant in ${record.edition}`)
+      if (coordinate) [person.x, person.y] = toLocal(coordinate)
+      if (bearing !== undefined) person.bearing = bearing
+      if (walkM !== undefined) person.walkM = walkM
+    }
   }
   return { people: placed, stats, city: { target, scale: +scale.toFixed(4), placed: placed.filter(({ x, y, anchor }) => counts(anchor, x, y)).length,
     leftOut: surplus.size } }

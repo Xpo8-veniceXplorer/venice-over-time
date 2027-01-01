@@ -64,6 +64,7 @@ const earlyPlaces = [
   ['early-burano', 'Burano', 'c840'],
   ['early-mazzorbo', 'Mazzorbo', 'c1000'],
   ['early-murano', 'Murano', 'c540'],
+  ['early-san-nicolo-al-lido', 'San Nicolò al Lido', 'c1100'],
   ['early-malamocco', 'Malamocco attuale', 'c840'],
   ['early-san-secondo', 'San Secondo', 'c1100'],
   ['early-san-clemente', 'San Clemente', 'c1160'],
@@ -74,6 +75,7 @@ const earlyPlaces = [
   ['early-cittanova', 'Sito di Cittanova', '421'],
   ['early-equilo', 'Equilo', '421'],
   ['early-sant-ilario', 'Sant’Ilario', 'c840'],
+  ['early-brondolo', 'Brondolo', 'c840'],
 ]
 
 test('compare registered maps, change dates, reopen a shared camera, and use Back', async ({
@@ -384,7 +386,7 @@ test('the Italian index preserves historic places, dates, and sources without Ja
     )
     await expect(torcello.locator('section h3')).toHaveText([
       '421 · Frequentazione tardoromana a Torcello',
-      '540 circa · Il primo quartiere portuale',
+      '540 circa · L’abitato prima del battistero',
       '700 circa · Dal magazzino alle abitazioni lignee',
       '840 circa · Le abitazioni precedenti e il sito episcopale',
       '1000 circa · La cattedrale del vescovo Valerio',

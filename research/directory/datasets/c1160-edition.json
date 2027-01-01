@@ -122,14 +122,19 @@
       "it": "Persone al lavoro nel 1160 circa"
     },
     "summary": {
-      "en": "The kinds of work the c. 1160 edition draws (gardener, herder, porter, pedestrian), each with its form, its dates and graded footprint, height, appearance and date, as at c. 1120; the rules that place them in the gardens and pens of the conjectural settlement and at and round the Rialto market, with the grade of the position each gives; and what the layer leaves out.",
-      "it": "I lavori che l’edizione del 1160 circa disegna (ortolano, pastore, facchino, pedone), ciascuno con la forma, le date e i gradi di impronta, altezza, aspetto e data, come nel 1120 circa; le regole che li collocano negli orti e nei recinti dell’insediamento congetturale e al mercato di Rialto e intorno a esso, con il grado della posizione che ciascuna dà; e ciò che lo strato lascia fuori."
+      "en": "The record places residents and workers in the settlement and porters and shoppers at Rialto. Four shoppers form a short queue and disperse. Its size and the paths are illustrative.",
+      "it": "La scheda colloca abitanti e lavoratori nell’insediamento e facchini e clienti a Rialto. Quattro clienti formano una breve fila e si disperdono. La lunghezza della fila e i percorsi sono indicativi."
     },
     "editions": [
       "c1160"
     ],
-    "areas": [],
-    "places": [],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "ponte-di-rialto"
+    ],
     "licence": "CC-BY-4.0"
   }
 ]

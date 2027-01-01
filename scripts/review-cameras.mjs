@@ -7,6 +7,7 @@ import { chromium } from '@playwright/test'
 import { editions, legacyEditions, places, placesForEra } from '../src/catalog.js'
 import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyReviewRows } from '../src/early-review.js'
+import { earlyWorkView } from '../src/early-work-views.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera, islandOrbit, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
@@ -29,15 +30,22 @@ const lagoonCameras = {
     boundary: {center:[12.46167,45.50336], zoom:13.2, pitch:22, bearing:0},
   },
   'lido-mainland-edge': {
-    // Both modeled inlets fit the release viewport within its camera bounds.
-    overview: {center:[12.380,45.394], zoom:11.66, pitch:25, bearing:0},
-    boundary: {center:[12.293,45.418], zoom:13.1, pitch:22, bearing:0},
+    // Keep both inlets in view without tilting the far corners beyond the lagoon frame.
+    overview: {center:[12.380,45.394], zoom:11.66, pitch:0, bearing:0},
+    boundary: {center:[12.293,45.418], zoom:13.3, pitch:22, bearing:0},
   },
 }
 const lagoonAnchors = {
   rivoalto: {overview:'ponte-di-rialto', boundary:'ponte-di-rialto'},
   'northern-lagoon': {overview:'early-torcello', boundary:'early-ammiana'},
   'lido-mainland-edge': {overview:'early-malamocco', boundary:'early-fusina'},
+}
+const workAnchors = {
+  rivoalto: ['early-olivolo', 'palazzo-ducale', 'ponte-di-rialto'],
+  'san-polo': ['ponte-di-rialto', 'basilica-dei-frari'],
+  'san-marco': ['palazzo-ducale'],
+  'northern-lagoon': ['early-torcello', 'early-murano'],
+  'lido-mainland-edge': ['early-san-nicolo-al-lido'],
 }
 const piazzaNorthCamera = {center:[12.33803,45.43428], zoom:17.4, pitch:52, bearing:328}
 const piazzaNorthCaptions = {
@@ -123,9 +131,10 @@ function earlyRecord(row, era) {
   const area = areaId === lidoMainlandArea && lidoMainlandAreaEditions.includes(eraId) ? areaId : ''
   const photos = []
   function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true, arcades = undefined, frame = '' } = {}) {
-    const anchor = area ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
+    const selectedArea = district && area
+    const anchor = selectedArea ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
     photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
-      place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption,
+      place:anchor?.id || '', ...(selectedArea && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption,
       ...(arcades !== undefined && {arcades}), ...(frame && {frame})})
   }
   for (const approach of ['overview','boundary']) {
@@ -141,6 +150,11 @@ function earlyRecord(row, era) {
     }
     add(approach, camera, caption, {place:lagoonAnchors[areaId]?.[approach], frame})
   }
+  for (const place of workAnchors[areaId] ?? []) {
+    const work = earlyWorkView(eraId, place)
+    if (work) add('work-' + place, work.camera,
+      `${work.label.en}. The people, movements and loads are illustrative.`, { place, district:false })
+  }
   if (areaId === 'rivoalto' && eraId === '421') {
     for (const water of ['low','high']) {
       add(water + '-water', lagoonCameras.rivoalto.overview,
@@ -150,9 +164,12 @@ function earlyRecord(row, era) {
   if (areaId === 'northern-lagoon') {
     if (era.year <= 540) {
       const church = eraId === '421'
-        ? 'A separate marker locates the possible episcopal church near Via Sant’Eliodoro.'
+        ? 'An outline locates the possible episcopal church near Via Sant’Eliodoro.'
         : 'The episcopal hall uses excavated dimensions at an approximate location. A shaded area marks the Ghiacciaia survey locality, east of Campo Rialto.'
       add('altinum', comparisonCameras.altinum, `${altinumMarkers} ${church}`, { place:'early-altinum' })
+      if (eraId === '421') add('hall-foundations', {center:[12.39982,45.54632], zoom:18, pitch:25, bearing:0},
+        'The outline marks the possible episcopal church. Its position and the width of the band are approximate. The interior is left open.',
+        { place:'early-altinum', district:false })
     }
     if (eraId === 'c700' || eraId === 'c840') {
       add('altinum', comparisonCameras.altinum, eraId === 'c700'
@@ -170,7 +187,7 @@ function earlyRecord(row, era) {
     }
     add('torcello', comparisonCameras.torcello, {
       421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
-      c540: 'The stone quay appears only under the earlier dating. The warehouse belongs to a later phase.',
+      c540: 'A marker west of the later basilica locates inhabited ground. The stone quay appears only under the earlier dating. The warehouse belongs to a later phase.',
       c700: 'The quay and the warehouse mark the harbour in the default reading. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
       c840: 'The early church floor and baptistery site mark the episcopal phase. The later church floor attributed to 864–867 follows this view.',
       c1000: 'The fixed view shows Torcello before the cathedral rebuilding begun in 1008.',
@@ -218,11 +235,17 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     if (/\/(modern\/|city\/(tiles\/|revisions\.geojson$)|roofscape\/)/.test(path)) modernRequests.push(path)
   }
   if (water) page.on('request', watchRequests)
+  const work = approach.startsWith('work ')
   try {
-    const response = await page.goto(link.href, {waitUntil:'domcontentloaded'})
+    // The static pose makes two captures comparable. People load separately from the terrain.
+    if (work) await page.emulateMedia({reducedMotion:'reduce'})
+    const [people, response] = await Promise.all([
+      work && page.waitForResponse(r => new URL(r.url()).pathname.endsWith(`/city/people/${eraId}.json`)),
+      page.goto(link.href, {waitUntil:'domcontentloaded'}),
+    ])
     if (!response?.ok()) throw new Error(`Saved view unavailable: ${link.href}`)
     const geography = page.locator('#geography[aria-busy="false"]')
-    await geography.waitFor({timeout:30000})
+    await geography.waitFor()
     await geography.locator('canvas.maplibregl-canvas').waitFor()
     if (await page.locator('#map-status').isVisible()) throw new Error(await page.locator('#map-status').innerText())
     const shown = new URL(page.url()).searchParams
@@ -230,6 +253,11 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
         await page.locator('[data-mode="3d"]').getAttribute('aria-pressed') !== 'true' ||
         ['place', 'area', 'cam', 'frame', 'trace', 'arcades'].some(key => shown.get(key) !== link.searchParams.get(key))) {
       throw new Error(`Saved view changed on reopening: ${link.href}\nOpened ${page.url()}`)
+    }
+    if (work) {
+      if (!people.ok() || await people.finished() || await page.locator('#people-toggle').getAttribute('aria-pressed') !== 'true')
+        throw new Error('Missing workers in ' + link.href)
+      await page.evaluate(() => new Promise(resolve => globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(resolve))))
     }
     if (trace) await page.locator('#review-key [data-open-trace]').filter({hasText:trace}).waitFor()
     const area = await geography.boundingBox()
@@ -272,6 +300,7 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     return {approach, file, ...(frame ? {frame} : {camera}), url:link.href, ...(source && {source}), ...(caption && {caption}), ...early}
   } finally {
     if (water) page.off('request', watchRequests)
+    if (work) await page.emulateMedia({reducedMotion:null})
   }
 }
 
@@ -291,6 +320,8 @@ export async function generateReviewGallery(address, directory, plan = plannedRe
   const records = []
   try {
     const page = await browser.newPage({viewport})
+    // On a shared software renderer the dense market and its people can take over 30 seconds to draw.
+    page.setDefaultTimeout(120000)
     for (const {photos, ...record} of plan) {
       const captures = []
       for (const photo of photos) captures.push(await capture(page, base, root, record.era, photo))

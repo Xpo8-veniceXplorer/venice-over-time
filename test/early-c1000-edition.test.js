@@ -123,6 +123,9 @@ test('southern lagoon locators separate the people of 996 and the tithe lists fr
     for (const n of [403, 410, 411]) assert.ok(chapter.includes('bsb10004159?page=' + n))
     const island = card('c1000', 'early-poveglia')
     assert.match(island, /996.*Orso.*Giovanni.*Martino.*29.*San Zaccaria.*de Pupilia/s)
+    assert.match(island, locale === 'it'
+      ? /canone annuo.*1\.000 muggini e 100 anguille.*non indica il luogo di sbarco.*singola pescata/s
+      : /annual rent.*1,000 grey mullet and 100 eels.*no landing place.*single catch/s)
     assert.ok(island.includes('documenti-veneziani-venezia-30/'))
     assert.ok(!placesForEra('c840', locale).some(place => place.id === 'early-poveglia'))
     const { coordinate } = placeForEra('c1000', 'early-poveglia', locale)

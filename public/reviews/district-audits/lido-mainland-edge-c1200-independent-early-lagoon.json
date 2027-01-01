@@ -1,0 +1,99 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1200",
+  "key": "lido-mainland-edge/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2026-12-31",
+  "note": {
+    "en": "The Romanesque basilica stands on the Lido. Excavations support the central and southern apses. The northern apse is inferred. The monk’s account of a tower for the relics gives no usable location, and the model omits it. The curved clay tiles are inferred by comparison with Torcello.",
+    "it": "La basilica romanica sorge sul Lido. Gli scavi documentano le absidi centrale e meridionale. Quella settentrionale è ipotetica. Il racconto del monaco sulla torre per le reliquie non permette di localizzarla e il modello la omette. I coppi sono ipotizzati per confronto con Torcello."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1200-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/lido-mainland-edge-c1200-independent-final-recheck.json",
+    "status": "passed",
+    "date": "2026-11-28"
+  },
+  "method": {
+    "en": "I compared the two revisions, the previous shore review, the survey and historical study, the tower extracts, both language cards, the mapped geometry and the two shipped carriers. I inspected all three supplied captures.",
+    "it": "Ho confrontato le due revisioni, la precedente verifica della riva, il rilievo e lo studio storico, gli estratti sulla torre, le schede nelle due lingue, le geometrie e i due portatori pubblicati. Ho esaminato tutte e tre le immagini fornite."
+  },
+  "images": [
+    "lido-mainland-edge-c1200-boundary.jpg",
+    "lido-mainland-edge-c1200-overview.jpg",
+    "lido-mainland-edge-c1200-place.jpg"
+  ],
+  "features": [
+    {
+      "id": "early-san-nicolo-al-lido",
+      "sources": [
+        "src/early-editions.js",
+        "san-nicolo-survey",
+        "san-nicolo-registration"
+      ],
+      "checked": "The grade-C pin lies inside the nave near the west front. Both c. 1200 cards distinguish the reconstructed northern apse and link to the correct basilica record.",
+      "decision": "passed"
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "sources": [
+        "src/early-san-nicolo.js",
+        "research/notes/early/san-nicolo.md",
+        "san-nicolo-survey",
+        "translatio-nicolai-278",
+        "paolino-san-nicolo"
+      ],
+      "checked": "The stepped three-aisled form follows the survey. All six building attributes are C. The disputed relic tower, later tower symbol and seventeenth-century church add no geometry.",
+      "decision": "The roof covering is a grade C inference. Its actual form remains uncertain."
+    },
+    {
+      "id": "island-nicolo",
+      "sources": [
+        "research/data/island-people.json",
+        "public/city/people/c1200.json",
+        "san-nicolo"
+      ],
+      "checked": "Both illustrative carriers retain their positions and six-metre walks. The revised bilingual explanation qualifies the channel and deliveries as inferred.",
+      "decision": "passed"
+    }
+  ],
+  "checksRun": [
+    "The pin and every basilica outline vertex lie on the Lido shore at low, working and high water.",
+    "Both language cards contain all six evidence links. The survey and historical study were accessible.",
+    "The overview, boundary and close-up show no new displacement or overlap. The close-up shows the stepped basilica without a tower.",
+    "Both carrier paths stay on land at all three levels and at least 85 m from the pin."
+  ],
+  "limits": [
+    "The captures show working water only. I checked other levels and carrier motion numerically. The oblique close-up does not expose every apse equally.",
+    "The tower assessment uses the repository’s transcribed witnesses and editorial note."
+  ],
+  "corrections": [
+    {
+      "issue": "The note graded the roof covering D while both evidence cards graded it C.",
+      "result": "The note now follows the C comparison to Torcello. The actual roof covering remains unknown.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2026-12-31",
+      "commit": "3711f3715cebb9d2e0ba7e3160b34dab08fe6cae",
+      "status": "passed",
+      "checksRun": [
+        "Verified the grade and material against both c. 1200 roof records and the six building grades.",
+        "The note retains uncertainty about the pitch, apse roofs and choice of tiles."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2026-12-31",
+    "note": {
+      "en": "The Romanesque basilica stands on the Lido. Excavations support the central and southern apses. The northern apse is inferred. The monk’s account of a tower for the relics gives no usable location, and the model omits it. The curved clay tiles are inferred by comparison with Torcello.",
+      "it": "La basilica romanica sorge sul Lido. Gli scavi documentano le absidi centrale e meridionale. Quella settentrionale è ipotetica. Il racconto del monaco sulla torre per le reliquie non permette di localizzarla e il modello la omette. I coppi sono ipotizzati per confronto con Torcello."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1200-independent-early-lagoon.json"
+  }
+}

@@ -10,7 +10,8 @@
 // and their reed fish fences and the fences round their gardens and pens follow the ground along their whole run.
 import maplibregl from 'maplibre-gl'
 import {
-  BufferGeometry, DoubleSide, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, ShapeUtils, Vector2,
+  BufferAttribute, BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Group, LinearFilter, LinearMipmapLinearFilter,
+  LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, RepeatWrapping, ShapeUtils, Vector2,
 } from 'three'
 import { conjecturalTone, loadEarlyBlocks, notApplicableColour } from './early-block-groups.js'
 import { earlyCrewBatch } from './early-boat-crews.js'
@@ -178,24 +179,39 @@ function along(points, step) {
   return out
 }
 
-/** Rows of points over a rectangle whose corners run a, b, c, d, at most `step` metres apart along each side.
- * @param {number[][]} corners @param {number} step */
-function grid([a, b, , d], step) {
-  const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - a[0], d[1] - a[1]]
-  const [m, n] = [u, v].map(side => Math.max(1, Math.ceil(Math.hypot(side[0], side[1]) / step)))
-  return Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) =>
-    [a[0] + u[0] * i / m + v[0] * j / n, a[1] + u[1] * i / m + v[1] * j / n]))
-}
-
-/** Triangles over rows of grid points, each point at its own height. @param {number[][][]} rows
- * @param {(x: number, y: number) => number} height */
-function sheet(rows, height) {
+/** A plank landing from the water end (a–d) to the bank (b–c). The six boards and shallow V joints
+ * illustrate the timber deck in settlement-700-840.md. No household landing has measured planks.
+ * @param {number[][]} ring @param {(x: number, y: number) => number} height
+ * @param {number[]} shades One light level per strip of the timber deck. */
+function landingDeck([a, b, c, d], height, shades) {
+  const between = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
+  const steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / groundStep)
+  const rows = Array.from({ length: steps + 1 }, (_, i) => {
+    const left = between(a, b, i / steps), right = between(d, c, i / steps)
+    const at = (t, depth = 0) => {
+      const [x, y] = between(left, right, t)
+      return [x, y, height(x, y) - depth]
+    }
+    const row = [at(0)]
+    for (let j = 1; j < 6; j++) {
+      const t = j / 6
+      row.push(at(t - 0.01), at(t, 0.03), at(t + 0.01))
+    }
+    row.push(at(1))
+    return row
+  })
+  // Omit a cross section where every board follows the slope to within a centimetre.
+  const sections = rows.filter((row, i) => !i || i === steps || row.some(([, , z], j) =>
+    Math.abs(z - (rows[i - 1][j][2] + rows[i + 1][j][2]) / 2) > 0.01))
   const out = []
-  const at = ([x, y]) => [x, y, height(x, y)]
-  for (let i = 0; i < rows.length - 1; i++) {
-    for (let j = 0; j < rows[i].length - 1; j++) {
-      const [p, q, r, t] = [rows[i][j], rows[i + 1][j], rows[i + 1][j + 1], rows[i][j + 1]].map(at)
+  for (let i = 1; i < sections.length; i++) {
+    const before = sections[i - 1], after = sections[i]
+    for (let j = 0; j < before.length - 1; j++) {
+      const [p, q, r, t] = [before[j], after[j], after[j + 1], before[j + 1]]
       out.push(...p, ...q, ...r, ...p, ...r, ...t)
+      // A board, then the two faces of a groove. Less light reaches the recess
+      // even when sunlight falls along it and both faces have the same tone.
+      shades.push(j % 3 === 0 ? 255 : 170)
     }
   }
   return out
@@ -372,6 +388,52 @@ function restingHull(outline, freeboard, groundAt) {
   }
 }
 
+// Two metres of wattle or upright stakes. Shade the existing strips so every pick still finds the plot,
+// and let mipmaps merge the fine detail back into the conjectural material tone at a distance.
+function plotFence(surface, { positions, owners }, woven) {
+  const width = 128, height = 64
+  const data = new Uint8Array(width * height * 4)
+  const turn = 2 * Math.PI
+  let sum = 0
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const u = (x + 0.5) / width, v = (y + 0.5) / height
+      // The rods pass alternately in front of and behind each upright. A stock pen has no crossbars.
+      const post = (woven ? 6 : 16) * u + 0.09 * Math.sin(turn * (3 * u + v * 0.4))
+      const rod = 11 * v + 0.14 * Math.sin(turn * (2 * u + v))
+      const upright = !woven || (Math.abs(post - Math.round(post)) < 0.12 && (Math.round(post) + Math.floor(rod)) % 2 === 0)
+      const strand = upright ? (woven ? 4 * post + 0.5 : post) : rod
+      const light = Math.sin(Math.PI * (strand - Math.floor(strand)))
+      const tone = Math.round(116 + 113 * light + 16 * Math.sin(turn * (5 * u + (woven ? 3 : 0.1) * v)))
+      data.set([tone, tone, tone, 255], (y * width + x) * 4)
+      sum += tone
+    }
+  }
+  const map = new DataTexture(data, width, height)
+  map.wrapS = RepeatWrapping
+  map.magFilter = LinearFilter
+  map.minFilter = LinearMipmapLinearFilter
+  map.generateMipmaps = true
+  map.needsUpdate = true
+  surface.material.map = map
+  surface.material.color.multiplyScalar(255 * width * height / sum)
+
+  // Each pair of triangles runs from one foot to the next (fenceTriangles). Measure along the
+  // run in plan, and from foot to top at either end, so the weave follows the bank round corners.
+  const uv = new Uint16Array(positions.length / 3 * 2)
+  const units = 1024 // one complete repeat, in units of about 2 mm
+  map.repeat.x = 1 / units
+  let start = 0
+  for (let i = 0; i < positions.length; i += 18) {
+    if (owners[i / 9] !== owners[i / 9 - 1]) start = 0
+    const length = Math.hypot(positions[i + 3] - positions[i], positions[i + 4] - positions[i + 1])
+    const end = start + Math.round(length * units / 2)
+    uv.set([start, 0, end, 0, end, 1, start, 0, end, 1, start, 1], i / 18 * 12)
+    start = end % units
+  }
+  surface.geometry.setAttribute('uv', new BufferAttribute(uv, 2))
+}
+
 function mesh({ positions, owners }, ids, colour, roughness, name) {
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
@@ -417,6 +479,8 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
   const fences = new Map()
   // The rowers and paddlers of the boats under way (early-boat-crews.js).
   const crews = earlyCrewBatch(blocks.edition, grade)
+  /** @type {number[]} */
+  const deckShades = []
   /** @type {number[]} */
   const ink = []
   /** @type {number[]} */
@@ -536,7 +600,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       const owner = ids.push(String(properties.id)) - 1
       const ring = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].map(local)
       const height = Number(properties.height)
-      add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), sheet(grid(ring, groundStep), (x, y) => groundAt(x, y) + height), owner)
+      add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), landingDeck(ring, (x, y) => groundAt(x, y) + height, deckShades), owner)
       // Where the bank folds more sharply between two samples than the sides reach under it, as at a quay's drop, feet
       // are added between them, down to a few centimetres apart.
       add(unitWalls, 'conjectural-' + properties.wall, upright(follow(along(ring, landingStep), foot + 0.05, false, 0.02, [1, 2, 3, 4, 5, 6, 7].map(k => k / 8)),
@@ -595,7 +659,18 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     for (const [key, batch] of [...meshes].sort(([a], [b]) => a.localeCompare(b))) {
       if (!batch.positions.length) continue
       const { colour, roughness } = finish(key)
-      group.add(mesh(batch, ids, colour, roughness, `early-${part}-${key}`))
+      const surface = mesh(batch, ids, colour, roughness, `early-${part}-${key}`)
+      if (meshes === roofs && key === 'conjectural-timber') {
+        // The landing decks share a single mesh. Each strip is two triangles, with RGB at each corner.
+        const rgb = new Uint8Array(deckShades.length * 18)
+        deckShades.forEach((shade, i) => rgb.fill(shade, i * 18, (i + 1) * 18))
+        surface.geometry.setAttribute('color', new BufferAttribute(rgb, 3, true))
+        surface.material.vertexColors = true
+      }
+      if (meshes === fences && (key === 'conjectural-woven-branches' || key === 'conjectural-timber')) {
+        plotFence(surface, batch, key === 'conjectural-woven-branches')
+      }
+      group.add(surface)
     }
   }
   if (crews.positions.length) group.add(crews.mesh(ids))
@@ -656,6 +731,7 @@ export function earlyBlockRoofs({ eraId, grade = '', water = 'working', ground, 
       group.traverse(part => {
         if (part instanceof Mesh || part instanceof LineSegments) {
           part.geometry.dispose()
+          part.material.map?.dispose()
           part.material.dispose()
         }
       })

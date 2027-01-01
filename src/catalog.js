@@ -303,6 +303,32 @@ const earlyCityAnchors = {
     }),
   },
   c1346: {
+    'basilica-dei-frari': anchor('Santa Maria Gloriosa dei Frari', 'Santa Maria Gloriosa dei Frari', 'structure', {
+      text: {
+        en: 'The friars date the start of the Gothic church to about 1330, beginning at the apses. Another account puts it around 1340. The friars say work stopped for lack of funds and resumed around 1407. They give no date for the start of the pause. The stonecutters illustrate a possible working day here.',
+        it: 'Secondo i frati il cantiere della chiesa gotica iniziò intorno al 1330, a partire dalle absidi. Un altro racconto lo fa risalire al 1340 circa. I frati riferiscono che i lavori si fermarono per mancanza di fondi e ripresero intorno al 1407. Non precisano quando iniziò la pausa. I tagliapietra illustrano una possibile giornata di lavoro.',
+      },
+      source: 'Franciscan friars · The Frari',
+      sourceIt: 'Frati Minori Conventuali · I Frari',
+      url: 'https://www.basilicadeifrari.it/frati-minori-conventuali/',
+      citations: [{
+        title: { en: 'Corvinus · The Frari (2017)', it: 'Corvinus · I Frari (2017)' },
+        url: 'https://corvinus.nl/2017/09/16/venice-santa-maria-gloriosa-dei-frari/',
+      }],
+    }),
+    'palazzo-ducale': anchor('Palazzo Ducale', 'Palazzo Ducale', 'structure', {
+      text: {
+        en: 'Rebuilding began around 1340 on the wing facing the Bacino di San Marco. Capitals from this work survive in the palace museum. The wing facing the Piazzetta would follow in 1424. The stone delivery and its exact position are imagined.',
+        it: 'La ricostruzione iniziò intorno al 1340 dall’ala affacciata sul Bacino di San Marco. Il museo del palazzo conserva capitelli di questa fase. I lavori sull’ala verso la Piazzetta sarebbero iniziati nel 1424. La consegna della pietra e il punto preciso sono immaginati.',
+      },
+      source: 'MUVE · Palazzo Ducale, building and history',
+      sourceIt: 'MUVE · Palazzo Ducale, edificio e storia',
+      url: 'https://palazzoducale.visitmuve.it/en/building-and-history/',
+      citations: [{
+        title: { en: 'MUVE · Museo dell’Opera, Room I', it: 'MUVE · Museo dell’Opera, Sala I' },
+        url: 'https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf',
+      }],
+    }),
     'ponte-delle-guglie': anchor('Timber bridge at the Guglie crossing', 'Ponte ligneo al sito delle Guglie', 'structure', {
       text: {
         en: 'Tassini dates a timber crossing of the Cannaregio Canal to 1285. The model estimates its span, deck height and approaches.',
@@ -396,7 +422,8 @@ function buildPlaceLists(locale) {
       const { name, type, observation, ...placement } = entry
       return [{
         ...place, ...placement, name: name[locale], type,
-        aliases: medieval ? [] : [name.en, name.it, ...(earlySearchNames[place.id] ?? [])].filter(alias => alias !== name[locale]),
+        aliases: medieval ? (place.name === name[locale] ? place.aliases : [])
+          : [name.en, name.it, ...(earlySearchNames[place.id] ?? [])].filter(alias => alias !== name[locale]),
         district: medieval ? place.district : 'Rivoalto',
         observations: [{
           year: era.year, title: name, text: { en: era.depiction, it: era.depictionIt },

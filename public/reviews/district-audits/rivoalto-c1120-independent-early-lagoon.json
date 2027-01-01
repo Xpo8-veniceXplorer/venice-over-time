@@ -1,0 +1,179 @@
+{
+  "area": "rivoalto",
+  "edition": "c1120",
+  "key": "rivoalto/c1120",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2027-01-01",
+  "note": {
+    "en": "At Rialto around 1120, one porter lifts a bale and another walks back empty-handed on a separate lane. A deed of May 1097 names the market. The porters, routes and load are illustrative. Garden beds, worn pens, fences and landing planks show likely uses, not recorded layouts.",
+    "it": "A Rialto intorno al 1120 un facchino solleva una balla e un altro torna a mani vuote su un percorso distinto. Un atto del maggio 1097 nomina il mercato. Facchini, percorsi e carico sono illustrativi. Aiuole, recinti calpestati, graticci e tavole degli approdi suggeriscono usi probabili, non assetti documentati."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1120-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c1120-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared the two commits, viewed all nine captures, queried the c. 1120 data, measured both lanes and read the cited passages in Agazzi and Romanin.",
+    "it": "Confronto dei due commit, esame delle nove immagini, interrogazione dei dati del 1120 circa, misura dei due percorsi e lettura dei passi citati di Agazzi e Romanin."
+  },
+  "images": [
+    "rivoalto-c1120-boundary.jpg",
+    "rivoalto-c1120-landings.jpg",
+    "rivoalto-c1120-overview.jpg",
+    "rivoalto-c1120-planks.jpg",
+    "rivoalto-c1120-plots.jpg",
+    "rivoalto-c1120-work-ponte-di-rialto-mobile.png",
+    "rivoalto-c1120-work-ponte-di-rialto-reader.png",
+    "rivoalto-c1120-work-ponte-di-rialto-record.png",
+    "rivoalto-c1120-work-ponte-di-rialto.jpg"
+  ],
+  "detailViews": {
+    "rivoalto-c1120-plots.jpg": "?era=c1120&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32895%2C45.43657%2C20.50%2C38.0%2C337.0",
+    "rivoalto-c1120-landings.jpg": "?era=c1120&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33916%2C45.43762%2C18.00%2C25.0%2C0.0",
+    "rivoalto-c1120-planks.jpg": "?era=c1120&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33916%2C45.43762%2C21.00%2C38.0%2C306.0"
+  },
+  "features": [
+    {
+      "id": "c1120-rialto-market-3miu5q",
+      "sources": [
+        "agazzi-2023",
+        "romanin-1853",
+        "research/data/people/c1120.json",
+        "src/early-work-motion.js"
+      ],
+      "checked": "The carrier lifts the bale before walking along a 6 m lane at 205° and returns it to the starting place. Position, footprint, height, appearance and date carry C. Roof is inapplicable.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1120-rialto-market-l9nzni",
+      "sources": [
+        "agazzi-2023",
+        "romanin-1853",
+        "research/data/people/c1120.json",
+        "src/people-evidence.js"
+      ],
+      "checked": "6 m lane at 25°, opposite direction, no load. Same sources and limits.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1120 Rivoalto landings (1,253)",
+      "sources": [
+        "research/data/early-settlement-c1120.geojson",
+        "src/early-block-roofs.js",
+        "research/notes/early/settlement-700-840.md"
+      ],
+      "checked": "Six-board decks on unchanged placements. All have four corners and run from the water end to their house. Plank count and width stated as illustrative.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1120 Rivoalto gardens (1,418) and pens (247)",
+      "sources": [
+        "research/data/early-settlement-c1120.geojson",
+        "src/early-style.js",
+        "src/early-textures.js",
+        "src/early-reader.js"
+      ],
+      "checked": "Each use has its own surface and fence. No Rivoalto vineyard at this date. Two gardens and one pen are marsh at high water and are hidden then. Limits given in both languages.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1120 gardener hoe",
+      "sources": [
+        "bortolami-agriculture",
+        "research/notes/city/people-at-work.md"
+      ],
+      "checked": "12 cm blade follows an inland Belmonte comparison (not reopened). The card calls the tool size illustrative.",
+      "decision": "passed"
+    }
+  ],
+  "checksRun": [
+    "The settlement and site files are unchanged. The two carriers have revised bearings.",
+    "The lanes are 2.89 m apart at their closest. The initial review measured a gap of 1.71 m between the swept bodies and 3.22 m to the nearest other person. The nearest stall is 9 m from a lane centre.",
+    "Samples every 0.25 m keep both lanes on open ground, off marsh and within 25 m of the market centre, inside the 50 m limit.",
+    "Romanin pp. 396–397 records the May 1097 row of shops ‘in mercato de Rivoalto’ next to the Gradenigo shops. Agazzi confirms the earlier shops in 1051 and the 1097 gift.",
+    "Three motion tests and two visibility tests for c. 1120 passed. The reviewer also ran seven plot, three landing and three fence tests.",
+    "Both languages agree on the action, footprint and evidence limits. The scene includes no later bridge, paving or market feature."
+  ],
+  "limits": [
+    "No source records these porters, their routes, load or dress. The card infers continuity of trade from 1097.",
+    "The reviewer checked motion in code and tests. The phone view uses an emulated size and a software renderer.",
+    "The pale blue strip below the desktop place card also appears in the earlier atlas.",
+    "The fence and landing tests use c. 840 or synthetic shapes. The reviewer checked c. 1120 landing shapes separately."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 101 gardeners and 22 herders within their original plots. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "The reach and endpoint checks cover 1,188 workers. Two earlier contacts at Sant’Antonin and Angelo Raffaele are resolved. The nearest vertex is more than 0.17 m from the fence.",
+        "The three views show no intersections. The two market carriers retain their positions."
+      ],
+      "plotWorkers": 1188,
+      "changed": {
+        "gardener": 101,
+        "herder": 22
+      },
+      "nearbyResidents": [],
+      "priorIntersections": [
+        "c1120-gardens-y8tsvc",
+        "c1120-gardens-1793ep"
+      ],
+      "minimumMarginM": 0.1503,
+      "minimumVertexClearanceM": 0.1749,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "rivoalto-c1120-clearance-y8tsvc.jpg": "?era=c1120&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34834%2C45.43439%2C21.00%2C42.0%2C308.0",
+        "rivoalto-c1120-clearance-1793ep.jpg": "?era=c1120&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.31887%2C45.43226%2C21.00%2C42.0%2C82.0",
+        "rivoalto-c1120-clearance-mpbutt.jpg": "?era=c1120&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.35995%2C45.43483%2C21.00%2C42.0%2C68.0"
+      }
+    },
+    {
+      "issue": "26 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 35 walks. Where there is no clear two-metre walk, 14 residents now pause.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 1436 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "At San Zaccaria garden 036, c1120-houses-j24a9s walks three metres in reverse. Sampling the walks a second time at intervals of at most 5 cm gave the same minimum margin.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 1436,
+      "priorBelowMargin": 34,
+      "walkChanges": 35,
+      "startChanges": 1,
+      "walkers": 1168,
+      "minimumMarginM": 0.1759,
+      "closest": "c1120-houses-j24a9s",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "rivoalto-c1120-path-j24a9s.jpg": "?era=c1120&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34256%2C45.43462%2C21.00%2C32.0%2C79.0",
+        "rivoalto-c1120-path-7i7a1n.jpg": "?era=c1120&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33047%2C45.44253%2C21.00%2C32.0%2C333.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2027-01-01",
+    "note": {
+      "en": "At Rialto around 1120, one porter lifts a bale and another walks back empty-handed on a separate lane. A deed of May 1097 names the market. The porters, routes and load are illustrative. Garden beds, worn pens, fences and landing planks show likely uses, not recorded layouts.",
+      "it": "A Rialto intorno al 1120 un facchino solleva una balla e un altro torna a mani vuote su un percorso distinto. Un atto del maggio 1097 nomina il mercato. Facchini, percorsi e carico sono illustrativi. Aiuole, recinti calpestati, graticci e tavole degli approdi suggeriscono usi probabili, non assetti documentati."
+    },
+    "record": "/reviews/district-audits/rivoalto-c1120-independent-early-lagoon.json"
+  }
+}

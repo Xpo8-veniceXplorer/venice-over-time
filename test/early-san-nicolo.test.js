@@ -3,13 +3,17 @@ import test from 'node:test'
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import { Box3, Raycaster, Vector3 } from 'three'
-import { earlyFeatureCard } from '../src/early-reader.js'
+import { normalized, placeForEra } from '../src/catalog.js'
+import { earlyEditions } from '../src/early-editions.js'
+import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyFeatureCard, earlyStory } from '../src/early-reader.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { sanNicoloGroundId, sanNicoloId } from '../src/early-san-nicolo.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 
 const precinctId = 'medieval-lido-san-nicolo-precinct'
+const placeId = 'early-san-nicolo-al-lido'
 
 function inRing([x, y], ring) {
   return ring.slice(1).reduce((inside, [x2, y2], index) => {
@@ -17,6 +21,57 @@ function inRing([x, y], ring) {
     return (y1 > y) !== (y2 > y) && x < x1 + (x2 - x1) * (y - y1) / (y2 - y1) ? !inside : inside
   }, false)
 }
+
+test('the San Nicolò place opens the basilica record in each dated edition in both languages', () => {
+  const evidence = {
+    c1100: ['san-nicolo-history', /1053–1063.*service wing.*ashore.*boat channel.*hypothesis.*No source securely locates a landing/, /1053–1063.*ala di servizio.*a terra.*cavana.*ipotesi.*con certezza un approdo/],
+    c1120: ['san-nicolo-history', /kitchens and refectory.*1496.*east wing.*extended southwards/, /cucine e il refettorio.*1496.*prolungare l’ala orientale verso sud/],
+    c1160: ['san-nicolo-survey', /beam seats.*9 m.*6\.77 m.*no reference level/, /appoggi delle travi.*9 m.*6,77 m.*Non indica il livello di riferimento/],
+    c1200: ['san-nicolo-survey', /north apse is a reconstruction/, /abside nord è ipotetica/],
+    c1346: ['corner-1758-san-nicolo', /Great Council.*1316/, /1316.*Maggior Consiglio/],
+  }
+  for (const locale of ['en', 'it']) {
+    for (const era of earlyEditions(locale)) {
+      const place = placeForEra(era, placeId, locale)
+      if (era.year < 1100) {
+        assert.equal(place, undefined, era.id)
+        continue
+      }
+      const [source, en, it] = evidence[era.id]
+      const { sources } = earlySiteRecord(sanNicoloId, era.id)
+      assert.equal(place.type, 'site')
+      assert.equal(place.positionGrade, 'C')
+      assert.equal(place.recordId, sanNicoloId)
+      assert.equal(place.coordinateSource, sources['san-nicolo-survey'].url)
+      const search = normalized([place.name, ...place.aliases].join(' '))
+      assert.ok(search.includes('san nicolo al lido'))
+      assert.ok(search.includes(locale === 'en' ? 'st nicholas on the lido' : 'basilica di san nicolo'))
+      const [entry] = place.observations
+      assert.equal(entry.year, era.year)
+      assert.equal(entry.url, sources[source].url)
+      assert.match(entry.text[locale], locale === 'en' ? en : it)
+      const card = earlyStory(era, place, entry, { water: 'working' }, locale, '#')
+      assert.ok(card.includes(entry.title[locale]))
+      assert.ok(card.includes(entry.url))
+      assert.ok(card.includes(`data-review-feature="${sanNicoloId}"`))
+      if (era.id === 'c1100') assert.ok(card.includes(sources['san-nicolo-survey'].url))
+    }
+  }
+})
+
+test('the San Nicolò pin sits inside the basilica on dry Lido ground at every water level', () => {
+  for (const era of ['c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
+    const { coordinate } = placeForEra(era, placeId)
+    const basilica = earlySiteFeatures(era).features.find(({ properties }) => properties.id === sanNicoloId)
+    assert.ok(inRing(coordinate, basilica.geometry.coordinates[0]), era)
+    for (const water of ['low', 'working', 'high']) {
+      const { geometry, properties } = earlyLandscape(era, water).features.find(({ properties }) => properties.zone === 'san-nicolo-shore')
+      assert.equal(properties.classification, 'land')
+      const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates]
+      assert.ok(polygons.some(([ring, ...holes]) => inRing(coordinate, ring) && !holes.some(hole => inRing(coordinate, hole))), `${era} ${water}`)
+    }
+  }
+})
 
 test('San Nicolò is a selectable basilica on its own ground in both medieval scenes', () => {
   for (const era of ['c1200', 'c1346']) {
@@ -52,8 +107,8 @@ test('San Nicolò is a selectable basilica on its own ground in both medieval sc
 
 test('the c. 1120 card locates the probable kitchens and distinguishes the later extension', () => {
   for (const [locale, location] of [
-    ['en', /South of the basilica.*east wing probably stood.*may have housed the kitchens.*garden from the north/],
-    ['it', /A sud delle absidi è probabile.*ala orientale.*Forse ospitava le cucine.*orto da nord/],
+    ['en', /South of the basilica.*east wing probably stood.*may have housed the kitchens.*1496.*east wing.*extended southwards.*garden from the north/],
+    ['it', /A sud delle absidi è probabile.*ala orientale.*Forse ospitava le cucine.*1496.*prolungare l’ala orientale verso sud.*orto da nord/],
   ]) {
     const card = earlyFeatureCard(sanNicoloId, 'c1120', undefined, locale)
     assert.match(card, location)

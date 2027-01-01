@@ -17,6 +17,12 @@ test('island work follows the inhabited sites, working fields and gaps in occupa
     const sample = people.map(personPlacement).filter(person => person.rule.startsWith('island-'))
     const present = site => sample.some(person => person.anchor === site)
     assert.equal(present('torcello-quay'), year >= 700 && year <= 1120, id)
+    assert.equal(present('san-nicolo'), year >= 1100 && year <= 1729, id)
+    if (present('san-nicolo')) {
+      const { en, it } = record.rules['island-nicolo'].position.reason
+      assert.match(en, /medieval course is unknown.*16th and 17th centuries.*cloister.*routes are unknown/, id)
+      assert.match(it, /Non se ne conosce il tracciato medievale.*XVI e il XVII secolo.*chiostro.*percorsi.*ignoti/, id)
+    }
     assert.equal(present('murano-donato'), year >= 1200, id)
     assert.equal(present('malamocco'), year >= 1200, id)
     assert.equal(present('burano-martino'), year >= 1500, id)

@@ -1,0 +1,88 @@
+{
+  "area": "san-polo",
+  "edition": "c1200",
+  "key": "san-polo/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2026-12-31",
+  "note": {
+    "en": "Shops are documented near San Silvestro in 1182, and freight boats gathered at Rialto in the 12th and 13th centuries. One porter sets down a bale while another walks a few steps. Their positions, the goods and how they carried them are inferred. Neither movement marks a ferry landing.",
+    "it": "Nel 1182 sono documentate botteghe presso San Silvestro. Nel XII e XIII secolo le barche da carico si concentravano a Rialto. Un facchino posa una balla mentre un altro fa pochi passi. Le posizioni, le merci e il modo di trasportarle sono ipotetici. Nessuno dei due movimenti indica un approdo del traghetto."
+  },
+  "record": "/reviews/district-audits/san-polo-c1200-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/san-polo-c1200-independent-final-recheck.json",
+    "status": "passed",
+    "date": "2026-11-29"
+  },
+  "method": {
+    "en": "I compared the two releases, checked Agazzi’s published account against the bilingual records, inspected all six supplied views and sampled both porters’ movements against the working water, buildings and nearby people.",
+    "it": "Ho confrontato le due versioni e le schede bilingui con lo studio pubblicato di Agazzi. Ho esaminato le sei immagini fornite e verificato a intervalli i movimenti dei due facchini rispetto all’acqua dello scenario di lavoro, agli edifici e alle persone vicine."
+  },
+  "images": [
+    "san-polo-c1200-boundary.jpg",
+    "san-polo-c1200-overview.jpg",
+    "san-polo-c1200-work-ponte-di-rialto-mobile.png",
+    "san-polo-c1200-work-ponte-di-rialto-reader.png",
+    "san-polo-c1200-work-ponte-di-rialto-record.png",
+    "san-polo-c1200-work-ponte-di-rialto.jpg"
+  ],
+  "features": [
+    {
+      "id": "c1200-rialto-market-nga5if",
+      "sources": [
+        "agazzi-2023",
+        "research/data/people/c1200.json",
+        "src/early-work-motion.js",
+        "src/early-work-loads.js"
+      ],
+      "checked": "Agazzi pp. 4 and 6 support freight traffic, unloading access and shops by 1182. Both languages qualify the two-handed gesture, bale size and contents. The stationary porter alone uses the timed action.",
+      "decision": "Accepted as inferred, C for all applicable attributes and N for roof."
+    },
+    {
+      "id": "c1200-rialto-market-dlakmw",
+      "sources": [
+        "public/city/people/c1200.json",
+        "src/people.js",
+        "research/notes/city/people-at-work.md"
+      ],
+      "checked": "The existing back-load carrier retains an independent two-metre walk. Neither porter joins a crossing queue or the San Giacomo group.",
+      "decision": "Accepted as illustrative carrying on the market bank."
+    },
+    {
+      "id": "medieval-rialto-west-bank",
+      "sources": [
+        "research/data/early-medieval.json",
+        "src/early-style.js",
+        "src/early-reader.js",
+        "agazzi-2023"
+      ],
+      "checked": "The close views show dry ground under both porters. The boundary retains the open canal. The alternative boat crossing remains distinct from the later timber bridge. No fish or meat sellers enter the scene.",
+      "decision": "Accepted with the bank edge and surface unresolved."
+    }
+  ],
+  "checksRun": [
+    "Compared cc1e67674 with 2459ed62e. Only the lowering porter’s placement row changed, removing his former walk.",
+    "Sampled 221 frames per porter over 11 seconds. Both remained on open, non-marsh ground. Minimum estimated gaps beyond figure reach were 0.20 m and 0.34 m.",
+    "The bale bottom reached ground at 3 seconds, stayed there through 6 seconds and rose by 8 seconds.",
+    "Inspected overview, boundary, close-up, Italian mobile, English reader and feature record. Water tint stayed clear of both workers at zoom 21."
+  ],
+  "limits": [
+    "The supplied stills show working water and reduced motion. Movement was checked computationally.",
+    "Stature and clothing use comparisons. No dated depiction establishes these porters, their merchandise or their carrying technique."
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2026-12-31",
+    "note": {
+      "en": "Shops are documented near San Silvestro in 1182, and freight boats gathered at Rialto in the 12th and 13th centuries. One porter sets down a bale while another walks a few steps. Their positions, the goods and how they carried them are inferred. Neither movement marks a ferry landing.",
+      "it": "Nel 1182 sono documentate botteghe presso San Silvestro. Nel XII e XIII secolo le barche da carico si concentravano a Rialto. Un facchino posa una balla mentre un altro fa pochi passi. Le posizioni, le merci e il modo di trasportarle sono ipotetici. Nessuno dei due movimenti indica un approdo del traghetto."
+    },
+    "record": "/reviews/district-audits/san-polo-c1200-independent-early-lagoon.json"
+  }
+}

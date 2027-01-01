@@ -1,0 +1,100 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1120",
+  "key": "lido-mainland-edge/c1120",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2026-12-31",
+  "note": {
+    "en": "The pin marks the Romanesque basilica of San Nicolò. The monastery’s east wing may have housed kitchens and a refectory around 1120. A contract of 1496 called for extending the wing southwards to house a refectory.",
+    "it": "Il segnaposto indica la basilica romanica di San Nicolò. Intorno al 1120 l’ala orientale del monastero potrebbe aver ospitato le cucine e il refettorio. Un contratto del 1496 prevedeva di prolungare l’ala verso sud per costruirvi un refettorio."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1120-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/lido-mainland-edge-c1120-independent.json",
+    "status": "passed",
+    "date": "2026-12-13"
+  },
+  "method": {
+    "en": "Compared the two revisions, the previous audit, both language records and the published studies. Checked the pin, church footprint, water classifications and walking paths against the three supplied views.",
+    "it": "Ho confrontato le due revisioni, la verifica precedente, le schede bilingui e gli studi pubblicati. Ho verificato il segnaposto, il perimetro della chiesa, le classificazioni del terreno e i percorsi delle figure sulle tre vedute disponibili."
+  },
+  "images": [
+    "lido-mainland-edge-c1120-boundary.jpg",
+    "lido-mainland-edge-c1120-overview.jpg",
+    "lido-mainland-edge-c1120-place.jpg"
+  ],
+  "features": [
+    {
+      "id": "early-san-nicolo-al-lido",
+      "sources": [
+        "san-nicolo-history",
+        "san-nicolo-survey",
+        "src/early-editions.js"
+      ],
+      "checked": "Bilingual chronology, source links, locator, adjacent editions and distinction between inferred rooms and documented work.",
+      "decision": "The pin and both texts distinguish the probable rooms around 1120 from the later contract for the east wing."
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "sources": [
+        "research/data/early-c1120-sites.json",
+        "san-nicolo-registration",
+        "san-nicolo-survey",
+        "translatio-nicolai-278"
+      ],
+      "checked": "Foundation in 1053–1063, excavation, stepped nave, apses, roof inference, disputed tower, position and six attribute grades.",
+      "decision": "Passed. All six grades are C. The disputed tower and conjectural monastery layout are omitted."
+    },
+    {
+      "id": "island-nicolo",
+      "sources": [
+        "research/data/island-people.json",
+        "public/city/people/c1120.json",
+        "src/people.js"
+      ],
+      "checked": "Both shipped carriers and their six-metre walks.",
+      "decision": "Passed. These unchanged illustrative deliveries have inferred positions and remain clear of the basilica."
+    }
+  ],
+  "checksRun": [
+    "The pin lies 3.13 m inside the west front and resolves to the correct church record in both languages.",
+    "The entire church and both walking paths lie on land at all three water levels. No other site intersects the church.",
+    "The nearest carrier path stays approximately 86 m from the church. Neither carrier belongs to a new timed encounter.",
+    "Inspected the overview, boundary and close-up. The basilica stands on dry ground with a raised nave and no visible overlapping structures.",
+    "Read Bernardello and Merlo pp. 69–75 and Lazzaretto et al. pp. 2990–2993 through the linked publications."
+  ],
+  "limits": [
+    "The supplied pictures show working water only. The close-up does not show the pin or carriers. Their positions and movement were checked from the shipped data and code.",
+    "The medieval shoreline, service rooms and landing lack a dated survey."
+  ],
+  "corrections": [
+    {
+      "issue": "The later contract was described as an extension of a refectory.",
+      "result": "In 1496 the proposed extension was to the east wing. The earlier use of the rooms is inferred.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2026-12-31",
+      "commit": "3711f3715cebb9d2e0ba7e3160b34dab08fe6cae",
+      "status": "passed",
+      "checksRun": [
+        "Verified the English and Italian c1120 observation at commit 3711f3715.",
+        "Verified the English and Italian source note retains uncertainty about the early refectory and correctly identifies the east wing as the subject of the 1496 extension.",
+        "Matched all four updated c1120 test patterns against the committed source passages in memory."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2026-12-31",
+    "note": {
+      "en": "The pin marks the Romanesque basilica of San Nicolò. The monastery’s east wing may have housed kitchens and a refectory around 1120. A contract of 1496 called for extending the wing southwards to house a refectory.",
+      "it": "Il segnaposto indica la basilica romanica di San Nicolò. Intorno al 1120 l’ala orientale del monastero potrebbe aver ospitato le cucine e il refettorio. Un contratto del 1496 prevedeva di prolungare l’ala verso sud per costruirvi un refettorio."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1120-independent-early-lagoon.json"
+  }
+}
