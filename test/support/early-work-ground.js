@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { toLocal } from '../../scripts/boats.mjs'
-import { clearanceM, segmentDistance, settlementEditions } from '../../scripts/people.mjs'
+import { clearanceM, lineDistance, segmentDistance, settlementEditions } from '../../scripts/people.mjs'
 import { workLoadGeometry } from '../../src/early-work-loads.js'
 import { workLoad } from '../../src/early-work-motion.js'
 import { figureReach, walkingPoseTypes, workHands } from '../../src/figure-forms.js'
@@ -67,6 +67,19 @@ export function checkWorkGround(record, placed, ground, reaches) {
     .flatMap(({ geometry }) => geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates).map(line => line.map(toLocal))]
   const fences = lines.flatMap(line => line.slice(1).map((b, i) => [line[i], b]))
 
+  // Check every gardener and herder, including those outside the shared scenes. A diagonal fence can
+  // cut through the arc of a hoe even when the four compass points at its reach are inside the plot.
+  const plots = new Map(ground.plots.map(plot => [plot.id, plot]))
+  for (const person of people.values()) {
+    if (record.rules[person.rule]?.anchors !== 'plots') continue
+    const plot = plots.get(person.anchor)
+    assert.ok(plot && inRing(person.at, plot.rings[0]) && !plot.rings.slice(1).some(ring => inRing(person.at, ring)), person.id)
+    for (const ring of plot.rings) {
+      assert.ok(lineDistance(person.at, ring) >= person.space[0].radius + clearanceM,
+        `${person.id} reaches the fence of ${plot.id}: ${stale}`)
+    }
+  }
+
   for (const { action, actors } of record.encounters) {
     // A resting porter works alone. The other carriers around them move independently.
     assert.ok(actors.length >= (action === 'rest' ? 1 : 2), `${action} has too few actors`)
@@ -83,7 +96,7 @@ export function checkWorkGround(record, placed, ground, reaches) {
       // A carrier may walk holding a raised load and lower it at a stop.
       const carrier = ['collect', 'carry-stone'].includes(action) && index === 0 && person.form.pose === 'lower'
       assert.ok(!person.walkM || walkingPoseTypes.includes(person.form.pose) || carrier, `${label} works in place`)
-      const plot = ground.plots.find(({ id: plotId }) => plotId === person.anchor)
+      const plot = plots.get(person.anchor)
       const house = ground.houses.find(({ id: houseId }) => houseId === person.anchor)
       const rule = record.rules[person.rule]
       const site = rule?.sites?.find(({ id: siteId }) => siteId === person.anchor)

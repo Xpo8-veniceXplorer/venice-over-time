@@ -638,7 +638,9 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
           for (let tries = 0; tries < 40 && !spot; tries++) {
             const [x, y] = rounded(Math.min(...xs) + unitHash(key + 'x' + tries) * (Math.max(...xs) - Math.min(...xs)),
               Math.min(...ys) + unitHash(key + 'y' + tries) * (Math.max(...ys) - Math.min(...ys)))
-            const inside = [[0, 0], [reach, 0], [-reach, 0], [0, reach], [0, -reach]].every(([dx, dy]) => inPolygon([x + dx, y + dy], anchor.plot.rings))
+            // Measure to the actual edges. Four compass points miss a hoe crossing a diagonal fence.
+            const inside = inPolygon([x, y], anchor.plot.rings) &&
+              anchor.plot.rings.every(ring => lineDistance([x, y], ring) >= reach + clearanceM)
             if (inside && clear(x, y, reach)) spot = [x, y]
           }
         } else {
