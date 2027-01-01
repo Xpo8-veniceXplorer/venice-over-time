@@ -14,7 +14,7 @@ import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { Box3 } from 'three'
-import { areaPolygons, cityAreas, exactWater, toLngLat, toLocal, unitHash, waterTest } from './boats.mjs'
+import { areaPolygons, cityAreas, exactWater, toLngLat, toLocal, waterTest } from './boats.mjs'
 import { bridges1500 } from '../src/bridges-1500.js'
 import { periodBridgeEditions } from '../src/bridges-period.js'
 import { addIslandPeople, islandClearances } from './island-people.mjs'
@@ -25,6 +25,8 @@ import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { editionSlot } from '../src/evidence-editions.js'
 import { figureReach, walkingPoseTypes } from '../src/figure-forms.js'
+import { seededPersonId } from '../src/people-packing.js'
+import { unitHash } from '../src/unit-hash.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -687,7 +689,7 @@ export function placePeople(record, { open, wells, plots, houses = [], marsh = (
         const facing = rule.facing === 'lanes' ? spot[2] : rule.facing === 'anchor' ? bearingTo(x, y, anchor.x, anchor.y)
           : rule.facing === 'away-or-anchor' ? bearingTo(x, y, anchor.x, anchor.y) + (unitHash(key + 'away') < 0.5 ? 0 : 180)
             : unitHash(key + 'bearing') * 360
-        const person = { id: `${record.edition}-${ruleId}-${Math.floor(unitHash(key) * 36 ** 6).toString(36).padStart(6, '0')}`,
+        const person = { id: seededPersonId(record.edition, ruleId, anchor.id, k),
           activity, x, y, bearing: Math.round(((facing % 360) + 360) % 360), rule: ruleId, anchor: anchor.id, nudgedM: 0, reach }
         add(person)
         if (anchor.radius && walkingPoseTypes.includes(record.activities[activity].form.pose)) walkers.push({ person, anchor })
