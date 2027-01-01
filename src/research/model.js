@@ -4,6 +4,9 @@ import { timelinePositions } from '../timeline.js'
 
 const pages = ['note', 'dataset', 'source', 'place', 'ae']
 export const tabs = ['sources', 'notes', 'places', 'questions', 'areas']
+/** The tabs with dates and filters, which show `pageSize` items at a time. */
+export const paged = tab => ['sources', 'notes', 'questions'].includes(tab)
+export const pageSize = 50
 export const featuredSource = 'https://www.clevelandart.org/art/1949.565'
 export const featuredPlaces = ['ponte-di-rialto', 'campanile-di-san-marco', 'ghetto-novo', 'early-torcello', 'santa-maria-della-salute', 'arsenale']
 
@@ -28,13 +31,14 @@ export function isLanding(search) {
 }
 
 /**
- * The name of the small file that holds what the front page shows, or an entry's page, which is one of `count`
- * (scripts/research-entries.mjs). Null for a list or an area, which needs the whole index.
+ * The name of the small file that holds what a view shows (scripts/research-entries.mjs): the front page, a list without
+ * filters, or an entry, whose file is one of `count`. Null for a search, a filtered list or an area, which need the whole index.
  */
 export function entryFile(search, count) {
   if (isLanding(search)) return 'front'
-  const { page, id } = parseRoute(search)
-  if (page === 'browse' || page === 'ae') return null
+  const { page, id, tab, q, era, district, type, status, show } = parseRoute(search)
+  if (page === 'browse') return q || era || district || type || status || show ? null : tab
+  if (page === 'ae') return null
   let hash = 0
   for (const letter of id) hash = (hash * 31 + (letter.codePointAt(0) ?? 0)) % 1_000_003
   return String(hash % count)
@@ -169,14 +173,16 @@ export function catalogue(index, typed) {
   }
 }
 
-/** What the front page shows of each list: its length, the most cited sources and notes, and the sources of each date. */
-export function frontLists(index) {
-  const { counts, sources, notes, places, questions, areas } = catalogue(index, parseRoute(''))
-  const top = notes.filter(item => item.kind === 'note').sort((a, b) => b.entry.sources.length - a.entry.sources.length)
-  return {
-    counts, sources: { length: sources.length, top: sources.slice(0, 3) }, notes: { length: notes.length, top: top.slice(0, 3) },
-    places: { length: places.length }, questions: { length: questions.length }, areas: { length: areas.length },
-  }
+/**
+ * What a page of the lists shows: each list's length, the items of the open tab that are on the page, and its records of each date. The
+ * front page shows the most cited sources and notes.
+ */
+export function listsShown(index, search) {
+  const route = parseRoute(search), home = isLanding(search)
+  const { counts, ...lists } = catalogue(index, route)
+  const first = { [route.tab]: paged(route.tab) ? lists[route.tab].slice(0, home ? 3 : (route.show || 1) * pageSize) : lists[route.tab] }
+  if (home) first.notes = lists.notes.filter(item => item.kind === 'note').sort((a, b) => b.entry.sources.length - a.entry.sources.length).slice(0, 3)
+  return { counts: [...counts], ...Object.fromEntries(Object.entries(lists).map(([name, list]) => [name, { length: list.length, items: first[name] ?? [] }])) }
 }
 
 export { reviewStatus } from '../review-status.js'

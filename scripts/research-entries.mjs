@@ -1,7 +1,7 @@
-// The small files that let the research page show an entry, or its front page, before the whole index has loaded. Each is
-// an index of the same shape as the whole one, which src/research/app.js renders with the same code. It holds the entries
-// of its own in full and the ones they name in short.
-import { entryFile, featuredPlaces, featuredSource, frontLists, placeSources, routeHref } from '../src/research/model.js'
+// The small files that let the research page show an entry, its front page or a plain list before the whole index has loaded.
+// Each is an index of the same shape as the whole one, which src/research/app.js renders with the same code. It holds the
+// entries it is for in full and the ones they name in short.
+import { entryFile, featuredPlaces, featuredSource, isLanding, listsShown, placeSources, routeHref, tabs } from '../src/research/model.js'
 
 /** How many entries share a file on average. */
 const perFile = 24
@@ -49,21 +49,30 @@ function entryIndex(index, base, ids) {
   }
 }
 
-function frontIndex(index, base) {
-  const front = frontLists(index)
+/** The index of the front page or of a list without filters. The items it shows are in `lists`. */
+function listIndex(index, base, search) {
+  const lists = listsShown(index, search), home = isLanding(search), areaEditions = lists.areas.items
+  lists.areas.items = []
+  const brief = place => ({ ...pick(place, 'id', 'name', 'district', 'aliases'),
+    observations: place.observations.map(item => pick(item, 'year', 'dateLabel')), forms: place.forms.map(form => pick(form, 'state')) })
+  // A question on the list names its sources, notes and places.
+  const named = new Set(lists.questions.items.flatMap(gap => [...gap.work?.sources ?? [], ...gap.notes ?? [], ...gap.places ?? []]))
+  if (home) named.add(featuredSource)
+  lists.sources.items = lists.sources.items.map(({ source, i }) => ({ source: pick(source, 'url', 'title', 'creator', 'date', 'holder', 'type', 'rights', 'note', 'citedBy'), i }))
+  lists.notes.items = lists.notes.items.map(({ kind, entry, i }) => ({ kind, entry: pick(entry, 'path', 'title', 'summary', 'editions', 'licence', 'sources'), i }))
+  lists.places.items = lists.places.items.map(brief)
   const urgent = index.gaps.filter(gap => gap.work?.priority).slice(0, 2)
   return {
-    ...base.lists, areaEditions: base.areaEditions, notes: [], datasets: [], sources: index.sources.filter(source => source.url === featuredSource).map(source => pick(source, 'url', 'title', 'creator', 'date')),
-    front: { ...front, counts: [...front.counts],
-      sources: { ...front.sources, top: front.sources.top.map(({ source }) => ({ source: pick(source, 'url', 'title', 'creator', 'date', 'holder', 'type') })) },
-      notes: { ...front.notes, top: front.notes.top.map(({ kind, entry }) => ({ kind, entry: pick(entry, 'path', 'title', 'sources') })) } },
-    gaps: index.gaps.map(gap => urgent.includes(gap) ? gap : pick(gap, 'status', 'places')),
-    places: index.places.map(place => featuredPlaces.includes(place.id) ? { ...pick(place, 'id', 'name', 'district', 'aliases'),
-      observations: place.observations.map(item => pick(item, 'year', 'dateLabel')), forms: place.forms.map(form => pick(form, 'state')) } : pick(place, 'id')),
+    ...base.lists, lists, areaEditions: home ? base.areaEditions : areaEditions, datasets: [],
+    notes: index.notes.filter(note => named.has(note.path)).map(note => pick(note, 'path', 'title')),
+    sources: index.sources.filter(source => named.has(source.url)).map(source => pick(source, 'url', 'title', 'creator', 'date')),
+    places: home ? index.places.map(place => featuredPlaces.includes(place.id) ? brief(place) : pick(place, 'id')) : index.places.filter(place => named.has(place.id)).map(place => pick(place, 'id', 'name')),
+    // The front page counts the questions by status, and the table of areas by area and date.
+    gaps: home ? index.gaps.map(gap => urgent.includes(gap) ? gap : pick(gap, 'status', 'places')) : areaEditions.length ? index.gaps.map(gap => pick(gap, 'areaEditions')) : [],
   }
 }
 
-/** The front page's file, then every entry's, by the names src/research/app.js asks for. */
+/** The files of the front page, the lists and the entries, by the names src/research/app.js asks for. */
 export function entryFiles(index) {
   const ids = [...index.notes, ...index.datasets, ...index.sources, ...index.places].map(entryId)
   const count = Math.ceil(ids.length / perFile)
@@ -73,5 +82,6 @@ export function entryFiles(index) {
     lists: pick(index, 'github', 'editions', 'areas', 'sampledEaves'), areaEditions: index.areaEditions.map(item => pick(item, 'key', 'status')),
     sourceAt: new Map(index.sources.map((source, i) => [source.url, i])),
   }
-  return new Map([['front', frontIndex(index, base)], ...groups.map((group, n) => /** @type {[string, any]} */ ([String(n), entryIndex(index, base, group)]))])
+  const lists = ['', ...tabs.map(tab => routeHref({ tab }))].map(search => [entryFile(search, count), listIndex(index, base, search)])
+  return new Map([...lists, ...groups.map((group, n) => [String(n), entryIndex(index, base, group)])])
 }

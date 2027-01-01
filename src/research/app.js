@@ -1,6 +1,6 @@
 // The public research directory at /research/ and /it/research/. It renders each view from the query string and the index that
-// scripts/research-page.mjs builds from research/directory/: whole, in the parts in research/directory/, or for an entry opened
-// before those have loaded, the small file in research/entries/ that holds it.
+// scripts/research-page.mjs builds from research/directory/: whole, in the parts in research/directory/, or for an entry or a
+// plain list opened before those have loaded, the small file in research/entries/ that holds it.
 import '@fontsource-variable/roboto'
 import './research.css'
 import '../analytics.js'
@@ -13,8 +13,8 @@ import { icon, illustration } from '../markup.js'
 import { addressTags } from '../seo.js'
 import { eraBands, timelinePositions } from '../timeline.js'
 import {
-  areaMapQuery, byHolder, canonicalQuery, catalogue, coveringFiles, entryFile, excerpt, featuredPlaces, featuredSource, fileCovers, filterSources, frontLists,
-  httpUrl, isLanding, parseRoute, placeSources, routeHref, placeTrail, readQuery, searchRoute, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
+  areaMapQuery, byHolder, canonicalQuery, coveringFiles, entryFile, excerpt, featuredPlaces, featuredSource, fileCovers, filterSources,
+  httpUrl, isLanding, listsShown, paged, pageSize, parseRoute, placeSources, routeHref, placeTrail, readQuery, searchRoute, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
 import { pageRoot } from '../release-path.js'
 
@@ -24,13 +24,12 @@ const root = mount.dataset.root ?? '..'
 const t = copy[locale]
 const pages = pageRoot(root)
 const mapPath = pages + (locale === 'it' ? '/it/' : '/')
-const pageSize = 50
 const early = ['421', 'c540', 'c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']
 const searchIcon = '<svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 const arrow = '<svg class="link__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const copyTexts = new Map()
 const loadingText = mount.innerHTML
-/** @type {any} The index the page on screen was rendered from: the whole one, or an entry's small file. */
+/** @type {any} The index the page on screen was rendered from: the whole one, or a small file. */
 let index
 
 const h = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -229,8 +228,7 @@ function browse(typed) {
   const route = searchRoute(index, typed)
   const { tab } = route
   const home = isLanding(location.search)
-  const lists = home ? index.front ?? frontLists(index) : catalogue(index, typed)
-  const paged = name => ['sources', 'notes', 'questions'].includes(name)
+  const lists = index.lists ?? listsShown(index, location.search)
   const nav = `<nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => {
     const href = routeHref(name === tab ? filters(typed) : { tab: name, q: name === 'areas' ? '' : typed.q, exact: typed.exact,
       era: paged(name) ? typed.era : '', district: paged(name) ? typed.district : '' })
@@ -256,8 +254,7 @@ function browse(typed) {
     </div></div>
     <a class="skip-chart" href="#results">${h(t.skipChart)}</a>${dateChart(route, new Map(lists.counts), dateHref)}</section>` : ''
   if (home) return landing(lists, nav + controls)
-  const results = lists[tab]
-  const shown = results.slice(0, (route.show || 1) * pageSize)
+  const { length, items: shown } = lists[tab]
   let body = ''
   if (tab === 'areas') {
     const accepted = index.areaEditions.filter(item => item.status === 'passed').length
@@ -265,17 +262,17 @@ function browse(typed) {
     body = `<p class="lede"><strong>${h(t.accepted(accepted, index.areaEditions.length))}</strong> · <a href="${h(datasetHref('research/data/city-reviews.json'))}">${h(t.reviewAsOf(latest))}</a></p><p>${h(t.matrixNote)}</p>${matrix(early, t.lagoonRows)}${matrix(index.editions.map(era => era.id).filter(id => !early.includes(id)), t.cityRows)}
       <p class="legend">${['passed', 'corrections', 'pending'].map(status => `<span><i class="cell--${status}"></i>${h(t.review[status])}</span>`).join('')}</p>`
   } else if (tab === 'places') {
-    body = `<div class="cards">${results.map(place => `<a class="card" href="${h(routeHref({ place: place.id }))}">
+    body = `<div class="cards">${shown.map(place => `<a class="card" href="${h(routeHref({ place: place.id }))}">
       <small>${h(place.district)}</small><h3>${h(place.name)}</h3><p>${h(t.observations(place.observations.length))}${place.forms.length ? ' · ' + h(t.modeled) : ''}</p></a>`).join('')}</div>`
   } else {
     body = (tab === 'questions' ? `<div class="gaps">${shown.map(gapCard).join('')}</div>`
       : `<div class="records">${shown.map(item => tab === 'sources' ? sourceRow(item, typed) : fileRow(item, typed)).join('')}</div>`)
-      + more(typed, shown.length, results.length)
+      + more(typed, shown.length, length)
       + (tab === 'questions' ? `<aside class="callout"><h2>${h(t.helpTitle)}</h2><p>${h(t.helpText)}</p></aside>` : '')
   }
   const clear = typed.q || route.era || typed.district || typed.type || typed.status
-  const catalogueBody = `<div id="results" tabindex="-1"><div class="list-meta"><h2 aria-live="polite">${h(t.tabs[tab])} · ${h(t.results(results.length))}${route.era && paged(tab) ? ' · ' + h(edition(route.era)) : ''}</h2>
-    ${clear ? `<a href="${h(routeHref({ tab }))}">${h(t.clear)} ×</a>` : ''}</div>${results.length ? '' : `<p class="empty">${h(t.none)}</p>`}${body}</div>`
+  const catalogueBody = `<div id="results" tabindex="-1"><div class="list-meta"><h2 aria-live="polite">${h(t.tabs[tab])} · ${h(t.results(length))}${route.era && paged(tab) ? ' · ' + h(edition(route.era)) : ''}</h2>
+    ${clear ? `<a href="${h(routeHref({ tab }))}">${h(t.clear)} ×</a>` : ''}</div>${length ? '' : `<p class="empty">${h(t.none)}</p>`}${body}</div>`
   document.title = t.tabs[tab] + ' · ' + t.brand
   return `<main class="landing"><h1 class="sr-only">${h(t.tabs[tab])}</h1><div class="landing__wrap">${nav}${tab === 'areas' ? '' : readAs}${controls}${catalogueBody}</div></main>`
 }
@@ -296,7 +293,7 @@ function landing(lists, explorer) {
   const top = (tab, title, label, list) => `<section><div class="block-head"><h2>${h(title)}</h2>${more(routeHref({ tab }), label)}</div>
     ${list.map(({ source, entry, kind }) => `<a class="highlight" href="${h(source ? routeHref({ source: source.url }) : fileHref(kind, entry.path))}">
       <span><b>${h(source ? source.title : local(entry.title))}</b><small>${h(source ? [t.typeOne[source.type], source.creator || source.holder, source.date].filter(Boolean).join(' · ') : t.citedCount(entry.sources.length, true))}</small></span>${arrow}</a>`).join('')}</section>`
-  const highlights = `<div id="results" tabindex="-1" class="highlights">${top('sources', t.mostCited, t.allSources, lists.sources.top)}${top('notes', t.notesLabel, t.allFiles, lists.notes.top)}</div>`
+  const highlights = `<div id="results" tabindex="-1" class="highlights">${top('sources', t.mostCited, t.allSources, lists.sources.items)}${top('notes', t.notesLabel, t.allFiles, lists.notes.items)}</div>`
 
   const [lead, ...others] = featuredPlaces.map(id => index.places.find(place => place.id === id)).filter(Boolean)
   const dateList = place => { const list = place.observations.map(item => local(item.dateLabel) || String(item.year)); return list.length > 3 ? l.range(list[0], list.at(-1)) : list.join(', ') }
@@ -707,7 +704,7 @@ function render() {
     target?.scrollIntoView()
     if (target?.classList.contains('result')) target.focus({ preventScroll: true })
   }
-  loadNote()
+  return loadNote()
 }
 
 async function getJson(path) {
@@ -733,7 +730,7 @@ const loadEntry = async file => {
   return entries.get(file)
 }
 
-/** How long the whole index waits for a small file, in milliseconds. */
+/** How long the whole index lets what the view shows first have the connection, in milliseconds. */
 const patience = 4000
 let opening = 0
 /** Show the current address, at once if an index that holds it is here. False when another address was opened during the wait. */
@@ -744,16 +741,15 @@ async function open() {
   let typed
   if (!found) {
     showLoading(loadingText)
-    const small = file ? loadEntry(file) : Promise.reject(new Error('No small file holds this view'))
-    // The whole index follows the small file, or takes its place when that fails or stalls.
-    const rest = Promise.race([Promise.all([small, picture]), new Promise(resolve => setTimeout(resolve, patience))]).catch(() => {}).then(loadWhole)
-    found = await Promise.any([small, rest]).catch(() => null)
+    // The whole index takes the place of a small file that fails or stalls.
+    found = await Promise.race([file ? loadEntry(file).catch(loadWhole) : loadWhole(), new Promise(resolve => setTimeout(resolve, patience)).then(loadWhole)]).catch(() => null)
     if (turn !== opening) return false
     if (!found) { showLoading(`<p class="loading">${h(t.loadFailed)}</p>`); return true }
     typed = searchInput()?.value
   }
   index = found
-  render()
+  const note = render()
+  if (!whole) Promise.all([picture, note]).then(loadWhole).catch(() => {})
   // Letters typed during the wait have yet to run as a search.
   const input = searchInput()
   if (input && typed !== undefined) input.value = typed

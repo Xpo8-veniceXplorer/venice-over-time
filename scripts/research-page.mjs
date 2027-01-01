@@ -1,5 +1,5 @@
 // Builds the data behind the public research page (/research/ and /it/research/) from the hand-written
-// directory: one JSON index, whole, in parts and in a small file for every few entries, a CSV of the sources and the HTML
+// directory: one JSON index, whole, in parts and in a small file for each list and every few entries, a CSV of the sources and the HTML
 // of each public research note.
 import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
@@ -242,9 +242,9 @@ export function researchPagePlugin() {
     transformIndexHtml(html) {
       if (!html.includes('data-parts=""')) return
       assets ??= researchAssets()
-      const count = directory => [...assets.keys()].filter(path => path.startsWith(directory)).length
-      return html.replace('data-parts=""', `data-parts="${count('research/directory/')}"`)
-        .replace('data-entries=""', `data-entries="${count('research/entries/') - 1}"`)
+      const count = name => [...assets.keys()].filter(path => name.test(path)).length
+      return html.replace('data-parts=""', `data-parts="${count(/^research\/directory\/\d/)}"`)
+        .replace('data-entries=""', `data-entries="${count(/^research\/entries\/\d/)}"`)
     },
     generateBundle() {
       for (const [fileName, source] of assets ?? researchAssets()) this.emitFile({ type: 'asset', fileName, source })
