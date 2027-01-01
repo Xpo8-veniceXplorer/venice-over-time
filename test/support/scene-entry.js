@@ -99,6 +99,8 @@ class TestMap {
   }
 
   triggerRepaint() {}
+  redraw() {}
+  resize() {}
   getPixelRatio() { return 1 }
   drawCamera() {
     const focus = MercatorCoordinate.fromLngLat(this.getCenter())
@@ -167,7 +169,7 @@ export function installSceneDoubles() {
     createElement: () => new Element(),
   })
   get('chips').children = Array.from({ length: editions('en').length }, () => new Element())
-  const matchMedia = () => ({ matches: false, addEventListener() {} })
+  const matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
   const window = Object.assign(new EventTarget(), { matchMedia })
   function setURL(url) {
     globalThis.location = new URL(url, 'https://atlas.test')

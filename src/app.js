@@ -475,8 +475,9 @@ async function renderMap() {
   $('scene-loading').hidden = !city || (era.id !== 'today' && !state.todaySplit)
   mapStatus('')
   try {
+    const kept = covered.take(era, city)
     if (pictorial) {
-      if (map) covered.cover(map, era)
+      if (map) covered.cover(map, era, state.view)
       map = undefined
       if (print) {
         print.update(findPlace())
@@ -492,15 +493,16 @@ async function renderMap() {
     } else {
       print?.destroy()
       print = undefined
-      const kept = covered.take(era, city)
       if (kept) {
+        map?.destroy()
         map = kept
+        mapIsCity = true
         ignoreMove = true
         map.uncover(state)
         ignoreMove = false
       }
       if (map && mapIsCity !== city) {
-        map.destroy()
+        covered.cover(map, era, state.view)
         map = undefined
       }
       const early = era.mode === 'early' || state.terrainReference

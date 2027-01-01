@@ -155,7 +155,7 @@ export function mountMap(
   let pendingStyle = false
   // A map restored after a lost context draws more slowly than a new one.
   let restored = false
-  /** While the woodcut covers the map, drops it if the browser takes its context. @type {(() => void) | undefined} */
+  /** While another view covers the map, drops it if it fails or the browser takes its context. @type {(() => void) | undefined} */
   let covered
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
   const style = () => {
@@ -458,6 +458,8 @@ export function mountMap(
       if (map !== primary && city) {
         console.error(e.error)
         todayFailure()
+      } else if (covered) {
+        queueMicrotask(covered)
       } else if (e.sourceId === 'survey') {
         surveyFailure()
       } else if (city || current.mode === 'early' || ['venice', 'lagoon-context'].includes(e.sourceId)) {
@@ -915,27 +917,33 @@ export function mountMap(
         userAgent: navigator.userAgent }
     },
     applySplit,
-    // Keep a finished city while the woodcut covers it, drawing and loading nothing. False leaves the map to be destroyed.
-    cover(shown, onContextLost) {
-      if (!city || current.id !== shown.id || comparison || baseFailed || primaryContextLost || restored || sceneLoading ||
+    // Keep a finished city while the edition's other view covers it, drawing and loading nothing, outside the page so that
+    // nothing finds or reaches it. False leaves the map to be destroyed.
+    cover(shown, onLost) {
+      // An early map's relief leaves its camera a fraction of a pixel from a new map's.
+      if (!city || current.mode === 'early' || current.id !== shown.id || comparison || baseFailed || primaryContextLost || restored || sceneLoading ||
         host.getAttribute('aria-busy') !== 'false') return false
-      covered = onContextLost
+      covered = onLost
+      observer.disconnect()
       const still = () => primary
-      // MapLibre would size the hidden map to its default 400 × 300 px and draw it.
+      // MapLibre would size the detached map to its default 400 × 300 px and draw it.
       Object.assign(primary, { triggerRepaint: still, redraw: still, resize: still })
       primary.fire('cover')
       // The drawing buffer is half of the map's graphics memory on a phone. uncover() sizes it afresh.
       const canvas = primary.getCanvas()
       canvas.width = canvas.height = 1
+      host.replaceChildren()
       host.removeAttribute('aria-busy')
       return true
     },
     // Show the covered city again at the size and camera of now. An update follows with the rest of the state.
     uncover(next) {
       covered = undefined
+      host.replaceChildren(base, overlay, pins)
       for (const name of ['triggerRepaint', 'redraw', 'resize']) delete primary[name]
       primary.resize()
       move(next.camera, next.frame)
+      observer.observe(host)
       primary.fire('uncover')
     },
     // The building pieces in view with their evaluated colour, for the inspector legend (src/grade-uniformity.js).
@@ -952,6 +960,8 @@ export function mountMap(
       removePeriodScene()
       retireBlocks()
       primary.remove()
+      // The page shows another map, or none.
+      if (covered) return
       host.replaceChildren()
       host.removeAttribute('data-scene-loading')
       host.removeAttribute('aria-busy')
