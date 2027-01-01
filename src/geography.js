@@ -153,6 +153,8 @@ export function mountMap(
   let baseFailed = false
   let primaryContextLost = false
   let pendingStyle = false
+  // A map restored after a lost context draws more slowly than a new one.
+  let restored = false
   /** While the woodcut covers the map, drops it if the browser takes its context. @type {(() => void) | undefined} */
   let covered
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
@@ -479,6 +481,7 @@ export function mountMap(
     if (map === primary) {
       map.on('webglcontextrestored', () => {
         primaryContextLost = false
+        restored = true
         // A style lost before its first frame has no snapshot to restore.
         if (pendingStyle || !primary.style) {
           pendingStyle = false
@@ -914,7 +917,8 @@ export function mountMap(
     applySplit,
     // Keep a finished city while the woodcut covers it, drawing and loading nothing. False leaves the map to be destroyed.
     cover(shown, onContextLost) {
-      if (!city || current.id !== shown.id || comparison || baseFailed || primaryContextLost || sceneLoading || host.getAttribute('aria-busy') !== 'false') return false
+      if (!city || current.id !== shown.id || comparison || baseFailed || primaryContextLost || restored || sceneLoading ||
+        host.getAttribute('aria-busy') !== 'false') return false
       covered = onContextLost
       const still = () => primary
       // MapLibre would size the hidden map to its default 400 × 300 px and draw it.
