@@ -4,7 +4,7 @@ const rialto = '/?era=1500&view=3d&cam=12.33593,45.43804,17,45,0'
 const scene = page => page.locator('#geography')
 const message = page => page.locator('#map-status')
 
-for (const file of ['city/tiles/16/35013/23461.pbf', 'roofscape/0_0.json.gz', 'city/revisions.geojson']) {
+for (const file of ['city/tiles/e1500/16/35013/23461.pbf', 'roofscape/0_0.json.gz', 'city/revisions.geojson']) {
   test(`one dropped request (${file}) completes the 3D scene without a message`, async ({ page }) => {
     await page.addInitScript(() => {
       new MutationObserver(() => {
@@ -24,7 +24,7 @@ for (const file of ['city/tiles/16/35013/23461.pbf', 'roofscape/0_0.json.gz', 'c
 
 test('a tile that keeps failing is asked for a few times and the message stays', async ({ page }) => {
   let asked = 0
-  await page.route('**/city/tiles/16/35013/23461.pbf', route => {
+  await page.route('**/city/tiles/e1500/16/35013/23461.pbf', route => {
     asked++
     return route.abort('failed')
   })

@@ -63,7 +63,7 @@ test('a running atlas keeps its own imports and assets across publish and restor
     const cityTile = page.waitForResponse(r => r.url().includes('/city/tiles/') && r.ok())
     await page.locator('[data-mode="3d"]').click()
     expect((await roof).headers()['content-encoding']).toBe('gzip')
-    expect((await cityTile).headers()['content-type']).toBe('application/x-protobuf')
+    expect((await cityTile).headers()['content-type']).toBe('application/protobuf')
     await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
     await expect(page.locator('#map-status')).toBeHidden()
     await page.getByRole('button', { name: 'Inspect the reconstruction' }).click()

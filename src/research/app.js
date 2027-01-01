@@ -741,8 +741,8 @@ async function open() {
   let typed
   if (!found) {
     showLoading(loadingText)
-    // The whole index takes the place of a small file that fails or stalls.
-    found = await Promise.race([file ? loadEntry(file).catch(loadWhole) : loadWhole(), new Promise(resolve => setTimeout(resolve, patience)).then(loadWhole)]).catch(() => null)
+    // The whole index takes the place of a small file that fails or stalls. A small file that only stalls still counts if the index fails.
+    found = await (file ? Promise.any([loadEntry(file).catch(loadWhole), new Promise(resolve => setTimeout(resolve, patience)).then(loadWhole)]) : loadWhole()).catch(() => null)
     if (turn !== opening) return false
     if (!found) { showLoading(`<p class="loading">${h(t.loadFailed)}</p>`); return true }
     typed = searchInput()?.value
