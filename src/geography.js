@@ -1,6 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
+import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './wall-ids.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
 import { alternativeReading, foscaEditions, insideFootprint, settlementEditions, zoomLimit } from './state.js'
@@ -8,11 +8,12 @@ import { earlyDetailZoom } from './early-work-views.js'
 import { modernStyle } from './modern.js'
 import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
-import { evidenceAttributes } from './city-evidence.js'
-import { editionSlot } from './evidence-editions.js'
+import { editionSlot, evidenceAttributes } from './evidence-editions.js'
 import { sceneLocation } from './scene-location.js'
+import { fetchAgain } from './fetch-again.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
+import { replaceStyle } from './replace-style.js'
 import { giudeccaWaterURL } from './giudecca-water.js'
 import { carminiDrawId, carminiEdition, carminiTowerCoordinate, carminiTowerId } from './carmini-1846-evidence.js'
 import { bovolo } from './bovolo.js'
@@ -27,11 +28,12 @@ import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { marketRoof1997 } from './san-polo-market-1997.js'
 import { santaLucia1913LocatorLayer } from './santa-lucia-frontage-evidence.js'
+import { shareTerrainDepth } from './terrain-depth.js'
 
 const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
-  const response = await fetch(giudeccaWaterURL(url), { signal })
+  const response = await fetchAgain(giudeccaWaterURL(url), { signal })
   if (!response.ok) throw new Error('City water tile request failed: ' + response.status)
   return {
     data: await response.arrayBuffer(),
@@ -43,7 +45,7 @@ maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
 // Every tile within a survey's declared bounds is published, including transparent
 // edge tiles. A 404 here is a missing release asset, so report it like other failures.
 maplibregl.addProtocol('survey', async ({ url }, { signal }) => {
-  const response = await fetch(url.slice('survey://'.length), { signal })
+  const response = await fetchAgain(url.slice('survey://'.length), { signal })
   if (!response.ok)
     throw new Error('Survey tile request failed: ' + response.status)
   return {
@@ -153,6 +155,10 @@ export function mountMap(
   let baseFailed = false
   let primaryContextLost = false
   let pendingStyle = false
+  // A map restored after a lost context draws more slowly than a new one.
+  let restored = false
+  /** While another view covers the map, drops it if it fails or the browser takes its context. @type {(() => void) | undefined} */
+  let covered
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
   const style = () => {
     if (renderers.earlyStyle) return renderers.earlyStyle(current.id, {
@@ -207,6 +213,7 @@ export function mountMap(
     style: style(),
     canvasContextAttributes: { antialias: city },
   })
+  shareTerrainDepth(primary)
   function removePeriodScene() {
     periodLayer = undefined
     if (city && !primaryContextLost && primary.getLayer('period-scene'))
@@ -383,7 +390,7 @@ export function mountMap(
     }
   })
   primary.on('idle', () => {
-    if (sceneLoading || roofsBusy || blocksBusy || todayBusy || primaryContextLost || !(city || current.mode === 'early')) return
+    if (covered || sceneLoading || roofsBusy || blocksBusy || todayBusy || primaryContextLost || !(city || current.mode === 'early')) return
     host.removeAttribute('data-scene-loading')
     if (host.getAttribute('aria-busy') !== 'false') host.setAttribute('aria-busy', 'false')
     if (styleStarted !== undefined && !baseFailed) {
@@ -454,6 +461,8 @@ export function mountMap(
       if (map !== primary && city) {
         console.error(e.error)
         todayFailure()
+      } else if (covered) {
+        queueMicrotask(covered)
       } else if (e.sourceId === 'survey') {
         surveyFailure()
       } else if (city || current.mode === 'early' || ['venice', 'lagoon-context'].includes(e.sourceId)) {
@@ -469,18 +478,26 @@ export function mountMap(
         else surveyFailure()
       } else {
         primaryContextLost = true
-        status()
+        // Let MapLibre finish with the lost context before the map goes.
+        if (covered) queueMicrotask(covered)
+        else status()
       }
     })
     if (map === primary) {
       map.on('webglcontextrestored', () => {
         primaryContextLost = false
+        restored = true
         // A style lost before its first frame has no snapshot to restore.
         if (pendingStyle || !primary.style) {
           pendingStyle = false
           retireBlocks()
           primary.setStyle(style(), { diff: false })
         }
+        // MapLibre puts the old images back and then reloads the sprite over them. Sprite images have no version to
+        // count on from, so theirs became NaN, which never matches, and every frame uploaded all the textures again.
+        map.once('style.load', () => {
+          for (const id of map.listImages()) map.getImage(id).version ??= 0
+        })
         if (fittingNorthern) fitNorthern()
         status()
       })
@@ -545,12 +562,14 @@ export function mountMap(
     // The dated site markers are the locators in the overview. Place pins can cover them.
     pins.hidden = terrainReference || fittingNorthern
     if (pins.hidden) return
+    // Read the size once: a read after a pin has moved lays the page out again.
+    const { clientWidth, clientHeight } = host
     let courtyardVisible = false
     if (city && current.id === bovolo.edition && primary.getZoom() >= 17 &&
         !['cadastre', 'tracings'].includes(inspection)) {
       const { x, y } = primary.project(bovolo.courtyard)
-      const todaySide = showsToday() && !overlay.hidden && x > host.clientWidth * split / 100
-      if (x >= 0 && y >= 0 && x <= host.clientWidth && y <= host.clientHeight && !todaySide) {
+      const todaySide = showsToday() && !overlay.hidden && x > clientWidth * split / 100
+      if (x >= 0 && y >= 0 && x <= clientWidth && y <= clientHeight && !todaySide) {
         courtyardVisible = true
         courtyard.style.left = x + 'px'
         courtyard.style.top = y + 'px'
@@ -583,8 +602,8 @@ export function mountMap(
       pin.hidden =
         x < 0 ||
         y < 0 ||
-        x > host.clientWidth ||
-        y > host.clientHeight ||
+        x > clientWidth ||
+        y > clientHeight ||
         seen.some((point) => Math.hypot(x - point.x, y - point.y) < 41)
       if (!pin.hidden) {
         seen.push({ x, y })
@@ -824,7 +843,7 @@ export function mountMap(
             // unloaded style, so the early relief comes off first. A style still loading, as after
             // a lost context, cannot drop it yet.
             if (primary.getTerrain() && primary.getStyle()) primary.setTerrain(null)
-            primary.setStyle(style(), { diff: false })
+            replaceStyle(primary, style())
           }
         }
         configureComparison()
@@ -908,6 +927,35 @@ export function mountMap(
         userAgent: navigator.userAgent }
     },
     applySplit,
+    // Keep a finished city while the edition's other view covers it, drawing and loading nothing, outside the page so that
+    // nothing finds or reaches it. False leaves the map to be destroyed.
+    cover(shown, onLost) {
+      // An early map's relief leaves its camera a fraction of a pixel from a new map's.
+      if (!city || current.mode === 'early' || current.id !== shown.id || comparison || baseFailed || primaryContextLost || restored || sceneLoading ||
+        host.getAttribute('aria-busy') !== 'false') return false
+      covered = onLost
+      observer.disconnect()
+      const still = () => primary
+      // MapLibre would size the detached map to its default 400 × 300 px and draw it.
+      Object.assign(primary, { triggerRepaint: still, redraw: still, resize: still })
+      primary.fire('cover')
+      // The drawing buffer is half of the map's graphics memory on a phone. uncover() sizes it afresh.
+      const canvas = primary.getCanvas()
+      canvas.width = canvas.height = 1
+      host.replaceChildren()
+      host.removeAttribute('aria-busy')
+      return true
+    },
+    // Show the covered city again at the size and camera of now. An update follows with the rest of the state.
+    uncover(next) {
+      covered = undefined
+      host.replaceChildren(base, overlay, pins)
+      for (const name of ['triggerRepaint', 'redraw', 'resize']) delete primary[name]
+      primary.resize()
+      move(next.camera, next.frame)
+      observer.observe(host)
+      primary.fire('uncover')
+    },
     // The building pieces in view with their evaluated colour, for the inspector legend (src/grade-uniformity.js).
     renderedPieces(layers) {
       const present = layers.filter(id => primary.getLayer(id))
@@ -922,6 +970,8 @@ export function mountMap(
       removePeriodScene()
       retireBlocks()
       primary.remove()
+      // The page shows another map, or none.
+      if (covered) return
       host.replaceChildren()
       host.removeAttribute('data-scene-loading')
       host.removeAttribute('aria-busy')

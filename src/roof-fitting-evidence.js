@@ -1,6 +1,6 @@
 import rules from '../research/data/roof-fitting-rules.json' with { type: 'json' }
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
-import { escape as h } from './template.js'
+import { escape as h } from './markup.js'
 
 const bi = (en, it) => ({ en, it })
 const mounting = bi(

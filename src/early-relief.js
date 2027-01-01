@@ -86,12 +86,18 @@ const drawn = new Map()
  * of a tile at i / 512 of the tile and blends the four pixels around the point.
  * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {number[]} lngLat @param {Readings} [readings]
  */
-export function reliefHeight(eraId, water, [lng, lat], readings = {}) {
+export function reliefHeight(eraId, water, lngLat, readings = {}) {
+  return reliefSampler(eraId, water, readings)(lngLat)
+}
+
+/**
+ * `reliefHeight` for the many points of one scene, which nearly always share a tile with the point before.
+ * `mercator` reads it at a point in Mercator units.
+ * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {Readings} [readings]
+ * @returns {((lngLat: number[]) => number) & {mercator: (x: number, y: number) => number}}
+ */
+export function reliefSampler(eraId, water, readings = {}) {
   const scale = 2 ** maxzoom * tileSize
-  const fx = mercatorX(lng) * scale
-  const fy = mercatorY(lat) * scale
-  const scene = `${eraId}/${water}/${readingKey(readings)}`
-  // The four pixels nearly always share a tile, so its key is built once.
   let column = NaN
   let row = NaN
   /** @type {Float32Array} */
@@ -100,21 +106,37 @@ export function reliefHeight(eraId, water, [lng, lat], readings = {}) {
     if (Math.floor(px / tileSize) !== column || Math.floor(py / tileSize) !== row) {
       column = Math.floor(px / tileSize)
       row = Math.floor(py / tileSize)
-      const key = `${scene}/${column}/${row}`
-      if (!drawn.has(key)) {
-        drawn.set(key, reliefTile(eraId, water, maxzoom, column, row, tileSize, readings))
-        if (drawn.size > 16) drawn.delete(drawn.keys().next().value)
-      }
-      tile = drawn.get(key)
+      tile = drawnTile(eraId, water, column, row, readings)
     }
     return tile[(py % tileSize) * tileSize + px % tileSize]
   }
-  const x = Math.floor(fx)
-  const y = Math.floor(fy)
-  const [tx, ty] = [fx - x, fy - y]
-  const upper = pixel(x, y) * (1 - tx) + pixel(x + 1, y) * tx
-  const lower = pixel(x, y + 1) * (1 - tx) + pixel(x + 1, y + 1) * tx
-  return upper * (1 - ty) + lower * ty
+  const mercator = (/** @type {number} */ mx, /** @type {number} */ my) => {
+    const fx = mx * scale
+    const fy = my * scale
+    const x = Math.floor(fx)
+    const y = Math.floor(fy)
+    const tx = fx - x
+    const ty = fy - y
+    const upper = pixel(x, y) * (1 - tx) + pixel(x + 1, y) * tx
+    const lower = pixel(x, y + 1) * (1 - tx) + pixel(x + 1, y + 1) * tx
+    return upper * (1 - ty) + lower * ty
+  }
+  return Object.assign((/** @type {number[]} */ [lng, lat]) => mercator(mercatorX(lng), mercatorY(lat)), { mercator })
+}
+
+/**
+ * A zoom 14 tile, built once for the scene models and the terrain.
+ * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {number} column @param {number} row @param {Readings} readings
+ */
+function drawnTile(eraId, water, column, row, readings) {
+  const key = `${eraId}/${water}/${readingKey(readings)}/${column}/${row}`
+  let tile = drawn.get(key)
+  if (!tile) {
+    tile = reliefTile(eraId, water, maxzoom, column, row, tileSize, readings)
+    drawn.set(key, tile)
+    if (drawn.size > 16) drawn.delete(drawn.keys().next().value)
+  }
+  return tile
 }
 
 /**
@@ -124,10 +146,11 @@ export function reliefHeight(eraId, water, [lng, lat], readings = {}) {
  * @returns {(ring: number[][]) => number}
  */
 export function footprintGround(eraId, water, readings = {}) {
+  const ground = reliefSampler(eraId, water, readings)
   return ring => {
     const [first, last] = [ring[0], ring.at(-1)]
     const points = ring.length > 1 && first[0] === last[0] && first[1] === last[1] ? ring.slice(0, -1) : ring
-    return reliefHeight(eraId, water, [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length), readings)
+    return ground([0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length))
   }
 }
 
@@ -181,15 +204,22 @@ function cellHeights(eraId, water, left, top, step, width) {
   // banks reach it by the frame.
   const columns = Array.from({ length: width }, (_, i) => left + i * step)
   const [inLeft, inRight, inTop, inBottom] = [frame.left + step, frame.right - step, frame.top + step, frame.bottom - step]
-  for (let row = 0; row < width; row++) {
-    const py = top + row * step
-    if (py < inTop || py > inBottom) continue
-    for (const cell of cells) {
-      if (py < cell.box[1] || py > cell.box[3] || cell.box[0] > columns[width - 1] || cell.box[2] < columns[0]) continue
-      const crossings = []
-      for (const [ax, ay, bx, by] of cell.edges) {
-        if ((ay > py) !== (by > py)) crossings.push(ax + (py - ay) * (bx - ax) / (by - ay))
+  for (const cell of cells) {
+    if (cell.box[0] > columns[width - 1] || cell.box[2] < columns[0]) continue
+    // Where the cell's outline crosses each row. An edge is tested only on the rows between its ends, and one beyond
+    // each for rounding.
+    /** @type {number[][]} */
+    const rows = []
+    for (const [ax, ay, bx, by] of cell.edges) {
+      const last = Math.min(width - 1, Math.ceil((Math.max(ay, by) - top) / step) + 1)
+      for (let row = Math.max(0, Math.floor((Math.min(ay, by) - top) / step) - 1); row <= last; row++) {
+        const py = top + row * step
+        if ((ay > py) !== (by > py)) (rows[row] ??= []).push(ax + (py - ay) * (bx - ax) / (by - ay))
       }
+    }
+    for (const [row, crossings] of rows.entries()) {
+      const py = top + row * step
+      if (!crossings || py < inTop || py > inBottom) continue
       crossings.sort((a, b) => a - b)
       // Columns increase west to east, so one pass walks the spans.
       let span = 0
@@ -436,29 +466,29 @@ function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }
  */
 export function bankDown(heights, width, rise) {
   const diagonal = rise * Math.SQRT2
-  const at = (row, column) => heights[row * width + column]
-  for (let row = 0; row < width; row++) {
-    for (let column = 0; column < width; column++) {
-      let value = at(row, column)
-      if (column > 0) value = Math.min(value, at(row, column - 1) + rise)
+  const last = width - 1
+  for (let row = 0, i = 0; row < width; row++) {
+    for (let column = 0; column < width; column++, i++) {
+      let value = heights[i]
+      if (column > 0) value = Math.min(value, heights[i - 1] + rise)
       if (row > 0) {
-        value = Math.min(value, at(row - 1, column) + rise)
-        if (column > 0) value = Math.min(value, at(row - 1, column - 1) + diagonal)
-        if (column < width - 1) value = Math.min(value, at(row - 1, column + 1) + diagonal)
+        value = Math.min(value, heights[i - width] + rise)
+        if (column > 0) value = Math.min(value, heights[i - width - 1] + diagonal)
+        if (column < last) value = Math.min(value, heights[i - width + 1] + diagonal)
       }
-      heights[row * width + column] = value
+      heights[i] = value
     }
   }
-  for (let row = width - 1; row >= 0; row--) {
-    for (let column = width - 1; column >= 0; column--) {
-      let value = at(row, column)
-      if (column < width - 1) value = Math.min(value, at(row, column + 1) + rise)
-      if (row < width - 1) {
-        value = Math.min(value, at(row + 1, column) + rise)
-        if (column < width - 1) value = Math.min(value, at(row + 1, column + 1) + diagonal)
-        if (column > 0) value = Math.min(value, at(row + 1, column - 1) + diagonal)
+  for (let row = last, i = width * width - 1; row >= 0; row--) {
+    for (let column = last; column >= 0; column--, i--) {
+      let value = heights[i]
+      if (column < last) value = Math.min(value, heights[i + 1] + rise)
+      if (row < last) {
+        value = Math.min(value, heights[i + width] + rise)
+        if (column < last) value = Math.min(value, heights[i + width + 1] + diagonal)
+        if (column > 0) value = Math.min(value, heights[i + width - 1] + diagonal)
       }
-      heights[row * width + column] = value
+      heights[i] = value
     }
   }
 }
@@ -562,8 +592,9 @@ if (supported()) {
     if (!image) {
       const [eraId, water, readings, z, x, y] = url.slice(protocol.length + 3).split('/')
       const [reading, arcades = ''] = readings.split('+')
-      const heights = reliefTile(eraId, /** @type {'low' | 'working' | 'high'} */ (water), Number(z), Number(x), Number(y),
-        tileSize, { reading, arcades })
+      const level = /** @type {'low' | 'working' | 'high'} */ (water)
+      const heights = Number(z) === maxzoom ? drawnTile(eraId, level, Number(x), Number(y), { reading, arcades })
+        : reliefTile(eraId, level, Number(z), Number(x), Number(y), tileSize, { reading, arcades })
       image = new ImageData(encodeTerrarium(heights), tileSize, tileSize)
       recent.set(url, image)
       if (recent.size > 64) recent.delete(recent.keys().next().value)

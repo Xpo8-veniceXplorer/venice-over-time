@@ -3,7 +3,7 @@ import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { checkSampledEaves } from '../scripts/check-sampled-eaves.mjs'
 import { buildIndex, githubBase, headingSlug, noteFile, noteLink, renderNote, researchAssets } from '../scripts/research-page.mjs'
-import { coveringFiles, fileCovers, filterGaps, filterSources, isLanding, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
+import { coveringFiles, fileCovers, filterGaps, filterSources, isLanding, matchesQuery, normalized, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
 
 const fixture = {
   editions: ['1500', 'c1729', '1846'].map(id => ({ id, label: { en: id, it: id } })),
@@ -40,6 +40,19 @@ test('search ignores accents and case and needs every word', () => {
   assert.ok(matchesQuery(['Iconografica rappresentatione della inclita città'], 'CITTA iconografica'))
   assert.ok(!matchesQuery(['Iconografica'], 'iconografica ughi'))
   assert.ok(matchesQuery(['anything'], '  '))
+  for (const text of ['Città È  Ångström', 'citta\u0300 e\u0301\u0323', 'S. Zan Degolà\n“Ἑλλάς” – İ ﬁ 1500'])
+    assert.equal(normalized(text), text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())
+})
+
+test('a search reads each source once and finds words split between a source and its feature record', () => {
+  let reads = 0
+  const source = { ...fixture.sources[0], uses: [{ feature: 'campanile', editions: ['1846'], area: 'giudecca', findings: [] }] }
+  Object.defineProperty(source, 'creator', { get: () => { reads++; return 'Ludovico Ughi' } })
+  const found = q => filterSources({ ...fixture, sources: [source, fixture.sources[1]] }, { ...parseRoute(''), q }).length
+  assert.equal(found(''), 2)
+  assert.equal(reads, 0)
+  assert.deepEqual(['ughi', 'ughi campanile', 'ughi arsenale', 'campanile austrian', 'austrian'].map(found), [1, 1, 0, 0, 1])
+  assert.equal(reads, 1)
 })
 
 test('sources filter by the dates and areas of the files that cite them, most cited first', () => {

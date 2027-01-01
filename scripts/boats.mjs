@@ -23,6 +23,7 @@ import { boatPose, boatRoute, pointAt, routeHeading } from '../src/boat-motion.j
 import { boatTriangles } from '../src/boat-forms.js'
 import { islandBoatAreas } from '../src/boat-evidence.js'
 import { editionSlot } from '../src/evidence-editions.js'
+import { unitHash } from '../src/unit-hash.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -57,18 +58,6 @@ const offBank = 0.8
 const keeled = ['galley', 'round', 'ship']
 const clearance = 0.4
 const pitch = 4
-
-/** A stable value in [0, 1) for a key. @param {string} key */
-export function unitHash(key) {
-  let hash = 0x811c9dc5
-  for (let i = 0; i < key.length; i++) hash = Math.imul(hash ^ key.charCodeAt(i), 0x01000193)
-  hash ^= hash >>> 16
-  hash = Math.imul(hash, 0x7feb352d)
-  hash ^= hash >>> 15
-  hash = Math.imul(hash, 0x846ca68b)
-  hash ^= hash >>> 16
-  return (hash >>> 0) / 2 ** 32
-}
 
 /** Points over a boat's whole footprint, its outline included, no more than half a metre apart. */
 export function footprint(centre, bearing, length, beam) {

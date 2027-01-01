@@ -7,7 +7,8 @@ import castello1500Inspector from '../research/data/district-work/castello-1500-
 import castello1913Inspector from '../research/data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import tracingRightsIt from '../research/data/tracing-rights-it.json' with { type: 'json' }
-import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { calleOrbiWallId } from './wall-ids.js'
 import { typeAppearanceAttribute, typeFacadeFor } from './facade-types.js'
 import { pipelineEvidence, pipelineKind } from './pipeline-evidence.js'
 import { ordinarySources } from './stock-sources.js'
@@ -19,7 +20,7 @@ import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink } from './paradiso-house.js'
 import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facades.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
-import { escape as h } from './template.js'
+import { escape as h } from './markup.js'
 import { areaReviewNotes, attributeName, cadastreCredit, gradeLegend, gradeRow, layerChips, words } from './review-common.js'
 import { botera1500Appearance, coverageRows, evidenceAttributes, evidenceSources, featureEvidence, giudeccaC1729TraceNotes, inspectedBuildingIds } from './city-evidence.js'
 import { evidenceCardsFor } from './evidence-cards/index.js'

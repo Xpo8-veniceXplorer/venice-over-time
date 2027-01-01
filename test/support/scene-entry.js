@@ -32,6 +32,14 @@ class TestMap {
   }
 
   off(event, fn) { this.listeners.get(event).delete(fn) }
+  once(event, fn) {
+    const run = data => {
+      this.off(event, run)
+      fn(data)
+    }
+    this.on(event, run)
+  }
+
   fire(event, data) {
     for (const fn of this.listeners.get(event) ?? []) fn(data)
   }
@@ -87,6 +95,8 @@ class TestMap {
   getPaintProperty(id, name) { return this.getLayer(id)?.paint?.[name] }
   getLayoutProperty(id, name) { return this.getLayer(id)?.layout?.[name] }
   addImage(id, image) { this.images.set(id, image) }
+  listImages() { return [...this.images.keys()] }
+  getImage(id) { return this.images.get(id) }
   // geography.js takes the early relief off before it replaces a loaded style.
   getStyle() { return this.style }
   getTerrain() { return this.terrain ?? null }
@@ -99,6 +109,8 @@ class TestMap {
   }
 
   triggerRepaint() {}
+  redraw() {}
+  resize() {}
   getPixelRatio() { return 1 }
   drawCamera() {
     const focus = MercatorCoordinate.fromLngLat(this.getCenter())
@@ -167,7 +179,7 @@ export function installSceneDoubles() {
     createElement: () => new Element(),
   })
   get('chips').children = Array.from({ length: editions('en').length }, () => new Element())
-  const matchMedia = () => ({ matches: false, addEventListener() {} })
+  const matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
   const window = Object.assign(new EventTarget(), { matchMedia })
   function setURL(url) {
     globalThis.location = new URL(url, 'https://atlas.test')

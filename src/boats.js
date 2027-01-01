@@ -19,6 +19,7 @@ import { boatEditionIds, loadBoatRecord } from './boat-records.js'
 import { gradeColors } from './grade-colors.js'
 import { quayDepth } from './ground-relief.js'
 import { releasePath } from './release-path.js'
+import { fetchAgain } from './fetch-again.js'
 
 const { MercatorCoordinate } = maplibregl
 
@@ -82,15 +83,18 @@ const strokeStart = Object.assign(new Mesh(), { morphTargetInfluences: [0] })
  */
 export function attachBoats(map, scene, eraId, origin, scale, { grade, waterZ = -quayDepth } = {}) {
   if (!hasBoats(eraId)) return () => {}
-  let detached = false
+  // A scene replaced while it loads, as when the slider passes its date, leaves the connection to the next one.
+  const loading = new AbortController()
   let remove = () => {}
-  const placements = fetch(releasePath(`/city/boats/${eraId}.json`))
+  const placements = fetchAgain(releasePath(`/city/boats/${eraId}.json`), { signal: loading.signal })
     .then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText)))
   Promise.all([loadBoatRecord(eraId), placements]).then(([record, { boats, routes = {} }]) => {
-    if (!detached) remove = mountBoats(map, scene, record, origin, scale, boats, routes, grade, waterZ)
-  }).catch(error => console.error('Boats for ' + eraId + ' did not load', error))
+    if (!loading.signal.aborted) remove = mountBoats(map, scene, record, origin, scale, boats, routes, grade, waterZ)
+  }).catch(error => {
+    if (!loading.signal.aborted) console.error('Boats for ' + eraId + ' did not load', error)
+  })
   return () => {
-    detached = true
+    loading.abort()
     remove()
   }
 }
@@ -373,6 +377,8 @@ ${rockChunks[2]}`)
   // MapLibre draws only on demand, so the boats ask for each frame while they animate. While it loads or the camera
   // moves it draws anyway and the boats move with its frames, asking for none of their own so as never to slow a load.
   let settled = false
+  // Another view covers the map (geography.js).
+  let covered = false
   /** @type {number[]} */
   const frames = []
   const settle = () => {
@@ -385,7 +391,7 @@ ${rockChunks[2]}`)
   }
   function gate() {
     const animate = !slowDevice && boatsAnimate({
-      grade: Boolean(grade), reducedMotion: Boolean(reducedMotion?.matches), hidden: document.hidden, zoom: map.getZoom(),
+      grade: Boolean(grade), reducedMotion: Boolean(reducedMotion?.matches), hidden: document.hidden || covered, zoom: map.getZoom(),
     })
     if (animate === running) return
     running = animate
@@ -400,6 +406,14 @@ ${rockChunks[2]}`)
       placeMovers()
       map.triggerRepaint()
     }
+  }
+  const cover = () => {
+    covered = true
+    gate()
+  }
+  const uncover = () => {
+    covered = false
+    gate()
   }
   /** @param {number} now */
   function tick(now) {
@@ -429,6 +443,8 @@ ${rockChunks[2]}`)
     map.on('idle', settle)
     map.on('movestart', unsettle)
     map.on('dataloading', unsettle)
+    map.on('cover', cover)
+    map.on('uncover', uncover)
     document.addEventListener('visibilitychange', gate)
     reducedMotion?.addEventListener('change', gate)
   }
@@ -439,6 +455,8 @@ ${rockChunks[2]}`)
     map.off('idle', settle)
     map.off('movestart', unsettle)
     map.off('dataloading', unsettle)
+    map.off('cover', cover)
+    map.off('uncover', uncover)
     cancelAnimationFrame(frame)
     running = false
     document.removeEventListener('visibilitychange', gate)

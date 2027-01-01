@@ -17,7 +17,7 @@ import { earlyRoofLandmarks } from './early-roof-meshes.js'
 import { sanNicoloBearing, sanNicoloFront, sanNicoloId } from './early-san-nicolo.js'
 import { sanNicoloBasilica } from './san-nicolo-basilica.js'
 import { earlySiteFeatures } from './early-sites.js'
-import { footprintGround, onRelief, reliefHeight, reliefShown } from './early-relief.js'
+import { footprintGround, onRelief, reliefSampler, reliefShown } from './early-relief.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { attachGroundShadows } from './ground-relief.js'
@@ -223,7 +223,7 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     }
     return grades.get(id) ?? 'D'
   } : undefined, eraId, (map, scene, origin, scale) => {
-    const ground = relief ? point => reliefHeight(eraId, water, point, sites) : undefined
+    const ground = relief ? reliefSampler(eraId, water, sites) : undefined
     if (!grade) attachDucalPresence(map, scene, origin, scale, features, ground)
     const removeRoofs = drawsEarlyBlocks(eraId, settlement) ? earlyBlockRoofs({
       eraId, grade, water, ground, onBusy,

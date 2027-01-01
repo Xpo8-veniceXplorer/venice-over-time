@@ -28,7 +28,7 @@ export function giudeccaWaterTile(z, x, y) {
 
 export function giudeccaWaterURL(url) {
   const base = url.slice('giudecca-water://'.length)
-  const match = /\/modern\/(\d+)\/(\d+)\/(\d+)\.pbf$/.exec(base)
+  const match = /\/modern\/(?:city\/)?(\d+)\/(\d+)\/(\d+)\.pbf$/.exec(base)
   return match && giudeccaWaterTile(...match.slice(1).map(Number))
     ? location.origin + releasePath(`/city/giudecca-1997-water/${match.slice(1).join('/')}.pbf`)
     : base
