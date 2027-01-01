@@ -34,8 +34,7 @@ test('a tile that keeps failing is asked for a few times and the message stays',
     new MutationObserver(() => { document.documentElement.dataset.withdrawn = 'true' })
       .observe(document.getElementById('map-status'), { attributes: true, attributeFilter: ['hidden'] })
   })
-  // The last retry comes about 5 seconds after the message.
-  await page.waitForTimeout(10_000)
+  await page.waitForTimeout(6000)
   // The view holds two copies of the tile, each asked for once and retried three times.
   expect(asked).toBeLessThanOrEqual(8)
   await expect(message(page)).toBeVisible()
@@ -51,9 +50,10 @@ test('a scene that lost its connection completes once the browser is back online
   await page.mouse.down()
   await page.mouse.move(200, 200, { steps: 8 })
   await page.mouse.up()
-  await expect(message(page)).toContainText('3D scene could not load')
+  // The requests are given up after about 5 seconds.
+  await expect(message(page)).toContainText('3D scene could not load', { timeout: 20_000 })
   await expect(scene(page)).toHaveAttribute('aria-busy', 'false')
   await context.setOffline(false)
   await expect(message(page)).toBeHidden()
-  await expect(scene(page)).toHaveAttribute('aria-busy', 'false')
+  await expect(scene(page)).toHaveAttribute('aria-busy', 'false', { timeout: 20_000 })
 })

@@ -7,6 +7,7 @@ import { appearanceFor, periodMaterials } from './period-materials.js'
 import { editionAtSlot, editionSlot } from './evidence-editions.js'
 import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import { releasePath } from './release-path.js'
+import { fetchAgain } from './fetch-again.js'
 import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
 import { roofTones } from './city-tones.js'
 import { insideRing, roofMasks } from './san-marco-models.js'
@@ -29,8 +30,8 @@ function roofAsset(id) {
   if (request) requests.delete(id)
   else {
     const isIndex = id === 'index'
-    request = fetch(releasePath('/roofscape/' + id + (isIndex ? '.json' : '.json.gz'))).then(response => {
-      if (!response.ok) throw Object.assign(new Error('Roofscape asset unavailable'), { refused: true })
+    request = fetchAgain(releasePath('/roofscape/' + id + (isIndex ? '.json' : '.json.gz'))).then(response => {
+      if (!response.ok) throw new Error('Roofscape asset unavailable')
       // Vite serves .json.gz with Content-Encoding so fetch has already
       // decoded it. Static hosts may serve the identical file as raw bytes.
       if (isIndex || response.headers.get('content-encoding') === 'gzip') return response.json()
@@ -341,7 +342,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
     } catch (error) {
       if (current === sequence) {
         onBusy?.(false)
-        map.fire('error', { error, retry: update })
+        map.fire('error', { error })
       }
       return
     }
@@ -371,7 +372,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
       try {
         data = await /** @type {Promise<RoofBatch[]>} */ (roofAsset(id))
       } catch (error) {
-        if (current === sequence) map.fire('error', { error, retry: update })
+        if (current === sequence) map.fire('error', { error })
         return
       }
       if (current !== sequence) return

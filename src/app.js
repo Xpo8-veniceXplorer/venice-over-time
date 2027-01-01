@@ -584,6 +584,15 @@ async function renderMap() {
     }
   }
 }
+function retryMap() {
+  if (map?.retrySurvey()) return
+  map?.destroy()
+  map = undefined
+  renderMap()
+}
+window.addEventListener('online', () => {
+  if (!$('map-status').hidden && $('map-status').querySelector('[data-retry]')) retryMap()
+})
 function openFeatureRecord(featureId, properties = {}) {
   const era = state.era
   withInspector(module => showFeatureRecord(module, era, featureId, properties))
@@ -1100,10 +1109,7 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.hasAttribute('data-retry')) {
-    if (map?.retrySurvey()) return
-    map?.destroy()
-    map = undefined
-    renderMap()
+    retryMap()
     return
   }
   if (button.classList.contains('dismiss')) return infoControl.close()
