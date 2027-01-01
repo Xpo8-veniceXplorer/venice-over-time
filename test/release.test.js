@@ -7,7 +7,8 @@ import { request } from 'node:http'
 import { join } from 'node:path'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { writeManifest } from '../scripts/release/collection.mjs'
-import { createStageServer } from '../scripts/release/serve.mjs'
+import { createStageServer, stableFolders } from '../scripts/release/serve.mjs'
+import { pageFolders } from '../scripts/release/pages.mjs'
 import { stageCollection } from '../scripts/release/stage.mjs'
 
 test('publish two collections, reject damaged assets and restore both language pages together', async () => {
@@ -75,6 +76,48 @@ test('serve verified release bytes and keep only entry point redirects mutable',
     assert.deepEqual(await (await fetch(origin + chunkPath, { headers })).json(), { release: 'first' })
     for (const path of ['/roofscape/chunk.json.gz', '/current/index.html', prefix + '/absent.js'])
       assert.equal((await fetch(origin + path)).status, 404)
+  } finally {
+    await new Promise(resolve => {
+      server.close(resolve)
+      server.closeAllConnections()
+    })
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('staged releases share the address of a folder that did not change, and each keeps its own copy', async () => {
+  const root = await mkdtemp('.release-test-')
+  const build = join(root, 'build')
+  const stage = join(root, 'staging')
+  const server = createStageServer(stage)
+  try {
+    for (const directory of ['it', 'city', 'roofscape']) await mkdir(join(build, directory), { recursive: true })
+    for (const page of ['index.html', 'it/index.html']) await writeFile(join(build, page), '<html data-release="">')
+    await writeFile(join(build, 'city/a.json'), 'city')
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const origin = 'http://127.0.0.1:' + server.address().port
+    const seen = []
+    for (const roofs of ['first', 'second']) {
+      await writeFile(join(build, 'roofscape/index.json'), roofs)
+      const version = await writeManifest(build)
+      await stageCollection(build, stage)
+      const folders = pageFolders(await (await fetch(origin + '/it/')).text())
+      assert.deepEqual(folders, stableFolders(JSON.parse(await readFile(join(build, 'collection-manifest.json'), 'utf8')).files))
+      assert.equal(await (await fetch(`${origin}/releases/${version}/city/a.json`)).text(), 'city')
+      // As in the bucket, a folder's address holds that folder alone.
+      assert.equal((await fetch(`${origin}/releases/${folders.city}/roofscape/index.json`)).status, 404)
+      seen.push({ version, folders })
+    }
+    const [first, second] = seen
+    assert.equal(first.folders.city, second.folders.city)
+    for (const [{ folders }, roofs] of [[first, 'first'], [second, 'second']]) {
+      assert.equal(await (await fetch(`${origin}/releases/${folders.city}/city/a.json`)).text(), 'city')
+      assert.equal(await (await fetch(`${origin}/releases/${folders.roofscape}/roofscape/index.json`)).text(), roofs)
+    }
+    await stageCollection(first.version, stage)
+    assert.deepEqual(pageFolders(await (await fetch(origin)).text()), first.folders)
+    await assert.rejects(stageCollection(first.folders.city, stage), 'a folder is not a release')
   } finally {
     await new Promise(resolve => {
       server.close(resolve)

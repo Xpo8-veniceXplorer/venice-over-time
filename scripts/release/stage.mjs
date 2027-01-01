@@ -1,10 +1,11 @@
 // Install immutable static builds in a staging directory. To restore an earlier
 // release, supply its manifest version instead of a build directory.
-import { cp, lstat, mkdir, mkdtemp, readlink, rename, rm, symlink } from 'node:fs/promises'
+import { cp, lstat, mkdir, mkdtemp, readFile, readlink, rename, rm, symlink } from 'node:fs/promises'
 import { isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { verifyCollection } from './collection.mjs'
+import { stableFolders } from './serve.mjs'
 
 export async function stageCollection(input, stage) {
   const versions = join(stage, 'releases')
@@ -28,6 +29,12 @@ export async function stageCollection(input, stage) {
     }
     if (!(await lstat(release)).isDirectory() || await verifyCollection(release) !== version)
       throw new Error('Invalid staged collection')
+    const { files } = JSON.parse(await readFile(join(release, 'collection-manifest.json'), 'utf8'))
+    for (const [folder, id] of Object.entries(stableFolders(files))) {
+      await symlink(join('..', version, folder), join(scratch, folder))
+      await mkdir(join(versions, id), { recursive: true })
+      await rename(join(scratch, folder), join(versions, id, folder))
+    }
     const pointer = join(stage, 'current')
     try { await readlink(pointer) }
     catch (error) { if (error.code !== 'ENOENT') throw error }

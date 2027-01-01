@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer'
+import { createHash } from 'node:crypto'
 import { createReadStream } from 'node:fs'
 import { readFile, readlink, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
@@ -29,6 +30,33 @@ export const types = {
 export const immutable = 'public, max-age=31536000, immutable'
 /** @param {string} asset the file's path in its release, from the slash */
 export const cacheControl = asset => lasting.includes(asset) ? 'public, max-age=3600' : immutable
+
+// The headers this server sends for each file to a browser that accepts gzip.
+// CloudFront cannot negotiate the lagoon context's sidecar, so where the build
+// has one, its gzipped bytes are stored in the context's place.
+export function objectHeaders(path, paths) {
+  const cache = cacheControl('/' + path)
+  if ('/' + path === lagoon && paths.includes(path + '.gz')) return { type: types['.geojson'], cache, encoding: 'gzip' }
+  if (path.endsWith('.json.gz')) return { type: types['.json'], cache, encoding: 'gzip' }
+  return { type: types[extname(path)] || 'application/octet-stream', cache }
+}
+
+/**
+ * The large data folders that most releases leave as they are, each with the address that holds it: its files are
+ * stored again as releases/<id>/<folder>/..., beside the releases, and plain pages load them from there. The id is a
+ * hash of the files and the headers they are stored with, so an address never changes what it answers.
+ * @param {[string, string][]} files the manifest's paths and hashes
+ */
+export function stableFolders(files) {
+  const folders = {}
+  for (const folder of ['city', 'modern', 'roofscape']) {
+    const held = files.filter(([path]) => path.startsWith(folder + '/'))
+    const paths = held.map(([path]) => path)
+    if (held.length) folders[folder] = createHash('sha256')
+      .update(JSON.stringify(held.map(([path, hash]) => [path, hash, objectHeaders(path, paths)]))).digest('hex')
+  }
+  return folders
+}
 
 function reply(response, status, headers = {}) {
   response.writeHead(status, { 'Cache-Control': 'no-store', ...headers }).end()
@@ -73,7 +101,8 @@ export function createStageServer(directory) {
         if (!/^releases\/[a-f0-9]{64}$/.test(target)) return reply(response, 503)
         if (current) {
           const page = current !== manifest &&
-            publicPage(await readFile(join(stage, target, current, 'index.html'), 'utf8'), target.slice('releases/'.length), current)
+            publicPage(await readFile(join(stage, target, current, 'index.html'), 'utf8'), target.slice('releases/'.length), current,
+              stableFolders(JSON.parse(await readFile(join(stage, target, manifest), 'utf8')).files))
           if (!page) return reply(response, 307, { Location: '/' + target + current + search })
           // The pages build some links from their own address, so it needs its slash.
           if (path !== current) return reply(response, 307, { Location: current + search })

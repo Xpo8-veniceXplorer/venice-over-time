@@ -112,10 +112,16 @@ test('the normal scene and grade modes use dated Giudecca base tiles, flat surfa
     assert.equal(style.sources['giudecca-surfaces'], undefined)
     assert.equal(style.layers.find(layer => layer.id === 'city-water').source, 'venice')
   }
+  // The city folder has its own address, apart from the modern tiles that the corrected ones replace.
   const prefix = 'giudecca-water://https://example.com/releases/v1997'
-  const corrected = giudeccaWaterURL(prefix + '/modern/14/8753/5866.pbf')
-  assert.equal(corrected, 'https://example.com/releases/v1997/city/giudecca-1997-water/14/8753/5866.pbf')
-  assert.ok(existsSync(new URL('../public' + new URL(corrected).pathname.replace('/releases/v1997', ''), import.meta.url)))
+  const saved = { location: globalThis.location, document: globalThis.document }
+  globalThis.location = { origin: 'https://example.com' }
+  globalThis.document = { documentElement: { dataset: { release: '/releases/v1997', folders: '{"city":"c1997"}' } } }
+  try {
+    const corrected = giudeccaWaterURL(prefix + '/modern/14/8753/5866.pbf')
+    assert.equal(corrected, 'https://example.com/releases/c1997/city/giudecca-1997-water/14/8753/5866.pbf')
+    assert.ok(existsSync(new URL('../public' + new URL(corrected).pathname.replace('/releases/c1997', ''), import.meta.url)))
+  } finally { Object.assign(globalThis, saved) }
   assert.equal(giudeccaWaterURL(prefix + '/modern/14/8753/5863.pbf'),
     'https://example.com/releases/v1997/modern/14/8753/5863.pbf')
 })

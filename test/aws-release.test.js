@@ -1,12 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { objectHeaders, pagePaths, writePages } from '../scripts/release/publish-aws.mjs'
-import { pageCache, publicPage } from '../scripts/release/pages.mjs'
-import { createStageServer, immutable, types } from '../scripts/release/serve.mjs'
+import { fileURLToPath } from 'node:url'
+import { writeManifest } from '../scripts/release/collection.mjs'
+import { pagePaths, publish, writePages } from '../scripts/release/publish-aws.mjs'
+import { pageCache, pageFolders, publicPage } from '../scripts/release/pages.mjs'
+import { createStageServer, immutable, objectHeaders, stableFolders, types } from '../scripts/release/serve.mjs'
 
 const version = 'a'.repeat(64)
 const site = 'atlas.example'
@@ -82,7 +84,8 @@ async function withStage(files, run) {
 test('the CloudFront function redirects and serves each path as the staging server does', async () => {
   const handler = viewerRequest({ access: 'public', current: version })
   const pages = ['index.html', 'it/index.html', 'research/index.html', 'it/research/index.html', 'about/index.html', 'it/about/index.html']
-  const files = Object.fromEntries([...pages, 'collection-manifest.json', 'assets/app.js', 'robots.txt', 'sitemap.xml', 'social-card.jpg', 'favicon.png', 'places/index.html', 'places/arsenale/index.html'].map(path => [path, path]))
+  const files = Object.fromEntries([...pages, 'assets/app.js', 'robots.txt', 'sitemap.xml', 'social-card.jpg', 'favicon.png', 'places/index.html', 'places/arsenale/index.html'].map(path => [path, path]))
+  files['collection-manifest.json'] = '{"files":[]}'
   const release = '/releases/' + version
   const urls = [
     '/', '/index.html', '/it', '/it/', '/it/index.html', '/research', '/research/', '/research/index.html',
@@ -118,9 +121,10 @@ test('a plain address serves its release pages without a redirect, as the stagin
   const handler = viewerRequest({ access: 'public', current: version, pages: version })
   const entryPages = ['/', '/it/', '/research/', '/it/research/', '/about/', '/it/about/', '/places/', '/it/dates/', '/places/ponte-di-rialto/', '/it/dates/c1200/']
   const files = Object.fromEntries(entryPages.map(page => [page.slice(1) + 'index.html', documentHTML(page)]))
-  await withStage({ ...files, 'collection-manifest.json': '{}' }, async (stage, origin) => {
+  const inventory = [...Object.keys(files), 'city/a.json'].map(path => [path, 'f'.repeat(64)])
+  await withStage({ ...files, 'collection-manifest.json': JSON.stringify({ files: inventory }) }, async (stage, origin) => {
     const stored = join(stage, 'pages', version)
-    assert.deepEqual(await writePages(join(stage, 'releases', version), stored, version, [...Object.keys(files), 'assets/app.js']), Object.keys(files))
+    assert.deepEqual(await writePages(join(stage, 'releases', version), stored, version, [...Object.keys(files), 'assets/app.js'], stableFolders(inventory)), Object.keys(files))
     // The pages' own relative links need the slash, as from /it to /it/research/.
     for (const [url, target] of [['/index.html', '/'], ['/it?era=1500', '/it/?era=1500'], ['/research', '/research/'], ['/it/research/index.html', '/it/research/'], ['/it/about', '/it/about/'], ['/places/ponte-di-rialto', '/places/ponte-di-rialto/'], ['/it/dates/c1200/index.html', '/it/dates/c1200/']]) {
       const expected = await fetch(origin + url, { redirect: 'manual' })
@@ -244,4 +248,105 @@ test('a release’s own copy of a page names its plain address, and its files an
 test('the pages of a release are its entry pages and its place and date pages', () => {
   const paths = ['index.html', 'it/index.html', 'places/index.html', 'it/places/arsenale/index.html', 'dates/c1200/index.html']
   assert.deepEqual(pagePaths([...paths, 'assets/app.js', 'reviews/index.html', 'places/arsenale/more/index.html', 'research/note/a.json']), paths)
+})
+
+test('a folder’s address changes with its files and with the headers they are stored with, and with nothing else', () => {
+  const files = [['assets/app.js', '1'], ['city/a.pbf', '2'], ['modern/lagoon-context.geojson', '3'], ['roofscape/0_0.json.gz', '4']]
+  const folders = stableFolders(files)
+  assert.deepEqual(Object.keys(folders), ['city', 'modern', 'roofscape'])
+  assert.deepEqual(stableFolders([['assets/app.js', 'other'], ...files.slice(1)]), folders)
+  const { city, ...rest } = stableFolders(files.map(([path, hash]) => [path, path === 'city/a.pbf' ? 'other' : hash]))
+  assert.notEqual(city, folders.city)
+  assert.deepEqual(rest, { modern: folders.modern, roofscape: folders.roofscape })
+  const type = types['.pbf']
+  try {
+    types['.pbf'] = 'application/other'
+    assert.notEqual(stableFolders(files).city, folders.city)
+  } finally { types['.pbf'] = type }
+  assert.deepEqual(stableFolders([['index.html', '1']]), {})
+})
+
+test('publishing stores each unchanged folder once, switches only when all is stored, and restores any release', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'aws-publish-test-'))
+  const saved = { PATH: process.env.PATH, AWS_STAND_IN: process.env.AWS_STAND_IN }
+  const build = join(root, 'build')
+  const bucket = join(root, 'bucket')
+  const write = async (path, text) => {
+    await mkdir(dirname(join(build, path)), { recursive: true })
+    await writeFile(join(build, path), text)
+  }
+  const publishBuild = async () => {
+    await writeManifest(build)
+    return publish(build)
+  }
+  const values = async () => JSON.parse(await readFile(join(root, 'kvs.json'), 'utf8'))
+  const held = async directory => (await readdir(join(bucket, directory)).catch(() => [])).sort()
+  // What a visitor gets: the page through the CloudFront function, and a file where the page's code looks for it.
+  const visit = async () => {
+    const html = await readFile(join(bucket, (await viewerRequest(await values())(viewerEvent('/'))).uri), 'utf8')
+    const folders = pageFolders(html)
+    const release = html.match(/data-release="([^"]+)"/)[1]
+    const load = async path => {
+      const folder = folders[path.split('/')[0]]
+      const { uri } = await viewerRequest(await values())(viewerEvent((folder ? '/releases/' + folder : release) + '/' + path))
+      return readFile(join(bucket, uri), 'utf8')
+    }
+    return { folders, load }
+  }
+  try {
+    await mkdir(join(root, 'bin'))
+    await writeFile(join(root, 'bin/aws'), `#!/bin/sh\nexec "${process.execPath}" "${fileURLToPath(new URL('support/aws-stand-in.mjs', import.meta.url))}" "$@"\n`, { mode: 0o755 })
+    await writeFile(join(root, 'kvs.json'), '{"access":"public"}')
+    Object.assign(process.env, { PATH: join(root, 'bin') + ':' + saved.PATH, AWS_STAND_IN: root })
+    for (const page of ['index.html', 'it/index.html']) await write(page, '<html data-release="">first')
+    for (const [path, text] of [['assets/app.js', 'app'], ['city/a.json', 'city'], ['modern/b.json', 'modern'], ['roofscape/c.json', 'roofs'], ['roofscape/d.json', 'roofs']]) await write(path, text)
+    const first = await publishBuild()
+    const before = await visit()
+    assert.equal(await before.load('roofscape/c.json'), 'roofs')
+    assert.equal(await readFile(join(bucket, 'releases', first, 'city/a.json'), 'utf8'), 'city', 'the pinned release keeps its own copy')
+
+    await write('assets/app.js', 'second app')
+    const second = await publishBuild()
+    const unchanged = await visit()
+    assert.deepEqual(unchanged.folders, before.folders)
+    assert.equal(await unchanged.load('assets/app.js'), 'second app')
+    const stored = (await readFile(join(root, 'headers.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line))
+    const cities = stored.filter(({ key }) => key === `releases/${before.folders.city}/city/a.json`)
+    assert.deepEqual(cities.map(({ type, cache }) => ({ type, cache })), [objectHeaders('city/a.json', [])], 'stored once, with its headers')
+
+    // An upload that stops half way leaves the last release live, and the next run completes it.
+    await write('roofscape/c.json', 'new roofs')
+    await writeManifest(build)
+    const { files } = JSON.parse(await readFile(join(build, 'collection-manifest.json'), 'utf8'))
+    const roofs = stableFolders(files).roofscape
+    await writeFile(join(root, 'fail.txt'), `releases/${roofs}/`)
+    await assert.rejects(publish(build))
+    assert.deepEqual(await held(`releases/${roofs}/roofscape`), ['c.json'])
+    assert.deepEqual(await values(), { access: 'public', current: second, pages: second })
+    assert.equal((await held('pages')).length, 2)
+    await rm(join(root, 'fail.txt'))
+    const third = await publish(build)
+    const changed = await visit()
+    assert.deepEqual(changed.folders, { ...before.folders, roofscape: roofs })
+    assert.equal(await changed.load('roofscape/c.json'), 'new roofs')
+    assert.equal(await before.load('roofscape/c.json'), 'roofs', 'a tab opened before the switch')
+
+    await publish(first)
+    assert.deepEqual(await values(), { access: 'public', current: first, pages: first })
+    assert.deepEqual((await visit()).folders, before.folders)
+    // A release published before the folders had addresses, whose pages name none.
+    for (const page of ['index.html', 'it/index.html'])
+      await writeFile(join(bucket, 'pages', second, page), publicPage('<html data-release="">', second, '/'))
+    await publish(second)
+    assert.deepEqual((await visit()).folders, {})
+    assert.equal(await (await visit()).load('city/a.json'), 'city')
+    // A release whose folder is gone is not restored.
+    await rm(join(bucket, 'releases', roofs), { recursive: true })
+    await assert.rejects(publish(third), /lacks 2 files, such as roofscape\/c\.json/)
+    assert.equal((await values()).current, second)
+  } finally {
+    Object.assign(process.env, saved)
+    if (saved.AWS_STAND_IN === undefined) delete process.env.AWS_STAND_IN
+    await rm(root, { recursive: true, force: true })
+  }
 })
