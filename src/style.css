@@ -1652,8 +1652,13 @@ dialog input {
     grid-row: 1 / -1;
   }
   .stage .map-edge-labels {
-    right: calc(var(--right) + 170px);
+    left: calc(var(--left) + 22px);
+    right: calc(var(--right) + 176px);
     flex-direction: column;
+  }
+  .stage .edge-label {
+    gap: 3px;
+    padding: 4px;
   }
   .camera-group {
     grid-template-columns: repeat(2, 32px);
@@ -2510,7 +2515,8 @@ dialog input {
   right: calc(var(--right) + 120px);
   z-index: 3;
   display: flex;
-  justify-content: space-between;
+  /* Keep the directions clear of the camera controls when the columns no longer fit side by side. */
+  flex-wrap: wrap;
   gap: 6px;
 }
 @media (min-width: 761px) {
@@ -2529,6 +2535,7 @@ dialog input {
   gap: 6px;
 }
 .map-edge-labels > :last-child {
+  margin-left: auto;
   justify-items: end;
 }
 .edge-label {
@@ -2564,6 +2571,12 @@ dialog input {
     top: calc(76px + 1.59rem);
     left: 11px;
     right: 63px;
+  }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  /* A turn can put three directions above the source credit on the same side. */
+  .edge-label {
+    padding-block: 3px;
   }
 }
 
