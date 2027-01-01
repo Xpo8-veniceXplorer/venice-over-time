@@ -1,3 +1,5 @@
+import { releasePath } from './release-path.js'
+
 // Two garden ponds on the Giudecca (OSM 1232459025 and 1232459031) are modern. The period editions leave them out of
 // the water and its shores (research/data/period-city/giudecca-period-mask.json, research/notes/city/period-city.md#giudecca-period-mask).
 export const modernPondIds = [1232459025, 1232459031]
@@ -28,6 +30,6 @@ export function giudeccaWaterURL(url) {
   const base = url.slice('giudecca-water://'.length)
   const match = /\/modern\/(?:city\/)?(\d+)\/(\d+)\/(\d+)\.pbf$/.exec(base)
   return match && giudeccaWaterTile(...match.slice(1).map(Number))
-    ? base.replace(/\/modern\/(?:city\/)?([^/]+\/[^/]+\/[^/]+\.pbf)$/, '/city/giudecca-1997-water/$1')
+    ? location.origin + releasePath(`/city/giudecca-1997-water/${match.slice(1).join('/')}.pbf`)
     : base
 }

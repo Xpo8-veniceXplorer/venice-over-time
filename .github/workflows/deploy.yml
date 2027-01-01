@@ -155,3 +155,9 @@ jobs:
           script=$(curl -fsS "$SITE/" | grep -o "/releases/$VERSION/assets/[^\"]*\.js" | head -1)
           curl -fsS --max-time 60 -o /dev/null "$SITE$script"
           echo "$script loads"
+          folders=$(curl -fsS "$SITE/" | grep -o "data-folders='[^']*'")
+          for file in city/revisions.geojson modern/lagoon-context.geojson roofscape/index.json; do
+            id=$(grep -o "\"${file%%/*}\":\"[a-f0-9]*" <<< "$folders" | cut -d'"' -f4)
+            curl -fsS --max-time 60 -o /dev/null "$SITE/releases/$id/$file"
+            echo "/releases/$id/$file loads"
+          done

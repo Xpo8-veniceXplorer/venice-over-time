@@ -352,7 +352,7 @@ async function checkDownloads(origin, prefix) {
       const page = await fetch(origin + entry)
       assert.equal(page.status, 200)
       assert.equal(new URL(page.url).pathname, entry)
-      assert.ok((await page.text()).includes(`<html lang="${locale}" data-release="${prefix}">`))
+      assert.ok((await page.text()).includes(`<html lang="${locale}" data-release="${prefix}"`))
       globalThis.location = new URL(page.url)
       const editionsById = new Map(editions(locale).map(edition => [edition.id, edition]))
       const panel = reviewPanel(editionsById.get('c1729'), places[0], places, '', locale)

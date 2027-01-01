@@ -1,32 +1,25 @@
 // Publish a verified build to the atlas on AWS and make it current, or make an
 // earlier release current again by its manifest version, as stage.mjs does
 // locally. Each release keeps its own directory, releases/<manifest-version>/,
-// so open tabs and shared links keep working after a switch. Needs the AWS CLI
-// signed in to the account that holds the stack from infra/aws/atlas.yml.
+// so open tabs and shared links keep working after a switch. The large data
+// folders are also stored at addresses named by their contents, which the plain
+// pages load them from (stableFolders in serve.mjs). Needs the AWS CLI signed
+// in to the account that holds the stack from infra/aws/atlas.yml.
 import { execFileSync } from 'node:child_process'
 import { constants } from 'node:fs'
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { dirname, extname, join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { argv, stdout } from 'node:process'
 import { pathToFileURL } from 'node:url'
+import { origin } from '../../src/seo.js'
 import { verifyCollection } from './collection.mjs'
-import { documentPage, pageCache, publicPage } from './pages.mjs'
-import { cacheControl, lagoon, types } from './serve.mjs'
+import { documentPage, pageCache, pageFolders, publicPage } from './pages.mjs'
+import { lagoon, objectHeaders, stableFolders, types } from './serve.mjs'
 
 const stack = 'vx-old-map'
 const region = 'us-east-1'
 const manifestName = 'collection-manifest.json'
-
-// The headers serve.mjs sends for each file to a browser that accepts gzip.
-// CloudFront cannot negotiate the lagoon context's sidecar, so where the build
-// has one, its gzipped bytes are stored in the context's place.
-export function objectHeaders(path, paths) {
-  const cache = cacheControl('/' + path)
-  if ('/' + path === lagoon && paths.includes(path + '.gz')) return { type: types['.geojson'], cache, encoding: 'gzip' }
-  if (path.endsWith('.json.gz')) return { type: types['.json'], cache, encoding: 'gzip' }
-  return { type: types[extname(path)] || 'application/octet-stream', cache }
-}
 
 function aws(...args) {
   return execFileSync('aws', [...args, '--region', region], {
@@ -58,10 +51,10 @@ async function upload(copy, scratch, paths, prefix) {
 export const pagePaths = paths => paths.filter(path => path.endsWith('index.html') && documentPage('/' + path))
 
 /** Write the pages at their plain addresses, or none for a release from before them. */
-export async function writePages(copy, directory, version, paths) {
+export async function writePages(copy, directory, version, paths, folders = {}) {
   const written = []
   for (const path of pagePaths(paths)) {
-    const html = publicPage(await readFile(join(copy, path), 'utf8'), version, documentPage('/' + path))
+    const html = publicPage(await readFile(join(copy, path), 'utf8'), version, documentPage('/' + path), folders)
     if (!html) return []
     await mkdir(dirname(join(directory, path)), { recursive: true })
     await writeFile(join(directory, path), html)
@@ -75,7 +68,7 @@ function list(bucket, prefix) {
     '--prefix', prefix, '--query', 'Contents[].Key', '--output', 'json')) || [])
 }
 
-export async function publish(input) {
+export async function publish(input, site = origin) {
   const outputs = JSON.parse(aws('cloudformation', 'describe-stacks', '--stack-name', stack,
     '--query', 'Stacks[0].Outputs', '--output', 'json'))
   const output = name => outputs.find(entry => entry.OutputKey === name).OutputValue
@@ -100,9 +93,30 @@ export async function publish(input) {
     const uploaded = list(bucket, `releases/${version}/`)
     if (!restoring && !paths.every(path => uploaded.has(`releases/${version}/${path}`)))
       await upload(copy, scratch, paths, prefix)
+    // The folders come before the pages that name them. A restored release has those its pages name already.
+    const entry = `pages/${version}/index.html`
+    const folders = !restoring ? stableFolders(manifest.files)
+      : list(bucket, entry).has(entry) ? pageFolders(aws('s3', 'cp', `s3://${bucket}/${entry}`, '-')) : {}
+    for (const [folder, id] of Object.entries(folders)) {
+      const held = paths.filter(path => path.startsWith(folder + '/'))
+      const lacking = () => {
+        const there = list(bucket, `releases/${id}/`)
+        return held.filter(path => !there.has(`releases/${id}/${path}`))
+      }
+      if (!restoring && lacking().length) await upload(copy, join(scratch, id), held, `s3://${bucket}/releases/${id}/`)
+      const absent = lacking()
+      if (absent.length) throw new Error(`releases/${id}/ lacks ${absent.length} files, such as ${absent[0]}`)
+      if (restoring) continue
+      // The live site has to answer for one file of each kind before a page sends visitors there. 401 is the preview password.
+      const kinds = new Map(held.map(path => [JSON.stringify(objectHeaders(path, held)), path]))
+      for (const path of kinds.values()) {
+        const { status } = await globalThis.fetch(`${site}/releases/${id}/${path}`, { method: 'HEAD' })
+        if (![200, 401].includes(status)) throw new Error(`${site}/releases/${id}/${path} answers ${status}`)
+      }
+    }
     if (!restoring) {
       const plain = join(scratch, 'pages')
-      const written = await writePages(copy, plain, version, paths)
+      const written = await writePages(copy, plain, version, paths, folders)
       if (written.length)
         aws('s3', 'cp', plain, `s3://${bucket}/pages/${version}/`, '--recursive', '--only-show-errors',
           '--content-type', types['.html'], '--cache-control', pageCache)

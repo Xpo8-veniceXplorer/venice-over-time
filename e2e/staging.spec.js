@@ -3,6 +3,7 @@ import { once } from 'node:events'
 import { appendFile, cp, mkdtemp, readdir, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { writeManifest } from '../scripts/release/collection.mjs'
+import { pageFolders } from '../scripts/release/pages.mjs'
 import { createStageServer } from '../scripts/release/serve.mjs'
 import { stageCollection } from '../scripts/release/stage.mjs'
 import { origin as atlas } from '../src/seo.js'
@@ -146,9 +147,14 @@ test('a running atlas keeps its own imports and assets across publish and restor
     await page.locator('#trace-chooser summary').click()
     await traces
 
-    // The favicon keeps one address across releases.
-    expect(aPaths.filter(path => !['/', '/favicon.png'].includes(path) && !path.startsWith(prefixA + '/'))).toEqual([])
-    expect(bPaths.filter(path => !['/it/', '/favicon.png'].includes(path) && !path.startsWith(prefixB + '/'))).toEqual([])
+    // The favicon keeps one address across releases, and so do the data folders, which are the same in both.
+    const folders = Object.entries(pageFolders(await (await context.request.get(origin + '/')).text()))
+      .map(([folder, id]) => `/releases/${id}/${folder}/`)
+    expect(folders).toHaveLength(3)
+    const inFolder = path => folders.some(folder => path.startsWith(folder))
+    expect(aPaths.some(inFolder)).toBe(true)
+    expect(aPaths.filter(path => !['/', '/favicon.png'].includes(path) && !path.startsWith(prefixA + '/') && !inFolder(path))).toEqual([])
+    expect(bPaths.filter(path => !['/it/', '/favicon.png'].includes(path) && !path.startsWith(prefixB + '/') && !inFolder(path))).toEqual([])
   } finally {
     await new Promise(resolve => {
       server.close(resolve)

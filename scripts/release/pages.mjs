@@ -21,14 +21,16 @@ const placeholder = 'data-release=""'
 
 /**
  * The page as its plain address serves it, or undefined for a release from before plain
- * addresses, whose code finds its files only from a pinned address.
- * @param {string} html @param {string} version @param {string} page
+ * addresses, whose code finds its files only from a pinned address. It names the addresses of the
+ * release's stable folders (stableFolders in serve.mjs) for src/release-path.js.
+ * @param {string} html @param {string} version @param {string} page @param {Record<string, string>} [folders]
  */
-export function publicPage(html, version, page) {
+export function publicPage(html, version, page, folders = {}) {
   if (!html.includes(placeholder)) return undefined
   const release = '/releases/' + version
+  const named = Object.keys(folders).length ? ` data-folders='${JSON.stringify(folders)}'` : ''
   return html
-    .replace(placeholder, `data-release="${release}"`)
+    .replace(placeholder, `data-release="${release}"${named}`)
     .replace(/(\sdata-root=")[^"]*"/g, `$1${release}"`)
     .replace(/(\s(?:href|src|srcset)=")([^"?#]+)([^"]*")/g, (match, attribute, path, rest) => {
       if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(path)) return match
@@ -36,3 +38,6 @@ export function publicPage(html, version, page) {
       return attribute + (documentPage(pathname) ?? (lasting.includes(pathname) ? pathname : release + pathname)) + rest
     })
 }
+
+/** The stable folders a page from publicPage names, or none for a release from before them. @param {string} html */
+export const pageFolders = html => JSON.parse(html.match(/ data-folders='([^']*)'/)?.[1] ?? '{}')
