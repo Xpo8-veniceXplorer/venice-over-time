@@ -213,6 +213,16 @@ test('S3 objects carry the headers the staging server sends', async () => {
   assert.deepEqual(objectHeaders('modern/lagoon-context.geojson', ['modern/lagoon-context.geojson']), { type: types['.geojson'], cache: immutable })
 })
 
+test('CloudFront compresses every type the atlas sends, apart from images and fonts that are compressed already', () => {
+  // The types in use from https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ServingCompressedFiles.html
+  const compressed = [
+    'application/json', 'application/protobuf', 'application/xml', 'image/svg+xml',
+    'text/css', 'text/csv', 'text/html', 'text/javascript', 'text/plain',
+  ]
+  for (const extension of Object.keys(types).filter(name => !['.jpg', '.png', '.webp', '.woff2'].includes(name)))
+    assert.ok(compressed.includes(objectHeaders('sample' + extension, []).type.split(';')[0]), extension)
+})
+
 test('only the publishing workflow’s runs on main can use the deploy role, and it cannot delete a release', async () => {
   const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8')
   const role = template.slice(template.indexOf('\n  DeployRole:'), template.indexOf('\nOutputs:'))

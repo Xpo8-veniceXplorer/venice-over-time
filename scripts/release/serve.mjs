@@ -10,15 +10,16 @@ import { documentPage, lasting, pageCache, publicPage } from './pages.mjs'
 
 const manifest = '/collection-manifest.json'
 export const lagoon = '/modern/lagoon-context.geojson'
+// CloudFront compresses only the types on its list, which lacks application/geo+json and application/x-protobuf.
 export const types = {
   '.css': 'text/css; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
-  '.geojson': 'application/geo+json',
+  '.geojson': 'application/json',
   '.html': 'text/html; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json',
-  '.pbf': 'application/x-protobuf',
+  '.pbf': 'application/protobuf',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
