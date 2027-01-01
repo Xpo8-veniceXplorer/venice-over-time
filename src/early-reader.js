@@ -6,7 +6,7 @@ import { copy } from './copy.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlyReviewRows } from './early-review.js'
 import { earlyWorkView } from './early-work-views.js'
-import { personEvidence, personPlacement } from './people-evidence.js'
+import { personCard, personEvidence, personPlacement } from './people-evidence.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
@@ -622,11 +622,25 @@ export function earlyEditionNotes(era, locale) {
     <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`
 }
 
-// The lead participant’s card describes the shared action. The place card also opens it by keyboard.
-export function earlyWorkPerson({ record, people }, action) {
+// Keep the order of the encounter. The first person describes the action, but each has their own evidence.
+export function earlyWorkPeople({ record, people }, action) {
   const { actors } = record.encounters.find(scene => scene.action === action)
-  const row = people.find(([id]) => id === actors[0].id)
-  return personEvidence(record, personPlacement(row))
+  return actors.map(actor => {
+    const row = people.find(([id]) => id === actor.id)
+    return personEvidence(record, personPlacement(row))
+  })
+}
+
+const workRecordLabel = locale => locale === 'it' ? 'Scheda della scena' : 'Work scene record'
+
+export function earlyWorkRecord(data, action, locale) {
+  const people = earlyWorkPeople(data, action)
+  const choose = locale === 'it' ? 'Persona nella scena' : 'Person in this scene'
+  const picker = people.length > 1 ? `<label>${choose}<select data-work-person autofocus>
+    ${people.map((person, i) => option(person.id, `${i + 1} · ${person.name[locale]}`, people[0].id)).join('')}</select></label>` : ''
+  return `<div class="review-panel"><h2>${workRecordLabel(locale)}</h2>${picker}
+    <div aria-live="polite">${people.map((person, i) => `<div data-participant="${h(person.id)}"${i ? ' hidden' : ''}>
+      ${personCard(data.edition, { person }, locale)}</div>`).join('')}</div></div>`
 }
 
 export function earlyStory(era, place, observation, state, locale, terrainHref, area = undefined) {
@@ -687,7 +701,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
     ${donatoCard}${donatoView}
     ${work ? `<button class="notes" data-approach="early-work">${h(work.label[locale])}</button>
-      <button class="notes" data-work-record="${h(work.action)}">${locale === 'it' ? 'Scheda della scena' : 'Work scene record'}</button>` : ''}`
+      <button class="notes" data-work-record="${h(work.action)}">${workRecordLabel(locale)}</button>` : ''}`
   const sources = `${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
     ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'

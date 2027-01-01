@@ -170,7 +170,7 @@ The shopkeeper and carrier at Rialto around 1050 wear short tunics with close-fi
 
 In the place search, type **People** in English or **Persone** in Italian to find the scenes for the chosen date. The list also matches the English and Italian scene labels. For example, searching for **San Zaccaria** around 840 points to the garden from the ducal castle card.
 
-From c. 700 to c. 1160 the place cards open ten close views with 21 participants. Four more views with seven participants follow at Rialto and two building sites in [c. 1200 and c. 1346](#c-1200-and-c-1346). **Work scene record** opens the lead participant’s card directly, including the sources and grades. With the keyboard, press Tab after the view button and then Enter. Each view turns on People and uses the working water level. Visits that depend on the settlement also show its houses and plots. The movements, loads and group sizes illustrate possible work. No source locates any of these exchanges.
+From c. 700 to c. 1160 the place cards open ten close views with 21 participants. Four more views with seven participants follow at Rialto and two building sites in [c. 1200 and c. 1346](#c-1200-and-c-1346). **Work scene record** opens the lead participant’s card. With the keyboard, press Tab after the view button and then Enter. In a group, use **Person in this scene** to read each participant’s sources and grades. Each view turns on People and uses the working water level. Visits that depend on the settlement also show its houses and plots. The movements, loads and group sizes illustrate possible work. No source locates any of these exchanges.
 
 | Edition | Where to look | What the illustration adds |
 | --- | --- | --- |

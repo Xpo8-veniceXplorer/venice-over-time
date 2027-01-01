@@ -851,8 +851,9 @@ async function openWorkRecord(action) {
     const response = await fetch(releasePath(`/city/people/${state.era}.json`))
     if (!response.ok) throw new Error(response.statusText)
     const data = await response.json()
-    if (token === revision && request === earlyReaderAction && !infoControl.open)
-      openFeatureRecord('person', { person: earlyReader.earlyWorkPerson(data, action) })
+    if (token !== revision || request !== earlyReaderAction || infoControl.open) return
+    $('dialog-content').innerHTML = earlyReader.earlyWorkRecord(data, action, locale)
+    infoControl.showModal()
   } catch {
     if (token === revision && request === earlyReaderAction) $('notice').textContent = rt.inspectorUnavailable
   }
@@ -866,6 +867,12 @@ function openEarlyReview(featureId = '', focus = false) {
 document.addEventListener('change', (event) => {
   const field = event.target
   if (!(field instanceof HTMLSelectElement)) return
+  if (field.matches('[data-work-person]')) {
+    for (const card of infoControl.querySelectorAll('[data-participant]')) {
+      card.toggleAttribute('hidden', card.getAttribute('data-participant') !== field.value)
+    }
+    return
+  }
   if (field.matches('[data-early-feature]')) {
     $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, alternativeReading(state.era, state), state.inscription)
     return

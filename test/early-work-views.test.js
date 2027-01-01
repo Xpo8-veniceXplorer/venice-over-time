@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
-import { earlyStory, earlyWorkPerson } from '../src/early-reader.js'
+import { earlyStory, earlyWorkPeople, earlyWorkRecord } from '../src/early-reader.js'
 import { earlyWorkView } from '../src/early-work-views.js'
 import { isComparisonCamera, reviewCamera } from '../src/review-cameras.js'
 import { readState, stateURL } from '../src/state.js'
@@ -37,7 +37,7 @@ test('only the fourteen dated place cards have a work view', () => {
 
 test('the 1345 basket grant does not locate the fish market at Rialto', () => {
   const baked = JSON.parse(readFileSync(new URL('../public/city/people/c1346.json', import.meta.url), 'utf8'))
-  const seller = earlyWorkPerson(baked, 'fish')
+  const [seller] = earlyWorkPeople(baked, 'fish')
   assert.match(seller.description.en, /1345.*does not name Rialto/)
   assert.match(seller.description.it, /1345.*non nomina Rialto/)
   assert.match(seller.attributes.date.reason.en, /1227.*Rialto.*1322.*1345.*does not specify Rialto/)
@@ -67,7 +67,10 @@ for (const [era, place, center] of targets) {
   test(`${era} ${place} opens on the workers after shared link rounding in both languages`, () => {
     const { label, camera, action } = earlyWorkView(era, place)
     const baked = JSON.parse(readFileSync(new URL(`../public/city/people/${era}.json`, import.meta.url), 'utf8'))
-    const person = earlyWorkPerson(baked, action)
+    const participants = earlyWorkPeople(baked, action)
+    const [person] = participants
+    const { actors } = baked.record.encounters.find(scene => scene.action === action)
+    assert.deepEqual(participants.map(p => p.id), actors.map(a => a.id))
     assert.deepEqual(person.work, { action, index: 0 })
     const [lng, lat] = person.coordinate
     assert.ok(Math.hypot((lng - center[0]) * 78000, (lat - center[1]) * 111000) < 5, person.id)
@@ -86,6 +89,14 @@ for (const [era, place, center] of targets) {
       assert.equal(story.match(/data-approach="early-work"/g)?.length, 1)
       assert.ok(story.split('</section>')[0].includes(`data-approach="early-work">${label[locale]}</button>`))
       assert.ok(story.includes(`data-work-record="${action}">${locale === 'it' ? 'Scheda della scena' : 'Work scene record'}</button>`))
+      const record = earlyWorkRecord(baked, action, locale)
+      assert.ok(record.includes(`<h2>${locale === 'it' ? 'Scheda della scena' : 'Work scene record'}</h2>`))
+      assert.equal(record.includes('data-work-person'), actors.length > 1)
+      assert.equal(record.match(/data-person-record/g)?.length, actors.length)
+      for (const [i, participant] of participants.entries()) {
+        assert.ok(record.includes(`${era} / ${participant.id}`))
+        if (actors.length > 1) assert.ok(record.includes(`${i + 1} · ${participant.name[locale]}`))
+      }
       assert.equal(link.pathname, path)
       assert.equal(reopened.era, era)
       assert.equal(reopened.place, place)

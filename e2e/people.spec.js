@@ -55,6 +55,7 @@ test('the San Zaccaria work view restores the planted ground on a phone', async 
 
 for (const [path, era, place, label, camera, settlement, text] of [
   ['/', 'c700', 'early-torcello', 'See the gardeners', '12.41773,45.49711,21.00,55.0,32.0', null, 'gathers cuttings'],
+  ['/', 'c1000', 'early-torcello', 'See the bale carrier', '12.41728,45.49767,21.00,49.0,291.0', null, 'sets down a bale'],
   ['/it/', 'c1160', 'ponte-di-rialto', 'Vedi la breve fila', '12.33505,45.43888,20.75,55.0,42.0', 'hidden', 'fila'],
   ['/', 'c1346', 'ponte-di-rialto', 'See the basket of fish', '12.33573,45.43884,21.00,55.0,227.0', null, 'basket of fish'],
   ['/it/', 'c1346', 'basilica-dei-frari', 'Vedi i tagliapietra', '12.32577,45.43661,21.00,30.0,130.0', null, 'il cantiere poteva essere fermo'],
@@ -87,9 +88,22 @@ for (const [path, era, place, label, camera, settlement, text] of [
     const record = story.getByRole('button', { name: path === '/' ? 'Work scene record' : 'Scheda della scena' })
     await expect(record).toBeFocused()
     await record.press('Enter')
-    const person = page.locator('#info[open] [data-person-record]')
+    const person = page.locator('#info[open] [data-person-record]:visible')
     await expect(person).toContainText(text)
     await expect(person).toContainText(era + ' / ' + era)
+    const picker = page.getByRole('combobox', { name: path === '/' ? 'Person in this scene' : 'Persona nella scena' })
+    if (era === 'c1000') {
+      await expect(picker).toHaveCount(0)
+    } else {
+      await expect(picker).toBeFocused()
+      const choices = picker.locator('option')
+      await expect(choices).toHaveCount(era === 'c1160' ? 4 : 2)
+      await picker.press('End')
+      await expect(person.locator('.record-id')).toHaveText(era + ' / ' + await choices.last().getAttribute('value'))
+      if (era === 'c700') await expect(person.getByRole('link', { name: /Belmonte/ })).toBeVisible()
+      await picker.press('Home')
+      await expect(person.locator('.record-id')).toHaveText(era + ' / ' + await choices.first().getAttribute('value'))
+    }
     await page.keyboard.press('Escape')
     await expect(record).toBeFocused()
   })
