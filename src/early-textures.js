@@ -5,6 +5,11 @@ import maplibregl from 'maplibre-gl'
 const protocol = 'early-texture'
 /** @type {import('maplibre-gl').SpriteSpecification} */
 export const earlyTextureSprite = [{ id: 'lagoon', url: protocol + '://lagoon' }]
+// The city editions draw only their bare ground and their water, so their sprite leaves the rest unpainted.
+const cityUrl = protocol + '://city'
+const cityTextures = ['settled-far', 'water', 'water-far']
+/** @type {import('maplibre-gl').SpriteSpecification} */
+export const cityTextureSprite = [{ id: 'lagoon', url: cityUrl }]
 export const texture = name => 'lagoon:' + name
 // Browsers without OffscreenCanvas or createImageBitmap keep the plain fills.
 export const texturesSupported = () =>
@@ -676,37 +681,40 @@ const textures = {
   },
 }
 
-/** @type {Map<number, {index: object, sheet: OffscreenCanvas}>} */
-const atlases = new Map()
+// Each texture has a detailed close-up version and a calmer one, `-far`, for wider views. The city's come first, so its
+// sprite is the top of the sheet.
+const names = [...new Set([...cityTextures, ...Object.keys(textures).flatMap(name => [name, name + '-far'])])]
+const textureOf = (/** @type {string} */ name) => textures[name.replace(/-far$/, '')]
+// One pixel ratio for every screen keeps each tile's pattern atlas small; the
+// textures are soft enough to scale up on dense screens.
+const ratio = 1
+const column = Math.max(...names.map(name => textureOf(name).size)) * ratio
+const sheetHeight = (/** @type {string[]} */ sprite) => column * Math.ceil(sprite.length / 2)
 
-function atlas(ratio) {
-  // Each texture has a detailed close-up version and a calmer one for wider views.
-  /** @type {[string, {size: number, draw: (...args: any[]) => void}, boolean][]} */
-  const entries = Object.entries(textures).flatMap(([name, texture]) =>
-    [[name, texture, true], [name + '-far', texture, false]])
-  const column = Math.max(...entries.map(([, { size }]) => size)) * ratio
-  const sheet = new OffscreenCanvas(column * 2, column * Math.ceil(entries.length / 2))
+/** Both sprites share one sheet, painted as they ask for it, so a change of edition paints no texture again.
+ * @type {OffscreenCanvas | undefined} */
+let sheet
+/** @type {Set<string>} */
+const painted = new Set()
+
+maplibregl.addProtocol(protocol, async ({ url }) => {
+  const sprite = url.startsWith(cityUrl) ? cityTextures : names
+  const index = Object.fromEntries(sprite.map((name, i) => {
+    const side = textureOf(name).size * ratio
+    return [name, { x: (i % 2) * column, y: Math.floor(i / 2) * column, width: side, height: side, pixelRatio: ratio }]
+  }))
+  if (url.endsWith('.json')) return { data: index }
+  sheet ??= new OffscreenCanvas(column * 2, sheetHeight(names))
   const context = sheet.getContext('2d')
-  const index = {}
-  for (const [i, [name, { size, draw }, near]] of entries.entries()) {
-    const x = (i % 2) * column
-    const y = Math.floor(i / 2) * column
+  for (const name of sprite.filter(name => !painted.has(name))) {
+    const { size, draw } = textureOf(name)
     const tile = new OffscreenCanvas(size * ratio, size * ratio)
     const tileContext = tile.getContext('2d')
     tileContext.scale(ratio, ratio)
-    draw(tileContext, size, ratio, near)
-    context.drawImage(tile, x, y)
-    index[name] = { x, y, width: size * ratio, height: size * ratio, pixelRatio: ratio }
+    draw(tileContext, size, ratio, !name.endsWith('-far'))
+    context.drawImage(tile, index[name].x, index[name].y)
+    painted.add(name)
   }
-  return { index, sheet }
-}
-
-maplibregl.addProtocol(protocol, async ({ url }) => {
-  // One pixel ratio for every screen keeps each tile's pattern atlas small; the
-  // textures are soft enough to scale up on dense screens.
-  const ratio = 1
-  if (!atlases.has(ratio)) atlases.set(ratio, atlas(ratio))
-  const { index, sheet } = atlases.get(ratio)
   // An ImageBitmap skips encoding and decoding a PNG.
-  return { data: url.endsWith('.json') ? index : await createImageBitmap(sheet) }
+  return { data: await createImageBitmap(sheet, 0, 0, column * 2, sheetHeight(sprite)) }
 })
