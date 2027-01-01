@@ -176,6 +176,7 @@ export function catalogue(index, typed) {
 /**
  * What a page of the lists shows: each list's length, the items of the open tab that are on the page, and its records of each date. The
  * front page shows the most cited sources and notes.
+ * @returns {Record<string, any>}
  */
 export function listsShown(index, search) {
   const route = parseRoute(search), home = isLanding(search)

@@ -83,5 +83,5 @@ export function entryFiles(index) {
     sourceAt: new Map(index.sources.map((source, i) => [source.url, i])),
   }
   const lists = ['', ...tabs.map(tab => routeHref({ tab }))].map(search => [entryFile(search, count), listIndex(index, base, search)])
-  return new Map([...lists, ...groups.map((group, n) => [String(n), entryIndex(index, base, group)])])
+  return new Map(Object.entries({ ...Object.fromEntries(lists), ...groups.map(group => entryIndex(index, base, group)) }))
 }
