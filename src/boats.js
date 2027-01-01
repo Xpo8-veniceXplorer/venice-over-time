@@ -83,15 +83,18 @@ const strokeStart = Object.assign(new Mesh(), { morphTargetInfluences: [0] })
  */
 export function attachBoats(map, scene, eraId, origin, scale, { grade, waterZ = -quayDepth } = {}) {
   if (!hasBoats(eraId)) return () => {}
-  let detached = false
+  // A scene replaced while it loads, as when the slider passes its date, leaves the connection to the next one.
+  const loading = new AbortController()
   let remove = () => {}
-  const placements = fetchAgain(releasePath(`/city/boats/${eraId}.json`))
+  const placements = fetchAgain(releasePath(`/city/boats/${eraId}.json`), { signal: loading.signal })
     .then(response => response.ok ? response.json() : Promise.reject(new Error(response.statusText)))
   Promise.all([loadBoatRecord(eraId), placements]).then(([record, { boats, routes = {} }]) => {
-    if (!detached) remove = mountBoats(map, scene, record, origin, scale, boats, routes, grade, waterZ)
-  }).catch(error => console.error('Boats for ' + eraId + ' did not load', error))
+    if (!loading.signal.aborted) remove = mountBoats(map, scene, record, origin, scale, boats, routes, grade, waterZ)
+  }).catch(error => {
+    if (!loading.signal.aborted) console.error('Boats for ' + eraId + ' did not load', error)
+  })
   return () => {
-    detached = true
+    loading.abort()
     remove()
   }
 }
