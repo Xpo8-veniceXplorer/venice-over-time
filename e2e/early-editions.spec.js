@@ -107,9 +107,19 @@ for (const [locale, t] of Object.entries(locales)) {
       await expect(directions).toHaveCount(4)
       for (const label of await directions.all()) await label.click({ trial: true })
       await page.setViewportSize({ width: 320, height: 568 })
-      const credit = await page.locator('#survey-credit').boundingBox()
-      const bottom = await directions.evaluateAll(labels => Math.max(...labels.map(label => label.getBoundingClientRect().bottom)))
-      expect(bottom).toBeLessThan(credit.y)
+      const aboveCredit = async () => {
+        const credit = await page.locator('#survey-credit').boundingBox()
+        const bottom = await directions.evaluateAll(labels => Math.max(...labels.map(label => label.getBoundingClientRect().bottom)))
+        expect(bottom).toBeLessThan(credit.y)
+      }
+      await aboveCredit()
+      // From Altinum, a turn can put all four directions on the same side.
+      const turn = locale === 'en' ? 55 : 235
+      await page.goto(`${t.path}?era=c840&view=3d&place=early-altinum&cam=12.39890,45.54640,12.90,0,${turn}`)
+      await expectScene(page)
+      await expect(page.locator('#geography .map-edge-labels > div').filter({ hasText: 'Brondolo' }).locator('.edge-label')).toHaveCount(4)
+      await aboveCredit()
+      for (const label of await directions.all()) await label.click({ trial: true })
       const brondolo = directions.filter({ hasText: 'Brondolo' })
       await brondolo.click()
       await expect(brondolo).toHaveAttribute('aria-pressed', 'true')

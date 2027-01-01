@@ -2572,6 +2572,10 @@ dialog input {
     left: 11px;
     right: 63px;
   }
+  /* Near Altinum all four directions can fall on one side. Keep them above the source credit. */
+  .map-edge-labels > div:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, auto);
+  }
 }
 @media (max-width: 760px) and (max-height: 600px) {
   /* A turn can put three directions above the source credit on the same side. */
