@@ -121,6 +121,23 @@ test('a small file that never answers gives way to the whole index', async t => 
   assert.match(page.shown().html, /<h1 class="title">Ponte di Rialto/)
 })
 
+test('a small file that arrives after the whole index has failed still opens', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let release
+  const held = new Promise(resolve => { release = resolve })
+  const page = await openResearch({ ...site, search: place, read: async path => {
+    if (path.startsWith('research/directory/')) throw new Error('offline')
+    await held
+    return read(path)
+  } })
+  t.mock.timers.tick(4000)
+  await page.settled()
+  release()
+  await page.settled()
+  await page.settled()
+  assert.match(page.shown().html, /<h1 class="title">Ponte di Rialto/)
+})
+
 test('a failed request falls back to the whole index, or leaves the entry readable and is tried again', async () => {
   let online = false
   const page = await openResearch({ ...site, search: place, read: path => online ? read(path) : without('research/directory/')(path) })
