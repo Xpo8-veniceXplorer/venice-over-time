@@ -6,7 +6,7 @@
         "en": "Agazzi, The Medieval Rialto, 2023",
         "it": "Agazzi, Il Rialto medievale, 2023"
       },
-      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf"
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-670-1/978-88-6969-670-1-ch-02_pS2mLAY.pdf"
     },
     "san-marco-trades": {
       "title": {
@@ -239,8 +239,8 @@
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Two places at Rialto. On the bank towards San Silvestro, the Gradenigo strips of 1051 faced the canal and shops stood under the patriarch’s palace by 1182. In the square of San Giacomo, a church first documented in 1152, an undated inscription asks merchants for just weights (Agazzi, pp. 6–9). The exact spots and the number are a working sample. C.",
-          "it": "Due luoghi a Rialto. Sulla riva verso San Silvestro, le strisce dei Gradenigo del 1051 davano sul canale e nel 1182 c’erano botteghe sotto il palazzo del patriarca. Nel campo di San Giacomo, chiesa documentata per la prima volta nel 1152, un’iscrizione non datata chiede ai mercanti pesi giusti (Agazzi, pp. 6–9). I punti esatti e il numero sono un campione indicativo. C."
+          "en": "Two places at Rialto. On the bank towards San Silvestro, the Gradenigo strips of 1051 faced the canal and shops stood under the patriarch’s palace by 1182. In the square of San Giacomo, a church first documented in 1152, an inscription asks merchants for just weights (Agazzi, pp. 4–9). The exact spots and the number are a working sample. C.",
+          "it": "Due luoghi a Rialto. Sulla riva verso San Silvestro, le strisce dei Gradenigo del 1051 davano sul canale e nel 1182 c’erano botteghe sotto il palazzo del patriarca. Nel campo di San Giacomo, chiesa documentata per la prima volta nel 1152, un’iscrizione chiede ai mercanti pesi giusti (Agazzi, pp. 4–9). I punti esatti e il numero sono un campione indicativo. C."
         },
         "sourceIds": [
           "agazzi-2023"
@@ -411,6 +411,31 @@
     }
   },
   "figures": [],
+  "encounters": [
+    {
+      "action": "rest",
+      "actors": [
+        {
+          "id": "c1200-rialto-market-nga5if",
+          "walkM": 0
+        }
+      ],
+      "description": {
+        "en": "A porter sets down a bale on the Rialto bank towards San Silvestro. Shops are recorded there in 1182. Freight boats gathered at Rialto in the 12th and 13th centuries. The porter and his exact spot are inferred. His work implies no route to a crossing.",
+        "it": "Un facchino posa una balla sulla riva di Rialto verso San Silvestro. Qui sono documentate botteghe nel 1182. Nel XII e XIII secolo le barche da carico si concentravano a Rialto. La presenza del facchino e il punto preciso sono ipotetici. Il gesto non indica un percorso verso un attraversamento."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "Agazzi describes shops and access for loading and unloading at Rialto (pp. 4, 6). The size and contents of the bale and the way the porter lowers it with both hands are illustrative.",
+          "it": "Agazzi descrive le botteghe e gli accessi per il carico e lo scarico a Rialto (pp. 4, 6). Le dimensioni della balla, il contenuto e il gesto del facchino che la posa con entrambe le mani sono ipotetici."
+        },
+        "sourceIds": [
+          "agazzi-2023"
+        ]
+      }
+    }
+  ],
   "exclusions": [
     {
       "reason": {
@@ -426,8 +451,8 @@
     },
     {
       "reason": {
-        "en": "No survey of the city of this date exists, and no view of its streets survives, so every person here is placed by rule.",
-        "it": "Non esiste alcun rilievo della città a questa data e nessuna veduta delle sue strade sopravvive, perciò ogni persona qui è collocata per regola."
+        "en": "No survey or street view of this date places these people. The model samples open ground and adjusts the participants in the Rialto scene within their market site.",
+        "it": "Nessun rilievo o veduta stradale di questa data localizza queste persone. Il modello le distribuisce negli spazi liberi e adatta i movimenti dei partecipanti alla scena di Rialto entro l’area del mercato."
       }
     },
     {

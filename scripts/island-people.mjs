@@ -45,6 +45,8 @@ export function addIslandPeople(record, year) {
       } },
     },
   }
+  // A carrier can borrow the early gardener's clothes, but carries a sack instead of a hoe.
+  delete record.activities['island-carrier'].form.hoeWidthM
   const fields = rules.filter(([, rule]) => Object.hasOwn(rule.mix, 'island-grower'))
   if (fields.length) {
     const sourceIds = [...new Set(fields.flatMap(([, rule]) => rule.position.sourceIds))]

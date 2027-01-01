@@ -25,6 +25,32 @@ const shipped = id => JSON.parse(readFileSync(peopleOutputPath(id), 'utf8'))
 const settlementFeatures = id => JSON.parse(readFileSync(new URL(`../research/data/early-settlement-${id}.geojson`, import.meta.url), 'utf8'))
   .features.map(({ properties }) => properties)
 const rialtoGroups = features => features.filter(({ kind, area }) => kind === 'block-group' && area === 'rivoalto')
+
+test('only early settlement gardeners carry the narrow hoe', () => {
+  for (const id of editions) {
+    const { activities } = shipped(id).record
+    if (activities.gardener) assert.equal(activities.gardener.form.hoeWidthM, 0.12, id)
+    if (activities['island-carrier']) assert.equal(activities['island-carrier'].form.hoeWidthM, undefined, id)
+    if (activities['island-grower']) assert.equal(activities['island-grower'].form.hoeWidthM, undefined, id)
+  }
+})
+
+test('the dress comparisons belong only to the dated garden and bale scenes', () => {
+  for (const [era, action, grade, source] of [['c840', 'basket', 'D', 'Clm 210'], ['c1000', 'rest', 'C', 'Vat.gr.1613']]) {
+    const { people, record } = shipped(era)
+    const scene = record.encounters.find(group => group.action === action)
+    const ids = new Set(scene.actors.map(actor => actor.id))
+    for (const id of ids) {
+      const actor = personEvidence(record, personPlacement(people.find(row => row[0] === id)))
+      assert.equal(personGrade(actor, 'appearance'), grade)
+      for (const locale of ['en', 'it']) assert.ok(personCard(era, { person: actor }, locale).includes(source))
+      const other = people.find(row => row[1] === actor.activity && !ids.has(row[0]))
+      const neighbour = personEvidence(record, personPlacement(other))
+      assert.equal(personGrade(neighbour, 'appearance'), 'D')
+      assert.ok(!neighbour.sources.some(s => s.title.en.includes(source)))
+    }
+  }
+})
 // The working number of Rialto households, from the settlement's research inputs and not from the crowd's own reading: the
 // archipelago's recorded value, or the sum of its nuclei where the edition says so.
 const workingHouseholds = id => {
@@ -161,8 +187,18 @@ for (const id of editions) {
     }
     for (const figure of data.figures) {
       assert.ok(data.activities[figure.activity], figure.id)
+      if (figure.name) assert.ok(bilingual(figure.name), figure.id)
       assert.ok(['A', 'B', 'C'].includes(figure.position.grade) && bilingual(figure.position.reason), figure.id)
       for (const source of figure.position.sourceIds) cited.add(source)
+    }
+    for (const { action, description, footprint, appearance } of data.encounters ?? []) {
+      if (description) assert.ok(bilingual(description), action)
+      if (footprint) assert.equal(footprint.grade, 'C', action)
+      if (appearance) assert.ok(['C', 'D'].includes(appearance.grade), action)
+      for (const detail of [footprint, appearance].filter(Boolean)) {
+        assert.ok(bilingual(detail.reason) && detail.sourceIds.length, action)
+        for (const source of detail.sourceIds) cited.add(source)
+      }
     }
     for (const source of cited) {
       assert.ok(data.sources[source], `${id}: source ${source} is not listed`)
@@ -185,7 +221,9 @@ for (const id of editions) {
         assert.equal(card.match(/<dt>/g).length, 6)
         assert.equal(card.match(/<li><a href=/g).length, new Set(evidence.sources.map(({ url }) => url)).size)
         assert.ok(card.includes(locale === 'it' ? 'campione' : 'sample'))
-        assert.equal(card.includes(locale === 'it' ? 'Congetturale' : 'Conjectural'), Boolean(data.rules[rule]?.conjectural), `${id} ${rule}`)
+        const source = rule === 'figure' ? data.figures.find(figure => figure.id === row[0]) : data.rules[rule]
+        const placement = locale === 'it' ? 'Posizione congetturale' : 'Conjectural placement'
+        assert.equal(card.includes(`<strong>${placement}</strong>`), Boolean(source?.conjectural), `${id} ${rule}`)
       }
     }
   })
@@ -461,13 +499,18 @@ test('a walking dot out of view rests while the map is still, and is on its step
   let now = 0
   t.mock.method(performance, 'now', () => now)
   const baked = walkingPorters()
-  // A crowd of walkers from west to east, 10 m apart, so that figures, dots in view and dots out of view all occur.
+  // A crowd of walkers from west to east, 10 m apart in no order, so that figures, dots in view and dots out of view all occur.
   const row = baked.people[0]
   const [lng, lat] = row.slice(2, 4)
   const origin = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
   const metre = origin.meterInMercatorCoordinateUnits()
   const east = metres => new maplibregl.MercatorCoordinate(origin.x + metres * metre, origin.y).toLngLat()
-  const people = Array.from({ length: 200 }, (_, i) => [`walker-${i}`, row[1], east(i * 10).lng, lat, (i * 37) % 360, ...row.slice(5)])
+  const place = i => (i * 53) % 200 * 10
+  const people = Array.from({ length: 200 }, (_, i) => [`walker-${i}`, row[1], east(place(i)).lng, lat, (i * 37) % 360, ...row.slice(5)])
+  // The first 50 share one batch and the walking cycle. Each of the others is alone in a work scene, which moves them by its
+  // own steps. So everyone's dot slot is their place in the list.
+  const action = i => i < 50 ? 'walk' : ['queue', 'collect', 'carry-stone'][i % 3]
+  const record = { ...baked.record, encounters: people.slice(50).map(([id], i) => ({ action: action(i + 50), actors: [{ id }] })) }
   // The view: its centre, zoom and reach to each side of the centre, in metres east of the first walker.
   let centre = 0, zoom = 18, reach = 700
   /** @param {boolean} bounded Without bounds every walker counts as in view, and so keeps step all the time. */
@@ -479,7 +522,7 @@ test('a walking dot out of view rests while the map is still, and is on its step
       getCanvas: () => ({ clientWidth: 300, clientHeight: 200 }),
       on: (event, handler) => events.set(event, handler), off: event => events.delete(event), triggerRepaint: () => {},
     }
-    const remove = mountPeople(/** @type {any} */ (map), scene, { ...baked, people }, origin, metre, { settlement: true })
+    const remove = mountPeople(/** @type {any} */ (map), scene, { record, people }, origin, metre, { settlement: true })
     const { position, shown } = /** @type {import('three').Points} */ (scene.getObjectByName('people/dots')).geometry.attributes
     return { events, scene, remove, dot: i => shown.array[i] ? [...position.array.slice(3 * i, 3 * i + 3)] : undefined }
   }
@@ -488,12 +531,12 @@ test('a walking dot out of view rests while the map is still, and is on its step
   const move = () => both.forEach(({ events }) => events.get('move')())
   const walk = () => {
     for (const { events } of both) events.get('idle')()
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 12; i++) {
       now += 130
       for (const { scene } of both) scene.onBeforeRender()
     }
   }
-  const inView = i => Math.abs(i * 10 - centre) <= reach
+  const inView = i => Math.abs(place(i) - centre) <= reach
   const inStep = change => {
     let dots = 0
     for (let i = 0; i < people.length; i++) {
@@ -503,12 +546,18 @@ test('a walking dot out of view rests while the map is still, and is on its step
     }
     assert.ok(dots > 0, `dots in view after ${change}`)
   }
-  const before = [65, 150].map(crowd.dot)
+  // A passer-by, a customer in a queue and a stone carrier, as dots in view and then out of view.
+  const find = (kind, from, to) => people.findIndex((_, i) => action(i) === kind && place(i) > from && place(i) < to)
+  const seen = ['walk', 'queue', 'carry-stone'].map(kind => find(kind, 600, 700))
+  const unseen = ['walk', 'queue', 'carry-stone'].map(kind => find(kind, 1000, 2000))
+  const before = [...seen, ...unseen].map(crowd.dot)
   walk()
   inStep('walking in place')
-  assert.notDeepEqual(crowd.dot(65), before[0], 'a dot in view walks on')
-  assert.deepEqual(crowd.dot(150), before[1], 'a dot out of view rests')
-  assert.notDeepEqual(reference.dot(150), before[1])
+  seen.forEach((i, n) => assert.notDeepEqual(crowd.dot(i), before[n], `dot ${i} in view walks on`))
+  unseen.forEach((i, n) => {
+    assert.deepEqual(crowd.dot(i), before[n + 3], `dot ${i} out of view rests`)
+    assert.notDeepEqual(reference.dot(i), before[n + 3])
+  })
 
   /** @type {[string, () => void][]} */
   const changes = [
@@ -622,7 +671,10 @@ for (const id of settlementEditions) {
       remove()
       return figures + shown
     }
-    const dated = baked.people.filter(row => baked.record.rules[row[5]]?.anchors === 'sites').length
+    const dated = baked.people.filter(row => {
+      const rule = baked.record.rules[row[5]]
+      return rule?.anchors === 'sites' && !rule.conjectural
+    }).length
     for (const zoom of [11, 18]) {
       assert.equal(drawn(zoom, true), baked.people.length, `zoom ${zoom}`)
       assert.equal(drawn(zoom, false), dated, `zoom ${zoom}, settlement hidden`)

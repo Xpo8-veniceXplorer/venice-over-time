@@ -1,0 +1,181 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1100",
+  "key": "northern-lagoon/c1100",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2027-01-01",
+  "note": {
+    "en": "At Torcello the excavators found at least three houses around a cistern. The dates of the houses are disputed. The model leaves out the paths to the well and the people who may have used it. The garden beds, fences and landing planks are illustrative.",
+    "it": "A Torcello gli scavi hanno individuato almeno tre case intorno a una cisterna. La datazione delle case è discussa. Il modello omette i percorsi verso il pozzo e le persone che potrebbero averlo usato. Le aiuole, le recinzioni e le tavole degli approdi sono illustrative."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1100-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c1100-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared the two commits for this area, queried every changed plot, landing and worker, viewed all six captures and checked the texts against the sources that opened.",
+    "it": "Confronto dei due commit per quest’area, interrogazione di tutti gli orti, recinti, approdi e lavoratori modificati, esame delle sei immagini e riscontro dei testi con le fonti accessibili."
+  },
+  "images": [
+    "northern-lagoon-c1100-boundary.jpg",
+    "northern-lagoon-c1100-landings.jpg",
+    "northern-lagoon-c1100-overview.jpg",
+    "northern-lagoon-c1100-planks.jpg",
+    "northern-lagoon-c1100-plots.jpg",
+    "northern-lagoon-c1100-torcello.jpg"
+  ],
+  "detailViews": {
+    "northern-lagoon-c1100-plots.jpg": "?era=c1100&place=early-murano&view=3d&water=working&reading=dorigo&cam=12.35705%2C45.45712%2C20.50%2C38.0%2C69.0",
+    "northern-lagoon-c1100-landings.jpg": "?era=c1100&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.42017%2C45.49789%2C18.00%2C25.0%2C0.0",
+    "northern-lagoon-c1100-planks.jpg": "?era=c1100&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.42017%2C45.49789%2C21.00%2C38.0%2C280.0"
+  },
+  "features": [
+    {
+      "id": "c1100 gardens and pens",
+      "sources": [
+        "research/data/early-settlement-c1100.geojson",
+        "research/notes/early/settlement-700-840.md",
+        "src/early-textures.js",
+        "src/early-block-roofs.js"
+      ],
+      "checked": "Wattle marks 178 gardens, with 121 at Torcello, 54 at Murano and 3 at Murano San Salvatore. Stakes mark 33 pens, with 20 at Torcello and 13 at Murano. The cards describe the patterns as illustrative.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1100 Torcello landings",
+      "sources": [
+        "research/data/early-settlement-c1100.geojson",
+        "src/early-block-roofs.js"
+      ],
+      "checked": "Torcello has 104 landings and Murano has none. Six planks run out from the bank. The cards describe their number and width as illustrative.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1100 gardeners' hoe",
+      "sources": [
+        "research/data/people/c1100.json",
+        "src/figure-forms.js",
+        "bortolami-agriculture"
+      ],
+      "checked": "The 133 gardeners use a 12 cm blade. Bortolami documents spades and hoes on small plots. Herders and Torcello carriers have no hoe.",
+      "decision": "passed"
+    },
+    {
+      "id": "early-torcello, shared well",
+      "sources": [
+        "src/early-editions.js",
+        "research/notes/early/pre1000/followups-and-recent.md",
+        "research/directory/gaps/pre1000-northern-lagoon.json"
+      ],
+      "checked": "Both recorded datings of the houses, to the end of the 11th century or 11th–13th, allow c. 1100. Calaon's guide shows houses round a cistern and imagines 5–10 per well. 'Probably shared' is fair.",
+      "decision": "passed"
+    },
+    {
+      "id": "murano-salt-pans",
+      "sources": [
+        "src/early-landscape.js",
+        "hocquet-saline",
+        "saame-venezia-17"
+      ],
+      "checked": "Hocquet counts five complexes in 1000–1050 and puts Murano's abandonment after 1150. The three outlines stay schematic (D), none identified with De Arcones. No salt worker is added.",
+      "decision": "passed"
+    }
+  ],
+  "checksRun": [
+    "The in-memory check at three water levels showed decks and both fence patterns at low and working water. They disappear at high water. The grade view omits surface details.",
+    "All 211 plots and 104 landings are flagged as marsh at high water.",
+    "Five joints across the deck in the detail view separate six planks.",
+    "Thirteen tests of the landing detail, surfaces and fences passed.",
+    "The two encounters in this edition take place at Rialto and San Nicolò."
+  ],
+  "limits": [
+    "The reviewer relied on the repository notes for the 2014 Torcello report and Forti’s thesis because the publications were blocked. The notes specify at least three houses.",
+    "The reviewer could not retrieve La Salvia’s study.",
+    "Motion was checked in code. The original views show the working water level."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 13 gardeners within their original plots. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "The 13 gardeners who moved remain inside their original plots at Murano and Torcello. The nearest vertex of a relocated worker clears the fence by 0.447 m at the stroke endpoints.",
+        "Both tool views show clear fences. At Torcello the hoe of c1100-gardens-8qpr3r was 0.19 m outside and is now at least 1.26 m inside."
+      ],
+      "plotWorkers": 155,
+      "changed": {
+        "gardener": 13
+      },
+      "nearbyResidents": [],
+      "priorIntersections": [
+        "c1100-gardens-8qpr3r"
+      ],
+      "minimumMarginM": 0.1747,
+      "minimumVertexClearanceM": 0.2065,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "northern-lagoon-c1100-clearance-8qpr3r.jpg": "?era=c1100&place=early-torcello&view=3d&water=working&reading=dorigo&cam=12.41774%2C45.49616%2C21.00%2C42.0%2C299.0",
+        "northern-lagoon-c1100-clearance-9m3sib.jpg": "?era=c1100&place=early-murano&view=3d&water=working&reading=dorigo&cam=12.35587%2C45.45840%2C21.00%2C42.0%2C291.0",
+        "northern-lagoon-c1100-well-en.png": "/?era=c1100&place=early-torcello&view=3d",
+        "northern-lagoon-c1100-well-it.png": "/it/?era=c1100&place=early-torcello&view=3d"
+      }
+    },
+    {
+      "issue": "The shared-well question named only c. 1000. The proposed courtyard and the recorded cistern pit needed separate descriptions.",
+      "result": "Both languages now name c. 1000 and c. 1100. The proposed court and the excavated pit are distinguished. The place card describes at least three houses and leaves the routes to the well uncertain.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "22b017b438ce5c6eb1077d84360640f87bcb267d",
+      "status": "passed",
+      "checksRun": [
+        "Both languages describe the 300–500 m² courtyard as a proposal. They separately identify the pit of about 25 × 40 m. Both cards mention at least three houses, disputed dating, probable sharing and uncertain paths."
+      ]
+    },
+    {
+      "issue": "3 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 3 walks.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 268 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "The three corrected walks on Murano clear pens 002 and 006 and garden 020. The resident beside garden 020 now walks in the other direction.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 268,
+      "priorBelowMargin": 3,
+      "walkChanges": 3,
+      "startChanges": 0,
+      "walkers": 243,
+      "minimumMarginM": 0.1659,
+      "closest": "c1100-houses-cyq7hi",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "northern-lagoon-c1100-path-qt9dkh.jpg": "?era=c1100&place=early-murano&view=3d&water=working&reading=dorigo&cam=12.35817%2C45.45732%2C21.00%2C32.0%2C116.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2027-01-01",
+    "note": {
+      "en": "At Torcello the excavators found at least three houses around a cistern. The dates of the houses are disputed. The model leaves out the paths to the well and the people who may have used it. The garden beds, fences and landing planks are illustrative.",
+      "it": "A Torcello gli scavi hanno individuato almeno tre case intorno a una cisterna. La datazione delle case è discussa. Il modello omette i percorsi verso il pozzo e le persone che potrebbero averlo usato. Le aiuole, le recinzioni e le tavole degli approdi sono illustrative."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1100-independent-early-lagoon.json"
+  }
+}

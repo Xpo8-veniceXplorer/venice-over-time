@@ -3,6 +3,8 @@ import torcelloInscription from '../research/data/early-torcello-readings.json' 
 import { earlyEditionIds, placeForEra } from './catalog.js'
 import { arcadeReading } from './grand-canal-arcades.js'
 import { earlyPlaces } from './early-editions.js'
+import { earlyDetailZoom } from './early-work-views.js'
+import { hasPeople } from './people-switch.js'
 import { insideBounds, lagoonBounds, lagoonMinZoom } from './lagoon-coverage.js'
 import { sceneLocation } from './scene-location.js'
 
@@ -66,6 +68,9 @@ export const hiddenPeople = 'hidden'
 
 const earlyPlaceIds = new Set(earlyPlaces.map(({ id }) => id))
 const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+
+// Follow the work at human scale in the early 3D scenes. The other maps keep their district scale.
+export const zoomLimit = (eraId, view) => view === '3d' && earlyEditionIds.includes(eraId) && hasPeople(eraId) ? earlyDetailZoom : 18
 
 export const defaultCamera = {
   center: [12.3359, 45.438],
@@ -162,7 +167,7 @@ export function readState(search, eras, places) {
     if (
       insideBounds([lng, lat], lagoonBounds) &&
       zoom >= lagoonMinZoom &&
-      zoom <= 18 &&
+      zoom <= zoomLimit(era.id, view) &&
       pitch >= 0 &&
       pitch <= 60
     ) {

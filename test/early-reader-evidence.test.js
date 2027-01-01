@@ -308,7 +308,7 @@ test('northern place notes open the edition’s archaeological record and retain
   const torcello1000 = earlySiteRecord('torcello-cathedral-first', 'c1000') ? 'torcello-cathedral-first' : null
   const cases = [
     ['altinum', ['altinum-episcopal-church-site', 'altinum-episcopal-church', 'altinum-episcopal-spoliation']],
-    ['torcello', ['torcello-late-roman-occupation', null, 'torcello-cathedral-first',
+    ['torcello', ['torcello-late-roman-occupation', 'torcello-west-occupation', 'torcello-cathedral-first',
       'torcello-cathedral-first', torcello1000, 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo',
       'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo']],
     ['ammiana', ['ammiana-late-roman-villa', 'ammiana-reclamation', 'ammiana-cemetery',

@@ -88,6 +88,7 @@
       ],
       "form": {
         "pose": "hoe",
+        "hoeWidthM": 0.12,
         "heightM": 1.67,
         "dress": "hose",
         "colours": {
@@ -602,6 +603,53 @@
     }
   },
   "figures": [],
+  "encounters": [
+    {
+      "action": "queue",
+      "actors": [
+        {
+          "id": "c1160-marketgoers-dy9lli",
+          "coordinate": [
+            12.3350675,
+            45.4389095
+          ],
+          "bearing": 252,
+          "walkM": 5
+        },
+        {
+          "id": "c1160-marketgoers-udhth3",
+          "coordinate": [
+            12.3350771,
+            45.4389036
+          ],
+          "bearing": 230,
+          "walkM": 4
+        },
+        {
+          "id": "c1160-marketgoers-dsr4ig",
+          "coordinate": [
+            12.3350867,
+            45.4388976
+          ],
+          "bearing": 210,
+          "walkM": 5
+        },
+        {
+          "id": "c1160-marketgoers-ap3iwc",
+          "coordinate": [
+            12.3350963,
+            45.4388916
+          ],
+          "bearing": 191,
+          "walkM": 4
+        }
+      ],
+      "description": {
+        "en": "Four shoppers form a queue at Rialto. Shops are recorded on this bank in 1051 and a deed names the market in 1097. The queue and each shopper’s position are conjectural.",
+        "it": "Quattro persone si mettono in fila per fare acquisti a Rialto. Su questa riva sono attestate botteghe nel 1051 e un atto del 1097 nomina il mercato. La fila e la posizione di ciascuno sono ipotetiche."
+      }
+    }
+  ],
   "exclusions": [
     {
       "reason": {

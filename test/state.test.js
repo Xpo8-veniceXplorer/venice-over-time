@@ -286,10 +286,23 @@ test('invalid early options and cameras fall back to valid defaults', () => {
   assert.equal(fallback.view, '3d')
   for (const camera of [
     '12.239,45.44,12,40,0', '12.521,45.44,12,40,0', '12.4,45.329,12,40,0', '12.4,45.561,12,40,0',
-    '12.4,45.5,8.99,40,0', '12.4,45.5,18.01,40,0', '12.4,45.5,12,61,0', '12.4,45.5,12,40,',
+    '12.4,45.5,8.99,40,0', '12.4,45.5,21.01,40,0', '12.4,45.5,12,61,0', '12.4,45.5,12,40,',
   ]) {
     const state = readState('?era=c840&place=missing&view=split&from=c700&water=flood&reading=modern&cam=' + camera, en, allPlaces)
     assert.deepEqual(state, fallback)
+  }
+})
+
+test('close work cameras reopen only in 3D editions of the early lagoon with people', () => {
+  const camera = '12.33573,45.43884,21,55,47'
+  for (const era of ['c700', 'c840', 'c1000', 'c1050', 'c1100', 'c1120', 'c1160', 'c1200', 'c1346']) {
+    const state = readState(`?era=${era}&view=3d&cam=${camera}`, en, allPlaces)
+    assert.equal(state.camera.zoom, 21, era)
+    assert.deepEqual(readState(stateURL(state, 'https://example.org/it/').search, en, allPlaces), state)
+  }
+  for (const query of ['?era=c700&view=flat', '?era=c540&view=3d', '?era=1500&view=3d', '?era=today&view=3d']) {
+    const fallback = readState(query, en, allPlaces)
+    assert.deepEqual(readState(query + '&cam=12.33573,45.43884,18.01,55,47', en, allPlaces), fallback)
   }
 })
 

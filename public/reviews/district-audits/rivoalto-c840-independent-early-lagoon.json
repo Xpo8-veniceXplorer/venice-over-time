@@ -1,0 +1,188 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2027-01-01",
+  "note": {
+    "en": "Two neighbours pass a basket in a conjectural garden at San Zaccaria. Orso’s will records walled vineyards at San Lorenzo in 853. Their presence around 840 is inferred. The crop and the pattern of cultivation are unknown.",
+    "it": "Due vicini si passano una cesta in un orto ipotetico a San Zaccaria. Il testamento di Orso documenta vigne murate a San Lorenzo nell’853. La loro presenza intorno all’840 è dedotta. Non conosciamo la coltura dell’orto né la disposizione delle piante."
+  },
+  "record": "/reviews/district-audits/rivoalto-c840-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c840-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared the two revisions, earlier decisions, bilingual records, sources, shipped placements and motion geometry. Inspected all 11 supplied views and checked tool reach against the garden polygons.",
+    "it": "Ho confrontato le due revisioni, le decisioni precedenti, le schede bilingui, le fonti, le posizioni pubblicate e la geometria dei movimenti. Ho esaminato tutte le 11 immagini e verificato la portata degli attrezzi rispetto ai poligoni degli orti."
+  },
+  "images": [
+    "rivoalto-c840-boundary.jpg",
+    "rivoalto-c840-landings.jpg",
+    "rivoalto-c840-overview.jpg",
+    "rivoalto-c840-planks.jpg",
+    "rivoalto-c840-plots.jpg",
+    "rivoalto-c840-vines.jpg",
+    "rivoalto-c840-vineyard.jpg",
+    "rivoalto-c840-work-palazzo-ducale-mobile.png",
+    "rivoalto-c840-work-palazzo-ducale-reader.png",
+    "rivoalto-c840-work-palazzo-ducale-record.png",
+    "rivoalto-c840-work-palazzo-ducale.jpg"
+  ],
+  "detailViews": {
+    "rivoalto-c840-plots.jpg": "?era=c840&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.32969%2C45.43711%2C20.50%2C38.0%2C171.0",
+    "rivoalto-c840-vines.jpg": "?era=c840&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.34517%2C45.43782%2C18.00%2C35.0%2C0.0",
+    "rivoalto-c840-vineyard.jpg": "?era=c840&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.34517%2C45.43782%2C20.50%2C45.0%2C0.0",
+    "rivoalto-c840-landings.jpg": "?era=c840&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.34195%2C45.43525%2C18.00%2C25.0%2C0.0",
+    "rivoalto-c840-planks.jpg": "?era=c840&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.34195%2C45.43525%2C21.00%2C38.0%2C125.0"
+  },
+  "features": [
+    {
+      "id": "c840-zaccaria-giver",
+      "sources": [
+        "dorigo-buildings",
+        "salzburg-months",
+        "grado-clothing",
+        "src/early-work-motion.js"
+      ],
+      "checked": "Both neighbours stand inside garden-001, 1.08 m apart, facing each other. One basket changes hands. The palace card names San Zaccaria separately. Dress D is appropriate. Grado describes clerics, and the calendar is a comparison.",
+      "decision": "passed"
+    },
+    {
+      "id": "c840-gardens-1vsk3v",
+      "sources": [
+        "bortolami-agriculture",
+        "belmonte-hoe",
+        "src/figure-forms.js"
+      ],
+      "checked": "The 12 cm blade follows an inland comparison. Its use in the lagoon is inferred. The recheck covers all 210 gardeners, including the one on garden-013 at San Zaccaria.",
+      "decision": "passed"
+    },
+    {
+      "id": "c840-san-lorenzo-vineyard-001",
+      "sources": [
+        "saame-venezia-5",
+        "research/data/early-rivoalto.json",
+        "research/data/early-settlement.json"
+      ],
+      "checked": "The will says vineas muris vallatas. Date C at 840, one illustrative 20 × 30 m enclosure D, separate from the church and vineyard locator.",
+      "decision": "passed"
+    },
+    {
+      "id": "c840-san-zaccaria-landing-001",
+      "sources": [
+        "research/notes/early/settlement-700-840.md",
+        "src/early-style.js",
+        "src/early-reader.js"
+      ],
+      "checked": "Across ten settings, 300 gardens, 51 pens and 259 landings. Beds, weave, wear, stakes and six boards are illustrative in both languages. No affected plot or landing carries the high-water exclusion.",
+      "decision": "passed"
+    }
+  ],
+  "archaeology": {
+    "affected": false,
+    "status": "passed",
+    "record": "/reviews/district-audits/rivoalto-c840-archaeology-pre1000-fill.json",
+    "reason": {
+      "en": "The dated sites, alternative readings and land and water polygons are unchanged. The correction concerns an illustrative tool within the existing settlement.",
+      "it": "I siti datati, le letture alternative e i poligoni di terra e acqua sono invariati. La correzione riguarda un attrezzo illustrativo nell’insediamento esistente."
+    }
+  },
+  "checksRun": [
+    "Read SAAME Venezia 3 and 5, Dorigo and Bortolami online. Checked the manuscript viewer identification and directory rights.",
+    "The two new neighbours replace two sampled residents. The Rivoalto total remains 546.",
+    "Checked overview, boundary, plots, vines, vineyard, landings, planks and all four work views.",
+    "The coordinator added a second angle for a figure partly hidden in the first view. The route and tool checks use the full geometry."
+  ],
+  "limits": [
+    "The working-water stills use Dorigo’s reading. The reviewer checked motion in source code.",
+    "The first reviewer used the repository descriptions for the blade and calendar imagery. The northern review examined La Salvia’s complete paper."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 23 gardeners and 3 herders within their original plots. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "All 252 gardeners and herders clear the fence at both ends and the middle of the stroke. In San Zaccaria garden 013 the hoe was 0.27 m outside and is now 1.81 m inside. Both views show a gap.",
+        "The two additional figures in garden 001 are the basket pair. They retain their original positions and each remains more than four metres from the fence."
+      ],
+      "plotWorkers": 254,
+      "changed": {
+        "gardener": 23,
+        "herder": 3
+      },
+      "nearbyResidents": [],
+      "priorIntersections": [
+        "c840-gardens-1vsk3v"
+      ],
+      "minimumMarginM": 0.1529,
+      "minimumVertexClearanceM": 0.199,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "rivoalto-c840-clearance-1vsk3v.jpg": "?era=c840&place=palazzo-ducale&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.34332%2C45.43498%2C21.00%2C42.0%2C301.0",
+        "rivoalto-c840-clearance-jkyi28.jpg": "?era=c840&place=palazzo-ducale&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.33588%2C45.43699%2C21.00%2C42.0%2C115.0"
+      }
+    },
+    {
+      "issue": "The archived La Salvia paper ended partway through the file.",
+      "result": "The people records, research note and source directory now link to the complete copy of 17 February 2024. Page 236 gives the width of the Belmonte hoe as 11.7 cm.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "The published gardener and the research data, note and directory all use the 20240217103922id_ capture."
+      ]
+    },
+    {
+      "issue": "5 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 6 walks.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 292 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "Two of the six walkers reversed direction. All six retain their starting positions. The nearest approach is beside a garden at the Grand Canal bend.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 292,
+      "priorBelowMargin": 6,
+      "walkChanges": 6,
+      "startChanges": 0,
+      "walkers": 269,
+      "minimumMarginM": 0.1669,
+      "closest": "c840-houses-tohg44",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "rivoalto-c840-path-tohg44.jpg": "?era=c840&place=palazzo-ducale&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.32810%2C45.43896%2C21.00%2C32.0%2C280.0"
+      },
+      "additionalViews": {
+        "rivoalto-c840-path-tohg44-side.jpg": "?era=c840&place=palazzo-ducale&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.32810%2C45.43896%2C21.00%2C35.0%2C100.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2027-01-01",
+    "note": {
+      "en": "Two neighbours pass a basket in a conjectural garden at San Zaccaria. Orso’s will records walled vineyards at San Lorenzo in 853. Their presence around 840 is inferred. The crop and the pattern of cultivation are unknown.",
+      "it": "Due vicini si passano una cesta in un orto ipotetico a San Zaccaria. Il testamento di Orso documenta vigne murate a San Lorenzo nell’853. La loro presenza intorno all’840 è dedotta. Non conosciamo la coltura dell’orto né la disposizione delle piante."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-independent-early-lagoon.json"
+  }
+}

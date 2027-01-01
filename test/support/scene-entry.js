@@ -63,6 +63,11 @@ class TestMap {
 
   getCenter() { return LngLat.convert(this.camera.center) }
   getZoom() { return this.camera.zoom }
+  getMaxZoom() { return this.camera.maxZoom }
+  setMaxZoom(limit) {
+    this.camera.maxZoom = limit
+    this.camera.zoom = Math.min(this.camera.zoom, limit)
+  }
   getBearing() { return this.camera.bearing }
   getPitch() { return this.camera.pitch }
   getBounds() {

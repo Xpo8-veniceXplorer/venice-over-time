@@ -5,6 +5,8 @@ import { places } from './catalog.js'
 import { copy } from './copy.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlyReviewRows } from './early-review.js'
+import { earlyWorkView } from './early-work-views.js'
+import { personCard, personEvidence, personPlacement } from './people-evidence.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
@@ -69,7 +71,7 @@ const earlyPlaceRecords = {
   },
   'early-torcello': {
     '421': 'torcello-late-roman-occupation',
-    // By default c. 540 draws no site at Torcello. Its reading controls link the records they add.
+    c540: 'torcello-west-occupation',
     c700: torcello.featureId,
     c840: torcello.featureId,
     c1000: torcello.featureId,
@@ -620,6 +622,27 @@ export function earlyEditionNotes(era, locale) {
     <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`
 }
 
+// Keep the order of the encounter. The first person describes the action, but each has their own evidence.
+export function earlyWorkPeople({ record, people }, action) {
+  const { actors } = record.encounters.find(scene => scene.action === action)
+  return actors.map(actor => {
+    const row = people.find(([id]) => id === actor.id)
+    return personEvidence(record, personPlacement(row))
+  })
+}
+
+const workRecordLabel = locale => locale === 'it' ? 'Scheda della scena' : 'Work scene record'
+
+export function earlyWorkRecord(data, action, locale) {
+  const people = earlyWorkPeople(data, action)
+  const choose = locale === 'it' ? 'Persona nella scena' : 'Person in this scene'
+  const picker = people.length > 1 ? `<label>${choose}<select data-work-person autofocus>
+    ${people.map((person, i) => option(person.id, `${i + 1} · ${person.name[locale]}`, people[0].id)).join('')}</select></label>` : ''
+  return `<div class="review-panel"><h2>${workRecordLabel(locale)}</h2>${picker}
+    <div aria-live="polite">${people.map((person, i) => `<div data-participant="${h(person.id)}"${i ? ' hidden' : ''}>
+      ${personCard(data.edition, { person }, locale)}</div>`).join('')}</div></div>`
+}
+
 export function earlyStory(era, place, observation, state, locale, terrainHref, area = undefined) {
   const t = copy[locale]
   const terrainLink = `<a class="notes" data-early-reference href="${h(terrainHref)}">${icon('swap')}${
@@ -667,6 +690,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
   // The inscription readings date the first church, so they apply only to the editions they cover.
   const inscription = id === torcello.featureId && record && torcello.eras.includes(era.id) ? inscriptionControls(state, locale, record.sources) : ''
+  const work = earlyWorkView(era.id, place.id)
   const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
     ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
   const donatoCard = donatoView && era.id === 'c1200'
@@ -675,7 +699,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const note = `<h3>${h(observation.title[locale])}</h3>${brief([observation.text[locale]], locale)}
     ${storyCitation(observation.url, locale === 'it' ? observation.sourceIt ?? observation.source : observation.source)}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
-    ${donatoCard}${donatoView}`
+    ${donatoCard}${donatoView}
+    ${work ? `<button class="notes" data-approach="early-work">${h(work.label[locale])}</button>
+      <button class="notes" data-work-record="${h(work.action)}">${workRecordLabel(locale)}</button>` : ''}`
   const sources = `${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
     ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
@@ -926,7 +952,12 @@ const settlementWords = {
     stall: 'Conjectural market stall',
     describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'storey' : 'levels'}, ` +
       `eaves at ${eaves} m, ${roof} roof at ${pitch}°, walls of ${wall}.`,
-    landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it.',
+    landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it. The number and width of the planks are illustrative.',
+    plotPattern: {
+      garden: 'The beds illustrate cultivation. Their spacing and direction are unknown. The weave of the fence is illustrative.',
+      vineyard: 'The rows illustrate a vineyard. Their spacing and direction are unknown.',
+      pen: 'The worn ground suggests how the pen was used. It gives no count of animals. The spacing of the stakes is illustrative.',
+    },
     high: 'Hidden in the high-water scenario, where the terrain model shows marsh under it.',
     count: (g, n) => g.on_bank ? `${g.stalls} of ${g.stalls_target} timber stalls drawn side by side in one row on the canal bank, facing the water.` :
       g.stalls_target ? `${g.stalls} of ${g.stalls_target} timber stalls drawn in rows in the market block of ${n(g.extent_ha)} ha, ` +
@@ -1004,7 +1035,12 @@ const settlementWords = {
     stall: 'Bancarella del mercato congetturale',
     describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'piano' : 'livelli'}, ` +
       `gronda a ${eaves} m, tetto in ${roof} a ${pitch}°, pareti di ${wall}.`,
-    landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto.',
+    landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto. Il numero e la larghezza delle tavole sono indicativi.',
+    plotPattern: {
+      garden: 'Le aiuole illustrano la coltivazione dell’orto. La distanza e l’orientamento sono ignoti. L’intreccio del graticcio è indicativo.',
+      vineyard: 'I filari illustrano la vigna. La distanza e l’orientamento sono ignoti.',
+      pen: 'Il terreno calpestato suggerisce l’uso del recinto. Non indica il numero di animali. La distanza fra i pali è indicativa.',
+    },
     high: 'Nascosto nello scenario di acqua alta, in cui il modello del terreno vi mostra una barena.',
     count: (g, n) => g.on_bank ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, affiancate in una sola fila sulla riva del canale, rivolte verso l’acqua.` :
       g.stalls_target ? `Disegnate ${g.stalls} bancarelle lignee su ${g.stalls_target}, in file nell’isolato del mercato di ${n(g.extent_ha)} ha, ` +
@@ -1092,8 +1128,8 @@ function itemCount(f, g, blocks, t) {
     ${short ? `<p>${h(t.itemShortfall[item])}</p>` : ''}`
 }
 
-/** The record of a conjectural house, shed, landing, boat, ship, fish fence, garden, vineyard, pen or settlement of c. 700 or
- * c. 840, with its nucleus's count and grades. */
+/** The record of a conjectural house, shed, landing, boat, ship, fish fence, garden, vineyard, pen or settlement from
+ * c. 700 to c. 1160, with its nucleus's count and grades. */
 function settlementCard(f, blocks, era, locale) {
   const t = settlementWords[locale]
   const rt = reviewWords(locale)
@@ -1120,6 +1156,7 @@ function settlementCard(f, blocks, era, locale) {
     ${f.kind === 'roof-unit' ? `<p>${h(t.describe(n(f.width), n(f.length), f.storeys, n(f.height), material(f.roof), f.pitch, material(f.wall)))}</p>` : ''}
     ${item ? `<p>${h(t.describeItem({ ...f, item: itemKind }, n, t.craft[f.boat]))}</p>` : ''}
     ${landing ? `<p>${h(t.landingNote)}</p>` : ''}
+    ${f.kind === 'open-plot' && t.plotPattern[f.use] ? `<p>${h(t.plotPattern[f.use])}</p>` : ''}
     ${f.marsh_at_high && !isGroup ? `<p>${h(item && f.kind !== 'open-plot' ? t.highItem : t.high)}</p>` : ''}
     <p>${h((item?.note ?? profile.note)[locale])}</p>
     ${g && item ? itemCount(f, g, blocks, t) : g ? `<h4>${h(t.countHeading)}</h4><p>${h(t.count(g, n))}</p>

@@ -1,0 +1,88 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2026-12-31",
+  "note": {
+    "en": "At Torcello, a point west of the later basilica marks approximately where excavations found traces of settlement. The early quay and the timber houses north of the basilica remain separate, optional readings. No warehouse appears around 540.",
+    "it": "A Torcello un punto a ovest della futura basilica indica approssimativamente dove gli scavi hanno restituito tracce di abitato. La banchina più antica e le case lignee a nord della basilica restano due letture alternative selezionabili separatamente. Intorno al 540 non compare alcun magazzino."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c540-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-water-works-recheck-2026-12-11.json",
+    "status": "passed",
+    "date": "2026-12-11"
+  },
+  "method": {
+    "en": "I compared the revisions, excavation accounts, bilingual records and four supplied views. I checked all four combinations of readings against the mapped features and compared them with c. 700.",
+    "it": "Ho confrontato le due revisioni, i resoconti di scavo, le schede bilingui e le quattro vedute disponibili. Ho verificato le quattro combinazioni delle letture sulla mappa e le ho confrontate con il 700 circa."
+  },
+  "images": [
+    "c540-early-torcello-en.png",
+    "northern-lagoon-c540-boundary.jpg",
+    "northern-lagoon-c540-overview.jpg",
+    "northern-lagoon-c540-torcello.jpg"
+  ],
+  "features": [
+    {
+      "id": "torcello-west-occupation",
+      "sources": [
+        "torcello-gelichi-2017",
+        "osm-torcello-baptistery",
+        "torcello-house-reinterpretation-2014"
+      ],
+      "checked": "Gelichi et al. § 1.1 confirms the western and northern trenches and later fifth–late seventh-century occupation. The credited modern pond supplies an approximate location only. Position and date C, remaining attributes N.",
+      "decision": "passed"
+    },
+    {
+      "id": "torcello-port-bank",
+      "sources": [
+        "torcello-scavata-matrix",
+        "torcello-forti-sequence",
+        "research/notes/early/north.md"
+      ],
+      "checked": "The first-half sixth-century quay is optional. Forti’s later chronology governs the default. The schematic strip has height D and roof N. No reading introduces the warehouse.",
+      "decision": "passed"
+    },
+    {
+      "id": "torcello-north-timber-houses",
+      "sources": [
+        "housley-2004",
+        "torcello-house-reinterpretation-2014"
+      ],
+      "checked": "Housley reports sixth-century timber houses north of the basilica. Both languages distinguish the illustrative volumes from Calaon’s competing interpretation of the footings.",
+      "decision": "passed"
+    }
+  ],
+  "archaeology": {
+    "affected": true,
+    "status": "passed",
+    "record": "/reviews/district-audits/northern-lagoon-c540-archaeology-early-lagoon.json"
+  },
+  "checksRun": [
+    "Compared cc1e67674 with 2459ed62e and checked the registry, archived decisions and editorial change log.",
+    "All eight EN/IT reading combinations linked exactly the Torcello features drawn. The occupation point persisted throughout. The c. 540 people data contain zero figures.",
+    "The c. 700 default includes the quay and warehouse. Its alternative replaces the warehouse with a timber dwelling.",
+    "Inspected overview, boundary, Torcello close-up and English place card. The default close-up shows the isolated marker without buildings."
+  ],
+  "limits": [
+    "Captures show working water and default readings. Alternative geometry and Italian text were checked programmatically.",
+    "Gelichi and Housley were accessible. The Calaon and Forti repository links returned HTTP 403, so those comparisons used the recorded extracts and research notes."
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2026-12-31",
+    "note": {
+      "en": "At Torcello, a point west of the later basilica marks approximately where excavations found traces of settlement. The early quay and the timber houses north of the basilica remain separate, optional readings. No warehouse appears around 540.",
+      "it": "A Torcello un punto a ovest della futura basilica indica approssimativamente dove gli scavi hanno restituito tracce di abitato. La banchina più antica e le case lignee a nord della basilica restano due letture alternative selezionabili separatamente. Intorno al 540 non compare alcun magazzino."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c540-independent-early-lagoon.json"
+  }
+}

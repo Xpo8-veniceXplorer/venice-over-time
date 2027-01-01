@@ -97,6 +97,41 @@ async function expectTorcelloRecord(page) {
 
 for (const [locale, t] of Object.entries(locales)) {
   test.describe(locale, () => {
+    test('all four c. 840 directions clear the tablet controls and the phone’s source credit', async ({ page }) => {
+      await page.setViewportSize({ width: 768, height: 768 })
+      // Brondolo is beside the camera controls at 180° and third in the left column at 210°.
+      const bearing = locale === 'en' ? 180 : 210
+      await page.goto(`${t.path}?era=c840&view=3d&place=early-malamocco&cam=12.38000,45.42000,12.35,0,${bearing}`)
+      await expectScene(page)
+      const directions = page.locator('#geography .edge-label')
+      await expect(directions).toHaveCount(4)
+      for (const label of await directions.all()) await label.click({ trial: true })
+      await page.setViewportSize({ width: 320, height: 568 })
+      const aboveCredit = async () => {
+        const credit = await page.locator('#survey-credit').boundingBox()
+        const bottom = await directions.evaluateAll(labels => Math.max(...labels.map(label => label.getBoundingClientRect().bottom)))
+        expect(bottom).toBeLessThan(credit.y)
+      }
+      await aboveCredit()
+      await page.locator('#camera-toggle').click()
+      await aboveCredit()
+      for (const label of await directions.all()) await label.click({ trial: true })
+      // From Altinum, a turn can put all four directions on the same side.
+      const turn = locale === 'en' ? 55 : 235
+      await page.goto(`${t.path}?era=c840&view=3d&place=early-altinum&cam=12.39890,45.54640,12.90,0,${turn}`)
+      await expectScene(page)
+      await expect(page.locator('#geography .map-edge-labels > div').filter({ hasText: 'Brondolo' }).locator('.edge-label')).toHaveCount(4)
+      await aboveCredit()
+      for (const label of await directions.all()) await label.click({ trial: true })
+      const brondolo = directions.filter({ hasText: 'Brondolo' })
+      await brondolo.click()
+      await expect(brondolo).toHaveAttribute('aria-pressed', 'true')
+      expect(params(page).get('place')).toBe('early-brondolo')
+      await page.locator('#peek').click()
+      await page.locator('#story details.read-more > summary').first().click()
+      await expect(page.locator('#story').getByText(/Chioggia/)).toBeVisible()
+    })
+
     test('picks the Zattere marker from the saved Dorsoduro boundary with Places visible', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 })
       const camera = '12.32894,45.43169,16.40,52.0,305.0'
@@ -109,8 +144,8 @@ for (const [locale, t] of Object.entries(locales)) {
       await expectCamera(page, camera)
     })
 
-    test('offers comparison at every historical date and keeps late city assets out of the nine early scenes', async ({ page }) => {
-      test.setTimeout(120_000)
+    test('offers comparison at every historical date and keeps late city assets out of all early scenes', async ({ page }, testInfo) => {
+      test.setTimeout(Math.max(testInfo.timeout, 120_000))
       const lateAssets = []
       const errors = []
       page.on('request', (request) => {
