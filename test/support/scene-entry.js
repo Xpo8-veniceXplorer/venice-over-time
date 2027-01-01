@@ -32,6 +32,14 @@ class TestMap {
   }
 
   off(event, fn) { this.listeners.get(event).delete(fn) }
+  once(event, fn) {
+    const run = data => {
+      this.off(event, run)
+      fn(data)
+    }
+    this.on(event, run)
+  }
+
   fire(event, data) {
     for (const fn of this.listeners.get(event) ?? []) fn(data)
   }
@@ -87,6 +95,8 @@ class TestMap {
   getPaintProperty(id, name) { return this.getLayer(id)?.paint?.[name] }
   getLayoutProperty(id, name) { return this.getLayer(id)?.layout?.[name] }
   addImage(id, image) { this.images.set(id, image) }
+  listImages() { return [...this.images.keys()] }
+  getImage(id) { return this.images.get(id) }
   // geography.js takes the early relief off before it replaces a loaded style.
   getStyle() { return this.style }
   getTerrain() { return this.terrain ?? null }

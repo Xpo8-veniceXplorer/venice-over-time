@@ -493,6 +493,11 @@ export function mountMap(
           retireBlocks()
           primary.setStyle(style(), { diff: false })
         }
+        // MapLibre puts the old images back and then reloads the sprite over them. Sprite images have no version to
+        // count on from, so theirs became NaN, which never matches, and every frame uploaded all the textures again.
+        map.once('style.load', () => {
+          for (const id of map.listImages()) map.getImage(id).version ??= 0
+        })
         if (fittingNorthern) fitNorthern()
         status()
       })
