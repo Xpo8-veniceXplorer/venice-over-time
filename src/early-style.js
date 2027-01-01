@@ -1,6 +1,7 @@
 import medievalWaterwayBanks from '../research/data/early-lagoon/waterway-banks.json' with { type: 'json' }
 import { drawsEarlyBlocks, earlyBlockLayers } from './early-block-groups.js'
 import { earlyLandscape } from './early-landscape.js'
+import { earlyDetailZoom } from './early-work-views.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
 import { arsenaleMeshIds } from './early-arsenale-ids.js'
@@ -58,6 +59,8 @@ function metres(value, minimum = 0, maximum = Infinity) {
   const width = cap > 9 && cap < 18
     ? ['interpolate', ['exponential', 2], ['zoom'], 9, at(9), cap, at(cap), 18, at(18)]
     : ['interpolate', ['exponential', 2], ['zoom'], 9, at(9), 18, at(18)]
+  // Preserve the original blend up to 18, then keep the same width in metres near the workers.
+  if (cap > 18) width.push(earlyDetailZoom, at(earlyDetailZoom))
   return width
 }
 
@@ -65,7 +68,7 @@ function metres(value, minimum = 0, maximum = Infinity) {
  * pixels. `metres` instead blends its minimum into every width up to zoom 18. */
 function metresAtLeast(value, minimum, maximum = Infinity) {
   const zoom = (/** @type {number} */ pixels) => Math.log2(pixels * 54900 / value)
-  const top = Math.min(18, zoom(maximum))
+  const top = Math.min(earlyDetailZoom, zoom(maximum))
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const width = ['interpolate', ['exponential', 2], ['zoom'], zoom(minimum), minimum, top, value * 2 ** top / 54900]
   return width
@@ -77,7 +80,7 @@ function metresAtLeast(value, minimum, maximum = Infinity) {
 function groundOffset(metres, [east, north]) {
   const length = Math.hypot(east, north)
   const at = (/** @type {number} */ zoom) => [east, -north].map(value => metres * value / length * 2 ** zoom / 54900)
-  return ['interpolate', ['exponential', 2], ['zoom'], 12, ['literal', at(12)], 18, ['literal', at(18)]]
+  return ['interpolate', ['exponential', 2], ['zoom'], 12, ['literal', at(12)], earlyDetailZoom, ['literal', at(earlyDetailZoom)]]
 }
 // Wide shore strokes stay within the GeoJSON tiles' 128-pixel buffer, so they do
 // not end at tile edges: half of a 240-pixel line reaches 120 pixels.
@@ -465,14 +468,16 @@ export function earlyStyle(eraId, {
   const siteKind = ['all', ['!', hasVolume], ['!', siteMarker], ['!', ['boolean', ['get', 'terrainOverlay'], false]],
     ['!', ['in', ['get', 'id'], ['literal', giudeccaTerrainOverlays]]]]
   // The dated canals' banks are schematic, so the water feathers into the ground beside
-  // them rather than ending on a hard line across the tidal flats.
+  // them. At built banks keep the zoom 18 stroke width in close views. Otherwise it
+  // colours 14 m of dry land at Rialto, including the people walking across the market.
+  const fadeLimit = builtCity ? 2 ** 18 / 54900 : Infinity
   if (painterly) style.layers.splice(style.layers.findIndex(layer => layer.id === 'early-site'), 0, {
     id: 'early-site-water-fade', type: 'line', source: 'early-sites', filter: ['all', siteKind, ['==', ['get', 'kind'], 'water']],
     layout: { 'line-join': 'round' },
-    // Solid on the bank line, then clear 14 m out. MapLibre adds a pixel to the blur and
+    // Solid on the bank line, then clear within 14 m. MapLibre adds a pixel to the blur and
     // scales it by the foreshortening, up to about 3 at the 60° maximum pitch, but leaves the
     // width alone, so the blur stays under a third of the half-width less that pixel.
-    paint: { 'line-color': channelColor, 'line-width': metres(28, 2), 'line-blur': metres(2.5, 0.5) },
+    paint: { 'line-color': channelColor, 'line-width': metres(28, 2, 28 * fadeLimit), 'line-blur': metres(2.5, 0.5, 2.5 * fadeLimit) },
   })
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const openSite = ['all', siteKind, ['==', ['get', 'kind'], 'land']]
@@ -502,9 +507,11 @@ export function earlyStyle(eraId, {
     },
     // Evidence markers: a pale halo lifts each outline off textured ground. Inside the built
     // city a glow reads as a fault in the ground, so there the outline is a faint dashed line,
-    // as for an approximate location.
+    // as for an approximate location. At Altinum the 10 m halo folds back across the
+    // narrow foundation band and leaves spikes at its corners. Keep just the two edges.
     {
-      id: 'early-site-marker-halo', type: 'line', source: 'early-sites', filter: ['all', siteMarker, ['!', cityMarker]],
+      id: 'early-site-marker-halo', type: 'line', source: 'early-sites',
+      filter: ['all', siteMarker, ['!', cityMarker], ['!=', ['get', 'id'], 'altinum-episcopal-church-site']],
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': '#f6eedb', 'line-width': metres(10, 3), 'line-offset': metres(5, 1.5),
@@ -548,9 +555,13 @@ export function earlyStyle(eraId, {
     filter: ['==', ['get', 'kind'], 'water'], paint: { 'line-color': bankColor, 'line-width': 1 },
   })
   if (drawsEarlyBlocks(eraId, settlement)) {
-    // The block groups and the conjectural houses arrive after the style loads. See attachEarlyBlocks.
-    style.sources['early-blocks'] = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
     const conjectural = settlementEditions.includes(eraId)
+    // The plots arrive after the style loads. At zoom 21 MapLibre can keep the empty terrain
+    // texture when an overscaled zoom-18 tile fills in. Give the relief native tiles up to the work views.
+    style.sources['early-blocks'] = {
+      type: 'geojson', data: { type: 'FeatureCollection', features: [] },
+      ...(conjectural && !flat && !grade && { maxzoom: earlyDetailZoom }),
+    }
     const blockLayers = earlyBlockLayers({ flat, grade, water: channelColor, settlement: conjectural, highWater: water === 'high' })
     if (!conjectural) {
       // The canals carry the same ripples as the lagoon.
@@ -558,6 +569,14 @@ export function earlyStyle(eraId, {
       // Open plots, yards and gardens carry the garden texture over their tint.
       blockLayers.splice(blockLayers.findIndex(layer => layer.id === 'early-block-plots') + 1, 0,
         ...textureLayer('plot', ['==', ['get', 'kind'], 'open-plot'], 0.85, 'early-blocks'))
+    } else {
+      // Each plot carries the surface of its own use over its tint, so no pen reads as cultivated ground. The plots'
+      // own filter leaves out at high water those the model shows as marsh. A plot without a use keeps its plain tint.
+      const plots = blockLayers.findIndex(layer => layer.id === 'early-block-plots')
+      const { filter } = /** @type {import('maplibre-gl').FillLayerSpecification} */ (blockLayers[plots])
+      blockLayers.splice(plots + 1, 0, ...['garden', 'vineyard', 'pen'].flatMap(use =>
+        textureLayer(use, /** @type {import('maplibre-gl').ExpressionSpecification} */ (
+          ['all', filter, ['==', ['get', 'use'], use]]), 0.85, 'early-blocks')))
     }
     style.layers.push(...blockLayers)
   }

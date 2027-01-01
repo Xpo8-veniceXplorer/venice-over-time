@@ -176,8 +176,8 @@
       "title": "Gelichi, Negrelli, Ferri, Cadamuro, Cianciosi and Grandi, Importare, produrre e consumare nella laguna di Venezia dal IV al XII secolo (2017), pp. 27–28",
       "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-114-0/978-88-6969-114-0-ch-02_R3x33qM.pdf",
       "rights": {
-        "en": "Cited for the baptistery’s date, from the start to the first half of the eighth century. No figure reproduced.",
-        "it": "Citato per la datazione del battistero, tra l’inizio e la prima metà dell’VIII secolo. Nessuna figura riprodotta."
+        "en": "Cited for De Min’s occupation levels west and north of the basilica and the baptistery’s date, from the start to the first half of the eighth century (§ 1.1). No figure reproduced.",
+        "it": "Citato per i livelli di abitato rinvenuti da De Min a ovest e a nord della basilica e per la datazione del battistero, tra l’inizio e la prima metà dell’VIII secolo (§ 1.1). Nessuna figura riprodotta."
       }
     },
     "torcello-andreescu-1976": {
@@ -1819,6 +1819,13 @@
             [12.400012, 45.54623],
             [12.400012, 45.54641],
             [12.399628, 45.54641]
+          ],
+          [
+            [12.399654, 45.546392],
+            [12.399986, 45.546392],
+            [12.399986, 45.546248],
+            [12.399654, 45.546248],
+            [12.399654, 45.546392]
           ]
         ]
       },
@@ -1834,8 +1841,8 @@
           "it": "Altino · Possibile sito della chiesa episcopale nel 421"
         },
         "note": {
-          "en": "The excavators date the east-facing hall to the late fourth or first half of the fifth century. In 421 construction may still have been under way. The outline follows their approximate 30 × 20 m on an assumed east–west axis where Via Sant’Eliodoro crosses the site. Calaon also gives 32 × 20 m. The tint marks foundations of reused Roman trachyte paving laid upside down. How high the walls stood in 421 is unknown.",
-          "it": "Gli scavatori datano l’aula orientata a est tra la fine del IV e la prima metà del V secolo. Nel 421 la costruzione poteva essere ancora in corso. Il contorno riprende la misura indicativa di 30 × 20 m su un asse est-ovest ipotetico, dove via Sant’Eliodoro attraversa il sito. Calaon riporta anche 32 × 20 m. La tinta indica fondazioni in basoli romani di trachite reimpiegati capovolti. Si ignora a quale altezza arrivassero i muri nel 421."
+          "en": "The excavators date the east-facing hall to the late fourth or first half of the fifth century. In 421 construction may still have been under way. The outline follows their approximate 30 × 20 m on an assumed east–west axis where Via Sant’Eliodoro crosses the site. Calaon also gives 32 × 20 m. The grey band marks foundations of reused Roman trachyte paving laid upside down. The 2025 trench exposed them at the southwest corner. Their course along the other walls is inferred from the trenches left by stone removal. The band’s 2 m width is graphic, not the thickness of the walls or foundations. The ground inside is left unfilled because its surface in 421 is unknown. How high the walls stood in 421 is unknown.",
+          "it": "Gli scavatori datano l’aula orientata a est tra la fine del IV e la prima metà del V secolo. Nel 421 la costruzione poteva essere ancora in corso. Il contorno riprende la misura indicativa di 30 × 20 m su un asse est-ovest ipotetico, dove via Sant’Eliodoro attraversa il sito. Calaon riporta anche 32 × 20 m. La fascia grigia indica fondazioni in basoli romani di trachite reimpiegati capovolti. Il saggio del 2025 le ha messe in luce all’angolo sud-occidentale. Il loro andamento lungo gli altri muri è dedotto dalle fosse di spoliazione. La larghezza di 2 m è grafica e non lo spessore dei muri o delle fondazioni. L’interno resta senza campitura perché l’aspetto del suolo nel 421 è ignoto. Si ignora a quale altezza arrivassero i muri nel 421."
         },
         "grades": {
           "position": "C",
@@ -1990,6 +1997,43 @@
           "housley-2004",
           "calaon-2019",
           "osm-torcello"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [12.418953, 45.498454]
+      },
+      "properties": {
+        "id": "torcello-west-occupation",
+        "eras": [
+          "c540"
+        ],
+        "kind": "locator",
+        "height": 0,
+        "label": {
+          "en": "Torcello · Occupation before the baptistery",
+          "it": "Torcello · L’abitato prima del battistero"
+        },
+        "note": {
+          "en": "Gelichi and colleagues report that De Min’s trenches west and north of the later basilica exposed occupation levels dating from the later fifth to the late seventh century. This range includes about 540, but the layout then is unknown. The pond among the remains of the later baptistery gives an approximate location for the western area. The point marks no individual building. To the north, Calaon suggests that the reused-brick footings belonged to a warehouse and disputes their interpretation as timber houses.",
+          "it": "Secondo Gelichi e colleghi, i saggi di De Min a ovest e a nord della futura basilica hanno restituito livelli di abitato databili dalla seconda metà del V alla fine del VII secolo. L’intervallo comprende il 540 circa, ma si ignora la disposizione degli edifici a quella data. Lo specchio d’acqua fra i resti del successivo battistero permette di localizzare approssimativamente il settore occidentale. Il punto non individua un singolo edificio. A nord, Calaon attribuisce le fondazioni in laterizi di reimpiego a un possibile magazzino e ne contesta l’interpretazione come case lignee."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-gelichi-2017",
+          "osm-torcello-baptistery",
+          "torcello-house-reinterpretation-2014"
         ],
         "site": "torcello"
       }

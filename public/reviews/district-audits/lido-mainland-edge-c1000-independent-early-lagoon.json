@@ -1,0 +1,91 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c1000",
+  "key": "lido-mainland-edge/c1000",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2026-12-31",
+  "note": {
+    "en": "The lease of 996 names three brothers from Poveglia. Their annual rent to San Zaccaria included 1,000 grey mullet and 100 eels. The marker identifies their island of origin. The fishing grounds, any fences and the landing remain unlocated.",
+    "it": "La concessione del 996 nomina tre fratelli di Poveglia. Il canone annuo dovuto a San Zaccaria comprendeva 1.000 muggini e 100 anguille. Il segnaposto indica l’isola di provenienza dei fratelli. Restano da localizzare le acque di pesca, eventuali recinti e l’approdo."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent-early-lagoon.json",
+  "reviewedHead": "2459ed62e0bfb55899231803a11fd742b9195c16",
+  "release": "9a1cfb198cb3daeabba7993b60f5bd0bbaaae8d9c7e21a3e428dcc10de4e320b",
+  "previousReview": {
+    "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent.json",
+    "status": "passed",
+    "date": "2026-12-11"
+  },
+  "method": {
+    "en": "I compared the Latin lease and John the Deacon’s island list with the bilingual observations, research notes, terrain classifications, shipped figures and four supplied views.",
+    "it": "Ho confrontato il testo latino della concessione e l’elenco delle isole di Giovanni Diacono con le schede bilingui, le note di ricerca, le classificazioni del terreno, le figure pubblicate e le quattro viste fornite."
+  },
+  "images": [
+    "c1000-early-poveglia-it.png",
+    "lido-mainland-edge-c1000-boundary.jpg",
+    "lido-mainland-edge-c1000-overview.jpg",
+    "lido-mainland-edge-c1000-place.jpg"
+  ],
+  "features": [
+    {
+      "id": "early-poveglia",
+      "sources": [
+        "saame-venezia-30-poveglia-996",
+        "johnDeaconIslands",
+        "src/early-editions.js",
+        "research/notes/early/pre1000/land-and-water-use.md"
+      ],
+      "checked": "Names, editorial date, 29-year term, annual rent, island identity, grade-C position, bilingual limits and adjacent observations.",
+      "decision": "Marker and reader text pass. The Latin text supports the fish quantities and also specifies twelve pairs of large birds. Both languages describe a partial rent and distinguish it from a single catch."
+    },
+    {
+      "id": "saame-venezia-30-poveglia-996",
+      "sources": [
+        "research/data/early-pre1000/land-and-water-use.json",
+        "research/notes/city/people-at-work.md",
+        "public/city/people/c1000.json",
+        "research/data/island-people.json"
+      ],
+      "checked": "Whether the lease generated a fishery, enclosure, landing, workers or timed activity at Poveglia.",
+      "decision": "No fishery, fishing enclosure, landing or scene of work is shown at Poveglia. The corrected work note identifies the island as the brothers’ place of origin."
+    }
+  ],
+  "checksRun": [
+    "Read the prior independent decision and registry entry. The accepted Fusina and Sant’Ilario observations remain outside the changed scope.",
+    "SAAME Venezia 30 identifies the brothers as de Pupilia and requires annual payment at the monastery. John the Deacon names Pupilia as the tenth island.",
+    "At 12.33167, 45.38167 the model gives marsh at low water and tidal flat at working and high water.",
+    "All 2,890 shipped actor rows match the baseline. The nearest is about 5.2 km away. The only timed encounter is at Torcello.",
+    "Inspected overview, boundary, close-up and Italian reader captures. The Poveglia pin and label are legible without overlap. No fishing installation or workers appear."
+  ],
+  "limits": [
+    "The captures show working water only. The Italian reader is collapsed after de Pupilia. I checked the remaining text and English version in source and the other water levels in the model."
+  ],
+  "corrections": [
+    {
+      "issue": "The work note placed the rent at Poveglia.",
+      "result": "The lease identifies the brothers’ origin and requires payment at San Zaccaria. It identifies no landing.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2026-12-31",
+      "commit": "ec2428cc7917352c3061a50198fbfc42783df7da",
+      "status": "passed",
+      "checksRun": [
+        "Checked research/notes/city/people-at-work.md:185 at ec2428cc7 against the linked land-and-water-use.md and SAAME Venezia 30, dated 1 July 996.",
+        "Confirmed that “de Pupilia” identifies the three brothers’ family origin and “in vestro monasterio” requires annual payment at San Zaccaria, as identified in editorial notes 2–3.",
+        "Confirmed that the lease names channels and marshes but identifies no landing. The revised wording no longer places fishing or payment at Poveglia."
+      ]
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2026-12-31",
+    "note": {
+      "en": "The lease of 996 names three brothers from Poveglia. Their annual rent to San Zaccaria included 1,000 grey mullet and 100 eels. The marker identifies their island of origin. The fishing grounds, any fences and the landing remain unlocated.",
+      "it": "La concessione del 996 nomina tre fratelli di Poveglia. Il canone annuo dovuto a San Zaccaria comprendeva 1.000 muggini e 100 anguille. Il segnaposto indica l’isola di provenienza dei fratelli. Restano da localizzare le acque di pesca, eventuali recinti e l’approdo."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c1000-independent-early-lagoon.json"
+  }
+}

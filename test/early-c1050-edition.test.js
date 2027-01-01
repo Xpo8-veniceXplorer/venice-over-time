@@ -223,6 +223,7 @@ test('Santo Stefano and San Martino di Murano become tentative locators at c. 10
       }
     }
     assert.match(story('c1050'), /1054.*Santo Stefano.*San Martino/s)
+    assert.match(story('c1050'), locale === 'en' ? /schematic.*cannot identify.*De Arcones/s : /schematici.*Nessuno.*De Arcones/s)
     assert.doesNotMatch(story('c1050'), /first marks them around 1100|La carta le indica a partire dal 1100/)
   }
 })

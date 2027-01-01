@@ -81,6 +81,7 @@
       ],
       "form": {
         "pose": "hoe",
+        "hoeWidthM": 0.12,
         "heightM": 1.67,
         "dress": "hose",
         "colours": {
@@ -590,6 +591,64 @@
     }
   },
   "figures": [],
+  "encounters": [
+    {
+      "action": "pass",
+      "actors": [
+        {
+          "id": "c1100-rialto-market-4t3tx0",
+          "bearing": 142,
+          "walkM": 0
+        },
+        {
+          "id": "c1100-marketgoers-fuuf5z"
+        }
+      ],
+      "description": {
+        "en": "A porter lowers a bale and lifts it again as a shopper passes. A deed of May 1097 names the Rialto market. The encounter and its location are conjectural.",
+        "it": "Un facchino abbassa una balla e la risolleva mentre passa una persona diretta al mercato. Un atto del maggio 1097 nomina il mercato di Rialto. L’incontro e il punto in cui avviene sono ipotetici."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "Shops on this bank in 1051 suggest goods had to be moved. The size of the bale and the space the porter needs to lower and lift it are illustrative.",
+          "it": "Le botteghe attestate su questa riva nel 1051 fanno supporre un trasporto di merci. Le dimensioni della balla e lo spazio necessario al facchino per abbassarla e risollevarla sono indicativi."
+        },
+        "sourceIds": [
+          "agazzi-2023",
+          "romanin-1853"
+        ]
+      }
+    },
+    {
+      "action": "parcel",
+      "actors": [
+        {
+          "id": "c1100-island-nicolo-xowtx3",
+          "bearing": 90,
+          "walkM": 0
+        },
+        {
+          "id": "c1100-island-nicolo-i4gtj5",
+          "coordinate": [12.3802331, 45.4277734],
+          "bearing": 270,
+          "walkM": 0
+        }
+      ],
+      "description": {
+        "en": "Two workers pass a bale on dry ground west of San Nicolò. The Benedictine community needed supplies. The handover is imagined. No landing or route is securely located here around 1100.",
+        "it": "Due addetti si passano una balla all’asciutto a ovest di San Nicolò. La comunità benedettina aveva bisogno di provviste. La scena è immaginaria. Per il 1100 circa non si conosce qui la posizione esatta di un approdo o di un percorso."
+      },
+      "footprint": {
+        "grade": "C",
+        "reason": {
+          "en": "The monastery’s likely need for deliveries suggests the work. The size of the bale and the reach of the workers’ arms are illustrative.",
+          "it": "Il lavoro si deduce dal probabile fabbisogno del monastero. Le dimensioni della balla e lo spazio necessario per passarla di mano sono indicativi."
+        },
+        "sourceIds": ["san-nicolo"]
+      }
+    }
+  ],
   "exclusions": [
     {
       "reason": {

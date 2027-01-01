@@ -122,14 +122,19 @@
       "it": "Persone al lavoro nel 1120 circa"
     },
     "summary": {
-      "en": "The kinds of work the c. 1120 edition draws (gardener, herder, porter), each with its form, its dates and graded footprint, height, appearance and date, as at c. 1100; the 3 rules that place them in the gardens and pens of the conjectural settlement and at the Rialto market, behind the Gradenigo stalls on the Grand Canal, with the grade of the position each gives; and what the layer leaves out.",
-      "it": "I lavori che l’edizione del 1120 circa disegna (ortolano, pastore, facchino), ciascuno con la forma, le date e i gradi di impronta, altezza, aspetto e data, come nel 1100 circa; le 3 regole che li collocano negli orti e nei recinti dell’insediamento congetturale e al mercato di Rialto, dietro le botteghe dei Gradenigo sul Canal Grande, con il grado della posizione che ciascuna dà; e ciò che lo strato lascia fuori."
+      "en": "The record places gardeners, herders and residents in the settlement and porters and shoppers at Rialto. Two carriers walk in opposite directions on separate short paths. One lifts a bale and the other returns empty-handed.",
+      "it": "La scheda colloca ortolani, pastori e abitanti nell’insediamento e facchini e clienti a Rialto. Due facchini seguono brevi percorsi distinti in senso opposto. Uno solleva una balla e l’altro torna a mani vuote."
     },
     "editions": [
       "c1120"
     ],
-    "areas": [],
-    "places": [],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [
+      "ponte-di-rialto"
+    ],
     "licence": "CC-BY-4.0"
   }
 ]

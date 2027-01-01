@@ -3,7 +3,8 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
-import { alternativeReading, foscaEditions, insideFootprint, settlementEditions } from './state.js'
+import { alternativeReading, foscaEditions, insideFootprint, settlementEditions, zoomLimit } from './state.js'
+import { earlyDetailZoom } from './early-work-views.js'
 import { modernStyle } from './modern.js'
 import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
@@ -175,7 +176,8 @@ export function mountMap(
   }
   const options = {
     ...state.camera,
-    maxZoom: 18,
+    // Today's comparison follows the primary map even in a close early view.
+    maxZoom: earlyDetailZoom,
     maxPitch: 60,
     renderWorldCopies: false,
     attributionControl: false,
@@ -200,6 +202,7 @@ export function mountMap(
     ...cameraLimits,
     transformConstrain: frame ? constrainNorthernFrame : null,
     transformCameraUpdate: fitFrame,
+    maxZoom: zoomLimit(current.id, view),
     container: base,
     style: style(),
     canvasContextAttributes: { antialias: city },
@@ -827,6 +830,8 @@ export function mountMap(
         configureComparison()
       } else if (splitChanged) configureComparison()
       applySplit(next.split)
+      const limit = zoomLimit(current.id, view)
+      if (primary.getMaxZoom() !== limit) primary.setMaxZoom(limit)
       if (frame !== next.frame) move(next.camera, next.frame)
       holdFrame(next.camera)
       positionPins()

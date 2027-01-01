@@ -11,7 +11,7 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 | Edition | Site records / polygon parts | Alternative site records | Site records with D | Terrain records | Working channel / mudflat / marsh / land | Scenario-sensitive cells / area |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
 | 421 · legendary | 12 / 39 | 0 | 12 | 38 | 11 / 8 / 8 / 11 | 15 / 72.23 km² |
-| c. 540 | 16 / 59 | 2 | 14 | 39 | 11 / 8 / 12 / 8 | 18 / 129.00 km² |
+| c. 540 | 17 / 59 | 2 | 14 | 39 | 11 / 8 / 12 / 8 | 18 / 129.00 km² |
 | c. 700 | 12 / 11 | 1 | 11 | 39 | 11 / 6 / 8 / 14 | 14 / 129.59 km² |
 | c. 840 | 24 / 25 | 5 | 23 | 42 | 12 / 6 / 7 / 17 | 15 / 129.63 km² |
 | c. 1000 | — | — | — | 52 | 17 / 6 / 8 / 21 | 19 / 189.32 km² |
@@ -22,16 +22,16 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 | c. 1200 | — | — | — | 128 | 20 / 49 / 8 / 51 | 85 / 195.95 km² |
 | c. 1346 | — | — | — | 145 | 25 / 46 / 8 / 66 | 96 / 195.52 km² |
 
-The figures are from the 26 December 2026 rebuild. The [northern lagoon editorial changes](../../../public/reviews/district-audits/northern-lagoon-early-editor-changes.json) record the differences from the archived grade and cell lists. The earlier decisions stand for the versions reviewed. This update carries no new archaeological or independent decision.
+The figures include the c. 540 Torcello occupation point added after the 26 December 2026 rebuild. The [northern lagoon editorial changes](../../../public/reviews/district-audits/northern-lagoon-early-editor-changes.json) record the differences from the archived grade and cell lists. The new archaeological and independent reviews cover the inferred [Altinum foundations in 421](../../../public/reviews/district-audits/northern-lagoon-421-independent-early-lagoon.json) and the [Torcello occupation point around 540](../../../public/reviews/district-audits/northern-lagoon-c540-independent-early-lagoon.json). Each review links to the earlier decision for the unchanged features.
 
 The 11 December report placed the Area 5000 quay and warehouse together at c. 540 and the timber house beside the quay at c. 700. The new chronology separates the two readings.
 
-- **c. 540.** No warehouse. The early quay and the northern timber houses are two separate alternatives.
+- **c. 540.** A point west of the later basilica marks occupation in every reading. No warehouse. The early quay and the northern timber houses are two separate alternatives.
 - **c. 700.** The quay and warehouse are the default. The early timber house is an alternative to the warehouse, and the quay stays in both readings.
 
 The report lists default and alternative records together, so its site totals exceed what any one reading draws. [Torcello dating](early-700-840.md) · [Northern evidence](north.md)
 
-At c. 700 and c. 840 the first baptistery is a point with no polygon part. Its position and date carry C and the four attributes of the absent structure carry N.
+The c. 540 occupation marker and the c. 700 and c. 840 first baptistery marker share a reference point and add no polygon parts. Each has position and date C, with N for footprint, height, roof and appearance.
 
 Before 900 each terrain zone is one record, a multipolygon whose parts the 2002 channels and the Rivoalto creeks separate. The four editions hold 459, 472, 492 and 492 parts. From c. 1200 the model splits large areas into several cells, some of which have separate parts. All eleven editions cover about **558.65 km²** on the builder’s local area approximation. The sum of terrain polygon areas agrees with the rectangular scene extent within 1 m². The calculated sensitivity area agrees with the stored figure within 1 m². The Shapely 2.2 waterfront tests check that each terrain union equals the scene rectangle with no positive-area overlap. The JavaScript report checks ring closure, finite coordinates, bounds and positive net area. Its area sum checks conservation. [Landform construction and datum](../../data/early-lagoon/README.md) · [Early coverage standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard)
 

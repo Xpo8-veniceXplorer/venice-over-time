@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import reviewRecords from '../research/data/city-reviews.json' with { type: 'json' }
+import pact from '../research/data/early-pact.json' with { type: 'json' }
 import places from '../research/data/places.json' with { type: 'json' }
 import { earlyEditionIds, earlyEditions, earlyPlaces } from '../src/early-editions.js'
 import { earlyReviewRows } from '../src/early-review.js'
@@ -63,8 +64,26 @@ test('the early place catalog reuses the existing Rialto anchor and distinguishe
     }
   }
   assert.deepEqual(earlyPlaces.filter(({ type }) => type === 'edge').map(({ id }) => id),
-    ['early-cittanova', 'early-equilo', 'early-sant-ilario'])
+    ['early-cittanova', 'early-equilo', 'early-sant-ilario', 'early-brondolo'])
   for (const id of ['early-altinum', 'early-torcello', 'early-olivolo', 'early-malamocco']) assert.ok(ids.has(id))
+})
+
+test('Brondolo uses the pact locality and distinguishes the abbey inventory from its unknown site', () => {
+  const locality = pact.places.find(place => place.id === 'brondolo')
+  const place = earlyPlaces.find(place => place.id === 'early-brondolo')
+  assert.ok(place.aliases.includes(locality.latin))
+  assert.deepEqual(place.coordinate, locality.coordinates)
+  assert.equal(place.coordinateSource, locality.coordinateSource)
+  assert.equal(place.positionGrade, 'C')
+  const [entry] = place.observations
+  assert.equal(entry.year, 840)
+  assert.deepEqual(entry.dateLabel, { en: 'c. 840', it: '840 circa' })
+  assert.equal(entry.url, 'https://saame.it/fonte/documenti-veneziani-venezia-1/')
+  assert.ok(entry.citations.some(({ url }) => url === pact.sources['pactum-lotharii-840'].url))
+  assert.match(entry.text.en, /840.*Brunduli.*November 800.*San Michele Arcangelo.*Senigallia.*twelfth-century copy/)
+  assert.match(entry.text.it, /840.*Brunduli.*novembre 800.*San Michele Arcangelo.*Senigallia.*copia del XII secolo/)
+  assert.match(entry.text.en, /arrow.*roughly.*modern Brondolo.*south of Chioggia.*site of the abbey is unknown/)
+  assert.match(entry.text.it, /freccia.*approssimativa.*odierna Brondolo.*sud di Chioggia.*ubicazione dell’abbazia è ignota/)
 })
 
 test('coverage keeps the 45 area–edition combinations and separates required and optional reviews', () => {

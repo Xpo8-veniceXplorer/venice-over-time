@@ -6,8 +6,9 @@ import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, centuryLabel, editions, places, placeForEra, placesForEra, nearestObservation, normalized, withHistory } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, arrivalPlace, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, chooseHarbour, chooseTorcello, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, restoreChoices, savedChoices, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, arrivalPlace, boatBridgeReading, c1050Readings, c1120Readings, c1160Readings, chooseHarbour, chooseTorcello, churchReadings, defaultChurchReading, defaultSurveySplit, earlyBounds, editionView, hiddenSettlement, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, restoreChoices, savedChoices, stateURL, torcelloHouseReading, waterLevels, zoomLimit } from './state.js'
 import { hasPeople, showPeople } from './people-switch.js'
+import { earlyWorkView } from './early-work-views.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
@@ -210,17 +211,18 @@ function setDetail(open) {
 }
 function placeList() {
   const term = normalized(queryControl.value.trim())
-  const matches = activePlaces().filter((p) =>
-    normalized([p.name, p.district, ...p.aliases].join(' ')).includes(term),
-  )
+  // A place card can lead to work nearby, such as the garden at San Zaccaria on the c. 840 castle card.
+  const matches = activePlaces().map(place => ({ place, work: earlyWorkView(state.era, place.id) }))
+    .filter(({ place, work }) => {
+      const words = [place.name, place.district, ...place.aliases]
+      if (work) words.push(t.people, work.label.en, work.label.it)
+      return normalized(words.join(' ')).includes(term)
+    })
   $('count').textContent = String(matches.length)
-  $('place-list').innerHTML =
-    matches
-      .map(
-        (p) =>
-          `<button data-place="${h(p.id)}" aria-pressed="${p.id === state.place}"><span class="place-icon">${icon(placeIcon(p))}</span><span><b>${h(p.name)}</b><small>${h(p.district)}</small></span></button>`,
-      )
-      .join('') || '<p>' + t.empty + '</p>'
+  $('place-list').innerHTML = matches.map(({ place: p, work }) => {
+    const scene = work ? `<small class="place-work">${icon('people')}${h(work.label[locale])}</small>` : ''
+    return `<button data-place="${h(p.id)}" aria-pressed="${p.id === state.place}"><span class="place-icon">${icon(placeIcon(p))}</span><span><b>${h(p.name)}</b><small>${h(p.district)}</small>${scene}</span></button>`
+  }).join('') || '<p>' + t.empty + '</p>'
 }
 function citations(observation) {
   const sources = [{ url: observation.url, title: locale === 'it' ? observation.sourceIt ?? observation.source : observation.source },
@@ -741,6 +743,9 @@ function clearFrame() {
 }
 function setView(view) {
   state.view = view
+  // The URL is recorded before the map switches editions and applies its new zoom limit.
+  const limit = zoomLimit(state.era, view)
+  if (state.camera.zoom > limit) state.camera = { ...state.camera, zoom: limit }
   if (view !== '3d') state.todaySplit = false
   if (view === 'split') state.split = surveySplit
 }
@@ -786,7 +791,7 @@ function selectPlace(id) {
     const [west, south, east, north] = earlyBounds
     center = [Math.min(east, Math.max(west, center[0])), Math.min(north, Math.max(south, center[1]))]
   }
-  state.camera = { ...state.camera, ...(state.view === '3d' && p.camera), center }
+  state.camera = { ...state.camera, zoom: Math.min(18, state.camera.zoom), ...(state.view === '3d' && p.camera), center }
   record(true)
   ignoreMove = true
   map?.move(state.camera, state.frame)
@@ -839,6 +844,21 @@ function openBovolo() {
   })
 }
 
+async function openWorkRecord(action) {
+  const token = revision
+  const request = ++earlyReaderAction
+  try {
+    const response = await fetch(releasePath(`/city/people/${state.era}.json`))
+    if (!response.ok) throw new Error(response.statusText)
+    const data = await response.json()
+    if (token !== revision || request !== earlyReaderAction || infoControl.open) return
+    $('dialog-content').innerHTML = earlyReader.earlyWorkRecord(data, action, locale)
+    infoControl.showModal()
+  } catch {
+    if (token === revision && request === earlyReaderAction) $('notice').textContent = rt.inspectorUnavailable
+  }
+}
+
 function openEarlyReview(featureId = '', focus = false) {
   if (state.terrainReference) return
   return showEarlyReader(reader => reader.earlyReview(findEra(), state, locale, featureId),
@@ -847,6 +867,12 @@ function openEarlyReview(featureId = '', focus = false) {
 document.addEventListener('change', (event) => {
   const field = event.target
   if (!(field instanceof HTMLSelectElement)) return
+  if (field.matches('[data-work-person]')) {
+    for (const card of infoControl.querySelectorAll('[data-participant]')) {
+      card.toggleAttribute('hidden', card.getAttribute('data-participant') !== field.value)
+    }
+    return
+  }
   if (field.matches('[data-early-feature]')) {
     $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, alternativeReading(state.era, state), state.inscription)
     return
@@ -986,6 +1012,7 @@ document.addEventListener('click', (event) => {
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
   })
   if (button.dataset.earlyTerrain) return openEarlyTerrain(button.dataset.earlyTerrain, true)
+  if (button.dataset.workRecord) return openWorkRecord(button.dataset.workRecord)
   if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature, Boolean(button.closest('#info')))
   if (button.dataset.earlyBlock) return showEarlyReader(reader => reader.earlyBlockCard(button.dataset.earlyBlock, findEra(), locale), '.review-panel h3')
   if (button.hasAttribute('data-review')) {
@@ -1080,10 +1107,16 @@ document.addEventListener('click', (event) => {
     if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
     const approach = button.dataset.approach
     const rialto = rialtoComparisonView(state.era, state.place)
-    if (approach === rialto?.approach || approach === 'murano-donato' ||
+    const work = approach === 'early-work' && earlyWorkView(state.era, state.place)
+    if (approach === rialto?.approach || approach === 'murano-donato' || work ||
         (approach === 'grand-canal-arcades' && state.era === 'c1200' && state.place === 'ponte-di-rialto')) {
       state.view = '3d'
       state.inspection = ''
+      if (work) {
+        state.people = true
+        state.water = 'working'
+        if (work.settlement) state.settlement = ''
+      }
       showApproach(findPlace(), approach)
       const nextControl = small.matches ? $('peek') : $('story').querySelector(`[data-approach="${approach}"]`)
       if (nextControl instanceof HTMLElement) nextControl.focus({ preventScroll: true })
