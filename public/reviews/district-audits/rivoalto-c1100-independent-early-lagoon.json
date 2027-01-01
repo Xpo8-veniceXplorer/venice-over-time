@@ -1,0 +1,170 @@
+{
+  "area": "rivoalto",
+  "edition": "c1100",
+  "key": "rivoalto/c1100",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · GPT-6.3 Astra",
+  "date": "2027-01-01",
+  "note": {
+    "en": "Shops at Rialto are documented in 1051 and the market is named in May 1097. The porter, shopper and bale illustrate a possible delivery. The planting patterns, fences and boards of the household landings are conjectural.",
+    "it": "Le botteghe di Rialto sono documentate nel 1051 e il mercato è nominato nel maggio 1097. Il facchino, il passante e la balla illustrano una possibile consegna. La disposizione delle piante, le recinzioni e le tavole degli approdi domestici sono ipotetiche."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1100-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c1100-boat-crews-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared the two specified revisions, the dated extracts, bilingual records and shipped placements. Checked the work sequence, plot boundaries and water filters against all nine supplied views.",
+    "it": "Ho confrontato le due revisioni indicate, gli estratti datati, le schede bilingui e le posizioni pubblicate. Ho verificato la sequenza dei gesti, i confini degli orti e i filtri dell’acqua con le nove viste fornite."
+  },
+  "images": [
+    "rivoalto-c1100-boundary.jpg",
+    "rivoalto-c1100-landings.jpg",
+    "rivoalto-c1100-overview.jpg",
+    "rivoalto-c1100-planks.jpg",
+    "rivoalto-c1100-plots.jpg",
+    "rivoalto-c1100-work-ponte-di-rialto-mobile.png",
+    "rivoalto-c1100-work-ponte-di-rialto-reader.png",
+    "rivoalto-c1100-work-ponte-di-rialto-record.png",
+    "rivoalto-c1100-work-ponte-di-rialto.jpg"
+  ],
+  "detailViews": {
+    "rivoalto-c1100-plots.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33407%2C45.43349%2C20.50%2C38.0%2C160.0",
+    "rivoalto-c1100-landings.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33054%2C45.44266%2C18.00%2C25.0%2C0.0",
+    "rivoalto-c1100-planks.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33054%2C45.44266%2C21.00%2C38.0%2C287.0"
+  },
+  "features": [
+    {
+      "id": "c1100-rialto-market-4t3tx0",
+      "sources": [
+        "agazzi-2023",
+        "romanin-1853",
+        "research/notes/early/early-1050.md",
+        "research/notes/early/early-1000-1100.md",
+        "src/early-work-motion.js"
+      ],
+      "checked": "The 1051 division and 1097 gift support shops and an existing market. The stationary porter lowers and raises one bale as c1100-marketgoers-fuuf5z walks 6 m. Both have C grades and roof N. No specialist fish market, bridge or later queue enters this scene.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1100-gardens",
+      "sources": [
+        "research/data/people/c1100.json",
+        "research/notes/city/people-at-work.md",
+        "src/figure-forms.js",
+        "scripts/people.mjs"
+      ],
+      "checked": "Bortolami supports hoeing. The 12 cm blade follows the 11.7 cm Belmonte comparison. The recheck covers all 991 gardeners, including the five with crossing tools at the first check.",
+      "decision": "passed"
+    },
+    {
+      "id": "c1100-settlement",
+      "sources": [
+        "research/data/early-settlement-c1100.geojson",
+        "research/notes/early/settlement-700-840.md",
+        "research/notes/early/settlement-1100.md",
+        "src/early-block-roofs.js",
+        "src/early-style.js"
+      ],
+      "checked": "1,380 gardens, 238 pens and 1,181 landings. Beds, worn earth, wattle, stakes and six deck boards are illustrative D details on ordinary features. Two gardens and one pen at Priuli Manfrin are masked at high water.",
+      "decision": "passed"
+    }
+  ],
+  "checksRun": [
+    "Inspected overview, boundary, plots, landings, planks, work close-up, English reader and record, and Italian mobile view.",
+    "The shopper’s route stays inside the market block, at least 2.20 m from the porter and 11.3 m from the nearest stall. Both endpoints are on land at all three model levels. People appear only at working water.",
+    "Compared shipped gardener bearings and blade extents with all 991 corresponding garden rings in local Mercator metres.",
+    "The coordinator added a second angle for a figure partly hidden in the first view. The route and tool checks use the full geometry."
+  ],
+  "limits": [
+    "The supplied stills show reduced motion. Timing was checked in source. The five fence crossings were identified geometrically, outside the pictured garden."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 118 gardeners and 18 herders within their original plots. One nearby resident also changed position and walking distance. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "corrections-required",
+      "checksRun": [
+        "Checked 1,183 workers against the convex plot edges. The five previous hoe crossings are absent at both ends of the stroke. The nearest vertex is more than 0.17 m inside a pen.",
+        "All four timed participants retained their positions. Six gardener views show the tools clear. The seventh view shows the resident in the garden before the route correction."
+      ],
+      "outstanding": "The reviewer cleared the plot workers and identified a fence crossing on the route of c1100-houses-z99v7x. The following check covers that route.",
+      "plotWorkers": 1183,
+      "changed": {
+        "gardener": 118,
+        "herder": 18
+      },
+      "nearbyResidents": [
+        "c1100-houses-z99v7x"
+      ],
+      "priorIntersections": [
+        "c1100-gardens-ceu7lk",
+        "c1100-gardens-pdbkf1",
+        "c1100-gardens-yxic4m",
+        "c1100-gardens-wck406",
+        "c1100-gardens-p02p8p"
+      ],
+      "minimumMarginM": 0.1547,
+      "minimumVertexClearanceM": 0.1773,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "rivoalto-c1100-clearance-ceu7lk.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34583%2C45.43686%2C21.00%2C42.0%2C219.0",
+        "rivoalto-c1100-clearance-pdbkf1.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.33586%2C45.44075%2C21.00%2C42.0%2C50.0",
+        "rivoalto-c1100-clearance-yxic4m.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34159%2C45.43706%2C21.00%2C42.0%2C153.0",
+        "rivoalto-c1100-clearance-wck406.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34077%2C45.43706%2C21.00%2C42.0%2C127.0",
+        "rivoalto-c1100-clearance-p02p8p.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.32600%2C45.43143%2C21.00%2C42.0%2C225.0",
+        "rivoalto-c1100-clearance-tuidj1.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34419%2C45.43498%2C21.00%2C42.0%2C251.0",
+        "rivoalto-c1100-clearance-z99v7x.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34629%2C45.43539%2C20.00%2C38.0%2C201.0"
+      }
+    },
+    {
+      "issue": "23 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 34 walks. Where there is no clear two-metre walk, 10 residents now pause.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 1322 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "At Sant’Antonin garden 015, c1100-houses-z99v7x previously started inside the enclosure. The new four-metre walk stays outside with a 0.302 m margin beyond reach. Two starting points changed in the district.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 1322,
+      "priorBelowMargin": 34,
+      "walkChanges": 34,
+      "startChanges": 2,
+      "walkers": 1073,
+      "minimumMarginM": 0.1747,
+      "closest": "c1100-houses-be3ghh",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "rivoalto-c1100-path-be3ghh.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34429%2C45.43420%2C21.00%2C32.0%2C72.0",
+        "rivoalto-c1100-path-z99v7x.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34622%2C45.43541%2C21.00%2C32.0%2C201.0"
+      },
+      "additionalViews": {
+        "rivoalto-c1100-path-be3ghh-side.jpg": "?era=c1100&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&cam=12.34429%2C45.43420%2C21.00%2C21.0%2C212.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · GPT-6.3 Astra",
+    "date": "2027-01-01",
+    "note": {
+      "en": "Shops at Rialto are documented in 1051 and the market is named in May 1097. The porter, shopper and bale illustrate a possible delivery. The planting patterns, fences and boards of the household landings are conjectural.",
+      "it": "Le botteghe di Rialto sono documentate nel 1051 e il mercato è nominato nel maggio 1097. Il facchino, il passante e la balla illustrano una possibile consegna. La disposizione delle piante, le recinzioni e le tavole degli approdi domestici sono ipotetiche."
+    },
+    "record": "/reviews/district-audits/rivoalto-c1100-independent-early-lagoon.json"
+  }
+}

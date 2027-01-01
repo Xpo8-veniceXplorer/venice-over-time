@@ -1,0 +1,192 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c840",
+  "key": "northern-lagoon/c840",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review · Claude Opus 5.6",
+  "date": "2027-01-01",
+  "note": {
+    "en": "The pact of 840 names Murano. The sheep and goat bones come from Ca’ Vendramin on the Grand Canal. The fodder delivery on Murano is imagined. The hoe at Torcello uses a blade from Belmonte in Piedmont as a comparison.",
+    "it": "Il patto dell’840 nomina Murano. Le ossa di pecore e capre provengono da Ca’ Vendramin sul Canal Grande. La consegna del foraggio a Murano è immaginaria. Per la zappa a Torcello il modello usa come confronto una lama di Belmonte in Piemonte."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c840-independent-early-lagoon.json",
+  "reviewedHead": "45863f75bef8b528b4628791e05a7a41647af0a3",
+  "release": "91d08809bf09455bbdea0e54d27c050c0c1ccf93da8b16550d8cf0d46eeb7ffd",
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c840-corrections-b-recheck.json",
+    "status": "passed",
+    "date": "2026-12-14"
+  },
+  "method": {
+    "en": "Compared the two revisions, viewed all nine captures, read the pact and La Salvia, and measured the workers, tools and load against the plot edges.",
+    "it": "Confronto delle due revisioni, esame delle nove immagini, lettura del patto e di La Salvia, misura di persone, attrezzi e carico rispetto ai bordi dei lotti."
+  },
+  "images": [
+    "northern-lagoon-c840-boundary.jpg",
+    "northern-lagoon-c840-landings.jpg",
+    "northern-lagoon-c840-overview.jpg",
+    "northern-lagoon-c840-planks.jpg",
+    "northern-lagoon-c840-plots.jpg",
+    "northern-lagoon-c840-work-early-murano-mobile.png",
+    "northern-lagoon-c840-work-early-murano-reader.png",
+    "northern-lagoon-c840-work-early-murano-record.png",
+    "northern-lagoon-c840-work-early-murano.jpg"
+  ],
+  "detailViews": {
+    "northern-lagoon-c840-plots.jpg": "?era=c840&place=early-murano&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.35679%2C45.45731%2C20.50%2C38.0%2C245.0",
+    "northern-lagoon-c840-landings.jpg": "?era=c840&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41899%2C45.49910%2C18.00%2C25.0%2C0.0",
+    "northern-lagoon-c840-planks.jpg": "?era=c840&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41899%2C45.49910%2C21.00%2C38.0%2C160.0"
+  },
+  "features": [
+    {
+      "id": "c840-murano-fodder",
+      "sources": [
+        "pactum-840",
+        "fecchio-2023"
+      ],
+      "checked": "Position, grades, both languages, load and motion. The pact names Amorianis.",
+      "decision": "passed"
+    },
+    {
+      "id": "c840-pens-4ko970",
+      "sources": [
+        "fecchio-2023",
+        "manfrin-2023"
+      ],
+      "checked": "Stands inside the pen, facing the helper. The Manfrin fence is stated as later, 892–1152.",
+      "decision": "passed"
+    },
+    {
+      "id": "pens, gardens and fences",
+      "sources": [
+        "src/early-textures.js",
+        "src/early-block-roofs.js",
+        "src/early-reader.js"
+      ],
+      "checked": "Worn ground, beds, stakes and wattle are called illustrative in both languages. No animal count.",
+      "decision": "passed"
+    },
+    {
+      "id": "household landings",
+      "sources": [
+        "research/notes/early/settlement-700-840.md"
+      ],
+      "checked": "Six boards. The card calls their number and width illustrative.",
+      "decision": "passed"
+    },
+    {
+      "id": "gardener hoe",
+      "sources": [
+        "belmonte-hoe",
+        "bortolami-agriculture"
+      ],
+      "checked": "La Salvia p. 236 gives the width of 11.7 cm and describes a blade thinning towards the cutting edge. Use in the lagoon is inferred. The recheck covers gardens 006 and 106 at Torcello and the archived copy of the article.",
+      "decision": "passed"
+    }
+  ],
+  "archaeology": {
+    "affected": false,
+    "status": "passed",
+    "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-corrections-b-recheck.json",
+    "reason": {
+      "en": "The two dated c. 840 sites, the first cathedral and the baptistery, are identical in both revisions. The land and water polygons, water levels and settlement placements are also unchanged. The additions are illustrative people and surface detail, so no new archaeology check is needed.",
+      "it": "I due siti datati dell’840 circa, la prima cattedrale e il battistero, sono identici nelle due revisioni. Invariati anche i poligoni di terra e acqua, i livelli dell’acqua e le posizioni dell’insediamento. Le aggiunte sono persone e dettagli di superficie illustrativi, perciò non serve una nuova verifica archeologica."
+    }
+  },
+  "checksRun": [
+    "The helper and herder face each other 1.50 m apart. They are 2.95 m and 1.95 m from the nearest fence. The bundle reaches the ground and stays at least 0.74 m from the herder’s centre.",
+    "The helper on Murano is the only northern addition to the crowd.",
+    "The first check of 95 gardeners identified two hoes crossing the fence. The corrected positions are recorded below.",
+    "The reviewer ran 38 work motion, 3 landing, 7 plot surface and 3 plot fence tests successfully.",
+    "The coordinator added a second angle for a figure partly hidden in the first view. The route and tool checks use the full geometry."
+  ],
+  "limits": [
+    "The reviewer relied on repository records for Fecchio and Manfrin because automated access was blocked.",
+    "The captures show the still pose. Motion was checked in source code.",
+    "The district overview and boundary captures do not show the dashed outlines mentioned in the gallery captions."
+  ],
+  "corrections": [
+    {
+      "issue": "Testing four compass points allowed tools to reach through diagonal fences.",
+      "result": "The placement step now measures the distance to every plot edge. It moved 15 gardeners and 2 herders within their original plots. Population totals and the participants in the timed scenes are unchanged.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "All 114 plot placements clear the full reach margin. The blades of the two hoes at Torcello gardens 006 and 106 now clear the fence by at least 0.85 m and 1.38 m respectively at both ends of the stroke.",
+        "The three views show clear fences. The Murano fodder pair and its timing are unchanged."
+      ],
+      "plotWorkers": 114,
+      "changed": {
+        "gardener": 15,
+        "herder": 2
+      },
+      "nearbyResidents": [],
+      "priorIntersections": [
+        "c840-gardens-g6hbuv",
+        "c840-gardens-98fxp5"
+      ],
+      "minimumMarginM": 0.1526,
+      "minimumVertexClearanceM": 0.2651,
+      "method": "The minimum margin is the distance from the plot edges beyond the worker’s full reach, in local metres. The second measurement uses the vertices of each pose at both ends of the stroke and the convex plot edges in local Mercator metres.",
+      "release": "fa0edee2e491faed6e157c0a0e16a2bcaa9f84639255dcb6c65c6d33ace5f27c",
+      "views": {
+        "northern-lagoon-c840-clearance-g6hbuv.jpg": "?era=c840&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41768%2C45.49720%2C21.00%2C42.0%2C277.0",
+        "northern-lagoon-c840-clearance-98fxp5.jpg": "?era=c840&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41845%2C45.49606%2C21.00%2C42.0%2C235.0",
+        "northern-lagoon-c840-clearance-dcxpyq.jpg": "?era=c840&place=early-torcello&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.41764%2C45.49668%2C21.00%2C42.0%2C155.0"
+      }
+    },
+    {
+      "issue": "The archived La Salvia paper ended partway through the file.",
+      "result": "The people records, research note and source directory now link to the complete copy of 17 February 2024. Page 236 gives the width of the Belmonte hoe as 11.7 cm.",
+      "reviewer": "GPT-6.3 Astra",
+      "date": "2027-01-01",
+      "commit": "dfd4f926ee75bf7df9d184f0b997d49dcd55535e",
+      "status": "passed",
+      "checksRun": [
+        "The published gardener and the research data, note and directory use the 20240217103922id_ capture. Both footprint records retain belmonte-hoe and a 0.12 m model width."
+      ]
+    },
+    {
+      "issue": "3 resident routes crossed plot fences.",
+      "result": "The placement rule adjusts the length or direction of 6 walks. Where there is no clear two-metre walk, 2 residents now pause.",
+      "reviewer": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "commit": "606d2f7a41efe60a0910a7d999e3b18a60757084",
+      "status": "passed",
+      "checksRun": [
+        "Measured the full route of each of the 180 residents against every plot edge, including stationary positions and walks in reverse. No resident starts inside a plot, crosses a fence or falls below 0.15 m beyond the figure’s 0.37 m reach.",
+        "The three earlier crossings at Torcello and Murano are gone. A second check every centimetre along the walks agreed with the segment measurements.",
+        "Compared households, plot workers and timed participants. The household assignments, worker placements and timed scenes are unchanged."
+      ],
+      "method": "Distances use straight segments in local metres. The stills show one instant of each sampled route.",
+      "residents": 180,
+      "priorBelowMargin": 5,
+      "walkChanges": 6,
+      "startChanges": 0,
+      "walkers": 159,
+      "minimumMarginM": 0.4137,
+      "closest": "c840-houses-djv3mf",
+      "release": "c3b562f8633cb05046c42a6bdec707c1f6e639dfecff7db2309265bdb1a49bff",
+      "views": {
+        "northern-lagoon-c840-path-djv3mf.jpg": "?era=c840&place=early-murano&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.35717%2C45.45777%2C21.00%2C32.0%2C144.0"
+      },
+      "additionalViews": {
+        "northern-lagoon-c840-path-djv3mf-side.jpg": "?era=c840&place=early-murano&view=3d&water=working&reading=dorigo&inscription=lazzarini-pertusi&cam=12.35717%2C45.45777%2C21.00%2C25.0%2C229.0"
+      }
+    }
+  ],
+  "verdict": "passed",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review · Claude Opus 5.6",
+    "date": "2027-01-01",
+    "note": {
+      "en": "The pact of 840 names Murano. The sheep and goat bones come from Ca’ Vendramin on the Grand Canal. The fodder delivery on Murano is imagined. The hoe at Torcello uses a blade from Belmonte in Piedmont as a comparison.",
+      "it": "Il patto dell’840 nomina Murano. Le ossa di pecore e capre provengono da Ca’ Vendramin sul Canal Grande. La consegna del foraggio a Murano è immaginaria. Per la zappa a Torcello il modello usa come confronto una lama di Belmonte in Piemonte."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c840-independent-early-lagoon.json"
+  }
+}

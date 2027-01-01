@@ -624,13 +624,13 @@
   "rivoalto/c700": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
-      "date": "2026-12-11",
+      "reviewer": "Independent review · Claude Opus 5.6",
+      "date": "2027-01-01",
       "note": {
-        "en": "The model places 35 households across San Geminiano and Olivolo, with 25 conjectural landings. Buildings face open water or marsh where a bank is available, and the rest stand in inland rows.",
-        "it": "Il modello distribuisce 35 nuclei familiari tra San Geminiano e Olivolo, con 25 approdi congetturali. Dove c’è una riva, gli edifici si affacciano sull’acqua o sulla barena. Gli altri sorgono in file più interne."
+        "en": "At Olivolo a helper sets down fodder beside a herder. The pen and the feeding are illustrative. Bones from Ca’ Vendramin on the Grand Canal provide evidence for sheep and goats. The model shows 35 households and 23 conjectural landings across San Geminiano and Olivolo.",
+        "it": "A Olivolo un aiutante posa il foraggio accanto a un pastore. Il recinto e la scena sono ipotetici. Le ossa rinvenute a Ca’ Vendramin sul Canal Grande attestano la presenza di pecore e capre. Tra San Geminiano e Olivolo il modello mostra 35 nuclei familiari e 23 approdi congetturali."
       },
-      "record": "/reviews/district-audits/rivoalto-c700-independent-pre1000-fill.json"
+      "record": "/reviews/district-audits/rivoalto-c700-independent-early-lagoon.json"
     },
     "research": {
       "status": "passed",
@@ -676,13 +676,13 @@
   "rivoalto/c840": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · GPT-6.3 Astra",
+      "date": "2027-01-01",
       "note": {
-        "en": "In Rivoalto and Olivolo at c. 840, each of the 10 boats under way now carries its crew: one seated paddler in the one logboat and one seated rower at a single oar over a tholepin in each of the 9 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In Rivoalto e Olivolo intorno all’840, ciascuna delle 10 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto nell’unica piroga e un vogatore seduto a un solo remo su uno scalmo in ciascuna delle 9 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "Two neighbours pass a basket in a conjectural garden at San Zaccaria. Orso’s will records walled vineyards at San Lorenzo in 853. Their presence around 840 is inferred. The crop and the pattern of cultivation are unknown.",
+        "it": "Due vicini si passano una cesta in un orto ipotetico a San Zaccaria. Il testamento di Orso documenta vigne murate a San Lorenzo nell’853. La loro presenza intorno all’840 è dedotta. Non conosciamo la coltura dell’orto né la disposizione delle piante."
       },
-      "record": "/reviews/district-audits/rivoalto-c840-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c840-independent-early-lagoon.json"
     },
     "research": {
       "status": "passed",
@@ -846,13 +846,13 @@
   "northern-lagoon/c700": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · GPT-6.3 Astra",
+      "date": "2027-01-01",
       "note": {
-        "en": "In the northern lagoon at c. 700, each of the 10 boats under way now carries its crew: one seated paddler in each of the 2 logboats and one seated rower at a single oar over a tholepin in each of the 8 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In la laguna settentrionale intorno al 700, ciascuna delle 10 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 2 piroghe e un vogatore seduto a un solo remo su uno scalmo in ciascuna delle 8 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "At Torcello around 700 a gardener hoes while a helper gathers cuttings. The garden, crop, gestures and clothes are conjectural. A Lombard-period hoe from Belmonte in Piedmont provides a comparison for the blade. The planting rows, woven fences, worn pens and landing boards illustrate ordinary settlement.",
+        "it": "A Torcello intorno al 700 un ortolano zappa e un aiutante raccoglie gli steli tagliati. L’orto, le colture, i gesti e gli abiti sono ipotetici. Una zappa di età longobarda da Belmonte in Piemonte offre un confronto per la lama. Le file di piante, i graticci, i recinti calpestati e le tavole degli approdi illustrano l’insediamento ordinario."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c700-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c700-independent-early-lagoon.json"
     },
     "research": {
       "status": "passed",
@@ -898,13 +898,13 @@
   "northern-lagoon/c840": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of corrections B (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · Claude Opus 5.6",
+      "date": "2027-01-01",
       "note": {
-        "en": "Corrections B passes at c. 840 for the northern lagoon. The only change is the Torcello cathedral ground, a detailed site. It now carries C for position, footprint, height, appearance and date, with roof N and no D, which the grade-D rule requires for every attribute but height and roof. The phase is the episcopal church and baptistery excavated there, of the late seventh or early eighth century (Calaon), with the mosaic floor of 864–867 after this edition (Venturi). The level is +0.12 m ZMPS, 0.89 m above c. 840’s working water of −0.77 m, stated as a schematic setting. The note says the outline is that of the later complex and that the precinct’s limits around 840 are unrecorded. The cell is dry at every water level, and its seven sources resolve on the card in both languages. Geometry and every other c. 840 terrain record and site are unchanged. One nit is non-blocking: the open question corrections-b-torcello-ground-other-editions in research/directory/gaps/early-corrections-b.json still says the cell carries D at c. 840 and lists northern-lagoon/c840.",
-        "it": "Le correzioni B superano la verifica all’840 circa per la laguna nord. L’unica modifica è il suolo della cattedrale di Torcello, un sito di dettaglio. Ha ora C per posizione, impronta, altezza, aspetto e data, con tetto N e senza D, come la regola sul grado D richiede per ogni attributo salvo altezza e tetto. La fase è quella della chiesa episcopale e del battistero scavati sul posto, della fine del VII o dell’inizio dell’VIII secolo (Calaon), con il pavimento a mosaico dell’864–867 dopo questa edizione (Venturi). La quota è +0,12 m ZMPS, 0,89 m sopra l’acqua di riferimento dell’840 circa, −0,77 m, dichiarata come resa schematica. La nota dice che il perimetro è quello del complesso successivo e che i limiti del recinto intorno all’840 non sono documentati. La cella è asciutta a ogni livello dell’acqua, e le sue sette fonti si risolvono nella scheda nelle due lingue. La geometria e ogni altro elemento del terreno e sito dell’840 circa sono invariati. Un’osservazione non bloccante: la questione aperta corrections-b-torcello-ground-other-editions in research/directory/gaps/early-corrections-b.json dice ancora che la cella ha il grado D all’840 circa ed elenca northern-lagoon/c840."
+        "en": "The pact of 840 names Murano. The sheep and goat bones come from Ca’ Vendramin on the Grand Canal. The fodder delivery on Murano is imagined. The hoe at Torcello uses a blade from Belmonte in Piedmont as a comparison.",
+        "it": "Il patto dell’840 nomina Murano. Le ossa di pecore e capre provengono da Ca’ Vendramin sul Canal Grande. La consegna del foraggio a Murano è immaginaria. Per la zappa a Torcello il modello usa come confronto una lama di Belmonte in Piemonte."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c840-corrections-b-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c840-independent-early-lagoon.json"
     },
     "research": {
       "status": "passed",
@@ -2194,25 +2194,25 @@
   "rivoalto/c1000": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · Claude Opus 5.6",
+      "date": "2027-01-01",
       "note": {
-        "en": "In Rivoalto and Olivolo at c. 1000, each of the 25 boats under way now carries its crew: one seated paddler in each of the 10 logboats and one standing rower at a long oar in a forcola in each of the 15 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In Rivoalto e Olivolo intorno al 1000, ciascuna delle 25 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 10 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 15 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "Around 1000, Rivoalto's conjectural gardens now show beds and woven fences, its pens worn earth and upright stakes, and its landings six planks. Only the Priuli Manfrin pen stands where a stake fence of 892–1152 was found. The excavators suggest, with caution, that it held animals. Its size and layout are schematic.",
+        "it": "Intorno al 1000 gli orti congetturali di Rivoalto mostrano aiuole e graticci, i recinti terra calpestata e pali verticali, gli approdi sei tavole. Solo il recinto di Priuli Manfrin sorge dove è stata trovata una palizzata dell’892–1152. Gli scavatori ipotizzano, con cautela, che ospitasse animali. Dimensioni e disposizione sono schematiche."
       },
-      "record": "/reviews/district-audits/rivoalto-c1000-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c1000-independent-early-lagoon.json"
     }
   },
   "northern-lagoon/c1000": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · GPT-6.3 Astra",
+      "date": "2027-01-01",
       "note": {
-        "en": "In the northern lagoon at c. 1000, each of the 15 boats under way now carries its crew: one seated paddler in each of the 7 logboats and one standing rower at a long oar in a forcola in each of the 8 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In la laguna settentrionale intorno al 1000, ciascuna delle 15 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 7 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 8 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "Excavations document timber banks at Torcello in the ninth century. The carrier illustrates a possible delivery around 1000. The landing, the pause and the bale’s contents are unknown. The garden beds, pens and landing boards are illustrative.",
+        "it": "Gli scavi documentano rive lignee a Torcello nel IX secolo. Il portatore illustra una possibile consegna intorno al Mille. Non conosciamo l’approdo, la sosta o il contenuto della balla. Le aiuole, i recinti e le tavole degli approdi sono indicativi."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c1000-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c1000-independent-early-lagoon.json"
     }
   },
   "lido-mainland-edge/c1000": {
@@ -2230,25 +2230,25 @@
   "rivoalto/c1050": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · Claude Opus 5.6",
+      "date": "2027-01-01",
       "note": {
-        "en": "In Rivoalto and Olivolo at c. 1050, each of the 25 boats under way now carries its crew: one seated paddler in each of the 9 logboats and one standing rower at a long oar in a forcola in each of the 16 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In Rivoalto e Olivolo intorno al 1050, ciascuna delle 25 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 9 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 16 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "At Rialto c. 1050 a worker hands a parcel to a shopkeeper on the landward side of the Gradenigo shops. The July 1051 division records the shops and the land behind them. The people, parcel, exact spot and movements are illustrative. Garden beds, worn pens, fences and landing boards are also drawing conventions.",
+        "it": "A Rialto, intorno al 1050, un lavoratore consegna un involto a un bottegaio sul lato interno delle botteghe dei Gradenigo. La divisione del luglio 1051 documenta le botteghe e il terreno retrostante. Persone, involto, punto esatto e movimenti sono illustrativi. Anche aiuole, recinti calpestati, graticci e tavole degli approdi sono convenzioni grafiche."
       },
-      "record": "/reviews/district-audits/rivoalto-c1050-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c1050-independent-early-lagoon.json"
     }
   },
   "northern-lagoon/c1050": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · GPT-6.3 Astra",
+      "date": "2027-01-01",
       "note": {
-        "en": "In the northern lagoon at c. 1050, each of the 15 boats under way now carries its crew: one seated paddler in each of the 9 logboats and one standing rower at a long oar in a forcola in each of the 6 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In la laguna settentrionale intorno al 1050, ciascuna delle 15 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 9 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 6 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "Around 1050 the gardens, stock pens and timber landings illustrate ordinary settlement. The positions of the Murano salt works and the paths to Torcello’s shared well remain uncertain.",
+        "it": "Intorno al 1050 gli orti, i recinti e gli approdi in legno illustrano l’abitato. Restano incerti i siti delle saline di Murano e i percorsi verso il pozzo comune di Torcello."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c1050-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c1050-independent-early-lagoon.json"
     }
   },
   "lido-mainland-edge/c1050": {
@@ -2266,25 +2266,25 @@
   "rivoalto/c1100": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · GPT-6.3 Astra",
+      "date": "2027-01-01",
       "note": {
-        "en": "In Rivoalto and Olivolo at c. 1100, each of the 25 boats under way now carries its crew: one seated paddler in each of the 11 logboats and one standing rower at a long oar in a forcola in each of the 14 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In Rivoalto e Olivolo intorno al 1100, ciascuna delle 25 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 11 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 14 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "Shops at Rialto are documented in 1051 and the market is named in May 1097. The porter, shopper and bale illustrate a possible delivery. The planting patterns, fences and boards of the household landings are conjectural.",
+        "it": "Le botteghe di Rialto sono documentate nel 1051 e il mercato è nominato nel maggio 1097. Il facchino, il passante e la balla illustrano una possibile consegna. La disposizione delle piante, le recinzioni e le tavole degli approdi domestici sono ipotetiche."
       },
-      "record": "/reviews/district-audits/rivoalto-c1100-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c1100-independent-early-lagoon.json"
     }
   },
   "northern-lagoon/c1100": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · Claude Opus 5.6",
+      "date": "2027-01-01",
       "note": {
-        "en": "In the northern lagoon at c. 1100, each of the 15 boats under way now carries its crew: one seated paddler in each of the 4 logboats and one standing rower at a long oar in a forcola in each of the 11 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In la laguna settentrionale intorno al 1100, ciascuna delle 15 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 4 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 11 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "At Torcello the excavators found at least three houses around a cistern. The dates of the houses are disputed. The model leaves out the paths to the well and the people who may have used it. The garden beds, fences and landing planks are illustrative.",
+        "it": "A Torcello gli scavi hanno individuato almeno tre case intorno a una cisterna. La datazione delle case è discussa. Il modello omette i percorsi verso il pozzo e le persone che potrebbero averlo usato. Le aiuole, le recinzioni e le tavole degli approdi sono illustrative."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c1100-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c1100-independent-early-lagoon.json"
     }
   },
   "lido-mainland-edge/c1100": {
@@ -2302,25 +2302,25 @@
   "rivoalto/c1120": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · Claude Opus 5.6",
+      "date": "2027-01-01",
       "note": {
-        "en": "In Rivoalto and Olivolo at c. 1120, each of the 25 boats under way now carries its crew: one seated paddler in each of the 18 logboats and one standing rower at a long oar in a forcola in each of the 7 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In Rivoalto e Olivolo intorno al 1120, ciascuna delle 25 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 18 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 7 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "At Rialto around 1120, one porter lifts a bale and another walks back empty-handed on a separate lane. A deed of May 1097 names the market. The porters, routes and load are illustrative. Garden beds, worn pens, fences and landing planks show likely uses, not recorded layouts.",
+        "it": "A Rialto intorno al 1120 un facchino solleva una balla e un altro torna a mani vuote su un percorso distinto. Un atto del maggio 1097 nomina il mercato. Facchini, percorsi e carico sono illustrativi. Aiuole, recinti calpestati, graticci e tavole degli approdi suggeriscono usi probabili, non assetti documentati."
       },
-      "record": "/reviews/district-audits/rivoalto-c1120-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c1120-independent-early-lagoon.json"
     }
   },
   "northern-lagoon/c1120": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · GPT-6.3 Astra",
+      "date": "2027-01-01",
       "note": {
-        "en": "In the northern lagoon at c. 1120, each of the 15 boats under way now carries its crew: one seated paddler in each of the 7 logboats and one standing rower at a long oar in a forcola in each of the 8 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In la laguna settentrionale intorno al 1120, ciascuna delle 15 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 7 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 8 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "The garden beds, woven fences, stake pens and timber landings illustrate ordinary life around 1120. Their details are conjectural. The Torcello lease of July 1105 does not give a secure position for another site.",
+        "it": "Le aiuole, i graticci, i recinti di pali e gli approdi lignei illustrano la vita quotidiana intorno al 1120. I dettagli sono ipotetici. La locazione di Torcello del luglio 1105 non permette di localizzare con certezza un altro sito."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c1120-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c1120-independent-early-lagoon.json"
     }
   },
   "lido-mainland-edge/c1120": {
@@ -2338,25 +2338,25 @@
   "rivoalto/c1160": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · GPT-6.3 Astra",
+      "date": "2027-01-01",
       "note": {
-        "en": "In Rivoalto and Olivolo at c. 1160, each of the 25 boats under way now carries its crew: one seated paddler in each of the 15 logboats and one standing rower at a long oar in a forcola in each of the 10 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In Rivoalto e Olivolo intorno al 1160, ciascuna delle 25 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 15 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 10 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "Shops at Rialto are documented in 1051 and the market is named in 1097. The four shoppers, their movements, the landing boards and the patterns of cultivation are illustrative.",
+        "it": "A Rialto sono documentate botteghe nel 1051 e il mercato è nominato nel 1097. I quattro clienti, i loro movimenti, le tavole degli approdi e la disposizione delle colture sono indicativi."
       },
-      "record": "/reviews/district-audits/rivoalto-c1160-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c1160-independent-early-lagoon.json"
     }
   },
   "northern-lagoon/c1160": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check of the early boat crews (Claude Opus)",
-      "date": "2026-12-14",
+      "reviewer": "Independent review · Claude Opus 5.6",
+      "date": "2027-01-01",
       "note": {
-        "en": "In the northern lagoon at c. 1160, each of the 15 boats under way now carries its crew: one seated paddler in each of the 9 logboats and one standing rower at a long oar in a forcola in each of the 6 plank boats. Propulsion and date are C, and count, stance, oars, place and dress are D. These are conjectural ordinary features on hulls already graded D, so the grade-D rule holds. The crews draw on exactly the boats under way that the hulls draw, at every water level and in every inspection. Four nits on wording and tests were raised on the PR for the author to fix before merging. None changes a grade or the drawing.",
-        "it": "In la laguna settentrionale intorno al 1160, ciascuna delle 15 barche in navigazione ha ora il suo equipaggio: un pagaiatore seduto in ciascuna delle 9 piroghe e un vogatore in piedi a un remo lungo sulla forcola in ciascuna delle 6 barche in tavole. Propulsione e data hanno grado C; numero, postura, remi, posto e abbigliamento hanno grado D. Sono elementi ordinari congetturali su scafi già di grado D, quindi la regola sul grado D è rispettata. Gli equipaggi compaiono esattamente sulle barche in navigazione disegnate dagli scafi, a ogni livello d’acqua e in ogni ispezione. Nella PR sono state segnalate quattro osservazioni minori su testi e test, che l’autore correggerà prima della fusione. Nessuna modifica un grado o il disegno."
+        "en": "Torcello and Murano around 1160 now show uneven garden beds, worn pens, wattle and stake fences, a narrow hoe and six-board landings. These details are illustrative. No source locates the Torcello shared well or a workplace at Murano’s salt pans precisely enough to place workers there.",
+        "it": "Torcello e Murano intorno al 1160 mostrano ora aiuole irregolari, recinti dal suolo calpestato, graticci e pali, una zappa stretta e approdi di sei tavole. Sono dettagli indicativi. Nessuna fonte localizza il pozzo comune di Torcello o un luogo di lavoro nelle saline di Murano con la precisione necessaria per collocarvi lavoratori."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c1160-boat-crews-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c1160-independent-early-lagoon.json"
     }
   },
   "lido-mainland-edge/c1160": {
