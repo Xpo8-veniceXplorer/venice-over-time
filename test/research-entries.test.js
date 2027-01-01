@@ -103,6 +103,15 @@ test('a reader who moves on during a wait gets the page asked for last', async (
   assert.match(page.shown().html, /<h1 class="title">Ponte di Rialto/)
 })
 
+test('a filter takes the focus back after a wait, unless the reader has gone to the search box', async () => {
+  for (const [during, focused] of [[() => {}, 'era'], [input => input.focus(), 'q']]) {
+    let release
+    const held = new Promise(resolve => { release = resolve })
+    const page = await openResearch({ ...site, search: list, read: async path => { if (path.startsWith('research/directory/')) await held; return read(path) } })
+    assert.equal(await page.filter('era', '1500', input => { during(input); release() }), focused)
+  }
+})
+
 test('a small file that never answers gives way to the whole index', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] })
   const page = await openResearch({ ...site, search: place, read: path => path.startsWith('research/entries/') ? new Promise(() => {}) : read(path) })

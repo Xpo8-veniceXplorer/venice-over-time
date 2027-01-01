@@ -764,6 +764,11 @@ function navigate(href, { replace = false, scroll = true } = {}) {
   return opened
 }
 
+/** Give what the reader used its focus back once the new page shows, unless they went to the search box during the wait. */
+const refocus = (element, options) => {
+  if (element instanceof HTMLElement && document.activeElement !== searchInput()) element.focus(options)
+}
+
 let typing
 mount.addEventListener('change', async event => {
   const select = event.target
@@ -772,8 +777,7 @@ mount.addEventListener('change', async event => {
   const bar = key === 'date' && mount.querySelector(select.value ? `.bar[data-era="${select.value}"]` : '.bar[aria-current]')
   const href = key !== 'date' ? routeHref({ ...filters(parseRoute(location.search)), [key]: select.value }) : bar instanceof HTMLAnchorElement ? bar.href : null
   if (href && !await navigate(href)) return
-  const current = mount.querySelector(`select[data-filter="${key}"]`)
-  if (current instanceof HTMLElement) current.focus()
+  refocus(mount.querySelector(`select[data-filter="${key}"]`))
 })
 mount.addEventListener('input', event => {
   const input = event.target
@@ -816,11 +820,10 @@ mount.addEventListener('click', async event => {
     const first = mount.querySelectorAll('#results .result, #results .gap')[start]
     if (first instanceof HTMLElement) {
       if (first.matches('.gap')) first.tabIndex = -1
-      first.focus()
+      refocus(first)
     }
   } else if (link.matches('.bar, .tab')) {
-    const current = mount.querySelector(link.matches('.bar') ? `.bar[data-era="${link.dataset.era}"]` : '.tab[aria-current]')
-    if (current instanceof HTMLElement) current.focus({ preventScroll: true })
+    refocus(mount.querySelector(link.matches('.bar') ? `.bar[data-era="${link.dataset.era}"]` : '.tab[aria-current]'), { preventScroll: true })
   }
 })
 window.addEventListener('popstate', () => { clearTimeout(typing); open() })
